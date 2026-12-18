@@ -1,0 +1,1756 @@
+{
+  "schemaVersion": 1,
+  "id": "ed4ddcf3-6e36-480d-a2c2-163ec62dcf7a",
+  "revision": 296,
+  "status": "draft",
+  "languages": {
+    "default": "pl",
+    "supported": ["pl"]
+  },
+  "config": [],
+  "copies": [
+    {
+      "key": "title",
+      "lang": "pl",
+      "value": "Witkacy bez tajemnic"
+    },
+    {
+      "key": "description",
+      "lang": "pl",
+      "value": "Wkrocz do ekscentrycznego świata Witkacego! 🎭 Sprawdź, czy potrafisz połączyć fakty, dostrzec artystyczne eksperymenty i rozwikłać tajemnice jednego z najbardziej niezwykłych twórców polskiej kultury. 15 pytań i wyzwanie dla prawdziwych znawców!"
+    }
+  ],
+  "assets": [],
+  "orientations": [
+    {
+      "id": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+      "kind": "organisation",
+      "position": 0,
+      "linkedOrientationIds": [],
+      "config": [
+        {
+          "key": "color",
+          "value": 14
+        },
+        {
+          "key": "icon",
+          "value": "fa-thumbs-down"
+        }
+      ],
+      "copies": [
+        {
+          "key": "name",
+          "lang": "pl",
+          "value": "Niepoprawne"
+        }
+      ]
+    },
+    {
+      "id": "e9081d08-b24d-4d57-b8e3-b7f81af4abff",
+      "kind": "organisation",
+      "position": 1,
+      "linkedOrientationIds": [],
+      "config": [
+        {
+          "key": "color",
+          "value": 5
+        },
+        {
+          "key": "icon",
+          "value": "fa-star"
+        }
+      ],
+      "copies": [
+        {
+          "key": "name",
+          "lang": "pl",
+          "value": "Poprawne"
+        }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "b5803428-0781-4650-92d6-677c24e45bad",
+      "position": 0,
+      "config": [
+        {
+          "key": "hidden",
+          "value": false
+        }
+      ],
+      "copies": [
+        {
+          "key": "name",
+          "lang": "pl",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "15c85aca-3548-4337-b2fa-a1a5d99e5dd9",
+      "position": 1,
+      "config": [],
+      "copies": [
+        {
+          "key": "name",
+          "lang": "pl",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "5bf868b5-1b07-4f0e-84fa-057e4048a8c0",
+      "kind": "single",
+      "position": 0,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "de2076ce-0a5f-49c5-bdec-6ab903ddca23",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. 1927"
+            }
+          ]
+        },
+        {
+          "id": "6517300e-f1e1-4a9d-b045-1d052dc8e4e5",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. 1931"
+            }
+          ]
+        },
+        {
+          "id": "1c5a2449-1887-4250-b927-a553551b53ba",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "e9081d08-b24d-4d57-b8e3-b7f81af4abff",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. 1934"
+            }
+          ]
+        },
+        {
+          "id": "abc8baf8-8f2b-4b2e-a8b3-ed7708006408",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. 1939"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "W którym roku Witkacy ukończył dramat „Szewcy”?"
+        }
+      ]
+    },
+    {
+      "id": "858c1eaa-089f-40de-b51e-96a668835fdc",
+      "kind": "single",
+      "position": 1,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "7306048d-0070-441e-b506-e2b6844a6e67",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "e9081d08-b24d-4d57-b8e3-b7f81af4abff",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Czysta Forma"
+            }
+          ]
+        },
+        {
+          "id": "6b5f123a-ad50-4984-8ec8-b13a4060141e",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. Realizm krytyczny"
+            }
+          ]
+        },
+        {
+          "id": "9e45c9e8-6e85-4ef2-8dec-9f9e56862147",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Naturalizm"
+            }
+          ]
+        },
+        {
+          "id": "496e43c1-340d-499f-a5c9-6944244b56a0",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. Impresjonizm"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Jak nazywa się koncepcja artystyczna, którą Witkacy rozwijał w teorii teatru i sztuki?"
+        }
+      ]
+    },
+    {
+      "id": "340e489b-6ea1-48e6-ae8e-fcaf55fd9ee5",
+      "kind": "single",
+      "position": 2,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "cb686ecc-6a97-4b8c-8396-1acab815c18b",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Jacek"
+            }
+          ]
+        },
+        {
+          "id": "9fd86051-ff70-43a3-ba10-1b333b11a7b1",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "e9081d08-b24d-4d57-b8e3-b7f81af4abff",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. Stanisław"
+            }
+          ]
+        },
+        {
+          "id": "388e196f-f15e-4b66-a11e-1e05812cdb68",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Leon"
+            }
+          ]
+        },
+        {
+          "id": "64d15301-8b68-471d-8039-94ae19fd4b11",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. Józef"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Jak miał na imię ojciec Stanisława Ignacego Witkiewicza?"
+        }
+      ]
+    },
+    {
+      "id": "9abc8773-cce7-40a5-b600-c69e8e70d85c",
+      "kind": "single",
+      "position": 3,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "6f012a94-9172-49bf-b616-a9c19f63c20a",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "e9081d08-b24d-4d57-b8e3-b7f81af4abff",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Atanazy Bazakbal"
+            }
+          ]
+        },
+        {
+          "id": "7680df14-ea9c-46c8-b86a-4e8c08ee355e",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. Karol Szeliga"
+            }
+          ]
+        },
+        {
+          "id": "31093c58-0765-4368-91c7-0c3c182c841c",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Maciej Korbowa"
+            }
+          ]
+        },
+        {
+          "id": "9c351373-799b-469e-8bf3-8d43a380ce68",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. Sajetan Tempe"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Kto jest głównym bohaterem powieści „Pożegnanie jesieni”?"
+        }
+      ]
+    },
+    {
+      "id": "5956c40b-9292-4268-a6fe-364f4aaf26c9",
+      "kind": "single",
+      "position": 4,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "c7566981-63fb-4ff1-a32f-fd084e4ab653",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Kazimierz Nitsch"
+            }
+          ]
+        },
+        {
+          "id": "d54f3590-9a29-4568-9d50-1f9a79a8348f",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "e9081d08-b24d-4d57-b8e3-b7f81af4abff",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. Bronisław Malinowski"
+            }
+          ]
+        },
+        {
+          "id": "d2d293b5-ddca-4e21-bf99-48092583dece",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Jan Czekanowski"
+            }
+          ]
+        },
+        {
+          "id": "128ee28c-e0b7-4cce-8394-c4ea2ffed26a",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. Władysław Szafer"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Z którym antropologiem Witkacy odbył podróż na Cejlon i do Australii w 1914 roku?"
+        }
+      ]
+    },
+    {
+      "id": "442bc4ca-1737-4c1e-a392-7585052c31e7",
+      "kind": "single",
+      "position": 5,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "be98a128-afad-4efc-bf03-6682ca112625",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. „622 upadki Bunga”"
+            }
+          ]
+        },
+        {
+          "id": "d45c11de-ebec-482d-bcc8-9bafb5b11d4b",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "e9081d08-b24d-4d57-b8e3-b7f81af4abff",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. „Nienasycenie”"
+            }
+          ]
+        },
+        {
+          "id": "45f86002-478f-4674-8a39-1aa482cb746e",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. „Pożegnanie jesieni”"
+            }
+          ]
+        },
+        {
+          "id": "c2ff4dbf-0e9e-44bf-a931-d459f995360d",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. „Jedyne wyjście”"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Która powieść Witkacego została opublikowana w 1930 roku?"
+        }
+      ]
+    },
+    {
+      "id": "09176579-6d7f-4009-8b52-fe4ad982cb39",
+      "kind": "single",
+      "position": 6,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "3e75ef5a-f70e-4a51-ae69-9d3bed8af40d",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Formizm"
+            }
+          ]
+        },
+        {
+          "id": "03c141fe-815d-4d29-9409-7e0def0c58bc",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "e9081d08-b24d-4d57-b8e3-b7f81af4abff",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. Murti-Bing"
+            }
+          ]
+        },
+        {
+          "id": "2027bd5d-372c-4da2-8b00-a5307f5c78f4",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Katastrofizm"
+            }
+          ]
+        },
+        {
+          "id": "51e00cc8-f78d-4b96-a375-478046223365",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. Indywidualizm"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Jaką nazwę nosi ideologia, która odgrywa ważną rolę w powieści „Nienasycenie”?"
+        }
+      ]
+    },
+    {
+      "id": "8d1e01a1-69c0-4063-9339-208e9a2f88a5",
+      "kind": "single",
+      "position": 7,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "012a51c5-87a7-47b4-abc2-cd9123fdfea2",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. „Matka”"
+            }
+          ]
+        },
+        {
+          "id": "d242c1dd-0bb8-4f6c-bb7a-dd08977c6424",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. „W małym dworku”"
+            }
+          ]
+        },
+        {
+          "id": "6915412f-c953-4d63-b76e-f67e9006f12d",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "e9081d08-b24d-4d57-b8e3-b7f81af4abff",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. „Szewcy”"
+            }
+          ]
+        },
+        {
+          "id": "451452e2-17b8-4c97-bb29-a66dac6ac6ec",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. „Kurka Wodna”"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Który dramat Witkacego ukazuje przewrót społeczny, przemiany władzy i losy tytułowych rzemieślników?"
+        }
+      ]
+    },
+    {
+      "id": "c2a28619-21f0-4f1b-af44-b06a4639bbf7",
+      "kind": "single",
+      "position": 8,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "cb4c1fce-3208-4fa0-8068-685b7bcd7422",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Atelier Czystej Formy"
+            }
+          ]
+        },
+        {
+          "id": "b0d680dd-7e6d-4675-951b-e9eab270304c",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "e9081d08-b24d-4d57-b8e3-b7f81af4abff",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. Firma Portretowa S. I. Witkiewicz"
+            }
+          ]
+        },
+        {
+          "id": "480b3196-9674-4cbb-9c93-762366dba517",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Zakład Portretu Polskiego"
+            }
+          ]
+        },
+        {
+          "id": "af8fbe11-7310-40b3-a3b8-032514901c1f",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. Pracownia Formistyczna"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Jak nazywała się firma, w ramach której Witkacy wykonywał portrety?"
+        }
+      ]
+    },
+    {
+      "id": "6e309c0e-382b-4d9a-91e5-82a4f09e302a",
+      "kind": "single",
+      "position": 9,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "5f5f18d9-cd03-4cd5-a09e-9201ed648493",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Wyłącznie religijną wiarę"
+            }
+          ]
+        },
+        {
+          "id": "251fd309-1f74-4fb0-9667-00f1f8e640c9",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "e9081d08-b24d-4d57-b8e3-b7f81af4abff",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. Poczucie tajemnicy istnienia i jedności bytu"
+            }
+          ]
+        },
+        {
+          "id": "6b54ff9d-0ae5-4ee8-8850-c12a19f5f5da",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Przywiązanie do tradycji narodowej"
+            }
+          ]
+        },
+        {
+          "id": "da9f6e78-c20d-4625-9f2d-5c41d98b4a9d",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. Zdolność logicznego dowodzenia"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Co oznacza pojęcie „uczucia metafizyczne” w myśli Witkacego?"
+        }
+      ]
+    },
+    {
+      "id": "b21e90dd-6850-4b37-bd97-b040b5e69629",
+      "kind": "single",
+      "position": 10,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "3ddfd5cd-7c82-4ba9-a175-094b4cd79e15",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Wyłącznie w literaturze"
+            }
+          ]
+        },
+        {
+          "id": "53c0f21d-6455-4034-a587-d102747105c8",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "e9081d08-b24d-4d57-b8e3-b7f81af4abff",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. W malarstwie, fotografii, dramacie i teorii sztuki"
+            }
+          ]
+        },
+        {
+          "id": "ccdf0a19-09e5-4ba0-b8d9-5531b4f58f3f",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Wyłącznie w muzyce i teatrze"
+            }
+          ]
+        },
+        {
+          "id": "895873ef-1afb-4a40-8d44-48b95717c5ae",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. W architekturze i rzeźbie"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "W jakich dziedzinach tworzył Witkacy?"
+        }
+      ]
+    },
+    {
+      "id": "78dfc804-9ee3-49b1-b523-2e2ad6538a24",
+      "kind": "single",
+      "position": 11,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "33d6407c-2cf7-4387-a813-2a4296e14ea0",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "e9081d08-b24d-4d57-b8e3-b7f81af4abff",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Formizm"
+            }
+          ]
+        },
+        {
+          "id": "a6afe53d-1bf7-4a70-8825-2b580d08398b",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. Młoda Polska"
+            }
+          ]
+        },
+        {
+          "id": "fd168669-7dbe-48ca-b67b-5ebbd07feab1",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Koloryzm"
+            }
+          ]
+        },
+        {
+          "id": "106d9e9d-c8c3-46ab-9872-050810313d5a",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Koloryzm"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Z jakim nurtem artystycznym związany był Witkacy w latach 1917–1922?"
+        }
+      ]
+    },
+    {
+      "id": "2bedd2ba-0c2d-4230-94c4-5b7f36e9522f",
+      "kind": "single",
+      "position": 12,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "14ad8df9-491d-450b-b09f-47401c8dc7c8",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Służą wiernemu odtworzeniu codzienności"
+            }
+          ]
+        },
+        {
+          "id": "fd57a903-1e60-4033-9170-70a85de62493",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "e9081d08-b24d-4d57-b8e3-b7f81af4abff",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. Podważają realizm i pomagają budować autonomiczną konstrukcję artystyczną"
+            }
+          ]
+        },
+        {
+          "id": "7d710807-6df0-44d6-a351-d865d2462496",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Są wyłącznie ozdobnikiem komicznym"
+            }
+          ]
+        },
+        {
+          "id": "45458520-3e53-4806-a931-6fbe0a4b6cd1",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. Mają usuwać wszelką wieloznaczność"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Jaką funkcję pełnią deformacja i groteska w dramatach Witkacego?"
+        }
+      ]
+    },
+    {
+      "id": "19a75652-b19a-400b-97bb-d12dd509d359",
+      "kind": "single",
+      "position": 13,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "68bbc3c3-dd3b-490d-b8f6-285a8c057ba5",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. 1925"
+            }
+          ]
+        },
+        {
+          "id": "645e25d0-c7b4-4ed3-b794-5780d843b99b",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. 1934"
+            }
+          ]
+        },
+        {
+          "id": "55075419-7821-4694-b7c6-322ec4f619ea",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "e9081d08-b24d-4d57-b8e3-b7f81af4abff",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. 1939"
+            }
+          ]
+        },
+        {
+          "id": "1e5cd3cd-140c-47bd-98cf-a5fb9ea8eafb",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. 1945"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "W którym roku zmarł Witkacy?"
+        }
+      ]
+    },
+    {
+      "id": "4822ce8c-39ff-466e-b537-757296e2d726",
+      "kind": "single",
+      "position": 14,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "d02b84b2-123e-4ebd-af82-8a10ee54d47d",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Zginął w czasie walk o Warszawę"
+            }
+          ]
+        },
+        {
+          "id": "059b1906-763d-426d-91c2-8d8891933741",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "e9081d08-b24d-4d57-b8e3-b7f81af4abff",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. Popełnił samobójstwo po wkroczeniu Armii Czerwonej do Polski"
+            }
+          ]
+        },
+        {
+          "id": "e59304d4-0ed6-409a-8360-519b38de3559",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Zmarł na emigracji w Paryżu"
+            }
+          ]
+        },
+        {
+          "id": "554e4d97-4368-4012-9cb6-b495c596abf1",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+              "weight": 2
+            }
+          ],
+          "config": [
+            {
+              "key": "weight",
+              "value": 2
+            }
+          ],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. Nie ustalono"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "W jakich okolicznościach zmarł Witkacy?"
+        }
+      ]
+    }
+  ],
+  "axes": [
+    {
+      "id": "cd10317d-7c13-4028-b8f8-c5cb34b9047a",
+      "kind": "regular",
+      "position": 0,
+      "categoryId": null,
+      "sides": {
+        "start": ["e9081d08-b24d-4d57-b8e3-b7f81af4abff"],
+        "end": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
+      },
+      "config": [],
+      "copies": [
+        {
+          "key": "name",
+          "lang": "pl",
+          "value": "Poprawne - Niepoprawne"
+        }
+      ]
+    }
+  ],
+  "resultModules": [
+    {
+      "id": "be9c5cac-2e80-48b7-90ba-0a4dba226c99",
+      "type": "double_axis",
+      "position": 0,
+      "column": "start",
+      "orientationIds": [],
+      "axisIds": ["cd10317d-7c13-4028-b8f8-c5cb34b9047a"],
+      "values": []
+    }
+  ]
+}

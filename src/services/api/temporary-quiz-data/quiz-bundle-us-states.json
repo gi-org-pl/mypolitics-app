@@ -1,0 +1,855 @@
+{
+  "project": {
+    "name": {
+      "pl": "Jak dobrze znasz 50 stanów USA?"
+    },
+    "defaultLanguage": "pl",
+    "supportedLanguages": ["pl"]
+  },
+  "survey": {
+    "title": {
+      "pl": "Jak dobrze znasz 50 stanów USA?"
+    },
+    "description": {
+      "pl": "🇺🇸 **20 pytań o 50 stanach Ameryki!** Sprawdź swoją wiedzę z geografii, historii, miast, gospodarki i ciekawostek. Pytania mają różny poziom trudności. Za łatwe otrzymasz 1 punkt, za średnie 2 punkty, a za trudne 3 punkty. Maksymalnie możesz zdobyć 37 punktów. Wynik procentowy jest interpretowany orientacyjnie: 0–39% – Turysta, 40–59% – Odkrywca, 60–79% – Znawca USA, 80–100% – Ekspert Stanów."
+    },
+    "type": "COMMUNITY",
+    "isPublic": false,
+    "logoUrl": null,
+    "imageUrl": null,
+    "averageFinishTime": 3,
+    "categories": [
+      {
+        "id": "72545417-fe3f-43d5-bbe7-aa5eccf8f8bd",
+        "name": {
+          "pl": "{\"name\":\"Geografia i położenie\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "fb967636-b516-4d71-a2fd-32f246acacff",
+        "name": {
+          "pl": "{\"name\":\"Historia USA\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "7489e39d-6e88-4465-97a1-b57673a24625",
+        "name": {
+          "pl": "{\"name\":\"Miasta i gospodarka\"}"
+        },
+        "weight": 1
+      },
+      {
+        "id": "85ad51e2-e4cb-44c0-a989-4ef197db74de",
+        "name": {
+          "pl": "{\"name\":\"Symbole i ciekawostki\"}"
+        },
+        "weight": 1
+      }
+    ],
+    "orientations": [
+      {
+        "id": "c3e620a3-1867-4bc8-8706-d8209d1700ff",
+        "type": "IDEOLOGY",
+        "generalName": {
+          "pl": "{\"name\":\"Wiedza o 50 stanach USA\",\"kind\":\"value\"}"
+        },
+        "description": {
+          "pl": "{\"short\":\"Twój wynik pokazuje poziom znajomości geografii, historii, miast i ciekawostek dotyczących Stanów Zjednoczonych. Interpretacja: 0–39% – Turysta, 40–59% – Odkrywca, 60–79% – Znawca USA, 80–100% – Ekspert Stanów.\"}"
+        },
+        "color": "#3276B1",
+        "logoUrl": null,
+        "avatar": "1;1;1:1f1fa-1f1f8",
+        "explanation": null,
+        "linkedOrientations": []
+      }
+    ],
+    "questions": [
+      {
+        "id": "3cedd7ec-0497-4436-8a92-324971000000",
+        "categoryId": "72545417-fe3f-43d5-bbe7-aa5eccf8f8bd",
+        "text": {
+          "pl": "(1 pkt) Które miasto jest stolicą Kalifornii?"
+        },
+        "explanation": {
+          "pl": "Sacramento jest stolicą Kalifornii, choć największym miastem stanu jest Los Angeles. Źródło: California State Government, https://www.ca.gov/"
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Los Angeles"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Sacramento"
+            },
+            "weight": 1,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "San Francisco"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "San Diego"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "2f4501bd-a567-449f-85a5-ddd8f2000000",
+        "categoryId": "72545417-fe3f-43d5-bbe7-aa5eccf8f8bd",
+        "text": {
+          "pl": "(1 pkt) Alaska jest największym stanem USA pod względem powierzchni. Prawda czy fałsz?"
+        },
+        "explanation": {
+          "pl": "To prawda. Alaska jest największym stanem USA i ma powierzchnię około 586 400 mil kwadratowych. Źródło: USGS, https://pubs.usgs.gov/ha/ha730/ch_n/N-AKtext1.html"
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Prawda"
+            },
+            "weight": 1,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "Fałsz"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "881b729e-7f7e-4418-80b2-2a686a000000",
+        "categoryId": "72545417-fe3f-43d5-bbe7-aa5eccf8f8bd",
+        "text": {
+          "pl": "(2 pkt) Który zestaw zawiera wszystkie stany spośród poniższych, które graniczą z Kanadą?"
+        },
+        "explanation": {
+          "pl": "Maine, Vermont i Montana należą do 13 stanów USA graniczących z Kanadą. Źródło: Smithsonian National Museum of American History, https://americanhistory.si.edu/citizenship/learn/geography/92/learn"
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Maine, Vermont i Montana"
+            },
+            "weight": 2,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "Maine, Vermont i Colorado"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Vermont, Montana i Colorado"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Maine, Colorado i Nowy Jork"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "7e580e45-dabb-4482-8a92-491d54000000",
+        "categoryId": "fb967636-b516-4d71-a2fd-32f246acacff",
+        "text": {
+          "pl": "(3 pkt) Który stan jako pierwszy dołączył do USA po pierwotnych trzynastu stanach?"
+        },
+        "explanation": {
+          "pl": "Vermont został przyjęty do Unii 4 marca 1791 roku jako czternasty stan. Źródło: U.S. Government Publishing Office, States Admitted into the Union, https://www.govinfo.gov/content/pkg/SMAN-117/pdf/SMAN-117-pg751.pdf"
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Kentucky"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Tennessee"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Vermont"
+            },
+            "weight": 3,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "Ohio"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "638970ff-c813-44a3-8394-4bd936000000",
+        "categoryId": "7489e39d-6e88-4465-97a1-b57673a24625",
+        "text": {
+          "pl": "(1 pkt) Który stan ma stolicę w Des Moines i należy do czołowych producentów kukurydzy w USA?"
+        },
+        "explanation": {
+          "pl": "Iowa ma stolicę w Des Moines i od lat należy do liderów produkcji kukurydzy w USA. Źródło: USGS, Iowa and Landsat, https://pubs.usgs.gov/publication/fs20223061/full"
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Iowa"
+            },
+            "weight": 1,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "Illinois"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Nebraska"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Kansas"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "7dcd4840-d40f-44e2-8c97-3c59b2000000",
+        "categoryId": "72545417-fe3f-43d5-bbe7-aa5eccf8f8bd",
+        "text": {
+          "pl": "(2 pkt) Jak nazywa się stolica Dakoty Południowej?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Bismarck"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Pierre"
+            },
+            "weight": 2,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "Helena"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Cheyenne"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "93612952-e089-44ed-8cb5-e79d4d000000",
+        "categoryId": "fb967636-b516-4d71-a2fd-32f246acacff",
+        "text": {
+          "pl": "(3 pkt) Który stan jako pierwszy ratyfikował Konstytucję Stanów Zjednoczonych?"
+        },
+        "explanation": {
+          "pl": "Delaware ratyfikowało Konstytucję 7 grudnia 1787 roku jako pierwszy stan. Źródło: U.S. Senate, https://www.senate.gov/states/DE/intro.htm"
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Pensylwania"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Wirginia"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Delaware"
+            },
+            "weight": 3,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "New Jersey"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "4b36356c-8882-443e-87bf-ac3ee1000000",
+        "categoryId": "72545417-fe3f-43d5-bbe7-aa5eccf8f8bd",
+        "text": {
+          "pl": "(1 pkt) Floryda graniczy zarówno z Oceanem Atlantyckim, jak i Zatoką Meksykańską. Prawda czy fałsz?"
+        },
+        "explanation": {
+          "pl": "To prawda. Półwysep Floryda ma wybrzeże atlantyckie na wschodzie i wybrzeże Zatoki Meksykańskiej na zachodzie."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Prawda"
+            },
+            "weight": 1,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "Fałsz"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "221d207b-ff82-4444-879c-93d21b000000",
+        "categoryId": "72545417-fe3f-43d5-bbe7-aa5eccf8f8bd",
+        "text": {
+          "pl": "(2 pkt) Który zestaw zawiera wszystkie wymienione stany należące do regionu Nowej Anglii (New England)?"
+        },
+        "explanation": {
+          "pl": "Nowa Anglia obejmuje Maine, New Hampshire, Vermont, Massachusetts, Connecticut i Rhode Island. Źródło: NOAA, https://geodesy.noaa.gov/library/pdfs/NOAA_PP_NOS_0002.pdf"
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Maine, Vermont i New Hampshire"
+            },
+            "weight": 2,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "Maine, Vermont i Nowy Jork"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Vermont, New Hampshire i Nowy Jork"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Maine, New Hampshire i Massachusetts"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "1578b97b-886b-4426-8db8-e82b66000000",
+        "categoryId": "fb967636-b516-4d71-a2fd-32f246acacff",
+        "text": {
+          "pl": "(2 pkt) Który stan powstał w 1820 roku po oddzieleniu się od Massachusetts?"
+        },
+        "explanation": {
+          "pl": "Maine zostało 23. stanem USA 15 marca 1820 roku. Wcześniej było dystryktem należącym do Massachusetts. Źródło: Maine Legislature, https://www.legislature.maine.gov/house/HouseActivities/FAQs"
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Vermont"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Maine"
+            },
+            "weight": 2,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "Kentucky"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Wirginia Zachodnia"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "e781e6bb-2259-4422-8a9d-2ecc0e000000",
+        "categoryId": "85ad51e2-e4cb-44c0-a989-4ef197db74de",
+        "text": {
+          "pl": "(2 pkt) Który stan ma przydomek „The Lone Star State”?"
+        },
+        "explanation": {
+          "pl": "Texas jest znany jako The Lone Star State. Przydomek nawiązuje do jednej gwiazdy na fladze Teksasu."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Arizona"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Texas"
+            },
+            "weight": 2,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "Oklahoma"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Nowy Meksyk"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "c43fa647-9605-444b-8682-9b33f4000000",
+        "categoryId": "72545417-fe3f-43d5-bbe7-aa5eccf8f8bd",
+        "text": {
+          "pl": "(3 pkt) Hawaje są jedynym stanem USA, którego całe terytorium lądowe znajduje się na wyspach. Prawda czy fałsz?"
+        },
+        "explanation": {
+          "pl": "To prawda. Hawaje są archipelagiem i jedynym stanem, którego cała powierzchnia lądowa znajduje się w obrębie wysp. Źródło: Hawaii Ocean Resources Management Plan, https://dlnr.hawaii.gov/ahamoku/files/2022/04/Hawaii-Ocean-Resources-Management-Plan-Office-of-State-Planning-July-2013.pdf"
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Prawda"
+            },
+            "weight": 3,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "Fałsz"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "679d54d2-2834-4447-8fa2-8a6340000000",
+        "categoryId": "72545417-fe3f-43d5-bbe7-aa5eccf8f8bd",
+        "text": {
+          "pl": "(2 pkt) Który zestaw zawiera wszystkie wymienione stany, które nie mają dostępu do oceanu?"
+        },
+        "explanation": {
+          "pl": "Wyoming, Utah i Arizona są stanami śródlądowymi. Oregon ma dostęp do Oceanu Spokojnego."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Wyoming, Utah i Arizona"
+            },
+            "weight": 2,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "Wyoming, Utah i Oregon"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Utah, Arizona i Oregon"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Wyoming, Arizona i Oregon"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "c3a2d425-a1d1-448c-8eab-b9eec7000000",
+        "categoryId": "72545417-fe3f-43d5-bbe7-aa5eccf8f8bd",
+        "text": {
+          "pl": "(3 pkt) W którym stanie znajduje się Mount Rushmore?"
+        },
+        "explanation": {
+          "pl": "Mount Rushmore znajduje się w Black Hills w Dakocie Południowej. Źródło: National Park Service, https://www.nps.gov/articles/000/mount-rushmore-national-memorial-501080.htm"
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Montana"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Dakota Północna"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Dakota Południowa"
+            },
+            "weight": 3,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "Idaho"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "e072adb0-7176-44a2-8695-50c891000000",
+        "categoryId": "7489e39d-6e88-4465-97a1-b57673a24625",
+        "text": {
+          "pl": "(1 pkt) Jaka jest stolica stanu Iowa?"
+        },
+        "explanation": null,
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Omaha"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Des Moines"
+            },
+            "weight": 1,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "Lincoln"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Topeka"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "76d88e81-009b-4439-85bd-605c02000000",
+        "categoryId": "7489e39d-6e88-4465-97a1-b57673a24625",
+        "text": {
+          "pl": "(2 pkt) Według szacunków U.S. Census Bureau na 1 lipca 2025 roku, który stan miał największą populację?"
+        },
+        "explanation": {
+          "pl": "Kalifornia zajęła pierwsze miejsce wśród stanów pod względem liczby ludności. Według szacunków na 1 lipca 2025 roku liczyła około 39,36 miliona mieszkańców. Źródło: U.S. Census Bureau, https://www.census.gov/newsroom/press-releases/2026/population-growth-slows.html"
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Teksas"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Floryda"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Kalifornia"
+            },
+            "weight": 2,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "Nowy Jork"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "dd966cf8-dd6e-44c8-8b91-7d5b05000000",
+        "categoryId": "fb967636-b516-4d71-a2fd-32f246acacff",
+        "text": {
+          "pl": "(3 pkt) Nazwa stanu Missouri pochodzi od nazwy rzeki Missouri, której nazwa wywodzi się od nazwy plemienia rdzennych Amerykanów. Prawda czy fałsz?"
+        },
+        "explanation": {
+          "pl": "To prawda. Nazwa Missouri wywodzi się od nazwy plemienia Missouria, a następnie została użyta dla rzeki i stanu. Źródło: Missouri Department of Natural Resources, https://dnr.mo.gov/sites/dnr/files/vfc/2020/08/main/mo-resources-magazine-fall-2015.pdf"
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Prawda"
+            },
+            "weight": 3,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "Fałsz"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "8e6c8286-3176-44eb-8f84-65f701000000",
+        "categoryId": "72545417-fe3f-43d5-bbe7-aa5eccf8f8bd",
+        "text": {
+          "pl": "(2 pkt) Który zestaw zawiera dokładnie cztery stany tworzące region Four Corners?"
+        },
+        "explanation": {
+          "pl": "Four Corners to miejsce spotkania granic Arizony, Kolorado, Nowego Meksyku i Utah. Źródło: U.S. Geological Survey, https://www.usgs.gov/geology-and-ecology-of-national-parks/four-corners-region"
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Utah, Kolorado, Arizona i Nowy Meksyk"
+            },
+            "weight": 2,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "Utah, Kolorado, Arizona i Nevada"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Utah, Kolorado, Nowy Meksyk i Nevada"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Arizona, Kolorado, Nowy Meksyk i Nevada"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "0d5d74d7-2b72-4446-8cac-6b8180000000",
+        "categoryId": "fb967636-b516-4d71-a2fd-32f246acacff",
+        "text": {
+          "pl": "(3 pkt) Który stan jako ostatni ogłosił secesję od Unii podczas wojny secesyjnej?"
+        },
+        "explanation": {
+          "pl": "Tennessee ogłosiło secesję 8 czerwca 1861 roku jako ostatni stan, który wystąpił z Unii. Źródło: U.S. Senate, Civil War Chronology, https://www.senate.gov/history/CivilWar_chronology.htm"
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Tennessee"
+            },
+            "weight": 3,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "Arkansas"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Wirginia"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Karolina Północna"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      },
+      {
+        "id": "ce3180c9-fb8c-4428-8a9b-52e73f000000",
+        "categoryId": "72545417-fe3f-43d5-bbe7-aa5eccf8f8bd",
+        "text": {
+          "pl": "(1 pkt) Jaka jest stolica stanu Nowy Jork?"
+        },
+        "explanation": {
+          "pl": "Albany jest stolicą stanu Nowy Jork, podczas gdy Nowy Jork jest jego największym miastem."
+        },
+        "answerType": "ONE_OF_MANY",
+        "possibleAnswers": [
+          {
+            "text": {
+              "pl": "Nowy Jork"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Albany"
+            },
+            "weight": 1,
+            "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
+          },
+          {
+            "text": {
+              "pl": "Buffalo"
+            },
+            "weight": 1,
+            "orientationIds": []
+          },
+          {
+            "text": {
+              "pl": "Rochester"
+            },
+            "weight": 1,
+            "orientationIds": []
+          }
+        ]
+      }
+    ],
+    "supportedLanguages": ["pl"],
+    "defaultLanguage": "pl"
+  },
+  "axes": [],
+  "resultSections": [
+    {
+      "type": "header",
+      "position": 0,
+      "column": "start",
+      "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"],
+      "axisIds": [],
+      "config": [],
+      "copies": []
+    },
+    {
+      "type": "single_axis",
+      "position": 1,
+      "column": "start",
+      "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"],
+      "axisIds": [],
+      "config": [],
+      "copies": []
+    }
+  ],
+  "tags": ["world"]
+}

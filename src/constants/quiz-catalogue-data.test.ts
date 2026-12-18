@@ -6,7 +6,10 @@ import { describe, expect, it } from "vitest";
 import { DEFAULT_API_URL } from "@/constants/api";
 import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
 import { getTemporaryQuizSurvey } from "@/services/api/client/getTemporaryQuizSurvey";
-import { TEMPORARY_MOCKED_QUIZZES } from "@/services/api/temporary-quiz-data/mocked-quizzes";
+import {
+  TEMPORARY_DRAFT_QUIZZES,
+  TEMPORARY_MOCKED_QUIZZES,
+} from "@/services/api/temporary-quiz-data/mocked-quizzes";
 import { readSurvey } from "@/services/api/utils/survey/readSurvey";
 import type { OrientationType } from "@/types/orientation";
 import type { QuizCatalogueData } from "@/types/quiz-catalogue";
@@ -36,7 +39,11 @@ const ORIENTATION_TYPES: Partial<Record<string, OrientationType>> = {
   "orientacja-seksualna": "party",
 };
 
+// A quiz of the old site was published there; a quiz made as a draft
+// (`TEMPORARY_DRAFT_QUIZZES`) is not published yet, so it has no date.
 const readPublishedAt = (slug: string): string | undefined => {
+  if (TEMPORARY_DRAFT_QUIZZES.includes(slug)) return undefined;
+
   const legacy = JSON.parse(
     readFileSync(resolve(DATA_FOLDER, `legacy-${slug}.json`), "utf8"),
   ) as { quiz?: { createdAt?: string } };

@@ -11,8 +11,9 @@ import { getResultLinkUrl } from "@/utils/survey/email-capture/getResultLinkUrl"
 
 import { QUIZ_PROJECT_IDS as API_QUIZ_PROJECT_IDS } from "./quiz";
 
-// The quizzes of the old site that are not in the API yet and are answered
-// by the mock in a build with VITE_QUIZ_MOCKS=true, from their slug to the
+// The quizzes that are not in the API yet - those of the old site and those
+// of the educational section, made as drafts - and are answered by the mock
+// in a build with VITE_QUIZ_MOCKS=true, from their slug to the
 // identifier of the project the mock makes for them (their data is
 // `TEMPORARY_MOCKED_QUIZZES` in `src/services/api/temporary-quiz-data/`).
 export const MOCKED_QUIZ_PROJECT_IDS: Record<string, string> = {
@@ -28,6 +29,15 @@ export const MOCKED_QUIZ_PROJECT_IDS: Record<string, string> = {
   "test-meskosci": "60683ab9-9e9c-4380-8006-f2db00000001",
   filozoficzny: "606cc9a7-9e9c-4380-8006-36dd8e000001",
   "orientacja-seksualna": "604f4ee0-4cb5-45b0-8006-aa9a8b000001",
+  europe: "2c095092-26c4-447c-8bbb-ea7ae1000001",
+  "local-government": "80b856df-bff4-4463-8fbe-446a4f000001",
+  history: "36aaa85d-e49e-4419-8d82-e0addd000001",
+  "civil-defence-in-a-crisis": "f739ac89-f712-4402-86bd-bf1a5b000001",
+  "witkacy-uncovered": "ed4ddcf3-6e36-4480-8da2-c2163e000001",
+  "small-gesture-big-change": "122193db-9d69-44bf-8bbe-515c76000001",
+  "world-leaders": "4e2da3cc-a232-44b7-8c85-078b88000001",
+  "do-you-know-poland": "7be016d3-dff8-447d-8a89-9da7c0000001",
+  "us-states": "69c0871a-f458-4476-89b4-10d2e9000001",
 };
 
 // Every quiz the app can open, from its slug to the identifier of its

@@ -1,0 +1,2448 @@
+{
+  "schemaVersion": 1,
+  "id": "7be016d3-dff8-47da-899d-a7c0a16d40c0",
+  "revision": 5,
+  "status": "in_review",
+  "source": {
+    "kind": "file",
+    "ref": "",
+    "importedAt": "2026-12-15T20:46:01.809Z"
+  },
+  "languages": {
+    "default": "pl",
+    "supported": ["pl"]
+  },
+  "config": [],
+  "copies": [
+    {
+      "key": "title",
+      "lang": "pl",
+      "value": "Czy naprawdę znasz Polskę?"
+    },
+    {
+      "key": "description",
+      "lang": "pl",
+      "value": "🇵🇱 30 wymagających pytań o Polsce. Historia, geografia, polityka, kultura, nauka i mało znane ciekawostki. Sprawdź, czy naprawdę dobrze znasz swój kraj! Każde pytanie ma cztery odpowiedzi, ale tylko jedna jest poprawna. Na końcu poznasz swój wynik procentowy. Powodzenia!"
+    }
+  ],
+  "assets": [],
+  "orientations": [
+    {
+      "id": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+      "kind": "other",
+      "position": 0,
+      "linkedOrientationIds": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#D52B3F"
+        },
+        {
+          "key": "avatar.emoji",
+          "value": "🇵🇱"
+        }
+      ],
+      "copies": [
+        {
+          "key": "name",
+          "lang": "pl",
+          "value": "Wiedza o Polsce"
+        },
+        {
+          "key": "description",
+          "lang": "pl",
+          "value": "Twój wynik pokazuje, jaki procent wszystkich pytań o Polsce rozwiązałeś poprawnie. Im wyższy wynik, tym większa wiedza o historii, geografii, polityce, kulturze i współczesności Polski."
+        }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "a01172aa-7ef1-4d9d-8da2-b873452ac6e0",
+      "position": 0,
+      "config": [
+        {
+          "key": "importance",
+          "value": 1
+        }
+      ],
+      "copies": [
+        {
+          "key": "name",
+          "lang": "pl",
+          "value": "Historia Polski"
+        }
+      ]
+    },
+    {
+      "id": "f96a398a-0838-4fb1-a9c7-4a54574c6724",
+      "position": 1,
+      "config": [
+        {
+          "key": "importance",
+          "value": 1
+        }
+      ],
+      "copies": [
+        {
+          "key": "name",
+          "lang": "pl",
+          "value": "Geografia Polski"
+        }
+      ]
+    },
+    {
+      "id": "b920c0b2-5ff4-4366-ae18-73f4c21c2af4",
+      "position": 2,
+      "config": [
+        {
+          "key": "importance",
+          "value": 1
+        }
+      ],
+      "copies": [
+        {
+          "key": "name",
+          "lang": "pl",
+          "value": "Ustrój i polityka"
+        }
+      ]
+    },
+    {
+      "id": "8fc0f139-b799-474f-a0c3-25fa268cd930",
+      "position": 3,
+      "config": [
+        {
+          "key": "importance",
+          "value": 1
+        }
+      ],
+      "copies": [
+        {
+          "key": "name",
+          "lang": "pl",
+          "value": "Kultura i nauka"
+        }
+      ]
+    },
+    {
+      "id": "ef009463-1b8f-49cb-86e0-4ba4b5f3634e",
+      "position": 4,
+      "config": [
+        {
+          "key": "importance",
+          "value": 1
+        }
+      ],
+      "copies": [
+        {
+          "key": "name",
+          "lang": "pl",
+          "value": "Ciekawostki i rekordy"
+        }
+      ]
+    },
+    {
+      "id": "ae5e1a3f-a21d-4ebe-b82f-dbee98bb2b9d",
+      "position": 5,
+      "config": [
+        {
+          "key": "importance",
+          "value": 1
+        }
+      ],
+      "copies": [
+        {
+          "key": "name",
+          "lang": "pl",
+          "value": "Polska współczesna"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "9a3e91f0-c7a4-4ee7-82f6-538711aa4696",
+      "kind": "single",
+      "position": 0,
+      "categoryId": "a01172aa-7ef1-4d9d-8da2-b873452ac6e0",
+      "answers": [
+        {
+          "id": "29d72074-c022-4620-8fb5-0ade33dbefc6",
+          "position": 0,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Zygmunt I Stary"
+            }
+          ]
+        },
+        {
+          "id": "b2a53363-af1e-4cf3-9228-76b8c3a5c6ce",
+          "position": 1,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Zygmunt II August"
+            }
+          ]
+        },
+        {
+          "id": "0e5575ad-fba2-4b1f-9cc5-d317ca8a0763",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Zygmunt III Waza"
+            }
+          ]
+        },
+        {
+          "id": "092d0af5-9eff-48f8-9ccb-e761e1298bf3",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Władysław IV Waza"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Który polski władca przeniósł dwór królewski z Krakowa do Warszawy?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Był przedstawicielem dynastii Wazów. Przeniesienie dworu królewskiego do Warszawy nastąpiło pod koniec XVI wieku. Źródło: Senat RP, https://senat.edu.pl/historia-senatu-rp/kalendarium/"
+        }
+      ]
+    },
+    {
+      "id": "7323938d-463e-4704-a7f9-6c6660747357",
+      "kind": "single",
+      "position": 1,
+      "categoryId": "a01172aa-7ef1-4d9d-8da2-b873452ac6e0",
+      "answers": [
+        {
+          "id": "b786c305-0290-4faa-ae25-e6e4a86a7e4a",
+          "position": 0,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "1505"
+            }
+          ]
+        },
+        {
+          "id": "c41a9769-efff-4ce2-9f73-e91930fc5da5",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "1569"
+            }
+          ]
+        },
+        {
+          "id": "163074c8-a63c-46cb-8088-a5c868e158b4",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "1573"
+            }
+          ]
+        },
+        {
+          "id": "861c1aad-90e9-448d-9faf-01d8dd0cb2d6",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "1596"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "W którym roku zawarto unię lubelską, tworzącą Rzeczpospolitą Obojga Narodów?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Unia realna między Koroną Królestwa Polskiego a Wielkim Księstwem Litewskim została zawarta w 1569 roku. Źródło: Senat RP, https://senat.edu.pl/historia-senatu-rp/kalendarium/"
+        }
+      ]
+    },
+    {
+      "id": "e4e87435-e099-4478-a758-428ebd340832",
+      "kind": "single",
+      "position": 2,
+      "categoryId": "a01172aa-7ef1-4d9d-8da2-b873452ac6e0",
+      "answers": [
+        {
+          "id": "82ae94af-4e84-489e-a97b-c4d9d6ea94d4",
+          "position": 0,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Zygmunt I Stary"
+            }
+          ]
+        },
+        {
+          "id": "f10fd62c-6cf0-4a82-b5f0-9e8b501236e3",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Zygmunt II August"
+            }
+          ]
+        },
+        {
+          "id": "9b109cfa-fc24-4438-bd20-574396bfd5e6",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Stefan Batory"
+            }
+          ]
+        },
+        {
+          "id": "128ba376-10d8-434b-8c88-d981f9ffc327",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Władysław Jagiełło"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Który król Polski był ostatnim przedstawicielem dynastii Jagiellonów na tronie?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Zygmunt II August był ostatnim Jagiellonem na polskim tronie. Zmarł w 1572 roku, nie pozostawiając następcy."
+        }
+      ]
+    },
+    {
+      "id": "0cd0d941-8782-4a6a-a137-0f4ab3582ec7",
+      "kind": "single",
+      "position": 3,
+      "categoryId": "a01172aa-7ef1-4d9d-8da2-b873452ac6e0",
+      "answers": [
+        {
+          "id": "dfb524cc-9419-4ef2-918f-d0f17d085d24",
+          "position": 0,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Statut Łaskiego"
+            }
+          ]
+        },
+        {
+          "id": "84d8f4c1-415d-43f2-97ea-f8cc5d4eeb14",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Konstytucja Nihil novi"
+            }
+          ]
+        },
+        {
+          "id": "20083802-d0b1-4435-81ef-512ac0e10eb0",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Artykuły henrykowskie"
+            }
+          ]
+        },
+        {
+          "id": "aea8f7b5-4ed5-471c-a224-648523140167",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Przywilej koszycki"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Który dokument z 1505 roku ustanowił zasadę, że nowe prawa nie mogą być uchwalane bez zgody sejmu?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Konstytucja Nihil novi została uchwalona w Radomiu w 1505 roku i ograniczyła możliwość samodzielnego stanowienia prawa przez króla. Źródło: Zintegrowana Platforma Edukacyjna, https://zpe.gov.pl/watek/LP9SFS32XB/0/a/filary-ustroju-rzeczypospolitej-obojga-narodow-nihil-novi/DAE4P3UG3"
+        }
+      ]
+    },
+    {
+      "id": "d9de5913-a67a-4715-aed5-f7579a996b2b",
+      "kind": "single",
+      "position": 4,
+      "categoryId": "a01172aa-7ef1-4d9d-8da2-b873452ac6e0",
+      "answers": [
+        {
+          "id": "8abd0588-3e4e-40d1-b773-7de02140310c",
+          "position": 0,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Stanisław Żółkiewski"
+            }
+          ]
+        },
+        {
+          "id": "f876f3dc-f02e-48d2-b87d-6b0ff1433ffa",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Jan Karol Chodkiewicz"
+            }
+          ]
+        },
+        {
+          "id": "f165151a-02cf-406e-93e2-ed2b4da795ff",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Stefan Czarniecki"
+            }
+          ]
+        },
+        {
+          "id": "1c24be61-552f-4ec2-8ec5-f74bd64879c7",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Stanisław Koniecpolski"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Który polski dowódca dowodził wojskami Rzeczypospolitej w bitwie pod Kircholmem w 1605 roku?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Jan Karol Chodkiewicz dowodził wojskami Rzeczypospolitej podczas zwycięskiej bitwy pod Kircholmem w 1605 roku."
+        }
+      ]
+    },
+    {
+      "id": "35b3fe8d-3100-4512-a2a7-565910c0234c",
+      "kind": "single",
+      "position": 5,
+      "categoryId": "f96a398a-0838-4fb1-a9c7-4a54574c6724",
+      "answers": [
+        {
+          "id": "672cf283-c7a6-4b18-89e1-4d102cf48f2a",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Hańcza"
+            }
+          ]
+        },
+        {
+          "id": "f0bdafff-4bdf-4c56-8643-494cc3284790",
+          "position": 1,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Drawsko"
+            }
+          ]
+        },
+        {
+          "id": "7cb7ba09-b2f1-4f73-92a0-e5c42aed124a",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Wigry"
+            }
+          ]
+        },
+        {
+          "id": "96cb26ab-0b3d-4501-bf52-6f5903f35fd7",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Miedwie"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Które jezioro jest najgłębszym jeziorem w Polsce?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Jezioro Hańcza osiąga maksymalną głębokość około 108,5 metra i jest najgłębszym jeziorem w Polsce."
+        }
+      ]
+    },
+    {
+      "id": "0df2362a-ebd3-44eb-8f41-c2e7b46a3059",
+      "kind": "single",
+      "position": 6,
+      "categoryId": "f96a398a-0838-4fb1-a9c7-4a54574c6724",
+      "answers": [
+        {
+          "id": "12fd8eb6-b7af-4c26-b0d8-be1d0c9f70ae",
+          "position": 0,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "San"
+            }
+          ]
+        },
+        {
+          "id": "21d8239d-0fe9-4788-802e-384a1af1aacd",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Narew"
+            }
+          ]
+        },
+        {
+          "id": "10cb49d2-16a3-4a0e-abbe-2efb3b091eaf",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Bug"
+            }
+          ]
+        },
+        {
+          "id": "92b8555d-50bf-4a78-91cf-c7f6df865957",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Pilica"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Która rzeka jest najdłuższym bezpośrednim dopływem Wisły?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Narew jest najdłuższym bezpośrednim dopływem Wisły. Bug uchodzi do Narwi, a nie bezpośrednio do Wisły."
+        }
+      ]
+    },
+    {
+      "id": "eabe397a-63ce-4674-90d6-1f9320d04485",
+      "kind": "single",
+      "position": 7,
+      "categoryId": "f96a398a-0838-4fb1-a9c7-4a54574c6724",
+      "answers": [
+        {
+          "id": "35951f23-5b87-4c12-8b72-d1f96b5e5748",
+          "position": 0,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Świętokrzyskiego i małopolskiego"
+            }
+          ]
+        },
+        {
+          "id": "e24d59fe-5169-4d03-a757-20d2515bd602",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Małopolskiego i śląskiego"
+            }
+          ]
+        },
+        {
+          "id": "7879431a-d7a1-4564-9b95-c4eabebfe022",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Podkarpackiego i lubelskiego"
+            }
+          ]
+        },
+        {
+          "id": "80939232-beef-451c-9556-ddd6f7833ce1",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Lubelskiego i mazowieckiego"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Na terenie których województw znajduje się Pustynia Błędowska?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Pustynia Błędowska leży na pograniczu województwa małopolskiego i śląskiego."
+        }
+      ]
+    },
+    {
+      "id": "fb2a96a6-05f8-4796-be1e-0118faa9c077",
+      "kind": "single",
+      "position": 8,
+      "categoryId": "f96a398a-0838-4fb1-a9c7-4a54574c6724",
+      "answers": [
+        {
+          "id": "fbb3b5f0-0b87-4f17-afb9-7a890ae75b87",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Śnieżka"
+            }
+          ]
+        },
+        {
+          "id": "19230dd5-f8e1-4365-acee-ba70a5d85717",
+          "position": 1,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Śnieżnik"
+            }
+          ]
+        },
+        {
+          "id": "50533605-68a1-4134-b720-d46515b90afd",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Wielka Sowa"
+            }
+          ]
+        },
+        {
+          "id": "5e7a38c1-d808-46c6-9f82-39bb1d3d7f43",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Szrenica"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Który szczyt jest najwyższym punktem polskich Sudetów?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Śnieżka ma wysokość 1603 m n.p.m. i jest najwyższym szczytem Sudetów."
+        }
+      ]
+    },
+    {
+      "id": "379cb9ea-4b89-407a-9560-2156058dd075",
+      "kind": "single",
+      "position": 9,
+      "categoryId": "f96a398a-0838-4fb1-a9c7-4a54574c6724",
+      "answers": [
+        {
+          "id": "8b08f1f1-cff5-4f8a-833e-9a86e1051620",
+          "position": 0,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Toruń"
+            }
+          ]
+        },
+        {
+          "id": "e33a0358-8535-4c36-9a53-438710aed4d7",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Bydgoszcz"
+            }
+          ]
+        },
+        {
+          "id": "f7952f58-67fb-4b8c-9cc9-254681e4021f",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Grudziądz"
+            }
+          ]
+        },
+        {
+          "id": "f22799de-56c5-4ab6-91b0-a1c5f0c35c8c",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Włocławek"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "W którym mieście rzeka Brda uchodzi do Wisły?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Brda uchodzi do Wisły w Bydgoszczy, w rejonie historycznego centrum miasta."
+        }
+      ]
+    },
+    {
+      "id": "54e86e1a-0a1f-4f6a-978e-a8c9aa126184",
+      "kind": "single",
+      "position": 10,
+      "categoryId": "b920c0b2-5ff4-4366-ae18-73f4c21c2af4",
+      "answers": [
+        {
+          "id": "52935b72-9a53-45a6-9906-cc87303bebe5",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "100"
+            }
+          ]
+        },
+        {
+          "id": "287dc1c6-57b0-4a5c-938e-371ebefbd2ce",
+          "position": 1,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "120"
+            }
+          ]
+        },
+        {
+          "id": "034c06ec-d8e5-46f4-b413-fb3141747bc5",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "460"
+            }
+          ]
+        },
+        {
+          "id": "1494b7a0-02c2-4077-b469-57671efab043",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "150"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Ilu senatorów zasiada w Senacie Rzeczypospolitej Polskiej?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Senat RP składa się ze 100 senatorów wybieranych w wyborach powszechnych. Źródło: Konstytucja RP, https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/"
+        }
+      ]
+    },
+    {
+      "id": "4669a050-7f19-40df-babc-3dd1bb6cdf4f",
+      "kind": "single",
+      "position": 11,
+      "categoryId": "b920c0b2-5ff4-4366-ae18-73f4c21c2af4",
+      "answers": [
+        {
+          "id": "6d1a6816-ffdb-4eb1-9a55-89e3a8c9d395",
+          "position": 0,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Sejm i Senat"
+            }
+          ]
+        },
+        {
+          "id": "825fb947-99d8-498f-8a3a-642c9c16c852",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Prezydent RP i Rada Ministrów"
+            }
+          ]
+        },
+        {
+          "id": "52b2dd04-d3d7-41ce-a0f0-3813e005f6e1",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Sądy i Trybunały"
+            }
+          ]
+        },
+        {
+          "id": "029c61b8-fe25-47cf-b5f8-70b0f9eadf04",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Prezydent RP i Sejm"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Kto zgodnie z Konstytucją RP sprawuje władzę wykonawczą?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Artykuł 10 Konstytucji RP wskazuje Prezydenta Rzeczypospolitej Polskiej i Radę Ministrów jako organy sprawujące władzę wykonawczą. Źródło: Konstytucja RP, https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/"
+        }
+      ]
+    },
+    {
+      "id": "465ea615-8035-4038-a8d7-521fd80a82f9",
+      "kind": "single",
+      "position": 12,
+      "categoryId": "b920c0b2-5ff4-4366-ae18-73f4c21c2af4",
+      "answers": [
+        {
+          "id": "e70461e6-f89a-4b15-9261-54d73b432276",
+          "position": 0,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "4 lata"
+            }
+          ]
+        },
+        {
+          "id": "d3680e08-caad-4a14-808e-99efafb2c7d1",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "5 lat"
+            }
+          ]
+        },
+        {
+          "id": "9afe2ca1-c307-498f-a418-c173025feb7b",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "6 lat"
+            }
+          ]
+        },
+        {
+          "id": "f39087bc-9270-4c5b-ac85-20bf930397fb",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "7 lat"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Na jaki okres wybierany jest Prezydent Rzeczypospolitej Polskiej?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Zgodnie z artykułem 127 Konstytucji RP Prezydent jest wybierany na pięcioletnią kadencję. Źródło: Konstytucja RP, https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/"
+        }
+      ]
+    },
+    {
+      "id": "6df73c73-bac9-4758-b276-d7e0ec72f908",
+      "kind": "single",
+      "position": 13,
+      "categoryId": "b920c0b2-5ff4-4366-ae18-73f4c21c2af4",
+      "answers": [
+        {
+          "id": "0bca2ab6-4a7c-47aa-b15f-3b44a4bd0539",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "46"
+            }
+          ]
+        },
+        {
+          "id": "58f971b7-ea28-41f5-8caf-4151ed067925",
+          "position": 1,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "69"
+            }
+          ]
+        },
+        {
+          "id": "f1af42e7-e48d-4c55-9875-c3c9d73974c2",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "115"
+            }
+          ]
+        },
+        {
+          "id": "32cc745e-19cf-43ab-852a-5786a53609ac",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "231"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Ilu posłów musi podpisać wniosek o konstruktywne wotum nieufności wobec Rady Ministrów?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Artykuł 158 Konstytucji RP wymaga podpisów co najmniej 46 posłów. Wniosek musi również wskazywać kandydata na nowego Prezesa Rady Ministrów. Źródło: Konstytucja RP, https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/"
+        }
+      ]
+    },
+    {
+      "id": "bb5db351-5ff9-45ec-89c2-0fcf0b3d3305",
+      "kind": "single",
+      "position": 14,
+      "categoryId": "b920c0b2-5ff4-4366-ae18-73f4c21c2af4",
+      "answers": [
+        {
+          "id": "4cb636b4-5330-4d5d-9e3e-2c2187074bb0",
+          "position": 0,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Najwyższa Izba Kontroli i Rzecznik Praw Obywatelskich"
+            }
+          ]
+        },
+        {
+          "id": "daf901ce-0ef2-40c0-82c3-133653187454",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Prezes Rady Ministrów i wojewodowie, a w sprawach finansowych także regionalne izby obrachunkowe"
+            }
+          ]
+        },
+        {
+          "id": "01db5496-6393-4e01-b3d2-bbfc16dffa70",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Trybunał Konstytucyjny i Sąd Najwyższy"
+            }
+          ]
+        },
+        {
+          "id": "101324db-3fb8-40c8-95e0-50748c331ebe",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Sejm i Senat"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Które organy sprawują nadzór nad działalnością samorządu terytorialnego według kryterium legalności?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Zgodnie z artykułem 171 Konstytucji nadzór sprawują Prezes Rady Ministrów i wojewodowie, a w zakresie spraw finansowych regionalne izby obrachunkowe. Źródło: Konstytucja RP, https://www.senat.gov.pl/o-senacie/wybrane-akty-prawne/konstytucja/"
+        }
+      ]
+    },
+    {
+      "id": "aa4fe330-4c2f-4edb-b3ec-48f23f9d3510",
+      "kind": "single",
+      "position": 15,
+      "categoryId": "8fc0f139-b799-474f-a0c3-25fa268cd930",
+      "answers": [
+        {
+          "id": "14db4948-d817-4da5-b050-71c8dfd680f7",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Władysław Reymont"
+            }
+          ]
+        },
+        {
+          "id": "25db062c-e3a6-4565-b597-144df808c75f",
+          "position": 1,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Henryk Sienkiewicz"
+            }
+          ]
+        },
+        {
+          "id": "04b29971-b811-4443-af07-e4a4c91cfeeb",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Stefan Żeromski"
+            }
+          ]
+        },
+        {
+          "id": "181e5bf7-a477-4dac-8dce-3fe4380ace99",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Bolesław Prus"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Który polski pisarz otrzymał literacką Nagrodę Nobla w 1924 roku?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Władysław Reymont otrzymał literacką Nagrodę Nobla za powieść Chłopi."
+        }
+      ]
+    },
+    {
+      "id": "53870ef1-16a1-41ee-a903-c5f85172eeb1",
+      "kind": "single",
+      "position": 16,
+      "categoryId": "8fc0f139-b799-474f-a0c3-25fa268cd930",
+      "answers": [
+        {
+          "id": "01a029e2-477d-4a03-8284-5a15f81c4f10",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Stefan Banach"
+            }
+          ]
+        },
+        {
+          "id": "4a563ec5-40ad-482f-a14c-db0a8391097e",
+          "position": 1,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Marian Rejewski"
+            }
+          ]
+        },
+        {
+          "id": "5a573d1a-5a7a-4e47-a28e-c2b2494e3d0b",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Hugo Steinhaus"
+            }
+          ]
+        },
+        {
+          "id": "906bdc29-8da6-4936-a925-8cd9ffde9a45",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Kazimierz Kuratowski"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Który polski matematyk był jednym z najważniejszych przedstawicieli lwowskiej szkoły matematycznej?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Stefan Banach był jednym z twórców analizy funkcjonalnej i kluczową postacią lwowskiej szkoły matematycznej."
+        }
+      ]
+    },
+    {
+      "id": "2e2ad35a-0dc2-44a7-94b6-a8c63b888d1e",
+      "kind": "single",
+      "position": 17,
+      "categoryId": "8fc0f139-b799-474f-a0c3-25fa268cd930",
+      "answers": [
+        {
+          "id": "0d7da31c-c29d-4650-8f5b-612c3198783d",
+          "position": 0,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Juliusz Słowacki"
+            }
+          ]
+        },
+        {
+          "id": "6eb4e6a8-313b-4751-8ed7-ba341647c3ca",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Stanisław Wyspiański"
+            }
+          ]
+        },
+        {
+          "id": "4cdac8c3-4ac8-42e3-b501-d45c240e7ac4",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Cyprian Kamil Norwid"
+            }
+          ]
+        },
+        {
+          "id": "b041aee6-3d60-4419-a61d-065482b392e5",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Gabriela Zapolska"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Kto jest autorem dramatu Wesele?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Wesele to dramat Stanisława Wyspiańskiego, którego premiera odbyła się w 1901 roku w Krakowie."
+        }
+      ]
+    },
+    {
+      "id": "953bad52-5fd5-4598-9e89-6d59b6f2b037",
+      "kind": "single",
+      "position": 18,
+      "categoryId": "8fc0f139-b799-474f-a0c3-25fa268cd930",
+      "answers": [
+        {
+          "id": "fdbadc7d-3d47-4c7b-919d-da5e207d3f0c",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Marian Rejewski"
+            }
+          ]
+        },
+        {
+          "id": "e6203015-ff9a-45a0-8146-8bdb53795f03",
+          "position": 1,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Stefan Banach"
+            }
+          ]
+        },
+        {
+          "id": "82b526df-eac9-4d2f-bf1d-51e1dd9728fb",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Jan Czochralski"
+            }
+          ]
+        },
+        {
+          "id": "9f672c7d-f353-4f4c-98bf-cc038754aff2",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Kazimierz Funk"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Który polski matematyk jako pierwszy matematycznie zrekonstruował działanie niemieckiej maszyny szyfrującej Enigma?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Marian Rejewski, matematyk i kryptolog, odegrał kluczową rolę w złamaniu szyfru Enigmy. W pracach uczestniczyli także Jerzy Różycki i Henryk Zygalski."
+        }
+      ]
+    },
+    {
+      "id": "6707c858-6593-43a9-851e-e825fd9b8b47",
+      "kind": "single",
+      "position": 19,
+      "categoryId": "8fc0f139-b799-474f-a0c3-25fa268cd930",
+      "answers": [
+        {
+          "id": "3c153e9e-f581-4f2d-a2e3-be529a1bd6e9",
+          "position": 0,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Stanisław Moniuszko"
+            }
+          ]
+        },
+        {
+          "id": "74529ef1-985a-43b9-a6ae-9ca811e0fd23",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Karol Szymanowski"
+            }
+          ]
+        },
+        {
+          "id": "e5d6d7c8-8dda-4d5a-bdf5-68b60e344d71",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Witold Lutosławski"
+            }
+          ]
+        },
+        {
+          "id": "db83a6da-8ed2-49d7-877b-d17b43204eb6",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Mieczysław Karłowicz"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Który polski kompozytor stworzył operę Król Roger?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Król Roger to opera Karola Szymanowskiego, której premiera odbyła się w 1926 roku."
+        }
+      ]
+    },
+    {
+      "id": "f467f83c-433a-4e24-85f5-4eccfe163adb",
+      "kind": "single",
+      "position": 20,
+      "categoryId": "ef009463-1b8f-49cb-86e0-4ba4b5f3634e",
+      "answers": [
+        {
+          "id": "5fb35f0e-d255-4b1b-a60e-43eb0c734059",
+          "position": 0,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Wieliczka"
+            }
+          ]
+        },
+        {
+          "id": "a8935dc3-09cf-4560-8d25-cc7b0924fb4b",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Bochnia"
+            }
+          ]
+        },
+        {
+          "id": "f959b9d8-1194-4b2f-a0c6-dcc81548928c",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Inowrocław"
+            }
+          ]
+        },
+        {
+          "id": "0c6b4bd0-e068-4beb-950d-1279a86873f3",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Kłodawa"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "W którym mieście znajduje się najstarsza kopalnia soli kamiennej w Polsce?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Kopalnia Soli w Bochni powstała w 1248 roku i jest najstarszą kopalnią soli kamiennej w Polsce. Źródło: Państwowy Instytut Geologiczny, https://www.pgi.gov.pl/aktualnosci/display/13358-sol-kamienna-jakiej-nie-znamy-z-wizyta-w-kopalni-soli-bochnia.html"
+        }
+      ]
+    },
+    {
+      "id": "66411240-9d17-4d55-ae9a-8c9c5c7d4c1c",
+      "kind": "single",
+      "position": 21,
+      "categoryId": "ef009463-1b8f-49cb-86e0-4ba4b5f3634e",
+      "answers": [
+        {
+          "id": "33f84a98-14b1-4aac-8495-1d44c483a774",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Biebrzański Park Narodowy"
+            }
+          ]
+        },
+        {
+          "id": "426960ca-758a-4fb0-b8d2-db95f938eef6",
+          "position": 1,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Kampinoski Park Narodowy"
+            }
+          ]
+        },
+        {
+          "id": "22e7fcce-f12b-4be7-84b9-00225141948d",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Bieszczadzki Park Narodowy"
+            }
+          ]
+        },
+        {
+          "id": "6fb346c2-190c-4c93-b1ad-e2cf39e5ba47",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Tatrzański Park Narodowy"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Który park narodowy jest największy powierzchniowo w Polsce?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Biebrzański Park Narodowy zajmuje około 59 223 hektarów i jest największym parkiem narodowym w Polsce."
+        }
+      ]
+    },
+    {
+      "id": "8fc5a586-c908-47ef-8a80-ae63a3dd88b2",
+      "kind": "single",
+      "position": 22,
+      "categoryId": "ef009463-1b8f-49cb-86e0-4ba4b5f3634e",
+      "answers": [
+        {
+          "id": "80d2f08a-3abc-40ea-8430-d6e5acb1372e",
+          "position": 0,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Gniew"
+            }
+          ]
+        },
+        {
+          "id": "205247ec-43c2-4044-98d1-e2cd108a3099",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Malbork"
+            }
+          ]
+        },
+        {
+          "id": "46088821-7261-46cb-949e-5ed95e961b5e",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Kwidzyn"
+            }
+          ]
+        },
+        {
+          "id": "2bbb8aa3-a44b-4ae4-ba05-66e61feacaec",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Bytów"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "W którym mieście znajduje się średniowieczny zamek krzyżacki uznawany za największy zamek ceglany na świecie?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Zamek w Malborku jest wyjątkowym przykładem średniowiecznej architektury ceglanej i jednym z najważniejszych zabytków gotyckich Europy."
+        }
+      ]
+    },
+    {
+      "id": "32a7648f-409b-4506-90a0-82553770682c",
+      "kind": "single",
+      "position": 23,
+      "categoryId": "ef009463-1b8f-49cb-86e0-4ba4b5f3634e",
+      "answers": [
+        {
+          "id": "d239d664-505a-431f-b8da-04b9446ed514",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Puszcza Białowieska"
+            }
+          ]
+        },
+        {
+          "id": "1115e1a2-29db-4c5a-b8ce-ec3b8846cdd3",
+          "position": 1,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Bieszczadzki Park Narodowy"
+            }
+          ]
+        },
+        {
+          "id": "351b03f1-4776-47a4-9669-b3f1afff7c41",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Puszcza Kampinoska"
+            }
+          ]
+        },
+        {
+          "id": "59a3b548-d8e4-45e9-90e3-007794053ea7",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Ojcowski Park Narodowy"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Który z wymienionych obiektów przyrodniczych znajduje się na Liście światowego dziedzictwa UNESCO?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Puszcza Białowieska jest transgranicznym obiektem przyrodniczego dziedzictwa UNESCO, obejmującym obszary Polski i Białorusi. Źródło: UNESCO, https://whc.unesco.org/en/list/33/"
+        }
+      ]
+    },
+    {
+      "id": "8c218a5b-ed01-49cd-8967-d5631c820f5b",
+      "kind": "single",
+      "position": 24,
+      "categoryId": "ef009463-1b8f-49cb-86e0-4ba4b5f3634e",
+      "answers": [
+        {
+          "id": "a82df48f-489a-480b-a35a-66dceccb6614",
+          "position": 0,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Warszawa"
+            }
+          ]
+        },
+        {
+          "id": "a96365a7-8025-4170-b710-948539a12d1f",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Kraków"
+            }
+          ]
+        },
+        {
+          "id": "2721918b-d26a-4967-8183-1bbbc1356ebe",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Poznań"
+            }
+          ]
+        },
+        {
+          "id": "ec612f82-5977-4f41-b8bb-480491c625c4",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Wrocław"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Które miasto jest siedzibą najstarszego polskiego uniwersytetu?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Uniwersytet Jagielloński w Krakowie został założony w 1364 roku przez Kazimierza Wielkiego."
+        }
+      ]
+    },
+    {
+      "id": "aa6ef7d7-1595-4320-9923-d3913d6caf18",
+      "kind": "single",
+      "position": 25,
+      "categoryId": "ae5e1a3f-a21d-4ebe-b82f-dbee98bb2b9d",
+      "answers": [
+        {
+          "id": "2ab39d82-ea34-4107-9858-630bc067bad7",
+          "position": 0,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Bank Gospodarstwa Krajowego"
+            }
+          ]
+        },
+        {
+          "id": "3846e62f-b3df-4b4f-87db-34c094b05fee",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Narodowy Bank Polski"
+            }
+          ]
+        },
+        {
+          "id": "3c047b98-a6d2-489c-afe2-b04a22be4e14",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Komisja Nadzoru Finansowego"
+            }
+          ]
+        },
+        {
+          "id": "66932a84-6da1-4ff2-9759-c6e2bbe547e2",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Ministerstwo Finansów"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Który organ jest bankiem centralnym Rzeczypospolitej Polskiej?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Narodowy Bank Polski jest bankiem centralnym państwa. Odpowiada między innymi za politykę pieniężną i emisję polskiego pieniądza."
+        }
+      ]
+    },
+    {
+      "id": "7116316d-f50b-4146-9599-276117e9228c",
+      "kind": "single",
+      "position": 26,
+      "categoryId": "ae5e1a3f-a21d-4ebe-b82f-dbee98bb2b9d",
+      "answers": [
+        {
+          "id": "abd1790d-d546-42cb-9559-1270a1777aa2",
+          "position": 0,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "1999"
+            }
+          ]
+        },
+        {
+          "id": "e77d8406-c6a1-4a86-aac7-58a11c23c5a5",
+          "position": 1,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "2002"
+            }
+          ]
+        },
+        {
+          "id": "fa46f10a-1d9e-4809-9d7f-546a13e8821d",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "2004"
+            }
+          ]
+        },
+        {
+          "id": "8fc48808-f8e1-462a-ae89-3712695f0b49",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "2007"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "W którym roku Polska przystąpiła do Unii Europejskiej?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Polska została członkiem Unii Europejskiej 1 maja 2004 roku."
+        }
+      ]
+    },
+    {
+      "id": "e73ba655-d8dd-4952-a75b-c28a5b637ca0",
+      "kind": "single",
+      "position": 27,
+      "categoryId": "ae5e1a3f-a21d-4ebe-b82f-dbee98bb2b9d",
+      "answers": [
+        {
+          "id": "6d7fb26d-fc52-4707-a8bb-12c5f54aff99",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Najwyższa Izba Kontroli"
+            }
+          ]
+        },
+        {
+          "id": "b832067a-426f-4fbb-b2e5-daec59d6c2c3",
+          "position": 1,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Narodowy Bank Polski"
+            }
+          ]
+        },
+        {
+          "id": "f2405844-bdad-4cd6-91ec-f36d214845f5",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Rzecznik Praw Obywatelskich"
+            }
+          ]
+        },
+        {
+          "id": "46a5ae13-7c7b-4c89-8771-eec0dcf6abf7",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Państwowa Komisja Wyborcza"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Który organ jest naczelnym organem kontroli państwowej podlegającym Sejmowi?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Najwyższa Izba Kontroli jest naczelnym organem kontroli państwowej podlegającym Sejmowi. Kontroluje między innymi działalność organów administracji rządowej i państwowych jednostek organizacyjnych."
+        }
+      ]
+    },
+    {
+      "id": "f2f31beb-43b1-4ddf-b9fc-803561afe218",
+      "kind": "single",
+      "position": 28,
+      "categoryId": "ae5e1a3f-a21d-4ebe-b82f-dbee98bb2b9d",
+      "answers": [
+        {
+          "id": "ebd955b0-732e-4a70-a8d5-e9358d8654f6",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Minister właściwy do spraw informatyzacji"
+            }
+          ]
+        },
+        {
+          "id": "35997b00-6d43-4ff0-aa84-32c21afe1766",
+          "position": 1,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Prezes Głównego Urzędu Statystycznego"
+            }
+          ]
+        },
+        {
+          "id": "2362d45f-66e3-4f24-a340-ecabb6839e28",
+          "position": 2,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Wojewoda"
+            }
+          ]
+        },
+        {
+          "id": "fc631ca2-0715-499c-88da-1f61b8c5cec1",
+          "position": 3,
+          "effects": [],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "Państwowa Komisja Wyborcza"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Który organ prowadzi centralny rejestr PESEL?"
+        },
+        {
+          "key": "explanation",
+          "lang": "pl",
+          "value": "Centralny rejestr PESEL jest prowadzony przez ministra właściwego do spraw informatyzacji."
+        }
+      ]
+    }
+  ],
+  "axes": [],
+  "resultModules": [
+    {
+      "id": "614f55be-62c4-4092-8908-d61f0f0a0d83",
+      "type": "header",
+      "position": 0,
+      "column": "start",
+      "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"],
+      "axisIds": [],
+      "values": []
+    },
+    {
+      "id": "8ec5f63f-df5d-4f29-9d8f-56e4a0484081",
+      "type": "single_axis",
+      "position": 1,
+      "column": "start",
+      "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"],
+      "axisIds": [],
+      "values": []
+    }
+  ]
+}

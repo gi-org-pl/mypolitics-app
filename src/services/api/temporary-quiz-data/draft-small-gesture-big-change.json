@@ -1,0 +1,939 @@
+{
+  "schemaVersion": 1,
+  "id": "122193db-9d69-4bfb-be51-5c76aaa73bc5",
+  "revision": 142,
+  "status": "draft",
+  "languages": {
+    "default": "pl",
+    "supported": ["pl"]
+  },
+  "config": [],
+  "copies": [
+    {
+      "key": "title",
+      "lang": "pl",
+      "value": "Mały gest, wielka zmiana - jak możesz pomagać?"
+    },
+    {
+      "key": "description",
+      "lang": "pl",
+      "value": "Czy zastanawiałeś się kiedyś, jak wygląda życie dzieci, które nie mają takich samych możliwości jak ich rówieśnicy? Nie każde dziecko dorasta w bezpiecznym domu, ma dostęp do wszystkich potrzebnych rzeczy czy może rozwijać swoje zainteresowania.\n\nSprawdź swoją wiedzę, poznaj ważne informacje i przekonaj się, czy wiesz, jak można realnie pomagać dzieciom!\n\n \n\nZasady: W każdym pytaniu zaznacz jedną poprawną odpowiedź. Za każdą poprawną odpowiedź otrzymujesz 1 punkt."
+    }
+  ],
+  "assets": [],
+  "orientations": [
+    {
+      "id": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+      "kind": "organisation",
+      "position": 0,
+      "linkedOrientationIds": [],
+      "config": [
+        {
+          "key": "color",
+          "value": 14
+        },
+        {
+          "key": "icon",
+          "value": "fa-star"
+        }
+      ],
+      "copies": [
+        {
+          "key": "name",
+          "lang": "pl",
+          "value": "Niepoprawne"
+        }
+      ]
+    },
+    {
+      "id": "07b3f3a6-ec6e-4379-8783-302a7dbae362",
+      "kind": "organisation",
+      "position": 1,
+      "linkedOrientationIds": [],
+      "config": [
+        {
+          "key": "color",
+          "value": 18
+        },
+        {
+          "key": "icon",
+          "value": "fa-star"
+        }
+      ],
+      "copies": [
+        {
+          "key": "name",
+          "lang": "pl",
+          "value": "Poprawne"
+        }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "ff0281be-341d-4157-8e23-a736bcc355b2",
+      "position": 0,
+      "config": [],
+      "copies": [
+        {
+          "key": "name",
+          "lang": "pl",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "7b02dc52-4a1e-4fd3-9789-654799f7174a",
+      "position": 1,
+      "config": [],
+      "copies": [
+        {
+          "key": "name",
+          "lang": "pl",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "5ed16613-bffd-4086-95dc-c75d70a5704e",
+      "kind": "single",
+      "position": 0,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "cabde8c4-8829-4a6a-a182-7b6977b15dad",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Drogich zabawek i nowoczesnego telefonu"
+            }
+          ]
+        },
+        {
+          "id": "cf29d451-94c0-45f8-b9c6-8dba5840412a",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "07b3f3a6-ec6e-4379-8783-302a7dbae362",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. Bezpieczeństwa, miłości, opieki i możliwości nauki"
+            }
+          ]
+        },
+        {
+          "id": "6cf36fef-1bc6-443c-9f57-fd32e2773a6e",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. Nieograniczonego dostępu do internetu"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Czego najbardziej potrzebuje każde dziecko, aby prawidłowo się rozwijać?"
+        }
+      ]
+    },
+    {
+      "id": "27dc8185-64cd-419a-9f97-e3a5a3db3b90",
+      "kind": "single",
+      "position": 1,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "f58b3748-5733-4b6f-8bdf-415bd5a60d5b",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "07b3f3a6-ec6e-4379-8783-302a7dbae362",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Przekazując ubrania, żywność i przybory szkolne"
+            }
+          ]
+        },
+        {
+          "id": "5941879a-a1f8-4b88-ab9b-ad48aedac65d",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. Ignorując ich sytuację"
+            }
+          ]
+        },
+        {
+          "id": "c46592bb-a27f-4642-94b8-d6b602d29c18",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Oceniając ich sytuację materialną"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "W jaki sposób możemy pomóc dzieciom z ubogich rodzin?"
+        }
+      ]
+    },
+    {
+      "id": "741a654f-7b5c-4152-babf-cd87e1ac6cef",
+      "kind": "single",
+      "position": 2,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "56a6d95e-beb2-42ff-a301-f32c8704eb95",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Tak, bez pieniędzy nie można pomagać"
+            }
+          ]
+        },
+        {
+          "id": "5e4f4060-7a86-4e7a-b3c6-3017be2d10d5",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. Tak, tylko bogate osoby mogą pomagać"
+            }
+          ]
+        },
+        {
+          "id": "a9ba7792-ee0c-4b6d-ae01-584effd29404",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "07b3f3a6-ec6e-4379-8783-302a7dbae362",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Nie, można pomagać również swoim czasem, umiejętnościami i zaangażowaniem"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Czy pomaganie innym wymaga dużych pieniędzy?"
+        }
+      ]
+    },
+    {
+      "id": "5ef26e9b-baba-4933-b43f-405afcdba742",
+      "kind": "single",
+      "position": 3,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "b0e6a4ce-7339-494a-a6e1-b4280ea7afc0",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "07b3f3a6-ec6e-4379-8783-302a7dbae362",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Aby dzieci miały dostęp do potrzebnych materiałów do nauki"
+            }
+          ]
+        },
+        {
+          "id": "e91a450c-028c-4771-b0df-39da8b0fbc2d",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. Aby zgromadzić jak najwięcej niepotrzebnych rzeczy"
+            }
+          ]
+        },
+        {
+          "id": "d5f811e4-00e3-40e3-8c00-daffe32dc588",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Aby rywalizować z innymi fundacjami"
+            }
+          ]
+        },
+        {
+          "id": "931dd3c2-e472-48bd-87e3-d06cf5d11423",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. Ponieważ przybory szkolne nie mają żadnego znaczenia"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Dlaczego warto organizować zbiórki przyborów szkolnych?"
+        }
+      ]
+    },
+    {
+      "id": "3d1e73ef-d5ac-469e-a56b-7269f44ccbf1",
+      "kind": "single",
+      "position": 4,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "b608ca03-8373-45f8-9946-a6f4608e3f8e",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "07b3f3a6-ec6e-4379-8783-302a7dbae362",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Konwencja o prawach dziecka"
+            }
+          ]
+        },
+        {
+          "id": "48037bf2-9e0a-4091-98f5-76ab1781c878",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. Kodeks pracy"
+            }
+          ]
+        },
+        {
+          "id": "527f7417-8ced-4b4b-b940-a7679ff3213e",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Europejska Karta Ubezpieczenia Zdrowotnego"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Który dokument międzynarodowy określa najważniejsze prawa przysługujące dzieciom?"
+        }
+      ]
+    },
+    {
+      "id": "a3c2331a-ce9f-4108-835c-cf41d8dd9342",
+      "kind": "single",
+      "position": 5,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "feba0670-f1c5-4802-b309-9d48240fa7f1",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Uczestnictwo w zajęciach pozalekcyjnych"
+            }
+          ]
+        },
+        {
+          "id": "a65dd8e2-8ec9-4038-81fb-0021226e3525",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "07b3f3a6-ec6e-4379-8783-302a7dbae362",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. Brak możliwości uczestniczenia w życiu rówieśniczym z powodu trudnej sytuacji materialnej"
+            }
+          ]
+        },
+        {
+          "id": "8e4e80a9-3b23-4c13-a72d-166580dad3db",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Korzystanie z biblioteki szkolnej"
+            }
+          ]
+        },
+        {
+          "id": "75546d5d-3ce7-4601-b00d-ebde264682d5",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. Udział w szkolnych konkursach"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Która sytuacja może świadczyć o wykluczeniu społecznym dziecka?"
+        }
+      ]
+    },
+    {
+      "id": "665aee5e-a65a-43d4-b555-d7b8e95e9df9",
+      "kind": "single",
+      "position": 6,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "4b422222-4421-48d3-bd81-488abe3eeaa9",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Aby zwiększyć popularność swoich pracowników"
+            }
+          ]
+        },
+        {
+          "id": "dfb958f6-253e-4e27-a7f2-b4cbb00d5e7b",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. Aby ograniczyć liczbę osób, którym pomagają"
+            }
+          ]
+        },
+        {
+          "id": "27330d9d-90f7-45da-84b9-61051c4dafda",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "07b3f3a6-ec6e-4379-8783-302a7dbae362",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Aby zapewnić przejrzystość finansową i potwierdzić właściwe wykorzystanie środków"
+            }
+          ]
+        },
+        {
+          "id": "3ce9dde2-59af-4dc3-80fd-b7632a7d618d",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. Aby uniknąć współpracy z darczyńcami"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Dlaczego fundacje powinny kontrolować sposób wydawania otrzymanych darowizn?"
+        }
+      ]
+    },
+    {
+      "id": "ca1023e9-a2cd-44dd-a07c-4f3255c710d3",
+      "kind": "single",
+      "position": 7,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "435072a7-0bef-4d4b-98a4-d39a51facd86",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. W 1945 roku"
+            }
+          ]
+        },
+        {
+          "id": "08007bc7-7d71-4a61-9067-ef77fc8fb6fc",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. W 1966 roku"
+            }
+          ]
+        },
+        {
+          "id": "84aef58a-b034-437f-a7e8-75a1d6021b8e",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "07b3f3a6-ec6e-4379-8783-302a7dbae362",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. W 1989 roku"
+            }
+          ]
+        },
+        {
+          "id": "0ab36eec-dcd9-4625-aefc-a4032b855050",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. W 2001 roku"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Kiedy została przyjęta przez ONZ Konwencja o prawach dziecka?"
+        }
+      ]
+    },
+    {
+      "id": "4fb303cb-a319-4da0-bc96-d168e78ea04e",
+      "kind": "single",
+      "position": 8,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "c51c4fa6-83b0-4962-b917-814281c63ef9",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Zasada niedyskryminacji"
+            }
+          ]
+        },
+        {
+          "id": "dfca964c-7089-49c5-989d-26a77a1d88f0",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. Zasada najlepszego zabezpieczenia interesów dziecka"
+            }
+          ]
+        },
+        {
+          "id": "3ec9f03a-3928-4a90-a072-c0e7e34878a3",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Prawo do wyrażania własnego zdania i jego uwzględniania"
+            }
+          ]
+        },
+        {
+          "id": "58f78e0e-509c-49be-a946-07ca39aa6225",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "07b3f3a6-ec6e-4379-8783-302a7dbae362",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. Prawo do posiadania własnego majątku o określonej wartości"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Która z poniższych zasad NIE jest jedną z czterech podstawowych zasad Konwencji o prawach dziecka?"
+        }
+      ]
+    },
+    {
+      "id": "505ebda4-3db8-4b13-94f9-e171f4e4f108",
+      "kind": "single",
+      "position": 9,
+      "categoryId": null,
+      "answers": [
+        {
+          "id": "266850e4-5fbb-4a84-972c-beb540442920",
+          "position": 0,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "A. Pomagać wszystkim w taki sam sposób, niezależnie od ich sytuacji"
+            }
+          ]
+        },
+        {
+          "id": "1f76e051-8b36-419d-a088-183a7d278eb7",
+          "position": 1,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "B. Skupiać się wyłącznie na jednorazowych zbiórkach"
+            }
+          ]
+        },
+        {
+          "id": "632ec596-bb15-47a9-b2ac-a69127623317",
+          "position": 2,
+          "effects": [
+            {
+              "orientationId": "07b3f3a6-ec6e-4379-8783-302a7dbae362",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "C. Poznawać rzeczywiste potrzeby dzieci, szanować ich prawa i zapewniać długofalowe wsparcie"
+            }
+          ]
+        },
+        {
+          "id": "3527a454-2984-4ab0-9f10-f42c6a39d647",
+          "position": 3,
+          "effects": [
+            {
+              "orientationId": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+              "weight": 1
+            }
+          ],
+          "config": [],
+          "copies": [
+            {
+              "key": "text",
+              "lang": "pl",
+              "value": "D. Organizować akcje tylko wtedy, gdy można zdobyć rozgłos"
+            }
+          ]
+        }
+      ],
+      "config": [],
+      "copies": [
+        {
+          "key": "text",
+          "lang": "pl",
+          "value": "Które podejście najlepiej opisuje skuteczną i odpowiedzialną pomoc dzieciom?"
+        }
+      ]
+    }
+  ],
+  "axes": [
+    {
+      "id": "5d0c7a1e-3f4b-4c2a-9e6d-8b1f2a7c4e90",
+      "kind": "regular",
+      "position": 0,
+      "categoryId": null,
+      "sides": {
+        "start": ["07b3f3a6-ec6e-4379-8783-302a7dbae362"],
+        "end": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
+      },
+      "config": [],
+      "copies": [
+        {
+          "key": "name",
+          "lang": "pl",
+          "value": "Poprawne - Niepoprawne"
+        }
+      ]
+    }
+  ],
+  "resultModules": [
+    {
+      "id": "149d3958-2ee5-4fca-9cb7-421f648ef49c",
+      "type": "double_axis",
+      "position": 0,
+      "column": "start",
+      "orientationIds": [],
+      "axisIds": ["5d0c7a1e-3f4b-4c2a-9e6d-8b1f2a7c4e90"],
+      "values": []
+    }
+  ]
+}
