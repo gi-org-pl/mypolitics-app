@@ -40,6 +40,9 @@ msgstr "Short materials for educators"
 msgid "Rozmowa o poglądach"
 msgstr "Talking about views"
 
+msgid "Młodzieżowy radny w praktyce - prawa i możliwości"
+msgstr "The youth councillor in practice - rights and possibilities"
+
 msgid "Zna temat z podstawy WOS"
 msgstr "Knows a topic of the civics curriculum"
 
@@ -111,6 +114,9 @@ msgstr "What educational quizzes are"
 
 msgid "Quiz jako wprowadzenie do tematu, podsumowanie albo punkt wyjścia do dyskusji na lekcji."
 msgstr "A quiz as an introduction to a topic, a summary or a starting point for a discussion in class."
+
+msgid "Młodzieżowa Rada Miejska w Łasku"
+msgstr "Youth City Council in Łask"
 
 msgid "Samorząd uczniowski, rada młodzieżowa"
 msgstr "Student council, youth council"

@@ -38,6 +38,7 @@ export const MOCKED_QUIZ_PROJECT_IDS: Record<string, string> = {
   "world-leaders": "4e2da3cc-a232-44b7-8c85-078b88000001",
   "do-you-know-poland": "7be016d3-dff8-447d-8a89-9da7c0000001",
   "us-states": "69c0871a-f458-4476-89b4-10d2e9000001",
+  "youth-councillor-in-practice": "3e562f75-2d98-4432-86a6-e36041000001",
 };
 
 // Every quiz the app can open, from its slug to the identifier of its

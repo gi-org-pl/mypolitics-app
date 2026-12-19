@@ -35,6 +35,7 @@ API (`api.mypolitics.pl`). It is not part of the app's code: once the API serves
 | `europe`, `local-government`, `history` (the programme's quizzes of /edu)         | no                           | its draft and its bundle (made from the draft), no list: the draft holds its modules   |
 | `civil-defence-in-a-crisis`, `witkacy-uncovered`, `small-gesture-big-change`      | no                           | the same (a partner's quizzes of /edu)                                                 |
 | `world-leaders`, `do-you-know-poland`, `us-states`                                | no                           | the same (a partner's quizzes of /edu)                                                 |
+| `youth-councillor-in-practice`                                                    | no                           | the same (a partner's quiz of /edu)                                                    |
 
 `legacy-600-pytan.json` and `quiz-bundle-600-pytan.json` (625 questions, 209 orientations) are larger than the 1 MiB
 Biome formats, so `yarn lint:fix` leaves them as the generator writes them (`JSON.stringify` with two spaces); the test
