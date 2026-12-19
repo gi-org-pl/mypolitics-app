@@ -1961,4 +1961,28 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
       },
     ],
   },
+  "youth-councillor-in-practice": {
+    questionCount: 29,
+    minutes: 4,
+    colors: ["#B24C4C", "#CC6F6F", "#B29C4C", "#4CB25C"],
+    resultKinds: [],
+    orientations: [
+      {
+        name: "Początkujący samorządowiec",
+        color: "#B24C4C",
+      },
+      {
+        name: "Świadomy samorządowiec",
+        color: "#CC6F6F",
+      },
+      {
+        name: "Doświadczony samorządowiec",
+        color: "#B29C4C",
+      },
+      {
+        name: "Samorządowy ekspert",
+        color: "#4CB25C",
+      },
+    ],
+  },
 };

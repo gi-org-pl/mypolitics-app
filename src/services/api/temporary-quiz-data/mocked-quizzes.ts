@@ -115,6 +115,11 @@ export const TEMPORARY_MOCKED_QUIZZES: Record<string, MockedQuizSource> = {
     legacySurveyId: "69c0871af4584769b410d2e9",
     load: async () => (await import("./quiz-bundle-us-states.json")).default,
   },
+  "youth-councillor-in-practice": {
+    legacySurveyId: "3e562f752d984326a6e36041",
+    load: async () =>
+      (await import("./quiz-bundle-youth-councillor-in-practice.json")).default,
+  },
 };
 
 // The mocked quizzes whose source is a quiz draft - `draft-<slug>.json`, the
@@ -135,6 +140,7 @@ export const TEMPORARY_DRAFT_QUIZ_TAGS: Readonly<
   "world-leaders": ["world", "politics"],
   "do-you-know-poland": ["history"],
   "us-states": ["world"],
+  "youth-councillor-in-practice": ["politics"],
 };
 
 export const TEMPORARY_DRAFT_QUIZZES: readonly string[] = Object.keys(

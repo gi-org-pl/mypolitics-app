@@ -65,6 +65,11 @@ export const EDU_QUIZZES: Record<EduQuizGroup, EduQuizOwn[]> = {
       name: msg`Jak dobrze znasz 50 stanów USA?`,
       description: msg`Stowarzyszenie Nowa Polska Organizacja`,
     },
+    {
+      slug: "youth-councillor-in-practice",
+      name: msg`Młodzieżowy radny w praktyce - prawa i możliwości`,
+      description: msg`Młodzieżowa Rada Miejska w Łasku`,
+    },
   ],
 };
 

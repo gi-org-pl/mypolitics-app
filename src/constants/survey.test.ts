@@ -105,6 +105,7 @@ describe("QUIZ_PROJECT_IDS", () => {
       "world-leaders",
       "do-you-know-poland",
       "us-states",
+      "youth-councillor-in-practice",
     ]);
   });
 });
