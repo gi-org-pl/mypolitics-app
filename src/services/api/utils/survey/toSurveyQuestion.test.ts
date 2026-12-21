@@ -102,6 +102,31 @@ describe("toSurveyQuestion()", () => {
     });
   });
 
+  describe("given the type of each possible answer", () => {
+    const question = read({
+      answerType: "AGREE_OR_DISAGREE",
+      possibleAnswers: [
+        { id: "a1", text: "Bardzo tak", type: "STRONGLY_AGREE" },
+        { id: "a2", text: "Raczej tak", type: "AGREE" },
+        { id: "a3", text: "Raczej nie", type: "DISAGREE" },
+        { id: "a4", text: "Bardzo nie", type: "STRONGLY_DISAGREE" },
+        { id: "a5", text: "Zdecydowanie za", type: "CUSTOM" },
+        { id: "a6", text: "Nie wiem", type: "NEUTRAL" },
+      ],
+    });
+
+    it("reads a step of the scale as the answer's step, whatever its text", () => {
+      expect(
+        question.possibleAnswers.slice(0, 4).map(({ step }) => step),
+      ).toEqual(["strongly-agree", "agree", "disagree", "strongly-disagree"]);
+    });
+
+    it("names no step for a custom or unknown type, so a scale question still reads it from the text", () => {
+      expect(question.possibleAnswers[4]).not.toHaveProperty("step");
+      expect(question.possibleAnswers[5]).not.toHaveProperty("step");
+    });
+  });
+
   describe("given text with space or line breaks around it", () => {
     it("trims the statement and the explanation, and has no explanation when it is blank", () => {
       expect(

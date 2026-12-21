@@ -22,16 +22,18 @@
       {
         "id": "ff0281be-341d-4157-8e23-a736bcc355b2",
         "name": {
-          "pl": "{\"name\":\"\"}"
+          "pl": "{}"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "7b02dc52-4a1e-4fd3-9789-654799f7174a",
         "name": {
-          "pl": "{\"name\":\"\"}"
+          "pl": "{}"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       }
     ],
     "orientations": [
@@ -39,30 +41,34 @@
         "id": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
         "type": "PARTY",
         "generalName": {
-          "pl": "{\"name\":\"Niepoprawne\"}"
+          "pl": "Niepoprawne"
         },
         "description": {
-          "pl": "{\"short\":\"Niepoprawne\"}"
+          "pl": "Niepoprawne"
         },
         "color": "#B24C4C",
         "logoUrl": null,
         "avatar": "1;4;1:238",
         "explanation": null,
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "07b3f3a6-ec6e-4379-8783-302a7dbae362",
         "type": "PARTY",
         "generalName": {
-          "pl": "{\"name\":\"Poprawne\"}"
+          "pl": "Poprawne"
         },
         "description": {
-          "pl": "{\"short\":\"Poprawne\"}"
+          "pl": "Poprawne"
         },
         "color": "#7FB24C",
         "logoUrl": null,
         "avatar": "1;4;1:238",
         "explanation": null,
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       }
     ],
@@ -80,6 +86,7 @@
             "text": {
               "pl": "A. Drogich zabawek i nowoczesnego telefonu"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           },
@@ -87,6 +94,7 @@
             "text": {
               "pl": "B. Bezpieczeństwa, miłości, opieki i możliwości nauki"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["07b3f3a6-ec6e-4379-8783-302a7dbae362"]
           },
@@ -94,6 +102,7 @@
             "text": {
               "pl": "D. Nieograniczonego dostępu do internetu"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           }
@@ -112,6 +121,7 @@
             "text": {
               "pl": "A. Przekazując ubrania, żywność i przybory szkolne"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["07b3f3a6-ec6e-4379-8783-302a7dbae362"]
           },
@@ -119,6 +129,7 @@
             "text": {
               "pl": "B. Ignorując ich sytuację"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           },
@@ -126,6 +137,7 @@
             "text": {
               "pl": "C. Oceniając ich sytuację materialną"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           }
@@ -144,6 +156,7 @@
             "text": {
               "pl": "A. Tak, bez pieniędzy nie można pomagać"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           },
@@ -151,6 +164,7 @@
             "text": {
               "pl": "B. Tak, tylko bogate osoby mogą pomagać"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           },
@@ -158,6 +172,7 @@
             "text": {
               "pl": "C. Nie, można pomagać również swoim czasem, umiejętnościami i zaangażowaniem"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["07b3f3a6-ec6e-4379-8783-302a7dbae362"]
           }
@@ -176,6 +191,7 @@
             "text": {
               "pl": "A. Aby dzieci miały dostęp do potrzebnych materiałów do nauki"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["07b3f3a6-ec6e-4379-8783-302a7dbae362"]
           },
@@ -183,6 +199,7 @@
             "text": {
               "pl": "B. Aby zgromadzić jak najwięcej niepotrzebnych rzeczy"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           },
@@ -190,6 +207,7 @@
             "text": {
               "pl": "C. Aby rywalizować z innymi fundacjami"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           },
@@ -197,6 +215,7 @@
             "text": {
               "pl": "D. Ponieważ przybory szkolne nie mają żadnego znaczenia"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           }
@@ -215,6 +234,7 @@
             "text": {
               "pl": "A. Konwencja o prawach dziecka"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["07b3f3a6-ec6e-4379-8783-302a7dbae362"]
           },
@@ -222,6 +242,7 @@
             "text": {
               "pl": "B. Kodeks pracy"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           },
@@ -229,6 +250,7 @@
             "text": {
               "pl": "C. Europejska Karta Ubezpieczenia Zdrowotnego"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           }
@@ -247,6 +269,7 @@
             "text": {
               "pl": "A. Uczestnictwo w zajęciach pozalekcyjnych"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           },
@@ -254,6 +277,7 @@
             "text": {
               "pl": "B. Brak możliwości uczestniczenia w życiu rówieśniczym z powodu trudnej sytuacji materialnej"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["07b3f3a6-ec6e-4379-8783-302a7dbae362"]
           },
@@ -261,6 +285,7 @@
             "text": {
               "pl": "C. Korzystanie z biblioteki szkolnej"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           },
@@ -268,6 +293,7 @@
             "text": {
               "pl": "D. Udział w szkolnych konkursach"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           }
@@ -286,6 +312,7 @@
             "text": {
               "pl": "A. Aby zwiększyć popularność swoich pracowników"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           },
@@ -293,6 +320,7 @@
             "text": {
               "pl": "B. Aby ograniczyć liczbę osób, którym pomagają"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           },
@@ -300,6 +328,7 @@
             "text": {
               "pl": "C. Aby zapewnić przejrzystość finansową i potwierdzić właściwe wykorzystanie środków"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["07b3f3a6-ec6e-4379-8783-302a7dbae362"]
           },
@@ -307,6 +336,7 @@
             "text": {
               "pl": "D. Aby uniknąć współpracy z darczyńcami"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           }
@@ -325,6 +355,7 @@
             "text": {
               "pl": "A. W 1945 roku"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           },
@@ -332,6 +363,7 @@
             "text": {
               "pl": "B. W 1966 roku"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           },
@@ -339,6 +371,7 @@
             "text": {
               "pl": "C. W 1989 roku"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["07b3f3a6-ec6e-4379-8783-302a7dbae362"]
           },
@@ -346,6 +379,7 @@
             "text": {
               "pl": "D. W 2001 roku"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           }
@@ -364,6 +398,7 @@
             "text": {
               "pl": "A. Zasada niedyskryminacji"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           },
@@ -371,6 +406,7 @@
             "text": {
               "pl": "B. Zasada najlepszego zabezpieczenia interesów dziecka"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           },
@@ -378,6 +414,7 @@
             "text": {
               "pl": "C. Prawo do wyrażania własnego zdania i jego uwzględniania"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           },
@@ -385,6 +422,7 @@
             "text": {
               "pl": "D. Prawo do posiadania własnego majątku o określonej wartości"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["07b3f3a6-ec6e-4379-8783-302a7dbae362"]
           }
@@ -403,6 +441,7 @@
             "text": {
               "pl": "A. Pomagać wszystkim w taki sam sposób, niezależnie od ich sytuacji"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           },
@@ -410,6 +449,7 @@
             "text": {
               "pl": "B. Skupiać się wyłącznie na jednorazowych zbiórkach"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           },
@@ -417,6 +457,7 @@
             "text": {
               "pl": "C. Poznawać rzeczywiste potrzeby dzieci, szanować ich prawa i zapewniać długofalowe wsparcie"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["07b3f3a6-ec6e-4379-8783-302a7dbae362"]
           },
@@ -424,6 +465,7 @@
             "text": {
               "pl": "D. Organizować akcje tylko wtedy, gdy można zdobyć rozgłos"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"]
           }
@@ -436,9 +478,12 @@
   "axes": [
     {
       "id": "5d0c7a1e-3f4b-4c2a-9e6d-8b1f2a7c4e90",
-      "name": "{\"name\":\"Poprawne - Niepoprawne\"}",
+      "name": {
+        "pl": "Poprawne - Niepoprawne"
+      },
       "description": "Poprawne - Niepoprawne",
       "type": "axis",
+      "isMain": false,
       "positiveOrientations": ["9e8eab2d-2542-4438-b747-b5d68a6d619c"],
       "negativeOrientations": ["07b3f3a6-ec6e-4379-8783-302a7dbae362"]
     }

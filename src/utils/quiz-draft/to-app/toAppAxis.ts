@@ -6,8 +6,8 @@ import { readSetting } from "./readSetting";
 import { readText } from "./readText";
 
 // An axis of the draft as the app's axis, in one language: the start is the
-// negative side, the end the positive one, and the category is named as the
-// app's grouping reads it.
+// negative side, the end the positive one, and the category is given by its
+// id and its name.
 export const toAppAxis = (
   axis: AxisDraft,
   categories: readonly CategoryDraft[],
@@ -23,6 +23,7 @@ export const toAppAxis = (
     description: readText(axis.copies, "description", lang, defaultLang),
     negativeOrientationIds: axis.sides.start,
     positiveOrientationIds: axis.sides.end,
+    categoryId: category?.id,
     categoryName:
       category && readText(category.copies, "name", lang, defaultLang),
     isMain: readSetting<boolean>(axis.config, "groupLead", "boolean") ?? false,

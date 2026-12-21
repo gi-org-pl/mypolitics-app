@@ -151,12 +151,29 @@ describe("toQuizOrientation()", () => {
       ["PARTY", "party"],
       ["IDENTITY", "identity"],
       ["COMPASS", "compass"],
-    ])(
-      "maps the four API types to their lower-case type: %s",
-      (type, expected) => {
-        expect(read({ type }).type).toBe(expected);
-      },
-    );
+      ["PERSON", "character"],
+      ["VALUE", "value"],
+      ["STYLE", "style"],
+      ["PLACE", "place"],
+      ["OTHER", "other"],
+    ])("maps the API type %s to the app's type", (type, expected) => {
+      expect(read({ type }).type).toBe(expected);
+    });
+
+    it("reads the kind an IDEOLOGY packs with its name, as the editor sent kinds the API had no type for", () => {
+      expect(
+        read({ type: "IDEOLOGY", generalName: '{"name":"A","kind":"value"}' })
+          .type,
+      ).toBe("value");
+      expect(
+        read({ type: "IDEOLOGY", generalName: '{"name":"A","kind":"planet"}' })
+          .type,
+      ).toBe("ideology");
+      expect(
+        read({ type: "PARTY", generalName: '{"name":"A","kind":"value"}' })
+          .type,
+      ).toBe("party");
+    });
 
     it.each([undefined, null, "", "TRAIT", "party", "constructor"])(
       "maps a missing or unknown type to other: %j",
@@ -165,8 +182,8 @@ describe("toQuizOrientation()", () => {
       },
     );
 
-    it('maps a sent "person" to other', () => {
-      expect(read({ type: "PERSON" }).type).toBe("other");
+    it('never reads a type as "person", the friend the results compare with', () => {
+      expect(read({ type: "PERSON" }).type).toBe("character");
       expect(read({ type: "person" }).type).toBe("other");
     });
   });
@@ -509,6 +526,73 @@ describe("toQuizOrientation()", () => {
 
       expect(read({ generalName }, official).isHidden).toBe(true);
       expect(read({ generalName }, community).isHidden).toBe(true);
+    });
+
+    it("reads the API's own marks the same way", () => {
+      const fields = { generalName: "A", isOfficial: true, isHidden: true };
+
+      expect(read(fields, official)).toMatchObject({
+        isOfficial: true,
+        isHidden: true,
+      });
+      expect(read(fields, community)).toMatchObject({
+        isOfficial: false,
+        isHidden: true,
+      });
+    });
+  });
+
+  describe("given the API's own long description, slogan and website", () => {
+    it("reads them beside a plain name and description", () => {
+      expect(
+        read({
+          generalName: "Partia",
+          description: "Krótko",
+          longDescription: "Długo",
+          slogan: "Naprzód",
+          website: "https://partia.example.com",
+        }),
+      ).toMatchObject({
+        name: "Partia",
+        description: "Krótko",
+        fullDescription: "Długo",
+        slogan: "Naprzód",
+        websiteUrl: "https://partia.example.com",
+      });
+    });
+
+    it("takes them before what the name and description pack", () => {
+      expect(
+        read({
+          generalName:
+            '{"name":"Partia","slogan":"Stary","websiteUrl":"https://old.example.com"}',
+          description: '{"short":"Krótko","long":"Stary opis"}',
+          longDescription: "Długo",
+          slogan: "Naprzód",
+          website: "https://partia.example.com",
+        }),
+      ).toMatchObject({
+        fullDescription: "Długo",
+        slogan: "Naprzód",
+        websiteUrl: "https://partia.example.com",
+      });
+    });
+
+    it("falls back to what the name and description pack when the fields are empty", () => {
+      expect(
+        read({
+          generalName:
+            '{"name":"Partia","slogan":"Stary","websiteUrl":"https://old.example.com"}',
+          description: '{"short":"Krótko","long":"Stary opis"}',
+          longDescription: null,
+          slogan: null,
+          website: null,
+        }),
+      ).toMatchObject({
+        fullDescription: "Stary opis",
+        slogan: "Stary",
+        websiteUrl: "https://old.example.com",
+      });
     });
   });
 

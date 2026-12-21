@@ -6,6 +6,7 @@ import type { AxisDraft, CategoryDraft } from "@/types/quiz-draft";
 
 import { toAxisRequest } from "./toAxisRequest";
 
+const languages = { default: "pl", supported: ["pl", "en"] };
 const CATEGORY_ID = "00000000-0000-4000-8000-0000000000c1";
 const categories: CategoryDraft[] = [
   {
@@ -36,18 +37,16 @@ const axis = (overrides: Partial<AxisDraft> = {}): AxisDraft => ({
 
 describe("toAxisRequest()", () => {
   describe("given an axis in a category that leads its group", () => {
-    const request = toAxisRequest(axis(), categories, "pl");
+    const request = toAxisRequest(axis(), categories, languages);
 
-    it("packs the category's name and the lead mark with the name, in the default language", () => {
+    it("sends the name in every language, the category by id and the lead mark", () => {
       expect(request).toEqual({
         id: axis().id,
-        name: JSON.stringify({
-          name: "Państwo",
-          category: "Gospodarka",
-          isMain: true,
-        }),
+        name: { pl: "Państwo", en: "State" },
         description: "Opis",
         type: "compass_x_axis",
+        categoryId: CATEGORY_ID,
+        isMain: true,
         positiveOrientations: ["b", "c"],
         negativeOrientations: ["a"],
       });
@@ -55,71 +54,79 @@ describe("toAxisRequest()", () => {
 
     it("reads back as the same axis", () => {
       expect(
-        toSurveyAxis(axisResponseSchema.parse(request), {
-          orientationIds: new Set(["a", "b", "c"]),
-        }),
+        toSurveyAxis(
+          axisResponseSchema.parse({ ...request, name: request.name.en }),
+          {
+            orientationIds: new Set(["a", "b", "c"]),
+            categoryIds: new Set([CATEGORY_ID]),
+          },
+        ),
       ).toEqual({
         id: axis().id,
-        name: "Państwo",
+        name: "State",
         type: "compass_x_axis",
         description: "Opis",
         positiveOrientationIds: ["b", "c"],
         negativeOrientationIds: ["a"],
-        categoryName: "Gospodarka",
+        categoryId: CATEGORY_ID,
         isMain: true,
       });
     });
   });
 
   describe("given an axis without a description, category or lead mark", () => {
-    it("sends its name as the description and packs the name alone", () => {
-      expect(
-        toAxisRequest(
-          axis({
-            kind: "regular",
-            config: [],
-            categoryId: null,
-            copies: [{ key: "name", lang: "pl", value: "Państwo" }],
-          }),
-          categories,
-          "pl",
-        ),
-      ).toMatchObject({
-        name: JSON.stringify({ name: "Państwo" }),
+    it("sends its name as the description, no category and no lead mark", () => {
+      const request = toAxisRequest(
+        axis({
+          kind: "regular",
+          config: [],
+          categoryId: null,
+          copies: [{ key: "name", lang: "pl", value: "Państwo" }],
+        }),
+        categories,
+        languages,
+      );
+
+      expect(request).toMatchObject({
+        name: { pl: "Państwo", en: "Państwo" },
         description: "Państwo",
         type: "axis",
+        isMain: false,
       });
+      expect(request).not.toHaveProperty("categoryId");
     });
   });
 
   describe("given a quiz whose categories are not sent", () => {
     it("names no category", () => {
-      expect(JSON.parse(toAxisRequest(axis(), [], "pl").name)).toEqual({
-        name: "Państwo",
-        isMain: true,
-      });
-    });
-  });
-
-  describe("given a category without a name", () => {
-    it("names no category", () => {
-      expect(
-        JSON.parse(
-          toAxisRequest(axis(), [{ ...categories[0], copies: [] }], "pl").name,
-        ),
-      ).not.toHaveProperty("category");
+      expect(toAxisRequest(axis(), [], languages)).not.toHaveProperty(
+        "categoryId",
+      );
     });
   });
 
   describe("given an axis without texts, of a kind the API does not know", () => {
-    it("packs nothing and sends a plain axis", () => {
+    it("sends the empty text the app reads as none, and a plain axis", () => {
+      const request = toAxisRequest(
+        axis({ kind: "spiral", copies: [], config: [], categoryId: null }),
+        categories,
+        languages,
+      );
+
+      expect(request).toMatchObject({
+        name: { pl: "{}", en: "{}" },
+        description: "{}",
+        type: "axis",
+      });
       expect(
-        toAxisRequest(
-          axis({ kind: "spiral", copies: [], config: [], categoryId: null }),
-          categories,
-          "pl",
+        toSurveyAxis(
+          axisResponseSchema.parse({
+            ...request,
+            name: request.name.pl,
+          }),
+          { orientationIds: new Set(), categoryIds: new Set() },
         ),
-      ).toMatchObject({ name: "{}", description: "", type: "axis" });
+      ).toMatchObject({ name: undefined, description: undefined });
     });
   });
 });

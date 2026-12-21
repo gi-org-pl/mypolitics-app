@@ -22,60 +22,68 @@
       {
         "id": "a01172aa-7ef1-4d9d-8da2-b873452ac6e0",
         "name": {
-          "pl": "{\"name\":\"Historia Polski\"}"
+          "pl": "Historia Polski"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "f96a398a-0838-4fb1-a9c7-4a54574c6724",
         "name": {
-          "pl": "{\"name\":\"Geografia Polski\"}"
+          "pl": "Geografia Polski"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "b920c0b2-5ff4-4366-ae18-73f4c21c2af4",
         "name": {
-          "pl": "{\"name\":\"Ustrój i polityka\"}"
+          "pl": "Ustrój i polityka"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "8fc0f139-b799-474f-a0c3-25fa268cd930",
         "name": {
-          "pl": "{\"name\":\"Kultura i nauka\"}"
+          "pl": "Kultura i nauka"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "ef009463-1b8f-49cb-86e0-4ba4b5f3634e",
         "name": {
-          "pl": "{\"name\":\"Ciekawostki i rekordy\"}"
+          "pl": "Ciekawostki i rekordy"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "ae5e1a3f-a21d-4ebe-b82f-dbee98bb2b9d",
         "name": {
-          "pl": "{\"name\":\"Polska współczesna\"}"
+          "pl": "Polska współczesna"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       }
     ],
     "orientations": [
       {
         "id": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
-        "type": "IDEOLOGY",
+        "type": "OTHER",
         "generalName": {
-          "pl": "{\"name\":\"Wiedza o Polsce\",\"kind\":\"other\"}"
+          "pl": "Wiedza o Polsce"
         },
         "description": {
-          "pl": "{\"short\":\"Twój wynik pokazuje, jaki procent wszystkich pytań o Polsce rozwiązałeś poprawnie. Im wyższy wynik, tym większa wiedza o historii, geografii, polityce, kulturze i współczesności Polski.\"}"
+          "pl": "Twój wynik pokazuje, jaki procent wszystkich pytań o Polsce rozwiązałeś poprawnie. Im wyższy wynik, tym większa wiedza o historii, geografii, polityce, kulturze i współczesności Polski."
         },
         "color": "#D52B3F",
         "logoUrl": null,
         "avatar": "1;1;1:1f1f5-1f1f1",
         "explanation": null,
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       }
     ],
@@ -95,6 +103,7 @@
             "text": {
               "pl": "Zygmunt I Stary"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -102,6 +111,7 @@
             "text": {
               "pl": "Zygmunt II August"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -109,6 +119,7 @@
             "text": {
               "pl": "Zygmunt III Waza"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -116,6 +127,7 @@
             "text": {
               "pl": "Władysław IV Waza"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -136,6 +148,7 @@
             "text": {
               "pl": "1505"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -143,6 +156,7 @@
             "text": {
               "pl": "1569"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -150,6 +164,7 @@
             "text": {
               "pl": "1573"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -157,6 +172,7 @@
             "text": {
               "pl": "1596"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -177,6 +193,7 @@
             "text": {
               "pl": "Zygmunt I Stary"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -184,6 +201,7 @@
             "text": {
               "pl": "Zygmunt II August"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -191,6 +209,7 @@
             "text": {
               "pl": "Stefan Batory"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -198,6 +217,7 @@
             "text": {
               "pl": "Władysław Jagiełło"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -218,6 +238,7 @@
             "text": {
               "pl": "Statut Łaskiego"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -225,6 +246,7 @@
             "text": {
               "pl": "Konstytucja Nihil novi"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -232,6 +254,7 @@
             "text": {
               "pl": "Artykuły henrykowskie"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -239,6 +262,7 @@
             "text": {
               "pl": "Przywilej koszycki"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -259,6 +283,7 @@
             "text": {
               "pl": "Stanisław Żółkiewski"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -266,6 +291,7 @@
             "text": {
               "pl": "Jan Karol Chodkiewicz"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -273,6 +299,7 @@
             "text": {
               "pl": "Stefan Czarniecki"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -280,6 +307,7 @@
             "text": {
               "pl": "Stanisław Koniecpolski"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -300,6 +328,7 @@
             "text": {
               "pl": "Hańcza"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -307,6 +336,7 @@
             "text": {
               "pl": "Drawsko"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -314,6 +344,7 @@
             "text": {
               "pl": "Wigry"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -321,6 +352,7 @@
             "text": {
               "pl": "Miedwie"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -341,6 +373,7 @@
             "text": {
               "pl": "San"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -348,6 +381,7 @@
             "text": {
               "pl": "Narew"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -355,6 +389,7 @@
             "text": {
               "pl": "Bug"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -362,6 +397,7 @@
             "text": {
               "pl": "Pilica"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -382,6 +418,7 @@
             "text": {
               "pl": "Świętokrzyskiego i małopolskiego"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -389,6 +426,7 @@
             "text": {
               "pl": "Małopolskiego i śląskiego"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -396,6 +434,7 @@
             "text": {
               "pl": "Podkarpackiego i lubelskiego"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -403,6 +442,7 @@
             "text": {
               "pl": "Lubelskiego i mazowieckiego"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -423,6 +463,7 @@
             "text": {
               "pl": "Śnieżka"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -430,6 +471,7 @@
             "text": {
               "pl": "Śnieżnik"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -437,6 +479,7 @@
             "text": {
               "pl": "Wielka Sowa"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -444,6 +487,7 @@
             "text": {
               "pl": "Szrenica"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -464,6 +508,7 @@
             "text": {
               "pl": "Toruń"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -471,6 +516,7 @@
             "text": {
               "pl": "Bydgoszcz"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -478,6 +524,7 @@
             "text": {
               "pl": "Grudziądz"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -485,6 +532,7 @@
             "text": {
               "pl": "Włocławek"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -505,6 +553,7 @@
             "text": {
               "pl": "100"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -512,6 +561,7 @@
             "text": {
               "pl": "120"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -519,6 +569,7 @@
             "text": {
               "pl": "460"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -526,6 +577,7 @@
             "text": {
               "pl": "150"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -546,6 +598,7 @@
             "text": {
               "pl": "Sejm i Senat"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -553,6 +606,7 @@
             "text": {
               "pl": "Prezydent RP i Rada Ministrów"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -560,6 +614,7 @@
             "text": {
               "pl": "Sądy i Trybunały"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -567,6 +622,7 @@
             "text": {
               "pl": "Prezydent RP i Sejm"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -587,6 +643,7 @@
             "text": {
               "pl": "4 lata"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -594,6 +651,7 @@
             "text": {
               "pl": "5 lat"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -601,6 +659,7 @@
             "text": {
               "pl": "6 lat"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -608,6 +667,7 @@
             "text": {
               "pl": "7 lat"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -628,6 +688,7 @@
             "text": {
               "pl": "46"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -635,6 +696,7 @@
             "text": {
               "pl": "69"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -642,6 +704,7 @@
             "text": {
               "pl": "115"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -649,6 +712,7 @@
             "text": {
               "pl": "231"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -669,6 +733,7 @@
             "text": {
               "pl": "Najwyższa Izba Kontroli i Rzecznik Praw Obywatelskich"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -676,6 +741,7 @@
             "text": {
               "pl": "Prezes Rady Ministrów i wojewodowie, a w sprawach finansowych także regionalne izby obrachunkowe"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -683,6 +749,7 @@
             "text": {
               "pl": "Trybunał Konstytucyjny i Sąd Najwyższy"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -690,6 +757,7 @@
             "text": {
               "pl": "Sejm i Senat"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -710,6 +778,7 @@
             "text": {
               "pl": "Władysław Reymont"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -717,6 +786,7 @@
             "text": {
               "pl": "Henryk Sienkiewicz"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -724,6 +794,7 @@
             "text": {
               "pl": "Stefan Żeromski"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -731,6 +802,7 @@
             "text": {
               "pl": "Bolesław Prus"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -751,6 +823,7 @@
             "text": {
               "pl": "Stefan Banach"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -758,6 +831,7 @@
             "text": {
               "pl": "Marian Rejewski"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -765,6 +839,7 @@
             "text": {
               "pl": "Hugo Steinhaus"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -772,6 +847,7 @@
             "text": {
               "pl": "Kazimierz Kuratowski"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -792,6 +868,7 @@
             "text": {
               "pl": "Juliusz Słowacki"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -799,6 +876,7 @@
             "text": {
               "pl": "Stanisław Wyspiański"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -806,6 +884,7 @@
             "text": {
               "pl": "Cyprian Kamil Norwid"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -813,6 +892,7 @@
             "text": {
               "pl": "Gabriela Zapolska"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -833,6 +913,7 @@
             "text": {
               "pl": "Marian Rejewski"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -840,6 +921,7 @@
             "text": {
               "pl": "Stefan Banach"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -847,6 +929,7 @@
             "text": {
               "pl": "Jan Czochralski"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -854,6 +937,7 @@
             "text": {
               "pl": "Kazimierz Funk"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -874,6 +958,7 @@
             "text": {
               "pl": "Stanisław Moniuszko"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -881,6 +966,7 @@
             "text": {
               "pl": "Karol Szymanowski"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -888,6 +974,7 @@
             "text": {
               "pl": "Witold Lutosławski"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -895,6 +982,7 @@
             "text": {
               "pl": "Mieczysław Karłowicz"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -915,6 +1003,7 @@
             "text": {
               "pl": "Wieliczka"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -922,6 +1011,7 @@
             "text": {
               "pl": "Bochnia"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -929,6 +1019,7 @@
             "text": {
               "pl": "Inowrocław"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -936,6 +1027,7 @@
             "text": {
               "pl": "Kłodawa"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -956,6 +1048,7 @@
             "text": {
               "pl": "Biebrzański Park Narodowy"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -963,6 +1056,7 @@
             "text": {
               "pl": "Kampinoski Park Narodowy"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -970,6 +1064,7 @@
             "text": {
               "pl": "Bieszczadzki Park Narodowy"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -977,6 +1072,7 @@
             "text": {
               "pl": "Tatrzański Park Narodowy"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -997,6 +1093,7 @@
             "text": {
               "pl": "Gniew"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -1004,6 +1101,7 @@
             "text": {
               "pl": "Malbork"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -1011,6 +1109,7 @@
             "text": {
               "pl": "Kwidzyn"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -1018,6 +1117,7 @@
             "text": {
               "pl": "Bytów"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -1038,6 +1138,7 @@
             "text": {
               "pl": "Puszcza Białowieska"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -1045,6 +1146,7 @@
             "text": {
               "pl": "Bieszczadzki Park Narodowy"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -1052,6 +1154,7 @@
             "text": {
               "pl": "Puszcza Kampinoska"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -1059,6 +1162,7 @@
             "text": {
               "pl": "Ojcowski Park Narodowy"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -1079,6 +1183,7 @@
             "text": {
               "pl": "Warszawa"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -1086,6 +1191,7 @@
             "text": {
               "pl": "Kraków"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -1093,6 +1199,7 @@
             "text": {
               "pl": "Poznań"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -1100,6 +1207,7 @@
             "text": {
               "pl": "Wrocław"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -1120,6 +1228,7 @@
             "text": {
               "pl": "Bank Gospodarstwa Krajowego"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -1127,6 +1236,7 @@
             "text": {
               "pl": "Narodowy Bank Polski"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -1134,6 +1244,7 @@
             "text": {
               "pl": "Komisja Nadzoru Finansowego"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -1141,6 +1252,7 @@
             "text": {
               "pl": "Ministerstwo Finansów"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -1161,6 +1273,7 @@
             "text": {
               "pl": "1999"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -1168,6 +1281,7 @@
             "text": {
               "pl": "2002"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -1175,6 +1289,7 @@
             "text": {
               "pl": "2004"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -1182,6 +1297,7 @@
             "text": {
               "pl": "2007"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -1202,6 +1318,7 @@
             "text": {
               "pl": "Najwyższa Izba Kontroli"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -1209,6 +1326,7 @@
             "text": {
               "pl": "Narodowy Bank Polski"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -1216,6 +1334,7 @@
             "text": {
               "pl": "Rzecznik Praw Obywatelskich"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -1223,6 +1342,7 @@
             "text": {
               "pl": "Państwowa Komisja Wyborcza"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -1243,6 +1363,7 @@
             "text": {
               "pl": "Minister właściwy do spraw informatyzacji"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["7a339287-3de9-47f7-8d98-6e0bb63c17df"]
           },
@@ -1250,6 +1371,7 @@
             "text": {
               "pl": "Prezes Głównego Urzędu Statystycznego"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -1257,6 +1379,7 @@
             "text": {
               "pl": "Wojewoda"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -1264,6 +1387,7 @@
             "text": {
               "pl": "Państwowa Komisja Wyborcza"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }

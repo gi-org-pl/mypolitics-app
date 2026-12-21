@@ -27,7 +27,9 @@ const PAYLOAD: SurveyPayload = {
     supportedLanguages: ["pl"],
     defaultLanguage: "pl",
   },
-  categories: [{ id: "c1", name: { pl: "Kategoria" }, weight: 1 }],
+  categories: [
+    { id: "c1", name: { pl: "Kategoria" }, weight: 1, isHidden: false },
+  ],
   orientations: [
     {
       id: "o1",
@@ -35,6 +37,8 @@ const PAYLOAD: SurveyPayload = {
       generalName: { pl: "Jeden" },
       description: { pl: "" },
       color: "#112233",
+      isHidden: false,
+      isOfficial: false,
       linkedOrientations: [],
     },
   ],
@@ -46,7 +50,12 @@ const PAYLOAD: SurveyPayload = {
         text: { pl: "Pytanie" },
         answerType: "ONE_OF_MANY",
         possibleAnswers: [
-          { text: { pl: "Tak" }, weight: 1, orientationIds: ["o1"] },
+          {
+            text: { pl: "Tak" },
+            type: "CUSTOM",
+            weight: 1,
+            orientationIds: ["o1"],
+          },
         ],
       },
     },
@@ -54,9 +63,10 @@ const PAYLOAD: SurveyPayload = {
   axes: [
     {
       id: "a1",
-      name: "Oś",
+      name: { pl: "Oś" },
       description: "",
       type: "axis",
+      isMain: false,
       positiveOrientations: ["o1"],
       negativeOrientations: [],
     },
@@ -639,7 +649,7 @@ describe("createSurveyApiRemote()", () => {
       expect(requests.slice(1)).toEqual([
         {
           route: "PUT /v1/survey/api-old/categories/old-c1",
-          body: { name: { pl: "Kategoria" }, weight: 2 },
+          body: { name: { pl: "Kategoria" }, weight: 2, isHidden: false },
         },
         {
           route: "PUT /v1/survey/api-old/orientations/old-o1",

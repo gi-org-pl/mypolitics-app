@@ -24,60 +24,68 @@
         "id": "d969482a-9541-4823-9060-6d26d7c3eef3",
         "type": "COMPASS",
         "generalName": {
-          "pl": "{\"name\":\"Początkujący samorządowiec\"}"
+          "pl": "Początkujący samorządowiec"
         },
         "description": {
-          "pl": "{\"short\":\"Dopiero poznajesz zasady funkcjonowania samorządu i możliwości, jakie daje mandat młodzieżowego radnego. Przed Tobą wiele okazji do zdobywania wiedzy i doświadczenia!\"}"
+          "pl": "Dopiero poznajesz zasady funkcjonowania samorządu i możliwości, jakie daje mandat młodzieżowego radnego. Przed Tobą wiele okazji do zdobywania wiedzy i doświadczenia!"
         },
         "color": "#B24C4C",
         "logoUrl": null,
         "avatar": "1;2;3:165;9:0;15:6",
         "explanation": null,
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "2b728641-ffee-4193-9999-c0a368f63fb8",
         "type": "COMPASS",
         "generalName": {
-          "pl": "{\"name\":\"Świadomy samorządowiec\"}"
+          "pl": "Świadomy samorządowiec"
         },
         "description": {
-          "pl": "{\"short\":\"Znasz podstawy funkcjonowania Młodzieżowej Rady Miejskiej i rozumiesz swoją rolę jako radnego. Warto jeszcze poszerzyć wiedzę, aby skuteczniej wykorzystywać swoje uprawnienia.\"}"
+          "pl": "Znasz podstawy funkcjonowania Młodzieżowej Rady Miejskiej i rozumiesz swoją rolę jako radnego. Warto jeszcze poszerzyć wiedzę, aby skuteczniej wykorzystywać swoje uprawnienia."
         },
         "color": "#CC6F6F",
         "logoUrl": null,
         "avatar": "1;2;3:165;9:0",
         "explanation": null,
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "f138744d-c14c-41b2-8c3d-c89bb89f2111",
         "type": "COMPASS",
         "generalName": {
-          "pl": "{\"name\":\"Doświadczony samorządowiec\"}"
+          "pl": "Doświadczony samorządowiec"
         },
         "description": {
-          "pl": "{\"short\":\"Bardzo dobrze orientujesz się w zasadach działania Młodzieżowej Rady Miejskiej, znasz kompetencje radnych i wiesz, jak skutecznie podejmować inicjatywy na rzecz młodzieży.\"}"
+          "pl": "Bardzo dobrze orientujesz się w zasadach działania Młodzieżowej Rady Miejskiej, znasz kompetencje radnych i wiesz, jak skutecznie podejmować inicjatywy na rzecz młodzieży."
         },
         "color": "#B29C4C",
         "logoUrl": null,
         "avatar": "1;2;3:165",
         "explanation": null,
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "2eb89fa4-5094-4a71-9202-65e33ee73492",
         "type": "COMPASS",
         "generalName": {
-          "pl": "{\"name\":\"Samorządowy ekspert\"}"
+          "pl": "Samorządowy ekspert"
         },
         "description": {
-          "pl": "{\"short\":\"Doskonale znasz zasady funkcjonowania Młodzieżowej Rady Miejskiej, prawa radnych i procedury samorządowe. Masz solidne podstawy, aby świadomie i skutecznie reprezentować interesy młodzieży.\"}"
+          "pl": "Doskonale znasz zasady funkcjonowania Młodzieżowej Rady Miejskiej, prawa radnych i procedury samorządowe. Masz solidne podstawy, aby świadomie i skutecznie reprezentować interesy młodzieży."
         },
         "color": "#4CB25C",
         "logoUrl": null,
         "avatar": "1;2;3:255;9:2",
         "explanation": null,
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       }
     ],
@@ -95,6 +103,7 @@
             "text": {
               "pl": "Rada Miejska i Burmistrz"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -102,6 +111,7 @@
             "text": {
               "pl": "Burmistrz i Starosta"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -109,6 +119,7 @@
             "text": {
               "pl": "Burmistrz i Sekretarz Gminy"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -116,6 +127,7 @@
             "text": {
               "pl": "Rada Miejska i Wojewoda"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -134,6 +146,7 @@
             "text": {
               "pl": "Ustalanie wysokości podatków lokalnych"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -141,6 +154,7 @@
             "text": {
               "pl": "Zatwierdzanie budżetu gminy"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -148,6 +162,7 @@
             "text": {
               "pl": "Opiniowanie projektów uchwał dotyczących młodzieży"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -155,6 +170,7 @@
             "text": {
               "pl": "Wydawanie decyzji administracyjnych"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -173,6 +189,7 @@
             "text": {
               "pl": "Nie, w żadnym przypadku"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -180,6 +197,7 @@
             "text": {
               "pl": "Tak, kierując wniosek do podmiotu uprawnionego do podjęcia takiej inicjatywy"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -187,6 +205,7 @@
             "text": {
               "pl": "Tak, ale wyłącznie w sprawach dotyczących budżetu gminy"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -194,6 +213,7 @@
             "text": {
               "pl": "Tak, ale tylko raz w roku"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -212,6 +232,7 @@
             "text": {
               "pl": "7 dni"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -219,6 +240,7 @@
             "text": {
               "pl": "14 dni"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -226,6 +248,7 @@
             "text": {
               "pl": "60 dni"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -233,6 +256,7 @@
             "text": {
               "pl": "30 dni"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           }
@@ -251,6 +275,7 @@
             "text": {
               "pl": "Burmistrz Łasku"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -258,6 +283,7 @@
             "text": {
               "pl": "Młodzieżowa Rada Miejska w Łasku"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -265,6 +291,7 @@
             "text": {
               "pl": "Rada Miejska w Łasku"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -272,6 +299,7 @@
             "text": {
               "pl": "Rada Powiatu Łaskiego"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -290,6 +318,7 @@
             "text": {
               "pl": "2 lata"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -297,6 +326,7 @@
             "text": {
               "pl": "1 rok"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -304,6 +334,7 @@
             "text": {
               "pl": "3 lata"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -311,6 +342,7 @@
             "text": {
               "pl": "4 lata"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -329,6 +361,7 @@
             "text": {
               "pl": "Ukończyć szkolenie organizowane przez Urząd Miejski"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -336,6 +369,7 @@
             "text": {
               "pl": "Złożyć ślubowanie"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -343,6 +377,7 @@
             "text": {
               "pl": "Uzyskać zgodę Przewodniczącego Rady Miejskiej"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -350,6 +385,7 @@
             "text": {
               "pl": "Przedstawić indywidualny plan działalności"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -368,6 +404,7 @@
             "text": {
               "pl": "W przypadku nieobecności na jednej sesji"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -375,6 +412,7 @@
             "text": {
               "pl": "W przypadku głosowania przeciwko stanowisku Przewodniczącego"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -382,6 +420,7 @@
             "text": {
               "pl": "W przypadku pisemnego zrzeczenia się mandatu"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -389,6 +428,7 @@
             "text": {
               "pl": "W przypadku rezygnacji z członkostwa w zespole roboczym"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -407,6 +447,7 @@
             "text": {
               "pl": "Tak, zgodnie z procedurą określoną w Statucie"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -414,6 +455,7 @@
             "text": {
               "pl": "Nie, mandat jest nieodwołalny"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -421,6 +463,7 @@
             "text": {
               "pl": "Tak, na podstawie samodzielnej decyzji Burmistrza"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -428,6 +471,7 @@
             "text": {
               "pl": "Tak, na podstawie samodzielnej decyzji opiekuna MRM"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -446,6 +490,7 @@
             "text": {
               "pl": "Przewodniczący, Sekretarz i Skarbnik"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -453,6 +498,7 @@
             "text": {
               "pl": "Przewodniczący i dwóch Zastępców Przewodniczącego"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -460,6 +506,7 @@
             "text": {
               "pl": "Przewodniczący, jego Zastępca i opiekun"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -467,6 +514,7 @@
             "text": {
               "pl": "Przewodniczący, Rzecznik i Sekretarz"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -485,6 +533,7 @@
             "text": {
               "pl": "Są powoływani przez Burmistrza"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -492,6 +541,7 @@
             "text": {
               "pl": "Są wybierani przez opiekuna Rady"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -499,6 +549,7 @@
             "text": {
               "pl": "Są wskazywani przez dyrektorów szkół"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -506,6 +557,7 @@
             "text": {
               "pl": "Są wybierani przez młodzieżowych radnych w głosowaniu tajnym"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           }
@@ -524,6 +576,7 @@
             "text": {
               "pl": "Każdy młodzieżowy radny, również zgłaszając własną kandydaturę"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -531,6 +584,7 @@
             "text": {
               "pl": "Wyłącznie opiekun MRM"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -538,6 +592,7 @@
             "text": {
               "pl": "Wyłącznie Burmistrz Łasku"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -545,6 +600,7 @@
             "text": {
               "pl": "Grupa co najmniej pięciu młodzieżowych radnych"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -563,6 +619,7 @@
             "text": {
               "pl": "Burmistrz Łasku"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -570,6 +627,7 @@
             "text": {
               "pl": "Samodzielnie Przewodniczący MRM"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -577,6 +635,7 @@
             "text": {
               "pl": "Rada Miejska w Łasku spośród kandydatów wskazanych przez MRM"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -584,6 +643,7 @@
             "text": {
               "pl": "Dyrektorzy szkół z terenu gminy"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -602,6 +662,7 @@
             "text": {
               "pl": "Zatwierdzanie wszystkich uchwał MRM"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -609,6 +670,7 @@
             "text": {
               "pl": "Wspieranie radnych, koordynowanie ich działań i doradzanie w sytuacjach problemowych"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -616,6 +678,7 @@
             "text": {
               "pl": "Głosowanie w imieniu nieobecnych radnych"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -623,6 +686,7 @@
             "text": {
               "pl": "Samodzielne podejmowanie decyzji w imieniu MRM"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -641,6 +705,7 @@
             "text": {
               "pl": "Najstarszy wiekiem młodzieżowy radny"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -648,6 +713,7 @@
             "text": {
               "pl": "Przewodniczący Rady Miejskiej"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -655,6 +721,7 @@
             "text": {
               "pl": "Opiekun ustępującej Młodzieżowej Rady"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -662,6 +729,7 @@
             "text": {
               "pl": "Burmistrz Łasku"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           }
@@ -680,6 +748,7 @@
             "text": {
               "pl": "Przewodniczący Młodzieżowej Rady Miejskiej"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -687,6 +756,7 @@
             "text": {
               "pl": "Burmistrz Łasku"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -694,6 +764,7 @@
             "text": {
               "pl": "Przewodniczący Rady Miejskiej"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -701,6 +772,7 @@
             "text": {
               "pl": "Opiekun Młodzieżowej Rady Miejskiej"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -719,6 +791,7 @@
             "text": {
               "pl": "3 dni"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -726,6 +799,7 @@
             "text": {
               "pl": "7 dni"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -733,6 +807,7 @@
             "text": {
               "pl": "5 dni"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -740,6 +815,7 @@
             "text": {
               "pl": "14 dni"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -758,6 +834,7 @@
             "text": {
               "pl": "Co najmniej 1/4 składu Rady"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -765,6 +842,7 @@
             "text": {
               "pl": "Co najmniej 1/3 składu Rady"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -772,6 +850,7 @@
             "text": {
               "pl": "Co najmniej 1/2 składu Rady"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -779,6 +858,7 @@
             "text": {
               "pl": "Co najmniej 2/3 składu Rady"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -797,6 +877,7 @@
             "text": {
               "pl": "W ciągu 24 godzin"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -804,6 +885,7 @@
             "text": {
               "pl": "W ciągu 14 dni"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -811,6 +893,7 @@
             "text": {
               "pl": "W ciągu 30 dni"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -818,6 +901,7 @@
             "text": {
               "pl": "W ciągu 7 dni"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           }
@@ -836,6 +920,7 @@
             "text": {
               "pl": "Tak, ponieważ sesje Młodzieżowej Rady Miejskiej są jawne"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -843,6 +928,7 @@
             "text": {
               "pl": "Nie, sesje są dostępne wyłącznie dla radnych"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -850,6 +936,7 @@
             "text": {
               "pl": "Tak, ale tylko za zgodą Burmistrza"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -857,6 +944,7 @@
             "text": {
               "pl": "Tak, ale wyłącznie osoby pełnoletnie"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -875,6 +963,7 @@
             "text": {
               "pl": "Opiekun Młodzieżowej Rady Miejskiej"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -882,6 +971,7 @@
             "text": {
               "pl": "Najstarszy wiekiem radny obecny na sesji"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -889,6 +979,7 @@
             "text": {
               "pl": "Burmistrz Łasku"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -896,6 +987,7 @@
             "text": {
               "pl": "Osoba wyznaczona uprzednio do tego przez Przewodniczącego MRM"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -914,6 +1006,7 @@
             "text": {
               "pl": "Dwie sesje"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -921,6 +1014,7 @@
             "text": {
               "pl": "Trzy sesje"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -928,6 +1022,7 @@
             "text": {
               "pl": "Cztery sesje"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -935,6 +1030,7 @@
             "text": {
               "pl": "Statut nie określa minimalnej liczby sesji"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           }
@@ -953,6 +1049,7 @@
             "text": {
               "pl": "Wyłącznie członkowie Prezydium"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -960,6 +1057,7 @@
             "text": {
               "pl": "Grupa co najmniej trzech młodzieżowych radnych"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -967,6 +1065,7 @@
             "text": {
               "pl": "Każdy młodzieżowy radny"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -974,6 +1073,7 @@
             "text": {
               "pl": "Wyłącznie Przewodniczący MRM"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -992,6 +1092,7 @@
             "text": {
               "pl": "W głosowaniu jawnym, zwykłą większością głosów, przy obecności minimum połowy statutowego składu Rady"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -999,6 +1100,7 @@
             "text": {
               "pl": "W głosowaniu tajnym, większością 2/3 głosów"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -1006,6 +1108,7 @@
             "text": {
               "pl": "Jednogłośnie, niezależnie od liczby obecnych radnych"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -1013,6 +1116,7 @@
             "text": {
               "pl": "Na podstawie decyzji Przewodniczącego MRM"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -1031,6 +1135,7 @@
             "text": {
               "pl": "Nie, ponieważ za uchwałą nie zagłosowała ponad połowa obecnych"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -1038,6 +1143,7 @@
             "text": {
               "pl": "Nie, ponieważ głosy wstrzymujące się traktowane są jako głosy przeciwne"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -1045,6 +1151,7 @@
             "text": {
               "pl": "Nie, ponieważ wymagana jest jednomyślność"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -1052,6 +1159,7 @@
             "text": {
               "pl": "Tak, ponieważ liczba głosów „za” jest większa od liczby głosów „przeciw”"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           }
@@ -1070,6 +1178,7 @@
             "text": {
               "pl": "Wyłącznie tytuł i ogólne założenia uchwały"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -1077,6 +1186,7 @@
             "text": {
               "pl": "Tytuł, treść merytoryczną, uzasadnienie i termin wejścia w życie"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -1084,6 +1194,7 @@
             "text": {
               "pl": "Tytuł, listę obecności i wyniki głosowania"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -1091,6 +1202,7 @@
             "text": {
               "pl": "Tytuł, zgodę Burmistrza i opinię opiekuna"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -1109,6 +1221,7 @@
             "text": {
               "pl": "Wyłącznie poprzez uzyskanie zarządzenia Burmistrza"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -1116,6 +1229,7 @@
             "text": {
               "pl": "Poprzez decyzję dyrektorów szkół"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -1123,6 +1237,7 @@
             "text": {
               "pl": "Poprzez podjęcie uchwały o powołaniu zespołu roboczego"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -1130,6 +1245,7 @@
             "text": {
               "pl": "Poprzez zmianę Statutu Młodzieżowej Rady"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -1148,6 +1264,7 @@
             "text": {
               "pl": "Tak, zgodnie z zasadami określonymi w Statucie"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           },
@@ -1155,6 +1272,7 @@
             "text": {
               "pl": "Nie, ponieważ pełni funkcję społecznie"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -1162,6 +1280,7 @@
             "text": {
               "pl": "Tak, ale wyłącznie jeśli jest członkiem Prezydium"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -1169,6 +1288,7 @@
             "text": {
               "pl": "Tak, ale wyłącznie po ukończeniu 18. roku życia"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           }
@@ -1187,6 +1307,7 @@
             "text": {
               "pl": "Samodzielnie nakazać przewoźnikowi zmianę rozkładu jazdy"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -1194,6 +1315,7 @@
             "text": {
               "pl": "Wydać zarządzenie jako młodzieżowy radny"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
           },
@@ -1201,6 +1323,7 @@
             "text": {
               "pl": "Zgłosić sprawę na sesji i przedstawić projekt uchwały zawierający odpowiednie postulaty"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["2eb89fa4-5094-4a71-9202-65e33ee73492"]
           }
@@ -1213,9 +1336,12 @@
   "axes": [
     {
       "id": "aac83cbd-5d2f-460b-bb0c-2bd03850ee07",
-      "name": "{\"name\":\"Poziom wiedzy\"}",
+      "name": {
+        "pl": "Poziom wiedzy"
+      },
       "description": "Poziom wiedzy",
       "type": "compass_y_axis",
+      "isMain": false,
       "positiveOrientations": ["2eb89fa4-5094-4a71-9202-65e33ee73492"],
       "negativeOrientations": ["d969482a-9541-4823-9060-6d26d7c3eef3"]
     }

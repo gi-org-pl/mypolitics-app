@@ -1,6 +1,10 @@
 import type { DraftStoreError } from "@/types/draft-store";
 import type { OwnedQuizStatus } from "@/types/my-quizzes";
-import type { PublicationStatus } from "@/types/survey-publish";
+import type {
+  ApiOrientationType,
+  ApiPossibleAnswerType,
+  PublicationStatus,
+} from "@/types/survey-publish";
 
 // The browser database that keeps quiz drafts and their images, and the
 // channel on which one tab tells the others that it saved a draft.
@@ -17,6 +21,34 @@ export const LOCAL_ASSET_PREFIX = "local:";
 // keeps its version.
 export const PUBLICATION_DB_NAME = "mypolitics-quiz-publications";
 export const PUBLICATION_DB_VERSION = 1;
+
+// The API's type of each orientation kind of the draft. A kind it has no
+// type for is sent as OTHER.
+export const API_ORIENTATION_TYPES: Record<string, ApiOrientationType> = {
+  organisation: "PARTY",
+  idea: "IDEOLOGY",
+  identity: "IDENTITY",
+  pole: "COMPASS",
+  character: "PERSON",
+  value: "VALUE",
+  style: "STYLE",
+  place: "PLACE",
+  other: "OTHER",
+};
+
+// The API's type of each answer step of the draft; an answer without a step
+// is CUSTOM.
+export const API_ANSWER_TYPES: Record<string, ApiPossibleAnswerType> = {
+  agree_strongly: "STRONGLY_AGREE",
+  agree: "AGREE",
+  disagree: "DISAGREE",
+  disagree_strongly: "STRONGLY_DISAGREE",
+};
+
+// What a text the API requires gets when the draft has none in any language
+// (an axis or a category not named yet): the API takes no empty text, and the
+// app reads this one as no text (`packedTextSchema`).
+export const EMPTY_API_TEXT = "{}";
 
 // The survey endpoints the editor writes a draft's copy with, relative to the
 // API's base address. The status and the account's list are the owner's

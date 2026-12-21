@@ -1929,7 +1929,7 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     questionCount: 20,
     minutes: 3,
     colors: ["#2878B5"],
-    resultKinds: ["ideology"],
+    resultKinds: [],
     orientations: [
       {
         name: "Znajomość przywódców świata",
@@ -1941,7 +1941,7 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     questionCount: 29,
     minutes: 4,
     colors: ["#D52B3F"],
-    resultKinds: ["ideology"],
+    resultKinds: [],
     orientations: [
       {
         name: "Wiedza o Polsce",
@@ -1953,7 +1953,7 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
     questionCount: 20,
     minutes: 3,
     colors: ["#3276B1"],
-    resultKinds: ["ideology"],
+    resultKinds: [],
     orientations: [
       {
         name: "Wiedza o 50 stanach USA",

@@ -13,7 +13,7 @@ export interface SurveyPossibleAnswer {
   text: string;
   weight: number; // 0 when missing or not a number
   orientationIds: string[]; // only orientations the quiz has
-  step?: SurveyAnswerKind; // the scale step a quiz draft names; read before the text
+  step?: SurveyAnswerKind; // the scale step the answer names (its API type, or a quiz draft's step); read before the text
 }
 
 export interface SurveyQuestion {
@@ -39,7 +39,8 @@ export interface SurveyAxis {
   description?: string;
   positiveOrientationIds: string[]; // only orientations the quiz has
   negativeOrientationIds: string[]; // only orientations the quiz has
-  categoryName?: string;
+  categoryId?: string; // only a category the quiz has
+  categoryName?: string; // how a quiz published before names the category, when it has no id
   isMain: boolean;
 }
 

@@ -55,7 +55,7 @@ describe("toOrientationRequest()", () => {
     });
     const request = toOrientationRequest(draft, languages);
 
-    it("packs what the API has no field for, in every language, and sends the masculine image as a plain address and the avatar as its string", () => {
+    it("sends every key in its field, and packs only the forms of the name and the feminine image", () => {
       expect(request).toEqual({
         id: ID,
         type: "PARTY",
@@ -64,31 +64,25 @@ describe("toOrientationRequest()", () => {
             name: "Partia",
             m: "Kandydat",
             f: "Kandydatka",
-            slogan: "Naprzód",
-            websiteUrl: "https://partia.example.com",
-            isHidden: true,
-            isOfficial: true,
             imageF: "https://cdn.example.com/f.png",
           }),
           en: JSON.stringify({
             name: "Partia",
             m: "Candidate",
             f: "Kandydatka",
-            slogan: "Naprzód",
-            websiteUrl: "https://partia.example.com",
-            isHidden: true,
-            isOfficial: true,
             imageF: "https://cdn.example.com/f.png",
           }),
         },
-        description: {
-          pl: JSON.stringify({ short: "Krótko", long: "Długo" }),
-          en: JSON.stringify({ short: "Short", long: "Długo" }),
-        },
+        description: { pl: "Krótko", en: "Short" },
+        longDescription: { pl: "Długo", en: "Długo" },
+        slogan: { pl: "Naprzód", en: "Naprzód" },
+        website: "https://partia.example.com",
         color: "#4E8EAC",
         explanation: { pl: "Because", en: "Because" },
         logoUrl: "https://cdn.example.com/m.png",
         avatar: expect.stringMatching(/^1;2;/),
+        isHidden: true,
+        isOfficial: true,
         linkedOrientations: [LINKED_ID],
       });
     });
@@ -100,6 +94,8 @@ describe("toOrientationRequest()", () => {
           generalName: request.generalName.en,
           description: request.description.en,
           explanation: request.explanation?.en,
+          longDescription: request.longDescription?.en,
+          slogan: request.slogan?.en,
         }),
         { isOfficialQuiz: true },
       );
@@ -130,21 +126,35 @@ describe("toOrientationRequest()", () => {
   describe("given an orientation with only its name", () => {
     const request = toOrientationRequest(orientation(), languages);
 
-    it("sends the name as the description, the first colour of a new orientation, and the icon that fits its name as the avatar", () => {
+    it("sends the plain name, the name as the description, the first colour of a new orientation, unset marks, and the icon that fits its name as the avatar", () => {
       expect(request).toEqual({
         id: ID,
         type: "PARTY",
-        generalName: {
-          pl: JSON.stringify({ name: "Partia" }),
-          en: JSON.stringify({ name: "Partia" }),
-        },
-        description: {
-          pl: JSON.stringify({ short: "Partia" }),
-          en: JSON.stringify({ short: "Partia" }),
-        },
+        generalName: { pl: "Partia", en: "Partia" },
+        description: { pl: "Partia", en: "Partia" },
         color: ORIENTATION_PALETTE[ORIENTATION_COLOR_ORDER[0] - 1],
         avatar: toIconAvatarString(getNameIcon("Partia")),
+        isHidden: false,
+        isOfficial: false,
         linkedOrientations: [],
+      });
+    });
+
+    it("reads back with its plain name", () => {
+      expect(
+        toQuizOrientation(
+          orientationResponseSchema.parse({
+            ...request,
+            generalName: request.generalName.pl,
+            description: request.description.pl,
+          }),
+          { isOfficialQuiz: false },
+        ),
+      ).toMatchObject({
+        name: "Partia",
+        description: undefined,
+        isHidden: false,
+        isOfficial: false,
       });
     });
   });
@@ -277,24 +287,69 @@ describe("toOrientationRequest()", () => {
     it.each([
       ["name.m", "Kandydat"],
       ["name.f", "Kandydatka"],
-    ])("describes it by its %s form", (key, name) => {
-      const request = toOrientationRequest(
-        orientation({ copies: [{ key, lang: "pl", value: name }] }),
-        languages,
-      );
+    ])(
+      "describes it by its %s form, and keeps the form packed",
+      (key, name) => {
+        const request = toOrientationRequest(
+          orientation({ copies: [{ key, lang: "pl", value: name }] }),
+          languages,
+        );
 
-      expect(JSON.parse(request.description.pl ?? "")).toEqual({
-        short: name,
-      });
-    });
+        expect(request.description.pl).toBe(name);
+        expect(JSON.parse(request.generalName.pl ?? "")).toEqual({
+          [key.slice(-1)]: name,
+        });
+      },
+    );
 
-    it("sends an empty description when it has no name at all", () => {
+    it("sends the empty text the app reads as none when it has no name at all", () => {
       const request = toOrientationRequest(
         orientation({ copies: [] }),
         languages,
       );
 
-      expect(JSON.parse(request.description.pl ?? "")).toEqual({ short: "" });
+      expect(request.generalName).toEqual({ pl: "{}", en: "{}" });
+      expect(request.description).toEqual({ pl: "{}", en: "{}" });
+      expect(
+        toQuizOrientation(
+          orientationResponseSchema.parse({
+            ...request,
+            generalName: request.generalName.pl,
+            description: request.description.pl,
+          }),
+          { isOfficialQuiz: false },
+        ),
+      ).toMatchObject({ name: undefined, description: undefined });
+    });
+  });
+
+  describe("given a website that is not https", () => {
+    it("sends no website", () => {
+      expect(
+        toOrientationRequest(
+          orientation({
+            config: [{ key: "website", value: "http://partia.example.com" }],
+          }),
+          languages,
+        ),
+      ).not.toHaveProperty("website");
+    });
+  });
+
+  describe("given a feminine image only", () => {
+    it("packs it with the name and sends no logo", () => {
+      const request = toOrientationRequest(
+        orientation({
+          config: [{ key: "image.f", value: "https://cdn.example.com/f.png" }],
+        }),
+        languages,
+      );
+
+      expect(request).not.toHaveProperty("logoUrl");
+      expect(JSON.parse(request.generalName.pl ?? "")).toEqual({
+        name: "Partia",
+        imageF: "https://cdn.example.com/f.png",
+      });
     });
   });
 
@@ -303,29 +358,25 @@ describe("toOrientationRequest()", () => {
     ["idea", "IDEOLOGY"],
     ["identity", "IDENTITY"],
     ["pole", "COMPASS"],
+    ["character", "PERSON"],
+    ["value", "VALUE"],
+    ["style", "STYLE"],
+    ["place", "PLACE"],
+    ["other", "OTHER"],
   ])("given an orientation of the kind %s", (kind, type) => {
-    it(`sends the type ${type} and no kind`, () => {
+    it(`sends the type ${type} and a plain name`, () => {
       const request = toOrientationRequest(orientation({ kind }), languages);
 
       expect(request.type).toBe(type);
-      expect(JSON.parse(request.generalName.pl ?? "")).not.toHaveProperty(
-        "kind",
-      );
+      expect(request.generalName.pl).toBe("Partia");
     });
   });
 
   describe("given an orientation of a kind the API has no type for", () => {
-    it("sends it as an idea and packs its kind with the name", () => {
-      const request = toOrientationRequest(
-        orientation({ kind: "value" }),
-        languages,
-      );
-
-      expect(request.type).toBe("IDEOLOGY");
-      expect(JSON.parse(request.generalName.pl ?? "")).toEqual({
-        name: "Partia",
-        kind: "value",
-      });
+    it("sends it as OTHER", () => {
+      expect(
+        toOrientationRequest(orientation({ kind: "planet" }), languages).type,
+      ).toBe("OTHER");
     });
   });
 });

@@ -41,6 +41,26 @@ describe("toDraftAxis()", () => {
     });
   });
 
+  describe("given an axis that gives its category by id", () => {
+    it("takes that category, not the one its name names", () => {
+      const second = {
+        id: "00000000-0000-4000-8000-0000000000c2",
+        name: "Ekonomia",
+        weight: 1,
+        isHidden: false,
+      };
+
+      expect(
+        toDraftAxis(
+          { pl: { ...axis, categoryId: second.id } },
+          "pl",
+          [...categories, second],
+          0,
+        ).categoryId,
+      ).toBe(second.id);
+    });
+  });
+
   describe("given an axis of a type the draft does not know, in no category", () => {
     it("keeps the type as it is and has no category", () => {
       const draft = toDraftAxis(

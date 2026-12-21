@@ -22,86 +22,98 @@
       {
         "id": "0f607189-d5a2-44a3-80aa-dc4d7fddc327",
         "name": {
-          "pl": "{\"name\":\"1. Istota, podmiot, zadania i historia samorządu\"}"
+          "pl": "1. Istota, podmiot, zadania i historia samorządu"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "3b3dee5a-5e92-42d6-bd8b-e0fd9746e380",
         "name": {
-          "pl": "{\"name\":\"2. Demokracja bezpośrednia i partycypacja obywatelska\"}"
+          "pl": "2. Demokracja bezpośrednia i partycypacja obywatelska"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "18b2c083-7a9d-4bcb-a444-37a79bc913d8",
         "name": {
-          "pl": "{\"name\":\"3. Ustrój gminy - rada, wójt, urząd i jednostki pomocnicze\"}"
+          "pl": "3. Ustrój gminy - rada, wójt, urząd i jednostki pomocnicze"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "fd0ac2a7-bd22-4bad-ba80-08b9da0af14b",
         "name": {
-          "pl": "{\"name\":\"4. Powiat i województwo samorządowe\"}"
+          "pl": "4. Powiat i województwo samorządowe"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "eec90275-0255-426d-8b44-378ccda7bf6f",
         "name": {
-          "pl": "{\"name\":\"5. Jawność życia publicznego i mechanizmy antykorupcyjne\"}"
+          "pl": "5. Jawność życia publicznego i mechanizmy antykorupcyjne"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "e06756fe-78b7-4ea4-b85b-2fc63fb0f9d7",
         "name": {
-          "pl": "{\"name\":\"6. Współdziałanie JST i związki metropolitalne\"}"
+          "pl": "6. Współdziałanie JST i związki metropolitalne"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "48cdafb0-dc4c-44b9-8a56-efb5f56affc2",
         "name": {
-          "pl": "{\"name\":\"7. Akty prawa miejscowego, mienie i działalność gospodarcza JST\"}"
+          "pl": "7. Akty prawa miejscowego, mienie i działalność gospodarcza JST"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "ab196d4a-1656-47a0-b802-fecf89e3a9d1",
         "name": {
-          "pl": "{\"name\":\"8. Nadzór nad samorządem i kontrola sądowa\"}"
+          "pl": "8. Nadzór nad samorządem i kontrola sądowa"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "28ca5023-6ea8-4f22-9389-72ba5159a703",
         "name": {
-          "pl": "{\"name\":\"1. Ustrój i Samodzielność JST\",\"isHidden\":true}"
+          "pl": "1. Ustrój i Samodzielność JST"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": true
       },
       {
         "id": "154ec55c-d3d3-4ef0-b5e8-ac25bb4a5b8b",
         "name": {
-          "pl": "{\"name\":\"2. Demokracja i Obywatel\",\"isHidden\":true}"
+          "pl": "2. Demokracja i Obywatel"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": true
       },
       {
         "id": "c50cc158-c92a-4af9-a0dc-3c83c276eefd",
         "name": {
-          "pl": "{\"name\":\"3. Prawo, Jawność i Nadzór\",\"isHidden\":true}"
+          "pl": "3. Prawo, Jawność i Nadzór"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": true
       },
       {
         "id": "0525945f-276b-4c88-ad1f-e7795a425dc5",
         "name": {
-          "pl": "{\"name\":\"4. Gospodarka i Usługi Publiczne\",\"isHidden\":true}"
+          "pl": "4. Gospodarka i Usługi Publiczne"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": true
       }
     ],
     "orientations": [
@@ -109,10 +121,10 @@
         "id": "95486b28-9998-446d-b6d1-f43633e8ac47",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Decentralizm\"}"
+          "pl": "Decentralizm"
         },
         "description": {
-          "pl": "{\"short\":\"Silna samodzielność, szerokie kompetencje własne.\",\"long\":\"Uważasz, że jak najwięcej decyzji powinno zapadać jak najbliżej mieszkańców. Popierasz szerokie zadania własne gmin, domniemanie kompetencji na rzecz samorządu i ograniczanie ingerencji rządu w sprawy lokalne.\"}"
+          "pl": "Silna samodzielność, szerokie kompetencje własne."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -120,16 +132,21 @@
         "explanation": {
           "pl": "Wynik wzmacniają odpowiedzi popierające samodzielność samorządu: przekazywanie zadań gminom, pełne finansowanie zadań zleconych przez państwo, ograniczenie nadzoru do kontroli legalności i sprzeciw wobec ingerencji rządu."
         },
+        "longDescription": {
+          "pl": "Uważasz, że jak najwięcej decyzji powinno zapadać jak najbliżej mieszkańców. Popierasz szerokie zadania własne gmin, domniemanie kompetencji na rzecz samorządu i ograniczanie ingerencji rządu w sprawy lokalne."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Centralizm\"}"
+          "pl": "Centralizm"
         },
         "description": {
-          "pl": "{\"short\":\"Silna koordynacja rządowa, jednolite standardy ogólnokrajowe.\",\"long\":\"Uważasz, że państwo powinno pilnować jednolitych standardów usług publicznych w całym kraju. Popierasz silną koordynację rządową, szerokie uprawnienia nadzorcze i ostrożność wobec poszerzania samodzielności samorządów.\"}"
+          "pl": "Silna koordynacja rządowa, jednolite standardy ogólnokrajowe."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -137,16 +154,21 @@
         "explanation": {
           "pl": "Wynik wzmacniają odpowiedzi przyznające większą rolę rządowi, wojewodzie i premierowi: szersze uprawnienia nadzorcze, koordynację usług przez administrację rządową i jednolite zasady w całym kraju."
         },
+        "longDescription": {
+          "pl": "Uważasz, że państwo powinno pilnować jednolitych standardów usług publicznych w całym kraju. Popierasz silną koordynację rządową, szerokie uprawnienia nadzorcze i ostrożność wobec poszerzania samodzielności samorządów."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "6bfbd7ec-6e66-4b5f-b310-eeb86c1bae88",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Regionalizm i Metropolizacja\"}"
+          "pl": "Regionalizm i Metropolizacja"
         },
         "description": {
-          "pl": "{\"short\":\"Silne regiony i metropolie.\",\"long\":\"Dostrzegasz, że wiele wyzwań - transport, planowanie przestrzenne, rynek pracy - wykracza poza granice jednej gminy. Popierasz silne województwa, związki metropolitalne i trwałe struktury współpracy ponadlokalnej.\"}"
+          "pl": "Silne regiony i metropolie."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -154,16 +176,21 @@
         "explanation": {
           "pl": "Wynik wzmacniają odpowiedzi popierające autonomię województw, nowe związki metropolitalne, wzmocnienie GZM oraz przekazywanie usług wspólnym związkom samorządów."
         },
+        "longDescription": {
+          "pl": "Dostrzegasz, że wiele wyzwań - transport, planowanie przestrzenne, rynek pracy - wykracza poza granice jednej gminy. Popierasz silne województwa, związki metropolitalne i trwałe struktury współpracy ponadlokalnej."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "90d6bd34-78f6-47f5-a467-bf9a5009dc17",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Unitaryzm i Równomierny rozwój\"}"
+          "pl": "Unitaryzm i Równomierny rozwój"
         },
         "description": {
-          "pl": "{\"short\":\"Równoważenie potencjału mniejszych gmin.\",\"long\":\"Zależy Ci na tym, by mniejsze gminy i regiony nie zostawały w tyle za dużymi miastami. Wolisz jednolity podział zadań i wyrównywanie szans niż tworzenie nowych, silnych struktur metropolitalnych.\"}"
+          "pl": "Równoważenie potencjału mniejszych gmin."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -171,16 +198,21 @@
         "explanation": {
           "pl": "Wynik wzmacniają odpowiedzi sprzeciwiające się tworzeniu nowych metropolii i poszerzaniu autonomii regionów, a popierające zachowanie powiatów i równe standardy w całym kraju."
         },
+        "longDescription": {
+          "pl": "Zależy Ci na tym, by mniejsze gminy i regiony nie zostawały w tyle za dużymi miastami. Wolisz jednolity podział zadań i wyrównywanie szans niż tworzenie nowych, silnych struktur metropolitalnych."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "747574cd-c388-4b0c-b5bb-d0123428c8a4",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Silna Rada\"}"
+          "pl": "Silna Rada"
         },
         "description": {
-          "pl": "{\"short\":\"Równowaga organów, kluczowa rola organu stanowiącego.\",\"long\":\"Uważasz, że kolegialna rada jako organ stanowiący i kontrolny powinna równoważyć władzę wójta. Popierasz silną komisję rewizyjną, większy wpływ rady na sprawy kadrowe i finansowe oraz skuteczne narzędzia rozliczania organu wykonawczego.\"}"
+          "pl": "Równowaga organów, kluczowa rola organu stanowiącego."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -188,16 +220,21 @@
         "explanation": {
           "pl": "Wynik wzmacniają odpowiedzi przyznające radzie więcej kompetencji kosztem wójta, oddające przewodnictwo komisji kontrolnych radnym spoza zaplecza wójta i utrzymujące limit kadencji."
         },
+        "longDescription": {
+          "pl": "Uważasz, że kolegialna rada jako organ stanowiący i kontrolny powinna równoważyć władzę wójta. Popierasz silną komisję rewizyjną, większy wpływ rady na sprawy kadrowe i finansowe oraz skuteczne narzędzia rozliczania organu wykonawczego."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "74973121-69ef-4f16-9798-cfd4fb32a798",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Silny Wójt\"}"
+          "pl": "Silny Wójt"
         },
         "description": {
-          "pl": "{\"short\":\"Sprawne, jednoosobowe przywództwo wykonawcze.\",\"long\":\"Cenisz jednoosobowe przywództwo z silnym mandatem z wyborów bezpośrednich. Uważasz, że wójt powinien mieć swobodę działania i jasną odpowiedzialność za wynik, a nadmierne blokady ze strony rady utrudniają rozwój gminy.\"}"
+          "pl": "Sprawne, jednoosobowe przywództwo wykonawcze."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -205,16 +242,21 @@
         "explanation": {
           "pl": "Wynik wzmacniają odpowiedzi utrzymujące silną pozycję wójta, znoszące limit kadencji, popierające bezpośrednie wybory starosty i marszałka oraz samodzielne wydawanie przepisów porządkowych."
         },
+        "longDescription": {
+          "pl": "Cenisz jednoosobowe przywództwo z silnym mandatem z wyborów bezpośrednich. Uważasz, że wójt powinien mieć swobodę działania i jasną odpowiedzialność za wynik, a nadmierne blokady ze strony rady utrudniają rozwój gminy."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Partycypacja\"}"
+          "pl": "Partycypacja"
         },
         "description": {
-          "pl": "{\"short\":\"Bezpośredni wpływ mieszkańców na decyzje.\",\"long\":\"Chcesz, by mieszkańcy mieli realny wpływ na decyzje także między wyborami. Popierasz wiążące konsultacje, budżety obywatelskie, elektroniczne inicjatywy uchwałodawcze i silne jednostki pomocnicze.\"}"
+          "pl": "Bezpośredni wpływ mieszkańców na decyzje."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -222,16 +264,21 @@
         "explanation": {
           "pl": "Wynik wzmacniają odpowiedzi rozszerzające udział mieszkańców: wiążące konsultacje, obowiązkowy budżet obywatelski, łatwiejszy udział w debacie nad raportem o stanie gminy i skargi w interesie publicznym."
         },
+        "longDescription": {
+          "pl": "Chcesz, by mieszkańcy mieli realny wpływ na decyzje także między wyborami. Popierasz wiążące konsultacje, budżety obywatelskie, elektroniczne inicjatywy uchwałodawcze i silne jednostki pomocnicze."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "a3670ca0-f1e6-4c8b-af90-4026d77e2077",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Menedżeryzm\"}"
+          "pl": "Menedżeryzm"
         },
         "description": {
-          "pl": "{\"short\":\"Zarządzanie eksperckie i sprawne decyzje wybranych organów.\",\"long\":\"Uważasz, że gminą powinni zarządzać wybrani przedstawiciele i fachowcy, którzy biorą odpowiedzialność za decyzje. Cenisz sprawność, przewidywalność i stabilność inwestycji bardziej niż angażowanie mieszkańców w każdą decyzję.\"}"
+          "pl": "Zarządzanie eksperckie i sprawne decyzje wybranych organów."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -239,16 +286,21 @@
         "explanation": {
           "pl": "Wynik wzmacniają odpowiedzi pozostawiające decyzje inwestycyjne wybranym organom, utrzymujące opiniodawczy charakter konsultacji i ograniczające procedury, które spowalniają pracę urzędu."
         },
+        "longDescription": {
+          "pl": "Uważasz, że gminą powinni zarządzać wybrani przedstawiciele i fachowcy, którzy biorą odpowiedzialność za decyzje. Cenisz sprawność, przewidywalność i stabilność inwestycji bardziej niż angażowanie mieszkańców w każdą decyzję."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "5f84026d-1225-41ab-90c2-0b0b502bdfea",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Demokracja bezpośrednia\"}"
+          "pl": "Demokracja bezpośrednia"
         },
         "description": {
-          "pl": "{\"short\":\"Referenda, inicjatywy, wiążące konsultacje.\",\"long\":\"Uważasz, że w najważniejszych sprawach głos powinni mieć sami mieszkańcy. Popierasz referenda lokalne z niskimi progami ważności, inicjatywy obywatelskie i możliwość odwoływania przedstawicieli.\"}"
+          "pl": "Referenda, inicjatywy, wiążące konsultacje."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -256,16 +308,21 @@
         "explanation": {
           "pl": "Wynik wzmacniają odpowiedzi popierające zniesienie lub obniżenie progów referendalnych, wiążące konsultacje, automatyczne referendum po dwukrotnym nieudzieleniu wójtowi wotum zaufania i rozstrzyganie sporów w referendum."
         },
+        "longDescription": {
+          "pl": "Uważasz, że w najważniejszych sprawach głos powinni mieć sami mieszkańcy. Popierasz referenda lokalne z niskimi progami ważności, inicjatywy obywatelskie i możliwość odwoływania przedstawicieli."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "b587bbe4-7f7b-4a08-b73d-155c2bac8868",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Demokracja przedstawicielska\"}"
+          "pl": "Demokracja przedstawicielska"
         },
         "description": {
-          "pl": "{\"short\":\"Mandat wolny radnych i rozliczanie przy urnie.\",\"long\":\"Uważasz, że najlepszym sposobem rozliczania władzy lokalnej są regularne wybory. Cenisz mandat wolny radnych, stabilność kadencji i decyzje podejmowane przez wybranych przedstawicieli.\"}"
+          "pl": "Mandat wolny radnych i rozliczanie przy urnie."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -273,16 +330,21 @@
         "explanation": {
           "pl": "Wynik wzmacniają odpowiedzi pozostawiające kluczowe decyzje radzie i wójtowi, utrzymujące obecne progi referendalne i obecne zasady obywatelskiej inicjatywy uchwałodawczej."
         },
+        "longDescription": {
+          "pl": "Uważasz, że najlepszym sposobem rozliczania władzy lokalnej są regularne wybory. Cenisz mandat wolny radnych, stabilność kadencji i decyzje podejmowane przez wybranych przedstawicieli."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "af5ed88a-4b0b-486b-8487-f3aea2ed5f9c",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Inkluzywność\"}"
+          "pl": "Inkluzywność"
         },
         "description": {
-          "pl": "{\"short\":\"Silny głos młodzieży, seniorów i mniejszych grup.\",\"long\":\"Chcesz, by w samorządzie słychać było także głos grup, które rzadziej biorą udział w wyborach - młodzieży, seniorów i mieszkańców małych miejscowości. Popierasz rady młodzieżowe i rady seniorów z realnymi uprawnieniami oraz otwartą wspólnotę samorządową.\"}"
+          "pl": "Silny głos młodzieży, seniorów i mniejszych grup."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -290,16 +352,21 @@
         "explanation": {
           "pl": "Wynik wzmacniają odpowiedzi popierające obowiązkowe opiniowanie uchwał przez rady młodzieżowe i rady seniorów, otwartą przynależność do wspólnoty oraz udostępnianie mienia komunalnego inicjatywom mieszkańców."
         },
+        "longDescription": {
+          "pl": "Chcesz, by w samorządzie słychać było także głos grup, które rzadziej biorą udział w wyborach - młodzieży, seniorów i mieszkańców małych miejscowości. Popierasz rady młodzieżowe i rady seniorów z realnymi uprawnieniami oraz otwartą wspólnotę samorządową."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "57826da0-39e8-4399-8f41-08120862d135",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Tradycyjna reprezentacja\"}"
+          "pl": "Tradycyjna reprezentacja"
         },
         "description": {
-          "pl": "{\"short\":\"Klasyczny mandat ogólny bez ciał grupowych.\",\"long\":\"Uważasz, że mieszkańców najlepiej reprezentują radni wybrani w wyborach powszechnych, a dodatkowe ciała grupowe mogą rozmywać odpowiedzialność. Cenisz prosty, klasyczny model reprezentacji.\"}"
+          "pl": "Klasyczny mandat ogólny bez ciał grupowych."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -307,16 +374,21 @@
         "explanation": {
           "pl": "Wynik wzmacniają odpowiedzi sprzeciwiające się obowiązkowym uprawnieniom rad młodzieżowych i rad seniorów oraz poszerzaniu wpływu grup mieszkańców poza procedurą wyborczą."
         },
+        "longDescription": {
+          "pl": "Uważasz, że mieszkańców najlepiej reprezentują radni wybrani w wyborach powszechnych, a dodatkowe ciała grupowe mogą rozmywać odpowiedzialność. Cenisz prosty, klasyczny model reprezentacji."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "b8fc3fbf-6fb1-49c8-88e9-fe4e8f83debf",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Radykalna jawność\"}"
+          "pl": "Radykalna jawność"
         },
         "description": {
-          "pl": "{\"short\":\"Maksymalna otwartość danych, umów i majątku.\",\"long\":\"Uważasz, że wszystko, co dotyczy publicznych pieniędzy, powinno być jawne. Popierasz publikowanie wszystkich umów, szerokie oświadczenia majątkowe i łatwy dostęp do informacji publicznej.\"}"
+          "pl": "Maksymalna otwartość danych, umów i majątku."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -324,16 +396,21 @@
         "explanation": {
           "pl": "Wynik wzmacniają odpowiedzi popierające bezprogowy rejestr umów, jawność majątku małżonków, zaostrzenie zakazów antykorupcyjnych i swobodny dostęp do informacji przetworzonej."
         },
+        "longDescription": {
+          "pl": "Uważasz, że wszystko, co dotyczy publicznych pieniędzy, powinno być jawne. Popierasz publikowanie wszystkich umów, szerokie oświadczenia majątkowe i łatwy dostęp do informacji publicznej."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "1af470bd-941c-410d-abdf-dcb66cde497c",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Ochrona prywatności i sprawności\"}"
+          "pl": "Ochrona prywatności i sprawności"
         },
         "description": {
-          "pl": "{\"short\":\"Ochrona sfery prywatnej urzędników i płynności pracy.\",\"long\":\"Uważasz, że jawność jest ważna, ale ma granice - prywatność rodzin osób pełniących funkcje publiczne i sprawne działanie urzędu też są wartościami. Obawiasz się, że nadmierne obowiązki i zakazy zniechęcą ludzi do pracy w samorządzie.\"}"
+          "pl": "Ochrona sfery prywatnej urzędników i płynności pracy."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -341,16 +418,21 @@
         "explanation": {
           "pl": "Wynik wzmacniają odpowiedzi chroniące prywatność osób niepełniących funkcji publicznych, dopuszczające ograniczenia w udostępnianiu informacji przetworzonej i sprzeciwiające się rozszerzaniu zakazów gospodarczych na wszystkich radnych."
         },
+        "longDescription": {
+          "pl": "Uważasz, że jawność jest ważna, ale ma granice - prywatność rodzin osób pełniących funkcje publiczne i sprawne działanie urzędu też są wartościami. Obawiasz się, że nadmierne obowiązki i zakazy zniechęcą ludzi do pracy w samorządzie."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "4ddd9dd5-ea7b-4c4a-8d23-f5a297d9cc94",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Nadzór prawny (Sądowy)\"}"
+          "pl": "Nadzór prawny (Sądowy)"
         },
         "description": {
-          "pl": "{\"short\":\"Nadzór ograniczony do kontroli legalności, sprawowany przez niezależne sądy administracyjne.\",\"long\":\"Uważasz, że samorząd powinien być kontrolowany wyłącznie pod kątem zgodności z prawem, a spory z rządem powinien rozstrzygać niezależny sąd administracyjny. Obawiasz się, że nadzór oceniający celowość decyzji mógłby służyć politycznym naciskom.\"}"
+          "pl": "Nadzór ograniczony do kontroli legalności, sprawowany przez niezależne sądy administracyjne."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -358,16 +440,21 @@
         "explanation": {
           "pl": "Wynik wzmacniają odpowiedzi ograniczające nadzór do kryterium legalności, przyznające główną rolę sądom administracyjnym i poszerzające dostęp mieszkańców do sądu."
         },
+        "longDescription": {
+          "pl": "Uważasz, że samorząd powinien być kontrolowany wyłącznie pod kątem zgodności z prawem, a spory z rządem powinien rozstrzygać niezależny sąd administracyjny. Obawiasz się, że nadzór oceniający celowość decyzji mógłby służyć politycznym naciskom."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "86b15090-9068-457a-b25e-8831820bb2dc",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Nadzór merytoryczny (Rządowy)\"}"
+          "pl": "Nadzór merytoryczny (Rządowy)"
         },
         "description": {
-          "pl": "{\"short\":\"Aktywna kontrola celowości i rzetelności przez rząd.\",\"long\":\"Uważasz, że organy państwa powinny kontrolować nie tylko legalność, ale też celowość i gospodarność decyzji samorządów. Popierasz silne uprawnienia wojewody, RIO i premiera jako zabezpieczenie przed złym zarządzaniem i zadłużaniem gmin.\"}"
+          "pl": "Aktywna kontrola celowości i rzetelności przez rząd."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -375,16 +462,21 @@
         "explanation": {
           "pl": "Wynik wzmacniają odpowiedzi poszerzające nadzór o kryterium celowości oraz utrzymujące lub wzmacniające uprawnienia wojewody, RIO i premiera, w tym zarząd komisaryczny."
         },
+        "longDescription": {
+          "pl": "Uważasz, że organy państwa powinny kontrolować nie tylko legalność, ale też celowość i gospodarność decyzji samorządów. Popierasz silne uprawnienia wojewody, RIO i premiera jako zabezpieczenie przed złym zarządzaniem i zadłużaniem gmin."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "db81027b-6f54-473b-b255-7ecc35f7c9eb",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Komunalizm\"}"
+          "pl": "Komunalizm"
         },
         "description": {
-          "pl": "{\"short\":\"Silny sektor komunalny, mieszkania i usługi realizowane przez JST.\",\"long\":\"Uważasz, że gmina powinna sama zapewniać kluczowe usługi i budować wspólny majątek. Popierasz mieszkania komunalne, spółki komunalne i ochronę mienia komunalnego przed wyprzedażą.\"}"
+          "pl": "Silny sektor komunalny, mieszkania i usługi realizowane przez JST."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -392,16 +484,21 @@
         "explanation": {
           "pl": "Wynik wzmacniają odpowiedzi popierające powiększanie zasobu komunalnego, swobodę tworzenia spółek gminnych i wspólne wykonywanie usług przez związki samorządów."
         },
+        "longDescription": {
+          "pl": "Uważasz, że gmina powinna sama zapewniać kluczowe usługi i budować wspólny majątek. Popierasz mieszkania komunalne, spółki komunalne i ochronę mienia komunalnego przed wyprzedażą."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "c7f2247f-2212-4858-a092-5ae966ae1adf",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Subsydiarność rynkowa\"}"
+          "pl": "Subsydiarność rynkowa"
         },
         "description": {
-          "pl": "{\"short\":\"Zlecanie usług firmom prywatnym i NGO, ograniczanie spółek JST.\",\"long\":\"Uważasz, że gmina nie musi sama wykonywać wszystkich usług - tam, gdzie firmy prywatne lub organizacje pozarządowe zrobią to taniej i lepiej, powinna je zlecać. Podchodzisz sceptycznie do rozbudowy spółek komunalnych.\"}"
+          "pl": "Zlecanie usług firmom prywatnym i NGO, ograniczanie spółek JST."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -409,16 +506,21 @@
         "explanation": {
           "pl": "Wynik wzmacniają odpowiedzi popierające sprzedaż zbędnego mienia na rynku, sprzeciwiające się komercyjnej działalności spółek gminnych i rozszerzaniu zakazów gospodarczych na wszystkich radnych."
         },
+        "longDescription": {
+          "pl": "Uważasz, że gmina nie musi sama wykonywać wszystkich usług - tam, gdzie firmy prywatne lub organizacje pozarządowe zrobią to taniej i lepiej, powinna je zlecać. Podchodzisz sceptycznie do rozbudowy spółek komunalnych."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "725b4e45-0756-4230-a41a-cf36db50a1c2",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Lokalny Partycypator\"}"
+          "pl": "Lokalny Partycypator"
         },
         "description": {
-          "pl": "{\"short\":\"„Władza zaczyna się na Twojej ulicy!\\\"\",\"long\":\"Wierzysz, że mieszkańcy sami najlepiej znają potrzeby swojego otoczenia. Popierasz wiążące konsultacje społeczne, niższe progi referendalne, szerokie budżety obywatelskie oraz silny głos rad młodzieżowych i rad seniorów. Chcesz, by władza lokalna dzieliła się decyzyjnością na każdym etapie.\"}"
+          "pl": "„Władza zaczyna się na Twojej ulicy!\""
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -426,16 +528,21 @@
         "explanation": {
           "pl": "Profil osiowy: Decentralizm + Partycypacja + Demokracja bezpośrednia + Inkluzywność."
         },
+        "longDescription": {
+          "pl": "Wierzysz, że mieszkańcy sami najlepiej znają potrzeby swojego otoczenia. Popierasz wiążące konsultacje społeczne, niższe progi referendalne, szerokie budżety obywatelskie oraz silny głos rad młodzieżowych i rad seniorów. Chcesz, by władza lokalna dzieliła się decyzyjnością na każdym etapie."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "05fb468f-bd45-468e-af32-161b439e5dc1",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Samorządowy Menedżer\"}"
+          "pl": "Samorządowy Menedżer"
         },
         "description": {
-          "pl": "{\"short\":\"„Sprawna gmina działa jak dobrze zarządzany projekt.\\\"\",\"long\":\"Cenisz skuteczność, stabilność inwestycyjną i jasną odpowiedzialność za wynik. Uważasz, że po wyborach włodarz powinien mieć swobodę działania bez nadmiernych blokad biurokratycznych, a tam, gdzie rynek lub organizacje pozarządowe wykonają usługę taniej i lepiej, gmina nie powinna budować własnych spółek.\"}"
+          "pl": "„Sprawna gmina działa jak dobrze zarządzany projekt.\""
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -443,16 +550,21 @@
         "explanation": {
           "pl": "Profil osiowy: Decentralizm + Menedżeryzm + Silny Wójt + Subsydiarność rynkowa."
         },
+        "longDescription": {
+          "pl": "Cenisz skuteczność, stabilność inwestycyjną i jasną odpowiedzialność za wynik. Uważasz, że po wyborach włodarz powinien mieć swobodę działania bez nadmiernych blokad biurokratycznych, a tam, gdzie rynek lub organizacje pozarządowe wykonają usługę taniej i lepiej, gmina nie powinna budować własnych spółek."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "27ab525f-bab5-4061-a4ac-1f523118cf08",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Obywatelski Kontroler\"}"
+          "pl": "Obywatelski Kontroler"
         },
         "description": {
-          "pl": "{\"short\":\"„Publiczne pieniądze wymagają szklanych ścian.\\\"\",\"long\":\"Najwyżej stawiasz przejrzystość, mechanizmy antykorupcyjne i równowagę między organami. Chcesz pełnej jawności umów, rygorystycznych oświadczeń majątkowych, silnej pozycji komisji rewizyjnej oraz łatwego dostępu obywateli do sądów administracyjnych.\"}"
+          "pl": "„Publiczne pieniądze wymagają szklanych ścian.\""
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -460,16 +572,21 @@
         "explanation": {
           "pl": "Profil osiowy: Radykalna jawność + Nadzór prawny (Sądowy) + Silna Rada + Partycypacja."
         },
+        "longDescription": {
+          "pl": "Najwyżej stawiasz przejrzystość, mechanizmy antykorupcyjne i równowagę między organami. Chcesz pełnej jawności umów, rygorystycznych oświadczeń majątkowych, silnej pozycji komisji rewizyjnej oraz łatwego dostępu obywateli do sądów administracyjnych."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "d0cf7928-cd2e-414d-8bf1-292ad600e31f",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Metropolitalny Wizjoner\"}"
+          "pl": "Metropolitalny Wizjoner"
         },
         "description": {
-          "pl": "{\"short\":\"„Przyszłość należy do silnych regionów i zintegrowanych aglomeracji.\\\"\",\"long\":\"Dostrzegasz, że współczesne wyzwania - transport, planowanie przestrzenne, klimat czy rynek pracy - wykraczają poza granice pojedynczych gmin. Popierasz tworzenie silnych związków metropolitalnych z twardymi kompetencjami, autonomię finansową województw oraz wspólne inwestycje ponadlokalne.\"}"
+          "pl": "„Przyszłość należy do silnych regionów i zintegrowanych aglomeracji.\""
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -477,16 +594,21 @@
         "explanation": {
           "pl": "Profil osiowy: Regionalizm i Metropolizacja + Decentralizm + Komunalizm + Silny Wójt."
         },
+        "longDescription": {
+          "pl": "Dostrzegasz, że współczesne wyzwania - transport, planowanie przestrzenne, klimat czy rynek pracy - wykraczają poza granice pojedynczych gmin. Popierasz tworzenie silnych związków metropolitalnych z twardymi kompetencjami, autonomię finansową województw oraz wspólne inwestycje ponadlokalne."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "1ae1a1fa-0fc3-40bd-949e-985747d39fa5",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Państwowiec-Legalista\"}"
+          "pl": "Państwowiec-Legalista"
         },
         "description": {
-          "pl": "{\"short\":\"„Jednolite państwo to równe szanse i pewność prawa dla każdego obywatela.\\\"\",\"long\":\"Obawiasz się nadmiernego rozdrobnienia państwa i nierówności między bogatymi a biednymi gminami. Popierasz silne narzędzia nadzorcze wojewody, rządu i Regionalnych Izb Obrachunkowych, jednolite standardy w całym kraju oraz prymat stabilnej demokracji przedstawicielskiej nad częstymi referendami.\"}"
+          "pl": "„Jednolite państwo to równe szanse i pewność prawa dla każdego obywatela.\""
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -494,16 +616,21 @@
         "explanation": {
           "pl": "Profil osiowy: Centralizm + Nadzór merytoryczny (Rządowy) + Demokracja przedstawicielska + Menedżeryzm."
         },
+        "longDescription": {
+          "pl": "Obawiasz się nadmiernego rozdrobnienia państwa i nierówności między bogatymi a biednymi gminami. Popierasz silne narzędzia nadzorcze wojewody, rządu i Regionalnych Izb Obrachunkowych, jednolite standardy w całym kraju oraz prymat stabilnej demokracji przedstawicielskiej nad częstymi referendami."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "6ecc8e24-b988-405b-b949-9eceae0264ef",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Strażnik Wspólnoty\"}"
+          "pl": "Strażnik Wspólnoty"
         },
         "description": {
-          "pl": "{\"short\":\"„Samorząd to wspólny majątek i solidarność sąsiedzka.\\\"\",\"long\":\"Traktujesz gminę i sołectwo jako wspólnotę opartą na solidarności, a nie przedsiębiorstwo. Bronisz majątku komunalnego przed wyprzedażą, popierasz budownictwo komunalne i własne usługi publiczne, a jednocześnie dbasz o to, by mniejsze gminy i sołectwa nie zostały w tyle za wielkimi aglomeracjami.\"}"
+          "pl": "„Samorząd to wspólny majątek i solidarność sąsiedzka.\""
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -511,16 +638,21 @@
         "explanation": {
           "pl": "Profil osiowy: Komunalizm + Unitaryzm i Równomierny rozwój + Silna Rada + Inkluzywność."
         },
+        "longDescription": {
+          "pl": "Traktujesz gminę i sołectwo jako wspólnotę opartą na solidarności, a nie przedsiębiorstwo. Bronisz majątku komunalnego przed wyprzedażą, popierasz budownictwo komunalne i własne usługi publiczne, a jednocześnie dbasz o to, by mniejsze gminy i sołectwa nie zostały w tyle za wielkimi aglomeracjami."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "febf6840-3ee7-4672-a916-931d46070537",
-        "type": "IDEOLOGY",
+        "type": "VALUE",
         "generalName": {
-          "pl": "{\"name\":\"Radykalny Metropolita\",\"kind\":\"value\"}"
+          "pl": "Radykalny Metropolita"
         },
         "description": {
-          "pl": "{\"short\":\"Metropolia to przyszłość - z własnymi pieniędzmi i twardymi kompetencjami.\",\"long\":\"Konsekwentnie popierasz tworzenie związków metropolitalnych we wszystkich dużych aglomeracjach, z udziałem w PIT i przejęciem kluczowych zadań od miast - od planowania przestrzennego po transport. Uważasz, że obszar metropolitalny powinien działać jak jeden organizm.\"}"
+          "pl": "Metropolia to przyszłość - z własnymi pieniędzmi i twardymi kompetencjami."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -528,16 +660,21 @@
         "explanation": {
           "pl": "Warunek przyznania (100% zgodności): Maksymalne poparcie dla tworzenia nowych związków metropolitalnych z udziałem w PIT oraz przekazania im twardych kompetencji od miast. Powiązane pytania: 38, 39."
         },
+        "longDescription": {
+          "pl": "Konsekwentnie popierasz tworzenie związków metropolitalnych we wszystkich dużych aglomeracjach, z udziałem w PIT i przejęciem kluczowych zadań od miast - od planowania przestrzennego po transport. Uważasz, że obszar metropolitalny powinien działać jak jeden organizm."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "c354e0a4-3e5b-470e-839a-4af02dbca42c",
-        "type": "IDEOLOGY",
+        "type": "VALUE",
         "generalName": {
-          "pl": "{\"name\":\"Purysta Antykorupcyjny\",\"kind\":\"value\"}"
+          "pl": "Purysta Antykorupcyjny"
         },
         "description": {
-          "pl": "{\"short\":\"Żadnych konfliktów interesów - bez wyjątków.\",\"long\":\"Popierasz najostrzejsze rozwiązania antykorupcyjne: zakaz prowadzenia działalności gospodarczej dla wszystkich radnych, zakaz zatrudniania rodzin w jednostkach gminnych i jawność majątku małżonków. Akceptujesz wysokie wymagania wobec osób pełniących funkcje publiczne, nawet kosztem ich prywatności.\"}"
+          "pl": "Żadnych konfliktów interesów - bez wyjątków."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -545,16 +682,21 @@
         "explanation": {
           "pl": "Warunek przyznania (100% zgodności): Konsekwentne poparcie dla zaostrzenia zakazów gospodarczych, rozszerzenia zakazów zatrudniania rodzin i pełnej jawności majątku współmałżonków. Powiązane pytania: 32, 33, 34."
         },
+        "longDescription": {
+          "pl": "Popierasz najostrzejsze rozwiązania antykorupcyjne: zakaz prowadzenia działalności gospodarczej dla wszystkich radnych, zakaz zatrudniania rodzin w jednostkach gminnych i jawność majątku małżonków. Akceptujesz wysokie wymagania wobec osób pełniących funkcje publiczne, nawet kosztem ich prywatności."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "444f6c74-28d7-4cce-825b-f8de4d020cd2",
-        "type": "IDEOLOGY",
+        "type": "VALUE",
         "generalName": {
-          "pl": "{\"name\":\"Zwolennik Modelu z lat 1928–1939\",\"kind\":\"value\"}"
+          "pl": "Zwolennik Modelu z lat 1928–1939"
         },
         "description": {
-          "pl": "{\"short\":\"Silna administracja rządowa w terenie i samorząd ściśle z nią powiązany.\",\"long\":\"Inspirują Cię rozwiązania przyjęte w Polsce od końca lat 20. do 1939 r.: zespolona administracja ogólna z silną pozycją wojewody i starosty jako przedstawicieli rządu oraz ustrój wsi oparty na gminach zbiorowych i gromadach. Uważasz, że ścisłe powiązanie samorządu z administracją państwową daje spójność i sprawność działania.\"}"
+          "pl": "Silna administracja rządowa w terenie i samorząd ściśle z nią powiązany."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -562,16 +704,21 @@
         "explanation": {
           "pl": "Warunek przyznania (100% zgodności): Konsekwentne poparcie dla rozwiązań z lat 1928–1939: administracji zespolonej, w której wojewoda i starosta jako przedstawiciele rządu kierowali administracją w terenie (rozporządzenie Prezydenta RP z 19 stycznia 1928 r.), oraz gmin zbiorowych z gromadami ściśle powiązanych z administracją rządową (ustawa scaleniowa z 23 marca 1933 r.). Powiązane pytania: 4, 5."
         },
+        "longDescription": {
+          "pl": "Inspirują Cię rozwiązania przyjęte w Polsce od końca lat 20. do 1939 r.: zespolona administracja ogólna z silną pozycją wojewody i starosty jako przedstawicieli rządu oraz ustrój wsi oparty na gminach zbiorowych i gromadach. Uważasz, że ścisłe powiązanie samorządu z administracją państwową daje spójność i sprawność działania."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "a73f3054-3415-4912-a2e0-2f9f509729ad",
-        "type": "IDEOLOGY",
+        "type": "VALUE",
         "generalName": {
-          "pl": "{\"name\":\"Likwidator Powiatów\",\"kind\":\"value\"}"
+          "pl": "Likwidator Powiatów"
         },
         "description": {
-          "pl": "{\"short\":\"Trzy szczeble samorządu to o jeden za dużo.\",\"long\":\"Uważasz, że powiat jest zbędnym ogniwem samorządu. Chcesz przekazać jego zadania - szkoły ponadpodstawowe, drogi powiatowe czy szpitale - wzmocnionym gminom, związkom międzygminnym i województwom.\"}"
+          "pl": "Trzy szczeble samorządu to o jeden za dużo."
         },
         "color": "#B24C4C",
         "logoUrl": null,
@@ -579,6 +726,11 @@
         "explanation": {
           "pl": "Warunek przyznania (100% zgodności): Wyraźne opowiedzenie się za zniesieniem szczebla powiatowego i przeniesieniem jego zadań do gmin oraz związków międzygminnych. Powiązane pytania: 24."
         },
+        "longDescription": {
+          "pl": "Uważasz, że powiat jest zbędnym ogniwem samorządu. Chcesz przekazać jego zadania - szkoły ponadpodstawowe, drogi powiatowe czy szpitale - wzmocnionym gminom, związkom międzygminnym i województwom."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       }
     ],
@@ -596,8 +748,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "af5ed88a-4b0b-486b-8487-f3aea2ed5f9c",
@@ -607,8 +760,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "af5ed88a-4b0b-486b-8487-f3aea2ed5f9c",
@@ -618,8 +772,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "57826da0-39e8-4399-8f41-08120862d135",
@@ -628,8 +783,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "57826da0-39e8-4399-8f41-08120862d135",
@@ -651,8 +807,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -662,8 +819,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -673,8 +831,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -683,8 +842,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -706,8 +866,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -717,8 +878,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -728,8 +890,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -739,8 +902,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -763,8 +927,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -774,8 +939,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -785,8 +951,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -795,8 +962,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -820,6 +988,7 @@
             "text": {
               "pl": "Silne gromady wiejskie z własnym majątkiem i organami (sołtys, rada gromadzka) działające wewnątrz większych gmin zbiorowych (ustawa scaleniowa z 1933 r.)"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "725b4e45-0756-4230-a41a-cf36db50a1c2",
@@ -831,6 +1000,7 @@
             "text": {
               "pl": "Ścisłe powiązanie samorządu z administracją rządową dla sprawnego wykonywania polityki państwa (lata 30. XX w.)"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -842,6 +1012,7 @@
             "text": {
               "pl": "Różnorodność ustrojowa regionów (jak autonomia województwa śląskiego z własnym Sejmem Śląskim i Skarbem Śląskim w latach 1920–1939)"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -853,6 +1024,7 @@
             "text": {
               "pl": "Odrodzony w 1990 r. samorząd gminny, w pełni oddzielony od administracji rządowej i uzupełniony w 1999 r. o samorządowe powiaty i województwa"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -874,8 +1046,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -885,8 +1058,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -896,8 +1070,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -907,8 +1082,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -931,8 +1107,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "a3670ca0-f1e6-4c8b-af90-4026d77e2077",
@@ -942,8 +1119,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "a3670ca0-f1e6-4c8b-af90-4026d77e2077",
@@ -953,8 +1131,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -964,8 +1143,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -988,8 +1168,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -999,8 +1180,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -1010,8 +1192,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "a3670ca0-f1e6-4c8b-af90-4026d77e2077",
@@ -1021,8 +1204,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "a3670ca0-f1e6-4c8b-af90-4026d77e2077",
@@ -1047,6 +1231,7 @@
             "text": {
               "pl": "Należy całkowicie znieść progi frekwencyjne - decydują ci, którzy przyszli zagłosować"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -1058,6 +1243,7 @@
             "text": {
               "pl": "Należy obniżyć próg dla referendów merytorycznych (np. do 15%), ale zachować wysoki próg przy odwoływaniu władz"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -1068,6 +1254,7 @@
             "text": {
               "pl": "Obecne progi (30% i 3/5) są optymalne i chronią samorząd przed paraliżem ze strony małych grup nacisku"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "b587bbe4-7f7b-4a08-b73d-155c2bac8868",
@@ -1078,6 +1265,7 @@
             "text": {
               "pl": "Referenda odwoławcze powinny zostać zlikwidowane na rzecz stabilnej, pełnej kadencji władz"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "74973121-69ef-4f16-9798-cfd4fb32a798",
@@ -1100,8 +1288,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -1111,8 +1300,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -1122,8 +1312,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -1133,8 +1324,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -1157,8 +1349,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -1169,8 +1362,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -1181,8 +1375,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "a3670ca0-f1e6-4c8b-af90-4026d77e2077",
@@ -1192,8 +1387,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "a3670ca0-f1e6-4c8b-af90-4026d77e2077",
@@ -1216,8 +1412,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -1228,8 +1425,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -1240,8 +1438,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "a3670ca0-f1e6-4c8b-af90-4026d77e2077",
@@ -1251,8 +1450,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "a3670ca0-f1e6-4c8b-af90-4026d77e2077",
@@ -1275,8 +1475,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -1287,8 +1488,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -1299,8 +1501,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "b587bbe4-7f7b-4a08-b73d-155c2bac8868",
@@ -1310,8 +1513,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "b587bbe4-7f7b-4a08-b73d-155c2bac8868",
@@ -1334,8 +1538,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "747574cd-c388-4b0c-b5bb-d0123428c8a4",
@@ -1345,8 +1550,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "747574cd-c388-4b0c-b5bb-d0123428c8a4",
@@ -1356,8 +1562,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "74973121-69ef-4f16-9798-cfd4fb32a798",
@@ -1367,8 +1574,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "74973121-69ef-4f16-9798-cfd4fb32a798",
@@ -1391,8 +1599,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -1402,8 +1611,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -1413,8 +1623,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "747574cd-c388-4b0c-b5bb-d0123428c8a4",
@@ -1424,8 +1635,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "747574cd-c388-4b0c-b5bb-d0123428c8a4",
@@ -1448,8 +1660,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "747574cd-c388-4b0c-b5bb-d0123428c8a4",
@@ -1459,8 +1672,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "747574cd-c388-4b0c-b5bb-d0123428c8a4",
@@ -1470,8 +1684,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "74973121-69ef-4f16-9798-cfd4fb32a798",
@@ -1481,8 +1696,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "74973121-69ef-4f16-9798-cfd4fb32a798",
@@ -1505,8 +1721,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "747574cd-c388-4b0c-b5bb-d0123428c8a4",
@@ -1516,8 +1733,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "747574cd-c388-4b0c-b5bb-d0123428c8a4",
@@ -1527,8 +1745,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "74973121-69ef-4f16-9798-cfd4fb32a798",
@@ -1538,8 +1757,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "74973121-69ef-4f16-9798-cfd4fb32a798",
@@ -1564,6 +1784,7 @@
             "text": {
               "pl": "Wyłącznie mieszkańcy gminy w referendum lokalnym"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -1575,6 +1796,7 @@
             "text": {
               "pl": "Niezależny sąd administracyjny po rozpatrzeniu skargi wojewody lub mieszkańców"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4ddd9dd5-ea7b-4c4a-8d23-f5a297d9cc94",
@@ -1585,6 +1807,7 @@
             "text": {
               "pl": "Sejm RP na wniosek premiera - zgodnie z obecnym rozwiązaniem ustawowym"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -1595,6 +1818,7 @@
             "text": {
               "pl": "Prezes Rady Ministrów w trybie szybkiej decyzji administracyjnej dla sprawnego usunięcia naruszeń"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -1617,8 +1841,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -1628,8 +1853,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -1639,8 +1865,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "747574cd-c388-4b0c-b5bb-d0123428c8a4",
@@ -1650,8 +1877,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "747574cd-c388-4b0c-b5bb-d0123428c8a4",
@@ -1674,8 +1902,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "747574cd-c388-4b0c-b5bb-d0123428c8a4",
@@ -1685,8 +1914,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "747574cd-c388-4b0c-b5bb-d0123428c8a4",
@@ -1696,8 +1926,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "74973121-69ef-4f16-9798-cfd4fb32a798",
@@ -1707,8 +1938,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "74973121-69ef-4f16-9798-cfd4fb32a798",
@@ -1731,8 +1963,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "b8fc3fbf-6fb1-49c8-88e9-fe4e8f83debf",
@@ -1742,8 +1975,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "b8fc3fbf-6fb1-49c8-88e9-fe4e8f83debf",
@@ -1753,8 +1987,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "74973121-69ef-4f16-9798-cfd4fb32a798",
@@ -1764,8 +1999,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "74973121-69ef-4f16-9798-cfd4fb32a798",
@@ -1788,8 +2024,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "b8fc3fbf-6fb1-49c8-88e9-fe4e8f83debf",
@@ -1800,8 +2037,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "b8fc3fbf-6fb1-49c8-88e9-fe4e8f83debf",
@@ -1812,8 +2050,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -1823,8 +2062,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -1849,6 +2089,7 @@
             "text": {
               "pl": "Powinny otrzymać obowiązkowy, wyodrębniony budżet (jak obowiązkowy fundusz sołecki/osiedlowy) oraz szersze kompetencje decyzyjne"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -1861,6 +2102,7 @@
             "text": {
               "pl": "Powinny pozostać ciałami głównie doradczo-integracyjnymi, a decyzje inwestycyjne i obsługa powinny być skupione w urzędzie gminy"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "a3670ca0-f1e6-4c8b-af90-4026d77e2077",
@@ -1871,6 +2113,7 @@
             "text": {
               "pl": "Jednostki pomocnicze powinny uzyskać ograniczoną osobowość prawną i samodzielnie zarządzać lokalnymi obiektami (np. świetlicami, parkami)"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -1881,6 +2124,7 @@
             "text": {
               "pl": "W mniejszych gminach jednostki pomocnicze są zbędnym szczeblem biurokracji i powinny działać wyłącznie jako nieformalne komitety mieszkańców"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -1903,8 +2147,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "6bfbd7ec-6e66-4b5f-b310-eeb86c1bae88",
@@ -1915,8 +2160,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "6bfbd7ec-6e66-4b5f-b310-eeb86c1bae88",
@@ -1927,8 +2173,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "90d6bd34-78f6-47f5-a467-bf9a5009dc17",
@@ -1938,8 +2185,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "90d6bd34-78f6-47f5-a467-bf9a5009dc17",
@@ -1962,8 +2210,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "74973121-69ef-4f16-9798-cfd4fb32a798",
@@ -1973,8 +2222,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "74973121-69ef-4f16-9798-cfd4fb32a798",
@@ -1984,8 +2234,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "747574cd-c388-4b0c-b5bb-d0123428c8a4",
@@ -1995,8 +2246,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "747574cd-c388-4b0c-b5bb-d0123428c8a4",
@@ -2019,8 +2271,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -2029,8 +2282,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -2039,8 +2293,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -2050,8 +2305,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -2074,8 +2330,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "90d6bd34-78f6-47f5-a467-bf9a5009dc17",
@@ -2085,8 +2342,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "90d6bd34-78f6-47f5-a467-bf9a5009dc17",
@@ -2096,8 +2354,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -2107,8 +2366,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -2131,8 +2391,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -2142,8 +2403,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -2153,8 +2415,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -2164,8 +2427,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -2190,6 +2454,7 @@
             "text": {
               "pl": "Należy przekazać większość kompetencji wojewody marszałkowi i sejmikowi, ograniczając rolę wojewody wyłącznie do nadzoru prawnego"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -2201,6 +2466,7 @@
             "text": {
               "pl": "Obecny podział równoważący administrację samorządową (marszałek) i rządową (wojewoda) działa dobrze i powinien pozostać"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "b587bbe4-7f7b-4a08-b73d-155c2bac8868",
@@ -2211,6 +2477,7 @@
             "text": {
               "pl": "Wojewoda powinien otrzymać dodatkowe kompetencje koordynacyjne wobec marszałka w kluczowych inwestycjach infrastrukturalnych"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -2221,6 +2488,7 @@
             "text": {
               "pl": "Zarząd województwa powinien zostać zastąpiony jednoosobowym marszałkiem wybieranym bezpośrednio przez mieszkańców regionu, który dzięki silnemu mandatowi przejąłby od wojewody koordynację inwestycji i rozwoju regionu (wojewodzie pozostałyby nadzór prawny i sprawy bezpieczeństwa)"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "74973121-69ef-4f16-9798-cfd4fb32a798",
@@ -2243,8 +2511,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "a3670ca0-f1e6-4c8b-af90-4026d77e2077",
@@ -2254,8 +2523,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "a3670ca0-f1e6-4c8b-af90-4026d77e2077",
@@ -2265,8 +2535,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -2276,8 +2547,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -2300,8 +2572,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "b8fc3fbf-6fb1-49c8-88e9-fe4e8f83debf",
@@ -2311,8 +2584,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "b8fc3fbf-6fb1-49c8-88e9-fe4e8f83debf",
@@ -2322,8 +2596,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "a3670ca0-f1e6-4c8b-af90-4026d77e2077",
@@ -2333,8 +2608,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "a3670ca0-f1e6-4c8b-af90-4026d77e2077",
@@ -2357,8 +2633,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "b8fc3fbf-6fb1-49c8-88e9-fe4e8f83debf",
@@ -2368,8 +2645,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "b8fc3fbf-6fb1-49c8-88e9-fe4e8f83debf",
@@ -2379,8 +2657,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "1af470bd-941c-410d-abdf-dcb66cde497c",
@@ -2390,8 +2669,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "1af470bd-941c-410d-abdf-dcb66cde497c",
@@ -2414,8 +2694,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "b8fc3fbf-6fb1-49c8-88e9-fe4e8f83debf",
@@ -2425,8 +2706,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "b8fc3fbf-6fb1-49c8-88e9-fe4e8f83debf",
@@ -2436,8 +2718,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "a3670ca0-f1e6-4c8b-af90-4026d77e2077",
@@ -2447,8 +2730,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "a3670ca0-f1e6-4c8b-af90-4026d77e2077",
@@ -2471,8 +2755,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "b8fc3fbf-6fb1-49c8-88e9-fe4e8f83debf",
@@ -2482,8 +2767,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "b8fc3fbf-6fb1-49c8-88e9-fe4e8f83debf",
@@ -2493,8 +2779,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "1af470bd-941c-410d-abdf-dcb66cde497c",
@@ -2503,8 +2790,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "1af470bd-941c-410d-abdf-dcb66cde497c",
@@ -2526,8 +2814,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -2537,8 +2826,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -2548,8 +2838,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -2559,8 +2850,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -2583,8 +2875,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "6bfbd7ec-6e66-4b5f-b310-eeb86c1bae88",
@@ -2594,8 +2887,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "6bfbd7ec-6e66-4b5f-b310-eeb86c1bae88",
@@ -2605,8 +2899,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -2616,8 +2911,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -2642,6 +2938,7 @@
             "text": {
               "pl": "Elastyczne porozumienia między sąsiednimi samorządami bez mnożenia nowych urzędów i związków"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "a3670ca0-f1e6-4c8b-af90-4026d77e2077",
@@ -2652,6 +2949,7 @@
             "text": {
               "pl": "Silne ogólnopolskie stowarzyszenia samorządowe z ustawowym prawem weta w Komisji Wspólnej Rządu i Samorządu"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -2663,6 +2961,7 @@
             "text": {
               "pl": "Trwałe związki międzygminne i powiatowo-gminne o własnym budżecie i wyspecjalizowanym aparacie"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "6bfbd7ec-6e66-4b5f-b310-eeb86c1bae88",
@@ -2674,6 +2973,7 @@
             "text": {
               "pl": "Koordynacja ponadlokalnych usług bezpośrednio przez administrację rządową dla uniknięcia sporów między gminami"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -2695,8 +2995,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -2707,8 +3008,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -2719,8 +3021,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -2730,8 +3033,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -2756,6 +3060,7 @@
             "text": {
               "pl": "Przekształcenie w silną strukturę z twardymi kompetencjami (wspólne planowanie przestrzenne, szpitale, odpadowość, bezpośrednie wybory władz metropolii)"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "6bfbd7ec-6e66-4b5f-b310-eeb86c1bae88",
@@ -2767,6 +3072,7 @@
             "text": {
               "pl": "Utrzymanie obecnego modelu koordynacji transportu, strategii i wspólnych zakupów przy zachowaniu pełnej samodzielności miast"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -2777,6 +3083,7 @@
             "text": {
               "pl": "Zwiększenie udziału mieszkańców i organizacji obywatelskich w zarządzaniu metropolią (np. metropolitalny budżet obywatelski i panele obywatelskie)"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -2787,6 +3094,7 @@
             "text": {
               "pl": "Przekazanie zadań metropolitalnych bezpośrednio samorządowi województwa zamiast utrzymywania dodatkowej struktury"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "90d6bd34-78f6-47f5-a467-bf9a5009dc17",
@@ -2809,8 +3117,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -2820,8 +3129,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -2831,8 +3141,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -2842,8 +3153,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -2866,8 +3178,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -2877,8 +3190,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -2888,8 +3202,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -2899,8 +3214,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -2923,8 +3239,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "74973121-69ef-4f16-9798-cfd4fb32a798",
@@ -2934,8 +3251,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "74973121-69ef-4f16-9798-cfd4fb32a798",
@@ -2945,8 +3263,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "747574cd-c388-4b0c-b5bb-d0123428c8a4",
@@ -2955,8 +3274,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "747574cd-c388-4b0c-b5bb-d0123428c8a4",
@@ -2980,6 +3300,7 @@
             "text": {
               "pl": "Systematycznie powiększać zasób komunalny (zwłaszcza tanie mieszkania na wynajem) i zakazać jego wyprzedaży z bonifikatami"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "db81027b-6f54-473b-b255-7ecc35f7c9eb",
@@ -2990,6 +3311,7 @@
             "text": {
               "pl": "Sprzedawać zbędne grunty i lokale na wolnym rynku, inwestując uzyskane środki w infrastrukturę i przyciąganie biznesu"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "c7f2247f-2212-4858-a092-5ae966ae1adf",
@@ -3000,6 +3322,7 @@
             "text": {
               "pl": "Przekazywać część niewykorzystanych lokali i nieruchomości w bezpłatne lub ulgowe użyczenie organizacjom pozarządowym i inicjatywom mieszkańców"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -3011,6 +3334,7 @@
             "text": {
               "pl": "Wprowadzić ścisły, ogólnokrajowy rejestr i centralne zasady wyceny chroniące majątek samorządowy przed niegospodarnością"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -3033,8 +3357,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -3044,8 +3369,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -3055,8 +3381,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "c7f2247f-2212-4858-a092-5ae966ae1adf",
@@ -3065,8 +3392,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "c7f2247f-2212-4858-a092-5ae966ae1adf",
@@ -3088,8 +3416,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -3099,8 +3428,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -3110,8 +3440,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -3121,8 +3452,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -3147,6 +3479,7 @@
             "text": {
               "pl": "Niezależne sądy administracyjne i odpolitycznione izby finansowe - bez uprawnień kasacyjnych dla wojewody i premiera"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -3158,6 +3491,7 @@
             "text": {
               "pl": "Obecny model: wojewoda (legalność), RIO (finanse) oraz premier (najsilniejsze środki, np. zawieszenie organów gminy i ustanowienie zarządu komisarycznego)"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "b587bbe4-7f7b-4a08-b73d-155c2bac8868",
@@ -3168,6 +3502,7 @@
             "text": {
               "pl": "Wzmocniony wojewoda i RIO z szerszymi uprawnieniami kontrolnymi w celu skuteczniejszej walki z zadłużeniem i błędami gmin"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -3179,6 +3514,7 @@
             "text": {
               "pl": "Samorządowe kolegia nadzorcze współtworzone przez przedstawicieli samych wspólnot lokalnych i sędziów"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -3201,8 +3537,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -3212,8 +3549,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -3223,8 +3561,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -3234,8 +3573,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -3258,8 +3598,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -3270,8 +3611,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -3282,8 +3624,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -3293,8 +3636,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -3317,8 +3661,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -3328,8 +3673,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -3339,8 +3685,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -3350,8 +3697,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "95486b28-9998-446d-b6d1-f43633e8ac47",
@@ -3376,6 +3724,7 @@
             "text": {
               "pl": "Należy wprowadzić skargę powszechną (actio popularis) - każdy mieszkaniec gminy powinien móc zaskarżyć każdą nielegalną uchwałę bez wykazywania indywidualnego interesu prawnego"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -3388,6 +3737,7 @@
             "text": {
               "pl": "Skargę w interesie publicznym powinny móc składać lokalne organizacje pozarządowe i grupy mieszkańców (np. 50 podpisów), a nie pojedyncze osoby"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
@@ -3399,6 +3749,7 @@
             "text": {
               "pl": "Należy utrzymać obecny wymóg wykazania indywidualnego interesu prawnego, aby nie doprowadzić do zablokowania sądów i paraliżu inwestycji gminnych"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "a3670ca0-f1e6-4c8b-af90-4026d77e2077",
@@ -3410,6 +3761,7 @@
             "text": {
               "pl": "Kontrolę legalności w interesie ogółu powinien prowadzić wyłącznie wojewoda i prokurator, a sądy powinny rozstrzygać wyłącznie indywidualne spory majątkowe"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
@@ -3425,89 +3777,133 @@
   "axes": [
     {
       "id": "4eefac8c-1883-4d3c-a1b1-3032e0537f06",
-      "name": "{\"name\":\"Decentralizm - Centralizm\",\"category\":\"1. Ustrój i Samodzielność JST\",\"isMain\":true}",
+      "name": {
+        "pl": "Decentralizm - Centralizm"
+      },
       "description": "Decentralizm - Centralizm",
       "type": "axis",
+      "categoryId": "28ca5023-6ea8-4f22-9389-72ba5159a703",
+      "isMain": true,
       "positiveOrientations": ["11a3fc7d-adbb-47dc-b97a-ac898fc1e198"],
       "negativeOrientations": ["95486b28-9998-446d-b6d1-f43633e8ac47"]
     },
     {
       "id": "0df52e6e-d328-42dc-b7db-464f3a637a03",
-      "name": "{\"name\":\"Regionalizm i Metropolizacja - Unitaryzm i Równomierny rozwój\",\"category\":\"1. Ustrój i Samodzielność JST\"}",
+      "name": {
+        "pl": "Regionalizm i Metropolizacja - Unitaryzm i Równomierny rozwój"
+      },
       "description": "Regionalizm i Metropolizacja - Unitaryzm i Równomierny rozwój",
       "type": "axis",
+      "categoryId": "28ca5023-6ea8-4f22-9389-72ba5159a703",
+      "isMain": false,
       "positiveOrientations": ["90d6bd34-78f6-47f5-a467-bf9a5009dc17"],
       "negativeOrientations": ["6bfbd7ec-6e66-4b5f-b310-eeb86c1bae88"]
     },
     {
       "id": "3440f6ba-7285-4233-89f9-1b30f03485b1",
-      "name": "{\"name\":\"Silna Rada - Silny Wójt\",\"category\":\"1. Ustrój i Samodzielność JST\"}",
+      "name": {
+        "pl": "Silna Rada - Silny Wójt"
+      },
       "description": "Silna Rada - Silny Wójt",
       "type": "axis",
+      "categoryId": "28ca5023-6ea8-4f22-9389-72ba5159a703",
+      "isMain": false,
       "positiveOrientations": ["74973121-69ef-4f16-9798-cfd4fb32a798"],
       "negativeOrientations": ["747574cd-c388-4b0c-b5bb-d0123428c8a4"]
     },
     {
       "id": "e98eba96-81be-4fc7-b925-a943b9b360ef",
-      "name": "{\"name\":\"Partycypacja - Menedżeryzm\",\"category\":\"2. Demokracja i Obywatel\",\"isMain\":true}",
+      "name": {
+        "pl": "Partycypacja - Menedżeryzm"
+      },
       "description": "Partycypacja - Menedżeryzm",
       "type": "axis",
+      "categoryId": "154ec55c-d3d3-4ef0-b5e8-ac25bb4a5b8b",
+      "isMain": true,
       "positiveOrientations": ["a3670ca0-f1e6-4c8b-af90-4026d77e2077"],
       "negativeOrientations": ["811e9f02-0fb8-4826-85e2-ccb6c78784f4"]
     },
     {
       "id": "db3b8fb8-d8a7-4b18-89de-aaa7ab78814f",
-      "name": "{\"name\":\"Demokracja bezpośrednia - Demokracja przedstawicielska\",\"category\":\"2. Demokracja i Obywatel\"}",
+      "name": {
+        "pl": "Demokracja bezpośrednia - Demokracja przedstawicielska"
+      },
       "description": "Demokracja bezpośrednia - Demokracja przedstawicielska",
       "type": "axis",
+      "categoryId": "154ec55c-d3d3-4ef0-b5e8-ac25bb4a5b8b",
+      "isMain": false,
       "positiveOrientations": ["b587bbe4-7f7b-4a08-b73d-155c2bac8868"],
       "negativeOrientations": ["5f84026d-1225-41ab-90c2-0b0b502bdfea"]
     },
     {
       "id": "1d65455e-6bd1-4fc1-a568-e01167b6b1f1",
-      "name": "{\"name\":\"Inkluzywność - Tradycyjna reprezentacja\",\"category\":\"2. Demokracja i Obywatel\"}",
+      "name": {
+        "pl": "Inkluzywność - Tradycyjna reprezentacja"
+      },
       "description": "Inkluzywność - Tradycyjna reprezentacja",
       "type": "axis",
+      "categoryId": "154ec55c-d3d3-4ef0-b5e8-ac25bb4a5b8b",
+      "isMain": false,
       "positiveOrientations": ["57826da0-39e8-4399-8f41-08120862d135"],
       "negativeOrientations": ["af5ed88a-4b0b-486b-8487-f3aea2ed5f9c"]
     },
     {
       "id": "af8c6082-716d-498c-800f-be2a1c8a6c3c",
-      "name": "{\"name\":\"Radykalna jawność - Ochrona prywatności i sprawności\",\"category\":\"3. Prawo, Jawność i Nadzór\",\"isMain\":true}",
+      "name": {
+        "pl": "Radykalna jawność - Ochrona prywatności i sprawności"
+      },
       "description": "Radykalna jawność - Ochrona prywatności i sprawności",
       "type": "axis",
+      "categoryId": "c50cc158-c92a-4af9-a0dc-3c83c276eefd",
+      "isMain": true,
       "positiveOrientations": ["1af470bd-941c-410d-abdf-dcb66cde497c"],
       "negativeOrientations": ["b8fc3fbf-6fb1-49c8-88e9-fe4e8f83debf"]
     },
     {
       "id": "3f4d065a-06a7-4c16-81f8-c8e844091a2a",
-      "name": "{\"name\":\"Nadzór prawny (Sądowy) - Nadzór merytoryczny (Rządowy)\",\"category\":\"3. Prawo, Jawność i Nadzór\"}",
+      "name": {
+        "pl": "Nadzór prawny (Sądowy) - Nadzór merytoryczny (Rządowy)"
+      },
       "description": "Nadzór prawny (Sądowy) - Nadzór merytoryczny (Rządowy)",
       "type": "axis",
+      "categoryId": "c50cc158-c92a-4af9-a0dc-3c83c276eefd",
+      "isMain": false,
       "positiveOrientations": ["86b15090-9068-457a-b25e-8831820bb2dc"],
       "negativeOrientations": ["4ddd9dd5-ea7b-4c4a-8d23-f5a297d9cc94"]
     },
     {
       "id": "b90268a9-8c54-47ca-a8c9-9b9b07a0fd3f",
-      "name": "{\"name\":\"Komunalizm - Subsydiarność rynkowa\",\"category\":\"4. Gospodarka i Usługi Publiczne\",\"isMain\":true}",
+      "name": {
+        "pl": "Komunalizm - Subsydiarność rynkowa"
+      },
       "description": "Komunalizm - Subsydiarność rynkowa",
       "type": "axis",
+      "categoryId": "0525945f-276b-4c88-ad1f-e7795a425dc5",
+      "isMain": true,
       "positiveOrientations": ["c7f2247f-2212-4858-a092-5ae966ae1adf"],
       "negativeOrientations": ["db81027b-6f54-473b-b255-7ecc35f7c9eb"]
     },
     {
       "id": "47f9739a-f952-4fc2-8542-3f5e2a7eedf3",
-      "name": "{\"name\":\"Decentralizm - Centralizm\",\"category\":\"1. Ustrój i Samodzielność JST\"}",
+      "name": {
+        "pl": "Decentralizm - Centralizm"
+      },
       "description": "Decentralizm - Centralizm",
       "type": "compass_x_axis",
+      "categoryId": "28ca5023-6ea8-4f22-9389-72ba5159a703",
+      "isMain": false,
       "positiveOrientations": ["11a3fc7d-adbb-47dc-b97a-ac898fc1e198"],
       "negativeOrientations": ["95486b28-9998-446d-b6d1-f43633e8ac47"]
     },
     {
       "id": "3397a811-50ff-456c-9bb2-94177549b366",
-      "name": "{\"name\":\"Partycypacja - Menedżeryzm\",\"category\":\"2. Demokracja i Obywatel\"}",
+      "name": {
+        "pl": "Partycypacja - Menedżeryzm"
+      },
       "description": "Partycypacja - Menedżeryzm",
       "type": "compass_y_axis",
+      "categoryId": "154ec55c-d3d3-4ef0-b5e8-ac25bb4a5b8b",
+      "isMain": false,
       "positiveOrientations": ["a3670ca0-f1e6-4c8b-af90-4026d77e2077"],
       "negativeOrientations": ["811e9f02-0fb8-4826-85e2-ccb6c78784f4"]
     }

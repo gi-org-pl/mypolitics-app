@@ -13,6 +13,26 @@ const nameless = createSurveyCategory("nameless", { name: undefined });
 const categories = [nameless, economy, control];
 
 describe("findAxisCategory()", () => {
+  describe("given an axis that gives its category by id", () => {
+    it("returns the category with that id, whatever name the axis gives", () => {
+      expect(
+        findAxisCategory(
+          { categoryId: "control", categoryName: "Gospodarka" },
+          categories,
+        ),
+      ).toBe(control);
+    });
+
+    it("returns nothing for an id the quiz does not have", () => {
+      expect(
+        findAxisCategory(
+          { categoryId: "culture", categoryName: "Gospodarka" },
+          categories,
+        ),
+      ).toBeUndefined();
+    });
+  });
+
   describe("given an axis that names a category of the quiz", () => {
     it("returns that category", () => {
       expect(findAxisCategory({ categoryName: "Gospodarka" }, categories)).toBe(

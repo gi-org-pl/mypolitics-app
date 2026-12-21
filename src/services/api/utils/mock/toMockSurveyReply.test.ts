@@ -53,10 +53,21 @@ describe("toMockSurveyReply", () => {
           "https://files.mypolitics.pl/icons/606d86439e9c38000644d1c3.png",
         avatar: null,
         explanation: null,
+        longDescription: null,
+        slogan: null,
+        website: null,
+        isHidden: false,
+        isOfficial: false,
         linkedOrientations: [],
         surveyId: MOCK_IDS.survey,
       });
-      expect(reply.axis).toEqual(quizBundle.axes);
+      expect(reply.axis).toEqual(
+        quizBundle.axes.map((axis) => ({
+          ...axis,
+          categoryId: null,
+          isMain: false,
+        })),
+      );
     });
 
     it("gives each answer an identifier made from its question's, by its place", () => {
@@ -73,6 +84,7 @@ describe("toMockSurveyReply", () => {
         {
           id: MOCK_IDS.firstQuestionAnswers[0],
           text: "Zdecydowanie za",
+          type: "CUSTOM",
           weight: 2,
           questionId: MOCK_IDS.firstQuestion,
           orientationIds: [MOCK_IDS.left, MOCK_IDS.party],
@@ -156,6 +168,71 @@ describe("toMockSurveyReply", () => {
         ["agree-or-disagree", 4],
         ["agree-or-disagree", 4],
       ]);
+    });
+  });
+
+  describe("given the fields an upload bundle made in the editor holds", () => {
+    const [left, ...rest] = quizBundle.survey.orientations;
+    const [axis] = quizBundle.axes;
+    const [question, ...otherQuestions] = quizBundle.survey.questions;
+    const [answer, ...otherAnswers] = question.possibleAnswers;
+    const reply = toMockSurveyReply(
+      {
+        survey: {
+          ...quizBundle.survey,
+          orientations: [
+            {
+              ...left,
+              longDescription: { pl: "Długo" },
+              slogan: { pl: "Naprzód" },
+              website: "https://lewica.example.com",
+              isHidden: true,
+              isOfficial: true,
+            },
+            ...rest,
+          ],
+          categories: quizBundle.survey.categories.map((category) => ({
+            ...category,
+            isHidden: true,
+          })),
+          questions: [
+            {
+              ...question,
+              possibleAnswers: [
+                { ...answer, type: "STRONGLY_AGREE" },
+                ...otherAnswers,
+              ],
+            },
+            ...otherQuestions,
+          ],
+        },
+        axes: [
+          {
+            ...axis,
+            name: { pl: "Oś", en: "Axis" },
+            categoryId: MOCK_IDS.category,
+            isMain: true,
+          },
+        ],
+      },
+      ids,
+    );
+
+    it("sends them as the API does, in the bundle's language", () => {
+      expect(reply.orientations[0]).toMatchObject({
+        longDescription: "Długo",
+        slogan: "Naprzód",
+        website: "https://lewica.example.com",
+        isHidden: true,
+        isOfficial: true,
+      });
+      expect(reply.categories.every(({ isHidden }) => isHidden)).toBe(true);
+      expect(reply.questions[0].possibleAnswers[0].type).toBe("STRONGLY_AGREE");
+      expect(reply.axis[0]).toMatchObject({
+        name: "Oś",
+        categoryId: MOCK_IDS.category,
+        isMain: true,
+      });
     });
   });
 

@@ -8,9 +8,10 @@ import { updateAxes } from "./updateAxes";
 
 const axis = (id: string, positive: string[] = []): ApiAxisRequest => ({
   id,
-  name: id,
+  name: { pl: id },
   description: "",
   type: "axis",
+  isMain: false,
   positiveOrientations: positive,
   negativeOrientations: [],
 });

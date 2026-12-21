@@ -12,6 +12,11 @@ export const orientationTypeResponseSchema = z.enum([
   "PARTY",
   "IDENTITY",
   "COMPASS",
+  "PERSON",
+  "VALUE",
+  "STYLE",
+  "PLACE",
+  "OTHER",
 ]);
 
 const packedNameResponseSchema = z.object({
@@ -23,6 +28,7 @@ const packedNameResponseSchema = z.object({
   isOfficial: mark,
   isHidden: mark,
   imageF: text, // the feminine form of a gendered image; the masculine one is `logoUrl`
+  kind: text, // the editor's kind of an orientation sent as IDEOLOGY before the API had its type
 });
 
 const packedImageResponseSchema = z.object({
@@ -47,6 +53,13 @@ export const orientationResponseSchema = z.object({
   avatar: text, // the avatar string (an avatar or an icon), see constants/avatar/avatarRegistry
   description: packedTextSchema(packedDescriptionResponseSchema),
   explanation: text,
+  // The fields of their own; a quiz published before has them packed in
+  // `generalName` and `description` instead.
+  longDescription: text,
+  slogan: text,
+  website: text,
+  isHidden: mark,
+  isOfficial: mark,
   linkedOrientations: z.array(z.unknown()).optional().catch(undefined),
   surveyId: text,
 });
