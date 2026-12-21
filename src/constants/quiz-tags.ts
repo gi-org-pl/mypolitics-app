@@ -58,7 +58,9 @@ export const QUIZ_TAGS = {
 // are not topics - the quiz lists offer no filter for them, and each one
 // drives a place of the app (featured: the section under the hero of the home
 // page; hero: the quiz the hero of the home page shows, one at a time;
-// listing: the quizzes the lists of the app show). Each has a name and a
+// listing: the quizzes the lists of the app show; edu-programme and
+// edu-partner: the two groups of quizzes of the educational section, the
+// programme's own and its partners'). Each has a name and a
 // picture drawn as a topic's is, which the moderation panel shows it by.
 // Adding one is one entry here, its English name, and the place it drives.
 // The ids share the namespace of QUIZ_TAGS, so none repeats there.
@@ -77,6 +79,18 @@ export const QUIZ_SPECIAL_TAGS = {
       kind: "set",
       id: "fa-clipboard-list",
       color: QUIZ_OPTION_COLORS.green,
+    },
+  },
+  "edu-programme": {
+    label: msg`Quiz edukacyjny`,
+    icon: { kind: "set", id: "fa-book-open", color: QUIZ_OPTION_COLORS.blue },
+  },
+  "edu-partner": {
+    label: msg`Quiz partnera`,
+    icon: {
+      kind: "set",
+      id: "fa-handshake",
+      color: QUIZ_OPTION_COLORS.purple,
     },
   },
 } satisfies Record<string, { label: MessageDescriptor; icon: QuizOptionIcon }>;
