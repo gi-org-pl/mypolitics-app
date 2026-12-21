@@ -22,72 +22,82 @@
       {
         "id": "314d6949-45aa-4088-90cd-534596590a27",
         "name": {
-          "pl": "{\"name\":\"5. Niewolnictwo i prawa człowieka\"}"
+          "pl": "5. Niewolnictwo i prawa człowieka"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "e280c13c-5863-407d-bb2d-10b969986c38",
         "name": {
-          "pl": "{\"name\":\"1. Władza i ustrój\"}"
+          "pl": "1. Władza i ustrój"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "32a0a304-3023-4850-a3ae-af673c86b151",
         "name": {
-          "pl": "{\"name\":\"7. Religia, Kościół i państwo\"}"
+          "pl": "7. Religia, Kościół i państwo"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "8c6960d5-0811-43b8-8315-15c727365ea9",
         "name": {
-          "pl": "{\"name\":\"2. Reforma i rewolucja\"}"
+          "pl": "2. Reforma i rewolucja"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "b4d7dff1-67c1-4bcc-9b02-619fa2d30a56",
         "name": {
-          "pl": "{\"name\":\"6. Kolonializm i podboje\"}"
+          "pl": "6. Kolonializm i podboje"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "d69e37f4-8dfa-453a-997a-495860c35775",
         "name": {
-          "pl": "{\"name\":\"8. Naród i niepodległość\"}"
+          "pl": "8. Naród i niepodległość"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "32e560ca-40a1-4b38-b913-234c683b2516",
         "name": {
-          "pl": "{\"name\":\"3. Konflikty społeczne i walka klas\"}"
+          "pl": "3. Konflikty społeczne i walka klas"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "ae2f5f47-7592-4019-bd8f-368c1efd2d44",
         "name": {
-          "pl": "{\"name\":\"9. Opór i współpraca z władzą\"}"
+          "pl": "9. Opór i współpraca z władzą"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "74746193-4a85-4794-a935-69b8dda3896d",
         "name": {
-          "pl": "{\"name\":\"4. Wojna, pokój i dyplomacja\"}"
+          "pl": "4. Wojna, pokój i dyplomacja"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "a81fbbe2-ad55-4b30-8ad9-b7c0909cfbe2",
         "name": {
-          "pl": "{\"name\":\"10. Moralność i skuteczność w polityce\"}"
+          "pl": "10. Moralność i skuteczność w polityce"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       }
     ],
     "orientations": [
@@ -95,10 +105,10 @@
         "id": "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Ideały\"}"
+          "pl": "Ideały"
         },
         "description": {
-          "pl": "{\"short\":\"Ważniejsze jest dochowanie zasadniczych postulatów niż osiągnięcie częściowego porozumienia. Ustępstwa mogą oznaczać rezygnację z celów, o które toczy się spór.\",\"long\":\"Orientacja ta akcentuje wierność celom, zasadom i deklarowanym wartościom. W sytuacji konfliktu skłania do obrony postulatów nawet wtedy, gdy oznacza to większe ryzyko, koszty lub odsunięcie porozumienia. Nie oznacza automatycznie poparcia dla przemocy ani odrzucenia każdego kompromisu; wskazuje, że ustępstwo wymaga mocnego uzasadnienia.\"}"
+          "pl": "Ważniejsze jest dochowanie zasadniczych postulatów niż osiągnięcie częściowego porozumienia. Ustępstwa mogą oznaczać rezygnację z celów, o które toczy się spór."
         },
         "color": "#8E5A44",
         "logoUrl": null,
@@ -106,16 +116,21 @@
         "explanation": {
           "pl": "Wynik rośnie przede wszystkim po odpowiedziach popierających odmowę ustępstw lub wybór walki o zasadnicze cele, m.in. w pytaniach o pokój kaliski, konfederację warszawską, powstanie styczniowe, niemieckie żądania z 1939 r. i układ Sikorski–Majski."
         },
+        "longDescription": {
+          "pl": "Orientacja ta akcentuje wierność celom, zasadom i deklarowanym wartościom. W sytuacji konfliktu skłania do obrony postulatów nawet wtedy, gdy oznacza to większe ryzyko, koszty lub odsunięcie porozumienia. Nie oznacza automatycznie poparcia dla przemocy ani odrzucenia każdego kompromisu; wskazuje, że ustępstwo wymaga mocnego uzasadnienia."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Kompromis\"}"
+          "pl": "Kompromis"
         },
         "description": {
-          "pl": "{\"short\":\"Lepsze jest osiągnięcie części celów przez porozumienie niż ryzyko utraty wszystkiego w wyniku konfrontacji.\",\"long\":\"Orientacja ta podkreśla znaczenie negocjacji, ograniczania strat i uwzględniania realnych możliwości działania. Kompromis nie musi oznaczać aprobaty dla drugiej strony ani rezygnacji z własnych wartości; może być uznany za racjonalny sposób ochrony najważniejszych interesów w danych warunkach.\"}"
+          "pl": "Lepsze jest osiągnięcie części celów przez porozumienie niż ryzyko utraty wszystkiego w wyniku konfrontacji."
         },
         "color": "#3F7F8C",
         "logoUrl": null,
@@ -123,16 +138,21 @@
         "explanation": {
           "pl": "Wynik rośnie po odpowiedziach popierających porozumienie i ograniczone ustępstwa, zwłaszcza w pytaniach o pokój kaliski, konfederację warszawską, pokój ryski, polską politykę wobec żądań Niemiec w 1939 r. i układ Sikorski–Majski. Zdecydowane odpowiedzi mają większą wagę niż zwykłe."
         },
+        "longDescription": {
+          "pl": "Orientacja ta podkreśla znaczenie negocjacji, ograniczania strat i uwzględniania realnych możliwości działania. Kompromis nie musi oznaczać aprobaty dla drugiej strony ani rezygnacji z własnych wartości; może być uznany za racjonalny sposób ochrony najważniejszych interesów w danych warunkach."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "579fb98b-5808-4420-bc4b-7f80ec79b258",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Zasady\"}"
+          "pl": "Zasady"
         },
         "description": {
-          "pl": "{\"short\":\"Istnieją granice, których władza i politycy nie powinni przekraczać, nawet jeśli ich naruszenie mogłoby przynieść doraźne korzyści.\",\"long\":\"Orientacja ta ocenia decyzje przez pryzmat norm, praw i ograniczeń moralnych lub ustrojowych. Podkreśla, że skuteczność nie usprawiedliwia każdego środka, a legalność, ochrona podstawowych praw i poszanowanie reguł mogą mieć wartość niezależną od bezpośredniego rezultatu.\"}"
+          "pl": "Istnieją granice, których władza i politycy nie powinni przekraczać, nawet jeśli ich naruszenie mogłoby przynieść doraźne korzyści."
         },
         "color": "#496A9B",
         "logoUrl": null,
@@ -140,16 +160,21 @@
         "explanation": {
           "pl": "Wynik rośnie po odpowiedziach odrzucających działania uzasadniane wyłącznie bezpieczeństwem, stabilnością lub spodziewanym sukcesem, m.in. w pytaniach o podboje rzymskie, koniec republiki, przewrót majowy, układ monachijski i Jałtę. Zdecydowane odpowiedzi mają większą wagę niż zwykłe."
         },
+        "longDescription": {
+          "pl": "Orientacja ta ocenia decyzje przez pryzmat norm, praw i ograniczeń moralnych lub ustrojowych. Podkreśla, że skuteczność nie usprawiedliwia każdego środka, a legalność, ochrona podstawowych praw i poszanowanie reguł mogą mieć wartość niezależną od bezpośredniego rezultatu."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Skuteczność\"}"
+          "pl": "Skuteczność"
         },
         "description": {
-          "pl": "{\"short\":\"Decyzje polityczne należy oceniać przede wszystkim z uwzględnieniem ich konsekwencji dla celów i bezpieczeństwa strony, która je podejmuje.\",\"long\":\"Orientacja ta akcentuje realne możliwości działania, interes polityczny, bezpieczeństwo i przewidywane skutki. Nie oznacza, że każdy skuteczny środek jest automatycznie słuszny; wskazuje, że ocena decyzji powinna uwzględniać jej praktyczne następstwa, a nie wyłącznie zgodność z abstrakcyjną zasadą.\"}"
+          "pl": "Decyzje polityczne należy oceniać przede wszystkim z uwzględnieniem ich konsekwencji dla celów i bezpieczeństwa strony, która je podejmuje."
         },
         "color": "#C18A32",
         "logoUrl": null,
@@ -157,16 +182,21 @@
         "explanation": {
           "pl": "Wynik rośnie po odpowiedziach uznających rezultat, bezpieczeństwo lub utrzymanie stabilności za ważniejsze od bezwzględnego trzymania się zasad, m.in. w pytaniach o koniec republiki, podboje kolonialne, Wielopolskiego, przewrót majowy, układ monachijski i Jałtę. Zdecydowane odpowiedzi mają większą wagę niż zwykłe."
         },
+        "longDescription": {
+          "pl": "Orientacja ta akcentuje realne możliwości działania, interes polityczny, bezpieczeństwo i przewidywane skutki. Nie oznacza, że każdy skuteczny środek jest automatycznie słuszny; wskazuje, że ocena decyzji powinna uwzględniać jej praktyczne następstwa, a nie wyłącznie zgodność z abstrakcyjną zasadą."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "735b4781-5fa6-417a-b869-fa9d1dd3570a",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Ewolucja\"}"
+          "pl": "Ewolucja"
         },
         "description": {
-          "pl": "{\"short\":\"Trwałe zmiany najlepiej wprowadzać stopniowo, reformując istniejące instytucje i wykorzystując dostępne możliwości prawne oraz polityczne.\",\"long\":\"Orientacja ta preferuje reformę, ciągłość instytucjonalną i ograniczanie kosztów gwałtownego zerwania z dotychczasowym porządkiem. Nie oznacza obrony każdego istniejącego ustroju; zakłada raczej, że zmiana może być skuteczniejsza i bezpieczniejsza, gdy przebiega etapami.\"}"
+          "pl": "Trwałe zmiany najlepiej wprowadzać stopniowo, reformując istniejące instytucje i wykorzystując dostępne możliwości prawne oraz polityczne."
         },
         "color": "#548B67",
         "logoUrl": null,
@@ -174,16 +204,21 @@
         "explanation": {
           "pl": "Wynik rośnie po odpowiedziach popierających reformowanie istniejącego porządku zamiast jego gwałtownego obalania, zwłaszcza w pytaniach o reformę Kościoła, niepodległość kolonii amerykańskich, rewolucję francuską, Konstytucję 3 maja i reformy społeczne XIX w. Zdecydowane odpowiedzi mają większą wagę niż zwykłe."
         },
+        "longDescription": {
+          "pl": "Orientacja ta preferuje reformę, ciągłość instytucjonalną i ograniczanie kosztów gwałtownego zerwania z dotychczasowym porządkiem. Nie oznacza obrony każdego istniejącego ustroju; zakłada raczej, że zmiana może być skuteczniejsza i bezpieczniejsza, gdy przebiega etapami."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Rewolucja\"}"
+          "pl": "Rewolucja"
         },
         "description": {
-          "pl": "{\"short\":\"Gdy istniejący porządek blokuje zasadnicze zmiany, jego zerwanie i stworzenie nowych instytucji może być uzasadnione.\",\"long\":\"Orientacja ta podkreśla możliwość głębokiej zmiany ustrojowej lub społecznej, gdy reformy okazują się niewystarczające albo niedostępne. Nie oznacza poparcia dla każdej rewolucji ani przemocy; wskazuje, że zachowanie ciągłości nie powinno być wartością nadrzędną, jeśli utrwala poważne problemy.\"}"
+          "pl": "Gdy istniejący porządek blokuje zasadnicze zmiany, jego zerwanie i stworzenie nowych instytucji może być uzasadnione."
         },
         "color": "#9B5B5B",
         "logoUrl": null,
@@ -191,16 +226,21 @@
         "explanation": {
           "pl": "Wynik rośnie po odpowiedziach uznających zerwanie z dotychczasowym porządkiem za lepszą drogę do zmiany, m.in. w pytaniach o reformację, niepodległość kolonii amerykańskich, rewolucję francuską, Konstytucję 3 maja, insurekcję kościuszkowską i ruch robotniczy. Zdecydowane odpowiedzi mają większą wagę niż zwykłe."
         },
+        "longDescription": {
+          "pl": "Orientacja ta podkreśla możliwość głębokiej zmiany ustrojowej lub społecznej, gdy reformy okazują się niewystarczające albo niedostępne. Nie oznacza poparcia dla każdej rewolucji ani przemocy; wskazuje, że zachowanie ciągłości nie powinno być wartością nadrzędną, jeśli utrwala poważne problemy."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "4bc56d96-129a-46b2-a401-f51fa4f15e52",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Interesy\"}"
+          "pl": "Interesy"
         },
         "description": {
-          "pl": "{\"short\":\"Ważnym źródłem działań historycznych są interesy materialne, ekonomiczne i społeczne, w tym dostęp do pracy, własności, zasobów i władzy.\",\"long\":\"Orientacja ta zwraca uwagę na położenie ekonomiczne grup społecznych, konflikty o zasoby, własność i podział korzyści. W analizie wydarzeń pyta, kto zyskiwał, kto ponosił koszty i jakie znaczenie miały struktury gospodarcze. Nie zakłada, że idee i przekonania są nieistotne, ale wyprowadza je z bazy materialnej.\"}"
+          "pl": "Ważnym źródłem działań historycznych są interesy materialne, ekonomiczne i społeczne, w tym dostęp do pracy, własności, zasobów i władzy."
         },
         "color": "#8A783D",
         "logoUrl": null,
@@ -208,16 +248,21 @@
         "explanation": {
           "pl": "Wynik rośnie po odpowiedziach wskazujących na materialne lub grupowe podłoże zjawisk, m.in. w pytaniach o niewolnictwo w Rzymie, motywacje krucjat, złotą wolność, ruch robotniczy, wojnę secesyjną, uwłaszczenie i strajki sierpnia 1980 r."
         },
+        "longDescription": {
+          "pl": "Orientacja ta zwraca uwagę na położenie ekonomiczne grup społecznych, konflikty o zasoby, własność i podział korzyści. W analizie wydarzeń pyta, kto zyskiwał, kto ponosił koszty i jakie znaczenie miały struktury gospodarcze. Nie zakłada, że idee i przekonania są nieistotne, ale wyprowadza je z bazy materialnej."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "4f8ff26d-2711-4707-889d-63cf8838f3d4",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Idee\"}"
+          "pl": "Idee"
         },
         "description": {
-          "pl": "{\"short\":\"Ważnym źródłem działań historycznych są wartości, religia, kultura, tożsamość i przekonania, które kształtują cele ludzi oraz wspólnot.\",\"long\":\"Orientacja ta podkreśla sprawczą rolę idei i systemów wartości. Zwraca uwagę na to, że ludzie i grupy podejmują działania nie tylko dla korzyści materialnych, lecz także w imię wiary, wolności, sprawiedliwości, wspólnoty lub określonej wizji ładu. Nie wyklucza wpływu interesów ekonomicznych.\"}"
+          "pl": "Ważnym źródłem działań historycznych są wartości, religia, kultura, tożsamość i przekonania, które kształtują cele ludzi oraz wspólnot."
         },
         "color": "#765A9E",
         "logoUrl": null,
@@ -225,16 +270,21 @@
         "explanation": {
           "pl": "Wynik rośnie po odpowiedziach podkreślających znaczenie przekonań, religii, wartości i tożsamości, m.in. w pytaniach o krucjaty, podboje Ameryki, złotą wolność, reformację, ruch robotniczy, wojnę secesyjną i strajki sierpnia 1980 r."
         },
+        "longDescription": {
+          "pl": "Orientacja ta podkreśla sprawczą rolę idei i systemów wartości. Zwraca uwagę na to, że ludzie i grupy podejmują działania nie tylko dla korzyści materialnych, lecz także w imię wiary, wolności, sprawiedliwości, wspólnoty lub określonej wizji ładu. Nie wyklucza wpływu interesów ekonomicznych."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "6cd0dbba-fd28-4edd-a3c7-aa3d9cc0cac2",
         "type": "IDEOLOGY",
         "generalName": {
-          "pl": "{\"name\":\"Prezentyzm i hindsight bias\"}"
+          "pl": "Prezentyzm i hindsight bias"
         },
         "description": {
-          "pl": "{\"short\":\"Oceniając przeszłość, należy uwzględniać realia epoki, ówczesną wiedzę, normy i możliwości działania. Pozwala to uniknąć prezentyzmu, czyli oceniania przeszłości wyłącznie według dzisiejszych standardów, oraz błędu retrospekcji (hindsight bias), czyli przekonania, że znany nam dziś przebieg wydarzeń był możliwy do przewidzenia już wówczas.\",\"long\":\"Orientacja ta opiera się na kontekstualizmie historycznym i dążeniu do zrozumienia decyzji w warunkach, w których zostały podjęte. Jej przedstawiciele pytają, co decydenci wiedzieli, jakie mieli możliwości i jakie ograniczenia na nich wpływały. Przykładem jest ocena powstania warszawskiego z uwzględnieniem wiedzy dowódców z 1944 r., a nie tylko późniejszego przebiegu wydarzeń. Nie oznacza to usprawiedliwiania dawnych decyzji, lecz ich rzetelną ocenę w kontekście epoki.\"}"
+          "pl": "Oceniając przeszłość, należy uwzględniać realia epoki, ówczesną wiedzę, normy i możliwości działania. Pozwala to uniknąć prezentyzmu, czyli oceniania przeszłości wyłącznie według dzisiejszych standardów, oraz błędu retrospekcji (hindsight bias), czyli przekonania, że znany nam dziś przebieg wydarzeń był możliwy do przewidzenia już wówczas."
         },
         "color": "#607D8B",
         "logoUrl": null,
@@ -242,16 +292,21 @@
         "explanation": {
           "pl": "Wynik tej orientacji należy interpretować odwrotnie niż pozostałe: im mniej punktów prezentyzmu, tym silniejsza skłonność do uwzględniania kontekstu historycznego. Punkty prezentyzmu są przypisywane odpowiedziom, które oceniają przeszłość przede wszystkim według dzisiejszych norm, wiedzy lub pojęć, bez uwzględnienia realiów epoki."
         },
+        "longDescription": {
+          "pl": "Orientacja ta opiera się na kontekstualizmie historycznym i dążeniu do zrozumienia decyzji w warunkach, w których zostały podjęte. Jej przedstawiciele pytają, co decydenci wiedzieli, jakie mieli możliwości i jakie ograniczenia na nich wpływały. Przykładem jest ocena powstania warszawskiego z uwzględnieniem wiedzy dowódców z 1944 r., a nie tylko późniejszego przebiegu wydarzeń. Nie oznacza to usprawiedliwiania dawnych decyzji, lecz ich rzetelną ocenę w kontekście epoki."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "43b949c8-94ef-4644-a832-b7792e0e857c",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Rewolucyjny idealista\"}"
+          "pl": "Rewolucyjny idealista"
         },
         "description": {
-          "pl": "{\"short\":\"Wierność ideałom i zasadom jest ważniejsza niż kompromis. Gdy system blokuje zmiany, należy go przebudować.\",\"long\":\"Ceni konsekwencję ideową, zasady moralne i głębokie przemiany społeczne. Niechętnie akceptuje ustępstwa, jeśli oznaczają rezygnację z fundamentalnych postulatów. Przykładem takiego podejścia jest poparcie dla radykalnych reform, gdy istniejący porządek uniemożliwia realizację ważnych wartości.\"}"
+          "pl": "Wierność ideałom i zasadom jest ważniejsza niż kompromis. Gdy system blokuje zmiany, należy go przebudować."
         },
         "color": "#B34444",
         "logoUrl": null,
@@ -259,16 +314,21 @@
         "explanation": {
           "pl": "Wysokie wyniki w orientacjach Ideały, Zasady i Rewolucja."
         },
+        "longDescription": {
+          "pl": "Ceni konsekwencję ideową, zasady moralne i głębokie przemiany społeczne. Niechętnie akceptuje ustępstwa, jeśli oznaczają rezygnację z fundamentalnych postulatów. Przykładem takiego podejścia jest poparcie dla radykalnych reform, gdy istniejący porządek uniemożliwia realizację ważnych wartości."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "b76706b4-80e6-4034-8543-dbafe8cb39b6",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Pragmatyczny reformista\"}"
+          "pl": "Pragmatyczny reformista"
         },
         "description": {
-          "pl": "{\"short\":\"Preferuje stopniowe zmiany, kompromis i rozwiązania przynoszące konkretne rezultaty.\",\"long\":\"Uważa, że trwałe przemiany najlepiej osiągać przez reformowanie istniejących instytucji i negocjacje. Nie przywiązuje się bezwzględnie do jednej drogi działania, jeśli można osiągnąć cele mniejszym kosztem.\"}"
+          "pl": "Preferuje stopniowe zmiany, kompromis i rozwiązania przynoszące konkretne rezultaty."
         },
         "color": "#287A63",
         "logoUrl": null,
@@ -276,16 +336,21 @@
         "explanation": {
           "pl": "Wysokie wyniki w orientacjach Kompromis, Skuteczność i Ewolucja."
         },
+        "longDescription": {
+          "pl": "Uważa, że trwałe przemiany najlepiej osiągać przez reformowanie istniejących instytucji i negocjacje. Nie przywiązuje się bezwzględnie do jednej drogi działania, jeśli można osiągnąć cele mniejszym kosztem."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "2226a81f-af9b-4ddc-a833-4411bb42288e",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Bezkompromisowy rewolucjonista\"}"
+          "pl": "Bezkompromisowy rewolucjonista"
         },
         "description": {
-          "pl": "{\"short\":\"Nie akceptuje ustępstw w sprawach fundamentalnych i dopuszcza radykalne zerwanie z istniejącym porządkiem.\",\"long\":\"Stawia realizację zasadniczych postulatów ponad stabilność i doraźne porozumienie. Uważa, że gdy dotychczasowe instytucje blokują zmianę, konieczne może być ich zastąpienie.\"}"
+          "pl": "Nie akceptuje ustępstw w sprawach fundamentalnych i dopuszcza radykalne zerwanie z istniejącym porządkiem."
         },
         "color": "#A83232",
         "logoUrl": null,
@@ -293,16 +358,21 @@
         "explanation": {
           "pl": "Wysokie wyniki w orientacjach Ideały i Rewolucja."
         },
+        "longDescription": {
+          "pl": "Stawia realizację zasadniczych postulatów ponad stabilność i doraźne porozumienie. Uważa, że gdy dotychczasowe instytucje blokują zmianę, konieczne może być ich zastąpienie."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Polityczny pragmatyk\"}"
+          "pl": "Polityczny pragmatyk"
         },
         "description": {
-          "pl": "{\"short\":\"Najważniejsze są realne możliwości działania, interesy i praktyczne skutki decyzji.\",\"long\":\"Ocenia politykę przez pryzmat osiągalnych celów, układu sił i konsekwencji. Preferuje rozwiązania, które przynoszą wymierne korzyści, nawet jeśli wymagają ustępstw lub odejścia od pierwotnych założeń.\"}"
+          "pl": "Najważniejsze są realne możliwości działania, interesy i praktyczne skutki decyzji."
         },
         "color": "#3D647D",
         "logoUrl": null,
@@ -310,16 +380,21 @@
         "explanation": {
           "pl": "Wysokie wyniki w orientacjach Kompromis, Skuteczność i Interesy."
         },
+        "longDescription": {
+          "pl": "Ocenia politykę przez pryzmat osiągalnych celów, układu sił i konsekwencji. Preferuje rozwiązania, które przynoszą wymierne korzyści, nawet jeśli wymagają ustępstw lub odejścia od pierwotnych założeń."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Ideowy reformator\"}"
+          "pl": "Ideowy reformator"
         },
         "description": {
-          "pl": "{\"short\":\"Wartości i przekonania powinny napędzać zmiany, ale najlepiej przeprowadzać je stopniowo.\",\"long\":\"Podkreśla znaczenie idei, religii, kultury i wartości w kształtowaniu historii. Jednocześnie preferuje reformowanie istniejącego porządku zamiast gwałtownego zerwania z nim.\"}"
+          "pl": "Wartości i przekonania powinny napędzać zmiany, ale najlepiej przeprowadzać je stopniowo."
         },
         "color": "#7556A3",
         "logoUrl": null,
@@ -327,16 +402,21 @@
         "explanation": {
           "pl": "Wysokie wyniki w orientacjach Idee i Ewolucja."
         },
+        "longDescription": {
+          "pl": "Podkreśla znaczenie idei, religii, kultury i wartości w kształtowaniu historii. Jednocześnie preferuje reformowanie istniejącego porządku zamiast gwałtownego zerwania z nim."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Rewolucyjny ideowiec\"}"
+          "pl": "Rewolucyjny ideowiec"
         },
         "description": {
-          "pl": "{\"short\":\"Wierzy, że idee i wartości mogą uzasadniać głębokie przemiany społeczne i polityczne.\",\"long\":\"Postrzega historię jako przestrzeń ścierania się wizji świata, przekonań i wartości. Gdy istniejący porządek nie pozwala ich realizować, dopuszcza radykalną zmianę.\"}"
+          "pl": "Wierzy, że idee i wartości mogą uzasadniać głębokie przemiany społeczne i polityczne."
         },
         "color": "#68449B",
         "logoUrl": null,
@@ -344,16 +424,21 @@
         "explanation": {
           "pl": "Wysokie wyniki w orientacjach Idee i Rewolucja."
         },
+        "longDescription": {
+          "pl": "Postrzega historię jako przestrzeń ścierania się wizji świata, przekonań i wartości. Gdy istniejący porządek nie pozwala ich realizować, dopuszcza radykalną zmianę."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Realista polityczny\"}"
+          "pl": "Realista polityczny"
         },
         "description": {
-          "pl": "{\"short\":\"Koncentruje się na interesach, skuteczności i ograniczeniach wynikających z układu sił.\",\"long\":\"Uważa, że polityka wymaga uwzględniania rzeczywistych możliwości, zasobów i zagrożeń. Ideologie i deklaracje mają znaczenie, ale nie powinny przesłaniać praktycznych warunków działania.\"}"
+          "pl": "Koncentruje się na interesach, skuteczności i ograniczeniach wynikających z układu sił."
         },
         "color": "#526B78",
         "logoUrl": null,
@@ -361,16 +446,21 @@
         "explanation": {
           "pl": "Wysokie wyniki w orientacjach Interesy i Skuteczność."
         },
+        "longDescription": {
+          "pl": "Uważa, że polityka wymaga uwzględniania rzeczywistych możliwości, zasobów i zagrożeń. Ideologie i deklaracje mają znaczenie, ale nie powinny przesłaniać praktycznych warunków działania."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Obrońca zasad\"}"
+          "pl": "Obrońca zasad"
         },
         "description": {
-          "pl": "{\"short\":\"Istnieją wartości i granice, których nie należy przekraczać nawet w imię politycznych korzyści.\",\"long\":\"Przywiązuje dużą wagę do norm moralnych, prawnych i ustrojowych. Uważa, że skuteczność polityczna nie usprawiedliwia każdego działania, a ustępstwa w sprawach fundamentalnych mogą podważać podstawowe wartości.\"}"
+          "pl": "Istnieją wartości i granice, których nie należy przekraczać nawet w imię politycznych korzyści."
         },
         "color": "#315C9B",
         "logoUrl": null,
@@ -378,16 +468,21 @@
         "explanation": {
           "pl": "Wysokie wyniki w orientacjach Zasady i Ideały."
         },
+        "longDescription": {
+          "pl": "Przywiązuje dużą wagę do norm moralnych, prawnych i ustrojowych. Uważa, że skuteczność polityczna nie usprawiedliwia każdego działania, a ustępstwa w sprawach fundamentalnych mogą podważać podstawowe wartości."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Umiarkowany reformista\"}"
+          "pl": "Umiarkowany reformista"
         },
         "description": {
-          "pl": "{\"short\":\"Preferuje stopniowe zmiany, negocjacje i praktyczne rozwiązania.\",\"long\":\"Ceni stabilność, dialog i możliwość poprawiania istniejącego porządku. Uważa, że reformy i kompromisy często pozwalają osiągnąć trwałe rezultaty bez kosztów gwałtownej konfrontacji.\"}"
+          "pl": "Preferuje stopniowe zmiany, negocjacje i praktyczne rozwiązania."
         },
         "color": "#548B82",
         "logoUrl": null,
@@ -395,16 +490,21 @@
         "explanation": {
           "pl": "Przewaga Kompromisu, Ewolucji i Skuteczności."
         },
+        "longDescription": {
+          "pl": "Ceni stabilność, dialog i możliwość poprawiania istniejącego porządku. Uważa, że reformy i kompromisy często pozwalają osiągnąć trwałe rezultaty bez kosztów gwałtownej konfrontacji."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Umiarkowany idealista\"}"
+          "pl": "Umiarkowany idealista"
         },
         "description": {
-          "pl": "{\"short\":\"Broni ważnych wartości, ale dopuszcza kompromisy w ich realizacji.\",\"long\":\"Uważa, że polityka powinna opierać się na zasadach i wartościach, jednak ich realizacja wymaga czasem ustępstw. Preferuje reformy, jeśli pozwalają zachować najważniejsze postulaty.\"}"
+          "pl": "Broni ważnych wartości, ale dopuszcza kompromisy w ich realizacji."
         },
         "color": "#5276A3",
         "logoUrl": null,
@@ -412,16 +512,21 @@
         "explanation": {
           "pl": "Przewaga Ideałów, Zasad i Idei, przy umiarkowanym poparciu dla Kompromisu."
         },
+        "longDescription": {
+          "pl": "Uważa, że polityka powinna opierać się na zasadach i wartościach, jednak ich realizacja wymaga czasem ustępstw. Preferuje reformy, jeśli pozwalają zachować najważniejsze postulaty."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Pragmatyczny centrysta\"}"
+          "pl": "Pragmatyczny centrysta"
         },
         "description": {
-          "pl": "{\"short\":\"Wybiera rozwiązania zależnie od sytuacji, bez przywiązania do jednej metody działania.\",\"long\":\"Nie traktuje ani zasad, ani skuteczności jako wartości absolutnej. Preferuje kompromis i stopniowe zmiany, a decyzje ocenia przez pryzmat okoliczności i możliwych konsekwencji.\"}"
+          "pl": "Wybiera rozwiązania zależnie od sytuacji, bez przywiązania do jednej metody działania."
         },
         "color": "#708090",
         "logoUrl": null,
@@ -429,16 +534,21 @@
         "explanation": {
           "pl": "Wyniki zbliżone do środka osi, z lekką przewagą Kompromisu i Ewolucji."
         },
+        "longDescription": {
+          "pl": "Nie traktuje ani zasad, ani skuteczności jako wartości absolutnej. Preferuje kompromis i stopniowe zmiany, a decyzje ocenia przez pryzmat okoliczności i możliwych konsekwencji."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Społeczny reformator\"}"
+          "pl": "Społeczny reformator"
         },
         "description": {
-          "pl": "{\"short\":\"Chce zmieniać społeczeństwo poprzez reformy i poprawę warunków materialnych.\",\"long\":\"Dostrzega znaczenie nierówności, własności i interesów ekonomicznych. Uważa, że zmiany społeczne powinny poprawiać sytuację grup znajdujących się w gorszym położeniu, ale preferuje reformowanie systemu zamiast jego gwałtownego obalania.\"}"
+          "pl": "Chce zmieniać społeczeństwo poprzez reformy i poprawę warunków materialnych."
         },
         "color": "#718C57",
         "logoUrl": null,
@@ -446,16 +556,21 @@
         "explanation": {
           "pl": "Przewaga Interesów i Ewolucji, przy poparciu dla reform i kompromisu."
         },
+        "longDescription": {
+          "pl": "Dostrzega znaczenie nierówności, własności i interesów ekonomicznych. Uważa, że zmiany społeczne powinny poprawiać sytuację grup znajdujących się w gorszym położeniu, ale preferuje reformowanie systemu zamiast jego gwałtownego obalania."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Ideowy reformator\"}"
+          "pl": "Ideowy reformator"
         },
         "description": {
-          "pl": "{\"short\":\"Chce zmieniać rzeczywistość zgodnie z wartościami i przekonaniami, wykorzystując istniejące instytucje.\",\"long\":\"Podkreśla rolę religii, kultury, wartości i idei w historii. Preferuje stopniowe reformy, ponieważ uważa, że trwała zmiana nie musi wymagać zerwania z dotychczasowym porządkiem.\"}"
+          "pl": "Chce zmieniać rzeczywistość zgodnie z wartościami i przekonaniami, wykorzystując istniejące instytucje."
         },
         "color": "#A66B35",
         "logoUrl": null,
@@ -463,16 +578,21 @@
         "explanation": {
           "pl": "Przewaga Idei i Ewolucji."
         },
+        "longDescription": {
+          "pl": "Podkreśla rolę religii, kultury, wartości i idei w historii. Preferuje stopniowe reformy, ponieważ uważa, że trwała zmiana nie musi wymagać zerwania z dotychczasowym porządkiem."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Realista polityczny\"}"
+          "pl": "Realista polityczny"
         },
         "description": {
-          "pl": "{\"short\":\"Najważniejsze są interesy, bezpieczeństwo i osiągalne cele.\",\"long\":\"Ocenia politykę przez pryzmat układu sił, zasobów i konsekwencji. Uważa, że skuteczność działania często wymaga kompromisów i dostosowania metod do rzeczywistych możliwości.\"}"
+          "pl": "Najważniejsze są interesy, bezpieczeństwo i osiągalne cele."
         },
         "color": "#657D4B",
         "logoUrl": null,
@@ -480,16 +600,21 @@
         "explanation": {
           "pl": "Przewaga Interesów, Skuteczności i Kompromisu."
         },
+        "longDescription": {
+          "pl": "Ocenia politykę przez pryzmat układu sił, zasobów i konsekwencji. Uważa, że skuteczność działania często wymaga kompromisów i dostosowania metod do rzeczywistych możliwości."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Bezkompromisowy obrońca zasad\"}"
+          "pl": "Bezkompromisowy obrońca zasad"
         },
         "description": {
-          "pl": "{\"short\":\"Nie akceptuje ustępstw, które naruszają fundamentalne wartości.\",\"long\":\"Uważa, że polityka musi mieć granice moralne i nie powinna poświęcać zasad dla doraźnych korzyści. Jest gotowy zaakceptować koszty obrony najważniejszych wartości.\"}"
+          "pl": "Nie akceptuje ustępstw, które naruszają fundamentalne wartości."
         },
         "color": "#4B8C83",
         "logoUrl": null,
@@ -497,16 +622,21 @@
         "explanation": {
           "pl": "Przewaga Ideałów i Zasad."
         },
+        "longDescription": {
+          "pl": "Uważa, że polityka musi mieć granice moralne i nie powinna poświęcać zasad dla doraźnych korzyści. Jest gotowy zaakceptować koszty obrony najważniejszych wartości."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Rewolucyjny idealista\"}"
+          "pl": "Rewolucyjny idealista"
         },
         "description": {
-          "pl": "{\"short\":\"Uważa, że głębokie zmiany są konieczne, gdy istniejący porządek blokuje realizację ideałów.\",\"long\":\"Łączy przywiązanie do zasad i wartości z przekonaniem, że reformy mogą być niewystarczające. Dopuszcza zerwanie z dotychczasowym systemem, gdy nie daje on możliwości realizacji fundamentalnych postulatów.\"}"
+          "pl": "Uważa, że głębokie zmiany są konieczne, gdy istniejący porządek blokuje realizację ideałów."
         },
         "color": "#26734D",
         "logoUrl": null,
@@ -514,16 +644,21 @@
         "explanation": {
           "pl": "Przewaga Ideałów, Zasad, Rewolucji i Idei."
         },
+        "longDescription": {
+          "pl": "Łączy przywiązanie do zasad i wartości z przekonaniem, że reformy mogą być niewystarczające. Dopuszcza zerwanie z dotychczasowym systemem, gdy nie daje on możliwości realizacji fundamentalnych postulatów."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "a84d625c-7524-402f-aedb-e0e59e732597",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Rewolucyjny materialista\"}"
+          "pl": "Rewolucyjny materialista"
         },
         "description": {
-          "pl": "{\"short\":\"Postrzega konflikty ekonomiczne i interesy społeczne jako główną przyczynę potrzeby radykalnych przemian.\",\"long\":\"Podkreśla rolę własności, nierówności, stosunków produkcji i walki klas. Uważa, że zmiana istniejącego porządku może być konieczna, jeśli utrwala niesprawiedliwe relacje społeczne.\"}"
+          "pl": "Postrzega konflikty ekonomiczne i interesy społeczne jako główną przyczynę potrzeby radykalnych przemian."
         },
         "color": "#B47727",
         "logoUrl": null,
@@ -531,16 +666,21 @@
         "explanation": {
           "pl": "Przewaga Interesów i Rewolucji."
         },
+        "longDescription": {
+          "pl": "Podkreśla rolę własności, nierówności, stosunków produkcji i walki klas. Uważa, że zmiana istniejącego porządku może być konieczna, jeśli utrwala niesprawiedliwe relacje społeczne."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "d0a78340-79b3-4a07-88aa-ff089199de11",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Ewolucyjny realista\"}"
+          "pl": "Ewolucyjny realista"
         },
         "description": {
-          "pl": "{\"short\":\"Preferuje zachowanie ciągłości i reformowanie systemu w granicach rzeczywistych możliwości.\",\"long\":\"Uważa, że stabilność i stopniowe zmiany często przynoszą lepsze rezultaty niż gwałtowne zerwanie z istniejącym porządkiem. W ocenie historii koncentruje się na interesach i praktycznych ograniczeniach.\"}"
+          "pl": "Preferuje zachowanie ciągłości i reformowanie systemu w granicach rzeczywistych możliwości."
         },
         "color": "#713C85",
         "logoUrl": null,
@@ -548,16 +688,21 @@
         "explanation": {
           "pl": "Przewaga Ewolucji, Skuteczności i Interesów."
         },
+        "longDescription": {
+          "pl": "Uważa, że stabilność i stopniowe zmiany często przynoszą lepsze rezultaty niż gwałtowne zerwanie z istniejącym porządkiem. W ocenie historii koncentruje się na interesach i praktycznych ograniczeniach."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "d17904f8-5a4c-4159-b210-b517b9b153f5",
         "type": "IDENTITY",
         "generalName": {
-          "pl": "{\"name\":\"Umiarkowany negocjator\"}"
+          "pl": "Umiarkowany negocjator"
         },
         "description": {
-          "pl": "{\"short\":\"Preferuje porozumienie, kompromis i stopniowe rozwiązywanie konfliktów.\",\"long\":\"Ceni stabilność, dialog i ograniczanie kosztów konfliktów. Zakłada, że nawet niepełne porozumienie może być lepsze od konfrontacji, a zmiany powinny uwzględniać możliwości i ograniczenia istniejącego systemu.\"}"
+          "pl": "Preferuje porozumienie, kompromis i stopniowe rozwiązywanie konfliktów."
         },
         "color": "#4B8C83",
         "logoUrl": null,
@@ -565,16 +710,21 @@
         "explanation": {
           "pl": "Wysokie wyniki w orientacjach Kompromis i Ewolucja."
         },
+        "longDescription": {
+          "pl": "Ceni stabilność, dialog i ograniczanie kosztów konfliktów. Zakłada, że nawet niepełne porozumienie może być lepsze od konfrontacji, a zmiany powinny uwzględniać możliwości i ograniczenia istniejącego systemu."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
         "type": "COMPASS",
         "generalName": {
-          "pl": "{\"name\":\"Kontekstualista historyczny\"}"
+          "pl": "Kontekstualista historyczny"
         },
         "description": {
-          "pl": "{\"short\":\"Ocenia przeszłość przez pryzmat realiów epoki, a nie wyłącznie współczesnych standardów. Uwzględnia ówczesną wiedzę, ograniczenia i możliwe alternatywy.\",\"long\":\"Kieruje się kontekstualizmem historycznym. Stara się zrozumieć decyzje ludzi w warunkach, w których je podejmowali. Unika prezentyzmu, czyli przenoszenia współczesnych norm na przeszłość, oraz błędu retrospekcji, czyli traktowania znanego nam wyniku wydarzeń jako czegoś, co można było przewidzieć od początku. Nie oznacza to usprawiedliwiania dawnych decyzji, lecz ich rzetelną ocenę.\"}"
+          "pl": "Ocenia przeszłość przez pryzmat realiów epoki, a nie wyłącznie współczesnych standardów. Uwzględnia ówczesną wiedzę, ograniczenia i możliwe alternatywy."
         },
         "color": "#26734D",
         "logoUrl": null,
@@ -582,16 +732,21 @@
         "explanation": {
           "pl": "Cecha przyznawana wyłącznie uczestnikom, którzy uzyskali 0% prezentyzmu."
         },
+        "longDescription": {
+          "pl": "Kieruje się kontekstualizmem historycznym. Stara się zrozumieć decyzje ludzi w warunkach, w których je podejmowali. Unika prezentyzmu, czyli przenoszenia współczesnych norm na przeszłość, oraz błędu retrospekcji, czyli traktowania znanego nam wyniku wydarzeń jako czegoś, co można było przewidzieć od początku. Nie oznacza to usprawiedliwiania dawnych decyzji, lecz ich rzetelną ocenę."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "9928667b-5e2e-4328-8eb1-9dc731e36121",
-        "type": "IDEOLOGY",
+        "type": "VALUE",
         "generalName": {
-          "pl": "{\"name\":\"Materialista historyczny\",\"kind\":\"value\"}"
+          "pl": "Materialista historyczny"
         },
         "description": {
-          "pl": "{\"short\":\"Postrzega interesy materialne i stosunki ekonomiczne jako główne siły napędzające procesy historyczne.\",\"long\":\"Orientacja ta podkreśla znaczenie gospodarki, własności, podziału zasobów i konfliktów klasowych w kształtowaniu historii. Zakłada, że warunki materialne silnie wpływają na instytucje, politykę i idee. Nie oznacza koniecznie utożsamiania się z marksizmem, choć materializm historyczny jest z nim ściśle związany.\"}"
+          "pl": "Postrzega interesy materialne i stosunki ekonomiczne jako główne siły napędzające procesy historyczne."
         },
         "color": "#A66B35",
         "logoUrl": null,
@@ -599,16 +754,21 @@
         "explanation": {
           "pl": "Cecha przyznawana wyłącznie uczestnikom, którzy uzyskali 100% w orientacji Interesy."
         },
+        "longDescription": {
+          "pl": "Orientacja ta podkreśla znaczenie gospodarki, własności, podziału zasobów i konfliktów klasowych w kształtowaniu historii. Zakłada, że warunki materialne silnie wpływają na instytucje, politykę i idee. Nie oznacza koniecznie utożsamiania się z marksizmem, choć materializm historyczny jest z nim ściśle związany."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "9b6333bf-691c-449e-a96e-ce75f6f89d1a",
-        "type": "IDEOLOGY",
+        "type": "VALUE",
         "generalName": {
-          "pl": "{\"name\":\"Makiawelista\",\"kind\":\"value\"}"
+          "pl": "Makiawelista"
         },
         "description": {
-          "pl": "{\"short\":\"Stawia skuteczność polityczną ponad bezwzględne przestrzeganie zasad moralnych.\",\"long\":\"Orientacja ta zakłada, że polityka rządzi się własnymi regułami, a osiągnięcie celu może wymagać działań sprzecznych z powszechnie przyjętymi normami moralnymi. Nawiązuje do myśli Niccolò Machiavellego, zwłaszcza jego analizy władzy, konieczności politycznej i utrzymania państwa. Nie oznacza automatycznie poparcia dla okrucieństwa czy dowolnych nadużyć.\"}"
+          "pl": "Stawia skuteczność polityczną ponad bezwzględne przestrzeganie zasad moralnych."
         },
         "color": "#713C85",
         "logoUrl": null,
@@ -616,6 +776,11 @@
         "explanation": {
           "pl": "Cecha przyznawana wyłącznie uczestnikom, którzy uzyskali 100% w orientacji Skuteczność."
         },
+        "longDescription": {
+          "pl": "Orientacja ta zakłada, że polityka rządzi się własnymi regułami, a osiągnięcie celu może wymagać działań sprzecznych z powszechnie przyjętymi normami moralnymi. Nawiązuje do myśli Niccolò Machiavellego, zwłaszcza jego analizy władzy, konieczności politycznej i utrzymania państwa. Nie oznacza automatycznie poparcia dla okrucieństwa czy dowolnych nadużyć."
+        },
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       }
     ],
@@ -635,6 +800,7 @@
             "text": {
               "pl": "To, jakie potrzeby gospodarcze i zyski za nim stały."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -652,6 +818,7 @@
             "text": {
               "pl": "To, jak wygląda ono według dzisiejszych praw człowieka."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["6cd0dbba-fd28-4edd-a3c7-aa3d9cc0cac2"]
           },
@@ -659,6 +826,7 @@
             "text": {
               "pl": "To, jak ludzie epoki tłumaczyli ówczesny porządek społeczny."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -674,6 +842,7 @@
             "text": {
               "pl": "To, że już niektórzy współcześni uznawali je za niesprawiedliwe."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "579fb98b-5808-4420-bc4b-7f80ec79b258",
@@ -700,8 +869,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
@@ -718,8 +888,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
@@ -736,8 +907,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "579fb98b-5808-4420-bc4b-7f80ec79b258",
@@ -751,8 +923,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "579fb98b-5808-4420-bc4b-7f80ec79b258",
@@ -781,6 +954,7 @@
             "text": {
               "pl": "Pobożność i wiara w świętość wyprawy."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -796,6 +970,7 @@
             "text": {
               "pl": "Nadzieja na zdobycze, ziemię i wpływy."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -813,6 +988,7 @@
             "text": {
               "pl": "Polityczne interesy papieża i możnych władców."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -830,6 +1006,7 @@
             "text": {
               "pl": "Splot wiary i interesu, którego nie da się rozdzielić."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -864,8 +1041,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
@@ -887,8 +1065,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
@@ -910,8 +1089,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
@@ -930,8 +1110,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
@@ -965,6 +1146,7 @@
             "text": {
               "pl": "To, jakie zyski ze srebra, złota i handlu za nimi stały."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -982,6 +1164,7 @@
             "text": {
               "pl": "To, że wielu uczestników wierzyło w misję szerzenia chrześcijaństwa."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -997,6 +1180,7 @@
             "text": {
               "pl": "To, że ucierpiały na tym rdzenne wspólnoty mieszkańców Nowego Świata"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["4f8ff26d-2711-4707-889d-63cf8838f3d4"]
           },
@@ -1004,6 +1188,7 @@
             "text": {
               "pl": "To, jakie szanse i zagrożenia widzieli wtedy w rywalizacji państw."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
@@ -1033,8 +1218,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "735b4781-5fa6-417a-b869-fa9d1dd3570a",
@@ -1051,8 +1237,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "735b4781-5fa6-417a-b869-fa9d1dd3570a",
@@ -1069,8 +1256,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
@@ -1084,8 +1272,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
@@ -1112,8 +1301,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -1129,8 +1319,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -1146,8 +1337,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -1161,8 +1353,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -1189,8 +1382,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
@@ -1207,8 +1401,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
@@ -1225,8 +1420,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
@@ -1241,8 +1437,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
@@ -1270,8 +1467,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "735b4781-5fa6-417a-b869-fa9d1dd3570a",
@@ -1288,8 +1486,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "735b4781-5fa6-417a-b869-fa9d1dd3570a",
@@ -1306,8 +1505,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
@@ -1321,8 +1521,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
@@ -1351,6 +1552,7 @@
             "text": {
               "pl": "Jako niekonsekwentnych, bo według dzisiejszych standardów wolność wyklucza niewolnictwo."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["6cd0dbba-fd28-4edd-a3c7-aa3d9cc0cac2"]
           },
@@ -1358,6 +1560,7 @@
             "text": {
               "pl": "Jako polityków, którzy zawarli kompromis potrzebny do zjednoczenia kolonii."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
@@ -1376,6 +1579,7 @@
             "text": {
               "pl": "Jako ludzi epoki, w której idea wolności dopiero obejmowała kolejne grupy."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -1391,6 +1595,7 @@
             "text": {
               "pl": "Jako polityków chroniących interesy właścicieli niewolników."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -1419,8 +1624,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
@@ -1434,8 +1640,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
@@ -1449,8 +1656,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "735b4781-5fa6-417a-b869-fa9d1dd3570a",
@@ -1467,8 +1675,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "735b4781-5fa6-417a-b869-fa9d1dd3570a",
@@ -1498,8 +1707,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
@@ -1513,8 +1723,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
@@ -1528,8 +1739,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "735b4781-5fa6-417a-b869-fa9d1dd3570a",
@@ -1546,8 +1758,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "735b4781-5fa6-417a-b869-fa9d1dd3570a",
@@ -1579,6 +1792,7 @@
             "text": {
               "pl": "Od razu ją znieść, nawet kosztem poparcia części szlachty."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
@@ -1594,6 +1808,7 @@
             "text": {
               "pl": "Ograniczyć ją i zapewnić chłopom ochronę prawną."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "735b4781-5fa6-417a-b869-fa9d1dd3570a",
@@ -1612,6 +1827,7 @@
             "text": {
               "pl": "Odłożyć sprawy chłopskie do końca wojny."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "735b4781-5fa6-417a-b869-fa9d1dd3570a",
@@ -1630,6 +1846,7 @@
             "text": {
               "pl": "Nadać chłopom wolność osobistą i ziemię na własność."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
@@ -1656,8 +1873,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -1674,8 +1892,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -1692,8 +1911,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -1708,8 +1928,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -1737,8 +1958,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "735b4781-5fa6-417a-b869-fa9d1dd3570a",
@@ -1755,8 +1977,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "735b4781-5fa6-417a-b869-fa9d1dd3570a",
@@ -1773,8 +1996,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
@@ -1788,8 +2012,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
@@ -1816,8 +2041,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -1831,8 +2057,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -1846,8 +2073,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -1863,8 +2091,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -1895,6 +2124,7 @@
             "text": {
               "pl": "To, jakie możliwości dawała Polakom ówczesna siła Rosji."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
@@ -1913,6 +2143,7 @@
             "text": {
               "pl": "To, w jaką ideę autonomii i reform wierzył."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -1928,6 +2159,7 @@
             "text": {
               "pl": "To, jakie korzyści przynosiły jego reformy poszczególnym warstwom."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -1945,6 +2177,7 @@
             "text": {
               "pl": "To, że jego polityka nie zapobiegła wybuchowi powstania styczniowego."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["6cd0dbba-fd28-4edd-a3c7-aa3d9cc0cac2"]
           }
@@ -1963,8 +2196,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
@@ -1979,8 +2213,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
@@ -1995,8 +2230,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
@@ -2013,8 +2249,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
@@ -2044,8 +2281,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -2060,8 +2298,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -2076,8 +2315,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -2091,8 +2331,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -2121,6 +2362,7 @@
             "text": {
               "pl": "Jako rywalizację mocarstw, w której ustąpienie oznaczało utratę pozycji."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
@@ -2139,6 +2381,7 @@
             "text": {
               "pl": "Jako wyraz wiary w „misję cywilizacyjną”, wtedy powszechnej w Europie."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -2154,6 +2397,7 @@
             "text": {
               "pl": "Jako politykę nastawioną na surowce i rynki zbytu."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -2170,6 +2414,7 @@
             "text": {
               "pl": "Jako niesprawiedliwość i okrucieństwo wobec podbitych ludów."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["6cd0dbba-fd28-4edd-a3c7-aa3d9cc0cac2"]
           }
@@ -2190,6 +2435,7 @@
             "text": {
               "pl": "To, jak wygląda ona według dzisiejszych standardów ochrony mniejszości."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["6cd0dbba-fd28-4edd-a3c7-aa3d9cc0cac2"]
           },
@@ -2197,6 +2443,7 @@
             "text": {
               "pl": "To, jakie interesy bezpieczeństwa i gospodarki miało młode państwo."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -2213,6 +2460,7 @@
             "text": {
               "pl": "To, jakie idee państwa, narodowego czy wielonarodowego, ścierały się wtedy."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -2228,6 +2476,7 @@
             "text": {
               "pl": "To, co państwo mogło zrobić wśród wrogich sąsiadów po latach wojen."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
@@ -2257,8 +2506,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
@@ -2275,8 +2525,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
@@ -2293,8 +2544,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
@@ -2309,8 +2561,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
@@ -2338,8 +2591,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
@@ -2356,8 +2610,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
@@ -2374,8 +2629,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "579fb98b-5808-4420-bc4b-7f80ec79b258",
@@ -2389,8 +2645,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "579fb98b-5808-4420-bc4b-7f80ec79b258",
@@ -2417,8 +2674,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
@@ -2435,8 +2693,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
@@ -2453,8 +2712,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "579fb98b-5808-4420-bc4b-7f80ec79b258",
@@ -2468,8 +2728,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "579fb98b-5808-4420-bc4b-7f80ec79b258",
@@ -2496,8 +2757,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
@@ -2512,8 +2774,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
@@ -2528,8 +2791,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
@@ -2546,8 +2810,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
@@ -2577,8 +2842,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
@@ -2593,8 +2859,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
@@ -2609,8 +2876,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
@@ -2627,8 +2895,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
@@ -2660,6 +2929,7 @@
             "text": {
               "pl": "Utrzymanie aktualnego systemu władzy"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -2670,6 +2940,7 @@
             "text": {
               "pl": "Zabezpieczeniem materialnego posiadania Kościoła przed zakusami heretyków głoszących konieczność jego ubóstwa."
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -2681,6 +2952,7 @@
             "text": {
               "pl": "Zahamowanie postępu, który mógłby doprowadzić do upadku autorytetu obu władz"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -2692,6 +2964,7 @@
             "text": {
               "pl": "Obronę dusz poddanych przed potępieniem, do którego doprowadza herezja"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -2713,8 +2986,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "579fb98b-5808-4420-bc4b-7f80ec79b258",
@@ -2728,8 +3002,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "579fb98b-5808-4420-bc4b-7f80ec79b258",
@@ -2743,8 +3018,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
@@ -2761,8 +3037,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
@@ -2792,8 +3069,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -2809,8 +3087,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -2826,8 +3105,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -2841,8 +3121,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -2869,8 +3150,9 @@
         "possibleAnswers": [
           {
             "text": {
-              "pl": "Zdecydowanie za"
+              "pl": "Zdecydowanie się zgadzam"
             },
+            "type": "STRONGLY_AGREE",
             "weight": 2,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -2886,8 +3168,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo za"
+              "pl": "Zgadzam się"
             },
+            "type": "AGREE",
             "weight": 1,
             "orientationIds": [
               "4bc56d96-129a-46b2-a401-f51fa4f15e52",
@@ -2903,8 +3186,9 @@
           },
           {
             "text": {
-              "pl": "Częściowo przeciw"
+              "pl": "Nie zgadzam się"
             },
+            "type": "DISAGREE",
             "weight": 1,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -2918,8 +3202,9 @@
           },
           {
             "text": {
-              "pl": "Zdecydowanie przeciw"
+              "pl": "Zdecydowanie się nie zgadzam"
             },
+            "type": "STRONGLY_DISAGREE",
             "weight": 2,
             "orientationIds": [
               "4f8ff26d-2711-4707-889d-63cf8838f3d4",
@@ -2940,41 +3225,56 @@
   "axes": [
     {
       "id": "90677c10-4b1b-4403-bb40-42a49da33280",
-      "name": "{\"name\":\"Bezkompromisowość\"}",
+      "name": {
+        "pl": "Bezkompromisowość"
+      },
       "description": "Stosunek do ustępstw w imię porozumienia i obrony własnych postulatów.",
       "type": "axis",
+      "isMain": false,
       "positiveOrientations": ["c0109f9a-f0b2-4aec-ba32-459ab8cdc191"],
       "negativeOrientations": ["7613537c-a2ae-4ae2-8d18-6ca22bdbac6e"]
     },
     {
       "id": "9c8a5891-b83c-4ba1-a72e-f91276998b9e",
-      "name": "{\"name\":\"Cel i środki\"}",
+      "name": {
+        "pl": "Cel i środki"
+      },
       "description": "Czy w polityce ważniejsze są nieprzekraczalne zasady, czy osiąganie celów.",
       "type": "axis",
+      "isMain": false,
       "positiveOrientations": ["d48a4de2-b2c1-49c0-80ed-147ff2f1c99c"],
       "negativeOrientations": ["579fb98b-5808-4420-bc4b-7f80ec79b258"]
     },
     {
       "id": "46ad0c9d-3daf-4b10-9f0c-a1434f13e0f3",
-      "name": "{\"name\":\"Droga do zmian\"}",
+      "name": {
+        "pl": "Droga do zmian"
+      },
       "description": "Preferowany sposób przemian społecznych i ustrojowych.",
       "type": "axis",
+      "isMain": false,
       "positiveOrientations": ["735b4781-5fa6-417a-b869-fa9d1dd3570a"],
       "negativeOrientations": ["3e7682c6-a5c3-4e04-b460-bb4f6a4e738f"]
     },
     {
       "id": "1c1c1b70-284b-45ee-8a9f-1da42382338e",
-      "name": "{\"name\":\"Źródła historii\"}",
+      "name": {
+        "pl": "Źródła historii"
+      },
       "description": "Co przede wszystkim napędza procesy historyczne: interesy materialne czy idee i przekonania.",
       "type": "axis",
+      "isMain": false,
       "positiveOrientations": ["4f8ff26d-2711-4707-889d-63cf8838f3d4"],
       "negativeOrientations": ["4bc56d96-129a-46b2-a401-f51fa4f15e52"]
     },
     {
       "id": "1ab43c4a-35ea-45b1-9ab5-7056e8a6d1fa",
-      "name": "{\"name\":\"Perspektywa historyczna\"}",
+      "name": {
+        "pl": "Perspektywa historyczna"
+      },
       "description": "Stopień, w jakim oceniając przeszłość, przenosimy na nią współczesną wiedzę, normy i kategorie.",
       "type": "axis",
+      "isMain": false,
       "positiveOrientations": ["f7e57e26-a732-4dda-84cb-8c91d9b80d42"],
       "negativeOrientations": ["6cd0dbba-fd28-4edd-a3c7-aa3d9cc0cac2"]
     }

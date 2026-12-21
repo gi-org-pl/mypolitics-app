@@ -4,7 +4,10 @@ import { axisResponseSchema } from "@/services/api/schemas/survey";
 
 import { toSurveyAxis } from "./toSurveyAxis";
 
-const quiz = { orientationIds: new Set(["left", "right", "hidden"]) };
+const quiz = {
+  orientationIds: new Set(["left", "right", "hidden"]),
+  categoryIds: new Set(["economy"]),
+};
 
 const read = (
   response: Record<string, unknown>,
@@ -96,6 +99,35 @@ describe("toSurveyAxis()", () => {
       expect(
         read({ name: '{"name":"Oś","category":" "}' }).categoryName,
       ).toBeUndefined();
+    });
+  });
+
+  describe("given the API's category and main mark", () => {
+    it("reads the category by its id and the main mark", () => {
+      expect(
+        read({ name: "Oś", categoryId: "economy", isMain: true }),
+      ).toMatchObject({ name: "Oś", categoryId: "economy", isMain: true });
+    });
+
+    it("has no category id for a category the quiz does not have, or none", () => {
+      expect(read({ categoryId: "culture" }).categoryId).toBeUndefined();
+      expect(read({ categoryId: null }).categoryId).toBeUndefined();
+    });
+
+    it("takes the main mark from either the field or the packed name", () => {
+      expect(
+        read({ name: '{"name":"Oś","isMain":true}', isMain: false }).isMain,
+      ).toBe(true);
+      expect(read({ name: "Oś", isMain: "true" }).isMain).toBe(false);
+    });
+  });
+
+  describe("given an empty name and description, as the editor sends an axis not named yet", () => {
+    it("has neither", () => {
+      const axis = read({ name: "{}", description: "{}" });
+
+      expect(axis.name).toBeUndefined();
+      expect(axis.description).toBeUndefined();
     });
   });
 

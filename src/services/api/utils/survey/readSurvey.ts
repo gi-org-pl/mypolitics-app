@@ -51,7 +51,7 @@ export const readSurvey = (
   const axes = uniqueBy(
     parseItems(data.axis, axisResponseSchema),
     ({ id }) => id,
-  ).map((axis) => toSurveyAxis(axis, { orientationIds }));
+  ).map((axis) => toSurveyAxis(axis, { orientationIds, categoryIds }));
   const axisIds = new Set(axes.map(({ id }) => id));
 
   // A question is dropped before the duplicates are, so that the one kept is

@@ -40,6 +40,60 @@ describe("the schemas of an upload bundle", () => {
       expect(isTaken(quizBundle)).toBe(true);
     });
 
+    it("accepts the fields of their own an orientation, a category, an answer and an axis have", () => {
+      expect(
+        isTaken({
+          ...withSurvey({
+            orientations: [
+              {
+                ...orientation,
+                type: "VALUE",
+                longDescription: { pl: "Długo" },
+                slogan: { pl: "Naprzód" },
+                website: "https://lewica.example.com",
+                isHidden: true,
+                isOfficial: false,
+              },
+              ...survey.orientations.slice(1),
+            ],
+            categories: survey.categories.map((category) => ({
+              ...category,
+              isHidden: true,
+            })),
+            questions: [
+              {
+                ...question,
+                possibleAnswers: [
+                  { ...answer, type: "AGREE" },
+                  ...question.possibleAnswers.slice(1),
+                ],
+              },
+              ...survey.questions.slice(1),
+            ],
+          }),
+          axes: axes.map((axis) => ({
+            ...axis,
+            name: { pl: "Oś", en: "Axis" },
+            categoryId: MOCK_IDS.category,
+            isMain: true,
+          })),
+        }),
+      ).toBe(true);
+    });
+
+    it("refuses a website that is not https", () => {
+      expect(
+        isTaken(
+          withSurvey({
+            orientations: [
+              { ...orientation, website: "http://lewica.example.com" },
+              ...survey.orientations.slice(1),
+            ],
+          }),
+        ),
+      ).toBe(false);
+    });
+
     it("refuses a field the API does not take", () => {
       expect(isTaken({ ...quizBundle, id: MOCK_IDS.survey })).toBe(false);
       expect(isTaken(withSurvey({ ...survey, ...{ projectId: "x" } }))).toBe(

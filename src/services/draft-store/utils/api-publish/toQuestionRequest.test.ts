@@ -59,7 +59,7 @@ describe("toQuestionRequest()", () => {
       true,
     );
 
-    it("is a scale question whose answers carry their weight, orientations and their steps' wordings", () => {
+    it("is a scale question whose answers carry their own labels, steps as types, weight and orientations", () => {
       expect(request).toEqual({
         categoryId: CATEGORY_ID,
         text: { pl: "Pytanie?", en: "Pytanie?" },
@@ -67,12 +67,17 @@ describe("toQuestionRequest()", () => {
         answerType: "AGREE_OR_DISAGREE",
         possibleAnswers: [
           {
-            text: { pl: "Zdecydowanie za", en: "Strongly agree" },
+            text: {
+              pl: "Zdecydowanie się zgadzam",
+              en: "Strongly agree",
+            },
+            type: "STRONGLY_AGREE",
             weight: 3,
             orientationIds: [ORIENTATION_A, ORIENTATION_B],
           },
           {
             text: { pl: "Częściowo przeciw", en: "Disagree" },
+            type: "DISAGREE",
             weight: 1,
             orientationIds: [],
           },
@@ -98,9 +103,11 @@ describe("toQuestionRequest()", () => {
         true,
       );
 
-      expect(request.possibleAnswers.map(({ text }) => text)).toEqual([
-        { pl: "Zgadzam się", en: "Agree" },
-        { pl: "Nie wiem", en: "Nie wiem" },
+      expect(
+        request.possibleAnswers.map(({ text, type }) => ({ text, type })),
+      ).toEqual([
+        { text: { pl: "Zgadzam się", en: "Agree" }, type: "AGREE" },
+        { text: { pl: "Nie wiem", en: "Nie wiem" }, type: "CUSTOM" },
       ]);
     });
 

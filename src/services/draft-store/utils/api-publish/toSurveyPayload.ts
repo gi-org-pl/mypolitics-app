@@ -54,7 +54,7 @@ export const toSurveyPayload = (draft: QuizDraft): SurveyPayloadResult => {
         request: toQuestionRequest(question, languages, categories.length > 0),
       })),
       axes: draft.axes.map((axis) =>
-        toAxisRequest(axis, categories, languages.default),
+        toAxisRequest(axis, categories, languages),
       ),
       sections: draft.resultModules.map((module, position) => ({
         moduleId: module.id,

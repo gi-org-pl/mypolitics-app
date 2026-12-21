@@ -22,16 +22,18 @@
       {
         "id": "b5803428-0781-4650-92d6-677c24e45bad",
         "name": {
-          "pl": "{\"name\":\"\"}"
+          "pl": "{}"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "15c85aca-3548-4337-b2fa-a1a5d99e5dd9",
         "name": {
-          "pl": "{\"name\":\"\"}"
+          "pl": "{}"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       }
     ],
     "orientations": [
@@ -39,30 +41,34 @@
         "id": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
         "type": "PARTY",
         "generalName": {
-          "pl": "{\"name\":\"Niepoprawne\"}"
+          "pl": "Niepoprawne"
         },
         "description": {
-          "pl": "{\"short\":\"Niepoprawne\"}"
+          "pl": "Niepoprawne"
         },
         "color": "#B24C4C",
         "logoUrl": null,
         "avatar": "1;4;1:244",
         "explanation": null,
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       },
       {
         "id": "e9081d08-b24d-4d57-b8e3-b7f81af4abff",
         "type": "PARTY",
         "generalName": {
-          "pl": "{\"name\":\"Poprawne\"}"
+          "pl": "Poprawne"
         },
         "description": {
-          "pl": "{\"short\":\"Poprawne\"}"
+          "pl": "Poprawne"
         },
         "color": "#9ECC6F",
         "logoUrl": null,
         "avatar": "1;4;1:238",
         "explanation": null,
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       }
     ],
@@ -80,6 +86,7 @@
             "text": {
               "pl": "A. 1927"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -87,6 +94,7 @@
             "text": {
               "pl": "B. 1931"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -94,6 +102,7 @@
             "text": {
               "pl": "C. 1934"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["e9081d08-b24d-4d57-b8e3-b7f81af4abff"]
           },
@@ -101,6 +110,7 @@
             "text": {
               "pl": "D. 1939"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           }
@@ -119,6 +129,7 @@
             "text": {
               "pl": "A. Czysta Forma"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["e9081d08-b24d-4d57-b8e3-b7f81af4abff"]
           },
@@ -126,6 +137,7 @@
             "text": {
               "pl": "B. Realizm krytyczny"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -133,6 +145,7 @@
             "text": {
               "pl": "C. Naturalizm"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -140,6 +153,7 @@
             "text": {
               "pl": "D. Impresjonizm"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           }
@@ -158,6 +172,7 @@
             "text": {
               "pl": "A. Jacek"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -165,6 +180,7 @@
             "text": {
               "pl": "B. Stanisław"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["e9081d08-b24d-4d57-b8e3-b7f81af4abff"]
           },
@@ -172,6 +188,7 @@
             "text": {
               "pl": "C. Leon"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -179,6 +196,7 @@
             "text": {
               "pl": "D. Józef"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           }
@@ -197,6 +215,7 @@
             "text": {
               "pl": "A. Atanazy Bazakbal"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["e9081d08-b24d-4d57-b8e3-b7f81af4abff"]
           },
@@ -204,6 +223,7 @@
             "text": {
               "pl": "B. Karol Szeliga"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -211,6 +231,7 @@
             "text": {
               "pl": "C. Maciej Korbowa"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -218,6 +239,7 @@
             "text": {
               "pl": "D. Sajetan Tempe"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           }
@@ -236,6 +258,7 @@
             "text": {
               "pl": "A. Kazimierz Nitsch"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -243,6 +266,7 @@
             "text": {
               "pl": "B. Bronisław Malinowski"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["e9081d08-b24d-4d57-b8e3-b7f81af4abff"]
           },
@@ -250,6 +274,7 @@
             "text": {
               "pl": "C. Jan Czekanowski"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -257,6 +282,7 @@
             "text": {
               "pl": "D. Władysław Szafer"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           }
@@ -275,6 +301,7 @@
             "text": {
               "pl": "A. „622 upadki Bunga”"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -282,6 +309,7 @@
             "text": {
               "pl": "B. „Nienasycenie”"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["e9081d08-b24d-4d57-b8e3-b7f81af4abff"]
           },
@@ -289,6 +317,7 @@
             "text": {
               "pl": "C. „Pożegnanie jesieni”"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -296,6 +325,7 @@
             "text": {
               "pl": "D. „Jedyne wyjście”"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           }
@@ -314,6 +344,7 @@
             "text": {
               "pl": "A. Formizm"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -321,6 +352,7 @@
             "text": {
               "pl": "B. Murti-Bing"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["e9081d08-b24d-4d57-b8e3-b7f81af4abff"]
           },
@@ -328,6 +360,7 @@
             "text": {
               "pl": "C. Katastrofizm"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -335,6 +368,7 @@
             "text": {
               "pl": "D. Indywidualizm"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           }
@@ -353,6 +387,7 @@
             "text": {
               "pl": "A. „Matka”"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -360,6 +395,7 @@
             "text": {
               "pl": "B. „W małym dworku”"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -367,6 +403,7 @@
             "text": {
               "pl": "C. „Szewcy”"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["e9081d08-b24d-4d57-b8e3-b7f81af4abff"]
           },
@@ -374,6 +411,7 @@
             "text": {
               "pl": "D. „Kurka Wodna”"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           }
@@ -392,6 +430,7 @@
             "text": {
               "pl": "A. Atelier Czystej Formy"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -399,6 +438,7 @@
             "text": {
               "pl": "B. Firma Portretowa S. I. Witkiewicz"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["e9081d08-b24d-4d57-b8e3-b7f81af4abff"]
           },
@@ -406,6 +446,7 @@
             "text": {
               "pl": "C. Zakład Portretu Polskiego"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -413,6 +454,7 @@
             "text": {
               "pl": "D. Pracownia Formistyczna"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           }
@@ -431,6 +473,7 @@
             "text": {
               "pl": "A. Wyłącznie religijną wiarę"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -438,6 +481,7 @@
             "text": {
               "pl": "B. Poczucie tajemnicy istnienia i jedności bytu"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["e9081d08-b24d-4d57-b8e3-b7f81af4abff"]
           },
@@ -445,6 +489,7 @@
             "text": {
               "pl": "C. Przywiązanie do tradycji narodowej"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -452,6 +497,7 @@
             "text": {
               "pl": "D. Zdolność logicznego dowodzenia"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           }
@@ -470,6 +516,7 @@
             "text": {
               "pl": "A. Wyłącznie w literaturze"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -477,6 +524,7 @@
             "text": {
               "pl": "B. W malarstwie, fotografii, dramacie i teorii sztuki"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["e9081d08-b24d-4d57-b8e3-b7f81af4abff"]
           },
@@ -484,6 +532,7 @@
             "text": {
               "pl": "C. Wyłącznie w muzyce i teatrze"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -491,6 +540,7 @@
             "text": {
               "pl": "D. W architekturze i rzeźbie"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           }
@@ -509,6 +559,7 @@
             "text": {
               "pl": "A. Formizm"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["e9081d08-b24d-4d57-b8e3-b7f81af4abff"]
           },
@@ -516,6 +567,7 @@
             "text": {
               "pl": "B. Młoda Polska"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -523,6 +575,7 @@
             "text": {
               "pl": "C. Koloryzm"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -530,6 +583,7 @@
             "text": {
               "pl": "C. Koloryzm"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           }
@@ -548,6 +602,7 @@
             "text": {
               "pl": "A. Służą wiernemu odtworzeniu codzienności"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -555,6 +610,7 @@
             "text": {
               "pl": "B. Podważają realizm i pomagają budować autonomiczną konstrukcję artystyczną"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["e9081d08-b24d-4d57-b8e3-b7f81af4abff"]
           },
@@ -562,6 +618,7 @@
             "text": {
               "pl": "C. Są wyłącznie ozdobnikiem komicznym"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -569,6 +626,7 @@
             "text": {
               "pl": "D. Mają usuwać wszelką wieloznaczność"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           }
@@ -587,6 +645,7 @@
             "text": {
               "pl": "A. 1925"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -594,6 +653,7 @@
             "text": {
               "pl": "B. 1934"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -601,6 +661,7 @@
             "text": {
               "pl": "C. 1939"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["e9081d08-b24d-4d57-b8e3-b7f81af4abff"]
           },
@@ -608,6 +669,7 @@
             "text": {
               "pl": "D. 1945"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           }
@@ -626,6 +688,7 @@
             "text": {
               "pl": "A. Zginął w czasie walk o Warszawę"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -633,6 +696,7 @@
             "text": {
               "pl": "B. Popełnił samobójstwo po wkroczeniu Armii Czerwonej do Polski"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["e9081d08-b24d-4d57-b8e3-b7f81af4abff"]
           },
@@ -640,6 +704,7 @@
             "text": {
               "pl": "C. Zmarł na emigracji w Paryżu"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           },
@@ -647,6 +712,7 @@
             "text": {
               "pl": "D. Nie ustalono"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"]
           }
@@ -659,9 +725,12 @@
   "axes": [
     {
       "id": "cd10317d-7c13-4028-b8f8-c5cb34b9047a",
-      "name": "{\"name\":\"Poprawne - Niepoprawne\"}",
+      "name": {
+        "pl": "Poprawne - Niepoprawne"
+      },
       "description": "Poprawne - Niepoprawne",
       "type": "axis",
+      "isMain": false,
       "positiveOrientations": ["acfb02ce-3e0e-46fb-8573-b82884aa4915"],
       "negativeOrientations": ["e9081d08-b24d-4d57-b8e3-b7f81af4abff"]
     }

@@ -55,13 +55,20 @@ test.describe("Feature: Sending a draft to the API for review", () => {
       await sendForReview(page);
     });
 
-    await test.step("Then the API holds the quiz in review and the draft waits", async () => {
+    await test.step("Then the API holds the quiz in review, each orientation in fields of its own, and the draft waits", async () => {
       await expect(page.getByText("Quiz czeka na sprawdzenie")).toBeVisible();
       const [created] = writesTo(api.writes, "POST", "/survey");
       expect(created?.body).toMatchObject({
         title: { pl: DRAFT_TITLE },
         type: "COMMUNITY",
         isPublic: false,
+        orientations: expect.arrayContaining([
+          expect.objectContaining({
+            generalName: expect.objectContaining({ pl: "Miasto pieszych" }),
+            isHidden: false,
+            isOfficial: false,
+          }),
+        ]),
       });
       expect(
         writesTo(api.writes, "PUT", `/survey/${SURVEY_ID}/status`).map(

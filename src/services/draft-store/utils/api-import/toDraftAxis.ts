@@ -6,9 +6,10 @@ import { toConfig } from "./toConfig";
 import { toCopies } from "./toCopies";
 
 // One axis, read in every language, as an axis of the draft: the negative
-// side is the start, the positive side the end. The category an old quiz
-// packs into the axis name by its name is found among the quiz's categories;
-// the lead mark becomes `groupLead`.
+// side is the start, the positive side the end. The category is the one of
+// the axis's category id, or the one an old quiz names in the axis name,
+// found among the quiz's categories by its name; the lead mark becomes
+// `groupLead`.
 export const toDraftAxis = (
   byLanguage: Readonly<Record<string, SurveyAxis>>,
   defaultLang: string,
@@ -26,9 +27,11 @@ export const toDraftAxis = (
     kind: API_AXIS_KINDS[axis.type] ?? axis.type,
     position,
     categoryId:
-      categories.find(
-        ({ name }) => name !== undefined && name === axis.categoryName,
-      )?.id ?? null,
+      (axis.categoryId ??
+        categories.find(
+          ({ name }) => name !== undefined && name === axis.categoryName,
+        )?.id) ||
+      null,
     sides: {
       start: axis.negativeOrientationIds,
       end: axis.positiveOrientationIds,

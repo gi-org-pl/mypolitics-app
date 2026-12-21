@@ -22,46 +22,52 @@
       {
         "id": "72545417-fe3f-43d5-bbe7-aa5eccf8f8bd",
         "name": {
-          "pl": "{\"name\":\"Geografia i położenie\"}"
+          "pl": "Geografia i położenie"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "fb967636-b516-4d71-a2fd-32f246acacff",
         "name": {
-          "pl": "{\"name\":\"Historia USA\"}"
+          "pl": "Historia USA"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "7489e39d-6e88-4465-97a1-b57673a24625",
         "name": {
-          "pl": "{\"name\":\"Miasta i gospodarka\"}"
+          "pl": "Miasta i gospodarka"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "85ad51e2-e4cb-44c0-a989-4ef197db74de",
         "name": {
-          "pl": "{\"name\":\"Symbole i ciekawostki\"}"
+          "pl": "Symbole i ciekawostki"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       }
     ],
     "orientations": [
       {
         "id": "c3e620a3-1867-4bc8-8706-d8209d1700ff",
-        "type": "IDEOLOGY",
+        "type": "VALUE",
         "generalName": {
-          "pl": "{\"name\":\"Wiedza o 50 stanach USA\",\"kind\":\"value\"}"
+          "pl": "Wiedza o 50 stanach USA"
         },
         "description": {
-          "pl": "{\"short\":\"Twój wynik pokazuje poziom znajomości geografii, historii, miast i ciekawostek dotyczących Stanów Zjednoczonych. Interpretacja: 0–39% – Turysta, 40–59% – Odkrywca, 60–79% – Znawca USA, 80–100% – Ekspert Stanów.\"}"
+          "pl": "Twój wynik pokazuje poziom znajomości geografii, historii, miast i ciekawostek dotyczących Stanów Zjednoczonych. Interpretacja: 0–39% – Turysta, 40–59% – Odkrywca, 60–79% – Znawca USA, 80–100% – Ekspert Stanów."
         },
         "color": "#3276B1",
         "logoUrl": null,
         "avatar": "1;1;1:1f1fa-1f1f8",
         "explanation": null,
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       }
     ],
@@ -81,6 +87,7 @@
             "text": {
               "pl": "Los Angeles"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -88,6 +95,7 @@
             "text": {
               "pl": "Sacramento"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -95,6 +103,7 @@
             "text": {
               "pl": "San Francisco"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -102,6 +111,7 @@
             "text": {
               "pl": "San Diego"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -122,6 +132,7 @@
             "text": {
               "pl": "Prawda"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -129,6 +140,7 @@
             "text": {
               "pl": "Fałsz"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -149,6 +161,7 @@
             "text": {
               "pl": "Maine, Vermont i Montana"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -156,6 +169,7 @@
             "text": {
               "pl": "Maine, Vermont i Colorado"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -163,6 +177,7 @@
             "text": {
               "pl": "Vermont, Montana i Colorado"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -170,6 +185,7 @@
             "text": {
               "pl": "Maine, Colorado i Nowy Jork"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -190,6 +206,7 @@
             "text": {
               "pl": "Kentucky"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -197,6 +214,7 @@
             "text": {
               "pl": "Tennessee"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -204,6 +222,7 @@
             "text": {
               "pl": "Vermont"
             },
+            "type": "CUSTOM",
             "weight": 3,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -211,6 +230,7 @@
             "text": {
               "pl": "Ohio"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -231,6 +251,7 @@
             "text": {
               "pl": "Iowa"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -238,6 +259,7 @@
             "text": {
               "pl": "Illinois"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -245,6 +267,7 @@
             "text": {
               "pl": "Nebraska"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -252,6 +275,7 @@
             "text": {
               "pl": "Kansas"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -270,6 +294,7 @@
             "text": {
               "pl": "Bismarck"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -277,6 +302,7 @@
             "text": {
               "pl": "Pierre"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -284,6 +310,7 @@
             "text": {
               "pl": "Helena"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -291,6 +318,7 @@
             "text": {
               "pl": "Cheyenne"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -311,6 +339,7 @@
             "text": {
               "pl": "Pensylwania"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -318,6 +347,7 @@
             "text": {
               "pl": "Wirginia"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -325,6 +355,7 @@
             "text": {
               "pl": "Delaware"
             },
+            "type": "CUSTOM",
             "weight": 3,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -332,6 +363,7 @@
             "text": {
               "pl": "New Jersey"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -352,6 +384,7 @@
             "text": {
               "pl": "Prawda"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -359,6 +392,7 @@
             "text": {
               "pl": "Fałsz"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -379,6 +413,7 @@
             "text": {
               "pl": "Maine, Vermont i New Hampshire"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -386,6 +421,7 @@
             "text": {
               "pl": "Maine, Vermont i Nowy Jork"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -393,6 +429,7 @@
             "text": {
               "pl": "Vermont, New Hampshire i Nowy Jork"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -400,6 +437,7 @@
             "text": {
               "pl": "Maine, New Hampshire i Massachusetts"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -420,6 +458,7 @@
             "text": {
               "pl": "Vermont"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -427,6 +466,7 @@
             "text": {
               "pl": "Maine"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -434,6 +474,7 @@
             "text": {
               "pl": "Kentucky"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -441,6 +482,7 @@
             "text": {
               "pl": "Wirginia Zachodnia"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -461,6 +503,7 @@
             "text": {
               "pl": "Arizona"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -468,6 +511,7 @@
             "text": {
               "pl": "Texas"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -475,6 +519,7 @@
             "text": {
               "pl": "Oklahoma"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -482,6 +527,7 @@
             "text": {
               "pl": "Nowy Meksyk"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -502,6 +548,7 @@
             "text": {
               "pl": "Prawda"
             },
+            "type": "CUSTOM",
             "weight": 3,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -509,6 +556,7 @@
             "text": {
               "pl": "Fałsz"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -529,6 +577,7 @@
             "text": {
               "pl": "Wyoming, Utah i Arizona"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -536,6 +585,7 @@
             "text": {
               "pl": "Wyoming, Utah i Oregon"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -543,6 +593,7 @@
             "text": {
               "pl": "Utah, Arizona i Oregon"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -550,6 +601,7 @@
             "text": {
               "pl": "Wyoming, Arizona i Oregon"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -570,6 +622,7 @@
             "text": {
               "pl": "Montana"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -577,6 +630,7 @@
             "text": {
               "pl": "Dakota Północna"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -584,6 +638,7 @@
             "text": {
               "pl": "Dakota Południowa"
             },
+            "type": "CUSTOM",
             "weight": 3,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -591,6 +646,7 @@
             "text": {
               "pl": "Idaho"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -609,6 +665,7 @@
             "text": {
               "pl": "Omaha"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -616,6 +673,7 @@
             "text": {
               "pl": "Des Moines"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -623,6 +681,7 @@
             "text": {
               "pl": "Lincoln"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -630,6 +689,7 @@
             "text": {
               "pl": "Topeka"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -650,6 +710,7 @@
             "text": {
               "pl": "Teksas"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -657,6 +718,7 @@
             "text": {
               "pl": "Floryda"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -664,6 +726,7 @@
             "text": {
               "pl": "Kalifornia"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -671,6 +734,7 @@
             "text": {
               "pl": "Nowy Jork"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -691,6 +755,7 @@
             "text": {
               "pl": "Prawda"
             },
+            "type": "CUSTOM",
             "weight": 3,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -698,6 +763,7 @@
             "text": {
               "pl": "Fałsz"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -718,6 +784,7 @@
             "text": {
               "pl": "Utah, Kolorado, Arizona i Nowy Meksyk"
             },
+            "type": "CUSTOM",
             "weight": 2,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -725,6 +792,7 @@
             "text": {
               "pl": "Utah, Kolorado, Arizona i Nevada"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -732,6 +800,7 @@
             "text": {
               "pl": "Utah, Kolorado, Nowy Meksyk i Nevada"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -739,6 +808,7 @@
             "text": {
               "pl": "Arizona, Kolorado, Nowy Meksyk i Nevada"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -759,6 +829,7 @@
             "text": {
               "pl": "Tennessee"
             },
+            "type": "CUSTOM",
             "weight": 3,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -766,6 +837,7 @@
             "text": {
               "pl": "Arkansas"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -773,6 +845,7 @@
             "text": {
               "pl": "Wirginia"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -780,6 +853,7 @@
             "text": {
               "pl": "Karolina Północna"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -800,6 +874,7 @@
             "text": {
               "pl": "Nowy Jork"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -807,6 +882,7 @@
             "text": {
               "pl": "Albany"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["c3e620a3-1867-4bc8-8706-d8209d1700ff"]
           },
@@ -814,6 +890,7 @@
             "text": {
               "pl": "Buffalo"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -821,6 +898,7 @@
             "text": {
               "pl": "Rochester"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }

@@ -22,39 +22,44 @@
       {
         "id": "a0567d8d-c3c9-40d9-a7ae-a95e59da745f",
         "name": {
-          "pl": "{\"name\":\"Poziom łatwy\"}"
+          "pl": "Poziom łatwy"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "58d25e08-244b-4d74-8783-75e66c4312df",
         "name": {
-          "pl": "{\"name\":\"Poziom średni\"}"
+          "pl": "Poziom średni"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       },
       {
         "id": "8029c39c-9558-43ff-8c6c-1be194af2b33",
         "name": {
-          "pl": "{\"name\":\"Poziom trudny\"}"
+          "pl": "Poziom trudny"
         },
-        "weight": 1
+        "weight": 1,
+        "isHidden": false
       }
     ],
     "orientations": [
       {
         "id": "63808ab0-4822-4ac9-9fd4-65553fa1a32e",
-        "type": "IDEOLOGY",
+        "type": "OTHER",
         "generalName": {
-          "pl": "{\"name\":\"Znajomość przywódców świata\",\"kind\":\"other\"}"
+          "pl": "Znajomość przywódców świata"
         },
         "description": {
-          "pl": "{\"short\":\"Wynik pokazuje poziom poprawnych odpowiedzi w quizie o przywódcach państw świata. Każda poprawna odpowiedź przybliża do pełnego wyniku.\"}"
+          "pl": "Wynik pokazuje poziom poprawnych odpowiedzi w quizie o przywódcach państw świata. Każda poprawna odpowiedź przybliża do pełnego wyniku."
         },
         "color": "#2878B5",
         "logoUrl": null,
         "avatar": "1;1;1:1f30d",
         "explanation": null,
+        "isHidden": false,
+        "isOfficial": false,
         "linkedOrientations": []
       }
     ],
@@ -74,6 +79,7 @@
             "text": {
               "pl": "Kanady"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -81,6 +87,7 @@
             "text": {
               "pl": "Stanów Zjednoczonych"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           },
@@ -88,6 +95,7 @@
             "text": {
               "pl": "Australii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -95,6 +103,7 @@
             "text": {
               "pl": "Wielkiej Brytanii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -115,6 +124,7 @@
             "text": {
               "pl": "Chin"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           },
@@ -122,6 +132,7 @@
             "text": {
               "pl": "Japonii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -129,6 +140,7 @@
             "text": {
               "pl": "Korei Południowej"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -136,6 +148,7 @@
             "text": {
               "pl": "Wietnamu"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -156,6 +169,7 @@
             "text": {
               "pl": "Hiszpanii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -163,6 +177,7 @@
             "text": {
               "pl": "Włoch"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -170,6 +185,7 @@
             "text": {
               "pl": "Francji"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           },
@@ -177,6 +193,7 @@
             "text": {
               "pl": "Belgii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -197,6 +214,7 @@
             "text": {
               "pl": "Pakistanu"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -204,6 +222,7 @@
             "text": {
               "pl": "Bangladeszu"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -211,6 +230,7 @@
             "text": {
               "pl": "Nepalu"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -218,6 +238,7 @@
             "text": {
               "pl": "Indii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           }
@@ -238,6 +259,7 @@
             "text": {
               "pl": "Nigerii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -245,6 +267,7 @@
             "text": {
               "pl": "Republiki Południowej Afryki"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           },
@@ -252,6 +275,7 @@
             "text": {
               "pl": "Kenii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -259,6 +283,7 @@
             "text": {
               "pl": "Ghany"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -279,6 +304,7 @@
             "text": {
               "pl": "Białorusi"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -286,6 +312,7 @@
             "text": {
               "pl": "Ukrainy"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -293,6 +320,7 @@
             "text": {
               "pl": "Rosji"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           },
@@ -300,6 +328,7 @@
             "text": {
               "pl": "Kazachstanu"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -320,6 +349,7 @@
             "text": {
               "pl": "Turcji"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           },
@@ -327,6 +357,7 @@
             "text": {
               "pl": "Iranu"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -334,6 +365,7 @@
             "text": {
               "pl": "Iraku"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -341,6 +373,7 @@
             "text": {
               "pl": "Azerbejdżanu"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -361,6 +394,7 @@
             "text": {
               "pl": "Argentyny"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -368,6 +402,7 @@
             "text": {
               "pl": "Chile"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -375,6 +410,7 @@
             "text": {
               "pl": "Kolumbii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -382,6 +418,7 @@
             "text": {
               "pl": "Brazylii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           }
@@ -402,6 +439,7 @@
             "text": {
               "pl": "Austrii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -409,6 +447,7 @@
             "text": {
               "pl": "Niemiec"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           },
@@ -416,6 +455,7 @@
             "text": {
               "pl": "Szwajcarii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -423,6 +463,7 @@
             "text": {
               "pl": "Holandii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -443,6 +484,7 @@
             "text": {
               "pl": "Sierra Leone"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -450,6 +492,7 @@
             "text": {
               "pl": "Ghany"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -457,6 +500,7 @@
             "text": {
               "pl": "Liberii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           },
@@ -464,6 +508,7 @@
             "text": {
               "pl": "Nigerii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -484,6 +529,7 @@
             "text": {
               "pl": "Brunei"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           },
@@ -491,6 +537,7 @@
             "text": {
               "pl": "Malezji"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -498,6 +545,7 @@
             "text": {
               "pl": "Kambodży"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -505,6 +553,7 @@
             "text": {
               "pl": "Laosu"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -525,6 +574,7 @@
             "text": {
               "pl": "Kanady"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -532,6 +582,7 @@
             "text": {
               "pl": "Australii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -539,6 +590,7 @@
             "text": {
               "pl": "Nowej Zelandii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           },
@@ -546,6 +598,7 @@
             "text": {
               "pl": "Irlandii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -566,6 +619,7 @@
             "text": {
               "pl": "Omanu"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -573,6 +627,7 @@
             "text": {
               "pl": "Jordanii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           },
@@ -580,6 +635,7 @@
             "text": {
               "pl": "Kataru"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -587,6 +643,7 @@
             "text": {
               "pl": "Arabii Saudyjskiej"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -607,6 +664,7 @@
             "text": {
               "pl": "Peru"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -614,6 +672,7 @@
             "text": {
               "pl": "Boliwii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -621,6 +680,7 @@
             "text": {
               "pl": "Urugwaju"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -628,6 +688,7 @@
             "text": {
               "pl": "Chile"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           }
@@ -648,6 +709,7 @@
             "text": {
               "pl": "Rwanda"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           },
@@ -655,6 +717,7 @@
             "text": {
               "pl": "Burundi"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -662,6 +725,7 @@
             "text": {
               "pl": "Ugandy"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -669,6 +733,7 @@
             "text": {
               "pl": "Tanzanii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -689,6 +754,7 @@
             "text": {
               "pl": "Indonezji"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -696,6 +762,7 @@
             "text": {
               "pl": "Malezji"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -703,6 +770,7 @@
             "text": {
               "pl": "Tajlandii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           },
@@ -710,6 +778,7 @@
             "text": {
               "pl": "Filipin"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -730,6 +799,7 @@
             "text": {
               "pl": "Nepalu"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -737,6 +807,7 @@
             "text": {
               "pl": "Sri Lanki"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           },
@@ -744,6 +815,7 @@
             "text": {
               "pl": "Bangladeszu"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -751,6 +823,7 @@
             "text": {
               "pl": "Mjanmy"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -771,6 +844,7 @@
             "text": {
               "pl": "Indii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -778,6 +852,7 @@
             "text": {
               "pl": "Pakistanu"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -785,6 +860,7 @@
             "text": {
               "pl": "Bhutanu"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -792,6 +868,7 @@
             "text": {
               "pl": "Bangladeszu"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           }
@@ -812,6 +889,7 @@
             "text": {
               "pl": "Meksyku"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           },
@@ -819,6 +897,7 @@
             "text": {
               "pl": "Gwatemali"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -826,6 +905,7 @@
             "text": {
               "pl": "Hondurasu"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -833,6 +913,7 @@
             "text": {
               "pl": "Kostaryki"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }
@@ -853,6 +934,7 @@
             "text": {
               "pl": "Zambii"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -860,6 +942,7 @@
             "text": {
               "pl": "Botswany"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           },
@@ -867,6 +950,7 @@
             "text": {
               "pl": "Zimbabwe"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": ["63808ab0-4822-4ac9-9fd4-65553fa1a32e"]
           },
@@ -874,6 +958,7 @@
             "text": {
               "pl": "Mozambiku"
             },
+            "type": "CUSTOM",
             "weight": 1,
             "orientationIds": []
           }

@@ -15,6 +15,17 @@ what the import reads back, what is lost or bent on the way, and what fixes it.
 - The read side (survey list, project, stats, results, behaviour of the endpoints) is in issue #935. This file
   covers what the editor writes and imports.
 
+## Status after API 4.78.1 (2026-12-21)
+
+The API took fields of their own rather than the key/value lists of proposal 3: orientation `type` with nine
+values (`PERSON`, `VALUE`, `STYLE`, `PLACE`, `OTHER` added), `longDescription`, `slogan`, `website` (https only),
+`isHidden`, `isOfficial`; category `isHidden`; axis translated `name`, `categoryId`, `isMain`; answer `type` (a step
+of the scale or `CUSTOM`). Since #959 the editor writes them and the app reads them first, with the packed JSON of
+quizzes published before as the legacy read path. Still packed, because no field holds them and the editor does not
+edit them: the masculine and feminine forms of an orientation's name and image, in `generalName`. A text the API
+requires and the draft does not have yet (an axis or a category not named) goes as `{}`, which the app reads as no
+text. The sections below describe app `9e37f900` and API `96fce65`, before that change.
+
 ## Summary
 
 - **Every quiz with an orientation image, image forms or icon is refused today.** The editor sends orientation
