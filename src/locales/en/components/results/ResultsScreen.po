@@ -252,6 +252,9 @@ msgstr "{count, plural, one {# same answer} other {# same answers}}"
 msgid "Zapisz jako link"
 msgstr "Save as a link"
 
+msgid "Dopasowanie {score}%"
+msgstr "{score}% match"
+
 msgid "Nie ma pytań do porównania"
 msgstr "No questions to compare"
 
@@ -264,8 +267,8 @@ msgstr "Identifier copied."
 msgid "Tu najbardziej się różnicie"
 msgstr "Where you differ most"
 
-msgid "Zgadzasz się w {score}%"
-msgstr "You agree on {score}%"
+#~ msgid "Zgadzasz się w {score}%"
+#~ msgstr "You agree on {score}%"
 
 msgid "Nie znaleźliśmy takiego wyniku"
 msgstr "We could not find this result"

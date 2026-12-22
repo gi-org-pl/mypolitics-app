@@ -544,12 +544,9 @@ test.describe("Feature: Results", () => {
         "Ty i Narodowy konserwatysta",
       );
       await expect(
-        getAgreementBar(page).getByText(
-          `Zgadzasz się w ${CONSERVATIVE_MATCH}`,
-          {
-            exact: true,
-          },
-        ),
+        getAgreementBar(page).getByText(`Dopasowanie ${CONSERVATIVE_MATCH}`, {
+          exact: true,
+        }),
       ).toBeVisible();
       await expect(getButton(page, "Cofnij porównanie")).toBeVisible();
     });
@@ -1132,7 +1129,7 @@ test.describe("Feature: Results", () => {
       // another answer in both questions.
       await expect(bar).toContainText("Ty i Narodowy konserwatysta");
       await expect(
-        bar.getByText(`Zgadzasz się w ${CONSERVATIVE_MATCH}`, { exact: true }),
+        bar.getByText(`Dopasowanie ${CONSERVATIVE_MATCH}`, { exact: true }),
       ).toBeVisible();
       await expect(getButton(page, "Cofnij porównanie")).toBeVisible();
       expect(api.requests).toHaveLength(2);
