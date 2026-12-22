@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ACCOUNT } from "@/services/auth/utils/account/readAccount.fixtures";
 import type { AdminOutletContext } from "@/types/admin";
 import type { Account } from "@/types/auth";
+import { useAdminQuizType } from "@/utils/admin/quizzes/quiz-type/useAdminQuizType";
 import { useAdminQuiz } from "@/utils/admin/quizzes/useAdminQuiz";
 import { useAdminQuizActions } from "@/utils/admin/quizzes/useAdminQuizActions";
 import { useAdminQuizSlugs } from "@/utils/admin/quizzes/useAdminQuizSlugs";
@@ -16,6 +17,7 @@ import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
 import AdminQuizRoute, { meta } from "./admin.quizzes.$surveyId";
 
+vi.mock("@/utils/admin/quizzes/quiz-type/useAdminQuizType");
 vi.mock("@/utils/admin/quizzes/useAdminQuiz");
 vi.mock("@/utils/admin/quizzes/useAdminQuizActions");
 vi.mock("@/utils/admin/quizzes/useAdminQuizTags");
@@ -27,6 +29,7 @@ const quiz = {
   state: {
     kind: "ready" as const,
     status: "READY_FOR_REVIEW" as const,
+    type: "COMMUNITY" as const,
     details: {
       survey: createSurvey({ name: "Jak oszczędzać wodę w mieście?" }),
       isPublic: true,
@@ -37,6 +40,7 @@ const quiz = {
   },
   reload: vi.fn(),
   applyChange: vi.fn(),
+  applyType: vi.fn(),
   applyOwner: vi.fn(),
 };
 
@@ -93,7 +97,10 @@ describe("the /admin/quizzes/:surveyId page", () => {
     change: vi.fn(async () => true),
   };
 
+  const type = { isSaving: false, change: vi.fn(), sendAgain: vi.fn() };
+
   beforeEach(() => {
+    vi.mocked(useAdminQuizType).mockReturnValue(type);
     vi.mocked(useAdminQuiz).mockReturnValue(quiz);
     vi.mocked(useAdminQuizTags).mockReturnValue(tags);
     vi.mocked(useAdminQuizSlugs).mockReturnValue(slugs);
@@ -217,12 +224,84 @@ describe("the /admin/quizzes/:surveyId page", () => {
     });
   });
 
+  describe("given the type of the quiz", () => {
+    it("lets an admin change it, and the hook change the quiz in place", () => {
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+      renderAt("/admin/quizzes/s1");
+
+      expect(useAdminQuizType).toHaveBeenCalledWith({
+        surveyId: "s1",
+        status: "READY_FOR_REVIEW",
+        onSaved: quiz.applyType,
+        onStatusChanged: quiz.applyChange,
+      });
+      expect(
+        screen.getByRole("radio", { name: "Społecznościowy" }),
+      ).toBeChecked();
+
+      fireEvent.click(screen.getByRole("radio", { name: "Oficjalny" }));
+
+      expect(type.change).toHaveBeenCalledWith("OFFICIAL");
+    });
+
+    it("shows the type asked for while it is saved", () => {
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+      vi.mocked(useAdminQuizType).mockReturnValue({
+        ...type,
+        wanted: "OFFICIAL",
+        isSaving: true,
+      });
+      renderAt("/admin/quizzes/s1");
+
+      expect(screen.getByRole("radio", { name: "Oficjalny" })).toBeChecked();
+    });
+
+    it("only shows it once the quiz is published", () => {
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+      vi.mocked(useAdminQuiz).mockReturnValue({
+        ...quiz,
+        state: { ...quiz.state, status: "PUBLISHED" },
+      });
+      renderAt("/admin/quizzes/s1");
+
+      expect(screen.getByRole("radio", { name: "Oficjalny" })).toBeDisabled();
+    });
+
+    it("sends a quiz left a draft for review again", () => {
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+      vi.mocked(useAdminQuizType).mockReturnValue({
+        ...type,
+        failure: { kind: "withdrawn", isTypeSaved: true },
+      });
+      renderAt("/admin/quizzes/s1");
+      fireEvent.click(
+        screen.getByRole("button", { name: "Wyślij do sprawdzenia" }),
+      );
+
+      expect(type.sendAgain).toHaveBeenCalledTimes(1);
+    });
+
+    it("hands a refused save to the layout", () => {
+      const onRefusal = vi.fn();
+
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+      vi.mocked(useAdminQuizType).mockReturnValue({
+        ...type,
+        failure: { kind: "signed-out" },
+      });
+      renderAt("/admin/quizzes/s1", ADMIN, onRefusal);
+
+      expect(onRefusal).toHaveBeenCalledWith("signed-out");
+    });
+  });
+
   describe("given a reviewer who is not an admin", () => {
     it("offers the moves without assigning an author, nor its dialog", () => {
       vi.mocked(useAdminQuizActions).mockReturnValue(actions("owner"));
       renderAt("/admin/quizzes/s1", REVIEWER);
 
       expect(screen.getByRole("button", { name: "Opublikuj" })).toBeTruthy();
+      expect(screen.queryByRole("radio", { name: "Oficjalny" })).toBeNull();
       expect(useQuizOwner).toHaveBeenLastCalledWith(undefined);
       expect(
         screen.queryByRole("button", { name: "Ustaw autora" }),

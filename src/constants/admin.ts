@@ -143,6 +143,14 @@ export const ADMIN_QUIZ_MOVES: Record<SurveyReviewStatus, AdminQuizMove[]> = {
   REMOVED: [],
 };
 
+// The statuses in which an admin may change the type of a quiz: the API edits
+// the first two, and a quiz in review by way of a draft (`saveQuizType`).
+export const QUIZ_TYPE_STATUSES: readonly SurveyReviewStatus[] = [
+  "DRAFT",
+  "BACK_FOR_FIXES",
+  "READY_FOR_REVIEW",
+];
+
 // How many accounts one page of the account list shows.
 export const ADMIN_ACCOUNTS_PAGE_SIZE = 20;
 

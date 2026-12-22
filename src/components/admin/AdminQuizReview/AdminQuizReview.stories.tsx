@@ -107,6 +107,13 @@ const meta: Meta<typeof AdminQuizReview> = {
       isSaving: false,
       onChange: fn(async () => true),
     },
+    type: {
+      type: "COMMUNITY",
+      isLocked: false,
+      isSaving: false,
+      onChange: fn(),
+      onSendAgain: fn(),
+    },
     onRetry: fn(),
     onOpen: fn(),
     onToggleTag: fn(),
@@ -119,8 +126,11 @@ type Story = StoryObj<typeof AdminQuizReview>;
 
 export const InReview: Story = {};
 
-// A reviewer who is not an admin: the moves without assigning an author.
-export const Reviewer: Story = { args: { canAssignOwner: false } };
+// A reviewer who is not an admin: the moves without assigning an author, and
+// no type.
+export const Reviewer: Story = {
+  args: { canAssignOwner: false, type: undefined },
+};
 
 export const Approved: Story = {
   args: { state: { ...READY, status: "PUBLISHED" }, notice: "approve" },

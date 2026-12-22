@@ -173,6 +173,22 @@ export type SurveySlugsOutcome =
 // Why the last save of the slugs of a quiz failed.
 export type SurveySlugsFailure = Exclude<SurveySlugsOutcome, { kind: "saved" }>;
 
+// Setting the type of a quiz in the API.
+export type SurveyTypeOutcome = { kind: "saved" } | AdminFailure;
+
+// Setting the type of a quiz from its review, which takes a quiz in review
+// back to a draft for the time of the save: "withdrawn" when it could not be
+// sent for review again and is a draft now, whether or not the type was saved.
+export type AdminQuizTypeOutcome =
+  | SurveyTypeOutcome
+  | { kind: "withdrawn"; isTypeSaved: boolean };
+
+// Why the last save of the type of a quiz failed.
+export type AdminQuizTypeFailure = Exclude<
+  AdminQuizTypeOutcome,
+  { kind: "saved" }
+>;
+
 // The status and roles of an account in the API.
 export type AccountStatus = "ACTIVE" | "SUSPENDED";
 export type AccountRole = "CREATOR" | "REVIEWER" | "ADMIN";
@@ -224,6 +240,7 @@ export type AdminQuizState =
       kind: "ready";
       details: AdminSurveyDetails;
       status: SurveyReviewStatus;
+      type?: SurveyType; // undefined: a type the app does not know yet
       reviewNote?: string;
       tags: string[]; // as the API keeps them, those the app does not know included
       ownerAccountId?: string; // none when the quiz has no owner

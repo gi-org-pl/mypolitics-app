@@ -52,7 +52,7 @@ const reviewed = (
 
 describe("readAdminQuiz()", () => {
   describe("given the review state of the quiz and its content", () => {
-    it("is ready with the status, the note and the tags of its review state", async () => {
+    it("is ready with the status, the type, the note and the tags of its review state", async () => {
       await expect(
         readAdminQuiz(
           answering(
@@ -65,6 +65,7 @@ describe("readAdminQuiz()", () => {
       ).resolves.toMatchObject({
         kind: "ready",
         status: "READY_FOR_REVIEW",
+        type: "COMMUNITY",
         reviewNote: "Popraw pytanie 3.",
         tags: ["history"],
         details: { isPublic: false, survey: { id: SURVEY_ID } },
