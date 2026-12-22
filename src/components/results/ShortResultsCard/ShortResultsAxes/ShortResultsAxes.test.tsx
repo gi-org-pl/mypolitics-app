@@ -24,7 +24,11 @@ describe("<ShortResultsAxes />", () => {
   describe("given as many axes as fit in one column", () => {
     it("draws a row for each: the mark of the lead, the names and the bar", () => {
       renderWithI18n(
-        <ShortResultsAxes axes={createAxes(SINGLE_COLUMN_AXES_MAX)} />,
+        <ShortResultsAxes
+          axes={createAxes(SINGLE_COLUMN_AXES_MAX)}
+          zoom={1}
+          isAlone={false}
+        />,
       );
 
       const [first] = getAxes();
@@ -41,7 +45,13 @@ describe("<ShortResultsAxes />", () => {
     it("marks nobody on an axis whose sides are equal", () => {
       const [axis] = createAxes(1);
 
-      renderWithI18n(<ShortResultsAxes axes={[{ ...axis, lead: null }]} />);
+      renderWithI18n(
+        <ShortResultsAxes
+          axes={[{ ...axis, lead: null }]}
+          zoom={1}
+          isAlone={false}
+        />,
+      );
 
       expect(getAxes()[0]).toHaveTextContent("Oś 0— Brak dopasowania");
     });
@@ -50,7 +60,11 @@ describe("<ShortResultsAxes />", () => {
   describe("given more", () => {
     it("draws them in two columns", () => {
       renderWithI18n(
-        <ShortResultsAxes axes={createAxes(SINGLE_COLUMN_AXES_MAX + 1)} />,
+        <ShortResultsAxes
+          axes={createAxes(SINGLE_COLUMN_AXES_MAX + 1)}
+          zoom={1}
+          isAlone={false}
+        />,
       );
 
       expect(getAxes()).toHaveLength(SINGLE_COLUMN_AXES_MAX + 1);

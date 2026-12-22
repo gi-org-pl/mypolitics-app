@@ -121,6 +121,29 @@ describe("<QuizBackground />", () => {
     });
   });
 
+  describe("given the size of the place it is in", () => {
+    it("draws for that size at once, in sight, and measures nothing", () => {
+      const { observers } = mockResizeObserver();
+
+      layOut(375, 380);
+
+      const { container } = render(
+        <QuizBackground
+          slug="mypolitics"
+          colors={COLORS}
+          mode="dark"
+          frame={{ width: 600, height: 750 }}
+        />,
+      );
+      const svg = container.querySelector("svg");
+
+      expect(svg).toHaveAttribute("viewBox", "0 0 600 750");
+      expect(svg).not.toHaveClass("opacity-0");
+      expect(svg).not.toHaveClass("transition-opacity");
+      expect(observers).toHaveLength(0);
+    });
+  });
+
   describe("given a band whose height moves within its picture", () => {
     it("keeps every shape where it was, on every step", () => {
       vi.useFakeTimers();

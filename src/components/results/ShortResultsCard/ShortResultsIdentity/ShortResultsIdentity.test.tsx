@@ -11,6 +11,7 @@ describe("<ShortResultsIdentity />", () => {
   it("names the result with its confidence", () => {
     renderWithI18n(
       <ShortResultsIdentity
+        size="row"
         result={{
           name: "Zielony postępowiec",
           confidence: 74.6,
@@ -24,7 +25,7 @@ describe("<ShortResultsIdentity />", () => {
   });
 
   it("says that nothing matches, with no confidence", () => {
-    renderWithI18n(<ShortResultsIdentity result={null} />);
+    renderWithI18n(<ShortResultsIdentity result={null} size="row" />);
 
     expect(getIdentity()).toHaveTextContent("Brak dopasowania");
     expect(getIdentity()).not.toHaveTextContent("%");

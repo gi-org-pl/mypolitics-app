@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MemoryRouter } from "react-router";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
-import { ResultsScreenContent } from "./ResultsScreenContent";
 import {
   candidateResults,
   identityResults,
@@ -10,21 +10,30 @@ import {
   lowMatchResults,
   noMatchResults,
   oneColumnResults,
-} from "./ResultsScreenContent.fixtures";
+} from "../ResultsScreenContent/ResultsScreenContent.fixtures";
+import { ResultsScreenReady } from "./ResultsScreenReady";
 
 // `ResultsScreen` reads the result and its quiz from the API, so its stories
 // are of what it draws once both are read: a result of a fixture quiz. No
 // story makes a request.
 const meta = {
   title: "Results/ResultsScreen",
-  component: ResultsScreenContent,
+  component: ResultsScreenReady,
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
   parameters: {
+    layout: "fullscreen",
     viewport: {
       options: INITIAL_VIEWPORTS,
     },
   },
   args: identityResults,
-} satisfies Meta<typeof ResultsScreenContent>;
+} satisfies Meta<typeof ResultsScreenReady>;
 
 export default meta;
 

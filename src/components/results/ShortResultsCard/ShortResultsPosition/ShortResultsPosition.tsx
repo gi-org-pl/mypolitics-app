@@ -6,7 +6,7 @@ import { getModulePosition } from "@/utils/results/compass/getModulePosition";
 import { toNolanChartProps } from "@/utils/results/compass/toNolanChartProps";
 
 import { ShortResultsAxisName } from "../ShortResultsAxisName/ShortResultsAxisName";
-import { BLOCK_CLASS_NAME } from "../ShortResultsCard.constants";
+import { ShortResultsBlock } from "../ShortResultsBlock/ShortResultsBlock";
 
 interface ShortResultsPositionProps {
   module: ResolvedModuleOf<"nolan_chart">;
@@ -19,9 +19,9 @@ export const ShortResultsPosition = ({ module }: ShortResultsPositionProps) => {
   const position = getModulePosition(module);
 
   return (
-    <div
-      data-testid="short-results-position"
-      className={`flex items-center gap-4 ${BLOCK_CLASS_NAME}`}
+    <ShortResultsBlock
+      testId="short-results-position"
+      className="flex items-center gap-3"
     >
       <div className="w-27 shrink-0">
         <CompassMap
@@ -35,7 +35,7 @@ export const ShortResultsPosition = ({ module }: ShortResultsPositionProps) => {
           ({ direction, name, leadName, start, end }) => (
             <div
               key={direction}
-              className="grid grid-cols-[minmax(0,1fr)_15rem] items-center gap-4"
+              className="grid grid-cols-[minmax(0,1fr)_15rem] items-center gap-3"
             >
               <ShortResultsAxisName name={name} leadName={leadName} />
               <UniversalAxis start={start} end={end} hasDetails={false} />
@@ -43,6 +43,6 @@ export const ShortResultsPosition = ({ module }: ShortResultsPositionProps) => {
           ),
         )}
       </div>
-    </div>
+    </ShortResultsBlock>
   );
 };
