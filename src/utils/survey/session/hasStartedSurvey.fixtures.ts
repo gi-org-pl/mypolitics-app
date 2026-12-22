@@ -1,4 +1,5 @@
 import { SURVEY_SESSION_VERSION } from "@/constants/survey";
+import type { SurveySession } from "@/types/survey";
 import { getProjectId } from "@/utils/survey/getProjectId";
 
 import { getSessionStorageKey } from "./getSessionStorageKey";
@@ -11,6 +12,7 @@ export const FIXTURE_SURVEY_ID = "60beb898-a4e4-4160-88c4-07a9931ab499";
 interface StoreOptions {
   answers?: number;
   areCategoriesConfirmed?: boolean;
+  phase?: SurveySession["phase"]; // default: the questions
   savedAt?: number; // default: now
   fingerprint?: string | null; // null: a record without one, as the storage of the tab kept it
   storage?: Storage; // default: the storage kept for good
@@ -26,6 +28,7 @@ export const storeSurveyRecord = (
   {
     answers = 0,
     areCategoriesConfirmed = false,
+    phase = "questions",
     savedAt = Date.now(),
     fingerprint = "fingerprint",
     storage = localStorage,
@@ -49,7 +52,7 @@ export const storeSurveyRecord = (
         })),
         prioritizedCategoryIds: [],
         areCategoriesConfirmed,
-        phase: "questions",
+        phase,
         areCheckpointsOff: false,
         demographics: {},
         areDemographicsGiven: false,
