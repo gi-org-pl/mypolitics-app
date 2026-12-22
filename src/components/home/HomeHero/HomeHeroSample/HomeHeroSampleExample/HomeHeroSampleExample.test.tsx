@@ -87,9 +87,9 @@ describe("<HomeHeroSampleExample />", () => {
         "starting:opacity-0",
         "motion-reduce:transition-none",
       );
-      expect(getExample()).toHaveStyle({
-        transitionDuration: `${HOME_HERO_SAMPLE_SLIDE_MS}ms`,
-      });
+      expect(getExample().style.transitionDuration).toBe(
+        `${HOME_HERO_SAMPLE_SLIDE_MS}ms`,
+      );
     });
   });
 

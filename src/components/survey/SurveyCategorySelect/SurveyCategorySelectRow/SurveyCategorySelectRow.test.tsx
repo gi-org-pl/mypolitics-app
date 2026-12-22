@@ -112,10 +112,10 @@ describe("<SurveyCategorySelectRow />", () => {
     it("delays the fade by its position and fades for the fade length", () => {
       renderRow({ index: 3 });
 
-      expect(screen.getByRole("listitem")).toHaveStyle({
-        transitionDelay: `${3 * ROW_STAGGER_MS}ms`,
-        transitionDuration: `${ROW_FADE_MS}ms`,
-      });
+      const { style } = screen.getByRole("listitem");
+
+      expect(style.transitionDelay).toBe(`${3 * ROW_STAGGER_MS}ms`);
+      expect(style.transitionDuration).toBe(`${ROW_FADE_MS}ms`);
     });
   });
 });

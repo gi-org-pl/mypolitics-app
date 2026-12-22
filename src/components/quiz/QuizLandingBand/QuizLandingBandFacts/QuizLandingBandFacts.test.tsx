@@ -19,8 +19,9 @@ describe("<QuizLandingBandFacts />", () => {
         screen.getAllByRole("listitem").map((item) => item.textContent),
       ).toEqual(["102 pytania", "ok. 15 min"]);
       expect(
-        screen.getAllByRole("listitem")[1].querySelector("span"),
-      ).toHaveStyle({ maskImage: 'url("/c.svg")' });
+        screen.getAllByRole("listitem")[1].querySelector("span")?.style
+          .maskImage,
+      ).toBe('url("/c.svg")');
     });
   });
 

@@ -21,7 +21,7 @@ describe("<QuizCardRowFact />", () => {
 
       const [icon] = screen.getByRole("listitem").querySelectorAll("span");
 
-      expect(icon).toHaveStyle({ maskImage: 'url("/clock.svg")' });
+      expect(icon.style.maskImage).toBe('url("/clock.svg")');
       expect(icon).toHaveAttribute("aria-hidden", "true");
       expect(screen.getByText("15 min")).toHaveAttribute("aria-hidden", "true");
       expect(screen.getByText("ok. 15 min")).toHaveClass("sr-only");
