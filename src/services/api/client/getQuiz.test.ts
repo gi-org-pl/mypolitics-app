@@ -56,6 +56,25 @@ describe("getQuiz()", () => {
     });
   });
 
+  describe("given an address of a quiz that is not published", () => {
+    const draft: SurveyLoadResult = {
+      status: SurveyLoadStatus.Ready,
+      survey: createSurvey({ id: "draft", status: "DRAFT" }),
+    };
+
+    it("is the latest quiz of the project the app knows by the slug", async () => {
+      vi.mocked(getSurvey).mockResolvedValue(draft);
+
+      await expect(getQuiz("mypolitics", "pl")).resolves.toBe(byProject);
+    });
+
+    it("is not found when the app knows no project by it", async () => {
+      vi.mocked(getSurvey).mockResolvedValue(draft);
+
+      await expect(getQuiz("woda", "pl")).resolves.toEqual(NOT_FOUND);
+    });
+  });
+
   describe("given any other address the API does not have", () => {
     it("is not found", async () => {
       vi.mocked(getSurvey).mockResolvedValue(NOT_FOUND);

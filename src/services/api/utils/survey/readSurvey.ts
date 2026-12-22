@@ -95,7 +95,7 @@ export const readSurvey = (
       questions,
       resultModules: readSurveyResultModules(
         sections,
-        { slug: getQuizSlug(data.projectId), language },
+        { slug: getQuizSlug(data.projectId) ?? slugs[0], language },
         { orientationIds, axisIds },
       ),
     },

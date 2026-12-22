@@ -11,7 +11,6 @@ import { getLegacyStart } from "./getLegacyStart";
 import { getProjectId } from "./getProjectId";
 import { isQuizMigrated } from "./isQuizMigrated";
 import { toHomeQuizSurvey } from "./toHomeQuizSurvey";
-import { toPublishedQuizLoad } from "./toPublishedQuizLoad";
 import { useSurvey } from "./useSurvey";
 import { useTemporarySurvey } from "./useTemporarySurvey";
 
@@ -24,8 +23,7 @@ import { useTemporarySurvey } from "./useTemporarySurvey";
 //   main slug, or its identifier while it has none; migrated, it starts in
 //   this app's questionnaire at that address, otherwise in the legacy app,
 //   when that has it. An address that can name no quiz (`isQuizAddress`) is
-//   not asked for, and a quiz that is not published is not found
-//   (`toPublishedQuizLoad`);
+//   not asked for;
 // - otherwise, once the API says it has no such quiz, a quiz of the temporary
 //   quiz data (read at the same time, so it is there by then), started in the
 //   legacy app;
@@ -50,7 +48,7 @@ export const useQuizLanding = (
   );
   const homeQuiz = findHomeQuiz(slug);
   const legacyStart = getLegacyStart(slug);
-  const load = toPublishedQuizLoad(api.load);
+  const { load } = api;
 
   if (load.status === SurveyLoadStatus.Ready) {
     const address = getQuizAddress(load.survey);
