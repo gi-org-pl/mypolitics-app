@@ -11,6 +11,7 @@ import { useAdminQuizSlugs } from "@/utils/admin/quizzes/useAdminQuizSlugs";
 import { useAdminQuizTags } from "@/utils/admin/quizzes/useAdminQuizTags";
 import { useHeroElsewhere } from "@/utils/admin/quizzes/useHeroElsewhere";
 import { useQuizOwner } from "@/utils/admin/quizzes/useQuizOwner";
+import { useSaveQuizTags } from "@/utils/admin/quizzes/useSaveQuizTags";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
@@ -19,6 +20,7 @@ import AdminQuizRoute, { meta } from "./admin.quizzes.$surveyId";
 vi.mock("@/utils/admin/quizzes/useAdminQuiz");
 vi.mock("@/utils/admin/quizzes/useAdminQuizActions");
 vi.mock("@/utils/admin/quizzes/useAdminQuizTags");
+vi.mock("@/utils/admin/quizzes/useSaveQuizTags");
 vi.mock("@/utils/admin/quizzes/useAdminQuizSlugs");
 vi.mock("@/utils/admin/quizzes/useHeroElsewhere");
 vi.mock("@/utils/admin/quizzes/useQuizOwner");
@@ -38,6 +40,7 @@ const quiz = {
   reload: vi.fn(),
   applyChange: vi.fn(),
   applyOwner: vi.fn(),
+  applyPublic: vi.fn(),
 };
 
 const actions = (dialog?: "approve" | "owner") => ({
@@ -86,6 +89,7 @@ const renderAt = (
 
 describe("the /admin/quizzes/:surveyId page", () => {
   const tags = { tags: ["history"], failure: undefined, toggle: vi.fn() };
+  const saveTags = vi.fn();
   const slugs = {
     slugs: ["woda", "deszczowka"],
     isSaving: false,
@@ -96,6 +100,7 @@ describe("the /admin/quizzes/:surveyId page", () => {
   beforeEach(() => {
     vi.mocked(useAdminQuiz).mockReturnValue(quiz);
     vi.mocked(useAdminQuizTags).mockReturnValue(tags);
+    vi.mocked(useSaveQuizTags).mockReturnValue(saveTags);
     vi.mocked(useAdminQuizSlugs).mockReturnValue(slugs);
     vi.mocked(useHeroElsewhere).mockReturnValue([]);
     vi.mocked(useQuizOwner).mockReturnValue({
@@ -151,12 +156,40 @@ describe("the /admin/quizzes/:surveyId page", () => {
       vi.mocked(useAdminQuizActions).mockReturnValue(actions());
       renderAt("/admin/quizzes/s1", REVIEWER);
 
-      expect(useAdminQuizTags).toHaveBeenCalledWith("s1", ["history"]);
+      expect(useAdminQuizTags).toHaveBeenCalledWith(
+        "s1",
+        ["history"],
+        saveTags,
+      );
 
       fireEvent.click(screen.getByRole("button", { name: "Rozrywka" }));
 
       expect(tags.toggle).toHaveBeenCalledWith("entertainment");
     });
+
+    it.each([
+      ["an admin and a quiz not public yet", ADMIN, false, true],
+      ["an admin and a public quiz", ADMIN, true, false],
+      ["a reviewer and a quiz not public yet", REVIEWER, false, false],
+    ])(
+      "knows for %s whether a special tag may make the quiz public",
+      (_, account, isPublic, expected) => {
+        vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+        vi.mocked(useAdminQuiz).mockReturnValue({
+          ...quiz,
+          state: {
+            ...quiz.state,
+            details: { ...quiz.state.details, isPublic },
+          },
+        });
+        renderAt("/admin/quizzes/s1", account);
+
+        expect(useSaveQuizTags).toHaveBeenLastCalledWith(
+          expected,
+          quiz.applyPublic,
+        );
+      },
+    );
 
     it("names the quiz tagged hero elsewhere, read in the language of the page", () => {
       vi.mocked(useAdminQuizActions).mockReturnValue(actions());

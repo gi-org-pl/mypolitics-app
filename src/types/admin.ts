@@ -155,6 +155,8 @@ export type SurveyStatusChangeOutcome =
 
 export type SurveyOwnerOutcome = { kind: "assigned" } | AdminFailure;
 
+export type SurveyPublicOutcome = { kind: "public" } | AdminFailure;
+
 // The tags of a quiz after they were set, as the API keeps them.
 export type SurveyTagsOutcome =
   | { kind: "saved"; tags: string[] }
