@@ -43,6 +43,11 @@ const getModule = (page: Page, name: string) =>
 const getButton = (page: Page, name: string) =>
   page.getByRole("main").getByRole("button", { name, exact: true });
 
+// The taker of RESULT_ID has 2 points of 10 for the national conservative:
+// the ranking of the result says 20%, and a comparison with that identity
+// says the same number, counted the same way.
+const CONSERVATIVE_MATCH = "20%";
+
 const getAgreementBar = (page: Page) =>
   page.getByRole("main").getByRole("region", { name: "Zgodność", exact: true });
 
@@ -493,6 +498,11 @@ test.describe("Feature: Results", () => {
       await openPage(page, RESULT_PATH);
       await expectResult(page);
       await identity.getByRole("button", { name: "Ranking" }).click();
+      await expect(
+        identity.getByRole("img", {
+          name: `Narodowy konserwatysta: ${CONSERVATIVE_MATCH}`,
+        }),
+      ).toBeVisible();
     });
 
     await test.step('When they reach the mark of "Narodowy konserwatysta" with the keyboard and open it', async () => {
@@ -534,7 +544,12 @@ test.describe("Feature: Results", () => {
         "Ty i Narodowy konserwatysta",
       );
       await expect(
-        getAgreementBar(page).getByText("Zgadzasz się w 0%", { exact: true }),
+        getAgreementBar(page).getByText(
+          `Zgadzasz się w ${CONSERVATIVE_MATCH}`,
+          {
+            exact: true,
+          },
+        ),
       ).toBeVisible();
       await expect(getButton(page, "Cofnij porównanie")).toBeVisible();
     });
@@ -1112,11 +1127,12 @@ test.describe("Feature: Results", () => {
     await test.step("Then they see the summary with the orientation and the score, and nothing was asked of the API", async () => {
       const bar = getAgreementBar(page);
 
-      // Both questions have answers that list the orientation, and the taker
-      // chose another answer in each.
+      // The number is the one the ranking of the result gives the identity,
+      // not the share of matching answers, which is 0% here: the taker chose
+      // another answer in both questions.
       await expect(bar).toContainText("Ty i Narodowy konserwatysta");
       await expect(
-        bar.getByText("Zgadzasz się w 0%", { exact: true }),
+        bar.getByText(`Zgadzasz się w ${CONSERVATIVE_MATCH}`, { exact: true }),
       ).toBeVisible();
       await expect(getButton(page, "Cofnij porównanie")).toBeVisible();
       expect(api.requests).toHaveLength(2);
