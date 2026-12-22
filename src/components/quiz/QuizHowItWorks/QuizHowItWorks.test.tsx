@@ -15,7 +15,7 @@ describe("<QuizHowItWorks />", () => {
     expect(
       screen.getAllByRole("listitem").map((step) => step.textContent),
     ).toEqual([
-      "OdpowiadaszNa tezy, w swoim tempie.",
+      "OdpowiadaszNa pytania, w swoim tempie.",
       "Dostajesz wynikOd razu, bez rejestracji.",
       "Porównujesz sięZe znajomymi, kiedy chcesz.",
     ]);

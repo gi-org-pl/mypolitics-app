@@ -69,6 +69,24 @@ describe("<AdminQuizTags />", () => {
     });
   });
 
+  describe("given a quiz with a funding tag", () => {
+    it("shows it in the group of the funders only, as a switch that is on", () => {
+      const { group } = renderTags({ tags: ["history", "funding-proo"] });
+      const funding = screen.getByRole("region", { name: "Finansowanie" });
+
+      expect(
+        within(group).queryByRole("button", { name: /PROO|funding/ }),
+      ).toBeNull();
+      expect(
+        within(funding).getByRole("switch", { name: "PROO" }),
+      ).toBeChecked();
+      expect(
+        within(funding).getByRole("switch", { name: "Fundusz Młodzieżowy" }),
+      ).not.toBeChecked();
+      expect(screen.getAllByRole("switch", { name: "PROO" })).toHaveLength(1);
+    });
+  });
+
   describe("when a special tag is switched", () => {
     it("passes its id on", () => {
       const { onToggle } = renderTags();

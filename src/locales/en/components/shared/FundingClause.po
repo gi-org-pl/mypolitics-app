@@ -15,6 +15,3 @@ msgstr "The content published within the task reflects only the views of its aut
 
 msgid "O projekcie"
 msgstr "About the project"
-
-msgid "Sfinansowano ze środków Narodowego Instytutu Wolności – Centrum Rozwoju Społeczeństwa Obywatelskiego w ramach Rządowego Programu Fundusz Młodzieżowy na lata 2022–2033"
-msgstr "Financed by the National Freedom Institute – Centre for Civil Society Development under the Government Programme Youth Fund 2022–2033"

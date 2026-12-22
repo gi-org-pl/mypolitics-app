@@ -76,6 +76,14 @@ export const questionResponseSchema = z.object({
   possibleAnswers: list,
 });
 
+// An author of a survey: one with no name is left out.
+export const authorResponseSchema = z.object({
+  id,
+  name: trimmedTextSchema,
+  imageUrl: text,
+  description: text,
+});
+
 // The lists are left as sent: each is read item by item, so that one bad item
 // never costs the quiz its others.
 export const surveyResponseSchema = z.object({
@@ -95,6 +103,8 @@ export const surveyResponseSchema = z.object({
   categories: list,
   axis: list,
   questions: z.array(z.unknown()),
+  authors: list,
+  tags: list,
 });
 
 export type CategoryResponse = z.infer<typeof categoryResponseSchema>;

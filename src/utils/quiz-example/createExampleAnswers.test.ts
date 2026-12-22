@@ -48,6 +48,7 @@ describe("createExampleAnswers()", () => {
         createExampleAnswers(
           {
             questions: [{ ...first, possibleAnswers: [] }, ...rest],
+            axes: [],
             resultModules: [],
           },
           "mypolitics",

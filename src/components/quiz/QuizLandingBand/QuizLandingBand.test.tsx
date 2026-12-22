@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
-
+import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
@@ -75,6 +75,26 @@ describe("<QuizLandingBand />", () => {
       );
 
       expect(screen.queryByText(/rozwiązań/)).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given a quiz with orientations that have pictures", () => {
+    it("shows them in a row along the bottom edge, as decoration", () => {
+      renderWithI18n(
+        <QuizLandingBand
+          survey={createSurvey({
+            orientations: ["a", "b", "c"].map((id) =>
+              createOrientation(id, undefined, { imageUrl: "/icon.svg" }),
+            ),
+          })}
+          slug="mypolitics"
+        />,
+      );
+
+      expect(screen.getByTestId("quiz-orientation-row")).toHaveAttribute(
+        "aria-hidden",
+        "true",
+      );
     });
   });
 });

@@ -76,4 +76,19 @@ describe("<QuizLearnSection />", () => {
       ]);
     });
   });
+
+  describe("given a quiz that says nothing about the person", () => {
+    it("shows no section", () => {
+      const survey = {
+        ...moduleQuiz,
+        resultModules: [createResultModule("bar", "double_axis")],
+      };
+      const [example] = getQuizExamples(survey, "witkacy-uncovered");
+      const { container } = renderWithI18n(
+        <QuizLearnSection survey={survey} example={example} />,
+      );
+
+      expect(container).toBeEmptyDOMElement();
+    });
+  });
 });

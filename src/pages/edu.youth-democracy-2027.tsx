@@ -7,9 +7,9 @@ import personIcon from "@/assets/icons/person-glyph.svg";
 import { EduBand } from "@/components/edu/EduBand/EduBand";
 import { EduSurveyParticipation } from "@/components/edu/EduSurveyParticipation/EduSurveyParticipation";
 import { EduSurveyResults } from "@/components/edu/EduSurveyResults/EduSurveyResults";
-import { FundingMarks } from "@/components/edu/FundingMarks/FundingMarks";
 import { InfoCards } from "@/components/edu/InfoCards/InfoCards";
 import { HomeContact } from "@/components/home/HomeContact/HomeContact";
+import { FundingMarks } from "@/components/shared/FundingMarks/FundingMarks";
 import { StartButton } from "@/components/shared/StartButton/StartButton";
 import {
   EDU_SURVEY,

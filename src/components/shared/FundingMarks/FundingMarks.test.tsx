@@ -1,41 +1,30 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { FUNDING_MARKS } from "@/constants/funding";
 import { PATHS } from "@/constants/paths";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { FundingMarks } from "./FundingMarks";
 
 const SENTENCE =
-  "Sfinansowano ze środków Narodowego Instytutu Wolności – Centrum Rozwoju Społeczeństwa Obywatelskiego w ramach Rządowego Programu Fundusz Młodzieżowy na lata 2022–2033";
+  "Sfinansowano ze środków Narodowego Instytutu Wolności – Centrum Rozwoju Społeczeństwa Obywatelskiego w ramach Rządowego Programu Fundusz Młodzieżowy na lata 2022⁠–⁠2033";
 
 describe("<FundingMarks />", () => {
-  describe("from the tablet up", () => {
-    it("shows the official full set with the funding sentence as its text", () => {
-      renderWithI18n(<FundingMarks />);
-
-      expect(screen.getByRole("img", { name: SENTENCE })).toHaveClass(
-        "hidden",
-        "md:block",
-      );
-    });
-  });
-
-  describe("on a phone", () => {
-    it("shows the three signs at 70 px, decorative, and the sentence as text", () => {
+  describe("without a programme given", () => {
+    it("shows the three signs of the youth fund and its funding sentence", () => {
       const { container } = renderWithI18n(<FundingMarks />);
-      const signs = container.querySelectorAll("li img");
 
-      expect(signs).toHaveLength(3);
-      for (const sign of signs) {
-        expect(sign).toHaveAttribute("alt", "");
-        expect(sign).toHaveClass("h-17.5");
-      }
-      expect(screen.getByText(SENTENCE)).toHaveClass("md:hidden");
+      expect(
+        [...container.querySelectorAll("img")].map((sign) =>
+          sign.getAttribute("src"),
+        ),
+      ).toEqual(FUNDING_MARKS.fm.signs);
+      expect(screen.getByText(SENTENCE)).toBeInTheDocument();
     });
   });
 
-  describe("at any width", () => {
+  describe("under any programme", () => {
     it("states that the authors alone answer for the content", () => {
       renderWithI18n(<FundingMarks />);
 

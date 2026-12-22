@@ -17,18 +17,12 @@ vi.mock("@/utils/survey/hasQuizLanding", () => ({
     ].includes(slug),
 }));
 
-const renderSection = (slug: string, isOnLightBand = false) => {
+const renderSection = (slug: string) => {
   const router = createMemoryRouter(
     [
       {
         path: "/quizzes/:quizSlug",
-        element: (
-          <QuizSimilarQuizzes
-            slug={slug}
-            isOnLightBand={isOnLightBand}
-            colors={[]}
-          />
-        ),
+        element: <QuizSimilarQuizzes slug={slug} colors={[]} />,
       },
     ],
     { initialEntries: [`/quizzes/${slug}`] },
@@ -92,20 +86,10 @@ describe("<QuizSimilarQuizzes />", () => {
   });
 
   describe("given the band of the section", () => {
-    it("draws the light band when told, and white otherwise", () => {
-      const light = renderSection("mypolitics", true);
+    it("draws the light band", () => {
+      const { container } = renderSection("mypolitics");
 
-      expect(
-        light.container.querySelector("section > [data-style]"),
-      ).not.toBeNull();
-      light.unmount();
-
-      const white = renderSection("mypolitics", false);
-
-      expect(white.container.querySelector("section")).toHaveClass("bg-white");
-      expect(
-        white.container.querySelector("section > [data-style]"),
-      ).toBeNull();
+      expect(container.querySelector("section > [data-style]")).not.toBeNull();
     });
   });
 });

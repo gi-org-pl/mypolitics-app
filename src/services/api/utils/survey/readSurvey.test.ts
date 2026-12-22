@@ -107,6 +107,44 @@ describe("readSurvey()", () => {
       expect(read({}).slugs).toBeUndefined();
     });
 
+    it("reads the authors in their order, once each, without the fields and authors it cannot show", () => {
+      expect(
+        read({
+          authors: [
+            {
+              id: "gi",
+              name: " Fundacja Generacja Innowacja ",
+              imageUrl: "/gi.svg",
+              description: "Twórcy myPolitics",
+              createdAt: "2026-01-01",
+            },
+            { id: "test", name: "Autor testowy", imageUrl: null },
+            { id: "gi", name: "Fundacja Generacja Innowacja" },
+            { id: "nameless", name: " " },
+            null,
+          ],
+        }).authors,
+      ).toEqual([
+        {
+          id: "gi",
+          name: "Fundacja Generacja Innowacja",
+          imageUrl: "/gi.svg",
+          description: "Twórcy myPolitics",
+        },
+        { id: "test", name: "Autor testowy" },
+      ]);
+      expect(read({}).authors).toEqual([]);
+      expect(read({ authors: "gi" }).authors).toEqual([]);
+    });
+
+    it("reads the tags as the API keeps them", () => {
+      expect(read({ tags: ["history", " funding-fm ", 7, ""] }).tags).toEqual([
+        "history",
+        "funding-fm",
+      ]);
+      expect(read({}).tags).toEqual([]);
+    });
+
     it("reads title as the name, and has no name when it is missing or empty", () => {
       expect(read({ title: " Barometr Prezydencki 2025\n" }).name).toBe(
         "Barometr Prezydencki 2025",
@@ -229,6 +267,7 @@ describe("readSurvey()", () => {
         ).sort(),
       ).toEqual([
         "algorithm",
+        "authors",
         "averageFinishTime",
         "axes",
         "categories",
@@ -246,6 +285,7 @@ describe("readSurvey()", () => {
         "slugs",
         "status",
         "supportedLanguages",
+        "tags",
       ]);
     });
   });
