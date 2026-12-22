@@ -2,13 +2,14 @@ import { expect, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
-import { resultSectionsFixture } from "../results/result.fixture";
+import {
+  RESULT_QUIZ_NAME,
+  resultSectionsFixture,
+} from "../results/result.fixture";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
 import {
   ABOUT_QUIZ_AUTHORS,
   ABOUT_QUIZ_DESCRIPTION,
-  ABOUT_QUIZ_NAME,
-  ABOUT_QUIZ_PATH,
   aboutQuizFixture,
 } from "./quiz-about.fixture";
 
@@ -23,9 +24,9 @@ test.describe("Feature: What a quiz is about, who made it and who paid for it", 
     });
 
     await test.step("When they open its page", async () => {
-      await openPage(page, ABOUT_QUIZ_PATH);
+      await openPage(page, "/quizzes/mypolitics");
       await expect(
-        page.getByRole("heading", { level: 1, name: ABOUT_QUIZ_NAME }),
+        page.getByRole("heading", { level: 1, name: RESULT_QUIZ_NAME }),
       ).toBeVisible();
     });
 
