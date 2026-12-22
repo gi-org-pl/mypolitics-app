@@ -84,7 +84,12 @@ const renderPage = (address: string) => {
 };
 
 describe("<SurveyPage />", () => {
+  // The quizzes here are read through their projects: the API has none of
+  // their slugs.
   beforeEach(() => {
+    vi.mocked(getSurvey).mockResolvedValue({
+      status: SurveyLoadStatus.NotFound,
+    });
     getLatestSurveyMock.mockResolvedValue({ status: SurveyLoadStatus.Failed });
   });
 
@@ -96,10 +101,6 @@ describe("<SurveyPage />", () => {
 
   describe("given a slug of no quiz", () => {
     it("asks the API for a quiz of the community, then shows the not-found page", async () => {
-      vi.mocked(getSurvey).mockResolvedValue({
-        status: SurveyLoadStatus.NotFound,
-      });
-
       renderPage("/surveys/nie-ma-takiego-quizu");
 
       expect(
@@ -123,7 +124,7 @@ describe("<SurveyPage />", () => {
 
       renderPage("/surveys/mypolitics");
 
-      expect(getLatestSurveyMock).toHaveBeenCalledTimes(1);
+      await waitFor(() => expect(getLatestSurveyMock).toHaveBeenCalledTimes(1));
       expect(getLatestSurveyMock).toHaveBeenCalledWith(
         QUIZ_PROJECT_IDS.mypolitics,
         DEFAULT_LANGUAGE,
@@ -139,10 +140,12 @@ describe("<SurveyPage />", () => {
       const finish = holdReading();
       const router = renderPage("/surveys/Prezydencki2025");
 
-      expect(getLatestSurveyMock).toHaveBeenCalledWith(
-        QUIZ_PROJECT_IDS.prezydencki2025,
-        DEFAULT_LANGUAGE,
-        { signal: expect.any(AbortSignal) },
+      await waitFor(() =>
+        expect(getLatestSurveyMock).toHaveBeenCalledWith(
+          QUIZ_PROJECT_IDS.prezydencki2025,
+          DEFAULT_LANGUAGE,
+          { signal: expect.any(AbortSignal) },
+        ),
       );
       expect(router.state.location.pathname).toBe("/surveys/Prezydencki2025");
 
@@ -173,7 +176,7 @@ describe("<SurveyPage />", () => {
       act(() => retryButton.click());
 
       expect(screen.getByRole("status")).toHaveTextContent("Wczytywanie quizu");
-      expect(getLatestSurveyMock).toHaveBeenCalledTimes(2);
+      await waitFor(() => expect(getLatestSurveyMock).toHaveBeenCalledTimes(2));
 
       await finish({
         status: SurveyLoadStatus.Ready,

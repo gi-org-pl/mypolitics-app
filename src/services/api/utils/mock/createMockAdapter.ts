@@ -28,8 +28,9 @@ const UNREADABLE_QUIZ_REPLY = {
 // An adapter of the API client that answers, in the browser, the requests
 // about the quizzes it is given - their project, their survey, its result
 // sections and their results, as the API would answer them once each quiz's
-// upload bundle is created - and hands every other request to the real
-// adapter. A quiz's bundle is loaded on the first request about it. A result
+// upload bundle is created and has its slug - and hands every other request
+// to the real adapter. A quiz's bundle is loaded on the first request about
+// it. A result
 // is calculated when it is handed in, never reaches the API, and is kept in
 // the tab's storage (or in memory, when the browser refuses it), so that a
 // reload of the result page still finds it.
@@ -38,7 +39,11 @@ export const createMockAdapter = (
   quizzes: Readonly<Record<string, MockedQuizSource>>,
   storage: TextStorage = getSafeSessionStorage() ?? createMemoryStorage(),
 ): AxiosAdapter => {
-  const sources = Object.values(quizzes);
+  const sources = Object.entries(quizzes).map(([slug, source]) => ({
+    ...source,
+    slug,
+  }));
+  const bySlug = new Map(sources.map((source) => [source.slug, source]));
   const bySurveyId = new Map(
     sources.map((source) => [toMockId(source.legacySurveyId), source]),
   );
@@ -48,20 +53,24 @@ export const createMockAdapter = (
       source,
     ]),
   );
-  const loaded = new Map<MockedQuizSource, Promise<MockedQuiz | undefined>>();
+  const loaded = new Map<string, Promise<MockedQuiz | undefined>>();
   const results = toJsonStorage<unknown>(withMemory(storage));
 
   // A quiz whose bundle cannot be read stays unreadable until the page is
   // loaded again: its bundle does not change in between.
-  const load = (source: MockedQuizSource): Promise<MockedQuiz | undefined> => {
+  const load = (
+    source: (typeof sources)[number],
+  ): Promise<MockedQuiz | undefined> => {
     const quiz =
-      loaded.get(source) ??
+      loaded.get(source.slug) ??
       source
         .load()
-        .then((bundle) => toMockedQuiz(bundle, source.legacySurveyId))
+        .then((bundle) =>
+          toMockedQuiz(bundle, source.legacySurveyId, source.slug),
+        )
         .catch(() => undefined);
 
-    loaded.set(source, quiz);
+    loaded.set(source.slug, quiz);
 
     return quiz;
   };
@@ -120,7 +129,9 @@ export const createMockAdapter = (
     const source =
       route?.kind === "project"
         ? byProjectId.get(route.id)
-        : route && bySurveyId.get(route.id);
+        : route &&
+          (bySurveyId.get(route.id) ??
+            (route.kind === "survey" ? bySlug.get(route.id) : undefined));
 
     if (!route || !source) return realAdapter(config);
 

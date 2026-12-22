@@ -2,7 +2,7 @@ import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { QUIZ_PROJECT_IDS } from "@/constants/survey";
 import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
@@ -22,11 +22,17 @@ const wrapper = ({ children }: { children: ReactNode }) => (
 const survey = createSurvey();
 
 describe("useQuizSurvey()", () => {
+  beforeEach(() => {
+    vi.mocked(getSurvey).mockResolvedValue({
+      status: SurveyLoadStatus.NotFound,
+    });
+  });
+
   afterEach(() => {
     vi.resetAllMocks();
   });
 
-  describe("given the slug of a quiz with a project in the app", () => {
+  describe("given a slug the API does not have, of a quiz with a project in the app", () => {
     it("reads the latest survey of the project", async () => {
       vi.mocked(getLatestSurvey).mockResolvedValue({
         status: SurveyLoadStatus.Ready,
@@ -48,41 +54,33 @@ describe("useQuizSurvey()", () => {
         "pl",
         expect.anything(),
       );
-      expect(getSurvey).not.toHaveBeenCalled();
     });
   });
 
-  describe("given another address", () => {
-    it("reads a quiz of the community by it", async () => {
-      vi.mocked(getSurvey).mockResolvedValue({
-        status: SurveyLoadStatus.Ready,
-        survey,
-      });
+  describe("given an address the API finds a quiz by", () => {
+    it.each(["woda", "mypolitics", "wyborczy-2023"])(
+      "reads that quiz by %s",
+      async (address) => {
+        vi.mocked(getSurvey).mockResolvedValue({
+          status: SurveyLoadStatus.Ready,
+          survey,
+        });
 
-      const { result } = renderHook(() => useQuizSurvey("woda"), {
-        wrapper,
-      });
+        const { result } = renderHook(() => useQuizSurvey(address), {
+          wrapper,
+        });
 
-      await waitFor(() =>
-        expect(result.current.load.status).toBe(SurveyLoadStatus.Ready),
-      );
-      expect(getSurvey).toHaveBeenCalledWith("woda", "pl", expect.anything());
-      expect(getLatestSurvey).not.toHaveBeenCalled();
-    });
-  });
-
-  describe("given a slug of the app's own quizzes without a project", () => {
-    it("asks nothing, and is not found", () => {
-      const { result } = renderHook(
-        () => useQuizSurvey("orientacja-seksualna"),
-        { wrapper },
-      );
-
-      expect(result.current.load).toEqual({
-        status: SurveyLoadStatus.NotFound,
-      });
-      expect(getSurvey).not.toHaveBeenCalled();
-    });
+        await waitFor(() =>
+          expect(result.current.load.status).toBe(SurveyLoadStatus.Ready),
+        );
+        expect(getSurvey).toHaveBeenCalledWith(
+          address,
+          "pl",
+          expect.anything(),
+        );
+        expect(getLatestSurvey).not.toHaveBeenCalled();
+      },
+    );
   });
 
   describe("given a quiz of the community that is not published", () => {

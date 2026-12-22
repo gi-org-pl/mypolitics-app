@@ -121,6 +121,7 @@ export interface MockQuestionReply {
 
 export interface MockSurveyReply {
   id: string;
+  slugs: string[];
   title: string | null;
   description: string | null;
   createdAt: string | null;
@@ -194,7 +195,7 @@ export interface MockedQuiz {
 
 // A request of the API the mock may answer: a read of a project, a survey,
 // the result sections of a survey or a result - by the identifier in its
-// path - or the creation of a result.
+// path, or by a slug for a survey - or the creation of a result.
 export type MockRoute =
   | { kind: "project" | "survey" | "sections" | "result"; id: string }
   | { kind: "create-result" };

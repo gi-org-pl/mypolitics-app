@@ -13,8 +13,8 @@ msgstr "Publish"
 msgid "Głównym quizem jest teraz {links}."
 msgstr "The main quiz is now {links}."
 
-msgid "Pod tym adresem jest już quiz myPolitics."
-msgstr "A myPolitics quiz already uses this address."
+#~ msgid "Pod tym adresem jest już quiz myPolitics."
+#~ msgstr "A myPolitics quiz already uses this address."
 
 msgid "Drugi koniec:"
 msgstr "Other end:"

@@ -98,6 +98,14 @@ describe("createMockAdapter", () => {
       expect(realAdapter).not.toHaveBeenCalled();
     });
 
+    it("answers at the slug of the quiz too, with that slug on the survey", async () => {
+      const { status, data } = await client.get("/v1/survey/Testowy");
+
+      expect(status).toBe(200);
+      expect(data).toMatchObject({ id: MOCK_IDS.survey, slugs: ["testowy"] });
+      expect(realAdapter).not.toHaveBeenCalled();
+    });
+
     it("answers without a language with the survey too", async () => {
       expect((await client.get(`/v1/survey/${MOCK_IDS.survey}`)).status).toBe(
         200,
@@ -188,6 +196,8 @@ describe("createMockAdapter", () => {
       const requests = [
         client.get(`/v1/project/${OTHER_SURVEY_ID}`),
         client.get(`/v1/survey/${OTHER_SURVEY_ID}`),
+        client.get("/v1/survey/inny-quiz"),
+        client.get("/v1/project/testowy"),
         client.get(`/v1/survey/${OTHER_SURVEY_ID}/result-sections`),
         client.get(`/v1/result/${SESSION_ID}`),
         client.post("/v1/result", {
