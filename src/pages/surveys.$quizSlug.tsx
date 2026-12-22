@@ -80,8 +80,8 @@ export default function SurveyPage() {
       <SurveyQuestionnaire
         load={load}
         onRetry={retry}
+        onFinish={() => track("survey_finish", { quiz: quizSlug })}
         onResultOpen={(resultId) => {
-          track("survey_finish", { quiz: quizSlug });
           navigate(
             PATHS.result(
               resultId,

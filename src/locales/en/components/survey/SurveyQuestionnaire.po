@@ -112,6 +112,9 @@ msgstr "Deliberating at the round table"
 msgid "Zasadnicze zawodowe"
 msgstr "Basic vocational"
 
+msgid "Skrócone wyniki"
+msgstr "Short results"
+
 msgid "Kolorujemy wykresy"
 msgstr "Colouring the charts"
 

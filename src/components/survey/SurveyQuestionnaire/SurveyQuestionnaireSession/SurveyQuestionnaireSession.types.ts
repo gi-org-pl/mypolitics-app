@@ -4,7 +4,8 @@ import type { Survey, SurveyProgress } from "@/types/survey";
 
 export interface SurveyQuestionnaireSessionProps {
   survey: Survey;
-  onResultOpen: (resultId: string) => void; // the result of the session is calculated: show it
+  onFinish?: () => void; // the result is calculated: the taker has finished the quiz
+  onResultOpen: (resultId: string) => void; // the taker asked for the full result: show it
 }
 
 // What stands over the content in a phase: the bar and the controls bar.

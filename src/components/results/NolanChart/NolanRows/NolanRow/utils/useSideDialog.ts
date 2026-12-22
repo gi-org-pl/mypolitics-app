@@ -1,8 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { useCallback, useState } from "react";
-import type { NolanAxisDirection } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
 import type { UniversalAxisMarkAction } from "@/components/shared/UniversalAxis/UniversalAxis.types";
-import type { NolanPoleSide } from "@/types/results";
+import type { NolanAxisDirection, NolanPoleSide } from "@/types/results";
 
 import { SIDE_TITLES } from "../../../NolanChart.constants";
 

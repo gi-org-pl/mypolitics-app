@@ -334,7 +334,7 @@ describe("useSurveySession()", () => {
       const { session: nextSession, ...nextActions } = result.current;
 
       expect(nextSession).not.toBe(session);
-      expect(Object.keys(actions)).toHaveLength(18);
+      expect(Object.keys(actions)).toHaveLength(19);
 
       for (const [name, action] of Object.entries(actions)) {
         expect(nextActions[name as keyof typeof actions]).toBe(action);

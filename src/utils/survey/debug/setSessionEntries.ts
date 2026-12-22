@@ -21,6 +21,7 @@ export const setSessionEntries: SurveySessionAction<
 > = (survey, session, givenEntries) => {
   if (
     session.phase === "results-calculation" ||
+    session.phase === "short-results" ||
     session.resultState !== SurveyResultState.NotSent
   ) {
     return session;

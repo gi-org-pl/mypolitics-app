@@ -22,12 +22,14 @@ export const renderPhaseContent = (
 ) => {
   const store = getSurveySessionStore(survey);
   const lock = vi.fn();
+  const onFinish = vi.fn();
   const onLeave = vi.fn();
   const Screen = () => (
     <Content
       survey={survey}
       session={useSurveySession(survey)}
       lock={lock}
+      onFinish={onFinish}
       onLeave={onLeave}
     />
   );
@@ -37,6 +39,7 @@ export const renderPhaseContent = (
   return {
     ...renderWithI18n(<Screen />),
     lock,
+    onFinish,
     onLeave,
     getSession: store.getState,
   };

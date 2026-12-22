@@ -4,7 +4,7 @@ import { act, renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 
-import type { NolanAxisDirection } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
+import type { NolanAxisDirection } from "@/types/results";
 
 import { useSideDialog } from "./useSideDialog";
 

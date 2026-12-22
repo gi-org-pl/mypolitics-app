@@ -1,8 +1,3 @@
-export const MIN_CONFIDENCE = 0;
-export const MAX_CONFIDENCE = 100;
-
-export const IMAGE_CLASS_NAME = "absolute inset-[5px] size-[55px] rounded-full";
-
 // The name is drawn at 24 px as long as its longest word fits in one line,
 // and smaller - down to 16 px - when it does not, so that a word is not cut
 // in the middle. The room for a line is the header's width less the two

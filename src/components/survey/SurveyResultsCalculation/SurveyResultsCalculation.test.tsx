@@ -81,12 +81,12 @@ describe("<SurveyResultsCalculation />", () => {
       expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     });
 
-    it('shows "Pobierz" and "Pełne wyniki" disabled', () => {
+    it('shows "Zobacz pełne wyniki" and "Pobierz" disabled', () => {
       renderCard();
 
       expect(screen.getByRole("button", { name: "Pobierz" })).toBeDisabled();
       expect(
-        screen.getByRole("button", { name: "Pełne wyniki" }),
+        screen.getByRole("button", { name: "Zobacz pełne wyniki" }),
       ).toBeDisabled();
     });
 
@@ -217,8 +217,8 @@ describe("<SurveyResultsCalculation />", () => {
           .filter((button) => button.closest("[role='alert']") === null);
 
         expect(actions.map((action) => action.textContent)).toEqual([
+          "Zobacz pełne wyniki",
           "Pobierz",
-          "Pełne wyniki",
         ]);
 
         for (const action of actions) {

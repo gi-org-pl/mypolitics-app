@@ -9,6 +9,7 @@ import { openPage } from "../layout/openPage";
 import { mockResultsApi } from "../results/mockResultsApi";
 import { RESULT_ID } from "../results/result.fixture";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
+import { expectShortResults } from "../survey/openFullResult";
 import { QUESTIONS } from "../survey/survey.fixture";
 import { mockAnalytics, readEventEntries, readEvents } from "./mockAnalytics";
 
@@ -19,8 +20,6 @@ test.use({ storageState: { cookies: [], origins: [] } });
 // questionnaire, which reports the quiz finished.
 const QUIZ_PATH = "/quizzes/mypolitics";
 const SURVEY_PATH = "/surveys/mypolitics";
-// Longer than the stay of the loader before the result opens, 6 seconds.
-const LEAVE_TIMEOUT_MS = 20_000;
 
 test.describe("Feature: Analytics behind cookie consent", () => {
   test("Scenario: Nothing is measured before and after refusing", async ({
@@ -107,10 +106,8 @@ test.describe("Feature: Analytics behind cookie consent", () => {
       await main.getByRole("button", { name: "Pomiń", exact: true }).click();
     });
 
-    await test.step("Then the result opens and the finished quiz is queued", async () => {
-      await expect(page).toHaveURL(/\/results\//, {
-        timeout: LEAVE_TIMEOUT_MS,
-      });
+    await test.step("Then the short card opens and the finished quiz is queued", async () => {
+      await expectShortResults(page);
       await expect.poll(() => readEvents(page)).toContain("survey_finish");
     });
   });
