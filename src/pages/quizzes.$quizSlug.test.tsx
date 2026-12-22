@@ -218,6 +218,16 @@ describe("<QuizLandingPage />", () => {
     });
   });
 
+  describe("given a quiz of the temporary data only the list of all quizzes shows", () => {
+    it("names the document after the quiz once it is read", async () => {
+      renderPage("/quizzes/test-meskosci");
+
+      await waitFor(() =>
+        expect(document.title).toMatch(/^.*Test męskości.* \| myPolitics$/),
+      );
+    });
+  });
+
   describe("given a quiz the API does not have", () => {
     it("shows the not-found page", async () => {
       getLatestSurveyMock.mockResolvedValue({

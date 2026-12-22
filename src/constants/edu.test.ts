@@ -10,6 +10,7 @@ import {
 } from "./edu";
 import { QUIZ_PROJECT_IDS } from "./quiz";
 import { QUIZ_CATALOGUE } from "./quiz-catalogue";
+import { MOCKED_QUIZ_PROJECT_IDS } from "./survey";
 
 const EDU_SLUGS = [...EDU_QUIZZES.programme, ...EDU_QUIZZES.partners].map(
   (quiz) => quiz.slug,
@@ -19,7 +20,10 @@ const FILE_IDS = EDU_DOWNLOADS.map((file) => file.id);
 describe("the educational section's content", () => {
   describe("given its quizzes", () => {
     it("names only quizzes the app has a page for", () => {
-      const known = Object.keys(QUIZ_PROJECT_IDS);
+      const known = [
+        ...Object.keys(QUIZ_PROJECT_IDS),
+        ...Object.keys(MOCKED_QUIZ_PROJECT_IDS),
+      ];
 
       expect(EDU_SLUGS.filter((slug) => !known.includes(slug))).toEqual([]);
     });

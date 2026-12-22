@@ -19,10 +19,13 @@ msgstr "You will see where you stand on the map of views."
 msgid "Poznasz tożsamość, która najlepiej Cię opisuje."
 msgstr "You will meet the identity that describes you best."
 
-msgid "Jedna z {identityCount} tożsamości, z opisem i dopasowaniem w procentach."
-msgstr "One of {identityCount} identities, with a description and a match in percent."
+#~ msgid "Jedna z {identityCount} tożsamości, z opisem i dopasowaniem w procentach."
+#~ msgstr "One of {identityCount} identities, with a description and a match in percent."
 
-msgid "Co się o sobie dowiesz"
+#~ msgid "Co się o sobie dowiesz"
+#~ msgstr "What you will learn about yourself"
+
+msgid "Czego się o sobie dowiesz"
 msgstr "What you will learn about yourself"
 
 msgid "Zobaczysz, co jest Ci najbliższe, i jak daleko do reszty."
@@ -30,6 +33,15 @@ msgstr "You will see what is closest to you, and how far the rest is."
 
 msgid "Znajomy"
 msgstr "Friend"
+
+msgid "Poznasz wynik, który najlepiej Cię opisuje."
+msgstr "You will meet the result that describes you best."
+
+msgid "Jeden z {archetypeCount} wyników, z opisem i dopasowaniem w procentach."
+msgstr "One of {archetypeCount} results, with a description and a match in percent."
+
+msgid "Jedna z {archetypeCount} tożsamości, z opisem i dopasowaniem w procentach."
+msgstr "One of {archetypeCount} identities, with a description and a match in percent."
 
 msgid "Centrum"
 msgstr "Centre"

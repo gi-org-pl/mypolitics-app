@@ -9,14 +9,30 @@ import type { QuizDraft } from "@/types/quiz-draft";
 export type ApiLanguage = "pl" | "en" | "ru" | "ua";
 export type TranslatableText = Partial<Record<ApiLanguage, string>>;
 
-export type ApiOrientationType = "PARTY" | "IDENTITY" | "IDEOLOGY" | "COMPASS";
+export type ApiOrientationType =
+  | "PARTY"
+  | "IDENTITY"
+  | "IDEOLOGY"
+  | "COMPASS"
+  | "PERSON"
+  | "VALUE"
+  | "STYLE"
+  | "PLACE"
+  | "OTHER";
 export type ApiAnswerType = "ONE_OF_MANY" | "AGREE_OR_DISAGREE";
+export type ApiPossibleAnswerType =
+  | "STRONGLY_AGREE"
+  | "AGREE"
+  | "DISAGREE"
+  | "STRONGLY_DISAGREE"
+  | "CUSTOM";
 export type ApiAxisType = "axis" | "compass_x_axis" | "compass_y_axis";
 
 export interface ApiCategoryRequest {
   id: string;
   name: TranslatableText;
   weight: number;
+  isHidden: boolean;
 }
 
 export interface ApiOrientationRequest {
@@ -26,13 +42,19 @@ export interface ApiOrientationRequest {
   description: TranslatableText;
   color: string; // #RRGGBB
   explanation?: TranslatableText;
+  longDescription?: TranslatableText;
+  slogan?: TranslatableText;
+  website?: string; // an https address
   logoUrl?: string; // an https address of an image
   avatar?: string; // the avatar string (an avatar or an icon), see constants/avatar/avatarRegistry
+  isHidden: boolean;
+  isOfficial: boolean;
   linkedOrientations: string[];
 }
 
 export interface ApiAnswerRequest {
   text: TranslatableText;
+  type: ApiPossibleAnswerType;
   weight: number;
   orientationIds: string[];
 }
@@ -63,9 +85,11 @@ export interface ApiSurveyFields {
 
 export interface ApiAxisRequest {
   id: string; // the draft axis id
-  name: string; // packed: { name, category, isMain }, as the app reads it
-  description: string;
+  name: TranslatableText;
+  description: string; // in the default language: the API's axis description has no translations
   type: ApiAxisType;
+  categoryId?: string;
+  isMain: boolean;
   positiveOrientations: string[];
   negativeOrientations: string[];
 }

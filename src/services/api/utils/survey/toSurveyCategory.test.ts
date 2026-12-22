@@ -97,7 +97,16 @@ describe("toSurveyCategory()", () => {
       expect(
         read({ name: '{"name":"Gospodarka","isHidden":null}' }).isHidden,
       ).toBe(false);
-      expect(read({ name: "Gospodarka", isHidden: true }).isHidden).toBe(false);
+      expect(read({ name: "Gospodarka", isHidden: "true" }).isHidden).toBe(
+        false,
+      );
+    });
+
+    it("reads the API's own hidden mark beside a plain name", () => {
+      expect(read({ name: "Gospodarka", isHidden: true })).toMatchObject({
+        name: "Gospodarka",
+        isHidden: true,
+      });
     });
   });
 

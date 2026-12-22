@@ -13,6 +13,9 @@ msgstr "How the data is used"
 msgid "Twoja tożsamość"
 msgstr "Your identity"
 
+msgid "Zamknij okno"
+msgstr "Close dialog"
+
 msgid "Wiek"
 msgstr "Age"
 
@@ -39,3 +42,6 @@ msgstr "Gender"
 
 msgid "Dzięki Twoim odpowiedziom w tej sekcji będziemy mogli przeanalizować Twoje wyniki w przyszłości w celu poprawienia działania quizu, a także przygotowania analiz na data.mypolitics.pl."
 msgstr "Your answers in this section let us analyse results in the future, to improve the quiz and to prepare analyses on data.mypolitics.pl."
+
+#~ msgid "Zamknij"
+#~ msgstr "Close"

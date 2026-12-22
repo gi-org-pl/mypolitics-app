@@ -31,6 +31,9 @@ msgstr "Politics"
 #~ msgid "Społeczeństwo"
 #~ msgstr "Society"
 
+msgid "Quiz partnera"
+msgstr "Partner quiz"
+
 #~ msgid "Edukacja"
 #~ msgstr "Education"
 
@@ -39,6 +42,9 @@ msgstr "World"
 
 #~ msgid "Samorząd"
 #~ msgstr "Local government"
+
+msgid "Quiz edukacyjny"
+msgstr "Educational quiz"
 
 #~ msgid "Kultura"
 #~ msgstr "Culture"

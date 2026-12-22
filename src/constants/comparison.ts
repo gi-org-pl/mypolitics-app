@@ -112,6 +112,10 @@ export const ORIENTATION_TYPE_LABELS: Record<
   identity: msg`Tożsamości`,
   compass: msg`Kompas`,
   person: msg`Osoby`,
+  character: msg`Postacie`,
+  value: msg`Wartości`,
+  style: msg`Style`,
+  place: msg`Miejsca`,
   other: msg`Inne`,
 };
 

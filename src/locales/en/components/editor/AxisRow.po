@@ -20,6 +20,9 @@ msgstr "Delete the axis “{0}”?"
 msgid "Nazwa osi"
 msgstr "Axis name"
 
+msgid "Zamknij okno"
+msgstr "Close dialog"
+
 msgid "Którą orientację zostawić?"
 msgstr "Which orientation stays?"
 
@@ -49,3 +52,6 @@ msgstr "Delete the axis"
 
 msgid "Oś: {name}"
 msgstr "Axis: {name}"
+
+#~ msgid "Zamknij"
+#~ msgstr "Close"

@@ -16,6 +16,8 @@ const orientation = (
   generalName: { pl: `Orientacja ${id}` },
   description: { pl: "" },
   color,
+  isHidden: false,
+  isOfficial: false,
   linkedOrientations,
 });
 
@@ -75,6 +77,8 @@ describe("writeOrientations()", () => {
             generalName: { pl: "Orientacja o1" },
             description: { pl: "" },
             color: "#000000",
+            isHidden: false,
+            isOfficial: false,
             linkedOrientations: ["api-o2"],
           },
         },

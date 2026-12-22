@@ -37,10 +37,16 @@ describe("<AdminQuizSpecialTags />", () => {
         within(region)
           .getAllByRole("switch")
           .map((toggle) => toggle.getAttribute("aria-checked")),
-      ).toEqual(["false", "false", "true"]);
+      ).toEqual(["false", "false", "true", "false", "false"]);
       expect(
         within(region).getByRole("switch", { name: "Na liście" }),
       ).toBeChecked();
+      expect(
+        within(region).getByRole("switch", { name: "Quiz edukacyjny" }),
+      ).not.toBeChecked();
+      expect(
+        within(region).getByRole("switch", { name: "Quiz partnera" }),
+      ).not.toBeChecked();
     });
   });
 

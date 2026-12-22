@@ -28,6 +28,9 @@ msgstr "About you"
 msgid "E-mail"
 msgstr "Email"
 
+msgid "Zamknij okno"
+msgstr "Close dialog"
+
 msgid "Wyloguj wszędzie"
 msgstr "Sign out everywhere"
 
@@ -88,6 +91,9 @@ msgstr "English"
 
 msgid "Nie udało się wylogować. Spróbuj jeszcze raz."
 msgstr "Signing out did not work. Please try again."
+
+#~ msgid "Zamknij"
+#~ msgstr "Close"
 
 msgid "Zaakceptowany"
 msgstr "Accepted"

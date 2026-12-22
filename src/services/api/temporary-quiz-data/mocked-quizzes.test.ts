@@ -23,7 +23,10 @@ import { createMemoryStorage } from "@/utils/storage/createMemoryStorage";
 import { createApiReply } from "@/utils/vitest/api/createApiReply";
 
 import { loadTemporaryMockedQuizzes } from "./index";
-import { TEMPORARY_MOCKED_QUIZZES } from "./mocked-quizzes";
+import {
+  TEMPORARY_DRAFT_QUIZZES,
+  TEMPORARY_MOCKED_QUIZZES,
+} from "./mocked-quizzes";
 
 // The questions whose effects on the old site feed nothing at all, by the
 // identifiers the mock gives them: the old site asked them, and so does the
@@ -139,6 +142,10 @@ describe("TEMPORARY_MOCKED_QUIZZES", () => {
         expect(result.data.answers).toEqual(answers);
         expect(realAdapter).not.toHaveBeenCalled();
       });
+
+      // A quiz made as a draft has no data of the old site: its bundle is
+      // checked against its draft (`toDraftQuizBundle.test.ts`).
+      if (TEMPORARY_DRAFT_QUIZZES.includes(slug)) return;
 
       // A question whose effects on the old site feed nothing is asked as it
       // was there, and none of its steps feeds anything.

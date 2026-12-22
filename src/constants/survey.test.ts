@@ -80,7 +80,7 @@ describe("QUIZ_PROJECT_IDS", () => {
     },
   );
 
-  it("mocks the four electoral, the four worldview and the four social quizzes, each by the slug of the home page or its own", async () => {
+  it("mocks the four electoral, the four worldview and the four social quizzes, each by the slug of the home page or its own, and the quizzes of the educational section", async () => {
     const { MOCKED_QUIZ_PROJECT_IDS } = await loadSlugs("true");
 
     expect(Object.keys(MOCKED_QUIZ_PROJECT_IDS)).toEqual([
@@ -96,6 +96,16 @@ describe("QUIZ_PROJECT_IDS", () => {
       "test-meskosci",
       "filozoficzny",
       "orientacja-seksualna",
+      "europe",
+      "local-government",
+      "history",
+      "civil-defence-in-a-crisis",
+      "witkacy-uncovered",
+      "small-gesture-big-change",
+      "world-leaders",
+      "do-you-know-poland",
+      "us-states",
+      "youth-councillor-in-practice",
     ]);
   });
 });

@@ -27,24 +27,39 @@ const packedAxisNameResponseSchema = z.object({
   isMain: mark,
 });
 
+export const possibleAnswerTypeResponseSchema = z.enum([
+  "STRONGLY_AGREE",
+  "AGREE",
+  "DISAGREE",
+  "STRONGLY_DISAGREE",
+  "CUSTOM",
+]);
+
+// A quiz published before packs the hidden mark of a category, and the
+// category and lead mark of an axis, into the name as JSON; the fields of
+// their own come first.
 export const categoryResponseSchema = z.object({
   id,
   name: packedTextSchema(packedCategoryNameResponseSchema),
   weight: number,
+  isHidden: mark,
 });
 
 export const axisResponseSchema = z.object({
   id,
   name: packedTextSchema(packedAxisNameResponseSchema),
   type: text,
-  description: text,
+  description: packedTextSchema(z.object({})), // an empty object is no description
   positiveOrientations: list,
   negativeOrientations: list,
+  categoryId: reference,
+  isMain: mark,
 });
 
 export const possibleAnswerResponseSchema = z.object({
   id,
   text: trimmedTextSchema,
+  type: possibleAnswerTypeResponseSchema.optional().catch(undefined),
   weight: number,
   orientationIds: list,
 });
@@ -87,4 +102,7 @@ export type AxisResponse = z.infer<typeof axisResponseSchema>;
 export type QuestionResponse = z.infer<typeof questionResponseSchema>;
 export type QuestionAnswerTypeResponse = z.infer<
   typeof questionAnswerTypeResponseSchema
+>;
+export type PossibleAnswerTypeResponse = z.infer<
+  typeof possibleAnswerTypeResponseSchema
 >;

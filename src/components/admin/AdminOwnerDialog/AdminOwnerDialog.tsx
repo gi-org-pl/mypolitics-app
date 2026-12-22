@@ -43,6 +43,7 @@ export const AdminOwnerDialog = ({
   return (
     <DialogPortal>
       <Modal
+        closeLabel={t`Zamknij okno`}
         isOpen
         onClose={onCancel}
         className={INFO_DIALOG_CLASS_NAME}

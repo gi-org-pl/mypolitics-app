@@ -11,6 +11,6 @@ export const toSurveyCategory = (
     id: response.id,
     name: typeof name === "string" ? name : packedName?.name,
     weight: response.weight ?? 0,
-    isHidden: packedName?.isHidden === true,
+    isHidden: response.isHidden === true || packedName?.isHidden === true,
   };
 };

@@ -52,7 +52,7 @@ describe("<FooterLegal />", () => {
       );
       expect(screen.getByRole("link", { name: "O nas" })).toHaveAttribute(
         "href",
-        PATHS.about,
+        PATHS.generacjaInnowacja,
       );
     });
 

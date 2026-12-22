@@ -151,7 +151,7 @@ describe("<SurveyControlsResetModal />", () => {
       const onClose = vi.fn();
       renderModal({ onConfirm, onClose });
 
-      fireEvent.click(screen.getByRole("button", { name: "Close modal" }));
+      fireEvent.click(screen.getByRole("button", { name: "Zamknij okno" }));
 
       expect(onClose).toHaveBeenCalledTimes(1);
       expect(onConfirm).not.toHaveBeenCalled();
@@ -194,7 +194,9 @@ describe("<SurveyControlsResetModal />", () => {
     it("moves focus into the dialog", () => {
       renderInTransformedAncestor();
 
-      expect(screen.getByRole("button", { name: "Close modal" })).toHaveFocus();
+      expect(
+        screen.getByRole("button", { name: "Zamknij okno" }),
+      ).toHaveFocus();
     });
 
     it("keeps focus in the dialog on Tab and Shift+Tab", async () => {
@@ -207,7 +209,9 @@ describe("<SurveyControlsResetModal />", () => {
       ).toHaveFocus();
 
       await user.tab();
-      expect(screen.getByRole("button", { name: "Close modal" })).toHaveFocus();
+      expect(
+        screen.getByRole("button", { name: "Zamknij okno" }),
+      ).toHaveFocus();
 
       await user.tab({ shift: true });
       expect(

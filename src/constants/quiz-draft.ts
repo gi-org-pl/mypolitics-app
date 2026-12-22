@@ -177,12 +177,18 @@ export const QUIZ_DRAFT_KEYS: QuizDraftKeyTables = {
   },
 };
 
-// How the types the API sends today become the kinds of the draft.
+// How the app's types of an orientation read from the API become the kinds
+// of the draft.
 export const API_ORIENTATION_KINDS: Record<string, string> = {
-  party: "organisation", // a candidate stays here on import; the author may change it
+  party: "organisation", // a candidate published as a party stays here on import; the author may change it
   ideology: "idea",
   identity: "identity",
   compass: "pole",
+  character: "character",
+  value: "value",
+  style: "style",
+  place: "place",
+  other: "other",
 };
 
 export const API_AXIS_KINDS: Record<string, string> = {
@@ -205,6 +211,11 @@ export const APP_ORIENTATION_TYPES: Record<string, OrientationType> = {
   idea: "ideology",
   identity: "identity",
   pole: "compass",
+  character: "character",
+  value: "value",
+  style: "style",
+  place: "place",
+  other: "other",
 };
 
 export const APP_AXIS_TYPES: Record<string, string> = {

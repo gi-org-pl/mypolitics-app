@@ -5,11 +5,14 @@ import { type MetaArgs, Navigate, useLocation, useParams } from "react-router";
 import { QuizClientHead } from "@/components/quiz/QuizClientHead/QuizClientHead";
 import { QuizLanding } from "@/components/quiz/QuizLanding/QuizLanding";
 import { Error404 } from "@/components/shared/Error404/Error404";
+import { SITE_NAME } from "@/constants/document";
 import { NOT_FOUND_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
 import { SurveyLoadStatus } from "@/types/survey";
 import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { getQuizPageMeta } from "@/utils/document/getQuizPageMeta";
+import { hasQuizPageHead } from "@/utils/document/hasQuizPageHead";
+import { useDocumentTitle } from "@/utils/dom/useDocumentTitle";
 import { getLegacyRedirect } from "@/utils/redirects/getLegacyRedirect";
 import { useQuizLanding } from "@/utils/survey/useQuizLanding";
 
@@ -44,6 +47,14 @@ export default function QuizLandingPage() {
   const track = useTrackEvent();
   const isReady = load.status === SurveyLoadStatus.Ready;
   const isElsewhere = address !== undefined && address !== quizSlug;
+
+  // A quiz of the temporary data that only the list of all quizzes shows has
+  // no head in `meta`: the page gives it its title once it is read.
+  useDocumentTitle(
+    isReady && address === undefined && !hasQuizPageHead(quizSlug)
+      ? `${load.survey.name ?? quizSlug} | ${SITE_NAME}`
+      : undefined,
+  );
 
   useEffect(() => {
     if (isReady && !isElsewhere) track("quiz_view", { quiz: quizSlug });

@@ -50,7 +50,11 @@ describe("<QuizLearnRowIllustration />", () => {
   });
 
   describe("given the identity row", () => {
-    it("ends on the identity that leads the first example", () => {
+    it("ends on the archetype result of the first example", () => {
+      const archetype = identityExample.resolved.modules.find(
+        (module) => module.type === "archetype",
+      );
+
       renderWithI18n(
         <QuizLearnRowIllustration
           kind="identity"
@@ -61,7 +65,7 @@ describe("<QuizLearnRowIllustration />", () => {
 
       expect(
         screen.getByRole("img", { name: /awatar tożsamości/ }),
-      ).toHaveTextContent(identityExample.leader?.name ?? "");
+      ).toHaveTextContent(archetype?.entries[0]?.orientation.name ?? "-");
     });
   });
 

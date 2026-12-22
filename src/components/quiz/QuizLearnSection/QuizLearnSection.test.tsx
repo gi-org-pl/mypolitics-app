@@ -41,7 +41,7 @@ describe("<QuizLearnSection />", () => {
       expect(
         screen.getByRole("heading", {
           level: 2,
-          name: "Co się o sobie dowiesz",
+          name: "Czego się o sobie dowiesz",
         }),
       ).toBeInTheDocument();
       expect(getRowTitles()).toEqual([

@@ -39,7 +39,17 @@ export const bundleProjectSchema = z.strictObject({
 
 export const bundleOrientationSchema = z.strictObject({
   id: idSchema,
-  type: z.enum(["IDEOLOGY", "PARTY", "IDENTITY", "COMPASS"]),
+  type: z.enum([
+    "IDEOLOGY",
+    "PARTY",
+    "IDENTITY",
+    "COMPASS",
+    "PERSON",
+    "VALUE",
+    "STYLE",
+    "PLACE",
+    "OTHER",
+  ]),
   generalName: bundleTextSchema,
   description: bundleTextSchema,
   color: textSchema,
@@ -48,6 +58,11 @@ export const bundleOrientationSchema = z.strictObject({
   // the image; only an orientation that has one carries it.
   avatar: z.string().min(1).max(AVATAR_STRING_MAX_LENGTH).optional(),
   explanation: bundleTextSchema.nullable(),
+  longDescription: bundleTextSchema.optional(),
+  slogan: bundleTextSchema.optional(),
+  website: z.url({ protocol: /^https$/ }).optional(),
+  isHidden: z.boolean().optional(),
+  isOfficial: z.boolean().optional(),
   linkedOrientations: z.array(idSchema),
 });
 
@@ -55,11 +70,21 @@ export const bundleCategorySchema = z.strictObject({
   id: idSchema,
   name: bundleTextSchema,
   weight: z.number(),
+  isHidden: z.boolean().optional(),
 });
 
 // The API gives an answer its identifier.
 export const bundleAnswerSchema = z.strictObject({
   text: bundleTextSchema,
+  type: z
+    .enum([
+      "STRONGLY_AGREE",
+      "AGREE",
+      "DISAGREE",
+      "STRONGLY_DISAGREE",
+      "CUSTOM",
+    ])
+    .optional(),
   weight: z.number().positive(),
   orientationIds: z.array(idSchema),
 });
@@ -107,12 +132,16 @@ export const bundleSurveySchema = z
   }, "A question points at a category or an orientation the survey does not have");
 
 // The API takes an axis's own identifier (gi-org-pl/mypolitics-survey-producer-api#488),
-// so the result sections can point at it.
+// so the result sections can point at it. Its name is a text in each
+// language, or, as the bundles of the old site's quizzes hold it, one text of
+// the default language.
 export const bundleAxisSchema = z.strictObject({
   id: idSchema,
-  name: textSchema,
+  name: z.union([textSchema, bundleTextSchema]),
   description: textSchema,
   type: z.enum(["axis", "compass_x_axis", "compass_y_axis"]),
+  categoryId: idSchema.optional(),
+  isMain: z.boolean().optional(),
   positiveOrientations: z.array(idSchema).min(1),
   negativeOrientations: z.array(idSchema).min(1),
 });

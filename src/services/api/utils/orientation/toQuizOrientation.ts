@@ -1,3 +1,4 @@
+import { APP_ORIENTATION_TYPES } from "@/constants/quiz-draft";
 import type {
   OrientationResponse,
   OrientationTypeResponse,
@@ -15,11 +16,35 @@ import { toWebAddress } from "@/utils/url/toWebAddress";
 
 import { toOrientationForms } from "./toOrientationForms";
 
+// The API's PERSON is a figure such as a candidate, not someone the results
+// compare with (`person`).
 const ORIENTATION_TYPES: Record<OrientationTypeResponse, OrientationType> = {
   IDEOLOGY: "ideology",
   PARTY: "party",
   IDENTITY: "identity",
   COMPASS: "compass",
+  PERSON: "character",
+  VALUE: "value",
+  STYLE: "style",
+  PLACE: "place",
+  OTHER: "other",
+};
+
+// The type of an orientation: the API's, or for one the editor sent as
+// IDEOLOGY before the API had its type, the kind packed with its name.
+const toType = (
+  type: OrientationTypeResponse | undefined,
+  packedKind: string | undefined,
+): OrientationType => {
+  if (
+    type === "IDEOLOGY" &&
+    packedKind !== undefined &&
+    Object.hasOwn(APP_ORIENTATION_TYPES, packedKind)
+  ) {
+    return APP_ORIENTATION_TYPES[packedKind];
+  }
+
+  return type ? ORIENTATION_TYPES[type] : "other";
 };
 
 // An image is an icon of the app's set, given by its id or by the address of
@@ -49,6 +74,11 @@ const toOwnDescription = (
     ? undefined
     : description;
 
+// An orientation of a quiz as the app draws it. Its fields come from the
+// API's fields first, and from what a quiz published before packs as JSON
+// into its name, image and description (legacy read path): the masculine and
+// feminine forms of a name and an image, which have no field, come only from
+// there.
 export const toQuizOrientation = (
   response: OrientationResponse,
   options: { isOfficialQuiz: boolean },
@@ -90,7 +120,7 @@ export const toQuizOrientation = (
 
   return {
     id: response.id,
-    type: response.type ? ORIENTATION_TYPES[response.type] : "other",
+    type: toType(response.type, packedName?.kind),
     name: nameForms ? undefined : (plainName ?? packedName?.name),
     nameForms,
     imageUrl: imageUrlForms
@@ -105,11 +135,15 @@ export const toQuizOrientation = (
       plainName ?? packedName?.name,
     ),
     fullDescription:
-      packedDescription?.long ?? packedDescription?.longDescription,
-    slogan: packedName?.slogan,
-    websiteUrl: toWebAddress(packedName?.websiteUrl),
-    isOfficial: options.isOfficialQuiz && packedName?.isOfficial === true,
-    isHidden: packedName?.isHidden === true,
+      response.longDescription ??
+      packedDescription?.long ??
+      packedDescription?.longDescription,
+    slogan: response.slogan ?? packedName?.slogan,
+    websiteUrl: toWebAddress(response.website ?? packedName?.websiteUrl),
+    isOfficial:
+      options.isOfficialQuiz &&
+      (response.isOfficial === true || packedName?.isOfficial === true),
+    isHidden: response.isHidden === true || packedName?.isHidden === true,
     explanation: response.explanation,
     avatar,
     icon: avatarIcon ?? (imageUrlForms ? undefined : toIcon(plainImage)),
