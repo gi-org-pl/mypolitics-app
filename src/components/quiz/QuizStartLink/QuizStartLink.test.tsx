@@ -79,7 +79,7 @@ describe("<QuizStartLink />", () => {
     it("is watched by the sticky bar", () => {
       renderLink();
 
-      expect(getLink()).toHaveAttribute("data-quiz-start");
+      expect(getLink()).toHaveAttribute("data-sticky-start-yield");
     });
   });
 
@@ -101,7 +101,7 @@ describe("<QuizStartLink />", () => {
       renderLink({ appearance: "bar", isWatched: false });
 
       expect(getLink()).toHaveClass("h-12", "w-full");
-      expect(getLink()).not.toHaveAttribute("data-quiz-start");
+      expect(getLink()).not.toHaveAttribute("data-sticky-start-yield");
     });
   });
 
@@ -118,7 +118,7 @@ describe("<QuizStartLink />", () => {
         "href",
         "https://mypolitics.pl/quizzes/wyborczy2023",
       );
-      expect(getLink()).toHaveAttribute("data-quiz-start");
+      expect(getLink()).toHaveAttribute("data-sticky-start-yield");
     });
   });
 
@@ -165,7 +165,7 @@ describe("<QuizStartLink />", () => {
       expect(link).toHaveAttribute("href", "/surveys/mypolitics");
       expect(link).toHaveClass("bg-white", "size-12", "md:h-14", "md:w-auto");
       expect(screen.getByText("Rozpocznij")).toHaveClass("max-md:sr-only");
-      expect(link).not.toHaveAttribute("data-quiz-start");
+      expect(link).not.toHaveAttribute("data-sticky-start-yield");
     });
 
     it("says to continue a quiz the taker has begun", () => {

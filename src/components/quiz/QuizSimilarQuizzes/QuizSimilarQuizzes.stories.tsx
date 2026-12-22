@@ -20,16 +20,14 @@ const meta = {
     layout: "fullscreen",
     viewport: { options: INITIAL_VIEWPORTS },
   },
-  args: { slug: "prezydencki2025", isOnLightBand: false, colors: [] },
+  args: { slug: "prezydencki2025", colors: [] },
 } satisfies Meta<typeof QuizSimilarQuizzes>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const OnWhite: Story = {};
-
-export const OnLightBand: Story = { args: { isOnLightBand: true } };
+export const Desktop: Story = {};
 
 export const Phone: Story = {
   globals: { viewport: { value: "iphone6" } },

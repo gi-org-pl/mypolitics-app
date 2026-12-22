@@ -24,7 +24,8 @@ import { useExampleAdvance } from "./utils/useExampleAdvance";
 // the person picks one, holding still while the pointer or the focus is on
 // them; a new one comes in with a fade, and the height around it changes
 // smoothly. The page's primary action stands under the poster. With no
-// example there is nothing to show, so there is no section.
+// example there is nothing to show, so there is no section; a single one needs
+// no chips.
 export const QuizExampleResults = ({
   examples,
   slug,
@@ -73,11 +74,13 @@ export const QuizExampleResults = ({
             }
           }}
         >
-          <QuizExampleChips
-            examples={examples}
-            activeIndex={activeIndex}
-            onSelect={pick}
-          />
+          {examples.length > 1 && (
+            <QuizExampleChips
+              examples={examples}
+              activeIndex={activeIndex}
+              onSelect={pick}
+            />
+          )}
           <AnimatedHeight durationMs={MOTION_AMBIENT_DURATION_MS}>
             <div
               data-testid="quiz-example-poster"

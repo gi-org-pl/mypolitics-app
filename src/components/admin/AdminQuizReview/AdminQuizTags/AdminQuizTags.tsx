@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 
 import { ToggleChip } from "@/components/shared/ToggleChip/ToggleChip";
+import { QUIZ_FUNDING_TAG_OPTIONS } from "@/constants/quiz-funding-tags";
 
 import { AdminDialogFailure } from "../../AdminDialogFailure/AdminDialogFailure";
 import { AdminQuizSpecialTags } from "./AdminQuizSpecialTags/AdminQuizSpecialTags";
@@ -9,11 +10,11 @@ import type { AdminQuizTagsProps } from "./AdminQuizTags.types";
 import { toAdminSpecialTags } from "./utils/toAdminSpecialTags";
 import { toAdminTagChips } from "./utils/toAdminTagChips";
 
-// The tags of the quiz in its review, in two groups: the topics - every
+// The tags of the quiz in its review, in three groups: the topics - every
 // topic of the dictionary as a chip that is pressed while the quiz has it,
 // then the quiz's tags the dictionary does not know, by their stored text -
-// and the special tags, each a switch beside its picture. A press saves at
-// once; why a save failed shows under both groups.
+// the special tags and the funding tags, each a switch beside its picture. A
+// press saves at once; why a save failed shows under the groups.
 export const AdminQuizTags = ({
   tags,
   failure,
@@ -48,8 +49,14 @@ export const AdminQuizTags = ({
         </div>
       </section>
       <AdminQuizSpecialTags
+        heading={t`Tagi specjalne`}
         specialTags={toAdminSpecialTags(tags)}
         heroElsewhere={heroElsewhere}
+        onToggle={onToggle}
+      />
+      <AdminQuizSpecialTags
+        heading={t`Finansowanie`}
+        specialTags={toAdminSpecialTags(tags, QUIZ_FUNDING_TAG_OPTIONS)}
         onToggle={onToggle}
       />
       {failure && (

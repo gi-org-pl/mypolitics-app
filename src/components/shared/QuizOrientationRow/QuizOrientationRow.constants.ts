@@ -11,6 +11,7 @@ export const SHIFTING_CLASS_NAME = `-translate-x-(--row-step) ${ORIENTATION_ROW_
 export const SIZE_CLASS_NAMES: Record<QuizOrientationRowSize, string> = {
   card: "[--row-gap:8px] [--row-size:36px] md:[--row-gap:10px] md:[--row-size:44px]",
   band: "[--row-gap:8px] [--row-size:40px] md:[--row-gap:12px] md:[--row-size:52px]",
+  hero: "[--row-gap:12px] [--row-size:72px] md:[--row-gap:20px] md:[--row-size:88px]",
 };
 
 // The avatar size that matches the row's variables.
@@ -20,12 +21,14 @@ export const AVATAR_SIZES: Record<
 > = {
   card: "card",
   band: "band",
+  hero: "sample",
 };
 
 // The width of the fade at each side, in the colour of the picture.
 export const FADE_CLASS_NAMES: Record<QuizOrientationRowSize, string> = {
   card: "w-12 md:w-18",
   band: "w-14 md:w-30",
+  hero: "w-14 md:w-30",
 };
 
 // The row draws this many orientations, repeated when the quiz has fewer:
@@ -34,4 +37,5 @@ export const FADE_CLASS_NAMES: Record<QuizOrientationRowSize, string> = {
 export const ROW_LENGTHS: Record<QuizOrientationRowSize, number> = {
   card: 21,
   band: 25,
+  hero: 17,
 };

@@ -29,7 +29,7 @@ describe("useStartLinksInView()", () => {
       },
     );
     document.body.innerHTML =
-      '<a data-quiz-start href="/a">A</a><a href="/b">B</a><a data-quiz-start href="/c">C</a>';
+      '<a data-sticky-start-yield href="/a">A</a><a href="/b">B</a><a data-sticky-start-yield href="/c">C</a>';
   });
 
   afterEach(() => {
@@ -38,7 +38,7 @@ describe("useStartLinksInView()", () => {
   });
 
   it("watches the marked links only", () => {
-    renderHook(() => useStartLinksInView("data-quiz-start"));
+    renderHook(() => useStartLinksInView("data-sticky-start-yield"));
 
     expect(observed.map((link) => link.getAttribute("href"))).toEqual([
       "/a",
@@ -47,7 +47,9 @@ describe("useStartLinksInView()", () => {
   });
 
   it("is true while one of them is on screen, and false when none is", () => {
-    const { result } = renderHook(() => useStartLinksInView("data-quiz-start"));
+    const { result } = renderHook(() =>
+      useStartLinksInView("data-sticky-start-yield"),
+    );
     const [first, second] = observed;
 
     expect(result.current).toBe(false);
@@ -65,7 +67,7 @@ describe("useStartLinksInView()", () => {
 
   it("stops watching when left", () => {
     const { unmount } = renderHook(() =>
-      useStartLinksInView("data-quiz-start"),
+      useStartLinksInView("data-sticky-start-yield"),
     );
 
     unmount();
@@ -77,7 +79,8 @@ describe("useStartLinksInView()", () => {
     vi.stubGlobal("IntersectionObserver", undefined);
 
     expect(
-      renderHook(() => useStartLinksInView("data-quiz-start")).result.current,
+      renderHook(() => useStartLinksInView("data-sticky-start-yield")).result
+        .current,
     ).toBe(false);
   });
 });
