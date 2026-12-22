@@ -105,7 +105,7 @@ export const FirstLine: Story = {
 // narrower than the line.
 export const LongLine: Story = {
   args: {
-    lines: ["Prostujemy osie", "Sprawdzamy czy przekraczasz próg"],
+    lines: ["Prostujemy osie", "Sprawdzamy, czy przekraczasz próg"],
   },
 };
 
