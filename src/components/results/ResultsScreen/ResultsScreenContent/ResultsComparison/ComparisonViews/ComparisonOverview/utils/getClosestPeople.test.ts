@@ -74,10 +74,8 @@ describe("getClosestPeople()", () => {
   });
 
   describe("given an orientation that answered too little of the quiz", () => {
-    it("leaves it out", () => {
-      expect(toNamed(moduleTaker, orientationComparison)).toEqual([
-        ["Ty", "socialist", 100],
-      ]);
+    it("leaves it out, and with the taker alone left there is no module", () => {
+      expect(toNamed(moduleTaker, orientationComparison)).toBeUndefined();
     });
   });
 

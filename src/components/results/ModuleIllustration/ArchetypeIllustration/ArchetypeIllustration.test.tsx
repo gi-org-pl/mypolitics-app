@@ -31,13 +31,14 @@ describe("<ArchetypeIllustration />", () => {
       allowMotion();
     });
 
-    it("shows the leader, then opens the ranking under it", () => {
+    it("shows the leader, then fades in the ranking that held its place under it", () => {
       renderWithI18n(<ArchetypeIllustration />);
 
-      expect(screen.getAllByTestId("universal-axis-track")).toHaveLength(1);
-      expect(queryRanking()).not.toBeInTheDocument();
+      expect(queryRanking()).toHaveAttribute("data-state", "closed");
+      expect(queryRanking()).toHaveClass("opacity-0");
       advance(1600);
-      expect(queryRanking()).toBeInTheDocument();
+      expect(queryRanking()).toHaveAttribute("data-state", "open");
+      expect(queryRanking()).toHaveClass("opacity-100");
     });
   });
 

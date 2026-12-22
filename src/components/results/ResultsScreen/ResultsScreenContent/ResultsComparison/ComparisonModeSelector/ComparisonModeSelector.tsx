@@ -28,6 +28,7 @@ export const ComparisonModeSelector = ({
   resultId,
   orientations,
   choices,
+  groupLabels,
   orientationLabel,
   onModeChange,
   onFriendIdChange,
@@ -64,6 +65,7 @@ export const ComparisonModeSelector = ({
           <OrientationList
             orientations={orientations}
             choices={choices}
+            groupLabels={groupLabels}
             onPick={onOrientationPick}
           />
         ) : (

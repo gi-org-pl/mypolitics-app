@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { ComparisonMode, type DifferenceFilter } from "@/types/comparison";
 import { getOfferedOrientations } from "@/utils/comparison/getOfferedOrientations";
+import { getOrientationGroupLabels } from "@/utils/comparison/orientation/getOrientationGroupLabels";
 import { toOrientationChoice } from "@/utils/comparison/orientation/toOrientationChoice";
 import { findOwnResult } from "@/utils/comparison/own-results/findOwnResult";
 import { createStoredComparison } from "@/utils/comparison/people/createStoredComparison";
@@ -76,9 +77,13 @@ export const useResultsComparison = ({
   const orientationChoices = useMemo(
     () =>
       orientations.map((orientation) =>
-        toOrientationChoice(survey, result.answers, orientation),
+        toOrientationChoice(survey, result, orientation),
       ),
-    [orientations, survey, result.answers],
+    [orientations, survey, result],
+  );
+  const orientationGroupLabels = useMemo(
+    () => getOrientationGroupLabels(survey, orientations),
+    [survey, orientations],
   );
   const context = useMemo(
     () => ({ survey, result, resolved }),
@@ -235,6 +240,7 @@ export const useResultsComparison = ({
     link,
     join,
     orientationChoices,
+    orientationGroupLabels,
     chooseMode,
     enterFriendId: enterId,
     pickOrientation,

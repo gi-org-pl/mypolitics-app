@@ -96,10 +96,11 @@ describe("getAxisLayout()", () => {
       expect(layout.start?.valuePlacement).toBe("outside");
     });
 
-    it("shows no value at zero", () => {
+    it("shows a value of zero after the cap, as 0", () => {
       const layout = getAxisLayout({ start: entryA(0) });
 
-      expect(layout.start?.valuePlacement).toBe("hidden");
+      expect(layout.start?.valuePlacement).toBe("outside");
+      expect(layout.start?.displayValue).toBe(0);
     });
   });
 
@@ -486,11 +487,8 @@ describe("getAxisLayout()", () => {
   });
 
   describe("given a one-sided bar without a comparison", () => {
-    const getExpectedPlacement = (value: number) => {
-      if (value <= 0) return "hidden";
-
-      return value >= ONE_SIDED_FIT_THRESHOLD ? "inside" : "outside";
-    };
+    const getExpectedPlacement = (value: number) =>
+      value >= ONE_SIDED_FIT_THRESHOLD ? "inside" : "outside";
     const values = Array.from({ length: 1001 }, (_, index) => index / 10);
 
     it("places every value from 0 to 100 as it did before the comparison rule, for a start entry", () => {
@@ -851,7 +849,7 @@ describe("getAxisLayout()", () => {
 
       expect(layout.start?.hasValue).toBe(true);
       expect(layout.start?.width).toBe(0);
-      expect(layout.start?.valuePlacement).toBe("hidden");
+      expect(layout.start?.valuePlacement).toBe("outside");
     });
   });
 });

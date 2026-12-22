@@ -1,6 +1,7 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { COPIED_OUTCOME_MS } from "@/constants/common";
 import { CopyOutcome } from "@/types/common";
 
 import { useCopyText } from "./useCopyText";
@@ -35,6 +36,24 @@ describe("useCopyText()", () => {
         expect(result.current.outcome).toBe(CopyOutcome.Copied),
       );
       expect(writeText).toHaveBeenCalledExactlyOnceWith("5218cde2");
+    });
+  });
+
+  describe("when a copy that worked has been told long enough", () => {
+    it("goes back to no outcome", async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      stubClipboard({ writeText: vi.fn().mockResolvedValue(undefined) });
+
+      const { result } = renderHook(() => useCopyText("5218cde2"));
+
+      await act(async () => result.current.copy());
+
+      expect(result.current.outcome).toBe(CopyOutcome.Copied);
+
+      act(() => vi.advanceTimersByTime(COPIED_OUTCOME_MS));
+
+      expect(result.current.outcome).toBeUndefined();
+      vi.useRealTimers();
     });
   });
 

@@ -182,7 +182,7 @@ describe("<SingleAxisChart />", () => {
   });
 
   describe("given a value of zero", () => {
-    it("renders the cap and an unfilled track with a quiet title", () => {
+    it("renders the cap and an unfilled track saying 0%, with a quiet title", () => {
       renderWithI18n(<SingleAxisChart orientation={radicalism} value={0} />);
 
       expect(
@@ -191,7 +191,9 @@ describe("<SingleAxisChart />", () => {
       expect(screen.getByTestId("universal-axis-fill-start")).toHaveStyle({
         width: "0%",
       });
-      expect(screen.getByTestId("universal-axis-track")).toHaveTextContent("");
+      expect(screen.getByTestId("universal-axis-track")).toHaveTextContent(
+        "0%",
+      );
       expect(getChipLook()).toBe("quiet");
     });
   });
