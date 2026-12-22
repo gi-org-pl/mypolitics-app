@@ -23,7 +23,9 @@ const parse = (text: string): unknown => {
 // draft with a new id, or, with `replace`, over the draft it names, keeping
 // that id, its status and continuing its revision; the draft returned is the
 // one stored. The document is migrated and checked
-// first; its images get new ids, owned by the stored draft only.
+// first; its images get new ids, owned by the stored draft only. The draft
+// names the file as its source, unless it was read from a quiz of the API: it
+// keeps that quiz, so it can still be published as its new version.
 export const importDraftFile = async (
   text: string,
   store: Pick<QuizDraftStore, "create" | "save" | "load" | "putAsset">,
@@ -65,7 +67,10 @@ export const importDraftFile = async (
     ...remapAssets(read.draft, assets),
     id,
     status: "draft",
-    source: { kind: "file", ref: fileName, importedAt: now().toISOString() },
+    source:
+      read.draft.source?.kind === "api"
+        ? read.draft.source
+        : { kind: "file", ref: fileName, importedAt: now().toISOString() },
   };
 
   if (replace) {

@@ -100,6 +100,27 @@ describe("importDraftFile()", () => {
     });
   });
 
+  describe("given a file of a draft read from a quiz of the API", () => {
+    it("keeps the quiz as its source, for a new version of it", async () => {
+      const source = {
+        kind: "api" as const,
+        ref: "4f1e2d3c-5b6a-4798-8a9b-0c1d2e3f4a5b",
+        importedAt: "2026-12-01T12:00:00.000Z",
+      };
+      const store = createMemoryDraftStore();
+      const result = await importDraftFile(
+        JSON.stringify({ ...createTestDraft(), source }),
+        store,
+        { fileName: "quiz.json", now: NOW },
+        () => NEW_ID,
+      );
+      const stored = await store.load(NEW_ID);
+
+      expect(result.ok && result.draft.source).toEqual(source);
+      expect(stored.ok && stored.draft.source).toEqual(source);
+    });
+  });
+
   describe("given a file and a draft to replace", () => {
     it("keeps that draft's id and continues its revision", async () => {
       const store = createMemoryDraftStore();
