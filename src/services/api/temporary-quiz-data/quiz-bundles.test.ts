@@ -17,6 +17,8 @@ import {
 import { toLibraryAssetId } from "@/utils/asset-library/toLibraryAssetId";
 import { toQuizApiTags } from "@/utils/quiz-tags/toQuizApiTags";
 
+import { TEMPORARY_DRAFT_QUIZ_TAGS } from "./mocked-quizzes";
+
 // The checks every upload bundle of the folder passes, whichever quiz it is
 // and wherever its data came from (the old site or the API), so that every
 // one can be uploaded the same way: it is what the API takes, its records
@@ -235,7 +237,13 @@ describe("the upload bundles", () => {
       ).toBeGreaterThan(0);
     });
 
-    it("carries the tags the app's catalogue gives the quiz", () => {
+    it("carries the tags the app's catalogue gives the quiz, or those of its draft", () => {
+      if (Object.hasOwn(TEMPORARY_DRAFT_QUIZ_TAGS, slug)) {
+        expect(data.tags).toEqual(TEMPORARY_DRAFT_QUIZ_TAGS[slug]);
+
+        return;
+      }
+
       const entry = QUIZ_CATALOGUE.find((quiz) => quiz.slug === slug);
 
       expect(entry).toBeDefined();

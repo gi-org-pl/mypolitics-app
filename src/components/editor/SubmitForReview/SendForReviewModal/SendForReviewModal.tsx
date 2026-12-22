@@ -31,6 +31,7 @@ export const SendForReviewModal = ({
   return (
     <DialogPortal>
       <Modal
+        closeLabel={t`Zamknij okno`}
         isOpen={isOpen}
         onClose={onCancel}
         className={INFO_DIALOG_CLASS_NAME}

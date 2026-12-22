@@ -32,6 +32,7 @@ export const EditorConflictModal = ({
   return (
     <DialogPortal>
       <Modal
+        closeLabel={t`Zamknij okno`}
         isOpen={isOpen}
         isClosable={false}
         isCloseOnOverlayClick={false}

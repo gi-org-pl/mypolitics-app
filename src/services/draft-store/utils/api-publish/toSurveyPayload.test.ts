@@ -100,7 +100,7 @@ const draft: QuizDraft = {
     },
     {
       id: O3,
-      kind: "pole",
+      kind: "value",
       position: 2,
       linkedOrientationIds: [],
       config: [
@@ -221,7 +221,7 @@ const draft: QuizDraft = {
       sides: { start: [O1], end: [O2] },
       config: [{ key: "groupLead", value: true }],
       copies: [
-        { key: "name", lang: "pl", value: "Rynek" },
+        ...copies("name", "Rynek", "Market"),
         { key: "description", lang: "pl", value: "Państwo czy rynek" },
       ],
     },
@@ -233,7 +233,7 @@ const draft: QuizDraft = {
       sides: { start: [O1], end: [O2, O3] },
       config: [],
       copies: [
-        { key: "name", lang: "pl", value: "Lewo-prawo" },
+        ...copies("name", "Lewo-prawo", "Left-right"),
         { key: "description", lang: "pl", value: "Oś pozioma" },
       ],
     },
@@ -245,7 +245,7 @@ const draft: QuizDraft = {
       sides: { start: [O2], end: [O3] },
       config: [],
       copies: [
-        { key: "name", lang: "pl", value: "Góra-dół" },
+        ...copies("name", "Góra-dół", "Up-down"),
         { key: "description", lang: "pl", value: "Oś pionowa" },
       ],
     },
@@ -299,13 +299,15 @@ const toApiReply = (
       generalName: orientation.generalName[lang],
       description: orientation.description[lang],
       explanation: orientation.explanation?.[lang],
+      longDescription: orientation.longDescription?.[lang],
+      slogan: orientation.slogan?.[lang],
       logoUrl: orientation.logoUrl,
     })),
     categories: payload.categories.map((category) => ({
       ...category,
       name: category.name[lang],
     })),
-    axis: payload.axes,
+    axis: payload.axes.map((axis) => ({ ...axis, name: axis.name[lang] })),
     questions: payload.questions.map(({ draftId, request }) => {
       const answers =
         source.questions.find((question) => question.id === draftId)?.answers ??
@@ -365,7 +367,8 @@ const sorted = <Item extends { config: ConfigPair[]; copies: Copy[] }>(
 ) => ({ ...item, config: byKey(item.config), copies: byKey(item.copies) });
 
 // The parts of a draft the API holds. The quiz's description is not read
-// back by the import, and an axis holds its default language only.
+// back by the import, and an axis holds its description in the default
+// language only.
 const heldParts = (each: QuizDraft) => ({
   languages: each.languages,
   config: byKey(each.config),
@@ -379,37 +382,15 @@ const heldParts = (each: QuizDraft) => ({
   axes: each.axes.map((axis) => ({
     ...sorted(axis),
     copies: byKey(
-      axis.copies.filter(({ lang }) => lang === each.languages.default),
+      axis.copies.filter(
+        ({ key, lang }) => key === "name" || lang === each.languages.default,
+      ),
     ),
   })),
   resultModules: each.resultModules.map((module) => ({
     ...module,
     values: byKey(module.values),
   })),
-});
-
-// The scale question as the API holds it: a stepped answer of a scale
-// question is sent with its step's wording, so the editor's label is lost.
-const SCALE_WORDINGS: [string, string][] = [
-  ["Zdecydowanie za", "Strongly agree"],
-  ["Częściowo za", "Agree"],
-  ["Częściowo przeciw", "Disagree"],
-  ["Zdecydowanie przeciw", "Strongly disagree"],
-];
-
-const withScaleWordings = (source: QuizDraft): QuizDraft => ({
-  ...source,
-  questions: source.questions.map((question, index) =>
-    index === 0
-      ? {
-          ...question,
-          answers: question.answers.map((each, position) => ({
-            ...each,
-            copies: copies("text", ...SCALE_WORDINGS[position]),
-          })),
-        }
-      : question,
-  ),
 });
 
 describe("toSurveyPayload()", () => {
@@ -420,11 +401,11 @@ describe("toSurveyPayload()", () => {
       expect(result.ok).toBe(true);
     });
 
-    it("reads back through the import as the same draft, the scale's labels as its wordings", () => {
+    it("reads back through the import as the same draft", () => {
       if (!result.ok) throw new Error("refused");
 
       expect(heldParts(readBack(result.payload, draft))).toEqual(
-        heldParts(withScaleWordings(draft)),
+        heldParts(draft),
       );
     });
 
@@ -470,9 +451,7 @@ describe("toSurveyPayload()", () => {
       expect(
         result.payload.questions.map(({ request }) => request.categoryId),
       ).toEqual([undefined, undefined]);
-      expect(JSON.parse(result.payload.axes[0].name)).not.toHaveProperty(
-        "category",
-      );
+      expect(result.payload.axes[0]).not.toHaveProperty("categoryId");
     });
   });
 

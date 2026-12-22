@@ -44,6 +44,7 @@ export const ModuleInfoDialog = ({
   return (
     <DialogPortal>
       <Modal
+        closeLabel={t`Zamknij okno`}
         isOpen={isOpen}
         onClose={onClose}
         aria-describedby={descriptionId}

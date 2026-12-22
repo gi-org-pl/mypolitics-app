@@ -45,6 +45,8 @@ describe("toAdminSpecialTags()", () => {
         ["featured", false, true],
         ["hero", false, true],
         ["listing", true, false],
+        ["edu-programme", false, true],
+        ["edu-partner", false, true],
       ]);
     });
   });

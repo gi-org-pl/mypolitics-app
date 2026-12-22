@@ -1,4 +1,5 @@
 import type { MockedQuizSource } from "@/types/quiz-mock";
+import type { QuizTag } from "@/types/quiz-tags";
 
 // TEMPORARY: the registry of the mocks of whole quizzes - the quizzes of the
 // old site that are not in the API yet, answered in the browser in the API's
@@ -69,4 +70,79 @@ export const TEMPORARY_MOCKED_QUIZZES: Record<string, MockedQuizSource> = {
     load: async () =>
       (await import("./quiz-bundle-orientacja-seksualna.json")).default,
   },
+  // The quizzes of the educational section, made in the editor or in the
+  // quiz template sheet and never on the old site (`TEMPORARY_DRAFT_QUIZZES`).
+  // Each identifier is the first 24 digits of its draft's.
+  europe: {
+    legacySurveyId: "2c09509226c447cbbbea7ae1",
+    load: async () => (await import("./quiz-bundle-europe.json")).default,
+  },
+  "local-government": {
+    legacySurveyId: "80b856dfbff4463fbe446a4f",
+    load: async () =>
+      (await import("./quiz-bundle-local-government.json")).default,
+  },
+  history: {
+    legacySurveyId: "36aaa85de49e419d82e0addd",
+    load: async () => (await import("./quiz-bundle-history.json")).default,
+  },
+  "civil-defence-in-a-crisis": {
+    legacySurveyId: "f739ac89f7124026bdbf1a5b",
+    load: async () =>
+      (await import("./quiz-bundle-civil-defence-in-a-crisis.json")).default,
+  },
+  "witkacy-uncovered": {
+    legacySurveyId: "ed4ddcf36e36480da2c2163e",
+    load: async () =>
+      (await import("./quiz-bundle-witkacy-uncovered.json")).default,
+  },
+  "small-gesture-big-change": {
+    legacySurveyId: "122193db9d694bfbbe515c76",
+    load: async () =>
+      (await import("./quiz-bundle-small-gesture-big-change.json")).default,
+  },
+  "world-leaders": {
+    legacySurveyId: "4e2da3cca2324b7c85078b88",
+    load: async () =>
+      (await import("./quiz-bundle-world-leaders.json")).default,
+  },
+  "do-you-know-poland": {
+    legacySurveyId: "7be016d3dff847da899da7c0",
+    load: async () =>
+      (await import("./quiz-bundle-do-you-know-poland.json")).default,
+  },
+  "us-states": {
+    legacySurveyId: "69c0871af4584769b410d2e9",
+    load: async () => (await import("./quiz-bundle-us-states.json")).default,
+  },
+  "youth-councillor-in-practice": {
+    legacySurveyId: "3e562f752d984326a6e36041",
+    load: async () =>
+      (await import("./quiz-bundle-youth-councillor-in-practice.json")).default,
+  },
 };
+
+// The mocked quizzes whose source is a quiz draft - `draft-<slug>.json`, the
+// file the editor exports and imports - rather than the data of the old
+// site, each with the topics its bundle carries (no catalogue entry gives
+// them: the quizzes of the educational section are not in the catalogue).
+// Their bundles are made by `toDraftQuizBundle`, the bodies the editor sends
+// when it publishes a draft.
+export const TEMPORARY_DRAFT_QUIZ_TAGS: Readonly<
+  Record<string, readonly QuizTag[]>
+> = {
+  europe: ["politics", "world"],
+  "local-government": ["politics"],
+  history: ["history"],
+  "civil-defence-in-a-crisis": ["politics"],
+  "witkacy-uncovered": ["history"],
+  "small-gesture-big-change": ["world"],
+  "world-leaders": ["world", "politics"],
+  "do-you-know-poland": ["history"],
+  "us-states": ["world"],
+  "youth-councillor-in-practice": ["politics"],
+};
+
+export const TEMPORARY_DRAFT_QUIZZES: readonly string[] = Object.keys(
+  TEMPORARY_DRAFT_QUIZ_TAGS,
+);

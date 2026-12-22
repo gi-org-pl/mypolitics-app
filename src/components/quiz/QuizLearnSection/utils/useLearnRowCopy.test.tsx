@@ -36,4 +36,17 @@ describe("useLearnRowCopy()", () => {
       );
     });
   });
+
+  describe("given the identity row of an archetype that is not identities", () => {
+    it("speaks of a result and counts the results", () => {
+      const copy = renderHook(() => useLearnRowCopy("identity", 4, false), {
+        wrapper,
+      }).result.current;
+
+      expect(copy).toEqual({
+        title: "Poznasz wynik, który najlepiej Cię opisuje.",
+        text: "Jeden z 4 wyników, z opisem i dopasowaniem w procentach.",
+      });
+    });
+  });
 });

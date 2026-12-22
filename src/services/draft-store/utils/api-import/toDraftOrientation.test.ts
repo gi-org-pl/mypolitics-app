@@ -60,15 +60,35 @@ describe("toDraftOrientation()", () => {
   });
 
   describe("given the API's types", () => {
-    it("maps party, ideology, identity and compass, and anything else to other", () => {
+    it("maps every type to its kind of the editor, and a friend to other", () => {
       const kind = (type: QuizOrientation["type"]) =>
         toDraftOrientation({ pl: { id: ID, type } }, "pl", 0).kind;
 
       expect(
-        ["party", "ideology", "identity", "compass", "person", "other"].map(
-          (type) => kind(type as QuizOrientation["type"]),
-        ),
-      ).toEqual(["organisation", "idea", "identity", "pole", "other", "other"]);
+        [
+          "party",
+          "ideology",
+          "identity",
+          "compass",
+          "character",
+          "value",
+          "style",
+          "place",
+          "person",
+          "other",
+        ].map((type) => kind(type as QuizOrientation["type"])),
+      ).toEqual([
+        "organisation",
+        "idea",
+        "identity",
+        "pole",
+        "character",
+        "value",
+        "style",
+        "place",
+        "other",
+        "other",
+      ]);
     });
   });
 

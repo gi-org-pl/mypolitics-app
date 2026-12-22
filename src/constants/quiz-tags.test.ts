@@ -35,6 +35,18 @@ describe("QUIZ_SPECIAL_TAGS", () => {
     });
   });
 
+  describe("given the dictionary of special tags", () => {
+    it("has the places of the app and the two groups of the educational section", () => {
+      expect(Object.keys(QUIZ_SPECIAL_TAGS)).toEqual([
+        "featured",
+        "hero",
+        "listing",
+        "edu-programme",
+        "edu-partner",
+      ]);
+    });
+  });
+
   describe("given the options of the special tags", () => {
     it("offers each once, apart from the topics", () => {
       expect(QUIZ_SPECIAL_TAG_OPTIONS.map(({ value }) => value)).toEqual(

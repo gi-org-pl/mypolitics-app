@@ -19,6 +19,7 @@ API (`api.mypolitics.pl`). It is not part of the app's code: once the API serves
 | `quiz-descriptions.ts`       | `TEMPORARY_QUIZ_DESCRIPTIONS`: the descriptions the old quizzes lack or get rewritten (#775) - the quiz's own and its orientations', by slug, orientation type and Polish name. The generator writes them in Polish; the app ignores a description that only repeats the name                                                                                                                                                                                                     |
 | `quiz-bundle-<slug>.json`    | The upload bundle of a quiz: `{ project, survey, axes, resultSections, tags }`, the create bodies (`quizBundleSchema`). The mock serves those of the quizzes that are not in the API, and every one is what gets uploaded. Generated - do not edit by hand                                                                                                                                                                                                                        |
 | `legacy-<slug>.json`         | The old site's data a bundle is made from: `{ quiz, effects }`, the quiz-conversion-bot export and the effects read from the old GraphQL API. An orientation drawn by an icon of the app's set (`ORIENTATION_ICONS`, #775) has the icon's id as its `logoUrl`, in place of the old site's picture - the field the editor saves an icon in; the app draws it on the orientation's colour                                                                                           |
+| `draft-<slug>.json`          | The source of a quiz made as a quiz draft, not on the old site (`TEMPORARY_DRAFT_QUIZ_TAGS` in `mocked-quizzes.ts`, the quizzes of the educational section): the file the editor exports a draft to and imports one from. A partner's quiz is its author's export as sent; a quiz of the programme was converted once from the quiz template sheet it was written in. Its bundle is what the editor would send to publish it (`toDraftQuizBundle`)                                |
 | `api-<slug>.json`            | The export of a quiz the app takes from the API (`QUIZ_PROJECT_IDS`): its project, its latest survey in every language the project supports and the survey's result sections, as the API sends them (`scripts/quiz-bundles/export-api-quizzes.mjs`, GET requests only)                                                                                                                                                                                                            |
 | `api-quiz-overrides.ts`      | `TEMPORARY_API_QUIZ_OVERRIDES`: what the bundle of a quiz of the API changes over the API's data, by slug - for now the new names of the identity quiz's compass axes                                                                                                                                                                                                                                                                                                             |
 | `*.test.ts`, `*.fixtures.ts` | The tests of the data: the lists against the API's rules and the results they resolve to, every mocked quiz served end to end, the registry against `MOCKED_QUIZ_PROJECT_IDS`, and `imports.test.ts`                                                                                                                                                                                                                                                                              |
@@ -31,6 +32,10 @@ API (`api.mypolitics.pl`). It is not part of the app's code: once the API serves
 | `2137values`, `600-pytan`, `polskie-lata-90`, `kraje-starozytne`                  | no                           | the same                                                                               |
 | `preferencje-muzyczne`, `test-meskosci`, `filozoficzny`                           | no                           | the same                                                                               |
 | `orientacja-seksualna` (Orientacja seksualna)                                     | no                           | the same                                                                               |
+| `europe`, `local-government`, `history` (the programme's quizzes of /edu)         | no                           | its draft and its bundle (made from the draft), no list: the draft holds its modules   |
+| `civil-defence-in-a-crisis`, `witkacy-uncovered`, `small-gesture-big-change`      | no                           | the same (a partner's quizzes of /edu)                                                 |
+| `world-leaders`, `do-you-know-poland`, `us-states`                                | no                           | the same (a partner's quizzes of /edu)                                                 |
+| `youth-councillor-in-practice`                                                    | no                           | the same (a partner's quiz of /edu)                                                    |
 
 `legacy-600-pytan.json` and `quiz-bundle-600-pytan.json` (625 questions, 209 orientations) are larger than the 1 MiB
 Biome formats, so `yarn lint:fix` leaves them as the generator writes them (`JSON.stringify` with two spaces); the test
@@ -71,6 +76,24 @@ node scripts/quiz-bundles/check-bundle-images.mjs
 To add a mocked quiz: its `legacy-<slug>.json`, its `result-modules-<slug>.ts` (registered in
 `TEMPORARY_RESULT_MODULE_LISTS`), its entry in `TEMPORARY_MOCKED_QUIZZES` and in `MOCKED_QUIZ_PROJECT_IDS`, its name
 in `QUIZ_COMPARE_LABELS` (when its list has a header), an empty `quiz-bundle-<slug>.json`, then the commands above.
+
+### A quiz made as a draft
+
+The quizzes of the educational section were made in the editor or in the quiz template sheet, not on the old site. Each
+is kept as its draft file, and its bundle is made from it:
+
+```sh
+UPDATE_QUIZ_BUNDLES=true yarn vitest run src/services/api/utils/quiz-bundle/toDraftQuizBundle.test.ts
+yarn lint:fix
+```
+
+`toDraftQuizBundle` sends the draft through the editor's own publication (`toSurveyPayload`), so the quiz reads back as
+its author made it, and gives each question an identifier made from the draft's that the mock can make answer
+identifiers from. The topics the bundle carries are in `TEMPORARY_DRAFT_QUIZ_TAGS`; the identifier the mock makes the
+survey and project identifiers from (`legacySurveyId`) is the first 24 digits of the draft's. To add one: its
+`draft-<slug>.json`, its entries in `TEMPORARY_MOCKED_QUIZZES`, `TEMPORARY_DRAFT_QUIZ_TAGS` and
+`MOCKED_QUIZ_PROJECT_IDS`, an empty `quiz-bundle-<slug>.json`, then the commands above. Once the API takes drafts, a
+draft file is imported in the editor and sent for review like any other.
 
 ### A quiz of the API
 

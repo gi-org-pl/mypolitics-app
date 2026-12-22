@@ -17,10 +17,11 @@ describe("toAppAxis()", () => {
 
       expect([
         axis.type,
+        axis.categoryId,
         axis.categoryName,
         axis.isMain,
         axis.negativeOrientationIds.length,
-      ]).toEqual(["compass_y_axis", "Transport", false, 1]);
+      ]).toEqual(["compass_y_axis", axes[0].categoryId, "Transport", false, 1]);
     });
   });
 
@@ -39,11 +40,12 @@ describe("toAppAxis()", () => {
         "pl",
       );
 
-      expect([axis.type, axis.categoryName, axis.isMain]).toEqual([
-        "spiral",
-        undefined,
-        true,
-      ]);
+      expect([
+        axis.type,
+        axis.categoryId,
+        axis.categoryName,
+        axis.isMain,
+      ]).toEqual(["spiral", undefined, undefined, true]);
     });
   });
 });

@@ -11,7 +11,7 @@ import { getLearnPeople } from "../../utils/getLearnPeople";
 import type { QuizLearnRowIllustrationProps } from "./QuizLearnRowIllustration.types";
 
 // What a row shows: the animated illustration of its kind, drawn with the
-// quiz's own colours, compass and identities - or, for a ranking, the real
+// quiz's own colours, compass and archetype result - or, for a ranking, the real
 // module of the first example at its natural size, inert. The numbers and
 // the friend in the illustrations are example values.
 export const QuizLearnRowIllustration = ({
@@ -35,9 +35,15 @@ export const QuizLearnRowIllustration = ({
   }
 
   if (kind === "identity") {
+    // The archetype's own result, not the leader of the header: in a quiz
+    // whose header ranks candidates the leader is a candidate.
+    const archetype = modules.find((module) => module.type === "archetype");
+
     return (
       <QuizLearnIdentity
-        orientation={example.leader ?? people[0]}
+        orientation={
+          archetype?.entries[0]?.orientation ?? example.leader ?? people[0]
+        }
         palette={getQuizPalette(
           survey.id,
           survey.orientations.map(({ color }) => color),

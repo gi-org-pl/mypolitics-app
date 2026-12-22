@@ -19,6 +19,9 @@ msgstr "What moves you up"
 msgid "w dół"
 msgstr "down"
 
+msgid "Zamknij okno"
+msgstr "Close dialog"
+
 msgid "Pytanie {first} przesunęło Cię {moves}."
 msgstr "Question {first} moved you {moves}."
 

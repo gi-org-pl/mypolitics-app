@@ -16,9 +16,49 @@ const NARROW_WINDOW = { width: 360, height: 740 };
 const getTitle = (page: Page, name: string) =>
   page.getByRole("heading", { level: 1, name });
 
-// The educational quizzes are not published yet, so no scenario opens one
-// from its card; the scenario is added with the first published quiz.
+// The quizzes of the section are mocked until the API has them; the build
+// the tests run against has the mocks (`playwright.config.ts`), so their
+// cards are shown and lead to their pages.
+const PROGRAMME_QUIZ = "myPolitics Europa 3.0 – Jakiej Europy chcesz?";
+const PARTNER_QUIZ = "Witkacy bez tajemnic";
+
 test.describe("Feature: The educational section", () => {
+  test("Scenario: A teacher opens a quiz of the section from its card", async ({
+    page,
+  }) => {
+    const main = page.getByRole("main");
+
+    await test.step("Given a user is on the section's landing", async () => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await openPage(page, EDU_PATH);
+    });
+
+    await test.step("Then they see the programme's quizzes and the partners' quizzes", async () => {
+      await expect(
+        main.getByRole("region", { name: "Quizy edukacyjne", exact: true }),
+      ).toBeVisible();
+      await expect(
+        main
+          .getByRole("region", { name: "Quizy partnerów", exact: true })
+          .getByRole("link", { name: PARTNER_QUIZ, exact: true }),
+      ).toBeVisible();
+    });
+
+    await test.step(`When they open "${PROGRAMME_QUIZ}"`, async () => {
+      await main
+        .getByRole("region", { name: "Quizy edukacyjne", exact: true })
+        .getByRole("link", { name: PROGRAMME_QUIZ, exact: true })
+        .click();
+    });
+
+    await test.step("Then they are on the page of that quiz", async () => {
+      await expect(page).toHaveURL("/quizzes/europe");
+      await expect(
+        page.getByRole("main").getByRole("heading", { level: 1 }),
+      ).toBeVisible();
+    });
+  });
+
   test("Scenario: A teacher finds the section from the footer and reaches the guide", async ({
     page,
   }) => {

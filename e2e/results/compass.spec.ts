@@ -89,7 +89,9 @@ test.describe("Feature: How you got your result", () => {
       await expect(dialog.getByRole("listitem")).toHaveCount(6);
 
       // When they close it
-      await dialog.getByRole("button", { name: "Zamknij" }).click();
+      await dialog
+        .getByRole("button", { name: "Zamknij", exact: true })
+        .click();
 
       // Then the dialog is gone and the focus is back on the action
       await expect(dialog).toBeHidden();

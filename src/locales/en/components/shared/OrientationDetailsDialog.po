@@ -10,8 +10,14 @@ msgstr ""
 msgid "Pokaż krótki opis"
 msgstr "Show the short description"
 
+msgid "Zamknij okno"
+msgstr "Close dialog"
+
 msgid "Porównaj"
 msgstr "Compare"
 
 msgid "Pokaż pełny opis"
 msgstr "Show the full description"
+
+#~ msgid "Zamknij"
+#~ msgstr "Close"

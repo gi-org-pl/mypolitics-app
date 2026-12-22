@@ -40,6 +40,7 @@ export const ContributionsDialog = ({
   return (
     <DialogPortal>
       <Modal
+        closeLabel={t`Zamknij okno`}
         isOpen={isOpen}
         onClose={onClose}
         className={INFO_DIALOG_CLASS_NAME}

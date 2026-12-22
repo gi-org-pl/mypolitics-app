@@ -1,3 +1,4 @@
+import { getArchetypeOrientations } from "../utils/getArchetypeOrientations";
 import { useLearnRowCopy } from "../utils/useLearnRowCopy";
 import type { QuizLearnRowProps } from "./QuizLearnRow.types";
 import { QuizLearnRowIllustration } from "./QuizLearnRowIllustration/QuizLearnRowIllustration";
@@ -11,11 +12,14 @@ export const QuizLearnRow = ({
   survey,
   example,
 }: QuizLearnRowProps) => {
-  // The identities a taker can get: the ones the gallery shows.
-  const identityCount = survey.orientations.filter(
-    ({ type, isHidden }) => type === "identity" && !isHidden,
-  ).length;
-  const { title, text } = useLearnRowCopy(kind, identityCount);
+  // The results a taker can get from the archetype, and whether they are
+  // identities.
+  const archetype = getArchetypeOrientations(survey);
+  const { title, text } = useLearnRowCopy(
+    kind,
+    archetype.length,
+    archetype.every(({ type }) => type === "identity"),
+  );
 
   return (
     <div

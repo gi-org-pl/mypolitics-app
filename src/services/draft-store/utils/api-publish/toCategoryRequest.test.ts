@@ -24,15 +24,12 @@ describe("toCategoryRequest()", () => {
   describe("given a hidden category with an importance", () => {
     const request = toCategoryRequest(category, languages);
 
-    it("packs the hidden mark with the name in every language", () => {
+    it("sends the name in every language and the hidden mark", () => {
       expect(request).toEqual({
         id: category.id,
-        name: {
-          pl: JSON.stringify({ name: "Gospodarka", isHidden: true }),
-          en: JSON.stringify({ name: "Economy", isHidden: true }),
-          ua: JSON.stringify({ name: "Gospodarka", isHidden: true }),
-        },
+        name: { pl: "Gospodarka", en: "Economy", ua: "Gospodarka" },
         weight: 2,
+        isHidden: true,
       });
     });
 
@@ -43,6 +40,7 @@ describe("toCategoryRequest()", () => {
             id: request.id,
             name: request.name.en,
             weight: request.weight,
+            isHidden: request.isHidden,
           }),
         ),
       ).toEqual({
@@ -59,9 +57,29 @@ describe("toCategoryRequest()", () => {
       expect(
         toCategoryRequest({ ...category, config: [] }, languages),
       ).toMatchObject({
-        name: { pl: JSON.stringify({ name: "Gospodarka" }) },
+        name: { pl: "Gospodarka" },
         weight: 1,
+        isHidden: false,
       });
+    });
+  });
+
+  describe("given a category not named yet", () => {
+    it("sends the empty text the app reads as none", () => {
+      const request = toCategoryRequest(
+        { ...category, copies: [{ key: "name", lang: "pl", value: "" }] },
+        languages,
+      );
+
+      expect(request.name).toEqual({ pl: "{}", en: "{}", ua: "{}" });
+      expect(
+        toSurveyCategory(
+          categoryResponseSchema.parse({
+            id: request.id,
+            name: request.name.pl,
+          }),
+        ).name,
+      ).toBeUndefined();
     });
   });
 

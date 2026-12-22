@@ -6,5 +6,6 @@ export const LEGAL_LINKS: LinkItem[] = [
   { label: msg`Edukacja`, href: PATHS.edu },
   { label: msg`Regulamin`, href: PATHS.terms },
   { label: msg`Prywatność`, href: PATHS.privacy },
-  { label: msg`O nas`, href: PATHS.about },
+  // The app has no page about itself: the team behind it is the foundation.
+  { label: msg`O nas`, href: PATHS.generacjaInnowacja },
 ];

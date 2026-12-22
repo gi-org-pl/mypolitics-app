@@ -317,7 +317,7 @@ describe("<SurveyControls />", () => {
       renderControls({ onReset });
 
       await user.click(getResetButton());
-      await user.click(screen.getByRole("button", { name: "Close modal" }));
+      await user.click(screen.getByRole("button", { name: "Zamknij okno" }));
 
       expect(onReset).not.toHaveBeenCalled();
     });
@@ -327,7 +327,7 @@ describe("<SurveyControls />", () => {
       renderControls();
 
       await user.click(getResetButton());
-      await user.click(screen.getByRole("button", { name: "Close modal" }));
+      await user.click(screen.getByRole("button", { name: "Zamknij okno" }));
       finishClosing();
 
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

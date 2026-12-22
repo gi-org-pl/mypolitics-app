@@ -3,10 +3,12 @@ import { useLingui } from "@lingui/react/macro";
 import type { QuizLearnRowKind } from "../QuizLearnSection.types";
 
 // The sentence of a row and its line of explanation. The identity's line
-// counts the quiz's identities.
+// counts the results of the quiz's archetype; when those are not identities
+// (states, styles, parties) the row speaks of a result instead.
 export const useLearnRowCopy = (
   kind: QuizLearnRowKind,
-  identityCount: number,
+  archetypeCount: number,
+  areIdentities = true,
 ): { title: string; text: string } => {
   const { t } = useLingui();
 
@@ -17,10 +19,15 @@ export const useLearnRowCopy = (
         text: t`Dwie osie - gospodarka i światopogląd - i Twoje miejsce między nimi.`,
       };
     case "identity":
-      return {
-        title: t`Poznasz tożsamość, która najlepiej Cię opisuje.`,
-        text: t`Jedna z ${identityCount} tożsamości, z opisem i dopasowaniem w procentach.`,
-      };
+      return areIdentities
+        ? {
+            title: t`Poznasz tożsamość, która najlepiej Cię opisuje.`,
+            text: t`Jedna z ${archetypeCount} tożsamości, z opisem i dopasowaniem w procentach.`,
+          }
+        : {
+            title: t`Poznasz wynik, który najlepiej Cię opisuje.`,
+            text: t`Jeden z ${archetypeCount} wyników, z opisem i dopasowaniem w procentach.`,
+          };
     case "ranking":
       return {
         title: t`Zobaczysz, co jest Ci najbliższe, i jak daleko do reszty.`,

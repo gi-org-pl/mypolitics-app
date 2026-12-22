@@ -200,6 +200,19 @@ describe("<SurveyPage />", () => {
       ).not.toBeInTheDocument();
     });
 
+    it("names the document after the quiz", async () => {
+      getLatestSurveyMock.mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: createMigratedSurvey(),
+      });
+
+      renderPage("/surveys/mypolitics");
+
+      await waitFor(() =>
+        expect(document.title).toBe("Quiz testowy | myPolitics"),
+      );
+    });
+
     it("shows the debug panel after the screen when the address asks for the debug mode", async () => {
       getLatestSurveyMock.mockResolvedValue({
         status: SurveyLoadStatus.Ready,

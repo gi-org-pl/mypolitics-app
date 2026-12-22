@@ -1,4 +1,5 @@
 import { Modal } from "@gi-org-pl/athena";
+import { useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 
 import { DialogPortal } from "@/components/shared/DialogPortal/DialogPortal";
@@ -24,11 +25,13 @@ export const OrientationDetailsDialog = ({
   onClose,
   onCompare,
 }: OrientationDetailsDialogProps) => {
+  const { t } = useLingui();
   const descriptionId = useId();
 
   return (
     <DialogPortal>
       <Modal
+        closeLabel={t`Zamknij okno`}
         isOpen={isOpen}
         onClose={onClose}
         aria-describedby={details.shortText ? descriptionId : undefined}

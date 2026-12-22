@@ -10,6 +10,7 @@ const category = (id: string, weight = 1): ApiCategoryRequest => ({
   id,
   name: { pl: `Kategoria ${id}` },
   weight,
+  isHidden: false,
 });
 
 const setup = () => {
@@ -61,11 +62,16 @@ describe("writeCategories()", () => {
       expect(requests).toEqual([
         {
           route: "PUT /v1/survey/s1/categories/api-c1",
-          body: { name: { pl: "Kategoria c1" }, weight: 3 },
+          body: { name: { pl: "Kategoria c1" }, weight: 3, isHidden: false },
         },
         {
           route: "POST /v1/survey/s1/categories",
-          body: { id: "new-1", name: { pl: "Kategoria c2" }, weight: 1 },
+          body: {
+            id: "new-1",
+            name: { pl: "Kategoria c2" },
+            weight: 1,
+            isHidden: false,
+          },
         },
       ]);
       expect(ids).toEqual({ c1: "api-c1", c2: "new-1" });

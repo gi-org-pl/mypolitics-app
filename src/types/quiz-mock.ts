@@ -1,4 +1,8 @@
 import type { AvatarValue } from "@/types/avatar";
+import type {
+  ApiOrientationType,
+  ApiPossibleAnswerType,
+} from "@/types/survey-publish";
 
 // The mocks of whole quizzes: quizzes of the old site that are not in the API
 // yet, served in the browser in the API's own shapes when the build has
@@ -7,10 +11,7 @@ import type { AvatarValue } from "@/types/avatar";
 // A value a quiz of the old site gives some of its orientations in its
 // bundle, by orientation type, then by the orientation's Polish name.
 export type QuizBundleByOrientation<Value> = Partial<
-  Record<
-    "IDEOLOGY" | "PARTY" | "IDENTITY" | "COMPASS",
-    Readonly<Record<string, Value>>
-  >
+  Record<ApiOrientationType, Readonly<Record<string, Value>>>
 >;
 
 // The avatars in place of the images.
@@ -64,13 +65,18 @@ export interface MockedQuizSource {
 
 export interface MockOrientationReply {
   id: string;
-  type: "IDEOLOGY" | "PARTY" | "IDENTITY" | "COMPASS";
+  type: ApiOrientationType;
   generalName: string | null;
   description: string | null;
   color: string | null;
   logoUrl: string | null;
   avatar: string | null;
   explanation: string | null;
+  longDescription: string | null;
+  slogan: string | null;
+  website: string | null;
+  isHidden: boolean;
+  isOfficial: boolean;
   linkedOrientations: string[];
   surveyId: string;
 }
@@ -79,6 +85,7 @@ export interface MockCategoryReply {
   id: string;
   name: string | null;
   weight: number;
+  isHidden: boolean;
 }
 
 export interface MockAxisReply {
@@ -88,11 +95,14 @@ export interface MockAxisReply {
   description: string | null;
   positiveOrientations: string[];
   negativeOrientations: string[];
+  categoryId: string | null;
+  isMain: boolean;
 }
 
 export interface MockAnswerReply {
   id: string;
   text: string;
+  type: ApiPossibleAnswerType;
   weight: number;
   questionId: string;
   orientationIds: string[];

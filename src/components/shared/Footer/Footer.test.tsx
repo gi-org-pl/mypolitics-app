@@ -61,7 +61,7 @@ describe("<Footer />", () => {
       ).toHaveAttribute("href", PATHS.privacy);
       expect(navigation.getByRole("link", { name: "O nas" })).toHaveAttribute(
         "href",
-        PATHS.about,
+        PATHS.generacjaInnowacja,
       );
     });
   });

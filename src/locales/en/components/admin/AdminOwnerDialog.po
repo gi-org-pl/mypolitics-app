@@ -10,6 +10,9 @@ msgstr ""
 msgid "Niepotwierdzony e-mail"
 msgstr "Unconfirmed e-mail"
 
+msgid "Zamknij okno"
+msgstr "Close dialog"
+
 msgid "Szukamy…"
 msgstr "Searching…"
 
@@ -45,3 +48,6 @@ msgstr "Set"
 
 msgid "Bez autora"
 msgstr "No author"
+
+#~ msgid "Zamknij"
+#~ msgstr "Close"

@@ -14,7 +14,7 @@ const PAYLOAD: SurveyPayload = {
     supportedLanguages: ["pl"],
     defaultLanguage: "pl",
   },
-  categories: [{ id: "c1", name: { pl: "K" }, weight: 1 }],
+  categories: [{ id: "c1", name: { pl: "K" }, weight: 1, isHidden: false }],
   orientations: [
     {
       id: "o1",
@@ -22,6 +22,8 @@ const PAYLOAD: SurveyPayload = {
       generalName: { pl: "O" },
       description: { pl: "" },
       color: "#112233",
+      isHidden: false,
+      isOfficial: false,
       linkedOrientations: [],
     },
   ],

@@ -31,9 +31,10 @@ const PAYLOAD: SurveyPayload = {
   axes: [
     {
       id: "a1",
-      name: "Oś",
+      name: { pl: "Oś" },
       description: "",
       type: "axis",
+      isMain: false,
       positiveOrientations: [],
       negativeOrientations: [],
     },
@@ -137,7 +138,7 @@ describe("updateSurveyCopy()", () => {
         ],
         axes: [
           ...PAYLOAD.axes,
-          { ...PAYLOAD.axes[0], id: "a2", name: "Druga oś" },
+          { ...PAYLOAD.axes[0], id: "a2", name: { pl: "Druga oś" } },
         ],
         sections: [
           ...PAYLOAD.sections,
@@ -197,8 +198,8 @@ describe("updateSurveyCopy()", () => {
     const sent: SurveyPayload = {
       ...PAYLOAD,
       categories: [
-        { id: "c1", name: { pl: "Gospodarka" }, weight: 1 },
-        { id: "c2", name: { pl: "Kultura" }, weight: 1 },
+        { id: "c1", name: { pl: "Gospodarka" }, weight: 1, isHidden: false },
+        { id: "c2", name: { pl: "Kultura" }, weight: 1, isHidden: false },
       ],
       orientations: [
         {
@@ -207,6 +208,8 @@ describe("updateSurveyCopy()", () => {
           generalName: { pl: "Jeden" },
           description: { pl: "" },
           color: "#112233",
+          isHidden: false,
+          isOfficial: false,
           linkedOrientations: [],
         },
         {
@@ -215,6 +218,8 @@ describe("updateSurveyCopy()", () => {
           generalName: { pl: "Dwa" },
           description: { pl: "" },
           color: "#445566",
+          isHidden: false,
+          isOfficial: false,
           linkedOrientations: [],
         },
       ],
@@ -226,7 +231,12 @@ describe("updateSurveyCopy()", () => {
             text: { pl: "Pytanie" },
             answerType: "ONE_OF_MANY",
             possibleAnswers: [
-              { text: { pl: "Tak" }, weight: 1, orientationIds: ["o2"] },
+              {
+                text: { pl: "Tak" },
+                type: "CUSTOM",
+                weight: 1,
+                orientationIds: ["o2"],
+              },
             ],
           },
         },
@@ -235,8 +245,13 @@ describe("updateSurveyCopy()", () => {
     const next: SurveyPayload = {
       ...sent,
       categories: [
-        { id: "c1", name: { pl: "Gospodarka i praca" }, weight: 1 },
-        { id: "c3", name: { pl: "Ekologia" }, weight: 1 },
+        {
+          id: "c1",
+          name: { pl: "Gospodarka i praca" },
+          weight: 1,
+          isHidden: false,
+        },
+        { id: "c3", name: { pl: "Ekologia" }, weight: 1, isHidden: false },
       ],
       orientations: [
         { ...sent.orientations[0], color: "#000000" },
@@ -250,7 +265,12 @@ describe("updateSurveyCopy()", () => {
             text: { pl: "Pytanie" },
             answerType: "ONE_OF_MANY",
             possibleAnswers: [
-              { text: { pl: "Tak" }, weight: 1, orientationIds: ["o3"] },
+              {
+                text: { pl: "Tak" },
+                type: "CUSTOM",
+                weight: 1,
+                orientationIds: ["o3"],
+              },
             ],
           },
         },

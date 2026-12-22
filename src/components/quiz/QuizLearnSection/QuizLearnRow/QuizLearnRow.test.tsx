@@ -5,6 +5,7 @@ import { getQuizExamples } from "@/utils/quiz-example/getQuizExamples";
 import { identityResultQuiz } from "@/utils/result-modules/identityQuizResult.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
+import { getArchetypeOrientations } from "../utils/getArchetypeOrientations";
 import { QuizLearnRow } from "./QuizLearnRow";
 
 const [example] = getQuizExamples(identityResultQuiz, "mypolitics");
@@ -22,10 +23,8 @@ describe("<QuizLearnRow />", () => {
   });
 
   describe("given the identity row", () => {
-    it("shows its illustration, its sentence and a line counting the identities", () => {
-      const count = identityResultQuiz.orientations.filter(
-        ({ type, isHidden }) => type === "identity" && !isHidden,
-      ).length;
+    it("shows its illustration, its sentence and a line counting the identities of the archetype", () => {
+      const count = getArchetypeOrientations(identityResultQuiz).length;
 
       renderWithI18n(
         <QuizLearnRow

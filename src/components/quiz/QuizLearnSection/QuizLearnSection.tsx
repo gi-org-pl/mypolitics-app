@@ -18,7 +18,7 @@ export const QuizLearnSection = ({
       className={`${QUIZ_LANDING_CONTAINER_CLASS_NAME} flex flex-col gap-12 md:gap-16`}
     >
       <h2 className="text-center font-(family-name:--font-family-poppins) text-[28px] leading-9 font-bold text-gi-primary md:text-[40px] md:leading-12">
-        <Trans>Co się o sobie dowiesz</Trans>
+        <Trans>Czego się o sobie dowiesz</Trans>
       </h2>
       {getLearnRowKinds(survey).map((kind, index) => (
         <QuizLearnRow

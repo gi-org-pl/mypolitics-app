@@ -17,6 +17,7 @@ const question = (
     answerType: "ONE_OF_MANY",
     possibleAnswers: answers.map((answer) => ({
       text: { pl: answer, en: answer },
+      type: "CUSTOM",
       weight: 1,
       orientationIds: ["o1", "o2"],
     })),
@@ -33,7 +34,7 @@ const payload = (overrides: Partial<SurveyPayload> = {}): SurveyPayload => ({
     supportedLanguages: ["pl", "en"],
     defaultLanguage: "pl",
   },
-  categories: [{ id: "c1", name: { pl: "{}" }, weight: 1 }],
+  categories: [{ id: "c1", name: { pl: "{}" }, weight: 1, isHidden: false }],
   orientations: [
     {
       id: "o1",
@@ -41,6 +42,8 @@ const payload = (overrides: Partial<SurveyPayload> = {}): SurveyPayload => ({
       generalName: { pl: "{}" },
       description: { pl: "{}" },
       color: "#000000",
+      isHidden: false,
+      isOfficial: false,
       linkedOrientations: [],
     },
   ],
@@ -115,6 +118,7 @@ describe("toSavablePayload()", () => {
             possibleAnswers: [
               {
                 text: { pl: "Tak", en: "Tak" },
+                type: "CUSTOM",
                 weight: 1,
                 orientationIds: ["o1"],
               },

@@ -11,7 +11,10 @@ import type { AvatarValue } from "@/types/avatar";
 import { readAvatarString } from "@/utils/avatar/string/readAvatarString";
 import { DEFAULT_ORIENTATION_ICON } from "@/utils/orientation-icon/getNameIcon";
 
-import { TEMPORARY_MOCKED_QUIZZES } from "./mocked-quizzes";
+import {
+  TEMPORARY_DRAFT_QUIZZES,
+  TEMPORARY_MOCKED_QUIZZES,
+} from "./mocked-quizzes";
 import { TEMPORARY_ORIENTATION_AVATARS } from "./orientation-avatars";
 
 // The avatars the old quizzes got in place of their generic icons (#542), as
@@ -78,53 +81,56 @@ describe("TEMPORARY_ORIENTATION_AVATARS", () => {
     expect(TEMPORARY_ORIENTATION_AVATARS).not.toHaveProperty("prezydencki2025");
   });
 
-  describe.each(Object.keys(TEMPORARY_MOCKED_QUIZZES))(
-    "given the bundle of the mocked quiz %s",
-    (slug) => {
-      const { orientations } = readBundle(slug).survey;
-      const avatars = TEMPORARY_ORIENTATION_AVATARS[slug] ?? {};
+  // A quiz made as a draft carries the avatars its author drew
+  // (`toDraftQuizBundle.test.ts`), none of this table's.
+  describe.each(
+    Object.keys(TEMPORARY_MOCKED_QUIZZES).filter(
+      (slug) => !TEMPORARY_DRAFT_QUIZZES.includes(slug),
+    ),
+  )("given the bundle of the mocked quiz %s", (slug) => {
+    const { orientations } = readBundle(slug).survey;
+    const avatars = TEMPORARY_ORIENTATION_AVATARS[slug] ?? {};
 
-      it("holds a string that reads back as its avatar for every orientation given one, and none for the rest", () => {
-        for (const { type, generalName, avatar } of orientations) {
+    it("holds a string that reads back as its avatar for every orientation given one, and none for the rest", () => {
+      for (const { type, generalName, avatar } of orientations) {
+        const given = avatars[type]?.[generalName.pl ?? ""];
+
+        if (!given) {
+          expect(avatar).toBeUndefined();
+          continue;
+        }
+        const read = readAvatarString(avatar ?? "", DEFAULT_ORIENTATION_ICON);
+
+        expect(avatar?.length).toBeLessThanOrEqual(AVATAR_STRING_MAX_LENGTH);
+        expect(read && toLook(read)).toEqual(toLook(given));
+      }
+    });
+
+    it("has the avatars of its summary", () => {
+      const counts: Record<string, number> = { kept: 0 };
+
+      for (const { type, generalName } of orientations) {
+        const given = avatars[type]?.[generalName.pl ?? ""];
+        const kind = given ? kindOf(given) : "kept";
+
+        counts[kind] = (counts[kind] ?? 0) + 1;
+      }
+
+      expect(counts).toEqual(SUMMARY[slug]);
+    });
+
+    it("draws people only for the types of man of the masculinity quiz, and no emoji", () => {
+      const kinds = new Set(
+        orientations.flatMap(({ type, generalName }) => {
           const given = avatars[type]?.[generalName.pl ?? ""];
 
-          if (!given) {
-            expect(avatar).toBeUndefined();
-            continue;
-          }
-          const read = readAvatarString(avatar ?? "", DEFAULT_ORIENTATION_ICON);
+          return given ? [`${type} ${kindOf(given)}`] : [];
+        }),
+      );
 
-          expect(avatar?.length).toBeLessThanOrEqual(AVATAR_STRING_MAX_LENGTH);
-          expect(read && toLook(read)).toEqual(toLook(given));
-        }
-      });
-
-      it("has the avatars of its summary", () => {
-        const counts: Record<string, number> = { kept: 0 };
-
-        for (const { type, generalName } of orientations) {
-          const given = avatars[type]?.[generalName.pl ?? ""];
-          const kind = given ? kindOf(given) : "kept";
-
-          counts[kind] = (counts[kind] ?? 0) + 1;
-        }
-
-        expect(counts).toEqual(SUMMARY[slug]);
-      });
-
-      it("draws people only for the types of man of the masculinity quiz, and no emoji", () => {
-        const kinds = new Set(
-          orientations.flatMap(({ type, generalName }) => {
-            const given = avatars[type]?.[generalName.pl ?? ""];
-
-            return given ? [`${type} ${kindOf(given)}`] : [];
-          }),
-        );
-
-        expect(kinds.has("PARTY person")).toBe(slug === "test-meskosci");
-        expect(kinds.has("IDEOLOGY person")).toBe(false);
-        expect(kinds.has("IDEOLOGY emoji")).toBe(false);
-      });
-    },
-  );
+      expect(kinds.has("PARTY person")).toBe(slug === "test-meskosci");
+      expect(kinds.has("IDEOLOGY person")).toBe(false);
+      expect(kinds.has("IDEOLOGY emoji")).toBe(false);
+    });
+  });
 });

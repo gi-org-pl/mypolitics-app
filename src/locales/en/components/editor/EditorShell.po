@@ -34,6 +34,9 @@ msgstr "The draft could not be loaded - try again in a moment"
 msgid "Ponów"
 msgstr "Retry"
 
+msgid "Zamknij okno"
+msgstr "Close dialog"
+
 msgid "Nagłówek edytora"
 msgstr "Editor header"
 
