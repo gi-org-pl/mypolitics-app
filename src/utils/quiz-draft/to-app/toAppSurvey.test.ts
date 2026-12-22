@@ -26,7 +26,7 @@ describe("toAppSurvey()", () => {
       "pl",
     );
 
-    it("equals what the API reading gives, apart from the draft's languages and answer types", () => {
+    it("equals what the API reading gives, apart from the draft's languages and answer types, and the authors and tags a draft has none of", () => {
       const withoutSteps = {
         ...mapped,
         questions: mapped.questions.map((question) => ({
@@ -40,6 +40,8 @@ describe("toAppSurvey()", () => {
 
       expect(withoutSteps).toEqual({
         ...identityQuiz,
+        authors: undefined,
+        tags: undefined,
         defaultLanguage: "pl",
         supportedLanguages: ["pl"],
         // An orientation the API sends with no image of its own is drawn in

@@ -12,9 +12,9 @@ import { EduGuideDownload } from "@/components/edu/EduGuideDownload/EduGuideDown
 import { EduLessonSteps } from "@/components/edu/EduLessonSteps/EduLessonSteps";
 import { EduMaterialsPreview } from "@/components/edu/EduMaterialsPreview/EduMaterialsPreview";
 import { EduScenarios } from "@/components/edu/EduScenarios/EduScenarios";
-import { FundingMarks } from "@/components/edu/FundingMarks/FundingMarks";
 import { InfoCards } from "@/components/edu/InfoCards/InfoCards";
 import { HomeContact } from "@/components/home/HomeContact/HomeContact";
+import { FundingMarks } from "@/components/shared/FundingMarks/FundingMarks";
 import {
   EDU_DOWNLOADS,
   EDU_GUIDE_AUDIENCES,

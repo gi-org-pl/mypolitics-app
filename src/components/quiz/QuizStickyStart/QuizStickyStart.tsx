@@ -1,4 +1,4 @@
-import { QUIZ_START_WATCHED_ATTRIBUTE } from "@/constants/quiz-landing";
+import { STICKY_START_YIELD_ATTRIBUTE } from "@/constants/quiz-landing";
 import { QuizStartLink } from "../QuizStartLink/QuizStartLink";
 
 import { STICKY_ROOM_CLASS_NAME } from "./QuizStickyStart.constants";
@@ -12,7 +12,7 @@ import { useStickyRoom } from "./utils/useStickyRoom";
 // in the closing band - and cannot be reached while away. The page keeps
 // room for it at the bottom. From the tablet up there is no bar.
 export const QuizStickyStart = ({ start }: QuizStickyStartProps) => {
-  const isAway = useStartLinksInView(QUIZ_START_WATCHED_ATTRIBUTE);
+  const isAway = useStartLinksInView(STICKY_START_YIELD_ATTRIBUTE);
 
   useStickyRoom(STICKY_ROOM_CLASS_NAME);
 

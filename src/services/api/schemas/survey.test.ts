@@ -48,7 +48,7 @@ describe("surveyResponseSchema", () => {
       expect(surveyResponseSchema.parse(survey)).toEqual(survey);
     });
 
-    it("carries the description and the images, and leaves out the fields that are not carried", () => {
+    it("carries the description, the authors and the images, and leaves out the fields that are not carried", () => {
       expect(
         surveyResponseSchema.parse({
           id: "60beb898",
@@ -62,6 +62,7 @@ describe("surveyResponseSchema", () => {
           questions: [],
         }),
       ).toEqual({
+        authors: [],
         description: "Najbardziej zaawansowany test poglądów politycznych.",
         logoUrl: "https://example.com/logo.png",
         imageUrl: "https://example.com/image.svg",

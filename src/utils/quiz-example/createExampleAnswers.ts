@@ -15,7 +15,7 @@ import { getExampleTargets } from "./getExampleTargets";
 // with no lean at all mostly give results without a clear leader. A
 // question without answers is skipped.
 export const createExampleAnswers = (
-  survey: Pick<Survey, "questions" | "resultModules">,
+  survey: Pick<Survey, "axes" | "questions" | "resultModules">,
   slug: string,
   seed: number,
 ): ResultAnswer[] => {

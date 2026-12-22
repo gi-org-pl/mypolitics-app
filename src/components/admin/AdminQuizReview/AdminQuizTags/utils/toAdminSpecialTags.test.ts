@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { QUIZ_FUNDING_TAG_OPTIONS } from "@/constants/quiz-funding-tags";
 import {
   MAX_QUIZ_TAGS,
   QUIZ_SPECIAL_TAG_OPTIONS,
@@ -24,6 +25,20 @@ describe("toAdminSpecialTags()", () => {
         isDisabled: false,
       });
       expect(special.filter(({ isOn }) => isOn)).toHaveLength(1);
+    });
+  });
+
+  describe("given the funding tags", () => {
+    it("offers them alone, the quiz's own on", () => {
+      expect(
+        toAdminSpecialTags(
+          ["listing", "funding-proo"],
+          QUIZ_FUNDING_TAG_OPTIONS,
+        ).map(({ value, isOn }) => [value, isOn]),
+      ).toEqual([
+        ["funding-fm", false],
+        ["funding-proo", true],
+      ]);
     });
   });
 

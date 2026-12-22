@@ -44,6 +44,16 @@ export interface SurveyAxis {
   isMain: boolean;
 }
 
+// One author of a quiz, as the API keeps it (`Author`): a person or an
+// organisation, by name, with its picture and the line under its name, when it
+// has them.
+export interface QuizAuthor {
+  id: string;
+  name: string;
+  imageUrl?: string; // a photo, a logo or an avatar; absent: its initials stand in
+  description?: string; // the line under its name
+}
+
 export interface Survey {
   id: string; // the identifier of the quiz: the one it was asked for by, or the API's for a quiz asked for by a slug
   projectId?: string; // the project the quiz belongs to: what its address is known by
@@ -64,6 +74,8 @@ export interface Survey {
   questions: SurveyQuestion[]; // in the API's order, at least one
   totalSolvedSurveys?: number; // how many times the quiz's project was solved, read with the project; absent when the API does not say
   resultModules: ResultModule[]; // in the order they are drawn; at most one header, and it comes first
+  authors?: QuizAuthor[]; // in the API's order; absent or empty: the page names none
+  tags?: string[]; // its topics and special tags, as the API keeps them
 }
 
 // Where reading a quiz stands: on its way, or how it ended. An enum - see

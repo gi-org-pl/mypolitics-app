@@ -19,6 +19,7 @@ const renderSpecialTags = (heroElsewhere: AdminSurvey[] = []) =>
   renderWithI18n(
     <MemoryRouter>
       <AdminQuizSpecialTags
+        heading="Tagi specjalne"
         specialTags={toAdminSpecialTags(["listing"])}
         heroElsewhere={heroElsewhere}
         onToggle={vi.fn()}

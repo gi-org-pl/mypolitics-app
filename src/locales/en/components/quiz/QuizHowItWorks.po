@@ -22,8 +22,11 @@ msgstr "You compare yourself"
 msgid "Odpowiadasz"
 msgstr "You answer"
 
-msgid "Na tezy, w swoim tempie."
-msgstr "To statements, at your own pace."
+#~ msgid "Na tezy, w swoim tempie."
+#~ msgstr "To statements, at your own pace."
 
 msgid "Ze znajomymi, kiedy chcesz."
 msgstr "With friends, whenever you want."
+
+msgid "Na pytania, w swoim tempie."
+msgstr "To questions, at your own pace."

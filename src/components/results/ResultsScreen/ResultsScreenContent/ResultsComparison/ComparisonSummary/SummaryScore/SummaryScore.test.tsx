@@ -34,7 +34,7 @@ describe("<SummaryScore />", () => {
         />,
       );
 
-      expect(screen.getByText("Zgadzasz się w 60%")).toBeVisible();
+      expect(screen.getByText("Dopasowanie 60%")).toBeVisible();
       expect(screen.getByText("Odpowiedzi na 42 z 102 pytań")).toBeVisible();
     });
   });

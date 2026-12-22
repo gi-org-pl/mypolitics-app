@@ -16,18 +16,12 @@ vi.mock("@/services/api/quizCatalogueStore", async () => {
   return { quizCatalogueStore: createSilentQuizCatalogueStore() };
 });
 
-const renderSection = (slug: string, isOnLightBand = false) => {
+const renderSection = (slug: string) => {
   const router = createMemoryRouter(
     [
       {
         path: "/quizzes/:quizSlug",
-        element: (
-          <QuizSimilarQuizzes
-            slug={slug}
-            isOnLightBand={isOnLightBand}
-            colors={[]}
-          />
-        ),
+        element: <QuizSimilarQuizzes slug={slug} colors={[]} />,
       },
     ],
     { initialEntries: [`/quizzes/${slug}`] },
@@ -38,10 +32,10 @@ const renderSection = (slug: string, isOnLightBand = false) => {
   return { router, ...view };
 };
 
-const renderKnown = (slug: string, isOnLightBand = false) => {
+const renderKnown = (slug: string) => {
   vi.mocked(quizCatalogueStore.peek).mockReturnValue(getPreparedQuizEntries());
 
-  return renderSection(slug, isOnLightBand);
+  return renderSection(slug);
 };
 
 // The cards: the items of the section's grid, each one link named by its
@@ -127,20 +121,10 @@ describe("<QuizSimilarQuizzes />", () => {
   });
 
   describe("given the band of the section", () => {
-    it("draws the light band when told, and white otherwise", () => {
-      const light = renderKnown("mypolitics", true);
+    it("draws the light band", () => {
+      const { container } = renderKnown("mypolitics");
 
-      expect(
-        light.container.querySelector("section > [data-style]"),
-      ).not.toBeNull();
-      light.unmount();
-
-      const white = renderKnown("mypolitics", false);
-
-      expect(white.container.querySelector("section")).toHaveClass("bg-white");
-      expect(
-        white.container.querySelector("section > [data-style]"),
-      ).toBeNull();
+      expect(container.querySelector("section > [data-style]")).not.toBeNull();
     });
   });
 });

@@ -89,6 +89,22 @@ describe("toQuizListEntry()", () => {
     });
   });
 
+  describe("given the tags of the programmes that paid for the quiz", () => {
+    it("is on no list and in no filter because of them", () => {
+      const entry = read({ tags: ["funding-fm", "funding-proo"] });
+
+      expect(entry.tags).toEqual([]);
+      expect(entry.specialTags).toEqual([]);
+    });
+
+    it("keeps its other tags", () => {
+      const entry = read({ tags: ["funding-fm", "edu-programme", "history"] });
+
+      expect(entry.tags).toEqual(["history"]);
+      expect(entry.specialTags).toEqual(["edu-programme"]);
+    });
+  });
+
   describe("given a quiz solved on the old site", () => {
     it("adds those solutions to the ones the API counts", () => {
       expect(

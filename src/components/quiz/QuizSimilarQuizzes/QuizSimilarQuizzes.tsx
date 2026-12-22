@@ -16,12 +16,10 @@ import { getSimilarQuizzes } from "./utils/getSimilarQuizzes";
 // Other quizzes, so a person who decides not to take this one stays on the
 // site: the quiz cards of the lists, three columns on desktop, two on a
 // tablet, one on a phone. A card opens the landing page of its quiz. The
-// section stands on a light band when the one before it is white, on white
-// otherwise, with grey shapes in place of the cards while the quizzes are
-// read; with no quiz to offer there is no section.
+// section stands on a light band, with grey shapes in place of the cards while
+// the quizzes are read; with no quiz to offer there is none.
 export const QuizSimilarQuizzes = ({
   slug,
-  isOnLightBand,
   colors,
 }: QuizSimilarQuizzesProps) => {
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -40,16 +38,14 @@ export const QuizSimilarQuizzes = ({
   return (
     <section
       aria-busy={isLoading}
-      className={`relative w-full overflow-hidden py-16 md:py-28 ${isOnLightBand ? "" : "bg-white"}`}
+      className="relative w-full overflow-hidden py-16 md:py-28"
     >
-      {isOnLightBand && (
-        <QuizBackground
-          slug={slug}
-          colors={colors}
-          mode="light"
-          textRef={headingRef}
-        />
-      )}
+      <QuizBackground
+        slug={slug}
+        colors={colors}
+        mode="light"
+        textRef={headingRef}
+      />
       <div
         className={`${QUIZ_LANDING_CONTAINER_CLASS_NAME} flex flex-col gap-10`}
       >
