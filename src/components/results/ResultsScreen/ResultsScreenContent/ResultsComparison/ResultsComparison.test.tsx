@@ -499,7 +499,7 @@ describe("<ResultsComparison />", () => {
         expect(bar.getByText("Liberał")).toBeVisible();
         expect(
           bar.getByText(
-            `Zgadzasz się w ${getOrientationMatch(moduleTaker.result.scores, "liberal")}%`,
+            `Dopasowanie ${getOrientationMatch(moduleTaker.result.scores, "liberal")}%`,
           ),
         ).toBeVisible();
         expect(
