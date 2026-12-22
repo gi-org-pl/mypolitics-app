@@ -19,6 +19,7 @@ import { useDocumentTitle } from "@/utils/dom/useDocumentTitle";
 import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTransitionAllowed";
 import { legacyAddressLoader } from "@/utils/redirects/legacyAddressLoader";
 import { isQuizMigrated } from "@/utils/survey/isQuizMigrated";
+import { useNewAttempt } from "@/utils/survey/session/useNewAttempt";
 import { useQuizSurvey } from "@/utils/survey/useQuizSurvey";
 
 // A legacy quiz address (#885) leads to the landing page of the quiz first.
@@ -45,6 +46,9 @@ export const meta = ({ params, matches }: MetaArgs) =>
 // is built from the result identifiers and the names alone, each one
 // encoded, so nothing else the address carries can send the taker anywhere.
 //
+// Opened from a link after a finished attempt, the quiz starts anew
+// (`useNewAttempt`).
+//
 // The spacing around the screen is the page's, and so is its width: one
 // centred column at every width, never wider than a comfortable line of text.
 // The column is `relative`: the debug panel is placed against it.
@@ -59,6 +63,10 @@ export default function SurveyPage() {
   const { load, retry } = useQuizSurvey(quizSlug);
   const track = useTrackEvent();
   const isTransitionAllowed = useIsPageTransitionAllowed();
+
+  useNewAttempt(
+    load.status === SurveyLoadStatus.Ready ? load.survey : undefined,
+  );
 
   // The questionnaire is named after its quiz; without a title of its own it
   // would keep the shell's, which is the title of a result.

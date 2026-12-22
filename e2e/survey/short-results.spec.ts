@@ -30,6 +30,9 @@ const getButton = (page: Page, name: string) =>
 const getCard = (page: Page) =>
   page.getByRole("main").getByTestId("short-results-card");
 
+const getStartLink = (page: Page) =>
+  page.getByRole("link", { name: "Rozwiąż quiz" }).first();
+
 // A finished quiz with the loader over: the short card is on screen.
 const finishQuiz = async (page: Page) => {
   await page.route(API_ADDRESS, (route) => route.abort());
@@ -161,6 +164,44 @@ test.describe("Feature: The short results card", () => {
 
     await test.step("And nothing of the card stays on the page", async () => {
       await expect(page.getByTestId("short-results-card")).toHaveCount(0);
+    });
+  });
+
+  test("Scenario: A taker leaves the card by the menu and takes the quiz again", async ({
+    page,
+  }) => {
+    await test.step("Given a user finished the quiz and sees the card", async () => {
+      await finishQuiz(page);
+    });
+
+    await test.step("When they open the list of quizzes from the menu, and the quiz from the list", async () => {
+      await page
+        .getByRole("banner")
+        .getByRole("link", { name: "Quizy", exact: true })
+        .click();
+      await expect(page).toHaveURL("/quizzes");
+      await page
+        .getByRole("main")
+        .locator(`a[href="/quizzes/${QUIZ_SLUG}"]`)
+        .first()
+        .click();
+      await expect(page).toHaveURL(`/quizzes/${QUIZ_SLUG}`);
+    });
+
+    await test.step("Then the quiz is not offered to be continued", async () => {
+      await expect(getStartLink(page)).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: "Kontynuuj quiz" }),
+      ).toHaveCount(0);
+    });
+
+    await test.step("When they start it, then a new attempt begins, without the card", async () => {
+      await getStartLink(page).click();
+      await expect(page).toHaveURL(`/surveys/${QUIZ_SLUG}`);
+      await expect(
+        page.getByRole("progressbar", { name: "Postęp quizu" }),
+      ).toBeVisible();
+      await expect(getCard(page)).toHaveCount(0);
     });
   });
 
