@@ -65,10 +65,14 @@ export const SurveyQuestionExplanation = ({
           </span>
         </button>
         <div
+          // Opening waits for the preview to fade out (100ms), so the two texts
+          // never show through each other.
           id={panelId}
           aria-hidden={!isOpen}
-          className={`pointer-events-none col-start-1 row-span-2 row-start-1 min-h-0 overflow-hidden rounded-b-2xl transition-[opacity,visibility] duration-300 ease-out motion-reduce:transition-none ${
-            isOpen ? "visible opacity-100" : "invisible opacity-0"
+          className={`pointer-events-none col-start-1 row-span-2 row-start-1 min-h-0 overflow-hidden rounded-b-2xl transition-[opacity,visibility] ease-out motion-reduce:transition-none ${
+            isOpen
+              ? "visible opacity-100 delay-100 duration-200"
+              : "invisible opacity-0 duration-300"
           }`}
         >
           <p
