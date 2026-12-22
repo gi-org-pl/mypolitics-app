@@ -75,8 +75,8 @@ export const SHARE_IMAGE_PATHS: readonly string[] = Object.keys(
 // What is written out when the app is built: the indexable pages as HTML,
 // the account pages, which are not indexed but whose head - its title and its
 // `noindex` - still has to reach a crawler that runs no scripts, the share
-// images and the files for language models. A result cannot be prerendered:
-// it is created after the build.
+// images, the files for language models and the list of quizzes the pages
+// open with. A result cannot be prerendered: it is created after the build.
 export const PRERENDER_PATHS: readonly string[] = [
   ...INDEXABLE_PATHS,
   PATHS.signIn(),
@@ -85,6 +85,7 @@ export const PRERENDER_PATHS: readonly string[] = [
   PATHS.verifyEmail,
   ...SHARE_IMAGE_PATHS,
   ...LLMS_PATHS,
+  PATHS.quizCatalogueSnapshot,
 ];
 
 // The page the host answers every address without a file of its own with:

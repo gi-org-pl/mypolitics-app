@@ -1,12 +1,13 @@
-import type { MessageDescriptor } from "@lingui/core";
 import { describe, expect, it } from "vitest";
 
 import { DEFAULT_QUIZ_FILTERS } from "@/constants/quiz-filters";
+import type { QuizText } from "@/types/quiz-catalogue";
 import { createCatalogueQuiz } from "@/utils/vitest/createCatalogueQuiz";
 
 import { filterQuizzes } from "./filterQuizzes";
 
-const translate = (message: MessageDescriptor) => message.message ?? "";
+const translate = (text: QuizText) =>
+  typeof text === "string" ? text : (text.message ?? "");
 
 const QUIZZES = [
   createCatalogueQuiz({ slug: "a", name: "Polskie Lata 90.", takers: 10 }),

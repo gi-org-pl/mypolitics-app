@@ -4,6 +4,7 @@ import { fn } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import { SurveyLoadStatus } from "@/types/survey";
+import { showCatalogueQuizzes } from "@/utils/quiz-list/showCatalogueQuizzes.fixtures";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
 import { QuizLanding } from "./QuizLanding";
@@ -11,6 +12,7 @@ import { QuizLanding } from "./QuizLanding";
 const meta = {
   title: "Quiz/QuizLanding",
   component: QuizLanding,
+  beforeEach: showCatalogueQuizzes,
   // The links of the page need a router; the decorator adds nothing visible.
   decorators: [
     (Story) => (

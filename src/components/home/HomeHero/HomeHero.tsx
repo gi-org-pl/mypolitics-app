@@ -8,6 +8,7 @@ import { mergeHandlers } from "@/utils/dom/mergeHandlers";
 import { useOrientationRowMotion } from "@/utils/orientation-row/useOrientationRowMotion";
 import { useOrientationShift } from "@/utils/orientation-row/useOrientationShift";
 import { useQuizBackgroundBase } from "@/utils/quiz-background/useQuizBackgroundBase";
+import { readQuizText } from "@/utils/quiz-catalogue/readQuizText";
 import { useQuizCatalogueFacts } from "@/utils/quiz-catalogue/useQuizCatalogueFacts";
 
 import {
@@ -22,9 +23,10 @@ import { findSampleOrientation } from "./utils/findSampleOrientation";
 import { useFittingSampleOrientations } from "./utils/useFittingSampleOrientations";
 import { useSampleCycle } from "./utils/useSampleCycle";
 
-// The first section of the home page: the identity quiz on its own pattern in
-// the myPolitics blues, its logo as the page's heading, the copy, the facts,
-// the start and an example result; its identities peek from the bottom edge,
+// The first section of the home page: the quiz tagged for it - the identity
+// quiz - on its own pattern in the myPolitics blues, its logo as the page's
+// heading, the copy, the facts, the start and an example result; its
+// orientations peek from the bottom edge,
 // dimmed, and move one place along at a random interval, like the rows of the
 // quiz cards. The example result gives way to another identity of the quiz
 // at a steady beat - one whose name fits the card's height at its width
@@ -66,7 +68,9 @@ export const HomeHero = ({ quiz }: HomeHeroProps) => {
       <div className="relative flex flex-col gap-6 px-5 pt-6 pb-4 md:px-12 md:pt-12 md:pb-7 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
         <HomeHeroIntro
           ref={textRef}
-          name={i18n._(quiz.name)}
+          name={readQuizText(quiz.name, i18n)}
+          description={quiz.description && readQuizText(quiz.description, i18n)}
+          logoUrl={quiz.logoUrl}
           slug={quiz.slug}
           facts={facts}
         />

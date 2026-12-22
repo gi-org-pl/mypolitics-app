@@ -113,6 +113,49 @@ describe("<HomeHeroIntro />", () => {
     });
   });
 
+  describe("given another quiz", () => {
+    const renderOther = (logoUrl?: string) =>
+      renderWithI18n(
+        <MemoryRouter>
+          <HomeHeroIntro
+            name="Barometr Prezydencki 2025"
+            slug="prezydencki2025"
+            description="Sprawdź, na kogo głosować."
+            logoUrl={logoUrl}
+            facts={FACTS}
+          />
+        </MemoryRouter>,
+      );
+
+    it("makes its name the heading, with what it says of itself", () => {
+      renderOther();
+
+      const heading = screen.getByRole("heading", {
+        level: 1,
+        name: "Barometr Prezydencki 2025",
+      });
+
+      expect(heading.querySelector("img")).toBeNull();
+      expect(
+        screen.getByText("Sprawdź, na kogo głosować."),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByText(/Najbardziej zaawansowany test/),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: "Rozpocznij quiz" }),
+      ).toHaveAttribute("href", "/surveys/prezydencki2025");
+    });
+
+    it("makes its logo the heading when it has one", () => {
+      renderOther("/logo.svg");
+
+      expect(
+        screen.getByRole("img", { name: "Barometr Prezydencki 2025" }),
+      ).toHaveAttribute("src", "/logo.svg");
+    });
+  });
+
   describe("given no facts", () => {
     it("draws no list", () => {
       renderIntro([]);

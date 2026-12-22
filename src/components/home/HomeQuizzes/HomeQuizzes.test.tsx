@@ -3,11 +3,12 @@ import { I18nProvider } from "@lingui/react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { createCatalogueQuiz } from "@/utils/vitest/createCatalogueQuiz";
 
 import { HomeQuizzes } from "./HomeQuizzes";
+import type { HomeQuizzesProps } from "./HomeQuizzes.types";
 
 const HERO = createCatalogueQuiz({
   slug: "polskie-lata-90",
@@ -30,11 +31,20 @@ const REST = [
   }),
 );
 
-const renderSection = (address = "/") => {
+const renderSection = (
+  address = "/",
+  props: Partial<HomeQuizzesProps> = {},
+) => {
   render(
     <I18nProvider i18n={i18n}>
       <MemoryRouter initialEntries={[address]}>
-        <HomeQuizzes quizzes={REST} catalogue={[HERO, ...REST]} />
+        <HomeQuizzes
+          quizzes={REST}
+          catalogue={[HERO, ...REST]}
+          status="ready"
+          onRetry={vi.fn()}
+          {...props}
+        />
       </MemoryRouter>
     </I18nProvider>,
   );
@@ -144,6 +154,47 @@ describe("<HomeQuizzes />", () => {
 
       expect(screen.getByRole("searchbox")).toHaveValue("");
       expect(tile()).toHaveAttribute("href", "/quizzes");
+    });
+  });
+
+  describe("while the quizzes are read", () => {
+    it("holds their place and says so, without the empty state", () => {
+      renderSection("/", { quizzes: [], catalogue: [], status: "loading" });
+
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Wczytywanie quizów…",
+      );
+      expect(
+        screen.getByRole("tabpanel").querySelector("[aria-busy='true']"),
+      ).not.toBeNull();
+      expect(screen.queryByText("Nie znaleźliśmy takiego quizu")).toBeNull();
+    });
+  });
+
+  describe("given no quizzes in the API", () => {
+    it("shows the empty state", () => {
+      renderSection("/", { quizzes: [], catalogue: [] });
+
+      expect(
+        screen.getByRole("heading", { name: "Nie znaleźliśmy takiego quizu" }),
+      ).toBeInTheDocument();
+    });
+  });
+
+  describe("given the quizzes could not be read", () => {
+    it("says so and reads them again when asked", () => {
+      const onRetry = vi.fn();
+
+      renderSection("/", {
+        quizzes: [],
+        catalogue: [],
+        status: "failed",
+        onRetry,
+      });
+      fireEvent.click(screen.getByRole("button", { name: "Spróbuj ponownie" }));
+
+      expect(screen.getByRole("alert")).toBeInTheDocument();
+      expect(onRetry).toHaveBeenCalledTimes(1);
     });
   });
 

@@ -3,6 +3,7 @@ import type { MessageDescriptor } from "@lingui/core";
 import type { AvatarValue } from "@/types/avatar";
 
 import type { QuizCategory } from "@/types/home";
+import type { OrientationType } from "@/types/orientation";
 import type { QuizSpecialTag, QuizTag } from "@/types/quiz-tags";
 
 // What a quiz tells a person about themselves: the filters of the quiz
@@ -43,8 +44,12 @@ export interface QuizCatalogueData {
   orientations: QuizCatalogueOrientation[]; // at most 16, in the quiz's order
 }
 
-// A quiz of the lists: its data and what only the app knows about it. Texts
-// are message descriptors, translated by the component that shows them.
+// A text of a quiz: as the API sends it, in the language the quiz is written
+// in, or a message of the app, translated by the component that shows it
+// (`readQuizText`).
+export type QuizText = MessageDescriptor | string;
+
+// A quiz of the lists: its data, its texts and what the lists pick it by.
 export interface QuizCatalogueEntry extends QuizCardEntry {
   category: QuizCategory;
   tags: QuizTag[]; // its topics, which the filters offer
@@ -56,8 +61,37 @@ export interface QuizCatalogueEntry extends QuizCardEntry {
 // educational section are cards without a category.
 export interface QuizCardEntry extends QuizCatalogueData {
   slug: string;
-  name: MessageDescriptor;
-  description?: MessageDescriptor;
+  name: QuizText;
+  description?: QuizText;
   logoUrl?: string; // a logo that replaces the name as the title
   isExample?: boolean; // an example of what the editor makes, published nowhere: its card leads nowhere
+}
+
+// A quiz of the lists as the API gives it (`getQuizCatalogue`).
+export interface QuizListEntry extends QuizCatalogueEntry {
+  surveyId: string;
+  hasDetails: boolean; // whether what only the quiz itself says is known: its time, its day, its types and colours
+}
+
+// Where the list of quizzes is: `failed` only with nothing to show instead.
+export type QuizCatalogueStatus = "loading" | "ready" | "failed";
+
+export interface QuizCatalogueState {
+  status: QuizCatalogueStatus;
+  quizzes: QuizListEntry[]; // empty until ready
+  retry: () => void;
+}
+
+// What a page that lists quizzes gets from its loader: the quizzes it opens
+// with, or none when they could not be read.
+export interface QuizListPageProps {
+  loaderData?: QuizListEntry[] | null;
+}
+
+// What the card of a quiz needs and the API cannot say.
+export interface QuizCardFacts {
+  orientationType?: OrientationType; // the type its card draws; identities by default
+  resultKinds?: QuizResultKind[]; // in place of those read from its orientations
+  earlierTakers?: number; // how many times it was solved on the old site
+  logoUrl?: string;
 }

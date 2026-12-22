@@ -1,7 +1,7 @@
-import type { MessageDescriptor } from "@lingui/core";
 import { useLingui } from "@lingui/react";
 
-import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
+import type { QuizCatalogueEntry, QuizText } from "@/types/quiz-catalogue";
+import { readQuizText } from "@/utils/quiz-catalogue/readQuizText";
 import { countQuizFilterOptions } from "@/utils/quiz-filters/countQuizFilterOptions";
 import { filterQuizzes } from "@/utils/quiz-filters/filterQuizzes";
 import { useQuizFilters } from "@/utils/quiz-filters/useQuizFilters";
@@ -13,7 +13,7 @@ import { useQuizFilters } from "@/utils/quiz-filters/useQuizFilters";
 export const useQuizList = (quizzes: readonly QuizCatalogueEntry[]) => {
   const { i18n } = useLingui();
   const { filters, changeFilters, clearFilters } = useQuizFilters();
-  const translate = (message: MessageDescriptor) => i18n._(message);
+  const translate = (text: QuizText) => readQuizText(text, i18n);
 
   return {
     filters,

@@ -1,15 +1,24 @@
 import { screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
+import { getPreparedQuizEntries } from "@/utils/vitest/getPreparedQuizEntries.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import EduGuidePage from "./edu.guide";
 
+vi.mock("@/services/api/quizCatalogueStore", async () => {
+  const { createSilentQuizCatalogueStore } = await import(
+    "@/utils/vitest/createSilentQuizCatalogueStore"
+  );
+
+  return { quizCatalogueStore: createSilentQuizCatalogueStore() };
+});
+
 const renderPage = () =>
   renderWithI18n(
     <MemoryRouter>
-      <EduGuidePage />
+      <EduGuidePage loaderData={getPreparedQuizEntries()} />
     </MemoryRouter>,
   );
 

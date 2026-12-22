@@ -39,6 +39,18 @@ export const Phone: Story = {
   globals: { viewport: { value: "mobile1", isRotated: false } },
 };
 
+// Another quiz put in the hero from the panel: its own name and description.
+export const AnotherQuiz: Story = {
+  args: {
+    quiz: {
+      ...IDENTITY,
+      slug: "polityka-usa",
+      name: "Polityka USA",
+      description: "Do którego amerykańskiego stanu Ci najbliżej?",
+    },
+  },
+};
+
 // Without the sample identity the example takes the quiz's first one,
 // "Międzynarodowa socjalistka", the longest name of the row.
 export const LongIdentityName: Story = {

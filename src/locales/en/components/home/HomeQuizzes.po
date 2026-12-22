@@ -11,8 +11,8 @@ msgid "{count, plural, one {# quiz} few {# quizy} many {# quizów} other {# quiz
 msgstr "{count, plural, one {# quiz} other {# quizzes}}"
 
 #. placeholder {0}: home.count
-msgid "{0, plural, one {Pasuje # quiz} few {Pasują # quizy} many {Pasuje # quizów} other {Pasuje # quizu}}"
-msgstr "{0, plural, one {# quiz matches} other {# quizzes match}}"
+#~ msgid "{0, plural, one {Pasuje # quiz} few {Pasują # quizy} many {Pasuje # quizów} other {Pasuje # quizu}}"
+#~ msgstr "{0, plural, one {# quiz matches} other {# quizzes match}}"
 
 msgid "Quizy"
 msgstr "Quizzes"

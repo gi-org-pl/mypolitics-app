@@ -1,0 +1,5768 @@
+[
+  {
+    "id": "270f6c12-6551-4661-bfcf-52635a703928",
+    "title": "Quiz Prezydencki 2025",
+    "description": "Głosuj świadomie. Poznaj najbliższego sobie kandydata na prezydenta w 2025!",
+    "questionCount": 77,
+    "averageFinishTime": 10,
+    "createdAt": "2025-04-28T19:09:07.849Z",
+    "tags": ["featured", "listing", "elections", "politics"],
+    "slugs": ["prezydencki2025"],
+    "project": {
+      "id": "69ef6c38-7292-4096-a9ef-a58e682dbfde",
+      "totalSolvedSurveys": 543380
+    },
+    "orientations": [
+      {
+        "id": "50208528-a7de-4d9a-ba99-529ad8b85776",
+        "type": "PARTY",
+        "generalName": "{\n  \"name\": \"Maciej Maciak\",\n  \"slogan\": \"\",\n  \"websiteUrl\": \"https://www.youtube.com/@maciejmaciak6735\",\n  \"isOfficial\": true,\n  \"isHidden\": false\n}",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/maciak.png",
+        "color": "#7C1515",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "565946a2-6622-4fb6-8eee-196408544e9a",
+        "type": "PARTY",
+        "generalName": "{\n  \"name\": \"Artur Bartoszewicz\",\n  \"slogan\": \"Nowoczesna, silna i nowoczesna Polska!\",\n  \"websiteUrl\": \"https://777.org.pl/\",\n  \"isOfficial\": true,\n  \"isHidden\": false\n}",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/bartoszewicz.png",
+        "color": "#FF0000",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "2f6058b0-ec60-435f-aa9a-31bfac23f586",
+        "type": "PARTY",
+        "generalName": "{\n  \"name\": \"Joanna Senyszyn\",\n  \"slogan\": \"\",\n  \"websiteUrl\": \"https://senyszyn.eu/\",\n  \"isOfficial\": true,\n  \"isHidden\": false\n}",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/senyszyn.png",
+        "color": "#B30C06",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "041b4896-272f-48fe-9def-c174756819d4",
+        "type": "PARTY",
+        "generalName": "{\n  \"name\": \"Rafał Trzaskowski\",\n  \"slogan\": \"Cała Polska naprzód!\",\n  \"websiteUrl\": \"https://trzaskowski.pl/\",\n  \"isOfficial\": false,\n  \"isHidden\": false\n}",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/trzaskowski.png",
+        "color": "#D5213D",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "761060bd-3e76-4ec5-80f4-30114cad8d0a",
+        "type": "PARTY",
+        "generalName": "{\n  \"name\": \"Magdalena Biejat\",\n  \"slogan\": \"Łączy nas więcej.\",\n  \"websiteUrl\": \"https://biejat2025.pl/\",\n  \"isOfficial\": true,\n  \"isHidden\": false\n}",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/biejat.png",
+        "color": "#8ACE00",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "a20ecba3-a899-41c8-87f5-1ca60996d763",
+        "type": "PARTY",
+        "generalName": "{\n  \"name\": \"Karol Nawrocki\",\n  \"slogan\": \"Po pierwsze Polska, po pierwsze Polacy!\",\n  \"websiteUrl\": \"https://karolnawrocki2025.pl/program\",\n  \"isOfficial\": false,\n  \"isHidden\": false\n}",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/nawrocki.png",
+        "color": "#133970",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "8eba6169-c6de-41d7-bcf2-1c9be62bafea",
+        "type": "PARTY",
+        "generalName": "{\n  \"name\": \"Sławomir Mentzen\",\n  \"slogan\": \"Silna, bogata Polska\",\n  \"websiteUrl\": \"https://mentzen2025.pl/\",\n  \"isOfficial\": false,\n  \"isHidden\": false\n}",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/mentzen.png",
+        "color": "#09162B",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "a837818f-df74-4156-a370-44e01d98a3cf",
+        "type": "PARTY",
+        "generalName": "{\n  \"name\": \"Adrian Zandberg\",\n  \"slogan\": \"Po twojej stronie\",\n  \"websiteUrl\": \"https://zandberg2025.pl/postulaty\",\n  \"isOfficial\": true,\n  \"isHidden\": false\n}",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/zandberg.png",
+        "color": "#720546",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "beedd58a-3d5d-4e4c-acc2-2c564d196fa0",
+        "type": "PARTY",
+        "generalName": "{\n  \"name\": \"Szymon Hołownia\",\n  \"slogan\": \"To ludzie są najważniejsi!\",\n  \"websiteUrl\": \"https://holownia2025.pl/holownia-program-wyborczy-2025-program-z-mysla-o-ludziach\",\n  \"isOfficial\": true,\n  \"isHidden\": false\n}",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/holownia.png",
+        "color": "#F9C300",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "848ae1af-a051-41f8-949b-b8c587726216",
+        "type": "PARTY",
+        "generalName": "{\n  \"name\": \"Marek Jakubiak\",\n  \"slogan\": \"\",\n  \"websiteUrl\": \"https://marekjakubiak2025.pl/\",\n  \"isOfficial\": true,\n  \"isHidden\": false\n}",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/jakubiak.png",
+        "color": "#2C2666",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "d7e8404f-25f1-460e-a37c-f58aa3aab2a8",
+        "type": "PARTY",
+        "generalName": "{\n  \"name\": \"Grzegorz Braun\",\n  \"slogan\": \"Tu jest Polska!\",\n  \"websiteUrl\": \"https://braun2025.pl/program-wyborczy\",\n  \"isOfficial\": true,\n  \"isHidden\": false\n}",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/braun.png",
+        "color": "#A2781B",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "538434a9-dfed-4680-be7d-01eadfcb27fe",
+        "type": "PARTY",
+        "generalName": "{\n  \"name\": \"Krzysztof Stanowski\",\n  \"slogan\": \"#Zerokonkretów\",\n  \"websiteUrl\": \"https://stanowski2025.de/\",\n  \"isOfficial\": false,\n  \"isHidden\": true\n}",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/stanowski.png",
+        "color": "#DC2424",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "176a1292-3630-4d2d-ae5f-f703de6dff51",
+        "type": "PARTY",
+        "generalName": "{\n  \"name\": \"Marek Woch\",\n  \"slogan\": \"\",\n  \"websiteUrl\": \"https://wszystkoconajwazniejsze.pl/pepites/marek-woch-kandydat-wybory-prezydenckie-2025/\",\n  \"isOfficial\": false,\n  \"isHidden\": true\n}",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prezydencki2025/2/woch.png",
+        "color": "#342D56",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "1f412f57-341b-42c5-a2cd-bfcc9a1bb420",
+        "type": "IDENTITY",
+        "generalName": "Rewolucyjny lewicowiec",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/rewolucyjny-lewicowiec.png",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6f24ac8d-6ef8-427f-8fda-67c073eb6f39",
+        "type": "IDENTITY",
+        "generalName": "Progresywny socjaldemokrata",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/miedzynarodowy-socjalista-m.png",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "d928f20a-6003-40af-a329-e15e8c69483e",
+        "type": "IDENTITY",
+        "generalName": "Nowoczesny lider",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/nowoczesny-lider.png",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "0422c15e-5de5-424a-b024-ba5525403581",
+        "type": "IDENTITY",
+        "generalName": "Społeczny patriota",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/narodowy-konserwatysta-m.png",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "8eaec33a-c2ac-4422-8933-a46cdc7eef2d",
+        "type": "IDENTITY",
+        "generalName": "Liberalny demokrata",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/liberalny-demokrata.png",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "f1c4f09c-e7bc-45e0-b9d6-b7bc5309eec5",
+        "type": "IDENTITY",
+        "generalName": "Narodowy wolnościowiec",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/suwerenny-patriota-m.png",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "37b2a278-a43e-46ca-ba5b-52ef26b6da8d",
+        "type": "IDENTITY",
+        "generalName": "Patriotyczny liberał",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/patriotyczny-liberal.png",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "ba7240c9-3c0b-44cd-a941-45a93d1a6665",
+        "type": "IDENTITY",
+        "generalName": "Trybun ludowy",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/narodowy-egalitarysta-m.png",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "c28e9896-ff92-4881-a650-0e7f828ec381",
+        "type": "IDENTITY",
+        "generalName": "Konserwatywny państwowiec",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/konserwatywny-panstwowiec.png",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "a309edcc-327c-40ae-8ce7-a7528619a3c1",
+        "type": "IDENTITY",
+        "generalName": "Narodowy tradycjonalista",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/skrajny-tradycjonalista-m.png",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "60beb898-a4e4-4160-88c4-07a9931ab499",
+    "title": "Quiz Tożsamościowy",
+    "description": "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię, partię i porównaj ze znajomymi!",
+    "questionCount": 102,
+    "averageFinishTime": 15,
+    "createdAt": "2025-04-28T19:12:01.889Z",
+    "tags": ["hero", "listing", "politics"],
+    "slugs": ["mypolitics"],
+    "project": {
+      "id": "5ab50822-e95e-4c7c-a1d6-14aceb68f108",
+      "totalSolvedSurveys": 398129
+    },
+    "orientations": [
+      {
+        "id": "cb5e42d2-f2b6-4725-9cbb-21ab7fef818c",
+        "type": "IDEOLOGY",
+        "generalName": "Ekologia Klimatyczna",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/ekologia-klimatyczna.svg",
+        "color": "#5CAA49",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "756d7fd2-0bb3-414d-b3c6-9dd639b3a257",
+        "type": "IDEOLOGY",
+        "generalName": "Antyklimatyzm",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/antyklimatyzm.svg",
+        "color": "#686868",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "0654e995-7860-44b2-8476-430fdb7bec1a",
+        "type": "IDEOLOGY",
+        "generalName": "Zielona Gospodarka",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/zielona-gospodarka.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "5add8aaa-9589-4c63-b5a8-24b5d8141f75",
+        "type": "IDEOLOGY",
+        "generalName": "Industrializm",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/industrializm.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "4daf4e78-cdf8-4b59-b369-040c645ef121",
+        "type": "IDEOLOGY",
+        "generalName": "Decentralizacja",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/decentralizacja.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "a3356612-5554-4510-a867-71b03bc63980",
+        "type": "PARTY",
+        "generalName": ".Nowoczesna",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/nowoczesna.png",
+        "color": "#005CA9",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "c00d6c51-7ab2-450d-b779-8a01ab269965",
+        "type": "PARTY",
+        "generalName": "Nowa Lewica",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/nowa-lewica.png",
+        "color": "#B5123F",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "4f912cfe-9eb5-44e2-ad28-ad8b362d9eea",
+        "type": "IDEOLOGY",
+        "generalName": "Centralizacja",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/centralizacja.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "d5550886-3520-48af-8417-094c2c708421",
+        "type": "IDEOLOGY",
+        "generalName": "Prounijność",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prounijnosc.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "2fa32762-cd7b-4e48-8683-6c0590379ed8",
+        "type": "IDEOLOGY",
+        "generalName": "Antyunijność",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/antyunijnosc.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "7695e5c8-146b-4929-94c6-aa35f752a41d",
+        "type": "IDEOLOGY",
+        "generalName": "Równowaga polityczna",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/rownowaga-polityczna.svg",
+        "color": "#2E6DCC",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "fbf1f664-c0f4-401f-bf1d-2f8fedd36dd2",
+        "type": "IDEOLOGY",
+        "generalName": "Jednowładztwo",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/jednowladztwo.svg",
+        "color": "#A57221",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "67df60c3-0da7-4e8f-9514-32091614fe12",
+        "type": "IDEOLOGY",
+        "generalName": "Państwo minimum",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/panstwo-minimum.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "91128c5d-127b-401c-871d-c61fcc29f952",
+        "type": "IDEOLOGY",
+        "generalName": "Państwo zaangażowane",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/panstwo-zaangazowane.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "756343e2-c0ec-4537-a008-33fc5d11f956",
+        "type": "IDEOLOGY",
+        "generalName": "Kosmopolityzm",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/kosmopolityzm.svg",
+        "color": "#2EA2CC",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "e1910ced-8d65-4568-8083-476cba24c52e",
+        "type": "IDEOLOGY",
+        "generalName": "Patriotyzm",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/patriotyzm.svg",
+        "color": "#F99E35",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "3b04dacf-b0d6-4a82-9f08-20ac80ebfc3f",
+        "type": "IDEOLOGY",
+        "generalName": "Pacyfizm",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/pacyfizm.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "3c05e3fa-84c6-4fb6-9525-f8c7abeef2bb",
+        "type": "IDEOLOGY",
+        "generalName": "Militaryzm",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/militaryzm.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "b92b8298-cf06-4cd3-8e18-207f811ad697",
+        "type": "IDEOLOGY",
+        "generalName": "Tolerancja",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/tolerancja.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "a8016c76-3e01-4095-ac4b-c560321c4d59",
+        "type": "IDEOLOGY",
+        "generalName": "Ksenofobia",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/ksenofobia.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "1ec6ccb6-1338-450a-a0d5-f4d6fe25baa2",
+        "type": "IDEOLOGY",
+        "generalName": "Globalizm",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/globalizm.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "c83a864f-0896-4d5a-b6e5-2ab0b227e5a3",
+        "type": "IDEOLOGY",
+        "generalName": "Izolacjonizm",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/izolacjonizm.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "8e84fb2e-e4ac-45b4-baf7-4d4cfa5bcb8d",
+        "type": "IDEOLOGY",
+        "generalName": "Sekularyzm",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/sekularyzm.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "2c997384-6331-4d55-adf3-054261647625",
+        "type": "IDEOLOGY",
+        "generalName": "Religijność",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/religijnosc.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "b7bb725e-74fc-48fb-ada9-1bb238c77280",
+        "type": "IDEOLOGY",
+        "generalName": "Interwencjonizm",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/interwencjonizm.svg",
+        "color": "#E74C3C",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "0eed54fe-d1c3-431b-9ba8-b117d924411d",
+        "type": "IDEOLOGY",
+        "generalName": "Wolny rynek",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/wolny-rynek.svg",
+        "color": "#2ECC71",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "5df67347-1f24-4054-ac44-58fbefefe140",
+        "type": "IDEOLOGY",
+        "generalName": "Solidaryzm ekonomiczny",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/solidaryzm-ekonomiczny.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "eb249317-b526-4ea3-82c6-bb6739d8eb4d",
+        "type": "IDEOLOGY",
+        "generalName": "Indywidualizm ekonomiczny",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/indywidualizm-ekonomiczny.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "2349790d-d5c0-4538-8ae2-fffeed0bbee4",
+        "type": "IDEOLOGY",
+        "generalName": "Równość",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/rownosc.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "f65ef649-dfe8-438f-a6fe-bec7800ac021",
+        "type": "IDEOLOGY",
+        "generalName": "Hierarchia społeczna",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/hierarchia-spoleczna.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "428d14d3-d251-444d-abd1-a6527b6edb7a",
+        "type": "IDEOLOGY",
+        "generalName": "Wolność moralna",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/wolnosc-moralna.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "e5e53d87-91b6-49ac-9cfb-e609aa357968",
+        "type": "IDEOLOGY",
+        "generalName": "Opiekuńczość",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/opiekunczosc.svg",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "416cd027-2a4b-41da-b122-ea478ffcb2a3",
+        "type": "IDEOLOGY",
+        "generalName": "Progresywizm",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/progresywizm.svg",
+        "color": "#9B59B6",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "2254acd5-94cf-4868-a3a5-c438579a77d2",
+        "type": "IDEOLOGY",
+        "generalName": "Tradycjonalizm",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/tradycjonalizm.svg",
+        "color": "#1ABC9C",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "fa5274b9-3b9f-4d54-a07f-fe96bb65b2a9",
+        "type": "PARTY",
+        "generalName": "Razem",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/razem.png",
+        "color": "#870F57",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "cd7c4031-81a4-4a93-aa04-a66651f10b8a",
+        "type": "PARTY",
+        "generalName": "Zieloni",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/zieloni.png",
+        "color": "#249668",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6a2f8e53-1573-4257-b0eb-1806e3fe137a",
+        "type": "PARTY",
+        "generalName": "Platforma Obywatelska",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/platforma-obywatelska.png",
+        "color": "#F9A13A",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "2d2b6c42-a704-4276-b88a-53b8f712456d",
+        "type": "PARTY",
+        "generalName": "Polska 2050",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/polska-2050.png",
+        "color": "#F9C300",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "2cd6fdd2-4144-4eb9-873e-ef6316b8f9c2",
+        "type": "PARTY",
+        "generalName": "Prawo i Sprawiedliwość",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/prawo-i-sprawiedliwosc.png",
+        "color": "#133970",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "044d38fe-a589-4240-9f66-1ae728f757a4",
+        "type": "PARTY",
+        "generalName": "Ruch Narodowy",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/ruch-narodowy.png",
+        "color": "#C30418",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6a890e5e-7137-4e8c-a7ba-a140b639d71e",
+        "type": "PARTY",
+        "generalName": "Nowa Nadzieja",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/nowa-nadzieja.png",
+        "color": "#091C3A",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "09d0f391-236c-4de2-860a-d86b023214b3",
+        "type": "PARTY",
+        "generalName": "Polskie Stronnictwo Ludowe",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/polskie-stronnictwo-ludowe.png",
+        "color": "#2ED397",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "9d67d502-a832-489e-aa5d-af8ef69b72aa",
+        "type": "PARTY",
+        "generalName": "Konfederacja Korony Polskiej",
+        "logoUrl": "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/konfederacja-korony-polskiej.png",
+        "color": "#FED429",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "f108a0b0-1ac7-4111-88cb-a4bbfe7f059b",
+        "type": "IDENTITY",
+        "generalName": "{\n  \"m\": \"Międzynarodowy socjalista\",\n  \"f\": \"Międzynarodowa socjalistka\",\n  \"slogan\": \"Pracownicy wszystkich narodów łączcie się!\"\n}",
+        "logoUrl": "{\n  \"m\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/miedzynarodowy-socjalista-m.png\",\n  \"f\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/miedzynarodowy-socjalista-f.png\"\n}",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "99681a0e-6851-4967-8fcc-cf77ac4717a5",
+        "type": "IDENTITY",
+        "generalName": "{\n  \"m\": \"Zielony postępowiec\",\n  \"f\": \"Zielona postępowczyni\",\n  \"slogan\": \"Razem w stronę zielonego świata!\"\n}",
+        "logoUrl": "{\n  \"m\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/zielony-postepowiec-m.png\",\n  \"f\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/zielony-postepowiec-f.png\"\n}",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "14fc7ded-e9c0-447c-aa18-380d7241be00",
+        "type": "IDENTITY",
+        "generalName": "{\n  \"m\": \"Postępowy obywatel\",\n  \"f\": \"Postępowa obywatelka\",\n  \"slogan\": \"Nowoczesny obywatel w postępowym państwie.\"\n}",
+        "logoUrl": "{\n  \"m\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/postepowy-obywatel-m.png\",\n  \"f\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/postepowy-obywatel-f.png\"\n}",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "5f733105-050f-4d65-8d1c-5f387212ea0b",
+        "type": "IDENTITY",
+        "generalName": "{\n  \"m\": \"Postępowy pragmatyk\",\n  \"f\": \"Postępowa pragmatyczka\",\n  \"slogan\": \"Każdy ma prawo do pomocy!\"\n}",
+        "logoUrl": "{\n  \"m\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/postepowy-pragmatyk-m.png\",\n  \"f\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/postepowy-pragmatyk-f.png\"\n}",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "296019ab-8963-4590-896e-51426517d11b",
+        "type": "IDENTITY",
+        "generalName": "{\n  \"m\": \"Euroentuzjasta\",\n  \"f\": \"Euroentuzjastka\",\n  \"slogan\": \"Zjednoczeni w różnorodności\"\n}",
+        "logoUrl": "{\n  \"m\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/euroentuzjasta-m.png\",\n  \"f\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/euroentuzjasta-f.png\"\n}",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "90e1762d-9e22-4f32-8130-e7828595ea1f",
+        "type": "IDENTITY",
+        "generalName": "{\n  \"m\": \"Centrowy demokrata\",\n  \"f\": \"Centrowa demokratka\",\n  \"slogan\": \"Kompromis to podstawa!\"\n}",
+        "logoUrl": "{\n  \"m\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/centrowy-demokrata-m.png\",\n  \"f\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/centrowy-demokrata-f.png\"\n}",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6f1cb5a4-232a-41b5-a848-f2329406d12d",
+        "type": "IDENTITY",
+        "generalName": "{\n  \"m\": \"Społeczny patriota\",\n  \"f\": \"Społeczna patriotka\",\n  \"slogan\": \"Solidarnie ku lepszej przyszłości!\"\n}",
+        "logoUrl": "{\n  \"m\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/spoleczny-patriota-m.png\",\n  \"f\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/spoleczny-patriota-f.png\"\n}",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "59d45ff8-6e4c-47b8-895e-1846a2d0fe94",
+        "type": "IDENTITY",
+        "generalName": "{\n  \"m\": \"Demokratyczny libertarianin\",\n  \"f\": \"Demokratyczna libertarianka\",\n  \"slogan\": \"Wolność, wolność i jeszcze raz własność!\"\n}",
+        "logoUrl": "{\n  \"m\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/libertarianin-m.png\",\n  \"f\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/libertarianin-f.png\"\n}",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "322b9b00-b131-4d8b-9eb5-c38ba552dc93",
+        "type": "IDENTITY",
+        "generalName": "{\n  \"m\": \"Obrońca tradycji\",\n  \"f\": \"Obrończyni tradycji\",\n  \"slogan\": \"Tradycja przede wszystkim!\"\n}",
+        "logoUrl": "{\n  \"m\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/obronca-tradycji-m.png\",\n  \"f\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/obronca-tradycji-f.png\"\n}",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "4cf08882-e9f9-4f5d-a27c-eac3f24e3a77",
+        "type": "IDENTITY",
+        "generalName": "{\n  \"m\": \"Narodowy egalitarysta\",\n  \"f\": \"Narodowa egalitarystka\",\n  \"slogan\": \"Silne, solidarne państwo!\"\n}",
+        "logoUrl": "{\n  \"m\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/narodowy-egalitarysta-m.png\",\n  \"f\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/narodowy-egalitarysta-f.png\"\n}",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "8625fa1f-e39e-4183-8a37-5d78fa6c3c85",
+        "type": "IDENTITY",
+        "generalName": "{\n  \"m\": \"Konserwatywny wolnościowiec\",\n  \"f\": \"Konserwatywna wolnościowczni\",\n  \"slogan\": \"Wolność, własność, brak kontroli!\"\n}",
+        "logoUrl": "{\n  \"m\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/konserwatywny-wolnosciowiec-m.png\",\n  \"f\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/konserwatywny-wolnosciowiec-f.png\"\n}",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "4a1c3bef-42fc-49d2-b8c7-279a446aa9e3",
+        "type": "IDENTITY",
+        "generalName": "{\n  \"m\": \"Radykalny patriota\",\n  \"f\": \"Radykalna patriotka\",\n  \"slogan\": \"Tradycja i patriotyzm to podstawa!\"\n}",
+        "logoUrl": "{\n  \"m\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/radykalny-patriota-m.png\",\n  \"f\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/radykalny-patriota-f.png\"\n}",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "a6ef4109-7141-4b0b-9924-b87a700d90b5",
+        "type": "IDENTITY",
+        "generalName": "{\n  \"m\": \"Narodowy konserwatysta\",\n  \"f\": \"Narodowa konserwatystka\",\n  \"slogan\": \"Państwo przede wszystkim!\"\n}",
+        "logoUrl": "{\n  \"m\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/narodowy-konserwatysta-m.png\",\n  \"f\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/narodowy-konserwatysta-f.png\"\n}",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "2e46f89d-913e-4d82-85a6-70a8c25902f5",
+        "type": "IDENTITY",
+        "generalName": "{\n  \"m\": \"Suwerenny patriota\",\n  \"f\": \"Suwerenna patriotka\",\n  \"slogan\": \"W narodzie nasza wiara!\"\n}",
+        "logoUrl": "{\n  \"m\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/suwerenny-patriota-m.png\",\n  \"f\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/suwerenny-patriota-f.png\"\n}",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "010a5a3d-0729-4315-b231-c9dd081d0d55",
+        "type": "IDENTITY",
+        "generalName": "{\n  \"m\": \"Skrajny tradycjonalista\",\n  \"f\": \"Skrajna tradycjonalistka\",\n  \"slogan\": \"Kościół, szkoła, strzelnica!\"\n}",
+        "logoUrl": "{\n  \"m\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/skrajny-tradycjonalista-m.png\",\n  \"f\": \"https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/icons/v2/identities/skrajny-tradycjonalista-f.png\"\n}",
+        "color": "#FFFFFF",
+        "avatar": null,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "604d27cc-4e81-4ee0-8006-4fc505000000",
+    "title": "Polskie Lata 90.",
+    "description": "Wróć do czasów transformacji! Sprawdź, do której partii lat 90. byłoby Ci najbliżej.",
+    "questionCount": 75,
+    "averageFinishTime": 8,
+    "createdAt": "2021-03-13T20:59:56.887Z",
+    "tags": ["featured", "listing", "history", "politics"],
+    "slugs": ["polskie-lata-90"],
+    "project": {
+      "id": "604d27cc-4e81-4ee0-8006-4fc505000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "604d2984-4e81-4ee0-8006-4fec43000000",
+        "type": "IDEOLOGY",
+        "generalName": "Socjalizm",
+        "logoUrl": "fa-hand-fist",
+        "color": "14",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d29d2-4e81-4ee0-8006-4ff53d000000",
+        "type": "IDEOLOGY",
+        "generalName": "Leseferyzm",
+        "logoUrl": "fa-money-bill-wave",
+        "color": "18",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d2a27-4e81-4ee0-8006-4ffc85000000",
+        "type": "IDEOLOGY",
+        "generalName": "Regulacjonizm",
+        "logoUrl": "fa-sliders",
+        "color": "27",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d2a65-4e81-4ee0-8006-500221000000",
+        "type": "IDEOLOGY",
+        "generalName": "Anarchizm",
+        "logoUrl": "mp-anarchy",
+        "color": "40",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d2ab5-4e81-4ee0-8006-500920000000",
+        "type": "IDEOLOGY",
+        "generalName": "Autorytaryzm",
+        "logoUrl": "fa-gavel",
+        "color": "36",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d2b63-4e81-4ee0-8006-50193c000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pacyfizm",
+        "logoUrl": "fa-peace",
+        "color": "8",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d2b7f-4e81-4ee0-8006-501cc8000000",
+        "type": "IDEOLOGY",
+        "generalName": "Kapitalizm",
+        "logoUrl": "fa-dollar-sign",
+        "color": "19",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d2bf7-4e81-4ee0-8006-5029cb000000",
+        "type": "IDEOLOGY",
+        "generalName": "Militaryzm",
+        "logoUrl": "fa-jet-fighter",
+        "color": "29",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d2d2c-4e81-4ee0-8006-504729000000",
+        "type": "IDEOLOGY",
+        "generalName": "Progresywizm",
+        "logoUrl": "fa-arrow-trend-up",
+        "color": "24",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d2d4f-4e81-4ee0-8006-504bbd000000",
+        "type": "IDEOLOGY",
+        "generalName": "Tradycjonalizm",
+        "logoUrl": "fa-hourglass-half",
+        "color": "20",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d2da2-4e81-4ee0-8006-5052da000000",
+        "type": "IDEOLOGY",
+        "generalName": "Nacjonalizm",
+        "logoUrl": "fa-flag",
+        "color": "15",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d2dc7-4e81-4ee0-8006-50570c000000",
+        "type": "IDEOLOGY",
+        "generalName": "Kosmopolityzm",
+        "logoUrl": "fa-globe",
+        "color": "21",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d2ef3-4e81-4ee0-8006-50772e000000",
+        "type": "IDEOLOGY",
+        "generalName": "Demokracja",
+        "logoUrl": "fa-check-to-slot",
+        "color": "9",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d3ba8-4cb5-45b0-8006-8e4139000000",
+        "type": "IDEOLOGY",
+        "generalName": "Plan Balcerowicza",
+        "logoUrl": "fa-money-bill-trend-up",
+        "color": "17",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d478f-4cb5-45b0-8006-8f28df000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pro-Zachód",
+        "logoUrl": "fa-compass",
+        "color": "22",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d492d-4cb5-45b0-8006-8f42f0000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pro - Wschód",
+        "logoUrl": "fa-star",
+        "color": "39",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d54ce-4cb5-45b0-8006-8fd19a000000",
+        "type": "IDEOLOGY",
+        "generalName": "Globalizm",
+        "logoUrl": "fa-earth-europe",
+        "color": "7",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d564b-4cb5-45b0-8006-8fe605000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pro Gun",
+        "logoUrl": "fa-gun",
+        "color": "41",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604dd9db-4cb5-45b0-8006-925048000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pro-Choice",
+        "logoUrl": "fa-bolt-lightning",
+        "color": "12",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d27f7-4e81-4ee0-8006-4fc828000000",
+        "type": "PARTY",
+        "generalName": "Unia Pracy",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-unia-pracy.8eba1474.svg",
+        "color": "#000000",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d2814-4e81-4ee0-8006-4fc959000000",
+        "type": "PARTY",
+        "generalName": "Unia Polityki Realnej",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-upr.d19c88f9.svg",
+        "color": "#021C45",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d2856-4e81-4ee0-8006-4fd102000000",
+        "type": "PARTY",
+        "generalName": "Unia Demokratyczna",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-ud.4f6755e6.webp",
+        "color": "#33348E",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d2884-4e81-4ee0-8006-4fd45e000000",
+        "type": "PARTY",
+        "generalName": "Polskie Stronnictwo Ludowe",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-psl.6d8fcad3.svg",
+        "color": "#2ED397",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d289c-4e81-4ee0-8006-4fd714000000",
+        "type": "PARTY",
+        "generalName": "Sojusz Lewicy Demokratycznej",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-sld.f63c37e1.webp",
+        "color": "#E10F1A",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d28d5-4e81-4ee0-8006-4fdb43000000",
+        "type": "PARTY",
+        "generalName": "Konfederacja Polski Niepodległej",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-kpn.613eaaa8.svg",
+        "color": "#D52B1E",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d2907-4e81-4ee0-8006-4fdeac000000",
+        "type": "PARTY",
+        "generalName": "Samoobrona Rzeczpospolitej Polskiej",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-samoobrona.81ed1a08.svg",
+        "color": "#1F5DA8",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d292d-4e81-4ee0-8006-4fe407000000",
+        "type": "PARTY",
+        "generalName": "Partia \"X\" Stana Tymińskiego",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-partia-x.a53d28ca.webp",
+        "color": "#111111",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60511c24-4cb5-45b0-8006-c4cef7000000",
+        "type": "PARTY",
+        "generalName": "Polska Zjednoczona Partia Robotnicza",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-pzpr.3a080720.svg",
+        "color": "#E0392B",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6064a512-23ca-44f0-8006-063359000000",
+        "type": "PARTY",
+        "generalName": "Akcja Wyborcza \"Solidarność\"",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-aws.7967c240.webp",
+        "color": "#ED1C24",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6064a577-23ca-44f0-8006-063c86000000",
+        "type": "PARTY",
+        "generalName": "Porozumienie Centtum",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-pc.5b3229db.svg",
+        "color": "#111111",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6064a65d-23ca-44f0-8006-0658ee000000",
+        "type": "PARTY",
+        "generalName": "Kongres Liberalno-Demokratyczny",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-kld.a3098671.webp",
+        "color": "#1A1A1A",
+        "avatar": null,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "664b9e84-21aa-4a90-8007-ed7bdd000000",
+    "title": "Eurowyborczy 2024",
+    "description": null,
+    "questionCount": 30,
+    "averageFinishTime": 10,
+    "createdAt": "2024-05-20T19:03:32.277Z",
+    "tags": ["listing", "elections", "politics"],
+    "slugs": ["eurowyborczy-2024"],
+    "project": {
+      "id": "664b9e84-21aa-4a90-8007-ed7bdd000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "664b9ebc-21aa-4a90-8007-ed7c2d000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pro-Euro",
+        "logoUrl": "fa-euro-sign",
+        "color": "22",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "664b9ec0-21aa-4a90-8007-ed7c2e000000",
+        "type": "IDEOLOGY",
+        "generalName": "Anty-Euro",
+        "logoUrl": "mp-euro-slash",
+        "color": "27",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "664b9ecb-21aa-4a90-8007-ed7c30000000",
+        "type": "IDEOLOGY",
+        "generalName": "Federalizm",
+        "logoUrl": "mp-eu-stars",
+        "color": "35",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "664b9ed3-21aa-4a90-8007-ed7c33000000",
+        "type": "IDEOLOGY",
+        "generalName": "Paneuropeizm",
+        "logoUrl": "mp-paneuropean",
+        "color": "20",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "664b9ee0-21aa-4a90-8007-ed7c34000000",
+        "type": "IDEOLOGY",
+        "generalName": "Eurosceptycyzm",
+        "logoUrl": "mp-eu-stars-slash",
+        "color": "14",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "664b9ea1-21aa-4a90-8007-ed7c14000000",
+        "type": "PARTY",
+        "generalName": "Prawo i Sprawiedliwość",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-pis.40dc337e.svg",
+        "color": "#263778",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "664b9ea5-21aa-4a90-8007-ed7c15000000",
+        "type": "PARTY",
+        "generalName": "Koalicja Obywatelska",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-ko.1083124a.svg",
+        "color": "#004494",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "664b9ea9-21aa-4a90-8007-ed7c16000000",
+        "type": "PARTY",
+        "generalName": "Konfederacja",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-konfederacja.908ef936.webp",
+        "color": "#122847",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "664b9ead-21aa-4a90-8007-ed7c2a000000",
+        "type": "PARTY",
+        "generalName": "Lewica",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-nowa-lewica.dfad743f.webp",
+        "color": "#BB0B2E",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "664b9eb1-21aa-4a90-8007-ed7c2c000000",
+        "type": "PARTY",
+        "generalName": "Trzecia Droga",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-trzecia-droga.4438fe23.svg",
+        "color": "#3A5264",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "664fcaca-21aa-4a90-8007-f8edf6000000",
+        "type": "PARTY",
+        "generalName": "PolExit",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-polexit.cb370f2d.webp",
+        "color": "#27B04A",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "664fcb8c-21aa-4a90-8007-f8ee66000000",
+        "type": "PARTY",
+        "generalName": "Bezpartyjni Samorządowcy",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-bezpartyjni-samorzadowcy.d515a2a1.webp",
+        "color": "#342D56",
+        "avatar": null,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "6604a631-7ccf-4d00-8008-1658cf000000",
+    "title": "Warszawski Radar Wyborczy",
+    "description": null,
+    "questionCount": 26,
+    "averageFinishTime": 9,
+    "createdAt": "2024-03-27T23:05:21.715Z",
+    "tags": ["listing", "elections", "politics"],
+    "slugs": ["warszawski-radar-wyborczy"],
+    "project": {
+      "id": "6604a631-7ccf-4d00-8008-1658cf000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "6604a66a-7ccf-4d00-8008-165904000000",
+        "type": "PARTY",
+        "generalName": "Tobiasz Bocheński",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics2/public-bochenski_058334a9df.png",
+        "color": "#133970",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6604a675-7ccf-4d00-8008-165908000000",
+        "type": "PARTY",
+        "generalName": "Magdalena Biejat",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics2/public-biejat_6a5bce9957.png",
+        "color": "#B5123F",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6604a67d-7ccf-4d00-8008-16590b000000",
+        "type": "PARTY",
+        "generalName": "Przemysław Wipler",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics2/public-wipler_5f09d6c415.png",
+        "color": "#15253F",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6604a683-7ccf-4d00-8008-165971000000",
+        "type": "PARTY",
+        "generalName": "Janusz Korwin-Mikke",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics2/public-korwin_4d26147959.png",
+        "color": "#0A0428",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6604a690-7ccf-4d00-8008-16598b000000",
+        "type": "PARTY",
+        "generalName": "Romuald Starosielec",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics2/public-starosielec_a44ca00ac7.png",
+        "color": "#86181B",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6604c2a8-7ccf-4d00-8008-16852f000000",
+        "type": "PARTY",
+        "generalName": "Lewica",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-nowa-lewica.dfad743f.webp",
+        "color": "#BB0B2E",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6604c2ad-7ccf-4d00-8008-168530000000",
+        "type": "PARTY",
+        "generalName": "Prawo i Sprawiedliwość",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-pis.40dc337e.svg",
+        "color": "#263778",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6604c2b4-7ccf-4d00-8008-168531000000",
+        "type": "PARTY",
+        "generalName": "Koalicja Obywatelska",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-ko.1083124a.svg",
+        "color": "#004494",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6604c2ba-7ccf-4d00-8008-168532000000",
+        "type": "PARTY",
+        "generalName": "Konfederacja i Bezpartyjni",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-konfederacja-i-bezpartyjni.2c9e1a4f.webp",
+        "color": "#15253F",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6604c2c1-7ccf-4d00-8008-168533000000",
+        "type": "PARTY",
+        "generalName": "Ruch Naprawy Polski",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-rnp.7622ba51.webp",
+        "color": "#C71522",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6604c3f3-7ccf-4d00-8008-168668000000",
+        "type": "PARTY",
+        "generalName": "KORWiN",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics2/public-ge_B_Qp_IMG_400x400_a1142e5503.jpg",
+        "color": "#0A0428",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6604cbcd-7ccf-4d00-8008-1688b2000000",
+        "type": "PARTY",
+        "generalName": "Rafał Trzaskowski",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics2/public-trzaskowski_b8683368d0.png",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "64ff8941-0de1-4e01-8720-325717000000",
+    "title": "Wyborczy 2023",
+    "description": null,
+    "questionCount": 102,
+    "averageFinishTime": 16,
+    "createdAt": "2023-09-11T21:40:17.010Z",
+    "tags": ["listing", "elections", "politics"],
+    "slugs": ["wyborczy-2023"],
+    "project": {
+      "id": "64ff8941-0de1-4e01-8720-325717000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "64ff9f1d-2a4d-4d20-8007-77669a000000",
+        "type": "IDEOLOGY",
+        "generalName": "Liberalizm",
+        "logoUrl": "fa-feather-pointed",
+        "color": "17",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "64ff9f23-2a4d-4d20-8007-7766e2000000",
+        "type": "IDEOLOGY",
+        "generalName": "Libertarianizm",
+        "logoUrl": "mp-torch",
+        "color": "29",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "64ff9f2d-2a4d-4d20-8007-7766e7000000",
+        "type": "IDEOLOGY",
+        "generalName": "Konserwatyzmy liberalizm",
+        "logoUrl": "fa-scale-balanced",
+        "color": "21",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "64ff9f33-2a4d-4d20-8007-7766e9000000",
+        "type": "IDEOLOGY",
+        "generalName": "Konserwatyzm",
+        "logoUrl": "fa-hourglass-half",
+        "color": "35",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "64ff9f39-2a4d-4d20-8007-7766ed000000",
+        "type": "IDEOLOGY",
+        "generalName": "Nacjonalizm",
+        "logoUrl": "fa-flag",
+        "color": "36",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "64ff9f53-2a4d-4d20-8007-7766f7000000",
+        "type": "IDEOLOGY",
+        "generalName": "Socjalliberalizm",
+        "logoUrl": "fa-handshake-simple",
+        "color": "26",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "64ff9f5e-2a4d-4d20-8007-7766fd000000",
+        "type": "IDEOLOGY",
+        "generalName": "Socjaldemokracja",
+        "logoUrl": "mp-rose",
+        "color": "14",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "65009e16-2a4d-4d20-8007-8358a5000000",
+        "type": "IDEOLOGY",
+        "generalName": "Gospodarcza prawica",
+        "logoUrl": "fa-arrow-right",
+        "color": "22",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "65009e32-2a4d-4d20-8007-835b8d000000",
+        "type": "IDEOLOGY",
+        "generalName": "Obyczajowa prawica",
+        "logoUrl": "fa-arrow-up",
+        "color": "20",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "65009e39-2a4d-4d20-8007-835bf9000000",
+        "type": "IDEOLOGY",
+        "generalName": "Prawica",
+        "logoUrl": "fa-circle-right",
+        "color": "22",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6500a923-2a4d-4d20-8007-849c77000000",
+        "type": "IDEOLOGY",
+        "generalName": "Gospodarcza lewica",
+        "logoUrl": "fa-arrow-left",
+        "color": "14",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6500a929-2a4d-4d20-8007-849c9b000000",
+        "type": "IDEOLOGY",
+        "generalName": "Obyczajowa lewica",
+        "logoUrl": "fa-arrow-down",
+        "color": "24",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6500a92d-2a4d-4d20-8007-849f61000000",
+        "type": "IDEOLOGY",
+        "generalName": "Lewica",
+        "logoUrl": "fa-circle-left",
+        "color": "14",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "64ffa0f9-2a4d-4d20-8007-7769a7000000",
+        "type": "PARTY",
+        "generalName": "Konfederacja",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-konfederacja.908ef936.webp",
+        "color": "#122847",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "64ffa101-2a4d-4d20-8007-7769e6000000",
+        "type": "PARTY",
+        "generalName": "Prawo i Sprawiedliwość",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-pis.40dc337e.svg",
+        "color": "#263778",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "64ffa105-2a4d-4d20-8007-7769e8000000",
+        "type": "PARTY",
+        "generalName": "Trzecia Droga",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-trzecia-droga.4438fe23.svg",
+        "color": "#3A5264",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "64ffa109-2a4d-4d20-8007-7769eb000000",
+        "type": "PARTY",
+        "generalName": "Lewica",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-nowa-lewica.dfad743f.webp",
+        "color": "#BB0B2E",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "64ffa113-2a4d-4d20-8007-7769ee000000",
+        "type": "PARTY",
+        "generalName": "Koalicja Obywatelska",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-ko.1083124a.svg",
+        "color": "#004494",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "651c4794-7ccf-4d00-8008-324aca000000",
+        "type": "PARTY",
+        "generalName": "Bezpartyjni Samorządowcy",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-bezpartyjni-samorzadowcy.d515a2a1.webp",
+        "color": "#342D56",
+        "avatar": null,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "606cc9a7-9e9c-4380-8006-36dd8e000000",
+    "title": "Filozoficzny",
+    "description": null,
+    "questionCount": 74,
+    "averageFinishTime": 14,
+    "createdAt": "2021-04-06T20:50:47.326Z",
+    "tags": ["listing", "politics"],
+    "slugs": ["filozoficzny"],
+    "project": {
+      "id": "606cc9a7-9e9c-4380-8006-36dd8e000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "606cca5d-9e9c-4380-8006-36fb7f000000",
+        "type": "IDEOLOGY",
+        "generalName": "Materializm",
+        "logoUrl": "fa-atom",
+        "color": "44",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606ccaea-9e9c-4380-8006-370a32000000",
+        "type": "IDEOLOGY",
+        "generalName": "Spirytyzm",
+        "logoUrl": "fa-dove",
+        "color": "11",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606ccb8f-9e9c-4380-8006-371d6d000000",
+        "type": "IDEOLOGY",
+        "generalName": "Egoizm",
+        "logoUrl": "fa-user",
+        "color": "17",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606ccc18-9e9c-4380-8006-37312a000000",
+        "type": "IDEOLOGY",
+        "generalName": "Altruizm",
+        "logoUrl": "fa-hand-holding-heart",
+        "color": "13",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606ccc7f-9e9c-4380-8006-374539000000",
+        "type": "IDEOLOGY",
+        "generalName": "Idealizm",
+        "logoUrl": "fa-lightbulb",
+        "color": "9",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606ccd1e-9e9c-4380-8006-376f0d000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pragmatyzm",
+        "logoUrl": "fa-gears",
+        "color": "41",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606ccd96-9e9c-4380-8006-3786f5000000",
+        "type": "IDEOLOGY",
+        "generalName": "Hedonizm",
+        "logoUrl": "fa-champagne-glasses",
+        "color": "14",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606cd6fa-9e9c-4380-8006-38f0fb000000",
+        "type": "IDEOLOGY",
+        "generalName": "Ascetyzm",
+        "logoUrl": "fa-person-praying",
+        "color": "43",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606cd728-9e9c-4380-8006-38f7df000000",
+        "type": "IDEOLOGY",
+        "generalName": "Nihilizm",
+        "logoUrl": "mp-empty-set",
+        "color": "40",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606cd744-9e9c-4380-8006-38fccc000000",
+        "type": "IDEOLOGY",
+        "generalName": "Moralizm",
+        "logoUrl": "fa-scale-balanced",
+        "color": "35",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606cd768-9e9c-4380-8006-390128000000",
+        "type": "IDEOLOGY",
+        "generalName": "Racjonalizm",
+        "logoUrl": "fa-brain",
+        "color": "20",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606cd7a5-9e9c-4380-8006-390961000000",
+        "type": "IDEOLOGY",
+        "generalName": "Romantyzm",
+        "logoUrl": "fa-heart",
+        "color": "26",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606cd7c2-9e9c-4380-8006-390d2e000000",
+        "type": "IDEOLOGY",
+        "generalName": "Sceptycyzm",
+        "logoUrl": "fa-question",
+        "color": "30",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606cd7da-9e9c-4380-8006-3910f6000000",
+        "type": "IDEOLOGY",
+        "generalName": "Absolutyzm",
+        "logoUrl": "fa-gem",
+        "color": "37",
+        "avatar": null,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "606d83eb-9e9c-4380-8006-447f27000000",
+    "title": "Kraje starożytne",
+    "description": null,
+    "questionCount": 30,
+    "averageFinishTime": 11,
+    "createdAt": "2021-04-07T10:05:31.069Z",
+    "tags": ["listing", "history", "entertainment"],
+    "slugs": ["kraje-starozytne"],
+    "project": {
+      "id": "606d83eb-9e9c-4380-8006-447f27000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "606d8643-9e9c-4380-8006-44d1c3000000",
+        "type": "IDEOLOGY",
+        "generalName": "Imperializm",
+        "logoUrl": "fa-chess-rook",
+        "color": "27",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606d8762-9e9c-4380-8006-44fd69000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pacyfizm",
+        "logoUrl": "fa-dove",
+        "color": "8",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606d87af-9e9c-4380-8006-450830000000",
+        "type": "IDEOLOGY",
+        "generalName": "Rozwój Militarny",
+        "logoUrl": "fa-shield-halved",
+        "color": "40",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606d87d9-9e9c-4380-8006-450cb8000000",
+        "type": "IDEOLOGY",
+        "generalName": "Rozwój gospodarczy",
+        "logoUrl": "fa-coins",
+        "color": "17",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606d8876-9e9c-4380-8006-45208a000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pro-Spartańskość",
+        "logoUrl": "mp-lambda-shield",
+        "color": "29",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606d88a3-9e9c-4380-8006-4525d2000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pro-Ateńskość",
+        "logoUrl": "fa-building-columns",
+        "color": "21",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606d88c0-9e9c-4380-8006-452c27000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pro-Rzymskość",
+        "logoUrl": "mp-laurel-wreath",
+        "color": "14",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606d88dc-9e9c-4380-8006-453104000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pro-Kartagińskość",
+        "logoUrl": "mp-tanit",
+        "color": "37",
+        "avatar": null,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "606b01d0-9e9c-4380-8006-17c2d2000000",
+    "title": "Test preferencji muzycznych",
+    "description": null,
+    "questionCount": 61,
+    "averageFinishTime": 10,
+    "createdAt": "2021-04-05T12:25:52.217Z",
+    "tags": ["listing", "entertainment"],
+    "slugs": ["preferencje-muzyczne"],
+    "project": {
+      "id": "606b01d0-9e9c-4380-8006-17c2d2000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "606b0201-9e9c-4380-8006-17c532000000",
+        "type": "IDEOLOGY",
+        "generalName": "Boomeryzm",
+        "logoUrl": "fa-glasses",
+        "color": "28",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b0235-9e9c-4380-8006-17c6fc000000",
+        "type": "IDEOLOGY",
+        "generalName": "Zoomeryzm",
+        "logoUrl": "fa-headphones",
+        "color": "25",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b025d-9e9c-4380-8006-17c92a000000",
+        "type": "IDEOLOGY",
+        "generalName": "Patriotyzm",
+        "logoUrl": "fa-flag",
+        "color": "14",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b026a-9e9c-4380-8006-17c96b000000",
+        "type": "IDEOLOGY",
+        "generalName": "Internacjonalizm",
+        "logoUrl": "fa-globe",
+        "color": "22",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b02b6-9e9c-4380-8006-17cf0e000000",
+        "type": "IDEOLOGY",
+        "generalName": "Radiówkowizm",
+        "logoUrl": "fa-radio",
+        "color": "16",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b02d4-9e9c-4380-8006-17d0e9000000",
+        "type": "IDEOLOGY",
+        "generalName": "Koneseryzm",
+        "logoUrl": "fa-magnifying-glass",
+        "color": "32",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b0305-9e9c-4380-8006-17d28a000000",
+        "type": "IDEOLOGY",
+        "generalName": "Klasycyzm",
+        "logoUrl": "mp-treble-clef",
+        "color": "44",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b0319-9e9c-4380-8006-17d35c000000",
+        "type": "IDEOLOGY",
+        "generalName": "Nowomuzycyzm",
+        "logoUrl": "fa-wave-square",
+        "color": "20",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b034b-9e9c-4380-8006-17d433000000",
+        "type": "IDEOLOGY",
+        "generalName": "Umcy-umcyzm",
+        "logoUrl": "fa-drum",
+        "color": "26",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b0385-9e9c-4380-8006-17d77c000000",
+        "type": "IDEOLOGY",
+        "generalName": "Chillizm",
+        "logoUrl": "fa-couch",
+        "color": "7",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b03d2-9e9c-4380-8006-17d9cb000000",
+        "type": "IDEOLOGY",
+        "generalName": "Discopolowiec",
+        "logoUrl": "fa-champagne-glasses",
+        "color": "13",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b0406-9e9c-4380-8006-17dae2000000",
+        "type": "IDEOLOGY",
+        "generalName": "Częstosłuchacyzm",
+        "logoUrl": "fa-music",
+        "color": "21",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b041d-9e9c-4380-8006-17dbf2000000",
+        "type": "IDEOLOGY",
+        "generalName": "Rzadkosłuchacyzm",
+        "logoUrl": "mp-music-slash",
+        "color": "43",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b0447-9e9c-4380-8006-17ddc8000000",
+        "type": "IDEOLOGY",
+        "generalName": "Wojownik",
+        "logoUrl": "fa-person-military-rifle",
+        "color": "40",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b0485-9e9c-4380-8006-17e183000000",
+        "type": "IDEOLOGY",
+        "generalName": "Kaseciarz",
+        "logoUrl": "mp-cassette",
+        "color": "41",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b0494-9e9c-4380-8006-17e437000000",
+        "type": "IDEOLOGY",
+        "generalName": "Kolekcjoner",
+        "logoUrl": "fa-record-vinyl",
+        "color": "23",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b1adc-9e9c-4380-8006-192c14000000",
+        "type": "IDEOLOGY",
+        "generalName": "K-Popiara",
+        "logoUrl": "fa-microphone-lines",
+        "color": "11",
+        "avatar": null,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "604cdf35-6ab3-48a0-8007-55286e000000",
+    "title": "600+ pytań",
+    "description": null,
+    "questionCount": 625,
+    "averageFinishTime": 48,
+    "createdAt": "2021-03-13T15:50:13.413Z",
+    "tags": ["listing", "politics"],
+    "slugs": ["600-pytan"],
+    "project": {
+      "id": "604cdf35-6ab3-48a0-8007-55286e000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "604eb066-4cb5-45b0-8006-a2ce39000000",
+        "type": "IDEOLOGY",
+        "generalName": "Monarchizm",
+        "logoUrl": "fa-crown",
+        "color": "#7851a9",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604eb1d4-4cb5-45b0-8006-a2d183000000",
+        "type": "IDEOLOGY",
+        "generalName": "Transhumanizm",
+        "logoUrl": "fa-robot",
+        "color": "#0d6699",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604eb326-4cb5-45b0-8006-a2d4eb000000",
+        "type": "IDEOLOGY",
+        "generalName": "Komunizm",
+        "logoUrl": "mp-hammer-sickle",
+        "color": "#d00404",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604eb4af-4cb5-45b0-8006-a2d913000000",
+        "type": "IDEOLOGY",
+        "generalName": "Totalitaryzm",
+        "logoUrl": "fa-eye",
+        "color": "#795548",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604eb53f-4cb5-45b0-8006-a2d9e4000000",
+        "type": "IDEOLOGY",
+        "generalName": "Anarchia",
+        "logoUrl": "mp-anarchy",
+        "color": "#192430",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6055d361-4cb5-45b0-8006-f120e4000000",
+        "type": "IDEOLOGY",
+        "generalName": "Socjalizm",
+        "logoUrl": "fa-hammer",
+        "color": "#e22f2c",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6055d3c1-4cb5-45b0-8006-f12727000000",
+        "type": "IDEOLOGY",
+        "generalName": "Kapitalizm",
+        "logoUrl": "fa-dollar-sign",
+        "color": "#307d25",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6055d44a-4cb5-45b0-8006-f12bb8000000",
+        "type": "IDEOLOGY",
+        "generalName": "Regulacjonizm",
+        "logoUrl": "fa-sliders",
+        "color": "#260099",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6055d4a3-4cb5-45b0-8006-f1304b000000",
+        "type": "IDEOLOGY",
+        "generalName": "Leseferyzm",
+        "logoUrl": "fa-money-bill-wave",
+        "color": "#aa51db",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6055d531-4cb5-45b0-8006-f135b9000000",
+        "type": "IDEOLOGY",
+        "generalName": "Wolność",
+        "logoUrl": "fa-feather",
+        "color": "#fec604",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6055d56a-4cb5-45b0-8006-f1390b000000",
+        "type": "IDEOLOGY",
+        "generalName": "Etatyzm społeczny",
+        "logoUrl": "fa-people-roof",
+        "color": "#3498db",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6055d5ec-4cb5-45b0-8006-f13f4c000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pacyfizm",
+        "logoUrl": "fa-peace",
+        "color": "#6c7a89",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6055d614-4cb5-45b0-8006-f140d3000000",
+        "type": "IDEOLOGY",
+        "generalName": "Militaryzm",
+        "logoUrl": "fa-jet-fighter",
+        "color": "#c3272b",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6055d662-4cb5-45b0-8006-f1466c000000",
+        "type": "IDEOLOGY",
+        "generalName": "Ekologizm",
+        "logoUrl": "fa-leaf",
+        "color": "#1e9f44",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6055d685-4cb5-45b0-8006-f14816000000",
+        "type": "IDEOLOGY",
+        "generalName": "Industrializm",
+        "logoUrl": "fa-industry",
+        "color": "#95542d",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6055d6e8-4cb5-45b0-8006-f15089000000",
+        "type": "IDEOLOGY",
+        "generalName": "Progresywizm",
+        "logoUrl": "fa-arrow-trend-up",
+        "color": "#9b59b6",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6055d709-4cb5-45b0-8006-f15330000000",
+        "type": "IDEOLOGY",
+        "generalName": "Tradycjonalizm",
+        "logoUrl": "fa-hourglass-half",
+        "color": "#86d040",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6055d739-4cb5-45b0-8006-f154f1000000",
+        "type": "IDEOLOGY",
+        "generalName": "Kosmopolityzm",
+        "logoUrl": "fa-globe",
+        "color": "#5590c9",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6055d75e-4cb5-45b0-8006-f15634000000",
+        "type": "IDEOLOGY",
+        "generalName": "Nacjonalizm",
+        "logoUrl": "fa-flag",
+        "color": "#ff9800",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "601c6a84-9f04-49a1-8090-129d31000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pro-choice",
+        "logoUrl": "fa-bolt-lightning",
+        "color": "#851C22",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "601c6aae-9f04-49a1-8090-129d32000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pro-gun",
+        "logoUrl": "fa-gun",
+        "color": "#324C52",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "601c6aca-9f04-49a1-8090-129d33000000",
+        "type": "IDEOLOGY",
+        "generalName": "Laicyzm",
+        "logoUrl": "fa-landmark",
+        "color": "#1DBFF3",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6056a149-bd78-4700-8007-bb50f4000000",
+        "type": "IDEOLOGY",
+        "generalName": "Protekcjonizm",
+        "logoUrl": "fa-shield",
+        "color": "#983636",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6056bc27-bd78-4700-8007-bb99d0000000",
+        "type": "IDEOLOGY",
+        "generalName": "Decentralizacja",
+        "logoUrl": "fa-circle-nodes",
+        "color": "#454496",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6056bce1-bd78-4700-8007-bb9b55000000",
+        "type": "IDEOLOGY",
+        "generalName": "Centralizacja",
+        "logoUrl": "fa-arrows-to-dot",
+        "color": "#c03445",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6056bf5a-bd78-4700-8007-bb9dd1000000",
+        "type": "IDEOLOGY",
+        "generalName": "Kara",
+        "logoUrl": "fa-handcuffs",
+        "color": "#610b0b",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6056c0b4-bd78-4700-8007-bba000000000",
+        "type": "IDEOLOGY",
+        "generalName": "Resocjalizacja",
+        "logoUrl": "fa-file-pen",
+        "color": "#b7bdff",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "605739d0-bd78-4700-8007-bee0ac000000",
+        "type": "IDEOLOGY",
+        "generalName": "Postęp techniczny",
+        "logoUrl": "fa-rocket",
+        "color": "#0d6699",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60573a57-bd78-4700-8007-bee61f000000",
+        "type": "IDEOLOGY",
+        "generalName": "Prymitywizm",
+        "logoUrl": "fa-tree",
+        "color": "#198439",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60573cda-bd78-4700-8007-bf05c9000000",
+        "type": "IDEOLOGY",
+        "generalName": "Autorytaryzm",
+        "logoUrl": "fa-gavel",
+        "color": "#0a257e",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60573d0a-bd78-4700-8007-bf08a9000000",
+        "type": "IDEOLOGY",
+        "generalName": "Demokracja",
+        "logoUrl": "fa-check-to-slot",
+        "color": "#f5da81",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60573e5e-bd78-4700-8007-bf200d000000",
+        "type": "IDEOLOGY",
+        "generalName": "Rząd Światowy",
+        "logoUrl": "fa-building-un",
+        "color": "#5882fa",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60574eb6-bd78-4700-8007-c014a6000000",
+        "type": "IDEOLOGY",
+        "generalName": "Autarkia",
+        "logoUrl": "fa-lock",
+        "color": "#ad592b",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60576cbb-bd78-4700-8007-c1dcbf000000",
+        "type": "IDEOLOGY",
+        "generalName": "Demokracja",
+        "logoUrl": "fa-check-to-slot",
+        "color": "#ffeb3b",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "605774af-bd78-4700-8007-c24988000000",
+        "type": "IDEOLOGY",
+        "generalName": "Indywidualizm",
+        "logoUrl": "fa-person",
+        "color": "#04bc9c",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6057756d-bd78-4700-8007-c255c1000000",
+        "type": "IDEOLOGY",
+        "generalName": "Kolektywizm",
+        "logoUrl": "fa-handshake",
+        "color": "#890014",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60578483-bd78-4700-8007-c3163d000000",
+        "type": "IDEOLOGY",
+        "generalName": "Teokracja",
+        "logoUrl": "fa-cross",
+        "color": "#ffe101",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "605799fe-bd78-4700-8007-c49a81000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pro-life",
+        "logoUrl": "fa-baby",
+        "color": "#fc6371",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "608b3dfe-7430-47d0-8006-8cdd64000000",
+        "type": "IDEOLOGY",
+        "generalName": "Religijność (do zmiany)",
+        "logoUrl": "fa-church",
+        "color": "#fcc52b",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "608b3e0f-7430-47d0-8006-8cddff000000",
+        "type": "IDEOLOGY",
+        "generalName": "Sekularyzm",
+        "logoUrl": "fa-scissors",
+        "color": "#4b71a3",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "609304ae-7430-47d0-8006-e76fbe000000",
+        "type": "IDEOLOGY",
+        "generalName": "Eurofederalizm",
+        "logoUrl": "mp-eu-stars",
+        "color": "#003399",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60930f83-7430-47d0-8006-e86331000000",
+        "type": "IDEOLOGY",
+        "generalName": "Europa Tysiąca Liechtensteinów",
+        "logoUrl": "fa-puzzle-piece",
+        "color": "#ff9800",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "609332c9-7430-47d0-8006-e9f95c000000",
+        "type": "IDEOLOGY",
+        "generalName": "Izolacjonizm",
+        "logoUrl": "mp-fence",
+        "color": "#a248b0",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60943037-7430-47d0-8006-f647ae000000",
+        "type": "IDEOLOGY",
+        "generalName": "Cenzura",
+        "logoUrl": "fa-comment-slash",
+        "color": "#fe0000",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6095e9b4-7430-47d0-8006-0a0f32000000",
+        "type": "IDEOLOGY",
+        "generalName": "Państwo Opiekuńcze",
+        "logoUrl": "fa-hand-holding-heart",
+        "color": "#e4b6e4",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6095ed04-7430-47d0-8006-0a125a000000",
+        "type": "IDEOLOGY",
+        "generalName": "Państwo Minimalne",
+        "logoUrl": "fa-user-shield",
+        "color": "#1c25b2",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60996e8c-7430-47d0-8006-333a91000000",
+        "type": "IDEOLOGY",
+        "generalName": "Eurosceptycyzm",
+        "logoUrl": "mp-eu-stars-slash",
+        "color": "#003399",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "609a8632-7430-47d0-8006-411d2d000000",
+        "type": "IDEOLOGY",
+        "generalName": "Kara Śmierci",
+        "logoUrl": "fa-skull",
+        "color": "#e94325",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "609c6490-7430-47d0-8006-57ac7b000000",
+        "type": "IDEOLOGY",
+        "generalName": "Demokracja bezpośrenia",
+        "logoUrl": "fa-hand",
+        "color": "#30d5c7",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60a57f33-7430-47d0-8006-c70468000000",
+        "type": "IDEOLOGY",
+        "generalName": "Supremacja Rasowa",
+        "logoUrl": "fa-users-slash",
+        "color": "#9cadbc",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60a57fb5-7430-47d0-8006-c71370000000",
+        "type": "IDEOLOGY",
+        "generalName": "Egalitaryzm Rasowy",
+        "logoUrl": "fa-people-group",
+        "color": "#7fd1ae",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60b8d5ee-77a5-4d70-8006-8e65da000000",
+        "type": "IDEOLOGY",
+        "generalName": "Egalitaryzm płciowy",
+        "logoUrl": "fa-venus-mars",
+        "color": "#8e338b",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60db9d1c-1f40-44f0-8006-ce5b36000000",
+        "type": "IDEOLOGY",
+        "generalName": "Wolność Słowa",
+        "logoUrl": "fa-comment",
+        "color": "#3cb371",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61905703-2999-4470-8006-e11185000000",
+        "type": "IDEOLOGY",
+        "generalName": "Interwencjonizm",
+        "logoUrl": "fa-gear",
+        "color": "#1b3b94",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61907c9e-9fc8-43b0-8006-9ca631000000",
+        "type": "IDEOLOGY",
+        "generalName": "Euroreformizm",
+        "logoUrl": "fa-arrows-rotate",
+        "color": "#003399",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61907ee3-9fc8-43b0-8006-9ca7e2000000",
+        "type": "IDEOLOGY",
+        "generalName": "Reprezentacja natywna",
+        "logoUrl": "fa-users-line",
+        "color": "#ff9800",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6190e428-9fc8-43b0-8006-9dc219000000",
+        "type": "IDEOLOGY",
+        "generalName": "Dyktatura wojskowa",
+        "logoUrl": "fa-person-military-pointing",
+        "color": "#009688",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6190e6d9-9fc8-43b0-8006-9ddd4d000000",
+        "type": "IDEOLOGY",
+        "generalName": "Technokracja",
+        "logoUrl": "fa-user-gear",
+        "color": "#ff0000",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "619102ef-9fc8-43b0-8006-9fa5c0000000",
+        "type": "IDEOLOGY",
+        "generalName": "Infoanarchizm",
+        "logoUrl": "mp-copyleft",
+        "color": "#f44336",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61910d9a-9fc8-43b0-8006-a032de000000",
+        "type": "IDEOLOGY",
+        "generalName": "Gospodarka planowa",
+        "logoUrl": "fa-clipboard-list",
+        "color": "#9c3e26",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61982f27-ff32-4d00-8007-b5915c000000",
+        "type": "IDEOLOGY",
+        "generalName": "Anarchia",
+        "logoUrl": "mp-anarchy",
+        "color": "#35485e",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61982f49-ff32-4d00-8007-b59341000000",
+        "type": "IDEOLOGY",
+        "generalName": "Etatyzm",
+        "logoUrl": "fa-landmark-flag",
+        "color": "#c25f35",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6198ef95-ff32-4d00-8007-b8b8d9000000",
+        "type": "IDEOLOGY",
+        "generalName": "Panarchizm",
+        "logoUrl": "fa-infinity",
+        "color": "#cfcfcf",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "619e8443-ff32-4d00-8007-e62353000000",
+        "type": "IDEOLOGY",
+        "generalName": "Dyktatura proletariatu",
+        "logoUrl": "fa-helmet-safety",
+        "color": "#d00404",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61afb31e-a18e-4db0-8007-ec24c3000000",
+        "type": "IDEOLOGY",
+        "generalName": "Demilitaryzacja",
+        "logoUrl": "fa-hand-peace",
+        "color": "#de95ea",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61afb335-a18e-4db0-8007-ec2633000000",
+        "type": "IDEOLOGY",
+        "generalName": "Rewolucjonizm",
+        "logoUrl": "fa-hand-fist",
+        "color": "#e41b21",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61c11343-3860-4ef0-8006-9c5e21000000",
+        "type": "IDEOLOGY",
+        "generalName": "Korporacjonizm",
+        "logoUrl": "fa-users-gear",
+        "color": "#795548",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61c11963-3860-4ef0-8006-9c9626000000",
+        "type": "IDEOLOGY",
+        "generalName": "Syndykalizm",
+        "logoUrl": "fa-screwdriver-wrench",
+        "color": "#c3272b",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61c48783-b543-41c0-8006-f588c6000000",
+        "type": "IDEOLOGY",
+        "generalName": "Dzień Sznura",
+        "logoUrl": "fa-calendar-day",
+        "color": "#ffc107",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61dc9932-9942-43e0-8007-14b546000000",
+        "type": "IDEOLOGY",
+        "generalName": "Laborystyczna teoria wartości",
+        "logoUrl": "fa-person-digging",
+        "color": "#f44336",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61dda112-cfba-4880-8007-e11a5a000000",
+        "type": "IDEOLOGY",
+        "generalName": "Anti-gun",
+        "logoUrl": "mp-gun-slash",
+        "color": "#30444c",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61e4c141-9c89-4c10-8007-8501ee000000",
+        "type": "IDEOLOGY",
+        "generalName": "Georgizm",
+        "logoUrl": "fa-mountain-sun",
+        "color": "#59a224",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61f181cc-19f2-4a10-8008-1ddfc9000000",
+        "type": "IDEOLOGY",
+        "generalName": "Imperializm",
+        "logoUrl": "fa-chess-rook",
+        "color": "#151b66",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61f2a156-19f2-4a10-8008-264069000000",
+        "type": "IDEOLOGY",
+        "generalName": "Anarchizm",
+        "logoUrl": "mp-anarchy",
+        "color": "#192430",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61f57edc-6d41-4680-8008-bb1b86000000",
+        "type": "IDEOLOGY",
+        "generalName": "Ateizm państwowy",
+        "logoUrl": "mp-church-slash",
+        "color": "#f44336",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61f6a0b9-e854-48b0-8008-2653f9000000",
+        "type": "IDEOLOGY",
+        "generalName": "Korporatokracja",
+        "logoUrl": "fa-building",
+        "color": "#76d7c4",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61f6a37d-e854-48b0-8008-267488000000",
+        "type": "IDEOLOGY",
+        "generalName": "Socjalizm cytrynowy",
+        "logoUrl": "fa-lemon",
+        "color": "#cccc11",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61f9b7ad-33a0-41c0-8007-9d06e8000000",
+        "type": "IDEOLOGY",
+        "generalName": "Separatyzm",
+        "logoUrl": "fa-arrows-split-up-and-left",
+        "color": "#ff9800",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61f9d0bf-33a0-41c0-8007-9da311000000",
+        "type": "IDEOLOGY",
+        "generalName": "Agraryzm",
+        "logoUrl": "fa-tractor",
+        "color": "#046700",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "620a35fc-ae02-40a0-800a-aa6ff1000000",
+        "type": "IDEOLOGY",
+        "generalName": "Obowiązkowe szczepienia",
+        "logoUrl": "fa-syringe",
+        "color": "#4caf50",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6216cf5f-ae02-40a0-800a-018505000000",
+        "type": "IDEOLOGY",
+        "generalName": "Oligarchia",
+        "logoUrl": "fa-sack-dollar",
+        "color": "#d7943f",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "621a6726-0813-4c60-8008-8893fb000000",
+        "type": "IDEOLOGY",
+        "generalName": "Rewolucjonizm",
+        "logoUrl": "fa-hand-fist",
+        "color": "#ba0403",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "621a6827-0813-4c60-8008-889817000000",
+        "type": "IDEOLOGY",
+        "generalName": "Reformizm",
+        "logoUrl": "fa-lightbulb",
+        "color": "#ffc600",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "622541c1-d1e5-4680-8008-de968e000000",
+        "type": "IDEOLOGY",
+        "generalName": "Antysemityzm",
+        "logoUrl": "fa-ban",
+        "color": "#dd0000",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "623b3a0c-5d7f-4b20-8009-a8c9f1000000",
+        "type": "IDEOLOGY",
+        "generalName": "Państwo opiekuńcze (niegotowe)",
+        "logoUrl": "fa-house-chimney-user",
+        "color": "#cd3944",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "623b4503-5d7f-4b20-8009-a90132000000",
+        "type": "IDEOLOGY",
+        "generalName": "Wolontariat (niegotowe)",
+        "logoUrl": "fa-handshake-angle",
+        "color": "#ffc107",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "624c0886-5d7f-4b20-8009-f8e6bf000000",
+        "type": "IDEOLOGY",
+        "generalName": "Darwinizm społeczny",
+        "logoUrl": "fa-dna",
+        "color": "#ff0000",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6266c3e4-5d7f-4b20-8009-7f062c000000",
+        "type": "IDEOLOGY",
+        "generalName": "Antyautorytaryzm",
+        "logoUrl": "fa-link-slash",
+        "color": "#9890fb",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6266c470-5d7f-4b20-8009-7f140f000000",
+        "type": "IDEOLOGY",
+        "generalName": "Antydemokracja",
+        "logoUrl": "mp-ballot-slash",
+        "color": "#fc8c78",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "62adeb5e-6485-41f0-8008-e7abc2000000",
+        "type": "IDEOLOGY",
+        "generalName": "Test wykonywany ideowo",
+        "logoUrl": "fa-heart",
+        "color": "#54dd82",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "62adef65-6485-41f0-8008-e7b5b9000000",
+        "type": "IDEOLOGY",
+        "generalName": "Test wykonywany pragmatycznie",
+        "logoUrl": "fa-brain",
+        "color": "#dd5454",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "62c9ac01-6485-41f0-8008-93ff01000000",
+        "type": "IDEOLOGY",
+        "generalName": "Merytokracja",
+        "logoUrl": "fa-award",
+        "color": "#003785",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "63017141-6485-41f0-8008-a82acd000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pobór",
+        "logoUrl": "fa-person-military-rifle",
+        "color": "#795548",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "63223fba-6485-41f0-8008-16c236000000",
+        "type": "IDEOLOGY",
+        "generalName": "Elitaryzm (niegotowe)",
+        "logoUrl": "mp-pyramid",
+        "color": "#ff9800",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "63223fd5-6485-41f0-8008-16c510000000",
+        "type": "IDEOLOGY",
+        "generalName": "Egalitaryzm (niegotowe)",
+        "logoUrl": "fa-equals",
+        "color": "#e91e63",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604e9c33-4cb5-45b0-8006-a229fc000000",
+        "type": "PARTY",
+        "generalName": "Nowa Nadzieja",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-nowa-nadzieja.cd038a2e.svg",
+        "color": "#093354",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604e9c53-4cb5-45b0-8006-a22b37000000",
+        "type": "PARTY",
+        "generalName": "Konfederacja Korony Polskiej",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-kkp.38a15e8e.webp",
+        "color": "#0B1F3A",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604e9c80-4cb5-45b0-8006-a22c51000000",
+        "type": "PARTY",
+        "generalName": "Kukiz'15",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-kukiz15.2d197524.svg",
+        "color": "#111111",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604e9c8d-4cb5-45b0-8006-a22c6b000000",
+        "type": "PARTY",
+        "generalName": "Libertarianie",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-libertarianie.405a3068.webp",
+        "color": "#4D2965",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604e9c95-4cb5-45b0-8006-a22c76000000",
+        "type": "PARTY",
+        "generalName": "Możemy!",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-mozemy.138a1830.webp",
+        "color": "#FFCC33",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604e9c9f-4cb5-45b0-8006-a22d08000000",
+        "type": "PARTY",
+        "generalName": ".Nowoczesna",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-nowoczesna.5f1f29a7.svg",
+        "color": "#005CA9",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604e9cab-4cb5-45b0-8006-a22e25000000",
+        "type": "PARTY",
+        "generalName": "Odpowiedzialność",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-odpowiedzialnosc.33a4fd01.svg",
+        "color": "#FFD200",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604e9ce8-4cb5-45b0-8006-a22fb2000000",
+        "type": "PARTY",
+        "generalName": "Polska Partia Socjalistyczna",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-pps.8356f27e.svg",
+        "color": "#CF3535",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604e9cf7-4cb5-45b0-8006-a23067000000",
+        "type": "PARTY",
+        "generalName": "Polskie Stronnictwo Ludowe",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-psl.6d8fcad3.svg",
+        "color": "#2ED397",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604e9d06-4cb5-45b0-8006-a230d8000000",
+        "type": "PARTY",
+        "generalName": "Ruch Narodowy",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-ruch-narodowy.7c7e9ab2.svg",
+        "color": "#C11F20",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604e9d1e-4cb5-45b0-8006-a23172000000",
+        "type": "PARTY",
+        "generalName": "Solidarna Polska",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1615764762588-SP.jpg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604e9d2f-4cb5-45b0-8006-a23316000000",
+        "type": "PARTY",
+        "generalName": "Unia Europejskich Demokratów",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-ued.ef1b6154.webp",
+        "color": "#0E4193",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604e9d38-4cb5-45b0-8006-a2337a000000",
+        "type": "PARTY",
+        "generalName": "Wiosna",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-wiosna.928d70b7.svg",
+        "color": "#4F2B8B",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604e9d7f-4cb5-45b0-8006-a2365f000000",
+        "type": "PARTY",
+        "generalName": "Partia Zieloni",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-zieloni.357835e2.svg",
+        "color": "#006B54",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604e9dba-4cb5-45b0-8006-a237f5000000",
+        "type": "PARTY",
+        "generalName": "Platforma Obywatelska",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-po.2e91a901.svg",
+        "color": "#F68F2D",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604e9dd0-4cb5-45b0-8006-a238fc000000",
+        "type": "PARTY",
+        "generalName": "Razem",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-razem.7c45234e.webp",
+        "color": "#870F57",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604e9e84-4cb5-45b0-8006-a24078000000",
+        "type": "PARTY",
+        "generalName": "Unia Pracy",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-unia-pracy.8eba1474.svg",
+        "color": "#000000",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604e9ed7-4cb5-45b0-8006-a24363000000",
+        "type": "PARTY",
+        "generalName": "Porozumienie Jarosława Gowina",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-porozumienie.2bfe9c01.webp",
+        "color": "#2B2A7A",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604e9f13-4cb5-45b0-8006-a245c3000000",
+        "type": "PARTY",
+        "generalName": "Narodowe Odrodzenie Polski",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-nop.79e307d5.svg",
+        "color": "#C8102E",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60556924-4cb5-45b0-8006-efb178000000",
+        "type": "PARTY",
+        "generalName": "Cezary Świtała (Partia Libertarianie)",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1618615662636-%25C5%259Awita%25C5%2582a.jpg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "605569a5-4cb5-45b0-8006-efb1bf000000",
+        "type": "PARTY",
+        "generalName": "Karol Parkita (Możemy!)",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616210338838-LnqWl8ci_400x400.jpg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "605569c5-4cb5-45b0-8006-efb1d1000000",
+        "type": "PARTY",
+        "generalName": "Dariusz Szczotkowski (Niskie Składki)",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616210371859-d083f99826c2a4a1534a5d5f7825378a%252C1000%252C1000%252C1%252C0.jpg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60556a12-4cb5-45b0-8006-efb215000000",
+        "type": "PARTY",
+        "generalName": "Marek Szolc (Nowa Lewica)",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616210442990-z25087777IBG%252CRadny-Marek-Szolc.jpg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60556a73-4cb5-45b0-8006-efb29f000000",
+        "type": "PARTY",
+        "generalName": "Maciej Borysewicz (Platforma Obywatelska)",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616210545932-1118917_509910039_full.jpg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6057a82c-bd78-4700-8007-c706d1000000",
+        "type": "PARTY",
+        "generalName": "Prawo i Sprawiedliwość",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-pis.40dc337e.svg",
+        "color": "#263778",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6057b004-bd78-4700-8007-c83765000000",
+        "type": "PARTY",
+        "generalName": "Michał Nowicki (Odrodzenie Komunizmu)",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616359424543-unnamed.jpg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "605ddb24-a20a-4620-8007-375d0f000000",
+        "type": "PARTY",
+        "generalName": "Komunistyczna Partia Polski",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-kpp.fdb4ac75.webp",
+        "color": "#D7261E",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "605dde4e-a20a-4620-8007-377f67000000",
+        "type": "PARTY",
+        "generalName": "PolExit",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-polexit.cb370f2d.webp",
+        "color": "#27B04A",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "605ddf2d-a20a-4620-8007-378dcc000000",
+        "type": "PARTY",
+        "generalName": "Polska 2050 Szymona Hołowni",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-polska-2050.d0ac24dc.svg",
+        "color": "#FAC300",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "605de0ca-a20a-4620-8007-37a90a000000",
+        "type": "PARTY",
+        "generalName": "Federacja dla Rzeczypospolitej",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-federacja-dla-rzeczypospolitej.b13f875c.webp",
+        "color": "#0E2141",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "605de1a6-a20a-4620-8007-37b648000000",
+        "type": "PARTY",
+        "generalName": "Jacek Czerniak (Nowa Lewica)",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1616765346118-Jacek_Czerniak.jpg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b08c2-9e9c-4380-8006-1827ef000000",
+        "type": "PARTY",
+        "generalName": "Szymon Pękala (Wojna Idei)",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617627320533-avatar1.jpg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b4cab-9e9c-4380-8006-1c2066000000",
+        "type": "PARTY",
+        "generalName": "Wojciech Chudy (.Nowoczesna)",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617644697935-z23714695V%252CWojciech-Chudy.jpg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b88f6-9e9c-4380-8006-2186f0000000",
+        "type": "PARTY",
+        "generalName": "Federico Manunza (Młoda Unia)",
+        "logoUrl": "https://files.mypolitics.pl/frontend/public/icons/1641893468022-FB_IMG_1641893435322.jpg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606c6ba1-9e9c-4380-8006-2b1d56000000",
+        "type": "PARTY",
+        "generalName": "Jakub Kulesza (Wolnościowcy)",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1617718277336-kulesza1.jpg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606ccba5-9e9c-4380-8006-371fb8000000",
+        "type": "PARTY",
+        "generalName": "Polska Partia Robotnicza",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-ppr.a0e6ad8f.svg",
+        "color": "#1A1A1A",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6079c6f8-366a-4c40-8006-41d909000000",
+        "type": "PARTY",
+        "generalName": "Katarzyna Kretkowska (Nowa Lewica)",
+        "logoUrl": "https://files.mypolitics.pl/mypolitics-3/public/icons/1618593501602-Katarzyna%2520Kredkowska.jpg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60909dd3-7430-47d0-8006-c62f25000000",
+        "type": "PARTY",
+        "generalName": "Anarchokapitalizm",
+        "logoUrl": "fa-money-bill-transfer",
+        "color": "4",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60909de3-7430-47d0-8006-c62f64000000",
+        "type": "PARTY",
+        "generalName": "Minarchizm",
+        "logoUrl": "fa-shield-halved",
+        "color": "4",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60909dfc-7430-47d0-8006-c6308b000000",
+        "type": "PARTY",
+        "generalName": "Korwinizm",
+        "logoUrl": "mp-bow-tie",
+        "color": "35",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6091d576-7430-47d0-8006-d5c464000000",
+        "type": "PARTY",
+        "generalName": "Narodowy Socjalizm",
+        "logoUrl": "fa-triangle-exclamation",
+        "color": "40",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6091d582-7430-47d0-8006-d5c4a4000000",
+        "type": "PARTY",
+        "generalName": "Faszyzm",
+        "logoUrl": "mp-fasces",
+        "color": "42",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6096d3d3-7430-47d0-8006-1294b0000000",
+        "type": "PARTY",
+        "generalName": "Marksizm",
+        "logoUrl": "fa-book-open",
+        "color": "14",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6096e734-7430-47d0-8006-13bef3000000",
+        "type": "PARTY",
+        "generalName": "Anarchoprymitywizm",
+        "logoUrl": "fa-campground",
+        "color": "32",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6096e749-7430-47d0-8006-13c058000000",
+        "type": "PARTY",
+        "generalName": "Anarchokomunizm",
+        "logoUrl": "fa-hands-holding-circle",
+        "color": "1",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "609bb66d-7430-47d0-8006-4e36a1000000",
+        "type": "PARTY",
+        "generalName": "Anarchizm egoistyczny",
+        "logoUrl": "fa-user",
+        "color": "41",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60a6c936-7430-47d0-8006-d4e67f000000",
+        "type": "PARTY",
+        "generalName": "Paleolibertarianizm",
+        "logoUrl": "fa-hat-cowboy",
+        "color": "30",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60a6deaf-7430-47d0-8006-d68939000000",
+        "type": "PARTY",
+        "generalName": "Socjaldemokracja",
+        "logoUrl": "mp-rose",
+        "color": "13",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60ac385e-6898-43e0-8006-32d498000000",
+        "type": "PARTY",
+        "generalName": "Socjalliberalizm",
+        "logoUrl": "fa-handshake-simple",
+        "color": "2",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60b3e41e-77a5-4d70-8006-36df14000000",
+        "type": "PARTY",
+        "generalName": "Jeden z Wielu",
+        "logoUrl": "https://files.mypolitics.pl/frontend/public/icons/1643583199216-avatar_min.jpg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60be3e08-b364-4450-8006-c516a8000000",
+        "type": "PARTY",
+        "generalName": "Klasyczny Liberalizm",
+        "logoUrl": "mp-torch",
+        "color": "3",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60d7b323-1f40-44f0-8006-b34fb2000000",
+        "type": "PARTY",
+        "generalName": "Kałach",
+        "logoUrl": "https://files.mypolitics.pl/frontend/public/icons/1643583213766-ka%25C5%2582ach.jpg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "619082e7-9fc8-43b0-8006-9cb563000000",
+        "type": "PARTY",
+        "generalName": "Agoryzm",
+        "logoUrl": "fa-store",
+        "color": "18",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6192238a-3d95-4b00-8006-8c7b5f000000",
+        "type": "PARTY",
+        "generalName": "AgroUnia",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-agrounia.3a80a9b8.svg",
+        "color": "#16463C",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6198f1a6-ff32-4d00-8007-b8c70d000000",
+        "type": "PARTY",
+        "generalName": "Dawid Dobrogowski (Młoda Lewica)",
+        "logoUrl": "https://files.mypolitics.pl/frontend/public/icons/1641893636083-public-obraz_2021_08_15_170702_5ed8251698.png",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6198f1bd-ff32-4d00-8007-b8c7b0000000",
+        "type": "PARTY",
+        "generalName": "Jan Zygmuntowski (Niezrzeszony)",
+        "logoUrl": "https://files.mypolitics.pl/frontend/public/icons/1641893615417-public-obraz_2021_11_19_120358_1f28ccfdf8%2520%281%29.png",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61aa6485-5cf9-4170-8006-222b5d000000",
+        "type": "PARTY",
+        "generalName": "Michał Gramatyka (Polska 2050)",
+        "logoUrl": "https://files.mypolitics.pl/frontend/public/icons/1641893865428-Micha%25C5%2582%2520Gramatyka.jpg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61afb965-a18e-4db0-8007-ec5937000000",
+        "type": "PARTY",
+        "generalName": "Narodowy bolszewizm",
+        "logoUrl": "fa-circle-half-stroke",
+        "color": "39",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61b093a5-a18e-4db0-8007-efd969000000",
+        "type": "PARTY",
+        "generalName": "Anarchizm",
+        "logoUrl": "mp-anarchy",
+        "color": "42",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61b093c4-a18e-4db0-8007-efda49000000",
+        "type": "PARTY",
+        "generalName": "Socjalizm demokratyczny",
+        "logoUrl": "fa-people-carry-box",
+        "color": "26",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61b0a2ad-a18e-4db0-8007-f03dcd000000",
+        "type": "PARTY",
+        "generalName": "Konserwatywny liberalizm",
+        "logoUrl": "fa-scale-balanced",
+        "color": "22",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61b0b894-a18e-4db0-8007-f0c0f0000000",
+        "type": "PARTY",
+        "generalName": "Mutualizm",
+        "logoUrl": "fa-right-left",
+        "color": "15",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61b0ed11-a18e-4db0-8007-f244e5000000",
+        "type": "PARTY",
+        "generalName": "Anarchosyndykalizm",
+        "logoUrl": "fa-toolbox",
+        "color": "28",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61b0ed93-a18e-4db0-8007-f24744000000",
+        "type": "PARTY",
+        "generalName": "Socjalizm rynkowy",
+        "logoUrl": "fa-chart-pie",
+        "color": "16",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61b0eda5-a18e-4db0-8007-f247c4000000",
+        "type": "PARTY",
+        "generalName": "Narodowy kapitalizm",
+        "logoUrl": "fa-coins",
+        "color": "34",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61b0edcf-a18e-4db0-8007-f24a72000000",
+        "type": "PARTY",
+        "generalName": "Paleokonserwatyzm",
+        "logoUrl": "fa-scroll",
+        "color": "36",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61b0ee23-a18e-4db0-8007-f24b20000000",
+        "type": "PARTY",
+        "generalName": "Neokonserwatyzm",
+        "logoUrl": "fa-flag-usa",
+        "color": "9",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61b0ee36-a18e-4db0-8007-f24bbe000000",
+        "type": "PARTY",
+        "generalName": "Dengizm",
+        "logoUrl": "fa-yen-sign",
+        "color": "16",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61b0ee4f-a18e-4db0-8007-f24c0a000000",
+        "type": "PARTY",
+        "generalName": "Strasseryzm",
+        "logoUrl": "fa-hammer",
+        "color": "28",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61b0ee83-a18e-4db0-8007-f24d1f000000",
+        "type": "PARTY",
+        "generalName": "Marksizm-leninizm",
+        "logoUrl": "fa-star",
+        "color": "27",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61bfae6c-a18e-4db0-8007-4b090b000000",
+        "type": "PARTY",
+        "generalName": "Sebastian Maciejko (Porozumienie)",
+        "logoUrl": "https://files.mypolitics.pl/frontend/public/icons/1641893922464-public-obraz_2021_08_13_164648_294ded2cbf.png",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61bfaee4-a18e-4db0-8007-4b0c8c000000",
+        "type": "PARTY",
+        "generalName": "Błażej Mielnik (Młodzi dla Wolności)",
+        "logoUrl": "https://files.mypolitics.pl/frontend/public/icons/1641893824130-public-obraz_2021_10_13_193727_377c3bcbb6.png",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61bfaefd-a18e-4db0-8007-4b0d73000000",
+        "type": "PARTY",
+        "generalName": "Mateusz Merta (Młodzi Razem)",
+        "logoUrl": "https://files.mypolitics.pl/frontend/public/icons/1641893810251-public-obraz_2021_08_16_194237_bcc074d026.png",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61bfaf2b-a18e-4db0-8007-4b0fa4000000",
+        "type": "PARTY",
+        "generalName": "Jerzy Wcisła (Platforma Obywatelska)",
+        "logoUrl": "https://files.mypolitics.pl/frontend/public/icons/1641893798103-public-obraz_2021_06_17_155004_95225c2632.png",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61bfaf43-a18e-4db0-8007-4b0fe3000000",
+        "type": "PARTY",
+        "generalName": "Robert Anacki (Niezrzeszony)",
+        "logoUrl": "https://files.mypolitics.pl/frontend/public/icons/1641893788000-cdnv2-10470763_730374683698472_9050064462478073298_o_d21262e5d9.jpg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61c0c015-a18e-4db0-8007-52a3fa000000",
+        "type": "PARTY",
+        "generalName": "Andrzej Prendke (Młodzi .Nowocześni)",
+        "logoUrl": "https://files.mypolitics.pl/frontend/public/icons/1641893933687-E9WV6VEX0Acb9zi.jpeg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61c0c7de-a18e-4db0-8007-530f95000000",
+        "type": "PARTY",
+        "generalName": "Pinochetyzm",
+        "logoUrl": "fa-medal",
+        "color": "25",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61ce05e1-7978-4090-8006-c5f0d3000000",
+        "type": "PARTY",
+        "generalName": "Minarchosocjalizm",
+        "logoUrl": "fa-shield-heart",
+        "color": "29",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61d2d0d5-8543-4903-8bfb-4b6bcd000000",
+        "type": "PARTY",
+        "generalName": "Narodowy konserwatyzm",
+        "logoUrl": "fa-house-flag",
+        "color": "36",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61d2e199-8543-4900-83a2-4c3371000000",
+        "type": "PARTY",
+        "generalName": "Kapitalizm państwowy",
+        "logoUrl": "fa-building-flag",
+        "color": "43",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61d5e30b-8543-4903-860c-670e9f000000",
+        "type": "PARTY",
+        "generalName": "Stalinizm",
+        "logoUrl": "fa-user-lock",
+        "color": "39",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61d8f08c-8543-4902-852c-7d8938000000",
+        "type": "PARTY",
+        "generalName": "Julia Polakowska (KORWiN)",
+        "logoUrl": "https://files.mypolitics.pl/frontend/public/icons/1641893705518-public-obraz_2021_06_09_152740_d3f7c213b2.png",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61de1fe8-2d02-4150-8008-5cef00000000",
+        "type": "PARTY",
+        "generalName": "Polski falangizm",
+        "logoUrl": "fa-chess-knight",
+        "color": "33",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "61dea5c3-2d02-4150-8008-5e26b4000000",
+        "type": "PARTY",
+        "generalName": "Frankizm",
+        "logoUrl": "fa-monument",
+        "color": "2",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "620934c2-33a0-41c0-8007-031b1f000000",
+        "type": "PARTY",
+        "generalName": "Hoppeanizm",
+        "logoUrl": "fa-house-lock",
+        "color": "44",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "620955fc-33a0-41c0-8007-03c292000000",
+        "type": "PARTY",
+        "generalName": "Konserwatywny socjalizm",
+        "logoUrl": "fa-house-chimney",
+        "color": "20",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "62097dc8-33a0-41c0-8007-0529b3000000",
+        "type": "PARTY",
+        "generalName": "Ekofaszyzm",
+        "logoUrl": "fa-seedling",
+        "color": "6",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "62098c00-33a0-41c0-8007-05b775000000",
+        "type": "PARTY",
+        "generalName": "Konserwatyzm paternalistyczny",
+        "logoUrl": "fa-hands-holding-child",
+        "color": "9",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "620d4fa4-ae02-40a0-800a-c434d9000000",
+        "type": "PARTY",
+        "generalName": "Liberalizm",
+        "logoUrl": "fa-feather-pointed",
+        "color": "8",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "62102baf-ae02-40a0-800a-d9c31a000000",
+        "type": "PARTY",
+        "generalName": "Monarcho-kapitalizm",
+        "logoUrl": "fa-chess-king",
+        "color": "45",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6212c785-ae02-40a0-800a-ec3397000000",
+        "type": "PARTY",
+        "generalName": "Neolibertarianizm",
+        "logoUrl": "fa-unlock-keyhole",
+        "color": "23",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6213b145-ae02-40a0-800a-eec053000000",
+        "type": "PARTY",
+        "generalName": "Socjalautorytaryzm",
+        "logoUrl": "fa-hand-back-fist",
+        "color": "37",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "622cfbea-5d7f-4b20-8009-63884d000000",
+        "type": "PARTY",
+        "generalName": "Anarchopacyfizm",
+        "logoUrl": "fa-dove",
+        "color": "10",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "622cfc14-5d7f-4b20-8009-638a9a000000",
+        "type": "PARTY",
+        "generalName": "Trockizm",
+        "logoUrl": "fa-earth-americas",
+        "color": "1",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "622cfc4d-5d7f-4b20-8009-638daa000000",
+        "type": "PARTY",
+        "generalName": "Socjallibertarianizm",
+        "logoUrl": "fa-hand-holding-hand",
+        "color": "7",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "622d0cad-5d7f-4b20-8009-64474d000000",
+        "type": "PARTY",
+        "generalName": "Lewicowy nacjonalizm",
+        "logoUrl": "fa-users-rays",
+        "color": "27",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "622d0cdf-5d7f-4b20-8009-644788000000",
+        "type": "PARTY",
+        "generalName": "Opiekuńczy szowinizm",
+        "logoUrl": "fa-door-closed",
+        "color": "38",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "622d3a7a-5d7f-4b20-8009-656bf1000000",
+        "type": "PARTY",
+        "generalName": "Socjalizm Gandhijski",
+        "logoUrl": "fa-dharmachakra",
+        "color": "12",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "62320db0-5d7f-4b20-8009-7d5020000000",
+        "type": "PARTY",
+        "generalName": "Liberalny konserwatyzm",
+        "logoUrl": "fa-landmark-dome",
+        "color": "22",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "625802f9-5d7f-4b20-8009-2f19af000000",
+        "type": "PARTY",
+        "generalName": "Narodowy syndykalizm",
+        "logoUrl": "fa-trowel-bricks",
+        "color": "44",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "62580e9d-5d7f-4b20-8009-2f48d2000000",
+        "type": "PARTY",
+        "generalName": "Liberałtarianizm",
+        "logoUrl": "fa-unlock",
+        "color": "17",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "625b1c50-5d7f-4b20-8009-3d8964000000",
+        "type": "PARTY",
+        "generalName": "Wolnościowy socjalizm rynkowy",
+        "logoUrl": "fa-people-arrows",
+        "color": "5",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "625d8bc8-5d7f-4b20-8009-465d5b000000",
+        "type": "PARTY",
+        "generalName": "Konserwatyzm amerykański",
+        "logoUrl": "fa-republican",
+        "color": "14",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "625d9061-5d7f-4b20-8009-46cce5000000",
+        "type": "PARTY",
+        "generalName": "Liberalizm amerykański",
+        "logoUrl": "fa-democrat",
+        "color": "21",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "625fe52d-5d7f-4b20-8009-54ab8f000000",
+        "type": "PARTY",
+        "generalName": "Socjalizm chrześcijański",
+        "logoUrl": "fa-bread-slice",
+        "color": "11",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "625fe752-5d7f-4b20-8009-54c2c7000000",
+        "type": "PARTY",
+        "generalName": "Chrześcijański komunizm",
+        "logoUrl": "fa-fish",
+        "color": "24",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "62680641-5d7f-4b20-8009-8a1918000000",
+        "type": "PARTY",
+        "generalName": "Beata Maciejewska (Lewica)",
+        "logoUrl": "https://files.mypolitics.pl/frontend/public/icons/1650984510721-veaj-n3d_400x400.jpg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "627addf0-5d7f-4b20-8009-058004000000",
+        "type": "PARTY",
+        "generalName": "Wolnościowcy",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-wolnosciowcy.3bb44ccf.svg",
+        "color": "#35134F",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "6283c8a7-5d7f-4b20-8009-349648000000",
+        "type": "PARTY",
+        "generalName": "Narodowy anarchizm",
+        "logoUrl": "fa-tent",
+        "color": "19",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "628bb8b6-5d7f-4b20-8009-6657cc000000",
+        "type": "PARTY",
+        "generalName": "Karol Jezuit (Młodzi dla Wolności)",
+        "logoUrl": "https://files.mypolitics.pl/frontend/public/icons/1653323956364-Karol%2520Jezuit.jpg",
+        "color": "#757575",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "62c9bd9b-6485-41f0-8008-9470f6000000",
+        "type": "PARTY",
+        "generalName": "Socjalizm XXI wieku (niegotowe)",
+        "logoUrl": "fa-oil-well",
+        "color": "26",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "62d18768-6485-41f0-8008-bc3cdf000000",
+        "type": "PARTY",
+        "generalName": "Konserwatywny libertarianizm (niegotowe)",
+        "logoUrl": "fa-book-bible",
+        "color": "17",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "62ed118b-6485-41f0-8008-4dccec000000",
+        "type": "PARTY",
+        "generalName": "Autorytarny Libertarianizm (niegotowe)",
+        "logoUrl": "fa-building-lock",
+        "color": "45",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "630f8c33-6485-41f0-8008-db9277000000",
+        "type": "PARTY",
+        "generalName": "Neoluddyzm (niegotowe)",
+        "logoUrl": "mp-gear-slash",
+        "color": "31",
+        "avatar": null,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "6050b1e9-4cb5-45b0-8006-bdebdf000000",
+    "title": "2137values",
+    "description": null,
+    "questionCount": 250,
+    "averageFinishTime": 24,
+    "createdAt": "2021-03-16T13:26:01.154Z",
+    "tags": ["listing", "politics", "entertainment"],
+    "slugs": ["2137values"],
+    "project": {
+      "id": "6050b1e9-4cb5-45b0-8006-bdebdf000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "611f7b4c-dbf2-4490-8006-202fd8000000",
+        "type": "IDEOLOGY",
+        "generalName": "Wolność",
+        "logoUrl": "fa-dove",
+        "color": "#ffdf00",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7b5b-dbf2-4490-8006-20314b000000",
+        "type": "IDEOLOGY",
+        "generalName": "Bezpieczeństwo",
+        "logoUrl": "fa-shield-halved",
+        "color": "#014598",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7b67-dbf2-4490-8006-2031a6000000",
+        "type": "IDEOLOGY",
+        "generalName": "Leseferyzm",
+        "logoUrl": "fa-cart-shopping",
+        "color": "#00dc7b",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7b88-dbf2-4490-8006-203216000000",
+        "type": "IDEOLOGY",
+        "generalName": "Regulacjonizm",
+        "logoUrl": "fa-sliders",
+        "color": "#d72400",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7b9b-dbf2-4490-8006-203249000000",
+        "type": "IDEOLOGY",
+        "generalName": "Socjalizm",
+        "logoUrl": "mp-hammer-sickle",
+        "color": "#d72400",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7bac-dbf2-4490-8006-20324b000000",
+        "type": "IDEOLOGY",
+        "generalName": "Kapitalizm",
+        "logoUrl": "fa-coins",
+        "color": "#00dc7b",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7bdc-dbf2-4490-8006-203394000000",
+        "type": "IDEOLOGY",
+        "generalName": "Wolny handel",
+        "logoUrl": "fa-ship",
+        "color": "#00dc7b",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7be8-dbf2-4490-8006-203395000000",
+        "type": "IDEOLOGY",
+        "generalName": "Protekcjonizm",
+        "logoUrl": "fa-shield",
+        "color": "#d72400",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7c13-dbf2-4490-8006-20351c000000",
+        "type": "IDEOLOGY",
+        "generalName": "Decentralizacja",
+        "logoUrl": "fa-shop",
+        "color": "#00dc7b",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7c2f-dbf2-4490-8006-20354a000000",
+        "type": "IDEOLOGY",
+        "generalName": "Centralizacja",
+        "logoUrl": "fa-landmark",
+        "color": "#d72400",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7c3f-dbf2-4490-8006-2035a5000000",
+        "type": "IDEOLOGY",
+        "generalName": "Federalizm",
+        "logoUrl": "fa-map",
+        "color": "#ffdf00",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7c4c-dbf2-4490-8006-2036c0000000",
+        "type": "IDEOLOGY",
+        "generalName": "Unitaryzm",
+        "logoUrl": "fa-landmark-dome",
+        "color": "#014598",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7c5d-dbf2-4490-8006-2037c9000000",
+        "type": "IDEOLOGY",
+        "generalName": "Indywidualizm",
+        "logoUrl": "fa-person",
+        "color": "#ffdf00",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7c6c-dbf2-4490-8006-2037ca000000",
+        "type": "IDEOLOGY",
+        "generalName": "Kolektywizm",
+        "logoUrl": "fa-handshake",
+        "color": "#014598",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7cb3-dbf2-4490-8006-203892000000",
+        "type": "IDEOLOGY",
+        "generalName": "Demokracja",
+        "logoUrl": "fa-check-to-slot",
+        "color": "#ffdf00",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7cd2-dbf2-4490-8006-203915000000",
+        "type": "IDEOLOGY",
+        "generalName": "Autorytaryzm",
+        "logoUrl": "fa-crown",
+        "color": "#014598",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7ce4-dbf2-4490-8006-203971000000",
+        "type": "IDEOLOGY",
+        "generalName": "Państwo minimalne",
+        "logoUrl": "fa-user-shield",
+        "color": "#00dc7b",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7cf9-dbf2-4490-8006-203a30000000",
+        "type": "IDEOLOGY",
+        "generalName": "Państwo opiekuńcze",
+        "logoUrl": "fa-hand-holding-heart",
+        "color": "#d72400",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7d0b-dbf2-4490-8006-203ad1000000",
+        "type": "IDEOLOGY",
+        "generalName": "Egalitaryzm",
+        "logoUrl": "fa-equals",
+        "color": "#ffdf00",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7d14-dbf2-4490-8006-203ad2000000",
+        "type": "IDEOLOGY",
+        "generalName": "Elitaryzm",
+        "logoUrl": "mp-pyramid",
+        "color": "#014598",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7d28-dbf2-4490-8006-203afb000000",
+        "type": "IDEOLOGY",
+        "generalName": "Kara",
+        "logoUrl": "fa-gavel",
+        "color": "#014598",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7d50-dbf2-4490-8006-203c5b000000",
+        "type": "IDEOLOGY",
+        "generalName": "Resocjalizacja",
+        "logoUrl": "fa-file-pen",
+        "color": "#ffdf00",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7d7a-dbf2-4490-8006-203e8d000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pacyfizm",
+        "logoUrl": "fa-peace",
+        "color": "#64acec",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7d84-dbf2-4490-8006-203e8e000000",
+        "type": "IDEOLOGY",
+        "generalName": "Militaryzm",
+        "logoUrl": "fa-jet-fighter",
+        "color": "#f2a00c",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7d8d-dbf2-4490-8006-203f1b000000",
+        "type": "IDEOLOGY",
+        "generalName": "Ekologia",
+        "logoUrl": "fa-recycle",
+        "color": "#d72400",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7d98-dbf2-4490-8006-203f1c000000",
+        "type": "IDEOLOGY",
+        "generalName": "Industrializm",
+        "logoUrl": "fa-industry",
+        "color": "#00dc7b",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7da4-dbf2-4490-8006-203f31000000",
+        "type": "IDEOLOGY",
+        "generalName": "Postęp techniczny",
+        "logoUrl": "fa-rocket",
+        "color": "#c500b3",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7db0-dbf2-4490-8006-204112000000",
+        "type": "IDEOLOGY",
+        "generalName": "Prymitywizm",
+        "logoUrl": "fa-tree",
+        "color": "#96c250",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7dcb-dbf2-4490-8006-204178000000",
+        "type": "IDEOLOGY",
+        "generalName": "Globalizm",
+        "logoUrl": "fa-earth-europe",
+        "color": "#64acec",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7dd4-dbf2-4490-8006-204241000000",
+        "type": "IDEOLOGY",
+        "generalName": "Izolacjonizm",
+        "logoUrl": "mp-fence",
+        "color": "#f2a00c",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7de2-dbf2-4490-8006-204260000000",
+        "type": "IDEOLOGY",
+        "generalName": "Kosmopolityzm",
+        "logoUrl": "fa-passport",
+        "color": "#64acec",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7def-dbf2-4490-8006-2042e3000000",
+        "type": "IDEOLOGY",
+        "generalName": "Nacjonalizm",
+        "logoUrl": "fa-flag",
+        "color": "#f2a00c",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7dfe-dbf2-4490-8006-20433e000000",
+        "type": "IDEOLOGY",
+        "generalName": "Multikulturalizm",
+        "logoUrl": "fa-people-group",
+        "color": "#64acec",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7e0d-dbf2-4490-8006-204394000000",
+        "type": "IDEOLOGY",
+        "generalName": "Asymilacjonizm",
+        "logoUrl": "fa-people-line",
+        "color": "#f2a00c",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7e1d-dbf2-4490-8006-2043c7000000",
+        "type": "IDEOLOGY",
+        "generalName": "Tradycjonalizm",
+        "logoUrl": "fa-hourglass-half",
+        "color": "#96c250",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7e27-dbf2-4490-8006-204422000000",
+        "type": "IDEOLOGY",
+        "generalName": "Progresywizm",
+        "logoUrl": "fa-arrow-trend-up",
+        "color": "#c500b3",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7e3f-dbf2-4490-8006-20453b000000",
+        "type": "IDEOLOGY",
+        "generalName": "Technokracja",
+        "logoUrl": "fa-user-gear",
+        "color": "#014598",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7e53-dbf2-4490-8006-2045aa000000",
+        "type": "IDEOLOGY",
+        "generalName": "Populizm",
+        "logoUrl": "fa-bullhorn",
+        "color": "#ffdf00",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7e7c-dbf2-4490-8006-2047f5000000",
+        "type": "IDEOLOGY",
+        "generalName": "Religijność",
+        "logoUrl": "fa-church",
+        "color": "#96c250",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7eab-dbf2-4490-8006-20488f000000",
+        "type": "IDEOLOGY",
+        "generalName": "Laicyzm",
+        "logoUrl": "fa-scissors",
+        "color": "#c500b3",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7eff-dbf2-4490-8006-204b24000000",
+        "type": "IDEOLOGY",
+        "generalName": "Rewolucjonizm",
+        "logoUrl": "fa-hand-fist",
+        "color": "#c500b3",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "611f7f0a-dbf2-4490-8006-204b75000000",
+        "type": "IDEOLOGY",
+        "generalName": "Reformizm",
+        "logoUrl": "fa-lightbulb",
+        "color": "#96c250",
+        "avatar": null,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "604d5c72-4cb5-45b0-8006-901e9b000000",
+    "title": "Polityka USA",
+    "description": null,
+    "questionCount": 32,
+    "averageFinishTime": 13,
+    "createdAt": "2021-03-14T00:44:34.233Z",
+    "tags": ["listing", "world", "politics"],
+    "slugs": ["polityka-usa"],
+    "project": {
+      "id": "604d5c72-4cb5-45b0-8006-901e9b000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "604d5e9c-4cb5-45b0-8006-902d03000000",
+        "type": "IDEOLOGY",
+        "generalName": "Leseferyzm",
+        "logoUrl": "fa-money-bill-wave",
+        "color": "19",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d5eb8-4cb5-45b0-8006-902d6b000000",
+        "type": "IDEOLOGY",
+        "generalName": "Interwencjonizm",
+        "logoUrl": "fa-gear",
+        "color": "14",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d5f1a-4cb5-45b0-8006-90304f000000",
+        "type": "IDEOLOGY",
+        "generalName": "Progresywizm",
+        "logoUrl": "fa-arrow-trend-up",
+        "color": "24",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d5f2c-4cb5-45b0-8006-9030ea000000",
+        "type": "IDEOLOGY",
+        "generalName": "Tradycjonalizm",
+        "logoUrl": "fa-hourglass-half",
+        "color": "20",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d5fad-4cb5-45b0-8006-9033cc000000",
+        "type": "IDEOLOGY",
+        "generalName": "Ekologia",
+        "logoUrl": "fa-leaf",
+        "color": "18",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d5fc2-4cb5-45b0-8006-903504000000",
+        "type": "IDEOLOGY",
+        "generalName": "Industrializm",
+        "logoUrl": "fa-industry",
+        "color": "42",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d64e0-4cb5-45b0-8006-9056dc000000",
+        "type": "IDEOLOGY",
+        "generalName": "DSA",
+        "logoUrl": "mp-rose",
+        "color": "27",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d6500-4cb5-45b0-8006-905822000000",
+        "type": "IDEOLOGY",
+        "generalName": "Libertarian Party",
+        "logoUrl": "mp-torch",
+        "color": "17",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d6558-4cb5-45b0-8006-905b5a000000",
+        "type": "IDEOLOGY",
+        "generalName": "Green New Deal",
+        "logoUrl": "fa-seedling",
+        "color": "32",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d5de6-4cb5-45b0-8006-9029d8000000",
+        "type": "PARTY",
+        "generalName": "Partia Demokratyczna",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-us-democratic.da1342ae.svg",
+        "color": "#031BBB",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604d5f58-4cb5-45b0-8006-903223000000",
+        "type": "PARTY",
+        "generalName": "Partia Republikańska",
+        "logoUrl": "https://assets.mypolitics.pl/assets/library/party-us-republican.9deddcd4.svg",
+        "color": "#E4202C",
+        "avatar": null,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "60683ab9-9e9c-4380-8006-f2db00000000",
+    "title": "Test męskości",
+    "description": null,
+    "questionCount": 50,
+    "averageFinishTime": 9,
+    "createdAt": "2021-04-03T09:51:53.701Z",
+    "tags": ["listing", "entertainment"],
+    "slugs": ["test-meskosci"],
+    "project": {
+      "id": "60683ab9-9e9c-4380-8006-f2db00000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "60684bfd-9e9c-4380-8006-f3e048000000",
+        "type": "IDEOLOGY",
+        "generalName": "Czystość",
+        "logoUrl": "fa-spa",
+        "color": "8",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60684c8a-9e9c-4380-8006-f3e787000000",
+        "type": "IDEOLOGY",
+        "generalName": "Rozpusta",
+        "logoUrl": "fa-mars-and-venus",
+        "color": "26",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60684e43-9e9c-4380-8006-f402db000000",
+        "type": "IDEOLOGY",
+        "generalName": "Samokontrola",
+        "logoUrl": "fa-brain",
+        "color": "17",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "60684ea4-9e9c-4380-8006-f408af000000",
+        "type": "IDEOLOGY",
+        "generalName": "Uzależnienie",
+        "logoUrl": "fa-link",
+        "color": "42",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606851c6-9e9c-4380-8006-f447a8000000",
+        "type": "IDEOLOGY",
+        "generalName": "Rogacz",
+        "logoUrl": "mp-antlers",
+        "color": "30",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606856e1-9e9c-4380-8006-f49aa8000000",
+        "type": "IDEOLOGY",
+        "generalName": "Incel",
+        "logoUrl": "fa-heart-crack",
+        "color": "43",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606859ac-9e9c-4380-8006-f4d946000000",
+        "type": "IDEOLOGY",
+        "generalName": "Biały rycerz",
+        "logoUrl": "fa-chess-knight",
+        "color": "9",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606a1523-9e9c-4380-8006-0bd86a000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pogarda dla kobiet",
+        "logoUrl": "fa-thumbs-down",
+        "color": "27",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606a157f-9e9c-4380-8006-0bdddb000000",
+        "type": "IDEOLOGY",
+        "generalName": "Szacunek dla kobiet",
+        "logoUrl": "fa-hand-holding-heart",
+        "color": "19",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606a2157-9e9c-4380-8006-0cf5af000000",
+        "type": "IDEOLOGY",
+        "generalName": "Męskość",
+        "logoUrl": "fa-mars",
+        "color": "35",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606a220b-9e9c-4380-8006-0d0f58000000",
+        "type": "IDEOLOGY",
+        "generalName": "Zniewieścienie",
+        "logoUrl": "fa-venus",
+        "color": "11",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606a424c-9e9c-4380-8006-109437000000",
+        "type": "IDEOLOGY",
+        "generalName": "Dżentelmen",
+        "logoUrl": "mp-top-hat",
+        "color": "44",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b6e41-9e9c-4380-8006-1f1665000000",
+        "type": "IDEOLOGY",
+        "generalName": "Uliczny wojownik",
+        "logoUrl": "fa-hand-fist",
+        "color": "40",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b6ecc-9e9c-4380-8006-1f2275000000",
+        "type": "IDEOLOGY",
+        "generalName": "Pacyfista",
+        "logoUrl": "fa-peace",
+        "color": "6",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b6f7a-9e9c-4380-8006-1f2dd7000000",
+        "type": "IDEOLOGY",
+        "generalName": "Prolife",
+        "logoUrl": "fa-baby",
+        "color": "1",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "606b5638-9e9c-4380-8006-1cd6f1000000",
+        "type": "PARTY",
+        "generalName": "Simp",
+        "logoUrl": "fa-hands-praying",
+        "color": "13",
+        "avatar": "1;2;3:161;4:3;9:0;10:2;12:6;14:1;15:4;17:10",
+        "isHidden": false
+      },
+      {
+        "id": "606b58e8-9e9c-4380-8006-1d15e7000000",
+        "type": "PARTY",
+        "generalName": "Mizogin",
+        "logoUrl": "fa-face-angry",
+        "color": "14",
+        "avatar": "1;2;3:180;4:2;5:1;6:5;12:7;13:3;15:6;17:14",
+        "isHidden": false
+      },
+      {
+        "id": "606b5f22-9e9c-4380-8006-1da349000000",
+        "type": "PARTY",
+        "generalName": "Galant",
+        "logoUrl": "fa-user-tie",
+        "color": "3",
+        "avatar": "1;2;3:273;6:2;9:4;12:7;14:3;15:5;17:12",
+        "isHidden": false
+      },
+      {
+        "id": "606b5f2c-9e9c-4380-8006-1da3db000000",
+        "type": "PARTY",
+        "generalName": "Dres",
+        "logoUrl": "fa-dumbbell",
+        "color": "5",
+        "avatar": "1;2;3:148;4:2;5:1;6:4;15:6;17:13",
+        "isHidden": false
+      },
+      {
+        "id": "606b65c2-9e9c-4380-8006-1e2720000000",
+        "type": "PARTY",
+        "generalName": "Spermiarz",
+        "logoUrl": "fa-fire-flame-curved",
+        "color": "25",
+        "avatar": "1;2;3:133;4:4;6:3;9:5;12:4;14:4;15:6;17:19",
+        "isHidden": false
+      },
+      {
+        "id": "606b682a-9e9c-4380-8006-1e61eb000000",
+        "type": "PARTY",
+        "generalName": "Luzak",
+        "logoUrl": "fa-umbrella-beach",
+        "color": "7",
+        "avatar": "1;2;3:251;6:7;9:3;12:13;15:2;17:5",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "604f4ee0-4cb5-45b0-8006-aa9a8b000000",
+    "title": "Orientacja seksualna",
+    "description": null,
+    "questionCount": 18,
+    "averageFinishTime": 6,
+    "createdAt": "2021-03-15T12:11:12.088Z",
+    "tags": ["listing", "entertainment"],
+    "slugs": ["orientacja-seksualna"],
+    "project": {
+      "id": "604f4ee0-4cb5-45b0-8006-aa9a8b000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "604f50f9-4cb5-45b0-8006-aae927000000",
+        "type": "IDEOLOGY",
+        "generalName": "Super Straight",
+        "logoUrl": "fa-arrow-up",
+        "color": "16",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604f52b6-4cb5-45b0-8006-ab26b5000000",
+        "type": "IDEOLOGY",
+        "generalName": "Homoseksualizm",
+        "logoUrl": "fa-rainbow",
+        "color": "26",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604f52c9-4cb5-45b0-8006-ab29d7000000",
+        "type": "IDEOLOGY",
+        "generalName": "Heteroseksualizm",
+        "logoUrl": "fa-venus-mars",
+        "color": "41",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604f52f0-4cb5-45b0-8006-ab2dd7000000",
+        "type": "IDEOLOGY",
+        "generalName": "Aseksualizm",
+        "logoUrl": "fa-heart",
+        "color": "24",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604f5312-4cb5-45b0-8006-ab3256000000",
+        "type": "IDEOLOGY",
+        "generalName": "Biseksualizm",
+        "logoUrl": "fa-right-left",
+        "color": "22",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604f5094-4cb5-45b0-8006-aadca9000000",
+        "type": "PARTY",
+        "generalName": "Homoseksualizm",
+        "logoUrl": "fa-rainbow",
+        "color": "26",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604f50a0-4cb5-45b0-8006-aaddf9000000",
+        "type": "PARTY",
+        "generalName": "Aseksualizm",
+        "logoUrl": "fa-heart",
+        "color": "24",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604f50a9-4cb5-45b0-8006-aadfa3000000",
+        "type": "PARTY",
+        "generalName": "Biseksualizm",
+        "logoUrl": "fa-right-left",
+        "color": "22",
+        "avatar": null,
+        "isHidden": false
+      },
+      {
+        "id": "604f50b6-4cb5-45b0-8006-aae046000000",
+        "type": "PARTY",
+        "generalName": "Heteroseksualizm",
+        "logoUrl": "fa-venus-mars",
+        "color": "41",
+        "avatar": null,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "2c095092-26c4-447c-8bbb-ea7ae1000000",
+    "title": "myPolitics Europa 3.0 – Jakiej Europy chcesz?",
+    "description": "Jak powinna wyglądać Europa przyszłości? Odpowiedz na pytania o integrację, gospodarkę, wartości, klimat, migrację, demokrację i bezpieczeństwo. Zobacz, do których europejskich nurtów myślenia jest Ci najbliżej.",
+    "questionCount": 52,
+    "averageFinishTime": 7,
+    "createdAt": null,
+    "tags": ["edu-programme", "world", "politics"],
+    "slugs": ["europe"],
+    "project": {
+      "id": "2c095092-26c4-447c-8bbb-ea7ae1000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "16b458a7-8299-429b-ac25-314c54453f0b",
+        "type": "IDENTITY",
+        "generalName": "Zielony federalista",
+        "logoUrl": null,
+        "color": "#2E7D32",
+        "avatar": "1;4;1:125",
+        "isHidden": false
+      },
+      {
+        "id": "e0c37a9d-fc37-47ce-b50b-6b3c8f146102",
+        "type": "IDENTITY",
+        "generalName": "Europejski socjaldemokrata",
+        "logoUrl": null,
+        "color": "#C62828",
+        "avatar": "1;4;1:156",
+        "isHidden": false
+      },
+      {
+        "id": "1889e1f4-d486-4be2-9869-2d4ab2a33d44",
+        "type": "IDENTITY",
+        "generalName": "Liberalny federalista",
+        "logoUrl": null,
+        "color": "#F9A825",
+        "avatar": "1;4;1:223",
+        "isHidden": false
+      },
+      {
+        "id": "b7e8c771-c190-403b-b079-5bedcfa2b7de",
+        "type": "IDENTITY",
+        "generalName": "Socjalny federalista",
+        "logoUrl": null,
+        "color": "#AD1457",
+        "avatar": "1;4;1:204",
+        "isHidden": false
+      },
+      {
+        "id": "b15de249-eac7-4b96-96e5-74a82982387b",
+        "type": "IDENTITY",
+        "generalName": "Europejski chadek",
+        "logoUrl": null,
+        "color": "#1565C0",
+        "avatar": "1;4;1:166",
+        "isHidden": false
+      },
+      {
+        "id": "3babd151-48bc-46c9-87bf-aa6d92f4614c",
+        "type": "IDENTITY",
+        "generalName": "Integracyjny technokrata",
+        "logoUrl": null,
+        "color": "#546E7A",
+        "avatar": "1;4;1:140",
+        "isHidden": false
+      },
+      {
+        "id": "ef59604b-4910-4024-b650-cac353525680",
+        "type": "IDENTITY",
+        "generalName": "Proeuropejski reformista",
+        "logoUrl": null,
+        "color": "#0288D1",
+        "avatar": "1;4;1:225",
+        "isHidden": false
+      },
+      {
+        "id": "ff753935-43ab-45a6-9e71-a4fed36898db",
+        "type": "IDENTITY",
+        "generalName": "Zielony liberał",
+        "logoUrl": null,
+        "color": "#7CB342",
+        "avatar": "1;4;1:236",
+        "isHidden": false
+      },
+      {
+        "id": "ff27eb6d-0ecc-44f4-afc0-229c9b071965",
+        "type": "IDENTITY",
+        "generalName": "Konserwatywny integracjonista",
+        "logoUrl": null,
+        "color": "#283593",
+        "avatar": "1;4;1:85",
+        "isHidden": false
+      },
+      {
+        "id": "93d60be4-0405-43e4-92e3-b7921ff91244",
+        "type": "IDENTITY",
+        "generalName": "Atlantycki liberalny internacjonalista",
+        "logoUrl": null,
+        "color": "#00838F",
+        "avatar": "1;4;1:139",
+        "isHidden": false
+      },
+      {
+        "id": "f8d14f9c-2707-4e29-82f5-ed768a51bb73",
+        "type": "IDENTITY",
+        "generalName": "Europejski solidaryzm",
+        "logoUrl": null,
+        "color": "#E64A19",
+        "avatar": "1;4;1:154",
+        "isHidden": false
+      },
+      {
+        "id": "758bb0cb-cb7a-488c-9476-13f00ca2e131",
+        "type": "IDENTITY",
+        "generalName": "Europejski realista strategiczny",
+        "logoUrl": null,
+        "color": "#37474F",
+        "avatar": "1;4;1:100",
+        "isHidden": false
+      },
+      {
+        "id": "980d0ae3-a487-4ff5-8818-b98fb3bc870b",
+        "type": "IDENTITY",
+        "generalName": "Pragmatyczny konfederalista",
+        "logoUrl": null,
+        "color": "#5C6BC0",
+        "avatar": "1;4;1:212",
+        "isHidden": false
+      },
+      {
+        "id": "fa7254e5-50cf-4dc4-9036-d858bb923c5b",
+        "type": "IDENTITY",
+        "generalName": "Liberalny suwerenista",
+        "logoUrl": null,
+        "color": "#FFB300",
+        "avatar": "1;4;1:130",
+        "isHidden": false
+      },
+      {
+        "id": "0d241a7a-663a-44f4-a49f-9268f3c9c7e4",
+        "type": "IDENTITY",
+        "generalName": "Rynkowy eurorealista",
+        "logoUrl": null,
+        "color": "#EF6C00",
+        "avatar": "1;4;1:96",
+        "isHidden": false
+      },
+      {
+        "id": "4b9084e4-9dd1-46f5-b01a-3c883428d68b",
+        "type": "IDENTITY",
+        "generalName": "Narodowy konserwatysta",
+        "logoUrl": null,
+        "color": "#4E342E",
+        "avatar": "1;4;1:136",
+        "isHidden": false
+      },
+      {
+        "id": "14db8703-1508-4622-8e96-09c570233d72",
+        "type": "IDENTITY",
+        "generalName": "Suwerenistyczny konserwatysta",
+        "logoUrl": null,
+        "color": "#6D4C41",
+        "avatar": "1;4;1:183",
+        "isHidden": false
+      },
+      {
+        "id": "c86a16a6-b9fc-40eb-a24b-00fdd2322518",
+        "type": "IDENTITY",
+        "generalName": "Europejski libertarianin",
+        "logoUrl": null,
+        "color": "#FDD835",
+        "avatar": "1;4;1:121",
+        "isHidden": false
+      },
+      {
+        "id": "ed85134d-328b-4293-b988-b16dca42cd91",
+        "type": "IDENTITY",
+        "generalName": "Socjalista eurosceptyczny",
+        "logoUrl": null,
+        "color": "#B71C1C",
+        "avatar": "1;4;1:148",
+        "isHidden": false
+      },
+      {
+        "id": "a3dadc0e-dc89-4aff-b3d6-c9a76e405ba1",
+        "type": "IDENTITY",
+        "generalName": "Suwerenistyczny ekosocjalista",
+        "logoUrl": null,
+        "color": "#558B2F",
+        "avatar": "1;4;1:227",
+        "isHidden": false
+      },
+      {
+        "id": "21f36491-0722-421e-be38-c8c180c783a9",
+        "type": "IDENTITY",
+        "generalName": "Zielony lokalista",
+        "logoUrl": null,
+        "color": "#43A047",
+        "avatar": "1;4;1:248",
+        "isHidden": false
+      },
+      {
+        "id": "8952bad0-fba5-4d37-85d6-f2f264d3ddc6",
+        "type": "IDENTITY",
+        "generalName": "Republikanin komunitarystyczny",
+        "logoUrl": null,
+        "color": "#8D6E63",
+        "avatar": "1;4;1:206",
+        "isHidden": false
+      },
+      {
+        "id": "c9decb2d-761e-47d5-ab4f-8f653a36e45a",
+        "type": "IDENTITY",
+        "generalName": "Socjallibertarianin",
+        "logoUrl": null,
+        "color": "#8E24AA",
+        "avatar": "1;4;1:252",
+        "isHidden": false
+      },
+      {
+        "id": "28b8e3f9-afa7-417b-aa85-f4246f108b13",
+        "type": "IDENTITY",
+        "generalName": "Ekologiczny suwerenista",
+        "logoUrl": null,
+        "color": "#827717",
+        "avatar": "1;4;1:197",
+        "isHidden": false
+      },
+      {
+        "id": "1e322c40-8958-4f1b-8d6d-ca1d0b98c242",
+        "type": "COMPASS",
+        "generalName": "INT-FED",
+        "logoUrl": null,
+        "color": "#1565C0",
+        "avatar": "1;4;1:105",
+        "isHidden": true
+      },
+      {
+        "id": "6348d8da-f96f-42fc-9cc0-3300f26103ee",
+        "type": "COMPASS",
+        "generalName": "INT-NAT",
+        "logoUrl": null,
+        "color": "#6D4C41",
+        "avatar": "1;4;1:168",
+        "isHidden": true
+      },
+      {
+        "id": "b83279ad-dcea-4851-af82-35e16b922819",
+        "type": "COMPASS",
+        "generalName": "ECO-SOC",
+        "logoUrl": null,
+        "color": "#C62828",
+        "avatar": "1;4;1:150",
+        "isHidden": true
+      },
+      {
+        "id": "6e81cf83-d05e-4a27-8350-472cce7afc6f",
+        "type": "COMPASS",
+        "generalName": "ECO-MKT",
+        "logoUrl": null,
+        "color": "#EF6C00",
+        "avatar": "1;4;1:239",
+        "isHidden": true
+      },
+      {
+        "id": "32a05fa0-8c77-4d16-ae77-6116049f39e8",
+        "type": "COMPASS",
+        "generalName": "SOC-OPEN",
+        "logoUrl": null,
+        "color": "#8E24AA",
+        "avatar": "1;4;1:238",
+        "isHidden": true
+      },
+      {
+        "id": "c637e73f-83e6-4c0d-8aee-fc78ef676835",
+        "type": "COMPASS",
+        "generalName": "SOC-TRAD",
+        "logoUrl": null,
+        "color": "#4E342E",
+        "avatar": "1;4;1:164",
+        "isHidden": true
+      },
+      {
+        "id": "67f5c791-7f49-4a57-9eaa-6360d1f355d1",
+        "type": "COMPASS",
+        "generalName": "CLI-GREEN",
+        "logoUrl": null,
+        "color": "#2E7D32",
+        "avatar": "1;4;1:177",
+        "isHidden": true
+      },
+      {
+        "id": "1c292423-951d-4a30-8516-f310affdf726",
+        "type": "COMPASS",
+        "generalName": "CLI-PRAG",
+        "logoUrl": null,
+        "color": "#757575",
+        "avatar": "1;4;1:140",
+        "isHidden": true
+      },
+      {
+        "id": "270a6567-6d2a-4dcf-8ac9-3b41a0ff2b17",
+        "type": "COMPASS",
+        "generalName": "MIG-SOL",
+        "logoUrl": null,
+        "color": "#00838F",
+        "avatar": "1;4;1:238",
+        "isHidden": true
+      },
+      {
+        "id": "9227859a-06d4-487f-bee2-4179b1a55747",
+        "type": "COMPASS",
+        "generalName": "MIG-CONT",
+        "logoUrl": null,
+        "color": "#37474F",
+        "avatar": "1;4;1:200",
+        "isHidden": true
+      },
+      {
+        "id": "f13e8e7f-2bf3-45ed-9a64-74e3e7900b92",
+        "type": "COMPASS",
+        "generalName": "DEF-COM",
+        "logoUrl": null,
+        "color": "#283593",
+        "avatar": "1;4;1:229",
+        "isHidden": true
+      },
+      {
+        "id": "ecd5f0ea-a100-4f57-a3b1-242e1c4de212",
+        "type": "COMPASS",
+        "generalName": "DEF-NAT",
+        "logoUrl": null,
+        "color": "#5D4037",
+        "avatar": "1;4;1:210",
+        "isHidden": true
+      },
+      {
+        "id": "48b5834d-c189-4ddd-b523-000c2e0bd1f9",
+        "type": "COMPASS",
+        "generalName": "DEM-DIR",
+        "logoUrl": null,
+        "color": "#F9A825",
+        "avatar": "1;4;1:98",
+        "isHidden": true
+      },
+      {
+        "id": "cffd4c1f-da5f-49c9-80f3-7356201f8117",
+        "type": "COMPASS",
+        "generalName": "DEM-REP",
+        "logoUrl": null,
+        "color": "#546E7A",
+        "avatar": "1;4;1:174",
+        "isHidden": true
+      },
+      {
+        "id": "ac366989-e543-4720-8355-8932d29fc24e",
+        "type": "COMPASS",
+        "generalName": "FOR-MULTI",
+        "logoUrl": null,
+        "color": "#0288D1",
+        "avatar": "1;4;1:143",
+        "isHidden": true
+      },
+      {
+        "id": "3d8787b3-300f-4720-8512-af6cca294f2e",
+        "type": "COMPASS",
+        "generalName": "FOR-REAL",
+        "logoUrl": null,
+        "color": "#424242",
+        "avatar": "1;4;1:238",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "id": "80b856df-bff4-4463-8fbe-446a4f000000",
+    "title": "Samorząd: Jak urządziłbyś swoją Małą Ojczyznę?",
+    "description": "Wciel się w projektanta ustroju swojej gminy i zdecyduj, kto powinien mieć decydujący głos w Twojej Małej Ojczyźnie: mieszkańcy, rada czy wójt? Odpowiedz na 50 pytań o samorząd i sprawdź, która z 6 Tożsamości Samorządowych jest Ci najbliższa.",
+    "questionCount": 50,
+    "averageFinishTime": 7,
+    "createdAt": null,
+    "tags": ["edu-programme", "politics"],
+    "slugs": ["local-government"],
+    "project": {
+      "id": "80b856df-bff4-4463-8fbe-446a4f000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "95486b28-9998-446d-b6d1-f43633e8ac47",
+        "type": "IDEOLOGY",
+        "generalName": "Decentralizm",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:105",
+        "isHidden": false
+      },
+      {
+        "id": "11a3fc7d-adbb-47dc-b97a-ac898fc1e198",
+        "type": "IDEOLOGY",
+        "generalName": "Centralizm",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:261",
+        "isHidden": false
+      },
+      {
+        "id": "6bfbd7ec-6e66-4b5f-b310-eeb86c1bae88",
+        "type": "IDEOLOGY",
+        "generalName": "Regionalizm i Metropolizacja",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:238",
+        "isHidden": false
+      },
+      {
+        "id": "90d6bd34-78f6-47f5-a467-bf9a5009dc17",
+        "type": "IDEOLOGY",
+        "generalName": "Unitaryzm i Równomierny rozwój",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:68",
+        "isHidden": false
+      },
+      {
+        "id": "747574cd-c388-4b0c-b5bb-d0123428c8a4",
+        "type": "IDEOLOGY",
+        "generalName": "Silna Rada",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:238",
+        "isHidden": false
+      },
+      {
+        "id": "74973121-69ef-4f16-9798-cfd4fb32a798",
+        "type": "IDEOLOGY",
+        "generalName": "Silny Wójt",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:238",
+        "isHidden": false
+      },
+      {
+        "id": "811e9f02-0fb8-4826-85e2-ccb6c78784f4",
+        "type": "IDEOLOGY",
+        "generalName": "Partycypacja",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:238",
+        "isHidden": false
+      },
+      {
+        "id": "a3670ca0-f1e6-4c8b-af90-4026d77e2077",
+        "type": "IDEOLOGY",
+        "generalName": "Menedżeryzm",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:238",
+        "isHidden": false
+      },
+      {
+        "id": "5f84026d-1225-41ab-90c2-0b0b502bdfea",
+        "type": "IDEOLOGY",
+        "generalName": "Demokracja bezpośrednia",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:116",
+        "isHidden": false
+      },
+      {
+        "id": "b587bbe4-7f7b-4a08-b73d-155c2bac8868",
+        "type": "IDEOLOGY",
+        "generalName": "Demokracja przedstawicielska",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:116",
+        "isHidden": false
+      },
+      {
+        "id": "af5ed88a-4b0b-486b-8487-f3aea2ed5f9c",
+        "type": "IDEOLOGY",
+        "generalName": "Inkluzywność",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:238",
+        "isHidden": false
+      },
+      {
+        "id": "57826da0-39e8-4399-8f41-08120862d135",
+        "type": "IDEOLOGY",
+        "generalName": "Tradycyjna reprezentacja",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:256",
+        "isHidden": false
+      },
+      {
+        "id": "b8fc3fbf-6fb1-49c8-88e9-fe4e8f83debf",
+        "type": "IDEOLOGY",
+        "generalName": "Radykalna jawność",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:238",
+        "isHidden": false
+      },
+      {
+        "id": "1af470bd-941c-410d-abdf-dcb66cde497c",
+        "type": "IDEOLOGY",
+        "generalName": "Ochrona prywatności i sprawności",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:223",
+        "isHidden": false
+      },
+      {
+        "id": "4ddd9dd5-ea7b-4c4a-8d23-f5a297d9cc94",
+        "type": "IDEOLOGY",
+        "generalName": "Nadzór prawny (Sądowy)",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:128",
+        "isHidden": false
+      },
+      {
+        "id": "86b15090-9068-457a-b25e-8831820bb2dc",
+        "type": "IDEOLOGY",
+        "generalName": "Nadzór merytoryczny (Rządowy)",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:176",
+        "isHidden": false
+      },
+      {
+        "id": "db81027b-6f54-473b-b255-7ecc35f7c9eb",
+        "type": "IDEOLOGY",
+        "generalName": "Komunalizm",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:90",
+        "isHidden": false
+      },
+      {
+        "id": "c7f2247f-2212-4858-a092-5ae966ae1adf",
+        "type": "IDEOLOGY",
+        "generalName": "Subsydiarność rynkowa",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:96",
+        "isHidden": false
+      },
+      {
+        "id": "725b4e45-0756-4230-a41a-cf36db50a1c2",
+        "type": "IDENTITY",
+        "generalName": "Lokalny Partycypator",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:182",
+        "isHidden": false
+      },
+      {
+        "id": "05fb468f-bd45-468e-af32-161b439e5dc1",
+        "type": "IDENTITY",
+        "generalName": "Samorządowy Menedżer",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:165",
+        "isHidden": false
+      },
+      {
+        "id": "27ab525f-bab5-4061-a4ac-1f523118cf08",
+        "type": "IDENTITY",
+        "generalName": "Obywatelski Kontroler",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:200",
+        "isHidden": false
+      },
+      {
+        "id": "d0cf7928-cd2e-414d-8bf1-292ad600e31f",
+        "type": "IDENTITY",
+        "generalName": "Metropolitalny Wizjoner",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:238",
+        "isHidden": false
+      },
+      {
+        "id": "1ae1a1fa-0fc3-40bd-949e-985747d39fa5",
+        "type": "IDENTITY",
+        "generalName": "Państwowiec-Legalista",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:73",
+        "isHidden": false
+      },
+      {
+        "id": "6ecc8e24-b988-405b-b949-9eceae0264ef",
+        "type": "IDENTITY",
+        "generalName": "Strażnik Wspólnoty",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:203",
+        "isHidden": false
+      },
+      {
+        "id": "febf6840-3ee7-4672-a916-931d46070537",
+        "type": "VALUE",
+        "generalName": "Radykalny Metropolita",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:238",
+        "isHidden": false
+      },
+      {
+        "id": "c354e0a4-3e5b-470e-839a-4af02dbca42c",
+        "type": "VALUE",
+        "generalName": "Purysta Antykorupcyjny",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:281",
+        "isHidden": false
+      },
+      {
+        "id": "444f6c74-28d7-4cce-825b-f8de4d020cd2",
+        "type": "VALUE",
+        "generalName": "Zwolennik Modelu z lat 1928–1939",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:238",
+        "isHidden": false
+      },
+      {
+        "id": "a73f3054-3415-4912-a2e0-2f9f509729ad",
+        "type": "VALUE",
+        "generalName": "Likwidator Powiatów",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:238",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "36aaa85d-e49e-4419-8d82-e0addd000000",
+    "title": "Quiz historyczny „Dylematy przeszłości“",
+    "description": "Spróbuj spojrzeć na historię oczami ludzi, którzy musieli podejmować trudne decyzje, nie znając ich przyszłych konsekwencji. Sprawdź, jak oceniasz historyczne wybory i czy w obliczu dylematów bliżej Ci do kompromisu czy walki o ideały",
+    "questionCount": 30,
+    "averageFinishTime": 4,
+    "createdAt": null,
+    "tags": ["edu-programme", "history"],
+    "slugs": ["history"],
+    "project": {
+      "id": "36aaa85d-e49e-4419-8d82-e0addd000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "7613537c-a2ae-4ae2-8d18-6ca22bdbac6e",
+        "type": "IDEOLOGY",
+        "generalName": "Ideały",
+        "logoUrl": null,
+        "color": "#8E5A44",
+        "avatar": "1;4;1:179",
+        "isHidden": false
+      },
+      {
+        "id": "c0109f9a-f0b2-4aec-ba32-459ab8cdc191",
+        "type": "IDEOLOGY",
+        "generalName": "Kompromis",
+        "logoUrl": null,
+        "color": "#3F7F8C",
+        "avatar": "1;4;1:156",
+        "isHidden": false
+      },
+      {
+        "id": "579fb98b-5808-4420-bc4b-7f80ec79b258",
+        "type": "IDEOLOGY",
+        "generalName": "Zasady",
+        "logoUrl": null,
+        "color": "#496A9B",
+        "avatar": "1;4;1:223",
+        "isHidden": false
+      },
+      {
+        "id": "d48a4de2-b2c1-49c0-80ed-147ff2f1c99c",
+        "type": "IDEOLOGY",
+        "generalName": "Skuteczność",
+        "logoUrl": null,
+        "color": "#C18A32",
+        "avatar": "1;4;1:238",
+        "isHidden": false
+      },
+      {
+        "id": "735b4781-5fa6-417a-b869-fa9d1dd3570a",
+        "type": "IDEOLOGY",
+        "generalName": "Ewolucja",
+        "logoUrl": null,
+        "color": "#548B67",
+        "avatar": "1;4;1:227",
+        "isHidden": false
+      },
+      {
+        "id": "3e7682c6-a5c3-4e04-b460-bb4f6a4e738f",
+        "type": "IDEOLOGY",
+        "generalName": "Rewolucja",
+        "logoUrl": null,
+        "color": "#9B5B5B",
+        "avatar": "1;4;1:133",
+        "isHidden": false
+      },
+      {
+        "id": "4bc56d96-129a-46b2-a401-f51fa4f15e52",
+        "type": "IDEOLOGY",
+        "generalName": "Interesy",
+        "logoUrl": null,
+        "color": "#8A783D",
+        "avatar": "1;4;1:108",
+        "isHidden": false
+      },
+      {
+        "id": "4f8ff26d-2711-4707-889d-63cf8838f3d4",
+        "type": "IDEOLOGY",
+        "generalName": "Idee",
+        "logoUrl": null,
+        "color": "#765A9E",
+        "avatar": "1;4;1:179",
+        "isHidden": false
+      },
+      {
+        "id": "6cd0dbba-fd28-4edd-a3c7-aa3d9cc0cac2",
+        "type": "IDEOLOGY",
+        "generalName": "Prezentyzm i hindsight bias",
+        "logoUrl": null,
+        "color": "#607D8B",
+        "avatar": "1;4;1:238",
+        "isHidden": false
+      },
+      {
+        "id": "43b949c8-94ef-4644-a832-b7792e0e857c",
+        "type": "IDENTITY",
+        "generalName": "Rewolucyjny idealista",
+        "logoUrl": null,
+        "color": "#B34444",
+        "avatar": "1;4;1:196",
+        "isHidden": false
+      },
+      {
+        "id": "b76706b4-80e6-4034-8543-dbafe8cb39b6",
+        "type": "IDENTITY",
+        "generalName": "Pragmatyczny reformista",
+        "logoUrl": null,
+        "color": "#287A63",
+        "avatar": "1;4;1:140",
+        "isHidden": false
+      },
+      {
+        "id": "2226a81f-af9b-4ddc-a833-4411bb42288e",
+        "type": "IDENTITY",
+        "generalName": "Bezkompromisowy rewolucjonista",
+        "logoUrl": null,
+        "color": "#A83232",
+        "avatar": "1;4;1:145",
+        "isHidden": false
+      },
+      {
+        "id": "efe06a7c-2a1f-48d8-9fa6-8834dbdba0f6",
+        "type": "IDENTITY",
+        "generalName": "Polityczny pragmatyk",
+        "logoUrl": null,
+        "color": "#3D647D",
+        "avatar": "1;4;1:140",
+        "isHidden": false
+      },
+      {
+        "id": "e290b66b-7e4a-4ed8-9c2e-23304a353cfa",
+        "type": "IDENTITY",
+        "generalName": "Ideowy reformator",
+        "logoUrl": null,
+        "color": "#7556A3",
+        "avatar": "1;4;1:81",
+        "isHidden": false
+      },
+      {
+        "id": "57f5f2cb-2744-43f9-b5a0-9ccfbcad6b54",
+        "type": "IDENTITY",
+        "generalName": "Rewolucyjny ideowiec",
+        "logoUrl": null,
+        "color": "#68449B",
+        "avatar": "1;4;1:148",
+        "isHidden": false
+      },
+      {
+        "id": "ec1bbce5-2adc-4d3f-9108-0efa236ea452",
+        "type": "IDENTITY",
+        "generalName": "Realista polityczny",
+        "logoUrl": null,
+        "color": "#526B78",
+        "avatar": "1;4;1:99",
+        "isHidden": false
+      },
+      {
+        "id": "d3f091cb-d5fc-4de6-b448-ce43b1fac2ab",
+        "type": "IDENTITY",
+        "generalName": "Obrońca zasad",
+        "logoUrl": null,
+        "color": "#315C9B",
+        "avatar": "1;4;1:229",
+        "isHidden": false
+      },
+      {
+        "id": "a684c373-8750-4524-b6ed-4fdd1edcb5d9",
+        "type": "IDENTITY",
+        "generalName": "Umiarkowany reformista",
+        "logoUrl": null,
+        "color": "#548B82",
+        "avatar": "1;4;1:70",
+        "isHidden": false
+      },
+      {
+        "id": "a87bad69-2d64-4313-8e3b-7f1eff3e27af",
+        "type": "IDENTITY",
+        "generalName": "Umiarkowany idealista",
+        "logoUrl": null,
+        "color": "#5276A3",
+        "avatar": "1;4;1:111",
+        "isHidden": false
+      },
+      {
+        "id": "cf1db8cd-ea0f-4553-bf40-c909b8fe3f38",
+        "type": "IDENTITY",
+        "generalName": "Pragmatyczny centrysta",
+        "logoUrl": null,
+        "color": "#708090",
+        "avatar": "1;4;1:103",
+        "isHidden": false
+      },
+      {
+        "id": "b9970597-70b3-46ae-aefb-9a43e65bd9fa",
+        "type": "IDENTITY",
+        "generalName": "Społeczny reformator",
+        "logoUrl": null,
+        "color": "#718C57",
+        "avatar": "1;4;1:204",
+        "isHidden": false
+      },
+      {
+        "id": "8d2a2816-26c1-43f5-bb20-0a80eddb3ce1",
+        "type": "IDENTITY",
+        "generalName": "Ideowy reformator",
+        "logoUrl": null,
+        "color": "#A66B35",
+        "avatar": "1;4;1:170",
+        "isHidden": false
+      },
+      {
+        "id": "e7ca64e0-b240-4dda-899e-e4bd2452d9a3",
+        "type": "IDENTITY",
+        "generalName": "Realista polityczny",
+        "logoUrl": null,
+        "color": "#657D4B",
+        "avatar": "1;4;1:174",
+        "isHidden": false
+      },
+      {
+        "id": "5d1e3265-c682-4fbe-ac0b-c5cc380f11e1",
+        "type": "IDENTITY",
+        "generalName": "Bezkompromisowy obrońca zasad",
+        "logoUrl": null,
+        "color": "#4B8C83",
+        "avatar": "1;4;1:101",
+        "isHidden": false
+      },
+      {
+        "id": "701bfed7-c9f9-4d53-8a39-a28ba4bbfcbb",
+        "type": "IDENTITY",
+        "generalName": "Rewolucyjny idealista",
+        "logoUrl": null,
+        "color": "#26734D",
+        "avatar": "1;4;1:164",
+        "isHidden": false
+      },
+      {
+        "id": "a84d625c-7524-402f-aedb-e0e59e732597",
+        "type": "IDENTITY",
+        "generalName": "Rewolucyjny materialista",
+        "logoUrl": null,
+        "color": "#B47727",
+        "avatar": "1;4;1:96",
+        "isHidden": false
+      },
+      {
+        "id": "d0a78340-79b3-4a07-88aa-ff089199de11",
+        "type": "IDENTITY",
+        "generalName": "Ewolucyjny realista",
+        "logoUrl": null,
+        "color": "#713C85",
+        "avatar": "1;4;1:238",
+        "isHidden": false
+      },
+      {
+        "id": "d17904f8-5a4c-4159-b210-b517b9b153f5",
+        "type": "IDENTITY",
+        "generalName": "Umiarkowany negocjator",
+        "logoUrl": null,
+        "color": "#4B8C83",
+        "avatar": "1;4;1:156",
+        "isHidden": false
+      },
+      {
+        "id": "f7e57e26-a732-4dda-84cb-8c91d9b80d42",
+        "type": "COMPASS",
+        "generalName": "Kontekstualista historyczny",
+        "logoUrl": null,
+        "color": "#26734D",
+        "avatar": "1;4;1:164",
+        "isHidden": false
+      },
+      {
+        "id": "9928667b-5e2e-4328-8eb1-9dc731e36121",
+        "type": "VALUE",
+        "generalName": "Materialista historyczny",
+        "logoUrl": null,
+        "color": "#A66B35",
+        "avatar": "1;4;1:170",
+        "isHidden": false
+      },
+      {
+        "id": "9b6333bf-691c-449e-a96e-ce75f6f89d1a",
+        "type": "VALUE",
+        "generalName": "Makiawelista",
+        "logoUrl": null,
+        "color": "#713C85",
+        "avatar": "1;4;1:100",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "f739ac89-f712-4402-86bd-bf1a5b000000",
+    "title": "Nie ucz się tego w kryzysie - obrona cywilna",
+    "description": "Fundacja Cicha Noc",
+    "questionCount": 30,
+    "averageFinishTime": 4,
+    "createdAt": null,
+    "tags": ["edu-partner"],
+    "slugs": ["civil-defence-in-a-crisis"],
+    "project": {
+      "id": "f739ac89-f712-4402-86bd-bf1a5b000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "596e536f-3771-4b02-be27-501a27c598d5",
+        "type": "COMPASS",
+        "generalName": "Poprawnie",
+        "logoUrl": null,
+        "color": "#4CB25C",
+        "avatar": "1;4;1:69",
+        "isHidden": false
+      },
+      {
+        "id": "829e1ae0-9953-4d5f-b0a9-b9a4b0a60483",
+        "type": "COMPASS",
+        "generalName": "Niepoprawnie",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:77",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "ed4ddcf3-6e36-4480-8da2-c2163e000000",
+    "title": "Witkacy bez tajemnic",
+    "description": "Fundacja Cicha Noc",
+    "questionCount": 15,
+    "averageFinishTime": 2,
+    "createdAt": null,
+    "tags": ["edu-partner"],
+    "slugs": ["witkacy-uncovered"],
+    "project": {
+      "id": "ed4ddcf3-6e36-4480-8da2-c2163e000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "acfb02ce-3e0e-46fb-8573-b82884aa4915",
+        "type": "PARTY",
+        "generalName": "Niepoprawne",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:244",
+        "isHidden": false
+      },
+      {
+        "id": "e9081d08-b24d-4d57-b8e3-b7f81af4abff",
+        "type": "PARTY",
+        "generalName": "Poprawne",
+        "logoUrl": null,
+        "color": "#9ECC6F",
+        "avatar": "1;4;1:238",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "122193db-9d69-44bf-8bbe-515c76000000",
+    "title": "Mały gest, wielka zmiana - jak możesz pomagać?",
+    "description": "Fundacja Cicha Noc",
+    "questionCount": 10,
+    "averageFinishTime": 1,
+    "createdAt": null,
+    "tags": ["edu-partner"],
+    "slugs": ["small-gesture-big-change"],
+    "project": {
+      "id": "122193db-9d69-44bf-8bbe-515c76000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "9e8eab2d-2542-4438-b747-b5d68a6d619c",
+        "type": "PARTY",
+        "generalName": "Niepoprawne",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;4;1:238",
+        "isHidden": false
+      },
+      {
+        "id": "07b3f3a6-ec6e-4379-8783-302a7dbae362",
+        "type": "PARTY",
+        "generalName": "Poprawne",
+        "logoUrl": null,
+        "color": "#7FB24C",
+        "avatar": "1;4;1:238",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "4e2da3cc-a232-44b7-8c85-078b88000000",
+    "title": "Czy rozpoznasz przywódców państw świata?",
+    "description": "Stowarzyszenie Nowa Polska Organizacja",
+    "questionCount": 20,
+    "averageFinishTime": 3,
+    "createdAt": null,
+    "tags": ["edu-partner"],
+    "slugs": ["world-leaders"],
+    "project": {
+      "id": "4e2da3cc-a232-44b7-8c85-078b88000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "63808ab0-4822-4ac9-9fd4-65553fa1a32e",
+        "type": "OTHER",
+        "generalName": "Znajomość przywódców świata",
+        "logoUrl": null,
+        "color": "#2878B5",
+        "avatar": "1;1;1:1f30d",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "7be016d3-dff8-447d-8a89-9da7c0000000",
+    "title": "Czy naprawdę znasz Polskę?",
+    "description": "Stowarzyszenie Nowa Polska Organizacja",
+    "questionCount": 29,
+    "averageFinishTime": 4,
+    "createdAt": null,
+    "tags": ["edu-partner"],
+    "slugs": ["do-you-know-poland"],
+    "project": {
+      "id": "7be016d3-dff8-447d-8a89-9da7c0000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "7a339287-3de9-47f7-8d98-6e0bb63c17df",
+        "type": "OTHER",
+        "generalName": "Wiedza o Polsce",
+        "logoUrl": null,
+        "color": "#D52B3F",
+        "avatar": "1;1;1:1f1f5-1f1f1",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "69c0871a-f458-4476-89b4-10d2e9000000",
+    "title": "Jak dobrze znasz 50 stanów USA?",
+    "description": "Stowarzyszenie Nowa Polska Organizacja",
+    "questionCount": 20,
+    "averageFinishTime": 3,
+    "createdAt": null,
+    "tags": ["edu-partner"],
+    "slugs": ["us-states"],
+    "project": {
+      "id": "69c0871a-f458-4476-89b4-10d2e9000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "c3e620a3-1867-4bc8-8706-d8209d1700ff",
+        "type": "VALUE",
+        "generalName": "Wiedza o 50 stanach USA",
+        "logoUrl": null,
+        "color": "#3276B1",
+        "avatar": "1;1;1:1f1fa-1f1f8",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "3e562f75-2d98-4432-86a6-e36041000000",
+    "title": "Młodzieżowy radny w praktyce - prawa i możliwości",
+    "description": "Młodzieżowa Rada Miejska w Łasku",
+    "questionCount": 29,
+    "averageFinishTime": 4,
+    "createdAt": null,
+    "tags": ["edu-partner"],
+    "slugs": ["youth-councillor-in-practice"],
+    "project": {
+      "id": "3e562f75-2d98-4432-86a6-e36041000001",
+      "totalSolvedSurveys": 0
+    },
+    "orientations": [
+      {
+        "id": "d969482a-9541-4823-9060-6d26d7c3eef3",
+        "type": "COMPASS",
+        "generalName": "Początkujący samorządowiec",
+        "logoUrl": null,
+        "color": "#B24C4C",
+        "avatar": "1;2;3:165;9:0;15:6",
+        "isHidden": false
+      },
+      {
+        "id": "2b728641-ffee-4193-9999-c0a368f63fb8",
+        "type": "COMPASS",
+        "generalName": "Świadomy samorządowiec",
+        "logoUrl": null,
+        "color": "#CC6F6F",
+        "avatar": "1;2;3:165;9:0",
+        "isHidden": false
+      },
+      {
+        "id": "f138744d-c14c-41b2-8c3d-c89bb89f2111",
+        "type": "COMPASS",
+        "generalName": "Doświadczony samorządowiec",
+        "logoUrl": null,
+        "color": "#B29C4C",
+        "avatar": "1;2;3:165",
+        "isHidden": false
+      },
+      {
+        "id": "2eb89fa4-5094-4a71-9202-65e33ee73492",
+        "type": "COMPASS",
+        "generalName": "Samorządowy ekspert",
+        "logoUrl": null,
+        "color": "#4CB25C",
+        "avatar": "1;2;3:255;9:2",
+        "isHidden": false
+      }
+    ]
+  }
+]

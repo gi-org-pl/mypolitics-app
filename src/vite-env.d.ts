@@ -19,6 +19,9 @@ interface ImportMetaEnv {
   // answered by a mock in the browser (local development and the dev site).
   // Anything else = no mock: every request goes to the API.
   readonly VITE_QUIZ_MOCKS?: string;
+  // "true" = with the mocks above, the list of quizzes is the mocked ones
+  // alone and the API is not asked for it (the end-to-end tests).
+  readonly VITE_QUIZ_LIST_OFFLINE?: string;
   // The address of the legacy app, where a quiz that is not migrated yet is
   // taken. Unset or blank = the live site (https://mypolitics.pl).
   readonly VITE_LEGACY_APP_URL?: string;

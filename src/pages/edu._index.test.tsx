@@ -1,15 +1,25 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
+import type { QuizListEntry } from "@/types/quiz-catalogue";
+import { getPreparedQuizEntries } from "@/utils/vitest/getPreparedQuizEntries.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import EduPage from "./edu._index";
 
-const renderPage = () =>
+vi.mock("@/services/api/quizCatalogueStore", async () => {
+  const { createSilentQuizCatalogueStore } = await import(
+    "@/utils/vitest/createSilentQuizCatalogueStore"
+  );
+
+  return { quizCatalogueStore: createSilentQuizCatalogueStore() };
+});
+
+const renderPage = (loaderData: QuizListEntry[] | null = []) =>
   renderWithI18n(
     <MemoryRouter>
-      <EduPage />
+      <EduPage loaderData={loaderData} />
     </MemoryRouter>,
   );
 
@@ -54,6 +64,33 @@ describe("<EduPage />", () => {
           name: "O projekcie (otwiera się w nowej karcie)",
         }),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe("given quizzes with the tags of its groups", () => {
+    it("lists each group under its heading and no other quiz", () => {
+      renderPage(getPreparedQuizEntries());
+
+      const readHrefs = (name: string) =>
+        within(screen.getByRole("region", { name }))
+          .getAllByRole("link")
+          .map((link) => link.getAttribute("href"));
+
+      expect(readHrefs("Quizy edukacyjne")).toEqual([
+        "/quizzes/europe",
+        "/quizzes/local-government",
+        "/quizzes/history",
+      ]);
+      expect(readHrefs("Quizy partnerów")).toHaveLength(7);
+      expect(readHrefs("Quizy partnerów")).not.toContain("/quizzes/mypolitics");
+    });
+  });
+
+  describe("while the quizzes are read", () => {
+    it("holds their place", () => {
+      const { container } = renderPage(null);
+
+      expect(container.querySelector("[aria-busy='true']")).not.toBeNull();
     });
   });
 

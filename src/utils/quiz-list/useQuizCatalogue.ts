@@ -1,0 +1,59 @@
+import { useLingui } from "@lingui/react";
+import { useCallback, useEffect, useState } from "react";
+
+import { quizCatalogueStore } from "@/services/api/quizCatalogueStore";
+import type { QuizCatalogueState, QuizListEntry } from "@/types/quiz-catalogue";
+
+const NO_QUIZZES: QuizListEntry[] = [];
+
+// The quizzes of the lists, always asked of the API, so that a quiz tagged
+// after the site was built is shown. Until the API answers, and when it
+// fails, the quizzes are those the page came with (`seed`), those another
+// page of the visit read, or the ones the build had: only with none of them
+// is the list loading, or failed.
+export const useQuizCatalogue = (
+  seed?: QuizListEntry[] | null,
+): QuizCatalogueState => {
+  const { i18n } = useLingui();
+  const language = i18n.locale;
+  const [quizzes, setQuizzes] = useState(
+    () => seed ?? quizCatalogueStore.peek(language),
+  );
+  const [hasFailed, setHasFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let isLeft = false;
+
+    if (seed) quizCatalogueStore.keep(language, seed);
+
+    quizCatalogueStore.restore(language).then((restored) => {
+      if (!isLeft) setQuizzes((current) => current ?? restored);
+    });
+    quizCatalogueStore.read(language).then(
+      (read) => {
+        if (!isLeft) setQuizzes(read);
+      },
+      () => {
+        if (!isLeft) setHasFailed(true);
+      },
+    );
+
+    return () => {
+      isLeft = true;
+    };
+  }, [language, attempt]);
+
+  const retry = useCallback(() => {
+    setHasFailed(false);
+    setAttempt((current) => current + 1);
+  }, []);
+
+  if (quizzes) return { status: "ready", quizzes, retry };
+
+  return {
+    status: hasFailed ? "failed" : "loading",
+    quizzes: NO_QUIZZES,
+    retry,
+  };
+};

@@ -1,4 +1,5 @@
 import type { MockedQuizSource } from "@/types/quiz-mock";
+import type { MockQuizListItem } from "@/types/quiz-mock-list";
 import type { OwnResultModule } from "@/types/results";
 import { TEMPORARY_600_PYTAN_RESULT_MODULES } from "./result-modules-600-pytan";
 import { TEMPORARY_2137VALUES_RESULT_MODULES } from "./result-modules-2137values";
@@ -56,3 +57,8 @@ export const TEMPORARY_RESULT_MODULE_LISTS: Record<string, OwnResultModule[]> =
 export const loadTemporaryMockedQuizzes = async (): Promise<
   Record<string, MockedQuizSource>
 > => (await import("./mocked-quizzes")).TEMPORARY_MOCKED_QUIZZES;
+
+// The same quizzes, and the two the API has without their tags, as items of
+// the API's list of quizzes; loaded on demand in the same builds alone.
+export const loadTemporaryQuizList = async (): Promise<MockQuizListItem[]> =>
+  (await import("./quiz-list.json")).default;

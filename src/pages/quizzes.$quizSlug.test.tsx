@@ -23,6 +23,13 @@ const { track } = vi.hoisted(() => ({ track: vi.fn() }));
 vi.mock("@/utils/analytics/useTrackEvent", () => ({
   useTrackEvent: () => track,
 }));
+vi.mock("@/services/api/quizCatalogueStore", async () => {
+  const { createSilentQuizCatalogueStore } = await import(
+    "@/utils/vitest/createSilentQuizCatalogueStore"
+  );
+
+  return { quizCatalogueStore: createSilentQuizCatalogueStore() };
+});
 
 const NOT_FOUND_HEADING = /to jest błąd 404/i;
 const QUIZ_NAME = "Quiz Tożsamościowy";

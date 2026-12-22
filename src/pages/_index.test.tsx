@@ -13,13 +13,27 @@ import {
 } from "@/constants/home";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
+import { quizCatalogueStore } from "@/services/api/quizCatalogueStore";
+import type { QuizListEntry } from "@/types/quiz-catalogue";
 import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { getQuizzesWithSpecialTag } from "@/utils/quiz-catalogue/getQuizzesWithSpecialTag";
+import { readQuizText } from "@/utils/quiz-catalogue/readQuizText";
 import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
+import { getPreparedQuizEntries } from "@/utils/vitest/getPreparedQuizEntries.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import HomePage, { meta } from "./_index";
+
+vi.mock("@/services/api/quizCatalogueStore", async () => {
+  const { createSilentQuizCatalogueStore } = await import(
+    "@/utils/vitest/createSilentQuizCatalogueStore"
+  );
+
+  return { quizCatalogueStore: createSilentQuizCatalogueStore() };
+});
+
+const PREPARED = getPreparedQuizEntries();
 
 const HERO_TITLE = "Quiz Tożsamościowy";
 const FEATURE_TITLES = [
@@ -41,10 +55,11 @@ const GRID_LENGTH = 5;
 const titlesOf = (quizzes: typeof QUIZ_CATALOGUE) =>
   sortQuizzes(quizzes, "popular")
     .slice(0, GRID_LENGTH)
-    .map((quiz) => i18n._(quiz.name));
+    .map((quiz) => readQuizText(quiz.name, i18n));
 const HIGHLIGHTED_TITLES = HIGHLIGHTED_SLUGS.map((slug) =>
-  i18n._(
-    QUIZ_CATALOGUE.find((quiz) => quiz.slug === slug)?.name ?? { id: slug },
+  readQuizText(
+    QUIZ_CATALOGUE.find((quiz) => quiz.slug === slug)?.name ?? slug,
+    i18n,
   ),
 );
 const LIST_TITLES = titlesOf(
@@ -77,7 +92,7 @@ const expectPanelQuizzes = (tabName: string, titles: string[]) => {
 // router, next to stand-ins for the page of a quiz and the editor's landing
 // page, with the signed-out session and the dialog the root of the app gives
 // every page.
-const renderPage = () => {
+const renderPage = (loaderData: QuizListEntry[] | null = PREPARED) => {
   const client = createFakeAuthClient({
     getSession: vi.fn().mockResolvedValue(null),
   });
@@ -88,7 +103,7 @@ const renderPage = () => {
         element: (
           <AuthSessionProvider client={client}>
             <AuthDialogProvider>
-              <HomePage />
+              <HomePage loaderData={loaderData} />
             </AuthDialogProvider>
           </AuthSessionProvider>
         ),
@@ -347,6 +362,93 @@ describe("<HomePage />", () => {
       expect(
         screen.getByRole("link", { name: /^Wszystkie quizy/ }),
       ).toHaveAttribute("href", `${PATHS.quizzes}?q=lata`);
+    });
+  });
+
+  describe("given a quiz tagged for the hero in the API", () => {
+    it("shows it in place of the identity quiz, which joins the list", () => {
+      renderPage(
+        PREPARED.map((quiz) => ({
+          ...quiz,
+          specialTags:
+            quiz.slug === "polityka-usa" ? ["listing", "hero"] : ["listing"],
+        })),
+      );
+
+      expect(
+        screen.getByRole("heading", { level: 1, name: "Polityka USA" }),
+      ).toBeInTheDocument();
+      expect(getHeroStart()).toHaveAttribute(
+        "href",
+        PATHS.survey("polityka-usa"),
+      );
+      expect(
+        screen.queryByRole("region", { name: "Wyróżnione" }),
+      ).not.toBeInTheDocument();
+      expect(
+        within(screen.getByRole("tabpanel")).getByRole("link", {
+          name: HERO_TITLE,
+        }),
+      ).toBeInTheDocument();
+    });
+  });
+
+  describe("given a page built without the list of quizzes", () => {
+    it("opens with the hero and holds the places of the quizzes until they are read", async () => {
+      let answer: (quizzes: QuizListEntry[]) => void = () => {};
+
+      vi.mocked(quizCatalogueStore.read).mockReturnValueOnce(
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+      );
+      renderPage(null);
+
+      expect(
+        screen.getByRole("heading", { level: 1, name: HERO_TITLE }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("region", { name: "Wyróżnione" }),
+      ).toHaveAttribute("aria-busy", "true");
+
+      answer(PREPARED);
+
+      expect(
+        await screen.findByRole("link", { name: "Eurowyborczy 2024" }),
+      ).toBeInTheDocument();
+      expectPanelQuizzes("Wszystkie", LIST_TITLES);
+    });
+
+    it("says that they could not be read and reads them again when asked", async () => {
+      vi.mocked(quizCatalogueStore.read)
+        .mockRejectedValueOnce(new Error("no API"))
+        .mockResolvedValueOnce(PREPARED);
+      renderPage(null);
+
+      fireEvent.click(
+        await screen.findByRole("button", { name: "Spróbuj ponownie" }),
+      );
+
+      expect(
+        await screen.findByRole("link", { name: "Eurowyborczy 2024" }),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given an API without any tagged quiz", () => {
+    it("shows the empty state of the list and never the quizzes of the build", async () => {
+      vi.mocked(quizCatalogueStore.read).mockResolvedValueOnce([]);
+      renderPage();
+
+      expect(
+        await screen.findByRole("heading", {
+          name: "Nie znaleźliśmy takiego quizu",
+        }),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByRole("link", { name: "Eurowyborczy 2024" }),
+      ).not.toBeInTheDocument();
     });
   });
 

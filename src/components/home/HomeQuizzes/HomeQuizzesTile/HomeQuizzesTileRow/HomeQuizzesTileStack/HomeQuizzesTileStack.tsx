@@ -2,6 +2,8 @@ import { useLingui } from "@lingui/react";
 
 import { QuizThumbnail } from "@/components/shared/QuizThumbnail/QuizThumbnail";
 
+import { readQuizText } from "@/utils/quiz-catalogue/readQuizText";
+
 import { STACK_POSITION_CLASS_NAMES } from "./HomeQuizzesTileStack.constants";
 import type { HomeQuizzesTileStackProps } from "./HomeQuizzesTileStack.types";
 
@@ -26,7 +28,7 @@ export const HomeQuizzesTileStack = ({
         >
           <QuizThumbnail
             slug={quiz.slug}
-            name={i18n._(quiz.name)}
+            name={readQuizText(quiz.name, i18n)}
             colors={quiz.colors}
             orientations={quiz.orientations}
             shift={{ offset, isShifting: false }}

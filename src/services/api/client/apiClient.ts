@@ -1,7 +1,10 @@
 import axios from "axios";
 
 import { API_TIMEOUT_MS } from "@/constants/api";
-import { loadTemporaryMockedQuizzes } from "@/services/api/temporary-quiz-data";
+import {
+  loadTemporaryMockedQuizzes,
+  loadTemporaryQuizList,
+} from "@/services/api/temporary-quiz-data";
 import { toApiFailure } from "@/services/api/utils/error/toApiFailure";
 import { createLazyAdapter } from "@/services/api/utils/request/createLazyAdapter";
 import { toApiBaseUrl } from "@/services/api/utils/request/toApiBaseUrl";
@@ -13,20 +16,32 @@ export const apiClient = axios.create({
 });
 
 // With VITE_QUIZ_MOCKS=true the quizzes of the old site that are not in the
-// API yet are answered in the browser (`createMockAdapter`), and every other
-// request goes to the API as before. The mock and its quizzes are loaded on
-// the first request. Vite writes the value of the variable into the build, so
+// API yet are answered in the browser (`createMockAdapter`) and added to the
+// API's list of quizzes (`withMockQuizList`), and every other request goes to
+// the API as before. The mock and its quizzes are loaded on the first
+// request. Vite writes the value of the variable into the build, so
 // a build without it drops this branch, and with it every line of the mock.
 if (import.meta.env.VITE_QUIZ_MOCKS === "true") {
   const realAdapter = axios.getAdapter(apiClient.defaults.adapter);
 
   apiClient.defaults.adapter = createLazyAdapter(async () => {
-    const [{ createMockAdapter }, mockedQuizzes] = await Promise.all([
+    const [
+      { createMockAdapter },
+      { withMockQuizList },
+      mockedQuizzes,
+      quizList,
+    ] = await Promise.all([
       import("@/services/api/utils/mock/createMockAdapter"),
+      import("@/services/api/utils/mock/withMockQuizList"),
       loadTemporaryMockedQuizzes(),
+      loadTemporaryQuizList(),
     ]);
 
-    return createMockAdapter(realAdapter, mockedQuizzes);
+    return withMockQuizList(
+      createMockAdapter(realAdapter, mockedQuizzes),
+      quizList,
+      { isOffline: import.meta.env.VITE_QUIZ_LIST_OFFLINE === "true" },
+    );
   });
 }
 

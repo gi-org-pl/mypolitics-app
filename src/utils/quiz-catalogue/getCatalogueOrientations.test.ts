@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import type { AvatarValue } from "@/types/avatar";
 import type { QuizOrientation } from "@/types/orientation";
 
 import {
@@ -67,6 +68,26 @@ describe("getCatalogueOrientations()", () => {
       expect(getCatalogueOrientations([{ id: "n", type: "ideology" }])).toEqual(
         [{ name: "" }],
       );
+    });
+  });
+
+  describe("given an orientation drawn by an avatar", () => {
+    const avatar: AvatarValue = { kind: "emoji", emoji: "🦉" };
+
+    it("gives the avatar when it has no image", () => {
+      expect(
+        getCatalogueOrientations([
+          { id: "k", type: "identity", name: "k", avatar },
+        ]),
+      ).toEqual([{ name: "k", avatar }]);
+    });
+
+    it("gives the image alone when it has one", () => {
+      expect(
+        getCatalogueOrientations([
+          { id: "k", type: "identity", name: "k", avatar, imageUrl: "/k.png" },
+        ]),
+      ).toEqual([{ name: "k", imageUrl: "/k.png" }]);
     });
   });
 

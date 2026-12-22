@@ -7,6 +7,7 @@ import { START_BUTTON_GROUP_CLASS_NAME } from "@/constants/start-button";
 import { useOrientationRowMotion } from "@/utils/orientation-row/useOrientationRowMotion";
 import { useOrientationShift } from "@/utils/orientation-row/useOrientationShift";
 import { useQuizTransitionStyle } from "@/utils/page-transition/useQuizTransitionStyle";
+import { readQuizText } from "@/utils/quiz-catalogue/readQuizText";
 import { useQuizCatalogueFacts } from "@/utils/quiz-catalogue/useQuizCatalogueFacts";
 import { CARD_FOCUS_CLASS_NAME } from "../QuizCard.constants";
 import { QuizCardFacts } from "../QuizCardFacts/QuizCardFacts";
@@ -23,7 +24,7 @@ export const QuizCardRow = ({ quiz, headingLevel }: QuizCardRowProps) => {
   const { i18n } = useLingui();
   const factsId = useId();
   const facts = toRowFacts(useQuizCatalogueFacts(quiz));
-  const name = i18n._(quiz.name);
+  const name = readQuizText(quiz.name, i18n);
   const motion = useOrientationRowMotion<HTMLDivElement>(
     quiz.orientations.length,
   );

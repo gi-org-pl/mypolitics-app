@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
+import { fn } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
@@ -21,7 +22,7 @@ const meta = {
   parameters: {
     viewport: { options: INITIAL_VIEWPORTS },
   },
-  args: { quizzes: QUIZ_CATALOGUE },
+  args: { quizzes: QUIZ_CATALOGUE, status: "ready", onRetry: fn() },
 } satisfies Meta<typeof QuizList>;
 
 export default meta;
@@ -40,6 +41,14 @@ export const WithSeveralFilters: Story = {
 
 export const NothingFound: Story = {
   parameters: { address: "/quizzes?q=kompas%20gospodarczy" },
+};
+
+export const Loading: Story = {
+  args: { quizzes: [], status: "loading" },
+};
+
+export const Failed: Story = {
+  args: { quizzes: [], status: "failed" },
 };
 
 export const Phone: Story = {

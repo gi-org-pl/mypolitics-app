@@ -3,6 +3,7 @@ import { useId } from "react";
 
 import { PATHS } from "@/constants/paths";
 import { START_BUTTON_GROUP_CLASS_NAME } from "@/constants/start-button";
+import { readQuizText } from "@/utils/quiz-catalogue/readQuizText";
 import { useQuizCatalogueFacts } from "@/utils/quiz-catalogue/useQuizCatalogueFacts";
 import { CARD_FOCUS_CLASS_NAME } from "../QuizCard.constants";
 import { QuizCardFacts } from "../QuizCardFacts/QuizCardFacts";
@@ -44,7 +45,7 @@ export const QuizCardFeatured = ({
       <div className="flex min-w-0 flex-1 flex-col gap-2.5 p-5">
         <div className="flex min-h-12 items-center justify-between gap-3">
           <QuizCardTitle
-            name={i18n._(quiz.name)}
+            name={readQuizText(quiz.name, i18n)}
             logoUrl={quiz.logoUrl}
             layout="featured"
             to={quiz.isExample ? undefined : PATHS.quiz(quiz.slug)}
@@ -58,7 +59,7 @@ export const QuizCardFeatured = ({
         <div id={detailsId} className="flex flex-1 flex-col gap-4">
           {quiz.description && (
             <p className="text-base leading-5.5 text-gi-primary">
-              {i18n._(quiz.description)}
+              {readQuizText(quiz.description, i18n)}
             </p>
           )}
           <QuizCardFacts id={factsId} facts={facts} layout="featured" />

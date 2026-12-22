@@ -99,6 +99,9 @@ export default defineConfig({
       VITE_ANSWER_COUNTS_URL: ANSWER_COUNTS_ADDRESS,
       VITE_GTM_ID: E2E_GTM_ID,
       VITE_QUIZ_MOCKS: "true",
+      // The pages are prerendered from the list of quizzes, which must not
+      // depend on what the API holds on the day of the run.
+      VITE_QUIZ_LIST_OFFLINE: "true",
       // The editor's pages exist only in a build with its flag, as on the
       // dev site.
       VITE_EDITOR: "true",

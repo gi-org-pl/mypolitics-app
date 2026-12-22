@@ -1934,6 +1934,10 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
       {
         name: "Znajomość przywódców świata",
         color: "#2878B5",
+        avatar: {
+          kind: "emoji",
+          emoji: "🌍",
+        },
       },
     ],
   },
@@ -1946,6 +1950,10 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
       {
         name: "Wiedza o Polsce",
         color: "#D52B3F",
+        avatar: {
+          kind: "emoji",
+          emoji: "🇵🇱",
+        },
       },
     ],
   },
@@ -1958,6 +1966,10 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
       {
         name: "Wiedza o 50 stanach USA",
         color: "#3276B1",
+        avatar: {
+          kind: "emoji",
+          emoji: "🇺🇸",
+        },
       },
     ],
   },
@@ -1970,18 +1982,96 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
       {
         name: "Początkujący samorządowiec",
         color: "#B24C4C",
+        avatar: {
+          kind: "drawing",
+          config: {
+            style: "01",
+            symbol: "fa-house",
+            preset: "m",
+            parts: {
+              face: "oval",
+              mouth: "smile",
+              hair: "crop",
+              top: "tee",
+            },
+            colors: {
+              skin: "skin2",
+              hair: "dark",
+              clothing: "greenTee",
+            },
+          },
+        },
       },
       {
         name: "Świadomy samorządowiec",
         color: "#CC6F6F",
+        avatar: {
+          kind: "drawing",
+          config: {
+            style: "01",
+            symbol: "fa-house",
+            preset: "m",
+            parts: {
+              face: "oval",
+              mouth: "smile",
+              hair: "crop",
+              top: "tee",
+            },
+            colors: {
+              skin: "skin2",
+              hair: "darkBlonde",
+              clothing: "greenTee",
+            },
+          },
+        },
       },
       {
         name: "Doświadczony samorządowiec",
         color: "#B29C4C",
+        avatar: {
+          kind: "drawing",
+          config: {
+            style: "01",
+            symbol: "fa-house",
+            preset: "m",
+            parts: {
+              face: "oval",
+              mouth: "smile",
+              hair: "crop",
+              facialHair: "stubble",
+              top: "tee",
+            },
+            colors: {
+              skin: "skin2",
+              hair: "darkBlonde",
+              clothing: "greenTee",
+            },
+          },
+        },
       },
       {
         name: "Samorządowy ekspert",
         color: "#4CB25C",
+        avatar: {
+          kind: "drawing",
+          config: {
+            style: "01",
+            symbol: "fa-user-gear",
+            preset: "m",
+            parts: {
+              face: "oval",
+              mouth: "smile",
+              hair: "crop",
+              facialHair: "beard",
+              top: "tee",
+            },
+            colors: {
+              skin: "skin2",
+              hair: "darkBlonde",
+              clothing: "greenTee",
+            },
+          },
+        },
       },
     ],
   },

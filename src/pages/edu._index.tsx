@@ -8,6 +8,7 @@ import { EduSurveyTeaser } from "@/components/edu/EduSurveyTeaser/EduSurveyTease
 import { EduUses } from "@/components/edu/EduUses/EduUses";
 import { FundingMarks } from "@/components/edu/FundingMarks/FundingMarks";
 import { HomeContact } from "@/components/home/HomeContact/HomeContact";
+import { QuizListPlaceholder } from "@/components/shared/QuizListPlaceholder/QuizListPlaceholder";
 import {
   EDU_DOWNLOADS,
   EDU_GUIDE_FILE_ID,
@@ -15,37 +16,51 @@ import {
 } from "@/constants/edu";
 import { EDU_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
+import { quizCatalogueClientLoader } from "@/services/api/quizCatalogueClientLoader";
+import { quizCatalogueLoader } from "@/services/api/quizCatalogueLoader";
+import type { QuizListPageProps } from "@/types/quiz-catalogue";
 import { getEduPageMeta } from "@/utils/edu/getEduPageMeta";
-import { getEduQuizzes } from "@/utils/edu/getEduQuizzes";
 import { getListedDownloads } from "@/utils/edu/getListedDownloads";
+import { getQuizzesWithSpecialTag } from "@/utils/quiz-catalogue/getQuizzesWithSpecialTag";
+import { useQuizCatalogue } from "@/utils/quiz-list/useQuizCatalogue";
 
 export const meta = ({ matches }: MetaArgs) =>
   getEduPageMeta(EDU_HEAD, PATHS.edu, matches);
 
-// The quizzes of the section and the guide's file, read once: they are
-// constants of the app.
-const PROGRAMME = getEduQuizzes("programme");
-const PARTNERS = getEduQuizzes("partners");
+// The list is read when the site is built and again in the browser
+// (`useQuizCatalogue`), never because the address changed.
+export const loader = quizCatalogueLoader;
+export const clientLoader = quizCatalogueClientLoader;
+export const shouldRevalidate = () => false;
+
+// The guide's file, read once: it is a constant of the app.
 const GUIDE_URL = getListedDownloads(EDU_DOWNLOADS).find(
   (file) => file.id === EDU_GUIDE_FILE_ID,
 )?.url;
 
 // The landing of the educational section (#751) in the frame of the home
 // page: the band, the programme's quizzes and the partners' ones (each group
-// only once it has a quiz), the uses, the guide, the survey, contact and the
-// funding marks.
-export default function EduPage() {
+// only once it has a quiz, both one placeholder until they are read), the
+// uses, the guide, the survey, contact and the funding marks.
+export default function EduPage({ loaderData }: QuizListPageProps) {
+  const { status, quizzes, retry } = useQuizCatalogue(loaderData);
+  const programme = getQuizzesWithSpecialTag(quizzes, "edu-programme");
+  const partners = getQuizzesWithSpecialTag(quizzes, "edu-partner");
+
   return (
     <div className="mx-auto box-content flex max-w-300 flex-col gap-4 px-4 pt-4 pb-8 md:gap-8 md:pt-8 md:pb-24">
       <EduHero
-        quizzes={[...PROGRAMME, ...PARTNERS]}
+        quizzes={[...programme, ...partners]}
         scenarioCount={EDU_SCENARIOS.length}
       />
+      {status !== "ready" && (
+        <QuizListPlaceholder status={status} count={3} onRetry={retry} />
+      )}
       <EduQuizzes
         heading={<Trans>Quizy edukacyjne</Trans>}
-        quizzes={PROGRAMME}
+        quizzes={programme}
       />
-      <EduQuizzes heading={<Trans>Quizy partnerów</Trans>} quizzes={PARTNERS} />
+      <EduQuizzes heading={<Trans>Quizy partnerów</Trans>} quizzes={partners} />
       <EduUses />
       <EduGuideTeaser
         scenarios={EDU_SCENARIOS.slice(0, 3)}
