@@ -25,6 +25,9 @@ msgstr "In this test you will get an identity card tailored to you"
 msgid "To znaczy?"
 msgstr "Meaning?"
 
+msgid "W tym teście otrzymasz wynik dopasowany do Ciebie"
+msgstr "In this test you will get a result matched to you"
+
 msgid "Twoje dane pozostaną całkowicie anonimowe."
 msgstr "Your data stays completely anonymous."
 

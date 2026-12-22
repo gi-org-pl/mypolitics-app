@@ -1,7 +1,9 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
+import type { ResultModule } from "@/types/results";
 import type { DemographicsValues, Survey } from "@/types/survey";
+import { createOrientation } from "@/utils/vitest/createOrientation";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import { renderPhaseContent } from "@/utils/vitest/survey/renderPhaseContent";
@@ -22,15 +24,32 @@ const COMPLETE: DemographicsValues = {
   education: "higher",
 };
 
-const renderPhase = (demographics: DemographicsValues = {}) => {
+const renderPhase = (
+  demographics: DemographicsValues = {},
+  overrides: Partial<Survey> = {},
+) => {
   // The stores live as long as the module does: a quiz of its own.
-  const survey: Survey = createSurvey({ id: crypto.randomUUID() });
+  const survey: Survey = createSurvey({
+    id: crypto.randomUUID(),
+    ...overrides,
+  });
 
   return renderPhaseContent(SurveyQuestionnaireDemographics, survey, {
     ...createStartedSession(survey, survey.questions.length),
     demographics,
   });
 };
+
+const createArchetypeModule = (orientationIds: string[]): ResultModule => ({
+  id: "archetype",
+  type: "archetype",
+  position: 0,
+  column: "end",
+  orientationIds,
+  axisIds: [],
+  config: {},
+  copies: {},
+});
 
 const getField = (name: string) => screen.getByRole("button", { name });
 
@@ -64,6 +83,35 @@ describe("<SurveyQuestionnaireDemographics />", () => {
         expect(getField(name)).toHaveTextContent(name);
         expect(getField(name)).not.toHaveAccessibleDescription();
       }
+    });
+
+    it("promises an identity card when the quiz's archetype lists identities", () => {
+      renderPhase(
+        {},
+        {
+          orientations: [
+            createOrientation("o1", "Tożsamość", { type: "identity" }),
+          ],
+          resultModules: [createArchetypeModule(["o1"])],
+        },
+      );
+
+      expect(screen.getByText(/kartę tożsamości/)).toBeInTheDocument();
+    });
+
+    it("promises a result when the archetype lists states, not identities", () => {
+      renderPhase(
+        {},
+        {
+          orientations: [createOrientation("o1", "Rzym", { type: "ideology" })],
+          resultModules: [createArchetypeModule(["o1"])],
+        },
+      );
+
+      expect(screen.queryByText(/kartę tożsamości/)).not.toBeInTheDocument();
+      expect(
+        screen.getByText("W tym teście otrzymasz wynik dopasowany do Ciebie"),
+      ).toBeInTheDocument();
     });
 
     it("reaches the fields, the link and the buttons in reading order", () => {

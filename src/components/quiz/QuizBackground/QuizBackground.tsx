@@ -12,7 +12,9 @@ import { useQuizBackgroundFrame } from "./utils/useQuizBackgroundFrame";
 // top, centred, and the band cuts off what it does not show, so a band that
 // changes height shows more or less of the same picture and nothing in it
 // moves or scales (#859). Decoration only - hidden from assistive technology
-// and from the pointer.
+// and from the pointer. The picture comes in once the band is measured: the
+// default frame of the prerender is another picture (its shapes depend on the
+// size), so showing it first would swap it for the real one a moment later.
 export const QuizBackground = ({
   slug,
   colors,
@@ -48,11 +50,11 @@ export const QuizBackground = ({
               // scales the picture.
               preserveAspectRatio: "xMidYMin slice",
               className:
-                "absolute top-0 left-1/2 block min-w-full -translate-x-1/2",
+                "absolute top-0 left-1/2 block min-w-full -translate-x-1/2 opacity-100 transition-opacity duration-300 motion-reduce:transition-none",
             }
           : {
               preserveAspectRatio: "xMidYMid slice",
-              className: "block size-full",
+              className: "block size-full opacity-0",
             })}
       >
         {background.shapes.map((shape, index) =>

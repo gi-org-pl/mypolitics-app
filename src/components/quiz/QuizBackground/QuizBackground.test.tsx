@@ -53,6 +53,14 @@ describe("<QuizBackground />", () => {
       );
     });
 
+    it("keeps the picture out of sight, so it is not swapped for the measured one", () => {
+      const { container } = render(
+        <QuizBackground slug="mypolitics" colors={COLORS} mode="dark" />,
+      );
+
+      expect(container.querySelector("svg")).toHaveClass("opacity-0");
+    });
+
     it("draws the shapes at the intensity it is given", () => {
       const { container } = render(
         <QuizBackground
@@ -108,6 +116,8 @@ describe("<QuizBackground />", () => {
       expect(svg).toHaveClass("absolute", "top-0", "left-1/2", "min-w-full");
       expect(svg).toHaveAttribute("preserveAspectRatio", "xMidYMin slice");
       expect(svg).not.toHaveClass("size-full");
+      expect(svg).toHaveClass("opacity-100", "transition-opacity");
+      expect(svg).not.toHaveClass("opacity-0");
     });
   });
 
