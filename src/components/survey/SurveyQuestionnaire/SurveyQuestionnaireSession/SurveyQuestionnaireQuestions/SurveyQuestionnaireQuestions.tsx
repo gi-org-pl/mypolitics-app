@@ -5,13 +5,11 @@ import { getCurrentQuestion } from "@/utils/survey/questions/getCurrentQuestion"
 import { SurveyQuestionnaireAnswers } from "./SurveyQuestionnaireAnswers/SurveyQuestionnaireAnswers";
 import { SurveyQuestionSlide } from "./SurveyQuestionSlide/SurveyQuestionSlide";
 import { useQuestionActions } from "./utils/useQuestionActions";
-import { useReopenedAnswerId } from "./utils/useReopenedAnswerId";
 
 // The second phase: the current question and its answers. The screen is
 // locked at the press of an answer, because the answer itself is recorded
 // only when its acknowledgement has played. A done question is timed, and may
-// be followed by a checkpoint card: both are the actions' to see to. A
-// question the taker stepped back to marks the answer they gave to it.
+// be followed by a checkpoint card: both are the actions' to see to.
 export const SurveyQuestionnaireQuestions = ({
   survey,
   session,
@@ -19,10 +17,6 @@ export const SurveyQuestionnaireQuestions = ({
 }: SurveyPhaseContentProps) => {
   const { answer, skip } = useQuestionActions(survey, session);
   const question = getCurrentQuestion(survey, session.session);
-  const reopenedAnswerId = useReopenedAnswerId(
-    session.session.entries,
-    question?.id,
-  );
 
   if (!question) return null;
 
@@ -38,7 +32,6 @@ export const SurveyQuestionnaireQuestions = ({
       <AnimatedHeight>
         <SurveyQuestionnaireAnswers
           question={question}
-          previousAnswerId={reopenedAnswerId}
           onPress={lock}
           onAnswer={answer}
           onSkip={skip}

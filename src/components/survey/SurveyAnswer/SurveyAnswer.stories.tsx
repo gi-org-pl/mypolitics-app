@@ -26,15 +26,6 @@ export const Agree: Story = {
   },
 };
 
-// The answer given before, on a question the taker stepped back to.
-export const AgreeGivenBefore: Story = {
-  args: {
-    type: "agree",
-    title: "Zgadzam się",
-    isSelected: true,
-  },
-};
-
 export const Disagree: Story = {
   args: {
     type: "disagree",
