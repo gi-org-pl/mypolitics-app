@@ -4,18 +4,26 @@ import type { ResultEntry } from "@/types/results";
 import { isNumber } from "@/utils/number/isNumber";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
-import { BLOCK_CLASS_NAME } from "../ShortResultsCard.constants";
+import { ShortResultsBlock } from "../ShortResultsBlock/ShortResultsBlock";
 
 interface ShortResultsMatchesProps {
   matches: ResultEntry[];
+  zoom: number;
+  isStacked: boolean;
 }
 
-// The closest matches side by side, the first one on the left. One without a
-// value is its mark beside the name, as in the full result.
-export const ShortResultsMatches = ({ matches }: ShortResultsMatchesProps) => (
-  <div
-    data-testid="short-results-matches"
-    className={`grid auto-cols-fr grid-flow-col gap-6 ${BLOCK_CLASS_NAME}`}
+// The closest matches side by side, the first one on the left, or one under
+// another where they are most of the card. One without a value is its mark
+// beside the name, as in the full result.
+export const ShortResultsMatches = ({
+  matches,
+  zoom,
+  isStacked,
+}: ShortResultsMatchesProps) => (
+  <ShortResultsBlock
+    testId="short-results-matches"
+    className={`grid ${isStacked ? "gap-3" : "auto-cols-fr grid-flow-col gap-6"}`}
+    zoom={zoom}
   >
     {matches.map((match) => {
       const { id, name, imageUrl, avatar, color } = match.orientation;
@@ -43,5 +51,5 @@ export const ShortResultsMatches = ({ matches }: ShortResultsMatchesProps) => (
         </div>
       );
     })}
-  </div>
+  </ShortResultsBlock>
 );

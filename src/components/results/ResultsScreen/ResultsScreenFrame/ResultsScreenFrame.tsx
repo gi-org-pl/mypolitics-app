@@ -2,7 +2,9 @@ import { useMemo } from "react";
 import { QuizBackground } from "@/components/quiz/QuizBackground/QuizBackground";
 import { getQuizLogo } from "@/components/quiz/QuizLandingBand/utils/getQuizLogo";
 import { QUIZ_BACKGROUND_LIGHT_BASE } from "@/constants/quiz-background";
+import { getSurveyBackground } from "@/utils/quiz-background/getSurveyBackground";
 import { getQuizAddress } from "@/utils/quiz-slugs/getQuizAddress";
+import { getCardFileName } from "@/utils/short-results/getCardFileName";
 import { ResultsQuizBand } from "./ResultsQuizBand/ResultsQuizBand";
 import { RESULTS_BAND_PLACEHOLDER_CLASS_NAME } from "./ResultsQuizBand/ResultsQuizBand.constants";
 import {
@@ -15,11 +17,8 @@ import type { ResultsScreenFrameProps } from "./ResultsScreenFrame.types";
 // slim band of the quiz under the site's header, and under it the sheet of
 // the result on the light background of the quiz - the same picture the
 // example results of the landing page stand on, much fainter, a glow of the
-// quiz's colours. The background is the quiz's: seeded by its address (the
-// slug of a quiz of myPolitics, the main slug or the identifier of a quiz of
-// the community), or by its identifier when it has none, and drawn in its
-// colours; a quiz of myPolitics with a logo shows its logo in place of its
-// name. A quiz with an address can be taken again from the band; it is a
+// quiz's colours. A quiz of myPolitics with a logo shows its logo in place of
+// its name. A quiz with an address can be taken again from the band; it is a
 // quiz of this app, since it has a result here.
 //
 // While the result is on its way, the band stands empty and the section has
@@ -27,15 +26,15 @@ import type { ResultsScreenFrameProps } from "./ResultsScreenFrame.types";
 // quiz arrives.
 export const ResultsScreenFrame = ({
   survey,
+  shortResults,
   children,
 }: ResultsScreenFrameProps) => {
-  const orientations = survey?.orientations;
-  const colors = useMemo(
-    () => (orientations ?? []).map(({ color }) => color),
-    [orientations],
+  const background = useMemo(
+    () => survey && getSurveyBackground(survey),
+    [survey],
   );
 
-  if (survey === undefined) {
+  if (survey === undefined || background === undefined) {
     return (
       <>
         <div
@@ -54,7 +53,6 @@ export const ResultsScreenFrame = ({
   }
 
   const address = getQuizAddress(survey);
-  const seed = address ?? survey.id;
   const logo =
     survey.isOfficial && address !== undefined
       ? getQuizLogo(address)
@@ -63,18 +61,18 @@ export const ResultsScreenFrame = ({
   return (
     <>
       <ResultsQuizBand
-        seed={seed}
-        colors={colors}
+        background={background}
         name={survey.name}
         logo={logo}
         start={
           address === undefined ? undefined : { type: "survey", slug: address }
         }
+        shortResults={shortResults}
+        fileName={getCardFileName(survey)}
       />
       <div className="relative w-full overflow-hidden">
         <QuizBackground
-          slug={seed}
-          colors={colors}
+          {...background}
           mode="light"
           intensity={RESULTS_GLOW_INTENSITY}
         />

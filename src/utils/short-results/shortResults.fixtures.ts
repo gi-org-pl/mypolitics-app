@@ -1,5 +1,6 @@
 import type { OrientationIconId } from "@/constants/orientation-icon/orientationIcons";
 import type { OrientationType } from "@/types/orientation";
+import type { QuizBackgroundSource } from "@/types/quiz-background";
 import type { ResultEntry } from "@/types/results";
 import type { ShortResults, ShortResultsAxis } from "@/types/short-results";
 import { toOrientationIconUrl } from "@/utils/orientation-icon/toOrientationIconUrl";
@@ -9,6 +10,12 @@ import { toShortResultsAxis } from "./toShortResultsAxis";
 // The cards of made-up quizzes, for tests and stories: one with every slot
 // filled, and the shapes a card takes where a quiz has less, or more. Every
 // icon is written into its address, so nothing is fetched.
+
+// The background of a made-up quiz.
+export const shortResultsBackground: QuizBackgroundSource = {
+  slug: "mypolitics",
+  colors: ["#2f9e44", "#8443e9", "#d64550", "#2f80ed"],
+};
 
 const createEntry = (
   name: string,
@@ -146,6 +153,14 @@ export const minimalShortResults: ShortResults = {
       createEntry("Niepoprawne", 27, "#d64550", "fa-ban"),
     ),
   ],
+  matches: [],
+  traits: [],
+};
+
+// A quiz that ends in one of its identities and measures nothing else.
+export const identityShortResults: ShortResults = {
+  identity: fullShortResults.identity,
+  axes: [],
   matches: [],
   traits: [],
 };

@@ -1,5 +1,5 @@
-// The ring artwork of the dark surfaces a result is announced on - the wait
-// for it and its short card - drawn in CSS: bands 22.5 px wide, 45 px from
+// The ring artwork of the dark surface the wait for a result is shown on,
+// drawn in CSS: bands 22.5 px wide, 45 px from
 // one to the next, around a centre near the top left corner, fading with the
 // distance from it. The bands are a repeating gradient in the colour of the
 // element - a neutral grey, which over the dark surface gives the grey of the

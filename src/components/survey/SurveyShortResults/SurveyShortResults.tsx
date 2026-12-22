@@ -1,15 +1,15 @@
 import { useLingui } from "@lingui/react/macro";
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 import { ShortResultsCard } from "@/components/results/ShortResultsCard/ShortResultsCard";
 import { ErrorBoundary } from "@/components/shared/ErrorBoundary/ErrorBoundary";
 import { SurveyResultActions } from "@/components/survey/SurveyResultActions/SurveyResultActions";
 import { SurveyResultField } from "@/components/survey/SurveyResultField/SurveyResultField";
 import { SurveyResultMessage } from "@/components/survey/SurveyResultMessage/SurveyResultMessage";
+import { useCardDownload } from "@/utils/short-results/useCardDownload";
 
 import { ShortResultsPicture } from "./ShortResultsPicture/ShortResultsPicture";
 import type { SurveyShortResultsProps } from "./SurveyShortResults.types";
-import { useCardDownload } from "./utils/useCardDownload";
 
 // The end of a quiz: the short card of the result, and under it the way to the
 // full result and the download of the card as a picture. Whatever goes wrong
@@ -19,6 +19,7 @@ export const SurveyShortResults = ({
   results,
   hasFailed = false,
   quizName,
+  background,
   fileName,
   onRetry,
   onSeeResults,
@@ -26,8 +27,19 @@ export const SurveyShortResults = ({
   const { t } = useLingui();
   const [isBroken, setIsBroken] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
+  // The code that draws pictures is fetched with the first download, not with
+  // the quiz.
+  const drawCard = useCallback(async () => {
+    const { renderNodeToPng } = await import(
+      "@/utils/node-image/renderNodeToPng"
+    );
+
+    if (!cardRef.current) throw new Error("The card is not on screen");
+
+    return renderNodeToPng(cardRef.current);
+  }, []);
   const { isDownloading, hasDownloadFailed, download } = useCardDownload(
-    cardRef,
+    drawCard,
     fileName,
   );
   const hasNoCard = hasFailed || isBroken;
@@ -50,6 +62,7 @@ export const SurveyShortResults = ({
               ref={cardRef}
               results={results}
               quizName={quizName}
+              background={background}
             />
           </ShortResultsPicture>
         </ErrorBoundary>

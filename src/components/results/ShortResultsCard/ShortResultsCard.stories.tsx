@@ -3,6 +3,7 @@ import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import {
   fullShortResults,
+  identityShortResults,
   knowledgeShortResults,
   linkedMatchesShortResults,
   longNamesShortResults,
@@ -11,6 +12,7 @@ import {
   minimalShortResults,
   noCompassShortResults,
   noMatchesShortResults,
+  shortResultsBackground,
   unmatchedShortResults,
 } from "@/utils/short-results/shortResults.fixtures";
 
@@ -28,6 +30,7 @@ const meta = {
   },
   args: {
     results: fullShortResults,
+    background: shortResultsBackground,
     quizName: "Test poglądów",
   },
 } satisfies Meta<typeof ShortResultsCard>;
@@ -86,4 +89,19 @@ export const ManyAxes: Story = {
 // Above three traits: a line of their own.
 export const ManyTraits: Story = {
   args: { results: manyTraitsShortResults },
+};
+
+export const IdentityOnly: Story = {
+  args: { results: identityShortResults },
+};
+
+// The palettes a quiz may have: a light one, and none at all.
+export const LightBackground: Story = {
+  args: {
+    background: { slug: "filozoficzny", colors: ["#ffe066", "#fff3bf"] },
+  },
+};
+
+export const WithoutColors: Story = {
+  args: { background: { slug: "history", colors: [] } },
 };

@@ -2,18 +2,22 @@ import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import type { ShortResults } from "@/types/short-results";
+import { getQuizBackground } from "@/utils/quiz-background/getQuizBackground";
 import {
   fullShortResults,
+  identityShortResults,
   knowledgeShortResults,
   linkedMatchesShortResults,
   longNamesShortResults,
   manyTraitsShortResults,
   minimalShortResults,
+  shortResultsBackground,
   unmatchedShortResults,
 } from "@/utils/short-results/shortResults.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { ShortResultsCard } from "./ShortResultsCard";
+import { CARD_BACKGROUND_FRAME } from "./ShortResultsCard.constants";
 
 const SLOTS = [
   "short-results-identity",
@@ -25,7 +29,13 @@ const SLOTS = [
 ];
 
 const renderCard = (results: ShortResults, quizName = "Test poglądów") =>
-  renderWithI18n(<ShortResultsCard results={results} quizName={quizName} />);
+  renderWithI18n(
+    <ShortResultsCard
+      results={results}
+      quizName={quizName}
+      background={shortResultsBackground}
+    />,
+  );
 
 const getSlots = (container: HTMLElement) =>
   [...container.querySelectorAll("[data-testid]")]
@@ -60,6 +70,50 @@ describe("<ShortResultsCard />", () => {
           "Partia Ogrodników 78%, Unia Miast 61%",
           "Zieloni, Równość",
         ].join(". "),
+      );
+    });
+  });
+
+  describe("on the background of the quiz", () => {
+    // A picture of the card may be taken as soon as it is there, so nothing of
+    // the background may be left to measure or to fade in.
+    it("draws it whole at once, sharp around the panel and blurred under it", () => {
+      const { container } = renderCard(fullShortResults);
+      const expected = getQuizBackground({
+        ...shortResultsBackground,
+        ...CARD_BACKGROUND_FRAME,
+        mode: "dark",
+      });
+      const backgrounds = container.querySelectorAll("[data-style]");
+
+      expect(backgrounds).toHaveLength(2);
+
+      for (const background of backgrounds) {
+        const picture = background.querySelector("svg");
+
+        expect(background).toHaveAttribute("data-style", expected.style);
+        expect(background).toHaveStyle({ backgroundColor: expected.base });
+        expect(picture?.children).toHaveLength(expected.shapes.length);
+        expect(picture).not.toHaveClass("opacity-0");
+        expect(picture).not.toHaveClass("transition-opacity");
+      }
+
+      expect(backgrounds[0].closest(".blur-\\[24px\\]")).toBeNull();
+      expect(backgrounds[1].closest(".blur-\\[24px\\]")).not.toBeNull();
+    });
+  });
+
+  describe("given little to say", () => {
+    it.each([
+      ["an identity alone", identityShortResults, "huge"],
+      ["a score", knowledgeShortResults, "large"],
+      ["every slot", fullShortResults, "row"],
+    ])("draws the identity in the room it has (%s)", (_, results, size) => {
+      renderCard(results);
+
+      expect(screen.getByTestId("short-results-identity")).toHaveAttribute(
+        "data-size",
+        size,
       );
     });
   });

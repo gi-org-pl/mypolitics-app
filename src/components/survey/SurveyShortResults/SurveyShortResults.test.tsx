@@ -3,7 +3,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { downloadBlob } from "@/utils/file/downloadBlob";
 import { renderNodeToPng } from "@/utils/node-image/renderNodeToPng";
-import { fullShortResults } from "@/utils/short-results/shortResults.fixtures";
+import {
+  fullShortResults,
+  shortResultsBackground,
+} from "@/utils/short-results/shortResults.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { SurveyShortResults } from "./SurveyShortResults";
@@ -23,6 +26,7 @@ const renderPhase = (overrides: Partial<SurveyShortResultsProps> = {}) => {
   renderWithI18n(
     <SurveyShortResults
       results={fullShortResults}
+      background={shortResultsBackground}
       quizName="Test poglądów"
       fileName="mypolitics-test.png"
       onRetry={onRetry}

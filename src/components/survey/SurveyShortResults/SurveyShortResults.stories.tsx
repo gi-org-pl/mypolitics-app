@@ -6,6 +6,7 @@ import {
   fullShortResults,
   knowledgeShortResults,
   longNamesShortResults,
+  shortResultsBackground,
 } from "@/utils/short-results/shortResults.fixtures";
 
 import { SurveyShortResults } from "./SurveyShortResults";
@@ -22,6 +23,7 @@ const meta = {
   },
   args: {
     results: fullShortResults,
+    background: shortResultsBackground,
     quizName: "Test poglądów",
     fileName: "mypolitics-test-pogladow.png",
     onRetry: fn(),

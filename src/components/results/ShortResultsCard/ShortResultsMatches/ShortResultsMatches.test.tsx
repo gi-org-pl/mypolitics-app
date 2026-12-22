@@ -21,6 +21,8 @@ describe("<ShortResultsMatches />", () => {
           { orientation: greens, value: 78 },
           { orientation: union, value: 61 },
         ]}
+        zoom={1}
+        isStacked={false}
       />,
     );
 
@@ -33,7 +35,13 @@ describe("<ShortResultsMatches />", () => {
   });
 
   it("draws one without a value as its mark and its name", () => {
-    renderWithI18n(<ShortResultsMatches matches={[{ orientation: greens }]} />);
+    renderWithI18n(
+      <ShortResultsMatches
+        matches={[{ orientation: greens }]}
+        zoom={1}
+        isStacked={false}
+      />,
+    );
 
     const [match] = getMatches();
 

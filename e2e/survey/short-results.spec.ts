@@ -60,6 +60,7 @@ const readPicture = async (download: Download) => {
   const picture = await readFile(await download.path());
 
   return {
+    picture,
     signature: picture.subarray(0, 8).toString("hex"),
     width: picture.readUInt32BE(16),
     height: picture.readUInt32BE(20),
@@ -73,6 +74,7 @@ test.describe("Feature: The short results card", () => {
     page,
   }) => {
     const sent: string[] = [];
+    let cardPicture: Buffer;
 
     await test.step(`Given a user finished the quiz as "${COMMITTEE}"`, async () => {
       await finishQuiz(page);
@@ -104,11 +106,13 @@ test.describe("Feature: The short results card", () => {
 
       expect(download.suggestedFilename()).toBe(FILE_NAME);
 
-      const { signature, width, height } = await readPicture(download);
+      const { picture, signature, width, height } = await readPicture(download);
+
+      cardPicture = picture;
 
       expect(signature).toBe(PNG_SIGNATURE);
       expect(width).toBe(PICTURE_WIDTH);
-      expect(height).toBeGreaterThan(PICTURE_WIDTH / 2);
+      expect(height).toBeGreaterThanOrEqual(PICTURE_WIDTH);
     });
 
     await test.step("And nothing was sent anywhere, and there is no message", async () => {
@@ -137,6 +141,26 @@ test.describe("Feature: The short results card", () => {
       await expect(
         page.getByRole("heading", { level: 1, name: COMMITTEE, exact: true }),
       ).toBeVisible();
+    });
+
+    await test.step("When they download the picture from the band over it, then it is the one the card gave", async () => {
+      const [download] = await Promise.all([
+        page.waitForEvent("download", { timeout: DRAW_TIMEOUT_MS }),
+        page
+          .getByTestId("results-quiz-band")
+          .getByRole("button", { name: "Pobierz skrócone wyniki jako obrazek" })
+          .click(),
+      ]);
+
+      expect(download.suggestedFilename()).toBe(FILE_NAME);
+
+      const { picture } = await readPicture(download);
+
+      expect(picture.equals(cardPicture)).toBe(true);
+    });
+
+    await test.step("And nothing of the card stays on the page", async () => {
+      await expect(page.getByTestId("short-results-card")).toHaveCount(0);
     });
   });
 

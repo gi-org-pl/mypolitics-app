@@ -2,10 +2,11 @@ import { use, useEffect, useMemo, useRef } from "react";
 
 import type { SurveyShortResultsProps } from "@/components/survey/SurveyShortResults/SurveyShortResults.types";
 import type { SurveyPhaseContentProps } from "@/types/survey";
+import { getSurveyBackground } from "@/utils/quiz-background/getSurveyBackground";
+import { getCardFileName } from "@/utils/short-results/getCardFileName";
 import { isShortResultsEmpty } from "@/utils/short-results/isShortResultsEmpty";
 import { LocalSessionContext } from "@/utils/survey/session/localSessionContext";
 
-import { getCardFileName } from "./getCardFileName";
 import { getLocalShortResults } from "./getLocalShortResults";
 import { useStoredShortResults } from "./useStoredShortResults";
 
@@ -27,6 +28,7 @@ export const useShortResults = ({
     survey,
     isLocal ? undefined : session.id,
   );
+  const background = useMemo(() => getSurveyBackground(survey), [survey]);
   const hasLeft = useRef(false);
   const results = local ?? stored.results;
   const isEmpty = results !== undefined && isShortResultsEmpty(results);
@@ -42,6 +44,7 @@ export const useShortResults = ({
     results: isEmpty ? undefined : results,
     hasFailed: stored.hasFailed,
     quizName: survey.name ?? "",
+    background,
     fileName: getCardFileName(survey),
     onRetry: stored.retry,
     onSeeResults: onLeave,
