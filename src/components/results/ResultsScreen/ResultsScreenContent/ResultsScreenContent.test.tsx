@@ -167,7 +167,7 @@ describe("<ResultsScreenContent />", () => {
 
       expect(
         within(screen.getByRole("region", { name: "Zgodność" })).getByText(
-          /^Zgadzasz się w \d+%$/,
+          /^Dopasowanie \d+%$/,
         ),
       ).toBeInTheDocument();
     });
