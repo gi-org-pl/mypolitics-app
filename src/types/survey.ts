@@ -205,7 +205,7 @@ export type SurveyPhase =
   | "demographics"
   | "email-capture"
   | "results-calculation"
-  | "short-results"; // the results module's phase: part of the contract, never entered here
+  | "short-results"; // the card of the result, once it is calculated
 
 export interface SurveyAnswerEntry {
   questionId: string;
@@ -330,6 +330,7 @@ export interface SurveySessionApi {
   setEmail: (email: SurveyEmail | null) => void;
   leaveEmailCapture: (isGiven: boolean) => void; // true = the send button, false = the skip button
   setResultState: (resultState: SurveyResultState) => void;
+  showShortResults: () => void; // the wait is over: the card of the result follows
   reset: () => void;
   leave: () => void; // the taker is sent to the results: the stored record is removed
   startOver: () => void; // a brand-new session, nothing carried over
@@ -352,6 +353,7 @@ export interface SurveyPhaseContentProps {
   survey: Survey;
   session: SurveySessionApi; // from useSurveySession(survey); the screen calls the hook once
   lock: () => void; // call at a press that changes the screen only after a delay; the screen releases it
+  onFinish: () => void; // the result is calculated: go on to its short card
   onLeave: () => void; // end the session and open its result
 }
 

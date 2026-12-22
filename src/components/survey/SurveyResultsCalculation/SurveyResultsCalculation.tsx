@@ -1,16 +1,14 @@
 import { useLingui } from "@lingui/react/macro";
-
+import { SurveyResultActions } from "@/components/survey/SurveyResultActions/SurveyResultActions";
+import { SurveyResultField } from "@/components/survey/SurveyResultField/SurveyResultField";
+import { SurveyResultMessage } from "@/components/survey/SurveyResultMessage/SurveyResultMessage";
 import { withKeys } from "@/utils/array/withKeys";
-
 import { RESULTS_CALCULATION_MESSAGES } from "./SurveyResultsCalculation.constants";
 import type { SurveyResultsCalculationProps } from "./SurveyResultsCalculation.types";
-import { SurveyResultsCalculationActions } from "./SurveyResultsCalculationActions/SurveyResultsCalculationActions";
-import { SurveyResultsCalculationField } from "./SurveyResultsCalculationField/SurveyResultsCalculationField";
 import { SurveyResultsCalculationLine } from "./SurveyResultsCalculationLine/SurveyResultsCalculationLine";
-import { SurveyResultsCalculationMessage } from "./SurveyResultsCalculationMessage/SurveyResultsCalculationMessage";
 
 // The loader card: the field of rings, and under it the two result actions,
-// which never work here. During a run the lines stand on the field, stacked
+// which wait for the result here. During a run the lines stand on the field, stacked
 // from the top, the last one current, and the rings move. In every other
 // state the rings are still and a message with its one button takes the place
 // of the lines: no line is ever on screen next to a message.
@@ -34,7 +32,7 @@ export const SurveyResultsCalculation = ({
       <p role="status" className="sr-only">
         {message === undefined && t`Liczymy Twoje wyniki`}
       </p>
-      <SurveyResultsCalculationField isMoving={message === undefined}>
+      <SurveyResultField isMoving={message === undefined}>
         {message === undefined && lines.length > 0 && (
           <ul className="flex w-full flex-col items-center gap-4">
             {withKeys(lines, (line) => line).map(({ item, key }, index) => (
@@ -47,15 +45,15 @@ export const SurveyResultsCalculation = ({
           </ul>
         )}
         {message !== undefined && (
-          <SurveyResultsCalculationMessage
+          <SurveyResultMessage
             key={state}
             text={i18n._(message.text)}
             actionLabel={i18n._(message.actionLabel)}
             onAction={state === "link-not-sent" ? onSeeResults : onRetry}
           />
         )}
-      </SurveyResultsCalculationField>
-      <SurveyResultsCalculationActions />
+      </SurveyResultField>
+      <SurveyResultActions />
     </div>
   );
 };

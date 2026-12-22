@@ -24,7 +24,7 @@ export const isPhaseInSession = (
     demographics: true,
     "email-capture": config.isEmailSendingSetUp && !isMinor,
     "results-calculation": true,
-    "short-results": false,
+    "short-results": true,
   };
 
   return isPhaseIn[phase];

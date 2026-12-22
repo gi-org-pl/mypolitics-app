@@ -4,10 +4,12 @@ import type {
   RESULT_MODULE_KEYS,
   RESULT_MODULE_VALUE_DEFINITIONS,
 } from "@/constants/results";
+import type { AvatarValue } from "@/types/avatar";
 import type { ScoreTotal } from "@/types/checkpoint";
 import type { DeclaredGender, Orientation } from "@/types/orientation";
 import type { ResultInputAnswer, Survey, SurveyAxis } from "@/types/survey";
 import type { TranslatedText } from "@/types/text";
+import type { MatchBand } from "@/utils/results/getMatchBand";
 
 export interface ResultEntry {
   orientation: Orientation;
@@ -22,6 +24,9 @@ export interface RankedComparison {
 export type NolanLevel = "centre" | "moderate" | "extreme";
 
 export type NolanPoleSide = "start" | "end";
+
+// The two axes of the map: the slots of its pole names begin with these.
+export type NolanAxisDirection = "horizontal" | "vertical";
 
 export type NolanQuadrantKey =
   | "topLeft"
@@ -378,6 +383,18 @@ interface ResolvedModuleBase {
 }
 
 export type ResolvedModule = ResolvedModuleBase & ResolvedModuleContent;
+
+// The orientation a result is named by, with the confidence and the band it
+// falls into. The band is "none" only for an orientation named below a
+// partial match.
+export interface HeaderResult {
+  name: string;
+  imageUrl?: string;
+  avatar?: AvatarValue;
+  color?: string;
+  confidence: number;
+  band: MatchBand;
+}
 
 export interface ResolvedHeader {
   orientation?: Orientation; // the highest of the header record's orientations. Absent = no match

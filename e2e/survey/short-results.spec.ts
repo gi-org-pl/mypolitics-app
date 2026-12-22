@@ -1,0 +1,171 @@
+import { readFile } from "node:fs/promises";
+import { type Download, expect, type Page, test } from "@playwright/test";
+import { mockAuthApi } from "../account/mockAuthApi";
+import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
+import { openPage } from "../layout/openPage";
+import { ANSWER_COUNTS_ADDRESS, RESULT_LINK_ADDRESS } from "./mockSurveyApi";
+import { expectShortResults } from "./openFullResult";
+
+startWithDecidedConsent();
+
+// The short card on a quiz of the old site that the API does not have: the
+// build the tests run against has VITE_QUIZ_MOCKS=true
+// (`playwright.config.ts`), so the app answers the quiz and scores its result
+// in the browser. The debug panel fills it as one of its committees, so what
+// the card says is known.
+const QUIZ_SLUG = "eurowyborczy-2024";
+const QUIZ_NAME = "#EuroWyborczy2024";
+const FILE_NAME =
+  "mypolitics-eurowyborczy2024-test-pogladow-na-wybory-europarlamentarne.png";
+const COMMITTEE = "Trzecia Droga";
+const API_ADDRESS = "https://api.mypolitics.pl/**";
+const RESULT_ADDRESS = /\/results\/[0-9a-f-]{36}$/;
+const PNG_SIGNATURE = "89504e470d0a1a0a";
+const PICTURE_WIDTH = 1080;
+const DRAW_TIMEOUT_MS = 30_000;
+
+const getButton = (page: Page, name: string) =>
+  page.getByRole("main").getByRole("button", { name, exact: true });
+
+const getCard = (page: Page) =>
+  page.getByRole("main").getByTestId("short-results-card");
+
+// A finished quiz with the loader over: the short card is on screen.
+const finishQuiz = async (page: Page) => {
+  await page.route(API_ADDRESS, (route) => route.abort());
+  await page.route(`${ANSWER_COUNTS_ADDRESS}**`, (route) => route.abort());
+  await page.route(RESULT_LINK_ADDRESS, (route) => route.abort());
+  await mockAuthApi(page);
+  await openPage(page, `/surveys/${QUIZ_SLUG}?debug`);
+
+  const panel = page.getByRole("complementary", { name: "Panel debugowania" });
+
+  await panel.getByRole("button", { name: "Odpowiadaj jako" }).click();
+  await page
+    .getByRole("menuitemradio", { name: COMMITTEE, exact: true })
+    .click();
+  await panel.getByRole("button", { name: "Wypełnij do końca" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Twoja tożsamość" }),
+  ).toBeVisible();
+  await getButton(page, "Pomiń").click();
+  await expect(
+    page.getByRole("heading", { name: "Zapisz swoje wyniki!" }),
+  ).toBeVisible();
+  await getButton(page, "Pomiń").click();
+  await expectShortResults(page);
+};
+
+const readPicture = async (download: Download) => {
+  const picture = await readFile(await download.path());
+
+  return {
+    signature: picture.subarray(0, 8).toString("hex"),
+    width: picture.readUInt32BE(16),
+    height: picture.readUInt32BE(20),
+  };
+};
+
+test.describe("Feature: The short results card", () => {
+  test.describe.configure({ timeout: 120_000 });
+
+  test("Scenario: A taker downloads the card and goes on to the full result", async ({
+    page,
+  }) => {
+    const sent: string[] = [];
+
+    await test.step(`Given a user finished the quiz as "${COMMITTEE}"`, async () => {
+      await finishQuiz(page);
+    });
+
+    await test.step("Then the card names the committee, the closest committees and the quiz", async () => {
+      const card = getCard(page);
+
+      await expect(card.getByTestId("short-results-identity")).toContainText(
+        COMMITTEE,
+      );
+      await expect(card.getByTestId("short-results-matches")).toContainText(
+        COMMITTEE,
+      );
+      await expect(card.getByTestId("short-results-branding")).toContainText(
+        QUIZ_NAME,
+      );
+    });
+
+    await test.step('When they press "Pobierz", then a picture is saved, named after the quiz and not after the result', async () => {
+      page.on("request", (request) => {
+        if (request.method() !== "GET") sent.push(request.url());
+      });
+
+      const [download] = await Promise.all([
+        page.waitForEvent("download", { timeout: DRAW_TIMEOUT_MS }),
+        getButton(page, "Pobierz").click(),
+      ]);
+
+      expect(download.suggestedFilename()).toBe(FILE_NAME);
+
+      const { signature, width, height } = await readPicture(download);
+
+      expect(signature).toBe(PNG_SIGNATURE);
+      expect(width).toBe(PICTURE_WIDTH);
+      expect(height).toBeGreaterThan(PICTURE_WIDTH / 2);
+    });
+
+    await test.step("And nothing was sent anywhere, and there is no message", async () => {
+      expect(sent).toEqual([]);
+      await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
+      await expect(getButton(page, "Pobierz")).toBeEnabled();
+    });
+
+    await test.step("When they reload the page", async () => {
+      await page.reload();
+    });
+
+    await test.step("Then they see the same card again", async () => {
+      await expectShortResults(page);
+      await expect(
+        getCard(page).getByTestId("short-results-identity"),
+      ).toContainText(COMMITTEE);
+    });
+
+    await test.step('When they press "Zobacz pełne wyniki"', async () => {
+      await getButton(page, "Zobacz pełne wyniki").click();
+    });
+
+    await test.step("Then they land on the full result", async () => {
+      await expect(page).toHaveURL(RESULT_ADDRESS);
+      await expect(
+        page.getByRole("heading", { level: 1, name: COMMITTEE, exact: true }),
+      ).toBeVisible();
+    });
+  });
+
+  test("Scenario: The picture cannot be made", async ({ page }) => {
+    await test.step("Given a browser that cannot save a drawing", async () => {
+      await page.addInitScript(() => {
+        HTMLCanvasElement.prototype.toBlob = (callback) => callback(null);
+      });
+    });
+
+    await test.step("And a user finished the quiz", async () => {
+      await finishQuiz(page);
+    });
+
+    await test.step('When they press "Pobierz"', async () => {
+      await getButton(page, "Pobierz").click();
+    });
+
+    await test.step("Then they read that it did not work, and can try again", async () => {
+      await expect(page.getByRole("main").getByRole("alert")).toHaveText(
+        "Nie udało się pobrać obrazka. Spróbuj ponownie.",
+        { timeout: DRAW_TIMEOUT_MS },
+      );
+      await expect(getButton(page, "Pobierz")).toBeEnabled();
+    });
+
+    await test.step("And the full result opens as usual", async () => {
+      await getButton(page, "Zobacz pełne wyniki").click();
+      await expect(page).toHaveURL(RESULT_ADDRESS);
+    });
+  });
+});

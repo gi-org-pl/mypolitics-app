@@ -1,4 +1,4 @@
-import { act, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -69,6 +69,13 @@ const holdReading = () => {
   return (result: SurveyLoadResult) => act(async () => finish(result));
 };
 
+// The step from the short card of the result to the full result.
+const openFullResult = () => {
+  // The card slides in; it takes no press until it stands.
+  act(() => vi.advanceTimersByTime(1200));
+  fireEvent.click(screen.getByRole("button", { name: "Zobacz pełne wyniki" }));
+};
+
 const renderPage = (address: string) => {
   const router = createMemoryRouter(
     [
@@ -86,9 +93,11 @@ const renderPage = (address: string) => {
 describe("<SurveyPage />", () => {
   beforeEach(() => {
     getLatestSurveyMock.mockResolvedValue({ status: SurveyLoadStatus.Failed });
+    Element.prototype.scrollIntoView = vi.fn();
   });
 
   afterEach(() => {
+    delete (Element.prototype as Partial<Element>).scrollIntoView;
     vi.useRealTimers();
     vi.resetAllMocks();
     sessionStorage.clear();
@@ -312,13 +321,19 @@ describe("<SurveyPage />", () => {
     it("opens the address of that result inside the app, as an ordinary step of the history", async () => {
       const { router, id } = await finishLoader();
 
+      // The quiz is finished before the full result is asked for.
+      expect(router.state.location.pathname).toBe("/surveys/mypolitics");
+      expect(track).toHaveBeenCalledWith("survey_finish", {
+        quiz: "mypolitics",
+      });
+
+      openFullResult();
+
       expect(router.state.location.pathname).toBe(PATHS.result(id));
       expect(router.state.location.pathname).toBe(`/results/${id}`);
       expect(router.state.historyAction).toBe("PUSH");
       expect(screen.getByText(RESULT_PAGE)).toBeInTheDocument();
-      expect(track).toHaveBeenCalledWith("survey_finish", {
-        quiz: "mypolitics",
-      });
+      expect(track).toHaveBeenCalledTimes(1);
     });
 
     it.each([
@@ -332,6 +347,7 @@ describe("<SurveyPage />", () => {
 
         try {
           await finishLoader();
+          openFullResult();
 
           expect(screen.getByText(RESULT_PAGE)).toBeInTheDocument();
           expect(transitions.start).toHaveBeenCalledTimes(count);
@@ -379,6 +395,8 @@ describe("<SurveyPage />", () => {
         await act(() => vi.advanceTimersByTimeAsync(1200));
       }
 
+      openFullResult();
+
       expect(router.state.location.pathname).toBe(PATHS.result(id));
       expect(router.state.location.search).toBe(
         `?compare=${id}.${FRIEND_IDS[0]}.${FRIEND_IDS[1]}&name=&name=&name=Ola`,
@@ -419,6 +437,8 @@ describe("<SurveyPage />", () => {
       for (let elapsed = 0; elapsed < LOADER_STAY_MS; elapsed += 1200) {
         await act(() => vi.advanceTimersByTimeAsync(1200));
       }
+
+      openFullResult();
 
       expect(router.state.location.pathname).toBe(PATHS.result(id));
       expect(router.state.location.search).toBe("");

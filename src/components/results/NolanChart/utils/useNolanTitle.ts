@@ -1,10 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
 
 import type { NolanPosition } from "@/types/results";
+import { getQuadrantColor } from "@/utils/results/compass/getQuadrantColor";
 import { toSingleLine } from "@/utils/text/toSingleLine";
-
 import type { NolanQuadrants, NolanTitle } from "../NolanChart.types";
-import { getQuadrantColor } from "./getQuadrantColor";
 import { getQuadrantName } from "./getQuadrantName";
 
 export const useNolanTitle = (

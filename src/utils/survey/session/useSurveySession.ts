@@ -22,6 +22,7 @@ import { stepBack } from "@/utils/survey/phases/stepBack";
 import { answerQuestion } from "@/utils/survey/questions/answerQuestion";
 import { skipQuestion } from "@/utils/survey/questions/skipQuestion";
 import { setSessionResultState } from "@/utils/survey/result/setSessionResultState";
+import { showSessionShortResults } from "@/utils/survey/result/showSessionShortResults";
 import { bindSessionAction } from "./bindSessionAction";
 import { createSession } from "./createSession";
 import { fitSession } from "./fitSession";
@@ -99,6 +100,11 @@ export const useSurveySession = (survey: Survey): SurveySessionApi => {
         leaveSessionEmailCapture,
       ),
       setResultState: bindSessionAction(store, survey, setSessionResultState),
+      showShortResults: bindSessionAction(
+        store,
+        survey,
+        showSessionShortResults,
+      ),
       reset: bindSessionAction(store, survey, resetSession),
       // Only the record goes. The session in memory stays, so the screen keeps
       // showing what it showed until the result takes its place.

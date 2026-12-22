@@ -32,7 +32,7 @@ export const getFittingPhase = (
     demographics: !isQuestionOpen,
     "email-capture": !isQuestionOpen,
     "results-calculation": !isQuestionOpen,
-    "short-results": false,
+    "short-results": !isQuestionOpen,
   };
 
   if (phase === undefined || !isPhaseAllowed[phase]) {
