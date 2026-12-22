@@ -44,7 +44,8 @@ export const ShortResultsCard = ({
   const description = useCardDescription(results, quizName);
   const { identity: identitySize, zoom } = getCardLayout(results, quizName);
   const isRow = identitySize === "row";
-  const hasBlocks = position || axes.length > 0 || matches.length > 0;
+  const hasBlocks =
+    position !== undefined || axes.length > 0 || matches.length > 0;
   const isBrandingBeside =
     traits.length > 0 && traits.length <= TRAITS_BESIDE_BRANDING_MAX;
 
@@ -66,7 +67,7 @@ export const ShortResultsCard = ({
           frame={CARD_BACKGROUND_FRAME}
         />
       </div>
-      <ShortResultsPanel background={background}>
+      <ShortResultsPanel background={background} hasBlocks={hasBlocks}>
         <div
           className={`flex flex-1 flex-col gap-3 ${isRow ? "" : "justify-evenly"}`}
         >
