@@ -59,6 +59,24 @@ describe("hasStartedSurvey()", () => {
     });
   });
 
+  describe("given a record with every answer in it", () => {
+    it("is started while the result is being calculated", () => {
+      storeSurveyRecord(SLUG, { answers: 3, phase: "results-calculation" });
+
+      expect(started()).toBe(true);
+    });
+
+    it("is not started once the taker has seen the short results", () => {
+      storeSurveyRecord(SLUG, {
+        answers: 3,
+        areCategoriesConfirmed: true,
+        phase: "short-results",
+      });
+
+      expect(started()).toBe(false);
+    });
+  });
+
   describe("given a record with nothing done", () => {
     it("is not started", () => {
       storeSurveyRecord(SLUG);

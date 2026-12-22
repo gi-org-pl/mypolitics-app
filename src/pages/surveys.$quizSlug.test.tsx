@@ -15,6 +15,7 @@ import {
   SurveyLoadStatus,
 } from "@/types/survey";
 import { FRIEND_IDS } from "@/utils/comparison/people/people.fixtures";
+import { getSurveyRecordKey } from "@/utils/survey/session/getSurveyRecordKey";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createResultModule } from "@/utils/vitest/results/createResultModule";
@@ -357,6 +358,81 @@ describe("<SurveyPage />", () => {
         }
       },
     );
+  });
+
+  describe("given a taker who left the short results without opening the full result", () => {
+    const leaveShortResults = () => {
+      vi.mocked(getResult).mockResolvedValue(
+        createResultLoad({ isCalculated: true }),
+      );
+
+      const survey = createMigratedSurvey();
+      const store = getSurveySessionStore(survey);
+
+      store.setState(
+        {
+          ...createStartedSession(survey, survey.questions.length),
+          phase: "short-results",
+        },
+        true,
+      );
+      getLatestSurveyMock.mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey,
+      });
+
+      return { store, recordKey: getSurveyRecordKey(survey) };
+    };
+
+    it("starts a new attempt when they open the quiz from a link", async () => {
+      const { store, recordKey } = leaveShortResults();
+      const { id } = store.getState();
+      const router = renderPage("/results/1");
+
+      await act(() => router.navigate("/surveys/mypolitics"));
+
+      expect(
+        await screen.findByRole("group", { name: PROMPT }),
+      ).toBeInTheDocument();
+      expect(store.getState().id).not.toBe(id);
+      expect(store.getState().entries).toEqual([]);
+      expect(localStorage.getItem(recordKey)).toBeNull();
+    });
+
+    it("shows the short results again when they reload the page or go back to it", async () => {
+      const { store } = leaveShortResults();
+      const { id } = store.getState();
+
+      renderPage("/surveys/mypolitics");
+
+      expect(
+        await screen.findByRole("button", { name: "Zobacz pełne wyniki" }),
+      ).toBeInTheDocument();
+      expect(store.getState().id).toBe(id);
+    });
+  });
+
+  describe("given a taker partway through the quiz who opens it from a link", () => {
+    it("continues where they were", async () => {
+      const survey = createMigratedSurvey();
+      const store = getSurveySessionStore(survey);
+      const session = createStartedSession(survey, 1);
+
+      store.setState(session, true);
+      getLatestSurveyMock.mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey,
+      });
+
+      const router = renderPage("/results/1");
+
+      await act(() => router.navigate("/surveys/mypolitics"));
+
+      expect(
+        await screen.findByRole("group", { name: survey.questions[1].text }),
+      ).toBeInTheDocument();
+      expect(store.getState().id).toBe(session.id);
+    });
   });
 
   describe("when the result of a taker who joins a comparison is calculated", () => {
