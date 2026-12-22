@@ -252,6 +252,33 @@ describe("useMyQuizHandlers()", () => {
       expect(result.current.deleting).toBeUndefined();
     });
 
+    it("reads the account's quizzes again, as the draft's copy there is gone too", async () => {
+      const { result, onStale } = render();
+
+      act(() => result.current.handlers.onDelete(DEVICE_DRAFT));
+      await act(async () => result.current.confirmDelete());
+
+      expect(onStale).toHaveBeenCalledTimes(1);
+      expect(result.current.failure).toBeUndefined();
+    });
+
+    it("leaves a failure on a draft that was not deleted, and reads nothing", async () => {
+      const { result, onStale } = render({
+        operations: createOperations({
+          remove: vi.fn().mockResolvedValue(false),
+        }),
+      });
+
+      act(() => result.current.handlers.onDelete(DEVICE_DRAFT));
+      await act(async () => result.current.confirmDelete());
+
+      expect(result.current.failure).toMatchObject({
+        quizKey: "device-d1",
+        kind: "delete",
+      });
+      expect(onStale).not.toHaveBeenCalled();
+    });
+
     it("deletes a draft of the account on the API and reads the list again", async () => {
       const { result, operations, onStale } = render();
 
