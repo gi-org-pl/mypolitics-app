@@ -10,7 +10,13 @@ import { mockAuthApi } from "../account/mockAuthApi";
 import { REVIEWED_QUIZ } from "../admin/mockAdminQuizApi";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
-import { DRAFT_TITLE, draftWithItems, readyDraft } from "./draft.fixture";
+import {
+  DRAFT_ID,
+  DRAFT_TITLE,
+  draftWithItems,
+  readyDraft,
+} from "./draft.fixture";
+import { seedAccountCopy } from "./seedAccountCopy";
 import { seedDrafts } from "./seedDrafts";
 
 startWithDecidedConsent();
@@ -95,6 +101,39 @@ const mockOwnedQuizzes = async (page: Page) => {
       ? answer(route, 204)
       : answer(route, 404, { statusCode: 404, message: "Not Found" }),
   );
+};
+
+// The account's list with quizzes that can be deleted: a deleted one is no
+// longer listed. Gives the ids the API was asked to delete.
+const mockDeletableQuizzes = async (
+  page: Page,
+  quizzes: readonly { id: string }[],
+) => {
+  const deleted: string[] = [];
+
+  await page.route("**/v1/account/me/surveys**", (route) =>
+    route.request().method() === "OPTIONS"
+      ? answer(route, 204)
+      : answer(
+          route,
+          200,
+          quizzes.filter(({ id }) => !deleted.includes(id)),
+        ),
+  );
+  await page.route("**/v1/survey/**", (route) => {
+    const request = route.request();
+
+    if (request.method() === "OPTIONS") return answer(route, 204);
+    if (request.method() === "DELETE") {
+      deleted.push(new URL(request.url()).pathname.split("/").at(-1) ?? "");
+
+      return answer(route, 204);
+    }
+
+    return answer(route, 404, { statusCode: 404, message: "Not Found" });
+  });
+
+  return deleted;
 };
 
 // Drafts live in the browser: the scenario puts them there from a page of the
@@ -390,30 +429,9 @@ test.describe("Feature: The author's quizzes", () => {
     page,
   }) => {
     const returned = OWNED_QUIZZES[1];
-    const deleted: string[] = [];
-    let owned = OWNED_QUIZZES;
 
     await mockAuthApi(page, { signedIn: true });
-    await page.route("**/v1/account/me/surveys**", (route) =>
-      route.request().method() === "OPTIONS"
-        ? answer(route, 204)
-        : answer(route, 200, owned),
-    );
-    await page.route("**/v1/survey/**", (route) => {
-      const request = route.request();
-
-      if (request.method() === "OPTIONS") return answer(route, 204);
-      if (request.method() === "DELETE") {
-        const id = new URL(request.url()).pathname.split("/").at(-1) ?? "";
-
-        deleted.push(id);
-        owned = owned.filter((quiz) => quiz.id !== id);
-
-        return answer(route, 204);
-      }
-
-      return answer(route, 404, { statusCode: 404, message: "Not Found" });
-    });
+    const deleted = await mockDeletableQuizzes(page, OWNED_QUIZZES);
 
     await test.step("Given the author's quizzes with one sent back for fixes", async () => {
       await page.setViewportSize({ width: 1280, height: 900 });
@@ -447,6 +465,59 @@ test.describe("Feature: The author's quizzes", () => {
         page.getByRole("article", { name: returned.title }),
       ).toHaveCount(0);
       expect(deleted).toEqual([returned.id]);
+    });
+  });
+
+  test("Scenario: A signed-in author deletes a draft their account keeps a copy of", async ({
+    page,
+  }) => {
+    const accountCopy = {
+      ...OWNED_QUIZZES[1],
+      id: "7c1d2e3f-4a5b-4c6d-8e7f-000000000a05",
+      title: DRAFT_TITLE,
+      status: "DRAFT",
+      reviewNote: null,
+    };
+    const draft = page.getByRole("article", { name: DRAFT_TITLE });
+
+    await mockAuthApi(page, { signedIn: true });
+    const deleted = await mockDeletableQuizzes(page, [
+      OWNED_QUIZZES[0],
+      accountCopy,
+    ]);
+
+    await test.step("Given a draft of this browser with its copy on the account, listed once", async () => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openPage(page, "/editor");
+      await seedDrafts(page, [draftWithItems]);
+      await seedAccountCopy(page, {
+        draftId: DRAFT_ID,
+        surveyId: accountCopy.id,
+      });
+      await openPage(page, "/editor");
+      await expect(
+        page.getByRole("article", { name: OWNED_QUIZZES[0].title }),
+      ).toBeVisible();
+      await expect(draft).toHaveCount(1);
+    });
+
+    await test.step('When the author chooses "Usuń" in its menu and slides to the end', async () => {
+      await draft
+        .getByRole("button", { name: `Więcej: ${DRAFT_TITLE}` })
+        .click();
+      await page.getByRole("menuitem", { name: "Usuń" }).click();
+      await slideToConfirm(
+        page.getByRole("dialog", { name: `Usunąć quiz „${DRAFT_TITLE}”?` }),
+      );
+    });
+
+    await test.step("Then the copy is deleted too, and only the other quiz is listed", async () => {
+      await expect(page.getByText("1 quiz", { exact: true })).toBeVisible();
+      await expect(
+        page.getByRole("article", { name: OWNED_QUIZZES[0].title }),
+      ).toBeVisible();
+      await expect(draft).toHaveCount(0);
+      expect(deleted).toEqual([accountCopy.id]);
     });
   });
 });

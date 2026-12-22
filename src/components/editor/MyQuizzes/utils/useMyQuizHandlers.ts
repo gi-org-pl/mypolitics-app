@@ -34,7 +34,7 @@ interface MyQuizHandlersOptions {
 // through the store. Sending or taking back a quiz of the account changes
 // its card in place; when the API says its status had already changed, the
 // list is read again instead. Deleting asks first; a draft of the account
-// is deleted on the API.
+// is deleted on the API, a draft of this browser with its copy there.
 export const useMyQuizHandlers = ({
   quizzes,
   copyToDevice,
@@ -55,11 +55,22 @@ export const useMyQuizHandlers = ({
 
     run(quizKey, "delete", () =>
       quiz.source === "device"
-        ? operations.remove(quiz.id)
+        ? deleteFromDevice(quiz.id)
         : deleteFromAccount(quiz.id),
     );
   });
   const { record } = statuses;
+
+  // The account keeps a copy of a signed-in author's draft, listed only once
+  // the draft is gone. Deleting the draft deletes the copy too, so the list
+  // is read again: the one read before would show the copy as a quiz.
+  async function deleteFromDevice(quizId: string): Promise<MyQuizTaskOutcome> {
+    const isRemoved = await operations.remove(quizId);
+
+    if (isRemoved) onStale();
+
+    return isRemoved;
+  }
 
   // A draft of the account is deleted on the API, and the list is read
   // again; a quiz the API no longer has counts as deleted. When the API
