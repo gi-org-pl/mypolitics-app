@@ -22,6 +22,9 @@ msgstr "Age"
 msgid "W tym teście otrzymasz dostosowaną pod siebie kartę tożsamości"
 msgstr "In this test you will get an identity card tailored to you"
 
+msgid "W tym teście otrzymasz wynik dopasowany do Ciebie"
+msgstr "In this test you will get a result matched to you"
+
 msgid "To znaczy?"
 msgstr "Meaning?"
 

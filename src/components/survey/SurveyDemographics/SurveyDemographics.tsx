@@ -14,13 +14,14 @@ export const SurveyDemographics = ({
   values,
   onChange,
   isDisabled = false,
+  hasIdentityCard = true,
 }: SurveyDemographicsProps) => {
   const { t } = useLingui();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   return (
     <div className="flex w-full min-w-0 flex-col gap-4">
-      <SurveyDemographicsHeader />
+      <SurveyDemographicsHeader hasIdentityCard={hasIdentityCard} />
       <div className="grid grid-cols-2 gap-2">
         {DEMOGRAPHICS_FIELDS.map((field) => (
           <SurveyDemographicsField

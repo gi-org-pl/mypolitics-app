@@ -20,6 +20,15 @@ describe("<SurveyDemographicsHeader />", () => {
       ).toBeInTheDocument();
     });
 
+    it("promises a result instead of an identity card when the quiz has no identity card", () => {
+      renderWithI18n(<SurveyDemographicsHeader hasIdentityCard={false} />);
+
+      expect(
+        screen.getByText("W tym teście otrzymasz wynik dopasowany do Ciebie"),
+      ).toBeInTheDocument();
+      expect(screen.queryByText(/kartę tożsamości/)).not.toBeInTheDocument();
+    });
+
     it("hides the illustration from assistive technology", () => {
       const { container } = renderWithI18n(<SurveyDemographicsHeader />);
 
