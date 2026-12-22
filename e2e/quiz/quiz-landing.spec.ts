@@ -379,6 +379,12 @@ test.describe("Feature: The landing page of a quiz", () => {
       await openPage(page, LANDING_PATH);
     });
 
+    await test.step("When they scroll to the examples, under the quiz's description", async () => {
+      await examples.evaluate((element) =>
+        element.scrollIntoView({ block: "center" }),
+      );
+    });
+
     await test.step("Then the examples are three big symbols in one row, all in view", async () => {
       await expect(examples.getByRole("button")).toHaveCount(3);
 

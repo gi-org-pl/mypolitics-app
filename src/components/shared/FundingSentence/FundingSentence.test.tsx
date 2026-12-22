@@ -1,3 +1,4 @@
+import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { FUNDING_MARKS } from "@/constants/funding";
@@ -12,9 +13,10 @@ describe("<FundingSentence />", () => {
         <FundingSentence marks={FUNDING_MARKS.proo} />,
       );
 
-      expect(container).toHaveTextContent(
-        "Sfinansowano ze środków Narodowego Instytutu Wolności – Centrum Rozwoju Społeczeństwa Obywatelskiego w ramach Rządowego Programu Rozwoju Organizacji Obywatelskich na lata 2018⁠–⁠2030 PROO",
+      expect(container.querySelector("p")?.textContent).toBe(
+        "Sfinansowano ze środków Narodowego Instytutu Wolności – Centrum Rozwoju Społeczeństwa Obywatelskiego w ramach Rządowego Programu Rozwoju Organizacji Obywatelskich na lata 2018–2030 PROO",
       );
+      expect(screen.getByText("2018–2030")).toHaveClass("whitespace-nowrap");
       expect(container.querySelector("p")).not.toHaveClass("uppercase");
     });
   });

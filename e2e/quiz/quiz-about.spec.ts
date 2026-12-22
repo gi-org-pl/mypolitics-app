@@ -45,7 +45,12 @@ test.describe("Feature: What a quiz is about, who made it and who paid for it", 
     });
 
     await test.step("And the page ends with the marking of the programme", async () => {
-      await expect(page.getByText(/^Sfinansowano ze środków/)).toBeVisible();
+      await expect(
+        page.getByText(
+          "Sfinansowano ze środków Narodowego Instytutu Wolności – Centrum Rozwoju Społeczeństwa Obywatelskiego w ramach Rządowego Programu Fundusz Młodzieżowy na lata 2022–2033",
+          { exact: true },
+        ),
+      ).toBeVisible();
     });
 
     await test.step("And the funding tag is not named among the facts or cards", async () => {

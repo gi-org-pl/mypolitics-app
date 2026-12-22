@@ -8,7 +8,7 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { FundingMarks } from "./FundingMarks";
 
 const SENTENCE =
-  "Sfinansowano ze środków Narodowego Instytutu Wolności – Centrum Rozwoju Społeczeństwa Obywatelskiego w ramach Rządowego Programu Fundusz Młodzieżowy na lata 2022⁠–⁠2033";
+  "Sfinansowano ze środków Narodowego Instytutu Wolności – Centrum Rozwoju Społeczeństwa Obywatelskiego w ramach Rządowego Programu Fundusz Młodzieżowy na lata 2022–2033";
 
 describe("<FundingMarks />", () => {
   describe("without a programme given", () => {
@@ -20,7 +20,9 @@ describe("<FundingMarks />", () => {
           sign.getAttribute("src"),
         ),
       ).toEqual(FUNDING_MARKS.fm.signs);
-      expect(screen.getByText(SENTENCE)).toBeInTheDocument();
+      expect(
+        screen.getByText((_, element) => element?.textContent === SENTENCE),
+      ).toBeInTheDocument();
     });
   });
 
