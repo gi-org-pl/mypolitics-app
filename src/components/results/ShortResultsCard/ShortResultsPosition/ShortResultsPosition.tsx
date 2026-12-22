@@ -13,6 +13,7 @@ interface ShortResultsPositionProps {
 }
 
 // Where the taker stands: the map of the compass, and its two axes beside it.
+// A bar is wide enough for the number of a side at the least share that shows one.
 export const ShortResultsPosition = ({ module }: ShortResultsPositionProps) => {
   const chart = toNolanChartProps(module);
   const position = getModulePosition(module);
@@ -34,7 +35,7 @@ export const ShortResultsPosition = ({ module }: ShortResultsPositionProps) => {
           ({ direction, name, leadName, start, end }) => (
             <div
               key={direction}
-              className="grid grid-cols-[minmax(0,1fr)_13rem] items-center gap-4"
+              className="grid grid-cols-[minmax(0,1fr)_15rem] items-center gap-4"
             >
               <ShortResultsAxisName name={name} leadName={leadName} />
               <UniversalAxis start={start} end={end} hasDetails={false} />
