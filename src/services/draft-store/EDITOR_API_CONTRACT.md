@@ -248,6 +248,13 @@ The editor's publish writes a new survey (`writeSurveyCopy`) or brings a draft c
 started on the API (`POST /v1/survey/{id}/edit`, a server-side copy) and then brought to the draft with the same
 writes, so the same `logoUrl` refusal stops it at the first changed orientation with an image.
 
+The API takes at most 1 MB in one request. A new survey with more questions than fit (`splitQuestionsBySize`) is
+created with the ones that do, and the others follow one by one, in order (`POST /v1/survey/{id}/questions`).
+
+A published quiz the API holds no result sections of is read with the app's own list of them. A new version of it gets
+all its sections as new ones: only the ids the API itself lists for the version are written over or removed
+(`withStoredSections`), because the API answers 404 to any other.
+
 ### Drafts kept on the account (API #559)
 
 Since the API takes an incomplete draft (API #562), a creator's draft is written to the account as it is edited

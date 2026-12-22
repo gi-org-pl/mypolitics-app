@@ -53,6 +53,10 @@ export const EMPTY_API_TEXT = "{}";
 // The survey endpoints the editor writes a draft's copy with, relative to the
 // API's base address. The status and the account's list are the owner's
 // quizzes' endpoints (`OWNER_QUIZ_ENDPOINTS`).
+// The API takes at most 1 MB in one request; a new survey with more questions
+// than fit is written in parts. The rest is a margin.
+export const MAX_SURVEY_REQUEST_BYTES = 900_000;
+
 export const SURVEY_WRITE_ENDPOINTS = {
   surveys: "/v1/survey",
   survey: (surveyId: string) => `/v1/survey/${encodeURIComponent(surveyId)}`,

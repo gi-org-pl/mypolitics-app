@@ -4,6 +4,7 @@ import { PUBLICATION_STATUSES_BY_API_STATUS } from "@/constants/draft-store";
 import { changeSurveyStatus } from "@/services/admin/client/changeSurveyStatus";
 import { getSurveyReview } from "@/services/admin/client/getSurveyReview";
 import { setSurveyOwner } from "@/services/admin/client/setSurveyOwner";
+import { getResultSections } from "@/services/api/client/getResultSections";
 import type { getSurvey } from "@/services/api/client/getSurvey";
 import { readSurveyFromApi } from "@/services/draft-store/utils/api-import/readSurveyFromApi";
 import { toSurveyPayload } from "@/services/draft-store/utils/api-publish/toSurveyPayload";
@@ -22,10 +23,12 @@ import type {
 } from "@/types/survey-publish";
 
 import { toVersionLink } from "./toVersionLink";
+import { withStoredSections } from "./withStoredSections";
 
 interface VersionOptions {
   createId: () => string;
   read?: typeof getSurvey; // how a quiz is read from the API
+  readSections?: typeof getResultSections; // and the sections it stores
 }
 
 const fail = (error: RemoteError): RemoteResult<never> => ({
@@ -65,7 +68,7 @@ export const publishVersion = async (
   draft: QuizDraft,
   sourceSurveyId: string,
   reason: string,
-  { createId, read }: VersionOptions,
+  { createId, read, readSections }: VersionOptions,
 ): Promise<RemoteResult<PublicationLink>> => {
   const built = toSurveyPayload(draft);
 
@@ -112,7 +115,7 @@ export const publishVersion = async (
     { draft, published: published.draft },
     sourceSurveyId,
     reason,
-    { createId, read },
+    { createId, read, readSections },
   );
 
   if (!result.ok)
@@ -131,7 +134,7 @@ const toVersion = async (
   { draft, published }: { draft: QuizDraft; published: QuizDraft },
   sourceSurveyId: string,
   reason: string,
-  { createId, read }: VersionOptions,
+  { createId, read, readSections = getResultSections }: VersionOptions,
 ): Promise<RemoteResult<PublicationLink>> => {
   const built = toSurveyPayload(draft);
 
@@ -150,8 +153,9 @@ const toVersion = async (
 
   const versionId = started.surveyId;
   const version = await readSurveyFromApi(versionId, read);
+  const sections = await readSections(versionId, draft.languages.default);
 
-  if (!version.ok) return fail("unreachable");
+  if (!version.ok || sections === undefined) return fail("unreachable");
 
   const link = toVersionLink(published, version.draft, draft.id, versionId);
 
@@ -164,7 +168,7 @@ const toVersion = async (
   try {
     updated = await updateSurveyCopy(
       http,
-      { ...link, sent: link.sent },
+      { ...withStoredSections(link, sections), sent: link.sent },
       built.payload,
       createId,
     );
