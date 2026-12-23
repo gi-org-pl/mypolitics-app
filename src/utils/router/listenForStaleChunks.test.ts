@@ -32,6 +32,25 @@ describe("listenForStaleChunks()", () => {
     });
   });
 
+  describe("when a lazy import fails to load offline", () => {
+    it("leaves the page as it is, and reacts again once online", () => {
+      const onLine = vi.spyOn(navigator, "onLine", "get");
+      const stop = listenForStaleChunks();
+
+      onLine.mockReturnValue(false);
+      window.dispatchEvent(new Event("vite:preloadError"));
+
+      expect(reloadOnStaleChunk).not.toHaveBeenCalled();
+
+      onLine.mockReturnValue(true);
+      window.dispatchEvent(new Event("vite:preloadError"));
+      stop();
+      onLine.mockRestore();
+
+      expect(reloadOnStaleChunk).toHaveBeenCalledOnce();
+    });
+  });
+
   describe("when the reload is due", () => {
     it("reloads the page", () => {
       const reload = vi.fn();

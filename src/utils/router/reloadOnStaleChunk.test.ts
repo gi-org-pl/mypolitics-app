@@ -53,6 +53,20 @@ describe("reloadOnStaleChunk()", () => {
     });
   });
 
+  describe("given a storage that drops the write", () => {
+    it("does not reload, as every next load would reload again", () => {
+      const storage = {
+        ...createMemoryStorage(),
+        setItem: () => undefined,
+      };
+      const reload = vi.fn();
+
+      reloadOnStaleChunk("build-a", storage, reload);
+
+      expect(reload).not.toHaveBeenCalled();
+    });
+  });
+
   describe("given no storage", () => {
     it("does not reload", () => {
       const reload = vi.fn();
