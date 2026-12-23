@@ -9,13 +9,14 @@ import type { EditorDragData, EditorDropData } from "@/types/editor-dnd";
 import { getNextPlaceCoordinates } from "./getNextPlaceCoordinates";
 import { isDropTargetFor } from "./isDropTargetFor";
 
-const AHEAD: Record<string, (target: ClientRect, from: ClientRect) => boolean> =
-  {
-    ArrowRight: (target, from) => target.left >= from.right,
-    ArrowLeft: (target, from) => target.right <= from.left,
-    ArrowDown: (target, from) => target.top >= from.bottom,
-    ArrowUp: (target, from) => target.bottom <= from.top,
-  };
+const AHEAD: Partial<
+  Record<string, (target: ClientRect, from: ClientRect) => boolean>
+> = {
+  ArrowRight: (target, from) => target.left >= from.right,
+  ArrowLeft: (target, from) => target.right <= from.left,
+  ArrowDown: (target, from) => target.top >= from.bottom,
+  ArrowUp: (target, from) => target.bottom <= from.top,
+};
 
 const distance = (a: ClientRect, b: ClientRect) =>
   Math.hypot(
