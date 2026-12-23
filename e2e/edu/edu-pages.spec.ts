@@ -2,6 +2,8 @@ import { expect, type Page, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
+import { mockQuizBySlug } from "../survey/mockQuizBySlug";
+import { mockSurveyApi } from "../survey/mockSurveyApi";
 
 startWithDecidedConsent();
 
@@ -16,9 +18,6 @@ const NARROW_WINDOW = { width: 360, height: 740 };
 const getTitle = (page: Page, name: string) =>
   page.getByRole("heading", { level: 1, name });
 
-// The quizzes of the section are mocked until the API has them; the build
-// the tests run against has the mocks (`playwright.config.ts`), so their
-// cards are shown and lead to their pages.
 const PROGRAMME_QUIZ = "myPolitics Europa 3.0 – Jakiej Europy chcesz?";
 const PARTNER_QUIZ = "Witkacy bez tajemnic";
 
@@ -29,6 +28,8 @@ test.describe("Feature: The educational section", () => {
     const main = page.getByRole("main");
 
     await test.step("Given a user is on the section's landing", async () => {
+      await mockSurveyApi(page);
+      await mockQuizBySlug(page, { slug: "europe", title: PROGRAMME_QUIZ });
       await page.emulateMedia({ reducedMotion: "reduce" });
       await openPage(page, EDU_PATH);
     });
@@ -54,7 +55,9 @@ test.describe("Feature: The educational section", () => {
     await test.step("Then they are on the page of that quiz", async () => {
       await expect(page).toHaveURL("/quizzes/europe");
       await expect(
-        page.getByRole("main").getByRole("heading", { level: 1 }),
+        page
+          .getByRole("main")
+          .getByRole("heading", { level: 1, name: PROGRAMME_QUIZ }),
       ).toBeVisible();
     });
   });

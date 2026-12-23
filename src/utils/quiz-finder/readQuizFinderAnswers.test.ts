@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-
-import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { QUIZ_FINDER_QUESTIONS as ASKED } from "@/constants/quiz-finder";
+import { QUIZ_CATALOGUE } from "@/utils/vitest/quizCatalogue.fixtures";
 
 import { getQuizFinderQuestions } from "./getQuizFinderQuestions";
 import { readQuizFinderAnswers } from "./readQuizFinderAnswers";

@@ -23,13 +23,12 @@ const recordThirdPartyRequests = (page: Page) => {
   page.on("request", (request: Request) => {
     const { hostname } = new URL(request.url());
     // The app's own hosts are not third parties: its API, where the session
-    // is read on every page before and without any consent, and its image
-    // host, where the pictures of the quizzes' orientations come from, and
+    // is read on every page before and without any consent - on this machine
+    // in the tested build (`playwright.config.ts`) - and its image host, where the pictures of the quizzes' orientations come from, and
     // the host of the asset library, where the party logos come from.
     const isApp =
       hostname === "localhost" ||
       hostname === "127.0.0.1" ||
-      hostname === "api.mypolitics.pl" ||
       hostname === new URL(OWN_IMAGE_ORIGIN).hostname ||
       hostname === new URL(LIBRARY_ORIGIN).hostname;
 

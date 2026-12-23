@@ -5,11 +5,11 @@ import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
 
 import { PATHS } from "@/constants/paths";
-import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { LLMS_PATHS, PRERENDER_PATHS } from "@/constants/seo";
 import App, { ErrorBoundary } from "@/root";
 import type { QuizListPageProps } from "@/types/quiz-catalogue";
 import { getPreparedQuizEntries } from "@/utils/vitest/getPreparedQuizEntries.fixtures";
+import { QUIZ_CATALOGUE } from "@/utils/vitest/quizCatalogue.fixtures";
 
 import HomePage from "./_index";
 import NotFound from "./$";

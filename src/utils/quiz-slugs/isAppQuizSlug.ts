@@ -1,10 +1,9 @@
-import { MOCKED_QUIZ_PROJECT_IDS } from "@/constants/survey";
-import { hasQuizLanding } from "@/utils/survey/hasQuizLanding";
+import { LEGACY_QUIZ_REDIRECTS } from "@/constants/redirects";
+import { getProjectId } from "@/utils/survey/getProjectId";
 
-// Whether a slug is the address of one of the app's own quizzes: a quiz with
-// a project the app knows, a quiz of the home page or one of the temporary
-// quiz data. The app opens those before it asks the API for a slug, so a
-// community quiz could never be reached at such an address.
+// Whether a slug is, in any letter case, the address of a quiz the app knows
+// without asking the API: a quiz with a project of its own or a quiz of the
+// legacy app, which the redirects lead to.
 export const isAppQuizSlug = (slug: string): boolean =>
-  hasQuizLanding(slug) ||
-  Object.hasOwn(MOCKED_QUIZ_PROJECT_IDS, slug.toLowerCase());
+  getProjectId(slug) !== undefined ||
+  LEGACY_QUIZ_REDIRECTS.some((quiz) => quiz.slug === slug.toLowerCase());

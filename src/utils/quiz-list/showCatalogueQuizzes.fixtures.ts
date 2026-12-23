@@ -1,17 +1,11 @@
 import { spyOn } from "storybook/test";
 
-import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { quizCatalogueStore } from "@/services/api/quizCatalogueStore";
+import { QUIZ_CATALOGUE } from "@/utils/vitest/quizCatalogue.fixtures";
 
-const QUIZZES = QUIZ_CATALOGUE.map((quiz) => ({
-  ...quiz,
-  surveyId: quiz.slug,
-  hasDetails: true,
-}));
-
-// Puts the quizzes of the catalogue in place of the API's for a story, known
-// at once.
+// Puts the quizzes of the prepared list in place of the API's for a story,
+// known at once.
 export const showCatalogueQuizzes = () => {
-  quizCatalogueStore.keep("pl", QUIZZES);
-  spyOn(quizCatalogueStore, "read").mockResolvedValue(QUIZZES);
+  quizCatalogueStore.keep("pl", QUIZ_CATALOGUE);
+  spyOn(quizCatalogueStore, "read").mockResolvedValue(QUIZ_CATALOGUE);
 };

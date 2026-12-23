@@ -3,75 +3,9 @@ import { msg } from "@lingui/core/macro";
 import type {
   EduCardItem,
   EduDownload,
-  EduQuizGroup,
-  EduQuizOwn,
   EduScenario,
   EduSurveyState,
 } from "@/types/edu";
-
-// The quizzes of the educational section, in the order of the page. Each
-// is a quiz the app has a page for (`QUIZ_PROJECT_IDS` of
-// `src/constants/survey.ts`), and none of them is in the main catalogue: /
-// and /quizzes never list them. Until the API has them they are mocked
-// quizzes (`TEMPORARY_DRAFT_QUIZZES`), taken only in a build with the mocks.
-// The programme's quizzes carry their card line from the quiz template
-// sheet; a partner's carries the organisation that made it.
-export const EDU_QUIZZES: Record<EduQuizGroup, EduQuizOwn[]> = {
-  programme: [
-    {
-      slug: "europe",
-      name: msg`myPolitics Europa 3.0 – Jakiej Europy chcesz?`,
-      description: msg`Jak powinna wyglądać Europa przyszłości? Odpowiedz na pytania o integrację, gospodarkę, wartości, klimat, migrację, demokrację i bezpieczeństwo. Zobacz, do których europejskich nurtów myślenia jest Ci najbliżej.`,
-    },
-    {
-      slug: "local-government",
-      name: msg`Samorząd: Jak urządziłbyś swoją Małą Ojczyznę?`,
-      description: msg`Wciel się w projektanta ustroju swojej gminy i zdecyduj, kto powinien mieć decydujący głos w Twojej Małej Ojczyźnie: mieszkańcy, rada czy wójt? Odpowiedz na 50 pytań o samorząd i sprawdź, która z 6 Tożsamości Samorządowych jest Ci najbliższa.`,
-    },
-    {
-      slug: "history",
-      name: msg`Quiz historyczny „Dylematy przeszłości”`,
-      description: msg`Spróbuj spojrzeć na historię oczami ludzi, którzy musieli podejmować trudne decyzje, nie znając ich przyszłych konsekwencji. Sprawdź, jak oceniasz historyczne wybory i czy w obliczu dylematów bliżej Ci do kompromisu czy walki o ideały.`,
-    },
-  ],
-  partners: [
-    {
-      slug: "civil-defence-in-a-crisis",
-      name: msg`Nie ucz się tego w kryzysie - obrona cywilna`,
-      description: msg`Fundacja Cicha Noc`,
-    },
-    {
-      slug: "witkacy-uncovered",
-      name: msg`Witkacy bez tajemnic`,
-      description: msg`Fundacja Cicha Noc`,
-    },
-    {
-      slug: "small-gesture-big-change",
-      name: msg`Mały gest, wielka zmiana - jak możesz pomagać?`,
-      description: msg`Fundacja Cicha Noc`,
-    },
-    {
-      slug: "world-leaders",
-      name: msg`Czy rozpoznasz przywódców państw świata?`,
-      description: msg`Stowarzyszenie Nowa Polska Organizacja`,
-    },
-    {
-      slug: "do-you-know-poland",
-      name: msg`Czy naprawdę znasz Polskę?`,
-      description: msg`Stowarzyszenie Nowa Polska Organizacja`,
-    },
-    {
-      slug: "us-states",
-      name: msg`Jak dobrze znasz 50 stanów USA?`,
-      description: msg`Stowarzyszenie Nowa Polska Organizacja`,
-    },
-    {
-      slug: "youth-councillor-in-practice",
-      name: msg`Młodzieżowy radny w praktyce - prawa i możliwości`,
-      description: msg`Młodzieżowa Rada Miejska w Łasku`,
-    },
-  ],
-};
 
 // Where the files of the section are kept (the asset bucket's prefix of the
 // section).

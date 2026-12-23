@@ -36,19 +36,7 @@ describe("toListedQuizPage()", () => {
     });
   });
 
-  describe("given a quiz of the home page without one", () => {
-    it("describes it as the home page does", () => {
-      const { description } = toListedQuizPage({
-        ...QUIZ,
-        slug: "filozoficzny",
-        description: undefined,
-      });
-
-      expect(description).toMatch(/^Stoik, hedonista czy pragmatyk\? /);
-    });
-  });
-
-  describe("given any other quiz without one", () => {
+  describe("given a quiz without one", () => {
     it.each([undefined, " "])("names the quiz in a sentence (%j)", (text) => {
       const { description } = toListedQuizPage({ ...QUIZ, description: text });
 

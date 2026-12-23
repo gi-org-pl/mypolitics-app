@@ -1,20 +1,17 @@
 import { expect, type Page, test } from "@playwright/test";
-import { mockAuthApi } from "../account/mockAuthApi";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
-import { ANSWER_COUNTS_ADDRESS, RESULT_LINK_ADDRESS } from "./mockSurveyApi";
+import { mockEuropeanElectionApi } from "./mockEuropeanElectionApi";
+import type { SurveyApiMock } from "./mockSurveyApi";
 import { openFullResult } from "./openFullResult";
+import { EUROPEAN_ELECTION_SLUG } from "./survey-european-election.fixture";
 
 startWithDecidedConsent();
 
-// The debug mode on a quiz of the old site that the API does not have: the
-// build the tests run against has VITE_QUIZ_MOCKS=true (`playwright.config.ts`),
-// so the app answers the quiz and scores its result in the browser, and
-// nothing about it may reach the API. The panel fills the quiz as one of its
-// committees, and the normal end of the quiz hands the answers in.
-const QUIZ_PATH = "/surveys/eurowyborczy-2024?debug";
+// The debug panel fills the quiz as one of its committees, and the normal end
+// of the quiz hands the answers in.
+const QUIZ_PATH = `/surveys/${EUROPEAN_ELECTION_SLUG}?debug`;
 const COMMITTEE = "Trzecia Droga";
-const API_ADDRESS = "https://api.mypolitics.pl/**";
 const RESULT_ADDRESS = /\/results\/[0-9a-f-]{36}$/;
 
 const getButton = (page: Page, name: string) =>
@@ -26,35 +23,16 @@ const getPanel = (page: Page) =>
 const getBadgeButton = (page: Page) =>
   page.getByRole("button", { name: "Wyłącz tryb debugowania" });
 
-// Every request to the API, which is never answered, and no answer counts or
-// result link either: the e-mail is skipped and the counts are optional.
-const blockApi = async (page: Page): Promise<string[]> => {
-  const requests: string[] = [];
-
-  await page.route(API_ADDRESS, (route) => {
-    requests.push(route.request().url());
-
-    return route.abort();
-  });
-  await page.route(`${ANSWER_COUNTS_ADDRESS}**`, (route) => route.abort());
-  await page.route(RESULT_LINK_ADDRESS, (route) => route.abort());
-  // The session is read on every page; the account mock answers it, signed
-  // out, and it is not one of the requests the quiz makes.
-  await mockAuthApi(page);
-
-  return requests;
-};
-
 test.describe("Feature: The debug mode of a quiz", () => {
   test.describe.configure({ timeout: 90_000 });
 
   test("Scenario: A developer fills a quiz as a committee and finishes it", async ({
     page,
   }) => {
-    let apiRequests: string[] = [];
+    let api: SurveyApiMock;
 
-    await test.step("Given the API does not answer", async () => {
-      apiRequests = await blockApi(page);
+    await test.step("Given the API has the European election quiz", async () => {
+      api = await mockEuropeanElectionApi(page);
     });
 
     await test.step("When the developer opens the quiz with ?debug in the address", async () => {
@@ -118,8 +96,8 @@ test.describe("Feature: The debug mode of a quiz", () => {
       await expect(getBadgeButton(page)).toHaveCount(0);
     });
 
-    await test.step("And nothing was asked of the API", async () => {
-      expect(apiRequests).toEqual([]);
+    await test.step("And one result was sent", async () => {
+      expect(api.results).toHaveLength(1);
     });
   });
 });

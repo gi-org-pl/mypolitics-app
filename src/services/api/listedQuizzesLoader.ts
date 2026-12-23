@@ -1,4 +1,3 @@
-import { QUIZ_PROJECT_IDS as QUIZ_PAGE_PROJECT_IDS } from "@/constants/quiz";
 import { quizCatalogueLoader } from "@/services/api/quizCatalogueLoader";
 import type { QuizListEntry } from "@/types/quiz-catalogue";
 import { uniqueBy } from "@/utils/array/uniqueBy";
@@ -17,9 +16,7 @@ export const listedQuizzesLoader = async (): Promise<QuizListEntry[]> => {
   const quizzes = (await quizCatalogueLoader()) ?? [];
 
   return uniqueBy(
-    quizzes.filter(
-      ({ slug }) => findQuizSlug(slug, QUIZ_PAGE_PROJECT_IDS) === undefined,
-    ),
+    quizzes.filter(({ slug }) => findQuizSlug(slug) === undefined),
     ({ slug }) => slug.toLowerCase(),
   );
 };

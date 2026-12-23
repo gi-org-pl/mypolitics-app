@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { QUIZ_PROJECT_IDS } from "@/constants/survey";
+import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 

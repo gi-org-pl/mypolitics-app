@@ -51,8 +51,9 @@ describe("getQuizSlugProblem()", () => {
   });
 
   describe("given the address of one of the app's own quizzes", () => {
-    it("is taken by the app", () => {
-      expect(getQuizSlugProblem("qt-2025", [])).toBe("app");
+    it("finds nothing, so that the quiz can move to the API", () => {
+      expect(getQuizSlugProblem("qt-2025", [])).toBeUndefined();
+      expect(getQuizSlugProblem("wyborczy-2023", [])).toBeUndefined();
     });
   });
 

@@ -13,7 +13,7 @@ import type { QuizStartLinkProps } from "./QuizStartLink.types";
 const renderLink = (props: Partial<QuizStartLinkProps> = {}) =>
   renderWithI18n(
     <MemoryRouter>
-      <QuizStartLink start={{ type: "survey", slug: "qt-2025" }} {...props} />
+      <QuizStartLink start={{ slug: "qt-2025" }} {...props} />
     </MemoryRouter>,
   );
 
@@ -48,7 +48,6 @@ describe("<QuizStartLink />", () => {
       storeSurveyRecord("project-of-the-api", { answers: 5 });
       renderLink({
         start: {
-          type: "survey",
           slug: "woda",
           projectId: "project-of-the-api",
         },
@@ -57,15 +56,6 @@ describe("<QuizStartLink />", () => {
       expect(
         screen.getByRole("link", { name: "Kontynuuj quiz" }),
       ).toHaveAttribute("href", "/surveys/woda");
-    });
-
-    it("stays the plain start for a quiz of the legacy app", () => {
-      storeSurveyRecord("qt-2025", { answers: 5 });
-      renderLink({
-        start: { type: "legacy", url: "https://example.com/quiz" },
-      });
-
-      expect(getLink()).toBeInTheDocument();
     });
   });
 
@@ -117,23 +107,6 @@ describe("<QuizStartLink />", () => {
     });
   });
 
-  describe("given a quiz taken in the legacy app", () => {
-    it("is a link to its page there", () => {
-      renderLink({
-        start: {
-          type: "legacy",
-          url: "https://mypolitics.pl/quizzes/wyborczy2023",
-        },
-      });
-
-      expect(getLink()).toHaveAttribute(
-        "href",
-        "https://mypolitics.pl/quizzes/wyborczy2023",
-      );
-      expect(getLink()).toHaveAttribute("data-sticky-start-yield");
-    });
-  });
-
   describe("when the questionnaire is opened", () => {
     let restore = () => undefined as void;
 
@@ -152,10 +125,9 @@ describe("<QuizStartLink />", () => {
         const transitions = stubViewTransitions();
 
         restore = transitions.restore;
-        renderInRoutes(
-          <QuizStartLink start={{ type: "survey", slug: "qt-2025" }} />,
-          ["/surveys/:quizSlug"],
-        );
+        renderInRoutes(<QuizStartLink start={{ slug: "qt-2025" }} />, [
+          "/surveys/:quizSlug",
+        ]);
         fireEvent.click(getLink());
 
         expect(

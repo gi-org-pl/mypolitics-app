@@ -18,8 +18,6 @@ export const toSlugProblemMessage = (
       return msg`Użyj małych liter bez polskich znaków, cyfr i pojedynczych myślników między słowami.`;
     case "reserved":
       return msg`Tego adresu nie można użyć.`;
-    case "app":
-      return msg`Pod tym adresem jest już quiz myPolitics.`;
     case "duplicate":
       return msg`Quiz ma już ten adres.`;
     case "limit":

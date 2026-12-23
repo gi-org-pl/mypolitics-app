@@ -1,5 +1,3 @@
-import type { AxiosRequestConfig } from "axios";
-
 import { QUIZ_PROJECT_TAGS } from "@/constants/quiz";
 import { QUIZ_LIST_TAGS } from "@/constants/quiz-list";
 import {
@@ -24,15 +22,12 @@ interface QuizCatalogueItems {
 // kept there; the hero's tag is left out when a quiz of the API has it, as
 // the hero shows one quiz. A quiz the caller already knows (`loadKnown`,
 // called only when the list leaves something out) is not read again. It
-// rejects when the list itself cannot be read; `config` is that of its
-// request.
+// rejects when the list itself cannot be read.
 export const getQuizCatalogueItems = async (
   language: string,
   loadKnown: () => Promise<readonly QuizListEntry[] | undefined>,
-  config: Pick<AxiosRequestConfig, "adapter"> = {},
 ): Promise<QuizCatalogueItems> => {
   const { data } = await apiClient.get<unknown>("/v1/survey", {
-    ...config,
     params: { tags: QUIZ_LIST_TAGS.join(","), lang: language },
   });
 

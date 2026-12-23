@@ -23,7 +23,7 @@ const renderBand = (props: Partial<ResultsQuizBandProps> = {}) =>
       <ResultsQuizBand
         background={BACKGROUND}
         name="Quiz Tożsamościowy"
-        start={{ type: "survey", slug: "mypolitics" }}
+        start={{ slug: "mypolitics" }}
         {...props}
       />
     </MemoryRouter>,

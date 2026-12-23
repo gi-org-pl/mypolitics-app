@@ -2,10 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
 import { fn } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
-
-import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { getQuizzesWithSpecialTag } from "@/utils/quiz-catalogue/getQuizzesWithSpecialTag";
 import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
+import { QUIZ_CATALOGUE } from "@/utils/vitest/quizCatalogue.fixtures";
 
 import { HomeQuizzes } from "./HomeQuizzes";
 

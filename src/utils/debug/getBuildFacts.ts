@@ -14,7 +14,6 @@ export const getBuildFacts = (): BuildFact[] => [
     id: "api",
     value: toTrimmedText(import.meta.env.VITE_API_URL) ?? DEFAULT_API_URL,
   },
-  { id: "quizMocks", value: import.meta.env.VITE_QUIZ_MOCKS === "true" },
   { id: "resultLink", value: RESULT_LINK_URL !== undefined },
   {
     id: "answerCounts",

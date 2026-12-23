@@ -94,9 +94,8 @@ icons). For each draft:
   title turned from a per-language value into a plain one 1 (the same text).
 - Added: translations filled with the default language's text 59, an empty axis description filled with the
   axis name 2, a fallback colour for orientations without one 47.
-- Run on app `9e37f900` and API `96fce65`. The script is a throwaway Vitest file next to
-  `scripts/quiz-bundles/export-editor-drafts.test.ts` plus a ts-node runner of the API's DTO classes; neither is
-  committed (see "Open points").
+- Run on app `9e37f900` and API `96fce65`. The script is a throwaway Vitest file plus a
+  ts-node runner of the API's DTO classes; neither is committed (see "Open points").
 
 ## 1. Stringified JSON in a string field
 

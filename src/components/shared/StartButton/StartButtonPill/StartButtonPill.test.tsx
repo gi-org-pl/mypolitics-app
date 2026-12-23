@@ -45,30 +45,9 @@ describe("<StartButtonPill />", () => {
     });
   });
 
-  describe("given an address outside the app", () => {
-    it("is a plain link to it", () => {
-      renderPill({
-        to: "https://mypolitics.pl/quizzes/wyborczy2023",
-        isExternal: true,
-      });
-
-      expect(getLink()).toHaveAttribute(
-        "href",
-        "https://mypolitics.pl/quizzes/wyborczy2023",
-      );
-    });
-  });
-
   describe("given marks for other code", () => {
-    it.each([
-      [false, "/surveys/mypolitics"],
-      [true, "https://mypolitics.pl/quizzes/wyborczy2023"],
-    ])("puts them on the link (outside the app: %s)", (isExternal, to) => {
-      renderPill({
-        to,
-        isExternal,
-        dataAttributes: { "data-sticky-start-yield": "" },
-      });
+    it("puts them on the link", () => {
+      renderPill({ dataAttributes: { "data-sticky-start-yield": "" } });
 
       expect(getLink()).toHaveAttribute("data-sticky-start-yield", "");
     });

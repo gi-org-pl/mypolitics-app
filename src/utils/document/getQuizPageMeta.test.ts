@@ -83,7 +83,7 @@ describe("getQuizPageMeta()", () => {
     };
     const meta = getQuizPageMeta("filozoficzny", MATCHES, listed);
 
-    it("gives what the list says, rather than the home page, with its own share image", () => {
+    it("gives what the list says, with its own share image", () => {
       expect(meta).toEqual(
         expect.arrayContaining([
           { title: "Nazwa z API | myPolitics" },
@@ -113,23 +113,6 @@ describe("getQuizPageMeta()", () => {
             name: "Nazwa z API",
           }),
         }),
-      });
-    });
-  });
-
-  describe("given a quiz of the home page the app knows no project of", () => {
-    it("names and describes it as the home page does, with its canonical address", () => {
-      const meta = getQuizPageMeta("Filozoficzny", MATCHES);
-
-      expect(meta).toContainEqual({ title: "Filozoficzny | myPolitics" });
-      expect(meta).toContainEqual({
-        name: "description",
-        content: expect.stringMatching(/^Stoik, hedonista czy pragmatyk\? /),
-      });
-      expect(meta).toContainEqual({
-        tagName: "link",
-        rel: "canonical",
-        href: "https://mypolitics.pl/quizzes/filozoficzny",
       });
     });
   });

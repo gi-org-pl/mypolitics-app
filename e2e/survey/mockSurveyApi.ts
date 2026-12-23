@@ -1,8 +1,8 @@
 import type { Page, Route } from "@playwright/test";
 
+import { blockApi } from "../api/blockApi";
 import { SURVEY_ID, surveyFixture } from "./survey.fixture";
 
-const API_ADDRESS = "https://api.mypolitics.pl/**";
 const PROJECT_ADDRESS = "**/v1/project/**";
 const SURVEY_ADDRESS = "**/v1/survey/**";
 const SECTIONS_ADDRESS = "**/v1/survey/*/result-sections**";
@@ -39,6 +39,12 @@ export const CORS_HEADERS = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "GET, POST, OPTIONS",
   "access-control-allow-headers": "*",
+};
+
+// What the API sends for a slug no published quiz has.
+const MISSING_SLUG_REPLY = {
+  statusCode: 404,
+  message: "Survey with given slug not found.",
 };
 
 export type SurveyApiCall = "result" | "link";
@@ -86,6 +92,19 @@ export const mockResultSections = async (
   });
 };
 
+// An answer as a result is sent with, and the score the API gives one
+// orientation for the answers of a result.
+export interface SentAnswer {
+  questionId: string;
+  answerId: string;
+}
+
+export interface OrientationScore {
+  id: string;
+  points: number;
+  maxPossible: number;
+}
+
 const getSessionId = (result: unknown): string =>
   (result as { sessionId: string }).sessionId;
 
@@ -96,14 +115,16 @@ const getSessionId = (result: unknown): string =>
 // the list that is handed in (none by default). A result is created with 201, and with 409 when one with its
 // identifier exists already; it is read as not calculated the first time and
 // as calculated from then on, and it names the survey and holds the answers
-// it was created with. A link is accepted with 202, and every other request
-// to the API is aborted. The source of answer counts does not answer unless a
+// it was created with. It has no scores unless `scoreAnswers` is handed in,
+// which counts them from its answers. A link is accepted with 202, and every other request
+// to the API but the lists of quizzes is aborted. The source of answer counts does not answer unless a
 // test hands it counts, so the questionnaire goes on as without one. Routes
 // registered later are asked first, so the catch-all comes first.
 export const mockSurveyApi = async (
   page: Page,
   survey: unknown = surveyFixture,
   sections: unknown = [],
+  scoreAnswers: (answers: SentAnswer[]) => OrientationScore[] = () => [],
 ): Promise<SurveyApiMock> => {
   let isApiReachable = true;
   let isResultRefused = false;
@@ -137,7 +158,7 @@ export const mockSurveyApi = async (
     },
   };
 
-  await page.route(API_ADDRESS, (route) => route.abort());
+  await blockApi(page);
 
   // The quiz is found through its project: every project names the survey
   // of the fixture as its latest.
@@ -170,7 +191,7 @@ export const mockSurveyApi = async (
     if (!ID_SHAPE.test(address) && !hasSlug(survey, address)) {
       return route.fulfill({
         status: 404,
-        json: { statusCode: 404, message: "Survey with given slug not found." },
+        json: MISSING_SLUG_REPLY,
         headers: CORS_HEADERS,
       });
     }
@@ -218,7 +239,7 @@ export const mockSurveyApi = async (
     );
     const storedResult = mock.results.find(
       (result) => getSessionId(result) === resultId,
-    ) as { surveyId: string; answers: unknown[] } | undefined;
+    ) as { surveyId: string; answers: SentAnswer[] } | undefined;
 
     if (!storedResult) {
       return route.fulfill({ status: 404, json: {}, headers: CORS_HEADERS });
@@ -233,7 +254,9 @@ export const mockSurveyApi = async (
       json: {
         id: resultId,
         surveyId: storedResult.surveyId,
-        results: isCalculated ? { orientations: [] } : null,
+        results: isCalculated
+          ? { orientations: scoreAnswers(storedResult.answers) }
+          : null,
         answers: storedResult.answers,
       },
       headers: CORS_HEADERS,

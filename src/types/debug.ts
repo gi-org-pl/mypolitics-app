@@ -20,8 +20,8 @@ export interface RankedOrientation extends RunningScore {
   orientation: Orientation; // in the form of the declared gender
 }
 
-// What the answers of a session add up to, computed the way the result of a
-// mocked quiz is: from the hand-in the session would send now.
+// What the answers of a session add up to, computed in the browser from the
+// hand-in the session would send now.
 export interface DebugResult {
   input: ResultInput; // the hand-in
   resolved: ResolvedResult; // what the result screen would draw
@@ -31,12 +31,7 @@ export interface DebugResult {
 
 // One fact about the build the app runs from. Only whether an address is
 // configured, never a secret.
-export type BuildFactId =
-  | "mode"
-  | "api"
-  | "quizMocks"
-  | "resultLink"
-  | "answerCounts";
+export type BuildFactId = "mode" | "api" | "resultLink" | "answerCounts";
 
 export interface BuildFact {
   id: BuildFactId;

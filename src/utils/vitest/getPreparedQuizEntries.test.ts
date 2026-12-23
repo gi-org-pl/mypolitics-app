@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
+import { QUIZ_CATALOGUE } from "@/utils/vitest/quizCatalogue.fixtures";
 
 import { getPreparedQuizEntries } from "./getPreparedQuizEntries.fixtures";
 

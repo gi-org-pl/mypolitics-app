@@ -39,7 +39,7 @@ describe("<QuizLandingBand />", () => {
           <QuizLandingBand
             survey={createSurvey({ name: "Quiz Tożsamościowy" })}
             slug="mypolitics"
-            start={{ type: "survey", slug: "mypolitics" }}
+            start={{ slug: "mypolitics" }}
           />
         </MemoryRouter>,
       );

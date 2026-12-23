@@ -2,11 +2,11 @@
 // config of React Router (the pages to prerender, the sitemap), which loads it
 // without the Vite config: it imports nothing and holds no Lingui macros.
 
-// The API has no slugs, so the map is kept by hand: one entry per quiz that
-// has a project in this API, from its slug to the identifier of the project.
-// The slugs are predefined here until the API has them. The survey to read
-// is the one the project names as its latest (`getLatestSurvey`), so a new
-// version of a quiz needs no change here. A quiz of the API's list needs no
+// The quizzes published before the API had slugs, each from its slug to the
+// identifier of its project. While no published version has the slug, the
+// survey to read is the one the project names as its latest (`getQuiz`). A
+// version without result sections finds the list the app keeps for it by the
+// same entry (`temporary-quiz-data`). A quiz of the API's list needs no
 // entry: the build gives it its page (`listedQuizzesLoader`). An entry here
 // needs its head in `QUIZ_HEADS` (`page-heads.ts`); a test checks both name
 // the same quizzes.

@@ -21,7 +21,7 @@ const renderContent = (tags: string[] = []) =>
       <QuizLandingContent
         survey={createSurvey({ name: "Quiz Tożsamościowy", tags })}
         slug="mypolitics"
-        start={{ type: "survey", slug: "mypolitics" }}
+        start={{ slug: "mypolitics" }}
       />
     </MemoryRouter>,
   );

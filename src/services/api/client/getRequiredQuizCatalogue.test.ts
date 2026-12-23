@@ -1,4 +1,4 @@
-import axios, { type AxiosAdapter, AxiosError } from "axios";
+import { type AxiosAdapter, AxiosError } from "axios";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createApiError } from "@/utils/vitest/api/createApiError";
@@ -20,19 +20,19 @@ const toListed = (slug: string) => ({
 });
 const FIRST = toListed("first");
 const SECOND = toListed("second");
-const PREPARED = toListed("prepared");
 
 const realAdapter = apiClient.defaults.adapter;
-const networkAdapter = axios.defaults.adapter;
 
 const listOf = (...items: unknown[]) =>
   routeRequests({ "GET /v1/survey": createApiReply(200, items) });
 
-// `network` is the API itself; `client` is what the app is answered with,
-// which the mocks of quizzes may stand in.
-const answerWith = (network: AxiosAdapter, client = network) => {
-  axios.defaults.adapter = network;
-  apiClient.defaults.adapter = client;
+// The replies of the API to the readings of the list, in turn; the last one
+// stands for every later reading.
+const answerWith = (...replies: AxiosAdapter[]) => {
+  let count = 0;
+
+  apiClient.defaults.adapter = (config) =>
+    replies[Math.min(count++, replies.length - 1)](config);
 };
 
 const readSlugs = async (minimum: number) =>
@@ -46,41 +46,35 @@ describe("getRequiredQuizCatalogue()", () => {
   });
 
   afterEach(() => {
-    vi.unstubAllEnvs();
     apiClient.defaults.adapter = realAdapter;
-    axios.defaults.adapter = networkAdapter;
   });
 
   describe("given an API that lists as many quizzes as needed", () => {
-    it("gives the list of the app, with the mocked quizzes in it", async () => {
-      answerWith(listOf(FIRST, SECOND), listOf(FIRST, SECOND, PREPARED));
+    it("gives the list of the app", async () => {
+      answerWith(listOf(FIRST, SECOND));
 
-      await expect(readSlugs(2)).resolves.toEqual([
-        "first",
-        "second",
-        "prepared",
-      ]);
+      await expect(readSlugs(2)).resolves.toEqual(["first", "second"]);
       expect(warn).not.toHaveBeenCalled();
     });
   });
 
-  describe("given an API that lists fewer, with mocks that fill the list", () => {
+  describe("given an API that lists fewer", () => {
     it.each([
       ["an empty list", listOf()],
       ["a shorter list", listOf(FIRST)],
-    ])("rejects (%s)", async (_, network) => {
-      answerWith(network, listOf(FIRST, SECOND, PREPARED));
+    ])("rejects (%s)", async (_, reply) => {
+      answerWith(reply);
 
       await expect(readSlugs(2)).rejects.toThrow("the build needs 2");
     });
   });
 
-  describe("given an API that does not give a list, with mocks that do", () => {
+  describe("given an API that does not give a list", () => {
     it.each([
       ["no reply", createApiError(AxiosError.ERR_NETWORK)],
       ["something else", createApiReply(200, "<!doctype html>")],
-    ])("rejects (%s)", async (_, network) => {
-      answerWith(network, listOf(FIRST, SECOND, PREPARED));
+    ])("rejects (%s)", async (_, reply) => {
+      answerWith(reply);
 
       await expect(readSlugs(1)).rejects.toBeDefined();
     });
@@ -88,7 +82,7 @@ describe("getRequiredQuizCatalogue()", () => {
 
   describe("given an API that fails between the two readings", () => {
     it("rejects and names the quiz that is lost", async () => {
-      answerWith(listOf(FIRST, SECOND), listOf(FIRST, PREPARED));
+      answerWith(listOf(FIRST, SECOND), listOf(FIRST));
 
       await expect(readSlugs(2)).rejects.toThrow("lost second");
     });
@@ -102,18 +96,6 @@ describe("getRequiredQuizCatalogue()", () => {
       expect(warn).toHaveBeenCalledExactlyOnceWith(
         expect.stringMatching(/: second$/),
       );
-    });
-  });
-
-  describe("given a build that is not to ask the API", () => {
-    it("counts the quizzes the build has", async () => {
-      vi.stubEnv("VITE_QUIZ_LIST_OFFLINE", "true");
-      answerWith(
-        createApiError(AxiosError.ERR_NETWORK),
-        listOf(FIRST, PREPARED),
-      );
-
-      await expect(readSlugs(2)).resolves.toEqual(["first", "prepared"]);
     });
   });
 });

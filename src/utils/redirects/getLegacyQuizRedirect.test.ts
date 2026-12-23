@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { LEGACY_QUIZ_REDIRECTS } from "@/constants/redirects";
 
-import { isAppQuizSlug } from "@/utils/quiz-slugs/isAppQuizSlug";
+import quizList from "@/utils/vitest/quiz-list.json";
 
 import { getLegacyQuizRedirect } from "./getLegacyQuizRedirect";
 
@@ -75,9 +75,11 @@ describe("getLegacyQuizRedirect()", () => {
       expect(new Set(keys).size).toBe(keys.length);
     });
 
-    it("leads only to the slug of a quiz the app has a page for", () => {
+    it("leads only to the slug of a quiz of the lists", () => {
+      const listed = quizList.flatMap(({ slugs }) => slugs);
+
       for (const { slug } of LEGACY_QUIZ_REDIRECTS) {
-        expect(isAppQuizSlug(slug)).toBe(true);
+        expect(listed).toContain(slug);
       }
     });
 

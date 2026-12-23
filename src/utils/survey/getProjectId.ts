@@ -1,4 +1,4 @@
-import { QUIZ_PROJECT_IDS } from "@/constants/survey";
+import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
 
 import { findQuizSlug } from "./findQuizSlug";
 
