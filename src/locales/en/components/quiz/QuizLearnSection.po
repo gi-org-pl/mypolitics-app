@@ -49,8 +49,11 @@ msgstr "One of {archetypeCount} identities, with a description and a match in pe
 msgid "Centrum"
 msgstr "Centre"
 
-msgid "Dwie osie - gospodarka i światopogląd - i Twoje miejsce między nimi."
-msgstr "Two axes - the economy and worldview - and your place between them."
+msgid "Dwie osie i Twoje miejsce między nimi."
+msgstr "Two axes and your place between them."
+
+#~ msgid "Dwie osie - gospodarka i światopogląd - i Twoje miejsce między nimi."
+#~ msgstr "Two axes - the economy and worldview - and your place between them."
 
 msgid "Pełny ranking, od najbliższego do najdalszego, w procentach."
 msgstr "The full ranking, from the closest to the farthest, in percent."
