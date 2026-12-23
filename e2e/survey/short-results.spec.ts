@@ -261,7 +261,7 @@ test.describe("Feature: The short results card", () => {
     await test.step("Then the page reloads on the quiz, and they see the same card again", async () => {
       await expectShortResults(page);
       expect(failedLoads).toBe(1);
-      await expect(page).toHaveURL(`/surveys/${QUIZ_SLUG}`);
+      await expect(page).toHaveURL(`/surveys/${QUIZ_SLUG}?debug`);
       await expect(
         getCard(page).getByTestId("short-results-identity"),
       ).toContainText(COMMITTEE);
