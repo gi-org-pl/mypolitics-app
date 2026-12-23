@@ -67,6 +67,14 @@ describe("<QuestionCategory />", () => {
     });
   });
 
+  describe("given a category without a name", () => {
+    it("says that it has none", () => {
+      setup({ categoryId: "new", categories: [{ id: "new", name: "" }] });
+
+      expect(screen.getByText("Kategoria bez nazwy")).toBeVisible();
+    });
+  });
+
   describe("given a category that is not among the quiz's", () => {
     it("falls back to 'Bez kategorii'", () => {
       setup({ categoryId: "gone" });

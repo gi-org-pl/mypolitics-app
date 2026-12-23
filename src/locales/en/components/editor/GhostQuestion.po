@@ -16,8 +16,8 @@ msgstr "Category"
 msgid "Treść nowego pytania"
 msgstr "New question text"
 
-msgid "Bez kategorii"
-msgstr "No category"
+#~ msgid "Bez kategorii"
+#~ msgstr "No category"
 
 msgid "Kategoria nowego pytania: {name}"
 msgstr "New question's category: {name}"
