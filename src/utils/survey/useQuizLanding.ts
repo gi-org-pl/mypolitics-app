@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react";
 
-import { getSurvey } from "@/services/api/client/getSurvey";
+import { getQuizWithSolves } from "@/services/api/client/getQuizWithSolves";
 import type { QuizStart } from "@/types/quiz-landing";
 import { type SurveyLoadState, SurveyLoadStatus } from "@/types/survey";
 import { findHomeQuiz } from "@/utils/home/findHomeQuiz";
@@ -11,7 +11,6 @@ import { getLegacyStart } from "./getLegacyStart";
 import { getProjectId } from "./getProjectId";
 import { isQuizMigrated } from "./isQuizMigrated";
 import { toHomeQuizSurvey } from "./toHomeQuizSurvey";
-import { toPublishedQuizLoad } from "./toPublishedQuizLoad";
 import { useSurvey } from "./useSurvey";
 import { useTemporarySurvey } from "./useTemporarySurvey";
 
@@ -19,20 +18,17 @@ import { useTemporarySurvey } from "./useTemporarySurvey";
 // owner's decision of 2026-12-05, #538: every quiz of the home page has a
 // landing page; whether it is migrated decides only where it is taken):
 //
-// - a quiz the app knows the project of: read from the API (or from the
-//   mock, where the mocks are on); migrated, it starts in this app's
-//   questionnaire, otherwise in the legacy app;
-// - otherwise a quiz of the temporary quiz data: read from it, started in the
+// - a quiz of the API, read by the slug or the identifier in the address
+//   (`getQuiz`), or from the mock, where the mocks are on: its address is its
+//   main slug, or its identifier while it has none; migrated, it starts in
+//   this app's questionnaire at that address, otherwise in the legacy app,
+//   when that has it. An address that can name no quiz (`isQuizAddress`) is
+//   not asked for;
+// - otherwise, once the API says it has no such quiz, a quiz of the temporary
+//   quiz data (read at the same time, so it is there by then), started in the
 //   legacy app;
 // - otherwise a quiz of the home page: its name alone, started in the legacy
 //   app;
-// - otherwise a quiz of the community, read from the API by the slug or the
-//   identifier in the address (#837), if the address can name a quiz at
-//   all (`isQuizAddress`; anything else is not asked for): its address is
-//   its main slug, or its identifier while it has none, and it starts in
-//   this app's questionnaire at that address when it is migrated; it has no
-//   start otherwise; a quiz that is not published is not found
-//   (`toPublishedQuizLoad`);
 // - anything else is not found.
 export const useQuizLanding = (
   slug: string,
@@ -40,61 +36,53 @@ export const useQuizLanding = (
   load: SurveyLoadState;
   retry: () => void;
   start?: QuizStart;
-  address?: string; // of a quiz of the community, once it is read
+  address?: string; // of a quiz of the API, once it is read
 } => {
   const { i18n } = useLingui();
-  const projectId = getProjectId(slug);
-  const api = useSurvey(projectId);
+  const api = useSurvey(
+    isQuizAddress(slug) ? slug : undefined,
+    getQuizWithSolves,
+  );
   const temporary = useTemporarySurvey(
-    projectId === undefined ? slug : undefined,
+    getProjectId(slug) === undefined ? slug : undefined,
   );
   const homeQuiz = findHomeQuiz(slug);
   const legacyStart = getLegacyStart(slug);
-  const isCommunity =
-    projectId === undefined &&
-    temporary.load.status === SurveyLoadStatus.NotFound &&
-    homeQuiz === undefined &&
-    isQuizAddress(slug);
-  const community = useSurvey(isCommunity ? slug : undefined, getSurvey);
+  const { load } = api;
 
-  if (projectId !== undefined) {
+  if (load.status === SurveyLoadStatus.Ready) {
+    const address = getQuizAddress(load.survey);
+
     return {
-      ...api,
+      load,
+      retry: api.retry,
+      address,
       start:
-        isQuizMigrated(api.load) === true
-          ? { type: "survey", slug }
+        isQuizMigrated(load) === true
+          ? { type: "survey", slug: address ?? slug }
           : legacyStart,
     };
+  }
+
+  if (
+    load.status !== SurveyLoadStatus.NotFound ||
+    getProjectId(slug) !== undefined
+  ) {
+    return { load, retry: api.retry };
   }
 
   if (temporary.load.status !== SurveyLoadStatus.NotFound) {
     return { ...temporary, start: legacyStart };
   }
 
-  if (homeQuiz !== undefined) {
-    return {
-      load: {
-        status: SurveyLoadStatus.Ready,
-        survey: toHomeQuizSurvey(homeQuiz, i18n),
-      },
-      retry: temporary.retry,
-      start: legacyStart,
-    };
-  }
-
-  const load = toPublishedQuizLoad(community.load);
-  const address =
-    load.status === SurveyLoadStatus.Ready
-      ? getQuizAddress(load.survey)
-      : undefined;
-
-  return {
-    load,
-    retry: community.retry,
-    address,
-    start:
-      address !== undefined && isQuizMigrated(load) === true
-        ? { type: "survey", slug: address }
-        : undefined,
-  };
+  return homeQuiz === undefined
+    ? { load, retry: api.retry }
+    : {
+        load: {
+          status: SurveyLoadStatus.Ready,
+          survey: toHomeQuizSurvey(homeQuiz, i18n),
+        },
+        retry: temporary.retry,
+        start: legacyStart,
+      };
 };

@@ -21,6 +21,7 @@ import {
 } from "../quiz/quizListToolbar";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
 import { QUIZ_NAME } from "../survey/survey.fixture";
+import { featuredSurveyFixture } from "../survey/survey-featured.fixture";
 
 startWithDecidedConsent();
 
@@ -289,7 +290,7 @@ test.describe("Feature: Home page", () => {
         .getByRole("region", { name: FEATURED_SECTION });
 
       await test.step(`Given a user opens the home page on a ${window.name}`, async () => {
-        await mockSurveyApi(page);
+        await mockSurveyApi(page, featuredSurveyFixture);
         // The featured rows stand still, so their places can be measured.
         await page.emulateMedia({ reducedMotion: "reduce" });
         await page.setViewportSize(window.size);
