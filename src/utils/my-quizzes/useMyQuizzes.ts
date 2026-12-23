@@ -43,15 +43,16 @@ export const useMyQuizzes = (
 
   useEffect(() => {
     let isCurrent = true;
-    const read = () =>
-      store.list().then(
-        (summaries) => {
-          if (!isCurrent) return;
+    const show = (summaries: DraftSummary[]) => {
+      if (!isCurrent) return;
 
-          for (const { publication } of summaries)
-            if (publication) knownCopyIdsRef.current.add(publication.surveyId);
-          setDrafts(summaries);
-        },
+      for (const { publication } of summaries)
+        if (publication) knownCopyIdsRef.current.add(publication.surveyId);
+      setDrafts(summaries);
+    };
+    const read = () =>
+      store.list(show).then(
+        show,
         // A store the browser refuses (private mode, a blocked database)
         // holds nothing this page could show.
         () => {
@@ -118,20 +119,21 @@ export const useMyQuizzes = (
     }));
     setAttempt((count) => count + 1);
   }, []);
-  // The account's copy of a draft listed here is listed once, as its draft.
+  // The account's copy of a draft listed here is listed once, as its draft,
+  // so the account's quizzes wait until the drafts are known.
   // In quizzes the account gave before, the copy of a draft deleted since is
   // left out too: it is deleted with its draft.
   const quizzes = useMemo(() => {
+    if (!drafts) return [];
+
     const copies = new Map(account.quizzes.map((quiz) => [quiz.id, quiz]));
     const copyIds =
       account.state === "ready"
-        ? new Set(
-            (drafts ?? []).map(({ publication }) => publication?.surveyId),
-          )
+        ? new Set(drafts.map(({ publication }) => publication?.surveyId))
         : knownCopyIdsRef.current;
 
     return [
-      ...(drafts ?? []).map((summary) =>
+      ...drafts.map((summary) =>
         toMyQuizFromDraft(
           summary,
           copies.get(summary.publication?.surveyId ?? ""),

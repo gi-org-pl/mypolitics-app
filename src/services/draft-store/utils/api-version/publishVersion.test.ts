@@ -112,6 +112,7 @@ describe("publishVersion()", () => {
         `PUT /v1/survey/${LIVE}/owner`,
         `POST /v1/survey/${LIVE}/edit`,
         `PATCH /v1/survey/${VERSION_ID}`,
+        `GET /v1/survey/${VERSION_ID}`,
         `PUT /v1/survey/${VERSION_ID}/status`,
         `PUT /v1/survey/${VERSION_ID}/status`,
       ]);
@@ -120,6 +121,7 @@ describe("publishVersion()", () => {
         { accountId: ADMIN.id, reason: "Nowy tytuł quizu" },
         {},
         expect.objectContaining({ title: { pl: "Nowy tytuł" } }),
+        undefined,
         { status: "READY_FOR_REVIEW" },
         { status: "PUBLISHED", reason: "Nowy tytuł quizu" },
       ]);
