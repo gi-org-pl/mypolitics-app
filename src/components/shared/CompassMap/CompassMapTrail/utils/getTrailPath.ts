@@ -1,7 +1,6 @@
 import { clamp } from "@/utils/number/clamp";
-
+import { getMapPoint } from "@/utils/results/compass/getMapPoint";
 import type { CompassMapPoint } from "../../CompassMap.types";
-import { getMapPoint } from "../../utils/getMapPoint";
 import {
   TRAIL_BEND_SHARE,
   TRAIL_VIEW_SIZE,

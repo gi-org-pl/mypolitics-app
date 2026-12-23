@@ -1,7 +1,6 @@
 import { HATCH_CLASS_NAME } from "@/constants/hatch";
-
+import { getPositionStyle } from "@/utils/results/compass/getPositionStyle";
 import { MAP_CLIP_CLASS_NAME } from "../CompassMap.constants";
-import { getPositionStyle } from "../utils/getPositionStyle";
 import { MarkerImage } from "./MarkerImage/MarkerImage";
 import { CLAMPED_POINT_CLASS_NAME } from "./OrientationMarker.constants";
 import type { OrientationMarkerProps } from "./OrientationMarker.types";

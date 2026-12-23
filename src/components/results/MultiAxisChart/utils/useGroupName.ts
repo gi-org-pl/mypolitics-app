@@ -1,9 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-
+import { getLeadName } from "@/utils/results/multi-axis/getLeadName";
 import { toSingleLine } from "@/utils/text/toSingleLine";
-
 import type { AxisGroup } from "../MultiAxisChart.types";
-import { getLeadName } from "./getLeadName";
 
 export const useGroupName = (group: AxisGroup): string => {
   const { t } = useLingui();

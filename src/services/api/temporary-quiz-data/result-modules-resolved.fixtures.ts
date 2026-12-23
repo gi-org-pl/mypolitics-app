@@ -636,11 +636,11 @@ const RESOLVED = {
           ],
           window: {
             centre: {
-              x: -0.379_104_477_611_940_2,
+              x: -0.379_104_477_611_940_1,
               y: -0.249_942_966_646_895_05,
             },
-            half: 0.620_895_522_388_059_8,
-            scale: 1.610_576_923_076_923,
+            half: 0.620_895_522_388_059_9,
+            scale: 1.610_576_923_076_922_7,
           },
           position: {
             x: -0.776_119_402_985_074_5,
@@ -649,18 +649,21 @@ const RESOLVED = {
           horizontal: {
             answers: [
               {
+                categoryId: "f9cc62af-260b-46f0-ac55-ad86e818b009",
                 questionNumber: 78,
                 thesis: "Pytanie 78",
                 answer: "Odpowiedź 1",
                 move: -0.089_552_238_805_970_14,
               },
               {
+                categoryId: "f9cc62af-260b-46f0-ac55-ad86e818b009",
                 questionNumber: 65,
                 thesis: "Pytanie 65",
                 answer: "Odpowiedź 2",
                 move: -0.059_701_492_537_313_43,
               },
               {
+                categoryId: "f9cc62af-260b-46f0-ac55-ad86e818b009",
                 questionNumber: 66,
                 thesis: "Pytanie 66",
                 answer: "Odpowiedź 1",
@@ -672,18 +675,21 @@ const RESOLVED = {
           vertical: {
             answers: [
               {
+                categoryId: "9ccd7638-d271-406b-b412-42bfc2a19d5b",
                 questionNumber: 14,
                 thesis: "Pytanie 14",
                 answer: "Odpowiedź 1",
                 move: -0.036_866_359_447_004_61,
               },
               {
+                categoryId: "9ccd7638-d271-406b-b412-42bfc2a19d5b",
                 questionNumber: 32,
                 thesis: "Pytanie 32",
                 answer: "Odpowiedź 4",
                 move: -0.036_866_359_447_004_61,
               },
               {
+                categoryId: "9ccd7638-d271-406b-b412-42bfc2a19d5b",
                 questionNumber: 35,
                 thesis: "Pytanie 35",
                 answer: "Odpowiedź 1",

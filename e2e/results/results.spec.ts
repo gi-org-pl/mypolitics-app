@@ -209,7 +209,7 @@ test.describe("Feature: Results", () => {
       await getButton(page, "Informacje: Partie").click();
     });
 
-    await test.step("Then a dialog shows the title, an illustration of how a ranking works, and the description of the module under it", async () => {
+    await test.step("Then a dialog shows the title, an illustration of how a ranking works, and the description of the module under it: parties linked to an identity have no percents to play with", async () => {
       const dialog = page.getByRole("dialog", { name: "Partie" });
       const illustration = dialog.getByRole("list", {
         name: "Ranking: paski od najbliższej do najdalszej orientacji.",
@@ -221,6 +221,9 @@ test.describe("Feature: Results", () => {
       expect((await getBox(illustration)).y).toBeLessThan(
         (await getBox(dialog.getByText(PARTIES_DESCRIPTION))).y,
       );
+      await expect(
+        dialog.getByRole("button", { name: "Zdecydowanie za" }),
+      ).toHaveCount(0);
     });
 
     await test.step("When they close the dialog", async () => {
@@ -239,17 +242,33 @@ test.describe("Feature: Results", () => {
       await getButton(page, "Informacje: Tożsamość").click();
     });
 
-    await test.step("Then the dialog explains how an archetype works, in words that fit any quiz", async () => {
+    await test.step("Then the dialog shows how an archetype is found, in words that fit any quiz", async () => {
       const dialog = page.getByRole("dialog", { name: "Tożsamość" });
 
       await expect(dialog).toBeVisible();
-      await expect(
-        dialog.getByText(
-          /^Możliwy wynik quizu z najwyższym procentem dopasowania, pokazany jako postać z opisem\./,
-        ),
-      ).toBeVisible();
+      await expect(dialog.getByRole("status")).toHaveText(
+        "Im więcej wspólnych odpowiedzi, tym bliższe dopasowanie.",
+      );
+    });
 
+    await test.step("And a sample answer moves the match in the dialog, until they go back to their result", async () => {
+      const dialog = page.getByRole("dialog", { name: "Tożsamość" });
+      const ownMatch = dialog.getByRole("img", { name: `${LEADER_NAME}: 90%` });
+
+      await expect(ownMatch).toBeVisible();
       await dialog
+        .getByRole("button", { name: "Zdecydowanie przeciw" })
+        .click();
+      await expect(
+        dialog.getByRole("img", { name: `${LEADER_NAME}: 60%` }),
+      ).toBeVisible();
+      await dialog.getByRole("button", { name: "Wróć do wyniku" }).click();
+      await expect(ownMatch).toBeVisible();
+    });
+
+    await test.step("When they close it, the dialog is gone", async () => {
+      await page
+        .getByRole("dialog")
         .getByRole("button", { name: "Zamknij", exact: true })
         .click();
       await expect(page.getByRole("dialog")).toHaveCount(0);

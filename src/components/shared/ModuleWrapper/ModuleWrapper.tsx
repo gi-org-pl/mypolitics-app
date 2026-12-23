@@ -5,6 +5,7 @@ import { Fragment, type ReactNode, useContext } from "react";
 import infoIcon from "@/assets/icons/info.svg";
 import statisticsIcon from "@/assets/icons/statistics.svg";
 import { AnimatedHeight } from "@/components/shared/AnimatedHeight/AnimatedHeight";
+import { MODULE_TITLE_CLASS_NAME } from "@/constants/module-title";
 import { ModuleFrameContext } from "@/utils/result-modules/moduleFrameContext";
 
 import type { ModuleWrapperProps } from "./ModuleWrapper.types";
@@ -94,9 +95,7 @@ export const ModuleWrapper = ({
             {frame?.handle}
             {frame?.title}
             {!frame?.title && hasTextTitle && (
-              <h2 className="h-8 min-w-0 flex-1 truncate rounded-lg border border-gi-ash px-4 text-center text-base leading-[30px] font-bold text-gi-primary">
-                {textTitle}
-              </h2>
+              <h2 className={MODULE_TITLE_CLASS_NAME}>{textTitle}</h2>
             )}
             {!frame?.title && hasComponentTitle && (
               <div

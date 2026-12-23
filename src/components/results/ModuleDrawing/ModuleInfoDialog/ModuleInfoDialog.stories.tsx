@@ -1,17 +1,58 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 import { fn } from "storybook/test";
 
+import type { ResolvedModule } from "@/types/results";
+import { QuizVoiceContext } from "@/utils/module-scene/quizVoiceContext";
+import {
+  SCENE_ARCHETYPE,
+  SCENE_AVATAR_ARCHETYPE,
+  SCENE_AVATAR_AXIS,
+  SCENE_AVATAR_SINGLE_AXIS,
+  SCENE_AXIS,
+  SCENE_CATEGORY_RANKING,
+  SCENE_COMPASS,
+  SCENE_LOW_ARCHETYPE,
+  SCENE_MULTI_AXIS,
+  SCENE_ONE_GROUP,
+  SCENE_RANKING,
+  SCENE_SINGLE_AXIS,
+  SCENE_TRAITS,
+} from "@/utils/module-scene/sceneModules.fixtures";
 import { ModuleInfoDialog } from "./ModuleInfoDialog";
 
-// The explanation of a result module: what its type computes and how to read
-// it, and the author's description when there is one. Fixture text in the
-// source language.
+// What the authors of the quizzes write about their modules.
+const DESCRIPTIONS = {
+  compass:
+    "Kompas pokazuje, czy bliżej Ci do miasta dla pieszych, czy dla kierowców - i jak wysoko ma ono rosnąć.",
+  short: "Dwa pytania o miasto, jedna mapa.",
+  axis: "Oś pokazuje, czy Twoje poglądy są bliższe Federalizmowi, czy Eurosceptycyzmowi.",
+  characters:
+    "Każdy ma w sobie coś z obu postaci. Zobacz, która częściej odpowiada za Ciebie.",
+  archetype:
+    "Trzy postacie, które spotkasz w każdym mieście. Wybieramy tę, z którą masz najwięcej wspólnych odpowiedzi.",
+  ranking:
+    "Pięć grup, które codziennie mijają się w drodze do pracy. Na górze ta, z którą zgadzasz się najczęściej.",
+  singleAxis:
+    "Im dłuższy pasek, tym więcej miejsca dla drzew, parków i łąk w Twoim mieście.",
+  cyclist: "Sprawdzamy, ile spraw w mieście da się załatwić Twoim rowerem.",
+  traits:
+    "Cecha to wyróżnienie za konsekwencję. Najczęściej zdobywa się jedną albo dwie.",
+  multiAxis:
+    "Trzy sprawy, o które miasta spierają się najczęściej: transport, zieleń i zabudowa.",
+  long: "Pytania ułożyliśmy po spacerach z osobami z siedmiu dzielnic. Każde dotyczy sprawy, o której naprawdę rozmawia się na osiedlu: parkingu, drzew, nowego bloku za oknem.\n\nNie ma tu dobrych ani złych wyników. Dwie osoby z tej samej ulicy mogą dostać zupełnie inny wynik, bo inaczej poruszają się po mieście.\n\nJeśli wynik zaskakuje, zajrzyj do wyjaśnień przy pytaniach: przy każdym piszemy, skąd się wzięło.",
+};
+
+const describeModule = (
+  module: ResolvedModule,
+  description?: string,
+): ResolvedModule => ({ ...module, description });
+
 const meta = {
   title: "Results/ModuleInfoDialog",
   component: ModuleInfoDialog,
   args: {
-    type: "horizontal_bar",
-    title: "Partie",
+    module: describeModule(SCENE_COMPASS, DESCRIPTIONS.compass),
     isOpen: true,
     onClose: fn(),
   },
@@ -21,17 +62,133 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const AuthorDescription: Story = {
+export const Compass: Story = {};
+
+export const CompassShortDescription: Story = {
+  args: { module: describeModule(SCENE_COMPASS, DESCRIPTIONS.short) },
+};
+
+export const CompassLongDescription: Story = {
+  args: { module: describeModule(SCENE_COMPASS, DESCRIPTIONS.long) },
+};
+
+// On the results of a quiz the words are its author's, under their name.
+export const CompassNamedAuthor: Story = {
+  render: (args) => (
+    <QuizVoiceContext value={{ name: "Miasto dla ludzi" }}>
+      <ModuleInfoDialog {...args} />
+    </QuizVoiceContext>
+  ),
+};
+
+export const CompassWithoutDescription: Story = {
+  args: { module: describeModule(SCENE_COMPASS) },
+};
+
+export const DoubleAxis: Story = {
+  args: { module: describeModule(SCENE_AXIS, DESCRIPTIONS.axis) },
+};
+
+// The poles of an axis can be drawn avatars as well as icons.
+export const DoubleAxisAvatars: Story = {
+  args: { module: describeModule(SCENE_AVATAR_AXIS, DESCRIPTIONS.characters) },
+};
+
+export const DoubleAxisLongDescription: Story = {
+  args: { module: describeModule(SCENE_AVATAR_AXIS, DESCRIPTIONS.long) },
+};
+
+export const DoubleAxisWithoutDescription: Story = {
+  args: { module: describeModule(SCENE_AXIS) },
+};
+
+export const Archetype: Story = {
+  args: { module: describeModule(SCENE_ARCHETYPE, DESCRIPTIONS.archetype) },
+};
+
+export const ArchetypeAvatar: Story = {
+  args: { module: describeModule(SCENE_AVATAR_ARCHETYPE, DESCRIPTIONS.long) },
+};
+
+export const ArchetypeWithoutMatch: Story = {
+  args: { module: describeModule(SCENE_LOW_ARCHETYPE) },
+};
+
+export const HorizontalBar: Story = {
+  args: { module: describeModule(SCENE_RANKING, DESCRIPTIONS.ranking) },
+};
+
+export const HorizontalBarCategories: Story = {
+  args: { module: describeModule(SCENE_CATEGORY_RANKING, DESCRIPTIONS.long) },
+};
+
+// Parties linked to an identity have no percents: there is nothing to play
+// with, so the module is explained in words.
+export const HorizontalBarWithoutValues: Story = {
   args: {
-    description:
-      "W quizie tożsamościowym nie dopasowujemy partii do Twoich wyników według odpowiedzi.",
+    module: describeModule(
+      {
+        ...SCENE_RANKING,
+        entries: SCENE_RANKING.entries.map((entry) => ({
+          ...entry,
+          value: undefined,
+        })),
+      },
+      DESCRIPTIONS.ranking,
+    ),
   },
 };
 
-// No description from the author: the explanation of the type alone.
-export const TypeExplanationOnly: Story = {};
+export const SingleAxis: Story = {
+  args: { module: describeModule(SCENE_SINGLE_AXIS, DESCRIPTIONS.singleAxis) },
+};
 
-// The compass, whose explanation is the longest.
-export const Compass: Story = {
-  args: { type: "nolan_chart", title: "Kompas" },
+export const SingleAxisAvatar: Story = {
+  args: {
+    module: describeModule(SCENE_AVATAR_SINGLE_AXIS, DESCRIPTIONS.cyclist),
+  },
+};
+
+export const Traits: Story = {
+  args: { module: describeModule(SCENE_TRAITS, DESCRIPTIONS.traits) },
+};
+
+// With no trait of the person the scene is about the first of the quiz.
+export const TraitsNoneEarned: Story = {
+  args: {
+    module: describeModule(
+      { ...SCENE_TRAITS, earnedIds: [] },
+      DESCRIPTIONS.long,
+    ),
+  },
+};
+
+export const MultiAxis: Story = {
+  args: { module: describeModule(SCENE_MULTI_AXIS, DESCRIPTIONS.multiAxis) },
+};
+
+// The axes of a module with one group have no titles, only their sides.
+export const MultiAxisOneGroup: Story = {
+  args: { module: describeModule(SCENE_ONE_GROUP) },
+};
+
+// Opened from a button and closed again, as a reader does it.
+export const Opened: Story = {
+  args: { isOpen: false },
+  render: function OpenedStory(args) {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <>
+        <button type="button" onClick={() => setIsOpen(true)}>
+          Informacje
+        </button>
+        <ModuleInfoDialog
+          {...args}
+          isOpen={isOpen}
+          onClose={() => setIsOpen(false)}
+        />
+      </>
+    );
+  },
 };

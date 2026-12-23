@@ -49,7 +49,7 @@ const mockCompassApi = async (page: Page) => {
 
 const getHowAction = (page: Page) =>
   page.getByRole("main").getByRole("button", {
-    name: /^Jak doszedłeś do wyniku/,
+    name: /^Droga do wyniku/,
   });
 
 test.describe("Feature: How you got your result", () => {
@@ -72,7 +72,7 @@ test.describe("Feature: How you got your result", () => {
 
       // Then the dialog shows one arrow per category on the map, in order
       const dialog = page.getByRole("dialog", {
-        name: "Jak doszedłeś do wyniku",
+        name: "Droga do wyniku",
       });
 
       await expect(dialog).toBeVisible();
@@ -113,11 +113,11 @@ test.describe("Feature: How you got your result", () => {
     await expect(page.getByTestId("nolan-chart-region")).toBeVisible();
     await expect(page.getByTestId("nolan-chart-halo")).toHaveCount(0);
 
-    // And the zoomed map of "Jak doszedłeś do wyniku" draws it too
+    // And the zoomed map of "Droga do wyniku" draws it too
     await getHowAction(page).click();
     await expect(
       page
-        .getByRole("dialog", { name: "Jak doszedłeś do wyniku" })
+        .getByRole("dialog", { name: "Droga do wyniku" })
         .getByTestId("contributions-region"),
     ).toBeVisible();
   });

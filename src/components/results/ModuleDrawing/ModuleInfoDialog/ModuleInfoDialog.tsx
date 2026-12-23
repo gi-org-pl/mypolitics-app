@@ -1,93 +1,63 @@
-import { Button, Modal } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
 import { useId } from "react";
-
-import { ModuleIllustration } from "@/components/results/ModuleIllustration/ModuleIllustration";
-import { DialogPortal } from "@/components/shared/DialogPortal/DialogPortal";
-import { TALL_BUTTON_CLASS_NAME } from "@/constants/button";
-import {
-  INFO_DIALOG_CLASS_NAME,
-  INFO_DIALOG_TEXT_CLASS_NAME,
-  INFO_DIALOG_TITLE_CLASS_NAME,
-} from "@/constants/dialog";
+import { LazyScene } from "@/components/results/LazyScene/LazyScene";
+import { SceneDialog } from "@/components/results/SceneDialog/SceneDialog";
 import { RESULT_MODULE_GLOSSARY_ENTRY } from "@/constants/glossary";
 import { findGlossaryEntry } from "@/utils/glossary/findGlossaryEntry";
+import { useOpeningCount } from "@/utils/module-scene/useOpeningCount";
 import { toTrimmedText } from "@/utils/text/toTrimmedText";
-
+import { ModuleExplanation } from "./ModuleExplanation/ModuleExplanation";
 import type { ModuleInfoDialogProps } from "./ModuleInfoDialog.types";
-import { useOpeningCount } from "./utils/useOpeningCount";
+import { useModuleScene } from "./utils/useModuleScene";
 
-// The explanation of a module: its title, a short illustration of how a
-// module of its type works, what the glossary says of its type - what it
-// computes and how to read it, the same for every quiz - and under that the
-// description of its record when the author wrote one, in the dialog the
-// questionnaire explains its demographics in. The title and the description
-// are written by a quiz author, so they are drawn as text and never as
-// markup; the line breaks of the description are kept. The illustration is
-// drawn anew every time the dialog opens, so it plays once for every
-// opening, and it stays while the dialog fades out, so the picture does not
-// go before the dialog does. Closing the dialog hands the focus back to the
-// action that opened it.
+// The explanation of a module: a scene in which the person's own module can
+// be played with and the quiz's author says their words, or - for a module
+// without a scene or without values, and when the script could not be loaded -
+// an illustration with the texts under it. Beside a scene the explanation of
+// the type stays for assistive technology alone. The body is drawn anew every
+// time the dialog opens, so what it plays is played once for every opening,
+// and it stays while the dialog fades out. Closing the dialog hands the focus
+// back to the action that opened it.
 export const ModuleInfoDialog = ({
-  type,
-  title,
-  description: authorDescription,
+  module,
   isOpen,
   onClose,
 }: ModuleInfoDialogProps) => {
   const { t, i18n } = useLingui();
   const descriptionId = useId();
-  const explanation = findGlossaryEntry(RESULT_MODULE_GLOSSARY_ENTRY[type]);
-  const description = toTrimmedText(authorDescription);
   const openingCount = useOpeningCount(isOpen);
+  const { Scene, markFailed } = useModuleScene(module);
+  const entry = findGlossaryEntry(RESULT_MODULE_GLOSSARY_ENTRY[module.type]);
+  const explanation = entry && i18n._(entry.text);
+  const description = toTrimmedText(module.description);
 
   return (
-    <DialogPortal>
-      <Modal
-        closeLabel={t`Zamknij okno`}
-        isOpen={isOpen}
-        onClose={onClose}
-        aria-describedby={descriptionId}
-        className={INFO_DIALOG_CLASS_NAME}
-        title={
-          <span className={INFO_DIALOG_TITLE_CLASS_NAME}>
-            {toTrimmedText(title) ?? t`Informacje`}
-          </span>
-        }
-        actions={
-          <Button
-            type="primary"
-            variant="primary"
-            onClick={onClose}
-            className={TALL_BUTTON_CLASS_NAME}
-          >
-            {t`Zamknij`}
-          </Button>
-        }
-      >
-        <div className="flex w-full min-w-0 flex-col gap-4">
-          <div
-            data-testid="module-info-illustration"
-            className="w-full min-w-0 rounded-2xl bg-gi-light-gray p-4 empty:hidden"
-          >
-            <ModuleIllustration key={openingCount} type={type} />
-          </div>
-          <div id={descriptionId} className="flex flex-col gap-3">
-            {explanation && (
-              <p className={INFO_DIALOG_TEXT_CLASS_NAME}>
-                {i18n._(explanation.text)}
-              </p>
-            )}
-            {description && (
-              <p
-                className={`${INFO_DIALOG_TEXT_CLASS_NAME} whitespace-pre-line`}
-              >
-                {description}
-              </p>
-            )}
-          </div>
-        </div>
-      </Modal>
-    </DialogPortal>
+    <SceneDialog
+      title={toTrimmedText(module.title) ?? t`Informacje`}
+      descriptionId={descriptionId}
+      note={description}
+      isWide={Boolean(Scene)}
+      isOpen={isOpen}
+      onClose={onClose}
+    >
+      {Scene ? (
+        <>
+          <p id={descriptionId} hidden>
+            {explanation}
+          </p>
+          <LazyScene key={openingCount} onFail={markFailed}>
+            <Scene module={module} />
+          </LazyScene>
+        </>
+      ) : (
+        <ModuleExplanation
+          key={openingCount}
+          id={descriptionId}
+          type={module.type}
+          explanation={explanation}
+          description={description}
+        />
+      )}
+    </SceneDialog>
   );
 };

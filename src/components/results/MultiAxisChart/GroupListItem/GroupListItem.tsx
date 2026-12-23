@@ -2,14 +2,13 @@ import { useLingui } from "@lingui/react/macro";
 
 import chevronDownIcon from "@/assets/icons/chevron-down.svg";
 import { AxisRow } from "@/components/results/AxisRow/AxisRow";
-
+import { useLeadTitle } from "@/utils/results/multi-axis/useLeadTitle";
 import { GROUP_CONTROL_CLASS_NAME } from "../MultiAxisChart.constants";
 import type { AxisComparison, AxisGroup } from "../MultiAxisChart.types";
 import { getAxisComparison } from "../utils/getAxisComparison";
 import { getAxisGroup } from "../utils/getAxisGroup";
 import { getGroupMotionId } from "../utils/getGroupMotionId";
 import { useGroupName } from "../utils/useGroupName";
-import { useLeadTitle } from "../utils/useLeadTitle";
 import { PreviewIcons } from "./PreviewIcons/PreviewIcons";
 
 interface GroupListItemProps {

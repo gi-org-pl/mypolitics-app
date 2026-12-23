@@ -1,8 +1,8 @@
 import { ModuleWrapper } from "@/components/shared/ModuleWrapper/ModuleWrapper";
 import { OrientationChip } from "@/components/shared/OrientationChip/OrientationChip";
 import { UniversalAxis } from "@/components/shared/UniversalAxis/UniversalAxis";
+import { useDoubleAxisTitle } from "@/utils/results/useDoubleAxisTitle";
 import type { DoubleAxisChartProps } from "./DoubleAxisChart.types";
-import { useDoubleAxisTitle } from "./utils/useDoubleAxisTitle";
 
 export const DoubleAxisChart = ({
   start,

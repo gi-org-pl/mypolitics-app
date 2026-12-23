@@ -5,8 +5,8 @@ import type { UniversalAxisMarkActionsProps } from "./UniversalAxisMarkActions.t
 // The marks at the ends of a bar as buttons with an action their owner gives,
 // in place of the cards of their orientations: the compass explains a side
 // of its axis instead. Each button lies over its mark and draws nothing but
-// its focus outline, as the details marks do; a side without an action or
-// without a mark has no button.
+// its focus outline, as the details marks do, and is pressed 6 px around it
+// as well; a side without an action or without a mark has no button.
 export const UniversalAxisMarkActions = ({
   actions,
   hasStart,
@@ -24,9 +24,9 @@ export const UniversalAxisMarkActions = ({
           type="button"
           data-testid={`universal-axis-action-${side}`}
           aria-label={action.label}
-          aria-haspopup="dialog"
+          aria-haspopup={action.opensDialog === false ? undefined : "dialog"}
           onClick={action.onClick}
-          className={`absolute top-0 ${side === "start" ? "left-0" : "right-0"} size-8 cursor-pointer rounded-full ${FOCUS_CLASS_NAME}`}
+          className={`absolute top-0 ${side === "start" ? "left-0" : "right-0"} size-8 cursor-pointer rounded-full before:absolute before:-inset-1.5 before:content-[''] ${FOCUS_CLASS_NAME}`}
         />
       )
     );

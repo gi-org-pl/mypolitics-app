@@ -1,0 +1,22 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Komplet punktów - cecha zdobyta."
+msgstr "All the points - the trait is won."
+
+#. placeholder {0}: short.length
+msgid "{0, plural, one {Brakuje kompletu w # pytaniu} few {Brakuje kompletu w # pytaniach} many {Brakuje kompletu w # pytaniach} other {Brakuje kompletu w # pytania}}, więc cechy nie ma."
+msgstr "{0, plural, one {# question is short of points} other {# questions are short of points}}, so there is no trait."
+
+msgid "Cecha wymaga kompletu punktów w każdym swoim pytaniu."
+msgstr "A trait takes all the points in each of its questions."
+
+#. placeholder {0}: full.length
+msgid "{name}: komplet punktów w {0} z {count} pytań"
+msgstr "{name}: all the points in {0} of {count} questions"

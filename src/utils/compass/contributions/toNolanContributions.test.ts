@@ -39,12 +39,14 @@ describe("toNolanContributions()", () => {
       expect(contributions?.horizontal.answers).toEqual([
         {
           questionNumber: 1,
+          categoryId: "a",
           thesis: blockQuiz.questions[0].text,
           answer: blockQuiz.questions[0].possibleAnswers[0].text,
           move: 0.5,
         },
         {
           questionNumber: 3,
+          categoryId: "b",
           thesis: blockQuiz.questions[2].text,
           answer: blockQuiz.questions[2].possibleAnswers[1].text,
           move: -0.5,

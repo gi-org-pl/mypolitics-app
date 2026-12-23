@@ -1,7 +1,6 @@
 import { getClosedCurvePath } from "@/utils/compass/geometry/getClosedCurvePath";
-
+import { getMapPoint } from "@/utils/results/compass/getMapPoint";
 import type { CompassMapPoint } from "../../CompassMap.types";
-import { getMapPoint } from "../../utils/getMapPoint";
 import { REGION_VIEW_SIZE } from "../CompassMapRegion.constants";
 
 // The outline of a region as one closed path for a square of

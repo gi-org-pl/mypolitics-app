@@ -1,8 +1,7 @@
 import { layoutMapMarkers } from "@/utils/comparison/markers/layoutMapMarkers";
-
+import { getMapPoint } from "@/utils/results/compass/getMapPoint";
 import { MAP_MARKER_DISTANCE, MAP_MARKER_INSET } from "../CompassMap.constants";
 import type { CompassMapPoint } from "../CompassMap.types";
-import { getMapPoint } from "./getMapPoint";
 
 // Where the marks of points are drawn so that none covers another: the
 // marker layout of a map, in shares of the map - which is square, so one

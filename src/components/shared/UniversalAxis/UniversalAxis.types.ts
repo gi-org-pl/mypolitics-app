@@ -8,6 +8,7 @@ export type AxisSide = "start" | "end";
 export interface UniversalAxisMarkAction {
   label: string; // passed translated
   onClick: () => void;
+  opensDialog?: boolean; // announced as such. Default true
 }
 
 export interface UniversalAxisProps extends AxisLayoutInput {

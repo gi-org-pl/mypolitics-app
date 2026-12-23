@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { getResult } from "@/services/api/client/getResult";
 import { ResultLoadStatus } from "@/types/survey";
+import { findModule } from "@/utils/result-modules/resolvedModules.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { identityResults } from "../ResultsScreenContent/ResultsScreenContent.fixtures";
@@ -74,6 +75,28 @@ describe("<ResultsScreenReady />", () => {
 
       expect(screen.getByTestId("results-quiz-band")).toBeInTheDocument();
       expect(queryDownload()).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given a quiz with one author", () => {
+    it("lets the author speak in the explanation of a module", async () => {
+      const module = {
+        ...findModule("nolan_chart"),
+        description: "Słowa autora.",
+      };
+
+      renderReady({
+        survey: {
+          ...identityResults.survey,
+          authors: [{ id: "anna", name: "Anna z Gdyni" }],
+        },
+        resolved: { ...identityResults.resolved, modules: [module] },
+      });
+      fireEvent.click(screen.getByRole("button", { name: /^Informacje/ }));
+
+      expect(
+        await screen.findByRole("figure", {}, { timeout: 10_000 }),
+      ).toHaveTextContent(/Anna z Gdyni.*Słowa autora\./);
     });
   });
 });

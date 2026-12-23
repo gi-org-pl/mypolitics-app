@@ -4,12 +4,21 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { RESULT_MODULE_GLOSSARY_ENTRY } from "@/constants/glossary";
-import type { DrawnModuleType } from "@/types/results";
+import type { DrawnModuleType, ResolvedModule } from "@/types/results";
 import { findGlossaryEntry } from "@/utils/glossary/findGlossaryEntry";
+import { findModule } from "@/utils/result-modules/resolvedModules.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { ModuleInfoDialog } from "./ModuleInfoDialog";
-import type { ModuleInfoDialogProps } from "./ModuleInfoDialog.types";
+
+// One type with a scene and the others without, whatever scenes there are.
+vi.mock("./ModuleInfoDialog.constants", () => ({
+  MODULE_SCENES: {
+    nolan_chart: ({ module }: { module: ResolvedModule }) => (
+      <p>Scena modułu {module.title}</p>
+    ),
+  },
+}));
 
 const DESCRIPTION =
   "W quizie tożsamościowym nie dopasowujemy partii do Twoich wyników według odpowiedzi.";
@@ -23,17 +32,32 @@ const explanationOf = (type: DrawnModuleType) => {
   return entry ? i18n._(entry.text) : "";
 };
 
-const renderDialog = (props: Partial<ModuleInfoDialogProps> = {}) => {
+interface ModuleOptions
+  extends Partial<Pick<ResolvedModule, "title" | "description">> {
+  type?: DrawnModuleType;
+}
+
+const createModule = ({
+  type = "horizontal_bar",
+  ...texts
+}: ModuleOptions = {}): ResolvedModule => ({
+  ...findModule(type),
+  title: "Partie",
+  description: DESCRIPTION,
+  ...texts,
+});
+
+const renderDialog = ({
+  isOpen = true,
+  ...module
+}: ModuleOptions & { isOpen?: boolean } = {}) => {
   const onClose = vi.fn();
 
   renderWithI18n(
     <ModuleInfoDialog
-      type="horizontal_bar"
-      title="Partie"
-      description={DESCRIPTION}
-      isOpen
+      module={createModule(module)}
+      isOpen={isOpen}
       onClose={onClose}
-      {...props}
     />,
   );
 
@@ -158,9 +182,7 @@ describe("<ModuleInfoDialog />", () => {
       const dialog = (isOpen: boolean) => (
         <I18nProvider i18n={i18n}>
           <ModuleInfoDialog
-            type="horizontal_bar"
-            title="Partie"
-            description={DESCRIPTION}
+            module={createModule()}
             isOpen={isOpen}
             onClose={vi.fn()}
           />
@@ -191,7 +213,6 @@ describe("<ModuleInfoDialog />", () => {
       "double_axis",
       "multi_axis",
       "horizontal_bar",
-      "nolan_chart",
       "archetype",
       "traits",
     ] as const)("explains the type in the glossary's words: %s", (type) => {
@@ -201,6 +222,20 @@ describe("<ModuleInfoDialog />", () => {
       expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
         explanationOf(type),
       );
+    });
+  });
+
+  describe("given a type with a scene", () => {
+    it("draws the scene of the module in a wide dialog, and explains the type to a screen reader alone", () => {
+      renderDialog({ type: "nolan_chart", title: "Kompas" });
+
+      expect(screen.getByText("Scena modułu Kompas")).toBeVisible();
+      expect(screen.queryByTestId("module-illustration")).toBeNull();
+      expect(screen.getByRole("dialog")).toHaveClass("md:w-208");
+      expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
+        explanationOf("nolan_chart"),
+      );
+      expect(screen.getByText(explanationOf("nolan_chart"))).not.toBeVisible();
     });
   });
 

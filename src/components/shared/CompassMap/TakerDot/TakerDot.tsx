@@ -1,9 +1,9 @@
+import { getPositionStyle } from "@/utils/results/compass/getPositionStyle";
 import {
   MAP_CLIP_CLASS_NAME,
   MAP_POINT_CLASS_NAME,
 } from "../CompassMap.constants";
 import type { CompassMapPoint, MapLayer } from "../CompassMap.types";
-import { getPositionStyle } from "../utils/getPositionStyle";
 
 interface TakerDotProps {
   position: CompassMapPoint; // the true point: the halo stands here
