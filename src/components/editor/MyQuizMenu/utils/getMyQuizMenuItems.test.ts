@@ -23,6 +23,12 @@ const select = (quiz: MyQuiz, key: string) => {
 
 const DEVICE_DRAFT = createMyQuiz({ id: "d1" });
 const DEVICE_WAITING = createMyQuiz({ id: "d2", status: "in-review" });
+const DEVICE_PUBLISHED = createMyQuiz({
+  id: "d3",
+  status: "published",
+  publishedId: "a1",
+  address: "woda",
+});
 const account = (status: MyQuiz["status"]) =>
   createMyQuiz({ id: "a1", source: "account", status });
 
@@ -37,6 +43,28 @@ describe("getMyQuizMenuItems()", () => {
       "a draft of this browser waiting for review",
       DEVICE_WAITING,
       ["Wypróbuj", "Wycofaj ze sprawdzania", "Duplikuj", "Eksportuj do pliku"],
+    ],
+    [
+      "a draft of this browser that is a published quiz of the account",
+      DEVICE_PUBLISHED,
+      [
+        "Otwórz stronę quizu",
+        "Edytuj jako nową wersję",
+        "Wypróbuj",
+        "Duplikuj",
+        "Eksportuj do pliku",
+        "Usuń",
+      ],
+    ],
+    [
+      "a published draft of this browser while the account's list is missing",
+      createMyQuiz({ id: "d3", status: "published" }),
+      ["Wypróbuj", "Duplikuj", "Eksportuj do pliku", "Usuń"],
+    ],
+    [
+      "an older version kept in this browser",
+      createMyQuiz({ ...DEVICE_PUBLISHED, status: "replaced" }),
+      ["Wypróbuj", "Duplikuj", "Eksportuj do pliku", "Usuń"],
     ],
     [
       "a draft of the account",
@@ -117,6 +145,20 @@ describe("getMyQuizMenuItems()", () => {
       ["export", "onExport"],
     ] as const)("hands %s the quiz's id", (key, handler) => {
       expect(select(DEVICE_DRAFT, key)[handler]).toHaveBeenCalledWith("d1");
+    });
+  });
+
+  describe("given a draft of this browser that is a published quiz", () => {
+    it("opens the page of the published quiz", () => {
+      expect(
+        getMyQuizMenuItems(DEVICE_PUBLISHED, i18n, createHandlers())[0],
+      ).toMatchObject({ key: "open", to: "/quizzes/woda" });
+    });
+
+    it("edits it as a new version", () => {
+      expect(
+        select(DEVICE_PUBLISHED, "new-version").onNewVersion,
+      ).toHaveBeenCalledWith(DEVICE_PUBLISHED);
     });
   });
 

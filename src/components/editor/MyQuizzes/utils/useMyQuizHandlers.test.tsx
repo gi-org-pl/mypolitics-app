@@ -175,6 +175,22 @@ describe("useMyQuizHandlers()", () => {
       expect(navigate).toHaveBeenCalledWith("/editor/version-draft");
     });
 
+    it("starts it from the account's quiz when it is listed as a draft of this browser", async () => {
+      const quiz = createMyQuiz({
+        id: "d3",
+        status: "published",
+        publishedId: "a3",
+      });
+      const { result, startNewVersion } = render({
+        quizzes: [...QUIZZES, quiz],
+      });
+
+      await act(async () => result.current.handlers.onNewVersion(quiz));
+
+      expect(startNewVersion).toHaveBeenCalledWith("a3");
+      expect(navigate).toHaveBeenCalledWith("/editor/version-draft");
+    });
+
     it("leaves a failure on the quiz when no version is made", async () => {
       const { result } = render({
         quizzes: [...QUIZZES, PUBLISHED],

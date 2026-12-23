@@ -29,9 +29,10 @@ interface MyQuizHandlersOptions {
 // finishes after the author has left the list stays saved and opens nothing,
 // so nobody is pulled back into the editor. A published quiz of the account
 // is edited as a new version: the API starts it, this browser keeps it as a
-// draft and the editor opens it, the same way. A duplicate,
-// a file, a deletion and a draft taken back from review show on the list
-// through the store. Sending or taking back a quiz of the account changes
+// draft and the editor opens it, the same way; one listed as the draft it
+// was made from is that quiz of the account, and its draft stays as it is.
+// A duplicate, a file, a deletion and a draft taken back from review show on
+// the list through the store. Sending or taking back a quiz of the account changes
 // its card in place; when the API says its status had already changed, or
 // that the session has ended, the list is read again. Deleting asks first; a
 // draft of the account is deleted on the API, a draft of this browser with
@@ -141,7 +142,7 @@ export const useMyQuizHandlers = ({
         }),
       onNewVersion: (quiz) =>
         runOn(quiz, "new-version", async () => {
-          const draftId = await startNewVersion(quiz.id);
+          const draftId = await startNewVersion(quiz.publishedId ?? quiz.id);
 
           if (draftId === undefined) return false;
 
