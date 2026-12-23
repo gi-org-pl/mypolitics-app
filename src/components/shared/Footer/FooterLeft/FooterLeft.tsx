@@ -3,6 +3,7 @@ import giLogo from "@/assets/icons/gi-short-on-light.svg";
 import myPoliticsLogo from "@/assets/icons/mypolitics-primary-colour-on-light.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { PATHS } from "@/constants/paths";
+import { useIsHydrated } from "@/utils/router/useIsHydrated";
 
 // The footer is a secondary row, so the logos are smaller than in the header.
 // Both stand at 20 px: the GI short logo is at the minimum its brand book
@@ -11,13 +12,17 @@ import { PATHS } from "@/constants/paths";
 // that size, in the proportion of each file, so the footer keeps their place
 // before they arrive.
 export const FooterLeft = () => {
+  const isHydrated = useIsHydrated();
   const currentYear = new Date().getFullYear();
 
   return (
     <div className="flex items-center justify-center gap-2 md:justify-start">
       {/* Prerendered pages carry the year of the build; the browser may be
-          in a later one, which is not a hydration error. */}
+          in a later one, which is not a hydration error. Hydration leaves
+          the text of the page as it is, so the key puts a new element, with
+          the year of the browser, in its place right after. */}
       <span
+        key={isHydrated ? "browser" : "page"}
         suppressHydrationWarning
         className="text-sm leading-4 font-light whitespace-nowrap text-gi-primary"
       >

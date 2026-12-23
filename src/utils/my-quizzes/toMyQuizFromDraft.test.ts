@@ -27,7 +27,7 @@ describe("toMyQuizFromDraft()", () => {
   });
 
   describe("given a draft without a title", () => {
-    it.each([undefined, ""])("has no title for %j", (title) => {
+    it.each([undefined, "", "   "])("has no title for %j", (title) => {
       expect(toMyQuizFromDraft({ ...DRAFT_SUMMARY, title }).title).toBe(
         undefined,
       );

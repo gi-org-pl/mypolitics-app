@@ -126,6 +126,20 @@ describe("<OrientationListItem />", () => {
       );
     });
 
+    it("counts the only question of a quiz in the singular", () => {
+      renderWithI18n(
+        <OrientationListItem
+          orientation={ORIENTATION}
+          coverage={{ answered: 0, total: 1, share: 0 }}
+          onPick={vi.fn()}
+        />,
+      );
+
+      expect(getRow()).toHaveAccessibleDescription(
+        "Odpowiedzi na 0 z 1 pytania",
+      );
+    });
+
     it("has no description when neither is known", () => {
       renderItem();
 

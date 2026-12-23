@@ -25,7 +25,7 @@ const toStatus = ({
 export const toMyQuizFromDraft = (summary: DraftSummary): MyQuiz => ({
   id: summary.id,
   source: "device",
-  title: summary.title || undefined,
+  title: summary.title?.trim() || undefined,
   status: toStatus(summary),
   ...(summary.reviewNote ? { reviewNote: summary.reviewNote } : {}),
   changedAt: summary.updatedAt,
