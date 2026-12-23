@@ -81,6 +81,22 @@ describe("useIsNearViewOnce()", () => {
     });
   });
 
+  describe("when the page scrolls to the element before the first report arrives", () => {
+    it("is near, as the later of the two reports says", () => {
+      const observers = mockIntersectionObserver();
+      const { container } = render(<Probe />);
+
+      act(() =>
+        observers[0]?.callback([
+          { isIntersecting: false },
+          { isIntersecting: true },
+        ]),
+      );
+
+      expect(container).toHaveTextContent("near");
+    });
+  });
+
   describe("given a browser without IntersectionObserver", () => {
     it("counts the element as near", () => {
       vi.stubGlobal("IntersectionObserver", undefined);

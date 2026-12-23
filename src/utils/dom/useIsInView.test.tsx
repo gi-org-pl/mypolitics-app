@@ -64,6 +64,29 @@ describe("useIsInView()", () => {
     });
   });
 
+  describe("when several reports arrive at once", () => {
+    it("is where the last one says", () => {
+      const observers = mockIntersectionObserver();
+      const { container } = render(<Probe />);
+
+      act(() =>
+        observers[0]?.callback([
+          { isIntersecting: false },
+          { isIntersecting: true },
+        ]),
+      );
+      expect(container).toHaveTextContent("in view");
+
+      act(() =>
+        observers[0]?.callback([
+          { isIntersecting: true },
+          { isIntersecting: false },
+        ]),
+      );
+      expect(container).toHaveTextContent("away");
+    });
+  });
+
   describe("given a report without an entry", () => {
     it("counts the element as away", () => {
       const observers = mockIntersectionObserver();
