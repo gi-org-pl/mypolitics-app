@@ -229,8 +229,8 @@ describe("createPublishingDraftStore()", () => {
       const { store, remote, links, map } = await setup();
       const started = link({ status: "draft", sent: null, attempt: SENT });
       const copy = link({ surveyId: started.surveyId, sent: SENT });
-      remote.publish.mockImplementation(async (_draft, _link, onStart) => {
-        onStart?.(started);
+      remote.publish.mockImplementation(async (_draft, _link, onProgress) => {
+        onProgress?.(started);
 
         return { ok: true, value: copy };
       });
@@ -1445,8 +1445,8 @@ describe("createPublishingDraftStore()", () => {
     it("goes on with a new survey the page was left in the middle of writing", async () => {
       const { store, local, remote, links, map } = await setup();
       const started = link({ status: "draft", sent: null, attempt: SENT });
-      remote.save.mockImplementationOnce((_draft, _link, onStart) => {
-        onStart?.(started);
+      remote.save.mockImplementationOnce((_draft, _link, onProgress) => {
+        onProgress?.(started);
 
         return new Promise(() => undefined);
       });

@@ -155,11 +155,11 @@ export const createPublishingDraftStore = (
 
   // Whether another device changed a copy this browser knows whole, asked
   // before the copy is written over. A copy known to wait for review may be
-  // one this browser sent, so only its content tells. One that cannot be
-  // read counts as unchanged.
+  // one this browser sent, so only its content tells, also after a write
+  // that broke off. One that cannot be read counts as unchanged.
   const isChangedElsewhere = async (link: PublicationLink) => {
-    if (!link.sent || link.attempt || !MOVABLE_STATUSES.includes(link.status))
-      return false;
+    if (!link.sent || !MOVABLE_STATUSES.includes(link.status)) return false;
+    if (link.attempt && link.status !== "in_review") return false;
 
     const copy = await remote.inspect(link.surveyId);
 
@@ -230,11 +230,12 @@ export const createPublishingDraftStore = (
     }
   };
 
-  // Remembers a new survey while it is still being written for the draft at
-  // `revision`: when the page is left before the write ends, the next write
-  // goes on with that survey instead of making a second one.
-  const keepStarted = (revision: number) => (started: PublicationLink) => {
-    links.put({ ...started, syncedRevision: revision }).catch(() => undefined);
+  // Remembers a copy while the draft at `revision` is still being written to
+  // it: when the page is left before the write ends, the next write goes on
+  // with that survey instead of making a second one, and does not take its
+  // content for another device's change.
+  const keepProgress = (revision: number) => (progress: PublicationLink) => {
+    links.put({ ...progress, syncedRevision: revision }).catch(() => undefined);
   };
 
   // What is left of a write that did not go through: the copy as far as it
@@ -495,7 +496,7 @@ export const createPublishingDraftStore = (
       const sent = await remote.publish(
         loaded.draft,
         link,
-        keepStarted(expectedRevision),
+        keepProgress(expectedRevision),
       );
 
       if (!sent.ok) {
@@ -627,7 +628,7 @@ export const createPublishingDraftStore = (
         const saved = await remote.save(
           draft,
           link,
-          keepStarted(draft.revision),
+          keepProgress(draft.revision),
         );
 
         if (!saved.ok) {
