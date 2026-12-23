@@ -95,7 +95,7 @@ describe("TEMPORARY_API_QUIZ_OVERRIDES", () => {
 
         expect(places).toEqual(
           answers.flatMap(([question, ...own]) =>
-            own.toSorted().map((answer) => `${question} ${answer}`),
+            [...own].sort().map((answer) => `${question} ${answer}`),
           ),
         );
       },
