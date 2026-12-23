@@ -80,8 +80,8 @@ describe("findModuleIssues(, AXES)", () => {
   });
 
   describe("given a type no table knows", () => {
-    it("finds nothing", () => {
-      expect(findModuleIssues(withType("future", [], []), AXES)).toEqual([]);
+    it.each(["future", "constructor"])("finds nothing for %s", (type) => {
+      expect(findModuleIssues(withType(type, [], []), AXES)).toEqual([]);
     });
   });
   describe("given a compass pointing at two axes that are not one horizontal and one vertical", () => {

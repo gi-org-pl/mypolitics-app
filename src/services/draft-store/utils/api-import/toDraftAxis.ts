@@ -24,7 +24,9 @@ export const toDraftAxis = (
 
   return {
     id: axis.id,
-    kind: API_AXIS_KINDS[axis.type] ?? axis.type,
+    kind: Object.hasOwn(API_AXIS_KINDS, axis.type)
+      ? API_AXIS_KINDS[axis.type]
+      : axis.type,
     position,
     categoryId:
       (axis.categoryId ??
