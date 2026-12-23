@@ -9,6 +9,7 @@ import { mockResultRead, mockResultsApi } from "./mockResultsApi";
 import {
   API_ONLY_MODULE_TITLE,
   CONSERVATIVE_DESCRIPTION,
+  createFriendResultResponse,
   createResultResponse,
   FRIEND_RESULT_ID,
   IDENTITY_NAMES,
@@ -1074,6 +1075,87 @@ test.describe("Feature: Results", () => {
     });
 
     await guestContext.close();
+  });
+
+  test("Scenario: A person who has not taken the quiz opens a comparison link, takes it and joins", async ({
+    page,
+  }) => {
+    // The scenario waits out the stay of the loader.
+    test.setTimeout(60_000);
+
+    const api = await mockSurveyApi(
+      page,
+      resultSurveyFixture,
+      resultSectionsFixture,
+    );
+
+    // The two results of the link, and this person's own once it is stored.
+    await mockResultRead(page, (resultId) => {
+      if (resultId === FRIEND_RESULT_ID) return createFriendResultResponse();
+
+      return resultId === RESULT_ID ||
+        api.results.some(
+          (result) => (result as { sessionId: string }).sessionId === resultId,
+        )
+        ? createResultResponse(resultId)
+        : undefined;
+    });
+
+    await test.step("Given a person with no result of the quiz opens the comparison of two people", async () => {
+      await openPage(
+        page,
+        `${RESULT_PATH}?compare=${RESULT_ID}.${FRIEND_RESULT_ID}&name=&name=Ola`,
+      );
+      await expect(
+        getAgreementBar(page).getByTestId("summary-names"),
+      ).toHaveText("Znajomy A i Ola");
+    });
+
+    await test.step("When they choose to take the quiz and join", async () => {
+      await page
+        .getByRole("region", { name: "Dołącz do porównania", exact: true })
+        .getByRole("link", { name: "Rozwiąż quiz i dołącz", exact: true })
+        .click();
+    });
+
+    await test.step("And they take the quiz to its full result", async () => {
+      const [firstQuestion, lastQuestion] = RESULT_QUESTIONS;
+
+      await getButton(page, "Pomiń").click();
+      await answer(page, firstQuestion, "Zdecydowanie za");
+      await answer(page, lastQuestion, "Częściowo za");
+      await expect(
+        page.getByRole("heading", { name: "Twoja tożsamość" }),
+      ).toBeVisible();
+      await getButton(page, "Pomiń").click();
+      await expect(
+        page.getByRole("heading", { name: "Zapisz swoje wyniki!" }),
+      ).toBeVisible();
+      await getButton(page, "Pomiń").click();
+      await openFullResult(page);
+    });
+
+    await test.step("Then they are compared with the two people of the link, as Ty", async () => {
+      const bar = getAgreementBar(page);
+
+      await expect(bar).toContainText("Ty i 2 osoby");
+      // Their answers are the first person's: 100%; each of them and the
+      // friend: 50%.
+      await expect(
+        bar.getByText("Zgadzacie się w 67%", { exact: true }),
+      ).toBeVisible();
+      await expect(
+        bar
+          .getByRole("list", { name: "Znajomi w porównaniu", exact: true })
+          .getByRole("listitem"),
+      ).toHaveText(["Znajomy A", "Ola"]);
+    });
+
+    await test.step("And the address is their own result's, without the link", async () => {
+      const { sessionId } = api.results[0] as { sessionId: string };
+
+      await expect(page).toHaveURL(`/results/${sessionId}`);
+    });
   });
 
   test("Scenario: A user compares their result with an orientation of the quiz", async ({
