@@ -10,8 +10,8 @@ msgstr ""
 msgid "Debata albo dzień tematyczny - i poznanie zdania uczniów przed decyzją."
 msgstr "A debate or a theme day - and learning what students think before a decision."
 
-msgid "Każde pytanie ma wyjaśnienie: uczysz się tematu i od razu wyrabiasz sobie zdanie."
-msgstr "Every question has an explanation: you learn the topic and form your own view at once."
+msgid "Wiele pytań ma wyjaśnienie: uczysz się tematu i od razu wyrabiasz sobie zdanie."
+msgstr "Many questions have an explanation: you learn the topic and form your own view at once."
 
 msgid "W radzie młodzieżowej"
 msgstr "In a youth council"
