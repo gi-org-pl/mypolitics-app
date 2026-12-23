@@ -33,7 +33,10 @@ export const toAppQuestion = (
       text: readText(answer.copies, "text", lang, defaultLang) ?? "",
       weight: getAnswerWeight(answer),
       orientationIds: answer.effects.map(({ orientationId }) => orientationId),
-      step: step === undefined ? undefined : STEP_ANSWER_KINDS[step],
+      step:
+        step !== undefined && Object.hasOwn(STEP_ANSWER_KINDS, step)
+          ? STEP_ANSWER_KINDS[step]
+          : undefined,
     };
   }),
 });

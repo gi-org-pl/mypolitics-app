@@ -38,10 +38,12 @@ export interface QuizBundleDescriptions {
 
 // The changes a quiz the app takes from the API gets in its bundle
 // (`toApiQuizBundle`) over what the API holds: the new name of an axis, by
-// the axis's identifier, and the answers whose points go to another
-// orientation.
+// the axis's identifier, the new Polish name of an orientation, packed as the
+// API holds it, by the orientation's identifier, and the answers whose points
+// go to another orientation.
 export interface ApiQuizBundleOverrides {
   axisNames?: Readonly<Record<string, string>>;
+  orientationNames?: Readonly<Record<string, string>>;
   answerPoints?: readonly AnswerPointsMove[];
 }
 

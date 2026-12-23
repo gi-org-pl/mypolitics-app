@@ -94,6 +94,44 @@ describe("<QuizGrid />", () => {
     });
   });
 
+  describe("given the prerendered page the app takes over", () => {
+    it.each([
+      { window: "wide", isPhone: false, shown: '[class~="max-md:hidden"] a' },
+      { window: "phone", isPhone: true, shown: '[class~="md:hidden"] a' },
+    ])(
+      "keeps the link of the card shown in a $window window, so a press begun before still opens the quiz",
+      ({ isPhone, shown }) => {
+        vi.stubGlobal("matchMedia", () => ({
+          matches: isPhone,
+          addEventListener: vi.fn(),
+          removeEventListener: vi.fn(),
+        }));
+
+        const app = (
+          <I18nProvider i18n={i18n}>
+            <MemoryRouter>
+              <QuizGrid quizzes={QUIZZES} />
+            </MemoryRouter>
+          </I18nProvider>
+        );
+        const container = document.createElement("div");
+
+        document.body.append(container);
+        container.innerHTML = renderToString(app);
+
+        const pressed = container.querySelector(shown);
+
+        render(app, { container, hydrate: true });
+
+        expect(container.querySelector("[data-prehydration]")).toBeNull();
+        expect(pressed).not.toBeNull();
+        expect(screen.getByRole("link", { name: "Filozoficzny" })).toBe(
+          pressed,
+        );
+      },
+    );
+  });
+
   describe("given a level for the headings", () => {
     it("gives it to every card", () => {
       renderGrid({ headingLevel: 2 });

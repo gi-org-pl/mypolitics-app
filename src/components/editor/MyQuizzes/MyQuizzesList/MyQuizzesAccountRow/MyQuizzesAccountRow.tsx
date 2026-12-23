@@ -17,7 +17,7 @@ import type { MyQuizzesAccountRowProps } from "./MyQuizzesAccountRow.types";
 
 const BUTTON_CLASS_NAME = `h-10 shrink-0 gap-2 border-gi-primary/20 bg-white px-4 text-sm leading-5 font-bold text-gi-primary ${FOCUS_CLASS_NAME}`;
 
-// The account's part of the list when it has no quizzes to show: signed
+// The account's part of the list when its quizzes were not read: signed
 // out, the way to sign in and come back here; when the account did not
 // answer, that, and "Ponów". The drafts of this browser stay on the list
 // either way.

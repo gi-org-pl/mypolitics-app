@@ -32,6 +32,13 @@ describe("toSafeNextPath()", () => {
     });
   });
 
+  describe("given an address that has to be normalised", () => {
+    it("checks the normalised path as well", () => {
+      expect(toSafeNextPath("/quizzes/../edu")).toBe("/edu");
+      expect(toSafeNextPath("/quizzes/..//quizzes")).toBe("/");
+    });
+  });
+
   describe("given the sign-in page itself", () => {
     it.each(["/sign-in?next=%2Fsign-in", "/sign-in/", "/sign-in/?next=%2F"])(
       "is the home page for %s",

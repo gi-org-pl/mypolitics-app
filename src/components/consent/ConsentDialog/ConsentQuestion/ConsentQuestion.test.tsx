@@ -35,6 +35,14 @@ describe("<ConsentQuestion />", () => {
       ).toBeInTheDocument();
     });
 
+    it("explains what cookies are", () => {
+      renderWithConsent(<ConsentQuestion titleId="t" />, createConsentValue());
+
+      expect(
+        screen.getByText(/używa plików cookies \(tzw\. ciasteczek\)/),
+      ).toBeInTheDocument();
+    });
+
     it("offers the preferences, refusing and accepting, in the order of the desktop row", () => {
       renderWithConsent(<ConsentQuestion titleId="t" />, createConsentValue());
 

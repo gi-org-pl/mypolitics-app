@@ -36,7 +36,7 @@
     "@fontsource-variable/roboto": "^5.3.1",
     "@fontsource/noto-color-emoji": "5.3.4",
     "@fontsource/poppins": "^5.3.1",
-    "@gi-org-pl/athena": "^1.5.1",
+    "@gi-org-pl/athena": "^1.5.2",
     "@lingui/react": "^6.13.0",
     "@react-router/fs-routes": "^7.18.4",
     "@react-router/node": "^7.18.4",

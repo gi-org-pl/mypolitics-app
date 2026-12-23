@@ -90,7 +90,7 @@ export const MyQuizzes = ({
         loadPreview={loadPreview}
         handlers={actions.handlers}
         onDismissFailure={actions.dismissFailure}
-        onRetry={state.retry}
+        onRetry={() => state.retry()}
       />
       <MyQuizDeleteModal
         quiz={actions.deleting}

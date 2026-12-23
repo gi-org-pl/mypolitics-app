@@ -11,7 +11,6 @@ import {
   INFO_DIALOG_TEXT_CLASS_NAME,
   INFO_DIALOG_TITLE_CLASS_NAME,
 } from "@/constants/dialog";
-import { useStableCallback } from "@/utils/function/useStableCallback";
 import { KeepOrientationEnd } from "./KeepOrientationEnd/KeepOrientationEnd";
 import type { KeepOrientationModalProps } from "./KeepOrientationModal.types";
 import { useKeptOrientations } from "./utils/useKeptOrientations";
@@ -28,7 +27,6 @@ export const KeepOrientationModal = ({
   onCancel,
 }: KeepOrientationModalProps) => {
   const { t } = useLingui();
-  const close = useStableCallback(onCancel);
   const kept = useKeptOrientations(ends);
 
   return (
@@ -36,7 +34,7 @@ export const KeepOrientationModal = ({
       <Modal
         closeLabel={t`Zamknij okno`}
         isOpen={isOpen}
-        onClose={close}
+        onClose={onCancel}
         className={INFO_DIALOG_CLASS_NAME}
         title={
           <span className={INFO_DIALOG_TITLE_CLASS_NAME}>
