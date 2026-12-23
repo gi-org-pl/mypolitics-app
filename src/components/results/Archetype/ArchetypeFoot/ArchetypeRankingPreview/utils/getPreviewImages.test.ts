@@ -10,15 +10,18 @@ const archetype = (id: string, imageUrl?: string): ArchetypeEntry => ({
   orientation: createOrientation(id, id, { imageUrl }),
 });
 
+const getUrls = (ranking: ArchetypeEntry[], failedUrls?: string[]) =>
+  getPreviewImages(ranking, failedUrls).map(({ imageUrl }) => imageUrl);
+
 describe("getPreviewImages()", () => {
   it("returns the images of the first archetypes, in the given order", () => {
-    expect(
-      getPreviewImages([archetype("a", "a.png"), archetype("b", "b.png")]),
-    ).toEqual(["a.png", "b.png"]);
+    expect(getUrls([archetype("a", "a.png"), archetype("b", "b.png")])).toEqual(
+      ["a.png", "b.png"],
+    );
   });
 
   it("returns no more images than the preview holds", () => {
-    const images = getPreviewImages(
+    const images = getUrls(
       ["a", "b", "c", "d", "e"].map((id) => archetype(id, `${id}.png`)),
     );
 
@@ -28,7 +31,7 @@ describe("getPreviewImages()", () => {
 
   it("skips archetypes without an image and takes the next ones", () => {
     expect(
-      getPreviewImages([
+      getUrls([
         archetype("a"),
         archetype("b", "b.png"),
         archetype("c", "   "),
@@ -41,7 +44,7 @@ describe("getPreviewImages()", () => {
 
   it("skips an archetype without an orientation or with a non-text image", () => {
     expect(
-      getPreviewImages([
+      getUrls([
         { match: 30 } as unknown as ArchetypeEntry,
         archetype("b", 5 as unknown as string),
         archetype("c", " c.png "),
@@ -50,7 +53,32 @@ describe("getPreviewImages()", () => {
   });
 
   it("returns no images for an empty ranking", () => {
-    expect(getPreviewImages([])).toEqual([]);
+    expect(getUrls([])).toEqual([]);
+  });
+
+  describe("given archetypes with an avatar", () => {
+    const statue: ArchetypeEntry = {
+      orientation: createOrientation("statue", "Wolność", {
+        avatar: { kind: "emoji", emoji: "🗽" },
+      }),
+    };
+
+    it("counts the avatar as an image", () => {
+      expect(
+        getPreviewImages([
+          statue,
+          ...["a", "b", "c"].map((id) => archetype(id, `${id}.png`)),
+        ]).map(({ id }) => id),
+      ).toEqual(["statue", "a", "b"]);
+    });
+
+    it("keeps it when the address of its image failed to load", () => {
+      const withImage: ArchetypeEntry = {
+        orientation: { ...statue.orientation, imageUrl: "a.png" },
+      };
+
+      expect(getPreviewImages([withImage], ["a.png"])).toHaveLength(1);
+    });
   });
 
   describe("given addresses that failed to load", () => {
@@ -59,12 +87,8 @@ describe("getPreviewImages()", () => {
     );
 
     it("skips them before the preview is cut, so the next images take their place", () => {
-      expect(getPreviewImages(ranking, ["b.png"])).toEqual([
-        "a.png",
-        "c.png",
-        "d.png",
-      ]);
-      expect(getPreviewImages(ranking, ["a.png", "c.png"])).toEqual([
+      expect(getUrls(ranking, ["b.png"])).toEqual(["a.png", "c.png", "d.png"]);
+      expect(getUrls(ranking, ["a.png", "c.png"])).toEqual([
         "b.png",
         "d.png",
         "e.png",
@@ -72,12 +96,12 @@ describe("getPreviewImages()", () => {
     });
 
     it("returns fewer images when not enough are left", () => {
-      expect(getPreviewImages(ranking, ["a.png", "b.png", "d.png"])).toEqual([
+      expect(getUrls(ranking, ["a.png", "b.png", "d.png"])).toEqual([
         "c.png",
         "e.png",
       ]);
       expect(
-        getPreviewImages(
+        getUrls(
           ranking,
           ranking.map(({ orientation }) => orientation.imageUrl as string),
         ),
@@ -86,7 +110,7 @@ describe("getPreviewImages()", () => {
 
     it("skips every entry that uses a failed address", () => {
       expect(
-        getPreviewImages(
+        getUrls(
           [archetype("a", "same.png"), archetype("b", "same.png"), ...ranking],
           ["same.png"],
         ),
@@ -95,7 +119,7 @@ describe("getPreviewImages()", () => {
 
     it("compares the address as it is drawn, without the surrounding whitespace", () => {
       expect(
-        getPreviewImages(
+        getUrls(
           [archetype("a", " a.png "), archetype("b", "b.png")],
           ["a.png"],
         ),
@@ -103,11 +127,7 @@ describe("getPreviewImages()", () => {
     });
 
     it("ignores a failed address the ranking does not have", () => {
-      expect(getPreviewImages(ranking, ["z.png"])).toEqual([
-        "a.png",
-        "b.png",
-        "c.png",
-      ]);
+      expect(getUrls(ranking, ["z.png"])).toEqual(["a.png", "b.png", "c.png"]);
     });
   });
 });

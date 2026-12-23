@@ -1,6 +1,7 @@
 import { Avatar } from "@gi-org-pl/athena";
 import type { CSSProperties } from "react";
 
+import { OrientationAvatar } from "@/components/shared/OrientationAvatar/OrientationAvatar";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { HATCH_CLASS_NAME, HATCH_LIGHT_CLASS_NAME } from "@/constants/hatch";
 import {
@@ -78,7 +79,19 @@ export const TraitPill = ({
             : undefined
         }
       >
-        {orientation.imageUrl && !hasFailed && (
+        {orientation.avatar && (
+          <span
+            data-testid="trait-pill-orientation-avatar"
+            className="-ml-2 flex shrink-0"
+          >
+            <OrientationAvatar
+              avatar={orientation.avatar}
+              color={orientation.color}
+              size="pill"
+            />
+          </span>
+        )}
+        {!orientation.avatar && orientation.imageUrl && !hasFailed && (
           <img
             data-testid="trait-pill-image"
             src={orientation.imageUrl}
@@ -95,7 +108,19 @@ export const TraitPill = ({
         </span>
         {isTheirs && <span className="sr-only">{description}</span>}
       </div>
-      {isTheirs && (
+      {isTheirs && otherOrientation?.avatar && (
+        <span
+          data-testid="trait-pill-avatar"
+          className={`-ml-[11px] flex size-[22px] shrink-0 overflow-hidden rounded-full border border-gi-primary ${FADE_IN_CLASS_NAME}`}
+        >
+          <OrientationAvatar
+            avatar={otherOrientation.avatar}
+            color={otherOrientation.color}
+            size="fill"
+          />
+        </span>
+      )}
+      {isTheirs && !otherOrientation?.avatar && (
         <Avatar
           size="small"
           src={otherOrientation?.imageUrl}
