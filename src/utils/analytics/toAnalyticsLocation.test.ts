@@ -33,6 +33,49 @@ describe("toAnalyticsLocation()", () => {
     });
   });
 
+  describe("given a page of a draft, an account or a quiz under review", () => {
+    it.each([
+      ["/editor/3f0c2a52?tab=results", "/editor/:draftId"],
+      ["/editor/3f0c2a52/try", "/editor/:draftId/try"],
+      ["/admin/accounts/3f0c2a52", "/admin/accounts/:accountId"],
+      ["/admin/quizzes/3f0c2a52", "/admin/quizzes/:surveyId"],
+    ])("hides the identifier of %s", (path, expected) => {
+      expect(toAnalyticsLocation(`https://mypolitics.pl${path}`)).toBe(
+        `https://mypolitics.pl${expected}`,
+      );
+    });
+
+    it.each([
+      "/Editor/3f0c2a52/",
+      "/editor//3f0c2a52",
+      "/%65ditor/3f0c2a52/try/",
+      "/editor/new%2F3f0c2a52",
+      "/ADMIN/accounts/3f0c2a52/",
+      "/admin//quizzes/3f0c2a52",
+    ])("hides it in another spelling, %s", (path) => {
+      const location = toAnalyticsLocation(`https://mypolitics.pl${path}`);
+
+      expect(location).not.toContain("3f0c2a52");
+      expect(location).toMatch(/\/:(draftId|accountId|surveyId)/);
+    });
+  });
+
+  describe("given a page of the editor or the panel with no identifier", () => {
+    it.each([
+      "/editor",
+      "/editor/",
+      "/editor/new",
+      "/editor/new/",
+      "/admin",
+      "/admin/accounts",
+      "/admin/quizzes",
+    ])("keeps %s", (path) => {
+      expect(toAnalyticsLocation(`https://mypolitics.pl${path}`)).toBe(
+        `https://mypolitics.pl${path}`,
+      );
+    });
+  });
+
   describe("given another page of the app", () => {
     it("keeps its path and drops the query", () => {
       expect(
