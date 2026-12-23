@@ -20,8 +20,9 @@ import { useAnswersToDraw } from "./utils/useAnswersToDraw";
 // arrow skips the question.
 //
 // An answer is drawn disabled or selected only while its question stays on
-// screen answered: the given one is marked, the others are out of reach, and
-// a continue button stands in place of the skip button, with its key.
+// screen answered: the given one is marked by its border alone, for a check
+// mark would say it is right, the others are out of reach, and a continue
+// button stands in place of the skip button, with its key.
 export const SurveyQuestionnaireAnswers = ({
   question,
   givenAnswerId,
@@ -47,7 +48,7 @@ export const SurveyQuestionnaireAnswers = ({
           <SurveyAnswer
             key={id}
             title={label}
-            type={id === givenAnswerId ? "custom-selectable" : kind}
+            type={kind}
             isSelected={id === givenAnswerId}
             isDisabled={isGiven && id !== givenAnswerId}
             shortcut={isGiven ? undefined : getAnswerShortcut(index)}

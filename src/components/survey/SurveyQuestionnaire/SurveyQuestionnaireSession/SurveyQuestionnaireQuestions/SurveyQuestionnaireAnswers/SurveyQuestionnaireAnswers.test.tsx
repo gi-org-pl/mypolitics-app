@@ -56,12 +56,19 @@ describe("<SurveyQuestionnaireAnswers />", () => {
   describe("given a question that stays on screen answered", () => {
     const GIVEN_ID = customQuestion.possibleAnswers[1].id;
 
-    it("marks the given answer, and puts the others out of reach", () => {
+    it("marks the given answer with no icon of its own, and puts the others out of reach", () => {
       renderAnswers(customQuestion, GIVEN_ID);
 
       expect(screen.getByRole("button", { pressed: true })).toHaveTextContent(
         "Z atomu",
       );
+      expect(
+        new Set(
+          [...getGroup(customQuestion).querySelectorAll("img")].map(
+            (icon) => icon.src,
+          ),
+        ).size,
+      ).toBe(1);
       expect(
         within(getGroup(customQuestion))
           .getAllByRole("button")
