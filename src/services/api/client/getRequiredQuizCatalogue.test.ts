@@ -28,6 +28,11 @@ const networkAdapter = axios.defaults.adapter;
 const listOf = (...items: unknown[]) =>
   routeRequests({ "GET /v1/survey": createApiReply(200, items) });
 
+// What Node gives for an address of this machine that nothing answers at.
+const refuse: AxiosAdapter = async (config) => {
+  throw new AxiosError("", "ECONNREFUSED", config, {});
+};
+
 // `network` is the API itself; `client` is what the app is answered with,
 // which the mocks of quizzes may stand in.
 const answerWith = (network: AxiosAdapter, client = network) => {
@@ -77,16 +82,32 @@ describe("getRequiredQuizCatalogue()", () => {
 
   describe("given an API that does not give a list, with mocks that do", () => {
     it.each([
-      ["no reply", createApiError(AxiosError.ERR_NETWORK)],
-      ["something else", createApiReply(200, "<!doctype html>")],
-    ])("rejects (%s)", async (_, network) => {
-      answerWith(network, listOf(FIRST, SECOND, PREPARED));
+      ["no reply", createApiError(AxiosError.ERR_NETWORK), "ERR_NETWORK"],
+      ["an error with no text", refuse, "ECONNREFUSED"],
+      ["a failure", createApiReply(503, {}), "503"],
+      ["something else", createApiReply(200, "<!doctype html>"), "is no list"],
+    ])(
+      "rejects with the address and the reason (%s)",
+      async (_, network, reason) => {
+        answerWith(network, listOf(FIRST, SECOND, PREPARED));
 
-      await expect(readSlugs(1)).rejects.toBeDefined();
-    });
+        const reading = readSlugs(1);
+
+        await expect(reading).rejects.toThrow(
+          `${apiClient.defaults.baseURL}/v1/survey: `,
+        );
+        await expect(reading).rejects.toThrow(reason);
+      },
+    );
   });
 
   describe("given an API that fails between the two readings", () => {
+    it("rejects with the address and the reason", async () => {
+      answerWith(listOf(FIRST), createApiReply(503, {}));
+
+      await expect(readSlugs(1)).rejects.toThrow("/v1/survey: status 503");
+    });
+
     it("rejects and names the quiz that is lost", async () => {
       answerWith(listOf(FIRST, SECOND), listOf(FIRST, PREPARED));
 
@@ -101,6 +122,19 @@ describe("getRequiredQuizCatalogue()", () => {
       await expect(readSlugs(2)).resolves.toEqual(["first", "second"]);
       expect(warn).toHaveBeenCalledExactlyOnceWith(
         expect.stringMatching(/: second$/),
+      );
+    });
+  });
+
+  describe("given a quiz with no address yet", () => {
+    it("keeps it in the list and names it", async () => {
+      const unaddressed = { ...SECOND, title: "Second quiz", slugs: [] };
+
+      answerWith(listOf(FIRST, unaddressed));
+
+      await expect(readSlugs(2)).resolves.toEqual(["first", SECOND.id]);
+      expect(warn).toHaveBeenCalledExactlyOnceWith(
+        expect.stringMatching(/: Second quiz \(id-second\)$/),
       );
     });
   });

@@ -38,6 +38,17 @@ describe("listedQuizzesLoader()", () => {
       expect(quizzes.map(({ slug }) => slug)).toEqual(["new-quiz", "other"]);
     });
 
+    it("leaves out a quiz with no address but its identifier", async () => {
+      quizCatalogueLoaderMock.mockResolvedValue([
+        withSlug(QUIZ.surveyId),
+        withSlug("new-quiz"),
+      ]);
+
+      const quizzes = await listedQuizzesLoader();
+
+      expect(quizzes.map(({ slug }) => slug)).toEqual(["new-quiz"]);
+    });
+
     it("stops with the list", async () => {
       quizCatalogueLoaderMock.mockRejectedValue(new Error("no API"));
 
