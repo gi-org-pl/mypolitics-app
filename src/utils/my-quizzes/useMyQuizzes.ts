@@ -23,13 +23,16 @@ const LOADING: AccountPart = { state: "loading", quizzes: [] };
 // The author's quiz list: the drafts of this browser, read again
 // whenever the store says a draft changed (here or in another tab), and -
 // for a signed-in person - the quizzes of their account. The drafts never
-// wait for the account, and an account that fails leaves them on screen.
+// wait for the account, and an account that fails leaves them on screen,
+// with the quizzes it gave before.
 export const useMyQuizzes = (
   store: Pick<QuizDraftStore, "list" | "subscribe">,
   session: AuthSession,
   loadOwned: () => Promise<OwnedQuiz[] | null>,
 ): MyQuizzesState => {
   const [drafts, setDrafts] = useState<DraftSummary[] | undefined>(undefined);
+  // Every copy listed as a draft so far, also of a draft deleted since.
+  const knownCopyIdsRef = useRef(new Set<string>());
   const [account, setAccount] = useState<AccountPart>(LOADING);
   const [attempt, setAttempt] = useState(0);
   // The latest loader, read when the account is asked: a loader written
@@ -40,11 +43,16 @@ export const useMyQuizzes = (
 
   useEffect(() => {
     let isCurrent = true;
+    const show = (summaries: DraftSummary[]) => {
+      if (!isCurrent) return;
+
+      for (const { publication } of summaries)
+        if (publication) knownCopyIdsRef.current.add(publication.surveyId);
+      setDrafts(summaries);
+    };
     const read = () =>
-      store.list().then(
-        (summaries) => {
-          if (isCurrent) setDrafts(summaries);
-        },
+      store.list(show).then(
+        show,
         // A store the browser refuses (private mode, a blocked database)
         // holds nothing this page could show.
         () => {
@@ -61,7 +69,9 @@ export const useMyQuizzes = (
       isCurrent = false;
       unsubscribe();
     };
-  }, [store]);
+    // `attempt` reads the drafts with the account: one may have got its copy
+    // there since, which the store does not tell.
+  }, [store, attempt]);
 
   const isSignedIn = session.status === "signed-in";
   const isKnown = session.status !== "unknown";
@@ -75,7 +85,7 @@ export const useMyQuizzes = (
     }
 
     let isCurrent = true;
-    setAccount(LOADING);
+    setAccount(({ quizzes }) => ({ state: "loading", quizzes }));
     loadOwnedRef.current().then(
       (owned) => {
         if (!isCurrent) return;
@@ -89,26 +99,41 @@ export const useMyQuizzes = (
         );
       },
       () => {
-        if (isCurrent) setAccount({ state: "failed", quizzes: [] });
+        if (isCurrent)
+          setAccount(({ quizzes }) => ({ state: "failed", quizzes }));
       },
     );
 
     return () => {
       isCurrent = false;
     };
-    // `attempt` asks again after a failure.
+    // `attempt` asks again, after a failure or a change.
   }, [isKnown, isSignedIn, attempt]);
 
-  const retry = useCallback(() => setAttempt((count) => count + 1), []);
-  // The account's copy of a draft listed here is listed once, as its draft.
+  // Until the account answers, the quizzes it gave before stay, without the
+  // deleted one.
+  const retry = useCallback((deletedId?: string) => {
+    setAccount(({ state, quizzes }) => ({
+      state,
+      quizzes: quizzes.filter(({ id }) => id !== deletedId),
+    }));
+    setAttempt((count) => count + 1);
+  }, []);
+  // The account's copy of a draft listed here is listed once, as its draft,
+  // so the account's quizzes wait until the drafts are known.
+  // In quizzes the account gave before, the copy of a draft deleted since is
+  // left out too: it is deleted with its draft.
   const quizzes = useMemo(() => {
+    if (!drafts) return [];
+
     const copies = new Map(account.quizzes.map((quiz) => [quiz.id, quiz]));
-    const copyIds = new Set(
-      (drafts ?? []).map(({ publication }) => publication?.surveyId),
-    );
+    const copyIds =
+      account.state === "ready"
+        ? new Set(drafts.map(({ publication }) => publication?.surveyId))
+        : knownCopyIdsRef.current;
 
     return [
-      ...(drafts ?? []).map((summary) =>
+      ...drafts.map((summary) =>
         toMyQuizFromDraft(
           summary,
           copies.get(summary.publication?.surveyId ?? ""),
@@ -116,7 +141,7 @@ export const useMyQuizzes = (
       ),
       ...account.quizzes.filter(({ id }) => !copyIds.has(id)),
     ];
-  }, [drafts, account.quizzes]);
+  }, [drafts, account]);
 
   return {
     isLoading: drafts === undefined,

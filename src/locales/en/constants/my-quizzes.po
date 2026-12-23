@@ -22,6 +22,9 @@ msgstr "Removed"
 msgid "Ten plik zapisała nowsza wersja edytora. Odśwież stronę i spróbuj jeszcze raz."
 msgstr "This file was saved by a newer version of the editor. Refresh the page and try again."
 
+msgid "Nie możesz wycofać tego quizu ze sprawdzania."
+msgstr "You cannot withdraw this quiz from review."
+
 msgid "Tego quizu nie da się już usunąć - ma odpowiedzi albo zmienił się w międzyczasie."
 msgstr "This quiz can no longer be deleted - it has answers or changed meanwhile."
 
@@ -67,6 +70,9 @@ msgstr "Could not start a new version of the quiz."
 msgid "Wszystkie"
 msgstr "All"
 
+msgid "Nie wysłano: quiz ma braki."
+msgstr "Not sent: the quiz is incomplete."
+
 msgid "Nazwa"
 msgstr "Name"
 
@@ -78,6 +84,12 @@ msgstr "The quiz could not be saved to a file."
 
 msgid "Usunięte"
 msgstr "Removed"
+
+msgid "Sesja wygasła. Zaloguj się ponownie."
+msgstr "The session expired. Sign in again."
+
+msgid "Nie możesz wysłać tego quizu do sprawdzenia."
+msgstr "You cannot send this quiz for review."
 
 msgid "Nie udało się skopiować quizu na to urządzenie."
 msgstr "The quiz could not be copied to this device."

@@ -28,10 +28,14 @@ const subscribe = (onChange: () => void) => {
 // which the prerender cannot see, so the answer is "no" on the server and
 // while the browser hydrates the prerendered HTML, and the real one follows in
 // the next render: the start of a quiz first looks as the prerender drew it,
-// and the continue state comes after.
-export const useHasStartedSurvey = (slug: string | undefined): boolean =>
+// and the continue state comes after. The project is given for a quiz whose
+// slug does not name it (`hasStartedSurvey`).
+export const useHasStartedSurvey = (
+  slug: string | undefined,
+  projectId?: string,
+): boolean =>
   useSyncExternalStore(
     subscribe,
-    () => hasStartedSurvey(slug, getSafeLocalStorage()),
+    () => hasStartedSurvey(slug, getSafeLocalStorage(), projectId),
     () => false,
   );

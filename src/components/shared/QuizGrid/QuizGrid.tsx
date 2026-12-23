@@ -14,6 +14,9 @@ import type { QuizGridProps } from "./QuizGrid.types";
 // The prerendered HTML cannot know the width of the window, so until the
 // page has hydrated each item holds both a row and a tile, and CSS shows the
 // one that fits: the list does not jump on a phone when the script arrives.
+// Hydration only takes the other one away and leaves the one that fits in its
+// place: a link that is pressed at that moment has to be there when the press
+// ends, or the browser makes no click of it.
 export const QuizGrid = ({
   quizzes,
   headingLevel,
@@ -21,28 +24,28 @@ export const QuizGrid = ({
 }: QuizGridProps) => {
   const isPhone = useMediaQuery(PHONE_MEDIA_QUERY);
   const isHydrated = useIsHydrated();
+  const layout = isPhone ? "row" : "tile";
+  const cards = isHydrated
+    ? PREHYDRATION_LAYOUTS.filter((card) => card.layout === layout)
+    : PREHYDRATION_LAYOUTS;
 
   return (
     <ul className="grid w-full grid-cols-1 gap-2 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
       {quizzes.map((quiz) => (
         <li key={quiz.slug} className="min-w-0">
-          {isHydrated ? (
-            <QuizCard
-              quiz={quiz}
-              layout={isPhone ? "row" : "tile"}
-              headingLevel={headingLevel}
-            />
-          ) : (
-            PREHYDRATION_LAYOUTS.map(({ layout, className }) => (
-              <div key={layout} data-prehydration className={className}>
-                <QuizCard
-                  quiz={quiz}
-                  layout={layout}
-                  headingLevel={headingLevel}
-                />
-              </div>
-            ))
-          )}
+          {cards.map((card) => (
+            <div
+              key={card.layout}
+              data-prehydration={isHydrated ? undefined : true}
+              className={isHydrated ? "size-full" : card.className}
+            >
+              <QuizCard
+                quiz={quiz}
+                layout={card.layout}
+                headingLevel={headingLevel}
+              />
+            </div>
+          ))}
         </li>
       ))}
       {children && <li className="min-w-0">{children}</li>}

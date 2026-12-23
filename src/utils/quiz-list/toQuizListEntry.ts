@@ -35,6 +35,7 @@ export const toQuizListEntry = (item: QuizListItem): QuizListEntry => {
     surveyId: item.id,
     hasDetails: item.createdAt !== undefined,
     slug,
+    ...(item.project === undefined ? {} : { projectId: item.project.id }),
     name: item.title,
     ...(item.description === undefined
       ? {}

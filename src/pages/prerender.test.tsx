@@ -134,7 +134,7 @@ describe("prerendered pages", () => {
 
   describe("given the pages of the educational section", () => {
     it("renders the heading of each into the HTML", () => {
-      expect(renderPage("/edu")).toContain("Quizy Edukacyjne");
+      expect(renderPage("/edu")).toContain("Quizy edukacyjne");
       expect(renderPage("/edu/guide")).toContain(
         "Poradnik myPolitics dla nauczyciela WOS i organizacji",
       );

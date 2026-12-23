@@ -1,4 +1,5 @@
 import { copyDraftAssets } from "@/services/draft-store/utils/copyDraftAssets";
+import { createDraftWithAssets } from "@/services/draft-store/utils/createDraftWithAssets";
 import { importDraftFile } from "@/services/draft-store/utils/importDraftFile";
 import type { QuizDraftStore } from "@/types/draft-store";
 import type { QuizDraft } from "@/types/quiz-draft";
@@ -20,7 +21,7 @@ export const createStartDraft = async (
   input: StartDraftInput,
   store: Pick<
     QuizDraftStore,
-    "create" | "save" | "load" | "putAsset" | "getAsset"
+    "create" | "save" | "load" | "remove" | "putAsset" | "getAsset"
   >,
   createId: () => string = createDraftId,
 ): Promise<{ ok: true; id: string } | { ok: false }> => {
@@ -36,10 +37,10 @@ export const createStartDraft = async (
   }
 
   const id = createId();
-  const draft =
+  const created = await createDraftWithAssets(store, id, async () =>
     input.mode === "blank"
       ? createBlankDraft(id, input.title)
-      : await copyDraftAssets(
+      : copyDraftAssets(
           copyDraftParts(input.source, {
             id,
             title: input.title,
@@ -47,8 +48,8 @@ export const createStartDraft = async (
             questionIds: input.choice.questionIds,
           }),
           store,
-        );
-  const created = await store.create(draft);
+        ),
+  );
 
   return created.ok ? { ok: true, id } : { ok: false };
 };

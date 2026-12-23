@@ -129,5 +129,41 @@ describe("createStartDraft()", () => {
         await createStartDraft({ mode: "blank", title: "x" }, store),
       ).toEqual({ ok: false });
     });
+
+    it("keeps no copy of the images", async () => {
+      const store = createMemoryDraftStore();
+      const ref = await store.putAsset(DRAFT_ID, new Blob(["png"]));
+      const putAsset = vi.spyOn(store, "putAsset");
+      vi.spyOn(store, "create").mockResolvedValue({
+        ok: false,
+        error: "storage",
+      });
+
+      const result = await createStartDraft(
+        {
+          mode: "copy",
+          title: "Kopia",
+          source: {
+            ...createTestDraft(),
+            assets: [
+              {
+                id: ref.id,
+                mime: "image/png",
+                width: 1,
+                height: 1,
+                uri: ref.uri,
+              },
+            ],
+          },
+          choice: { parts: new Set(["description"]), questionIds: [] },
+        },
+        store,
+      );
+      const { id } = await putAsset.mock.results[0].value;
+
+      expect(result).toEqual({ ok: false });
+      expect(await store.getAsset(id)).toBeUndefined();
+      expect(await store.getAsset(ref.id)).toBeDefined();
+    });
   });
 });

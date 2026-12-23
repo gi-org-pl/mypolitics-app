@@ -2,7 +2,11 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { AuthSession } from "@/types/auth";
-import type { DraftChangeListener, DraftSummary } from "@/types/draft-store";
+import type {
+  DraftChangeListener,
+  DraftSummary,
+  QuizDraftStore,
+} from "@/types/draft-store";
 import type { OwnedQuiz } from "@/types/my-quizzes";
 
 import { DRAFT_SUMMARY, OWNED_QUIZ } from "./myQuizzes.fixtures";
@@ -19,7 +23,7 @@ const createStore = (summaries: DraftSummary[] = [DRAFT_SUMMARY]) => {
   let current = summaries;
 
   return {
-    list: vi.fn(async () => current),
+    list: vi.fn<QuizDraftStore["list"]>(async () => current),
     subscribe: vi.fn((listener: DraftChangeListener) => {
       listeners.add(listener);
       return () => listeners.delete(listener);
@@ -186,6 +190,24 @@ describe("useMyQuizzes()", () => {
     });
   });
 
+  describe("given a copy whose status changed on the API", () => {
+    const APPROVED: DraftSummary = { ...DRAFT_SUMMARY, status: "approved" };
+
+    it("shows the drafts at once and their new status when it comes", async () => {
+      const store = createStore();
+      const { result } = render(store, SIGNED_OUT);
+
+      await waitFor(() => expect(result.current.isLoading).toBe(false));
+      const [before] = result.current.quizzes;
+
+      act(() => store.list.mock.calls[0][0]?.([APPROVED]));
+
+      expect(before.status).toBe("draft");
+      expect(result.current.quizzes).toMatchObject([{ id: "d1" }]);
+      expect(result.current.quizzes[0].status).not.toBe("draft");
+    });
+  });
+
   describe("given a store the browser refuses", () => {
     it("shows no drafts instead of loading for ever", async () => {
       const store = createStore();
@@ -241,6 +263,25 @@ describe("useMyQuizzes()", () => {
       );
 
       await waitFor(() => expect(result.current.account).toBe("ready"));
+
+      expect(result.current.quizzes.map(({ id }) => id)).toEqual(["d1"]);
+    });
+
+    it("does not list the copy as a quiz of its own when the account answers first", async () => {
+      let answer: (summaries: DraftSummary[]) => void = () => undefined;
+      const store = createStore();
+      store.list.mockReturnValueOnce(
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+      );
+      const { result } = render(store, SIGNED_IN);
+
+      await waitFor(() => expect(result.current.account).toBe("ready"));
+      expect(result.current.isLoading).toBe(true);
+      expect(result.current.quizzes).toEqual([]);
+
+      await act(async () => answer([copyOf(OWNED_QUIZ.id)]));
 
       expect(result.current.quizzes.map(({ id }) => id)).toEqual(["d1"]);
     });
@@ -307,6 +348,92 @@ describe("useMyQuizzes()", () => {
       await act(async () => store.change([]));
 
       expect(result.current.quizzes.map(({ id }) => id)).toEqual(["a1"]);
+    });
+  });
+
+  describe("when the account is read again", () => {
+    const SECOND = { ...OWNED_QUIZ, id: "a2" };
+    const idsOf = (quizzes: { id: string }[]) => quizzes.map(({ id }) => id);
+
+    it("lists a draft saved to the account meanwhile once", async () => {
+      const loadOwned = vi
+        .fn<() => Promise<OwnedQuiz[]>>()
+        .mockResolvedValueOnce([])
+        .mockResolvedValueOnce([OWNED_QUIZ]);
+      const store = createStore();
+      const { result } = render(store, SIGNED_IN, loadOwned);
+
+      await waitFor(() => expect(result.current.account).toBe("ready"));
+      // The store tells nothing when a draft gets its copy on the account.
+      store.list.mockResolvedValue([
+        {
+          ...DRAFT_SUMMARY,
+          publication: {
+            surveyId: OWNED_QUIZ.id,
+            isPublic: false,
+            status: "draft",
+          },
+        },
+      ]);
+      act(() => result.current.retry());
+      await waitFor(() => expect(result.current.account).toBe("ready"));
+
+      expect(idsOf(result.current.quizzes)).toEqual(["d1"]);
+    });
+
+    it("keeps the account's quizzes while it is read, without the deleted one", async () => {
+      const loadOwned = vi
+        .fn<() => Promise<OwnedQuiz[]>>()
+        .mockResolvedValueOnce([OWNED_QUIZ, SECOND])
+        .mockReturnValueOnce(new Promise(() => undefined));
+      const { result } = render(createStore(), SIGNED_IN, loadOwned);
+
+      await waitFor(() => expect(result.current.account).toBe("ready"));
+      act(() => result.current.retry("a2"));
+
+      expect(result.current.account).toBe("loading");
+      expect(idsOf(result.current.quizzes)).toEqual(["d1", "a1"]);
+    });
+
+    it("keeps them when it fails", async () => {
+      const loadOwned = vi
+        .fn<() => Promise<OwnedQuiz[]>>()
+        .mockResolvedValueOnce([OWNED_QUIZ])
+        .mockRejectedValueOnce(new Error("down"));
+      const { result } = render(createStore(), SIGNED_IN, loadOwned);
+
+      await waitFor(() => expect(result.current.account).toBe("ready"));
+      act(() => result.current.retry());
+      await waitFor(() => expect(result.current.account).toBe("failed"));
+
+      expect(idsOf(result.current.quizzes)).toEqual(["d1", "a1"]);
+    });
+
+    it("does not list the copy of a draft just deleted", async () => {
+      const loadOwned = vi
+        .fn<() => Promise<OwnedQuiz[]>>()
+        .mockResolvedValueOnce([OWNED_QUIZ, SECOND])
+        .mockRejectedValueOnce(new Error("down"));
+      const store = createStore([
+        {
+          ...DRAFT_SUMMARY,
+          publication: {
+            surveyId: OWNED_QUIZ.id,
+            isPublic: false,
+            status: "draft",
+          },
+        },
+      ]);
+      const { result } = render(store, SIGNED_IN, loadOwned);
+
+      await waitFor(() => expect(result.current.account).toBe("ready"));
+      await act(async () => {
+        store.change([]);
+        result.current.retry();
+      });
+      await waitFor(() => expect(result.current.account).toBe("failed"));
+
+      expect(idsOf(result.current.quizzes)).toEqual(["a2"]);
     });
   });
 });

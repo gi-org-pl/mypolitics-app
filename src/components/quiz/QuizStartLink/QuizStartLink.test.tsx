@@ -43,6 +43,20 @@ describe("<QuizStartLink />", () => {
         screen.queryByRole("link", { name: "Rozwiąż quiz" }),
       ).not.toBeInTheDocument();
     });
+
+    it("says to continue a quiz known only by the project the API gave it", () => {
+      storeSurveyRecord("project-of-the-api", { answers: 5 });
+      renderLink({
+        start: {
+          slug: "woda",
+          projectId: "project-of-the-api",
+        },
+      });
+
+      expect(
+        screen.getByRole("link", { name: "Kontynuuj quiz" }),
+      ).toHaveAttribute("href", "/surveys/woda");
+    });
   });
 
   describe("given a quiz", () => {

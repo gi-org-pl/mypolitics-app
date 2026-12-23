@@ -48,7 +48,7 @@ describe("useQuizLanding()", () => {
           status: SurveyLoadStatus.Ready,
           survey: {
             ...migrated,
-            projectId: "0c1d2e3f-5b6a-4798-8a9b-4f1e2d3c4a5b",
+            projectId: "project-of-the-api",
             slugs: [slug],
             status: "PUBLISHED",
           },
@@ -68,7 +68,10 @@ describe("useQuizLanding()", () => {
         );
         expect(getLatestSurvey).not.toHaveBeenCalled();
         expect(result.current.address).toBe(slug);
-        expect(result.current.start).toEqual({ slug });
+        expect(result.current.start).toEqual({
+          slug,
+          projectId: "project-of-the-api",
+        });
       },
     );
   });
@@ -148,6 +151,7 @@ describe("useQuizLanding()", () => {
   describe("given a quiz of the community", () => {
     const community = createSurvey({
       id: "4f1e2d3c-5b6a-4798-8a9b-0c1d2e3f4a5b",
+      projectId: "project-of-the-api",
       isOfficial: false,
       slugs: ["woda", "stary-adres"],
       resultModules: [createResultModule("header", "header")],
@@ -172,7 +176,10 @@ describe("useQuizLanding()", () => {
       });
       expect(getLatestSurvey).not.toHaveBeenCalled();
       expect(result.current.address).toBe("woda");
-      expect(result.current.start).toEqual({ slug: "woda" });
+      expect(result.current.start).toEqual({
+        slug: "woda",
+        projectId: "project-of-the-api",
+      });
     });
 
     it("is found at its identifier while it has no slug", async () => {
@@ -186,6 +193,7 @@ describe("useQuizLanding()", () => {
       await waitFor(() => expect(result.current.address).toBe(community.id));
       expect(result.current.start).toEqual({
         slug: community.id,
+        projectId: "project-of-the-api",
       });
     });
 

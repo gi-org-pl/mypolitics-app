@@ -59,6 +59,7 @@ export interface QuizCatalogueEntry extends QuizCardEntry {
 // educational section are cards without a category.
 export interface QuizCardEntry extends QuizCatalogueData {
   slug: string;
+  projectId?: string; // the project of a quiz of the API: what its progress is kept under
   name: QuizText;
   description?: QuizText;
   logoUrl?: string; // a logo that replaces the name as the title

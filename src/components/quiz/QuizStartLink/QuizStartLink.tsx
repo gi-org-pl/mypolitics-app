@@ -25,7 +25,7 @@ export const QuizStartLink = ({
   isWatched = true,
 }: QuizStartLinkProps) => {
   const isTransitionAllowed = useIsPageTransitionAllowed();
-  const isContinue = useHasStartedSurvey(start.slug);
+  const isContinue = useHasStartedSurvey(start.slug, start.projectId);
   const isShort = appearance === "band";
   const continueLabel = isShort ? (
     <Trans>Kontynuuj</Trans>

@@ -163,7 +163,7 @@ describe("share image of the page of a quiz", () => {
         { property: "og:image:height", content: "630" },
         {
           property: "og:image:alt",
-          content: "Quiz prezydencki 2025 - quiz myPolitics",
+          content: "Quiz Prezydencki 2025 - quiz myPolitics",
         },
         {
           name: "twitter:image",

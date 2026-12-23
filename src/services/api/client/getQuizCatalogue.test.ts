@@ -2,6 +2,7 @@ import { type AxiosAdapter, AxiosError } from "axios";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
+import { QUIZ_LIST_DETAILS_TIMEOUT_MS } from "@/constants/quiz-list";
 import {
   identityQuizProject,
   presidentialQuizProject,
@@ -116,6 +117,15 @@ const answerWith = (
   );
 };
 
+// The list as it was read before a new version of the identity quiz came out.
+const readBefore = async () => {
+  answerWith([TAGGED[1]]);
+
+  const quizzes = await getQuizCatalogue("pl", loadKnown);
+
+  return quizzes.map((quiz) => ({ ...quiz, surveyId: `old-${quiz.surveyId}` }));
+};
+
 describe("getQuizCatalogue()", () => {
   beforeEach(() => {
     adapter.mockReset();
@@ -142,6 +152,7 @@ describe("getQuizCatalogue()", () => {
           surveyId: "new",
           hasDetails: true,
           slug: "new-quiz",
+          projectId: "project",
           name: "Nowy quiz",
           category: "social",
           tags: ["politics"],
@@ -244,6 +255,7 @@ describe("getQuizCatalogue()", () => {
         surveyId: IDENTITY.id,
         hasDetails: true,
         slug: getSlug(IDENTITY.projectId),
+        projectId: IDENTITY.projectId,
         name: "Tożsamościowy",
         description: "O quizie: Tożsamościowy",
         category: "social",
@@ -294,6 +306,52 @@ describe("getQuizCatalogue()", () => {
         { ...before, takers: 400 },
       ]);
       expect(getUrls()).toEqual(["/v1/survey", IDENTITY_URLS[0]]);
+    });
+
+    it.each([
+      ["the project", IDENTITY_URLS[0], createApiReply(500)],
+      ["the quiz", IDENTITY_URLS[1], createApiError(AxiosError.ECONNABORTED)],
+    ])(
+      "keeps the quiz the caller knows when the API does not answer (%s)",
+      async (_, url, reply) => {
+        const before = await readBefore();
+
+        answerWith([TAGGED[1]], { [`GET ${url}`]: reply });
+        loadKnown.mockResolvedValue(before);
+
+        const [, ...added] = await getQuizCatalogue("pl", loadKnown);
+
+        expect(added).toEqual([before[1]]);
+      },
+    );
+
+    it.each([
+      ["the project", IDENTITY_URLS[0]],
+      ["the quiz", IDENTITY_URLS[1]],
+    ])(
+      "drops the quiz the caller knows once the API says it is gone (%s)",
+      async (_, url) => {
+        const before = await readBefore();
+
+        answerWith([TAGGED[1]], { [`GET ${url}`]: createApiReply(404) });
+        loadKnown.mockResolvedValue(before);
+
+        await expect(getQuizCatalogue("pl", loadKnown)).resolves.toHaveLength(
+          1,
+        );
+      },
+    );
+
+    it("waits for each of its requests for a limited time", async () => {
+      answerWith([TAGGED[1]]);
+
+      await getQuizCatalogue("pl", loadKnown);
+
+      expect(
+        adapter.mock.calls.slice(1).map(([{ url, timeout }]) => [url, timeout]),
+      ).toEqual(
+        IDENTITY_URLS.map((url) => [url, QUIZ_LIST_DETAILS_TIMEOUT_MS]),
+      );
     });
 
     it("leaves the hero to the quiz the API has for it", async () => {

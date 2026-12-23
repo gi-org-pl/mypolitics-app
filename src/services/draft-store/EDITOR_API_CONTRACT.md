@@ -211,6 +211,11 @@ match, what publish does today, what the import does, and the fix (app = this re
 | `weight`                              | `weight` number > 0             | match              | one weight per answer (`getAnswerWeight`)                   | on the answer and on every effect                                              | -                                                                                    |
 | `effects` (orientation + weight each) | `orientationIds` + one `weight` | one weight for all | effects with different weights of one answer get one weight | each effect gets the answer's weight                                           | API: per-orientation weights would need the calculator (agree with its owners first) |
 
+The API stores no order of the answers, so it can return them in another order than they were sent in
+(gi-org-pl/mypolitics-survey-producer-api#588). A send reads the copy back before the review and writes over each
+question whose custom answers came back out of order (`restoreAnswerOrder`). A save does not. Once the API keeps the
+order, there is nothing left to write over, and the read can go.
+
 ### Axis
 
 | Editor                        | API                                                        | Types             | Publish today                                       | Import                                                                | Fix                                                   |

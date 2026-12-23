@@ -43,10 +43,10 @@ export const getQuizCatalogueItems = async (
   const isComplete =
     unlisted.length === 0 &&
     listed.every((item) => item.createdAt !== undefined);
-  const known = isComplete ? undefined : await loadKnown();
+  const known = isComplete ? [] : ((await loadKnown()) ?? []);
   const knownById = new Map(
     known
-      ?.filter(({ hasDetails }) => hasDetails)
+      .filter(({ hasDetails }) => hasDetails)
       .map((entry) => [entry.surveyId, entry]),
   );
   const hasHero = listed.some(({ tags }) => tags?.includes("hero"));
@@ -56,7 +56,7 @@ export const getQuizCatalogueItems = async (
         projectId,
         tags.filter((tag) => !(hasHero && tag === "hero")),
         language,
-        knownById,
+        known,
       ),
     ),
   );

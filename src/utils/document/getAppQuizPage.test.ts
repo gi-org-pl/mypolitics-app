@@ -9,7 +9,7 @@ describe("getAppQuizPage()", () => {
       (slug) => {
         expect(getAppQuizPage(slug)).toEqual({
           slug: "prezydencki2025",
-          name: "Quiz prezydencki 2025",
+          name: "Quiz Prezydencki 2025",
           description: expect.stringMatching(/^Sprawdź, który kandydat /),
         });
       },

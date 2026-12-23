@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import {
@@ -306,6 +306,26 @@ describe("importDraftFile()", () => {
           create: async () => ({ ok: false, error: "storage" }),
         }),
       ).toEqual({ ok: false, error: "storage" });
+    });
+
+    it("keeps no image of the file", async () => {
+      const source = createMemoryDraftStore();
+      const { content } = await exportDraft(
+        await createDraftWithBanner(source),
+        source,
+      );
+      const store = createMemoryDraftStore();
+      const putAsset = vi.spyOn(store, "putAsset");
+      vi.spyOn(store, "create").mockResolvedValue({
+        ok: false,
+        error: "storage",
+      });
+
+      await importDraftFile(content, store);
+
+      const { id } = await putAsset.mock.results[0].value;
+
+      expect(await store.getAsset(id)).toBeUndefined();
     });
   });
 });

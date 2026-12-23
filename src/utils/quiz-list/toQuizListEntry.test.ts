@@ -35,6 +35,7 @@ describe("toQuizListEntry()", () => {
         surveyId: "survey",
         hasDetails: true,
         slug: "new-quiz",
+        projectId: "project",
         name: "Nowy quiz",
         description: "O czym jest",
         category: "social",

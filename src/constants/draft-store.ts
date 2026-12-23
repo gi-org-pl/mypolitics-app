@@ -50,6 +50,10 @@ export const API_ANSWER_TYPES: Record<string, ApiPossibleAnswerType> = {
 // app reads this one as no text (`packedTextSchema`).
 export const EMPTY_API_TEXT = "{}";
 
+// How many times a send reads its copy back and writes again the questions
+// whose answers the API returned in another order.
+export const MAX_ANSWER_ORDER_ROUNDS = 5;
+
 // The survey endpoints the editor writes a draft's copy with, relative to the
 // API's base address. The status and the account's list are the owner's
 // quizzes' endpoints (`OWNER_QUIZ_ENDPOINTS`).
