@@ -5,13 +5,16 @@ import { EditorSortableList } from "@/components/editor/EditorSortableList/Edito
 import { GhostAxis } from "@/components/editor/GhostAxis/GhostAxis";
 import { GlossaryTerm } from "@/components/shared/GlossaryTerm/GlossaryTerm";
 import { EDITOR_ENTITY_ATTRIBUTE } from "@/constants/editor";
+import { useRemovalFocus } from "@/utils/dom/useRemovalFocus";
 import { useEditorAxes } from "@/utils/editor/axes/useEditorAxes";
+import { findEditorPlace } from "@/utils/editor/findEditorPlace";
 import { AXES_LIST_ID } from "../EditorBasicsTab.constants";
 import type { BasicsAxesProps } from "./BasicsAxes.types";
 
 // Osie: the axes of the quiz in their order, each drawn as a real axis and
 // moved by its grip, then the outline axis that starts the next one. "Do
-// uzupełnienia" points here when the quiz has too many axes.
+// uzupełnienia" points here when the quiz has too many axes. A deleted axis
+// leaves the focus to the axis beside it, the last one to the section.
 export const BasicsAxes = ({
   groups,
   orientations,
@@ -19,6 +22,10 @@ export const BasicsAxes = ({
 }: BasicsAxesProps) => {
   const { t } = useLingui();
   const axes = useEditorAxes(orientations);
+  const ids = axes.axes.map(({ id }) => id);
+  const removal = useRemovalFocus(ids, (id = "limit.axes") =>
+    findEditorPlace(id),
+  );
 
   return (
     <section
@@ -37,7 +44,7 @@ export const BasicsAxes = ({
       <div className="flex flex-col gap-3">
         <EditorSortableList
           listId={AXES_LIST_ID}
-          ids={axes.axes.map(({ id }) => id)}
+          ids={ids}
           getLabel={(id) =>
             axes.axes.find((axis) => axis.id === id)?.name || t`Nowa oś`
           }
@@ -55,8 +62,13 @@ export const BasicsAxes = ({
                 onRename={(name) => axes.rename(id, name)}
                 onCategoryChange={(value) => axes.changeCategory(id, value)}
                 onKindChange={(kind, keep) => axes.changeKind(id, kind, keep)}
-                onSideChange={(side, ids) => axes.changeSide(id, side, ids)}
-                onDelete={() => axes.remove(id)}
+                onSideChange={(side, sideIds) =>
+                  axes.changeSide(id, side, sideIds)
+                }
+                onDelete={() => {
+                  removal.expect(id);
+                  axes.remove(id);
+                }}
               />
             ) : null;
           }}

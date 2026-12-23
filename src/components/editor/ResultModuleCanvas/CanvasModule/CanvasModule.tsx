@@ -28,6 +28,8 @@ export const CanvasModule = ({
     <div
       ref={controls.setNodeRef}
       style={controls.style}
+      role="group"
+      aria-label={name}
       {...{ [EDITOR_ENTITY_ATTRIBUTE]: module.id }}
       className={`min-w-0 ${controls.isDragging ? "opacity-40" : ""}`}
     >

@@ -1,4 +1,5 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { act, fireEvent, screen } from "@testing-library/react";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -206,6 +207,46 @@ describe("<OrientationSlot />", () => {
       expect(
         screen.getByRole("button", { name: "Dodaj orientację" }).className,
       ).toContain("border-gi-primary");
+    });
+  });
+
+  describe("when a pill is taken off", () => {
+    const Slot = () => {
+      const [orientations, setOrientations] = useState([
+        investments,
+        committee,
+      ]);
+
+      return (
+        <OrientationSlot
+          orientations={orientations}
+          onAdd={vi.fn()}
+          onRemove={(id) =>
+            setOrientations(orientations.filter((each) => each.id !== id))
+          }
+        />
+      );
+    };
+
+    const takeOff = (name: string) => {
+      const button = screen.getByRole("button", { name: `Usuń: ${name}` });
+
+      act(() => button.focus());
+      fireEvent.click(button);
+    };
+
+    it("moves the focus to the pill beside it, and to the plus after the last one", () => {
+      renderWithI18n(<Slot />);
+
+      takeOff(investments.name);
+      expect(
+        screen.getByRole("button", { name: `Usuń: ${committee.name}` }),
+      ).toHaveFocus();
+
+      takeOff(committee.name);
+      expect(
+        screen.getByRole("button", { name: /Dodaj orientację/ }),
+      ).toHaveFocus();
     });
   });
 });

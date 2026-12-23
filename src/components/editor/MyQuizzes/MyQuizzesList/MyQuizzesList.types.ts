@@ -1,3 +1,5 @@
+import type { RefObject } from "react";
+
 import type {
   MyQuiz,
   MyQuizBusy,
@@ -9,6 +11,7 @@ import type {
 } from "@/types/my-quizzes";
 
 export interface MyQuizzesListProps {
+  listRef?: RefObject<HTMLUListElement | null>;
   quizzes: MyQuiz[]; // filtered and in order
   isLoading: boolean; // the drafts of this browser are not read yet
   isEmpty: boolean; // the author has no quiz at all
