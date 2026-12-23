@@ -2,7 +2,11 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { AuthSession } from "@/types/auth";
-import type { DraftChangeListener, DraftSummary } from "@/types/draft-store";
+import type {
+  DraftChangeListener,
+  DraftSummary,
+  QuizDraftStore,
+} from "@/types/draft-store";
 import type { OwnedQuiz } from "@/types/my-quizzes";
 
 import { DRAFT_SUMMARY, OWNED_QUIZ } from "./myQuizzes.fixtures";
@@ -19,7 +23,7 @@ const createStore = (summaries: DraftSummary[] = [DRAFT_SUMMARY]) => {
   let current = summaries;
 
   return {
-    list: vi.fn(async () => current),
+    list: vi.fn<QuizDraftStore["list"]>(async () => current),
     subscribe: vi.fn((listener: DraftChangeListener) => {
       listeners.add(listener);
       return () => listeners.delete(listener);
@@ -186,6 +190,24 @@ describe("useMyQuizzes()", () => {
     });
   });
 
+  describe("given a copy whose status changed on the API", () => {
+    const APPROVED: DraftSummary = { ...DRAFT_SUMMARY, status: "approved" };
+
+    it("shows the drafts at once and their new status when it comes", async () => {
+      const store = createStore();
+      const { result } = render(store, SIGNED_OUT);
+
+      await waitFor(() => expect(result.current.isLoading).toBe(false));
+      const [before] = result.current.quizzes;
+
+      act(() => store.list.mock.calls[0][0]?.([APPROVED]));
+
+      expect(before.status).toBe("draft");
+      expect(result.current.quizzes).toMatchObject([{ id: "d1" }]);
+      expect(result.current.quizzes[0].status).not.toBe("draft");
+    });
+  });
+
   describe("given a store the browser refuses", () => {
     it("shows no drafts instead of loading for ever", async () => {
       const store = createStore();
@@ -241,6 +263,25 @@ describe("useMyQuizzes()", () => {
       );
 
       await waitFor(() => expect(result.current.account).toBe("ready"));
+
+      expect(result.current.quizzes.map(({ id }) => id)).toEqual(["d1"]);
+    });
+
+    it("does not list the copy as a quiz of its own when the account answers first", async () => {
+      let answer: (summaries: DraftSummary[]) => void = () => undefined;
+      const store = createStore();
+      store.list.mockReturnValueOnce(
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+      );
+      const { result } = render(store, SIGNED_IN);
+
+      await waitFor(() => expect(result.current.account).toBe("ready"));
+      expect(result.current.isLoading).toBe(true);
+      expect(result.current.quizzes).toEqual([]);
+
+      await act(async () => answer([copyOf(OWNED_QUIZ.id)]));
 
       expect(result.current.quizzes.map(({ id }) => id)).toEqual(["d1"]);
     });
