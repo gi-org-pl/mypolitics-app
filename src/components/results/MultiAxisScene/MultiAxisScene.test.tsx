@@ -78,10 +78,10 @@ describe("<MultiAxisScene />", () => {
     });
   });
 
-  describe("given axes without a result", () => {
-    it("starts them in the middle", () => {
-      const [{ axes }] = SCENE_MULTI_AXIS.groups;
-      const [axis] = axes;
+  describe("given an axis without a result", () => {
+    it("leaves it out", () => {
+      const [group, ...groups] = SCENE_MULTI_AXIS.groups;
+      const [axis] = group.axes;
 
       renderScene(
         <MultiAxisScene
@@ -89,20 +89,16 @@ describe("<MultiAxisScene />", () => {
             ...SCENE_MULTI_AXIS,
             groups: [
               {
-                axes: [
-                  {
-                    ...axis,
-                    start: { ...axis.start, value: undefined },
-                    end: { ...axis.end, value: undefined },
-                  },
-                ],
+                ...group,
+                axes: [{ ...axis, end: { ...axis.end, value: undefined } }],
               },
+              ...groups,
             ],
           }}
         />,
       );
 
-      expect(getBars()).toEqual(["Autobus: 50%, Samochód: 50%"]);
+      expect(getBars()).toEqual(OWN_BARS.slice(1));
     });
   });
 });

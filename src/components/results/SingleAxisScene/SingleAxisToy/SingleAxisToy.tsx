@@ -45,7 +45,7 @@ export const SingleAxisToy = ({
       </div>
       <div className="mt-auto flex flex-col gap-2 pt-2">
         <AxisRider ref={riderRef} orientation={orientation} value={value} />
-        <UniversalAxis start={entry} marker={marker} />
+        <UniversalAxis start={entry} marker={marker} hasDetails={false} />
       </div>
     </div>
   );

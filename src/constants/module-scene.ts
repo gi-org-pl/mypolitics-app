@@ -1,6 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
+import type { PoleValues } from "@/types/module-scene";
 import type { SurveyAnswerKind } from "@/types/survey";
 
 // How many earlier questions the person's own percent stands for in a scene:
@@ -23,5 +24,11 @@ export const SAMPLE_ANSWERS: readonly {
 // The most points one sample answer gives.
 export const SAMPLE_ANSWER_MAX_POINTS = 2;
 
-// A value drawn by a scene that was opened without a result.
-export const SAMPLE_VALUE = 50;
+// Where the marker of an axis stands in the first frame of a scene, before it
+// moves to the person's own percents.
+export const UNTOUCHED_VALUES: PoleValues = { start: 50, end: 50 };
+
+// The fewest and the most results a race shows: a single one has nobody to
+// overtake, and more than four rows do not fit the stage of a phone.
+export const MIN_RACERS = 2;
+export const MAX_RACERS = 4;

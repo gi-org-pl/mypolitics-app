@@ -1,6 +1,7 @@
 import { type PointerEvent, type RefObject, useRef } from "react";
 
 import type { CompassPlanePoint } from "@/types/results";
+import { skipPressClick } from "@/utils/event/skipPressClick";
 
 import { stepPoint } from "../../utils/stepPoint";
 import type { PointHandleProps } from "../PointHandle.types";
@@ -12,7 +13,10 @@ interface Drag {
 }
 
 // Moving the handle with a mouse, a pen or a finger. The pointer is captured,
-// so the drag goes on outside of the map and ends wherever it is let go.
+// so the drag goes on outside of the map and ends wherever it is let go. Only
+// the pointer that picked the handle up moves it and lets it go. The click
+// that may follow a drag is dropped: over the backdrop it would close the
+// dialog.
 export const usePointDrag = (
   mapRef: RefObject<HTMLElement | null>,
   { point, onMove, onHoldChange }: PointHandleProps,
@@ -22,8 +26,11 @@ export const usePointDrag = (
   const readPoint = (event: PointerEvent) =>
     mapRef.current && getPointAt(event, mapRef.current.getBoundingClientRect());
 
-  const release = () => {
-    if (!dragRef.current) return;
+  const isDragging = ({ pointerId }: PointerEvent) =>
+    dragRef.current?.pointerId === pointerId;
+
+  const release = (event: PointerEvent) => {
+    if (!isDragging(event)) return;
 
     dragRef.current = null;
     onHoldChange(false);
@@ -33,7 +40,7 @@ export const usePointDrag = (
     onPointerDown: (event: PointerEvent<HTMLElement>) => {
       const place = readPoint(event);
 
-      if (!place || event.button !== 0) return;
+      if (!place || dragRef.current || event.button !== 0) return;
 
       event.currentTarget.setPointerCapture(event.pointerId);
       dragRef.current = {
@@ -46,11 +53,15 @@ export const usePointDrag = (
       const place = readPoint(event);
       const drag = dragRef.current;
 
-      if (!place || drag?.pointerId !== event.pointerId) return;
+      if (!place || !drag || !isDragging(event)) return;
 
       onMove(stepPoint(place, drag.offset));
     },
-    onPointerUp: release,
+    onPointerUp: (event: PointerEvent<HTMLElement>) => {
+      if (isDragging(event)) skipPressClick();
+
+      release(event);
+    },
     onPointerCancel: release,
     onLostPointerCapture: release,
   };

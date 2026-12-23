@@ -15,10 +15,6 @@ describe("getAward", () => {
       expect(getAward(4, 0, 3)).toEqual({ places: [0, 3], points: 2 });
       expect(getAward(4, 0, 2)).toEqual({ places: [0, 3], points: 1 });
     });
-
-    it("gives none where there is nobody else", () => {
-      expect(getAward(1, 5, 3).places).toEqual([]);
-    });
   });
 
   describe("given more answers than statements", () => {

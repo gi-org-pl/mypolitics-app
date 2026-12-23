@@ -25,7 +25,7 @@ export const RaceToy = ({ ranking, category, listRef }: RaceToyProps) => (
       className="relative flex min-w-0 flex-col gap-2 md:gap-3"
       style={getPaceStyle(OVERTAKE_MS)}
     >
-      <HorizontalBarChartRows ranking={ranking} />
+      <HorizontalBarChartRows ranking={ranking} hasDetails={false} />
     </ol>
   </div>
 );

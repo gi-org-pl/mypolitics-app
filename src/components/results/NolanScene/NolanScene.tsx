@@ -27,8 +27,7 @@ interface NolanSceneProps {
 
 // The compass to play with: the person's own point can be moved over the
 // map, and the quadrant, its name and the two axes follow by the rule of the
-// result. A dotted line leads back to where the result was. A compass
-// without a result starts in the middle.
+// result. A dotted line leads back to where the result was.
 export const NolanScene = ({ module }: NolanSceneProps) => {
   const { i18n } = useLingui();
   const chart = toNolanChartProps(module);
@@ -39,8 +38,11 @@ export const NolanScene = ({ module }: NolanSceneProps) => {
   const { point, isMoved, isAtOwn, move, setIsHeld, paceStyle } = useScenePoint(
     own ?? undefined,
   );
-  const horizontal = moveAxis(chart.horizontal, point.x);
-  const vertical = moveAxis(chart.vertical, point.y);
+  // An axis along which the point was not moved keeps the percents of the card.
+  const horizontal =
+    point.x === own?.x ? chart.horizontal : moveAxis(chart.horizontal, point.x);
+  const vertical =
+    point.y === own?.y ? chart.vertical : moveAxis(chart.vertical, point.y);
   const position = getNolanPosition(
     getAxisValues(horizontal),
     getAxisValues(vertical),
@@ -55,7 +57,7 @@ export const NolanScene = ({ module }: NolanSceneProps) => {
     position,
   });
 
-  if (!position) return null;
+  if (!own || !position) return null;
 
   const color = getQuadrantColor(chart.quadrants, position);
 
@@ -73,11 +75,11 @@ export const NolanScene = ({ module }: NolanSceneProps) => {
               verticalName={verticalName}
               quadrants={chart.quadrants}
               position={position}
-              trail={isMoved && own ? [own, point] : undefined}
+              trail={isMoved ? [own, point] : undefined}
               region={isAtOwn ? chart.region : undefined}
               otherPosition={null}
             >
-              {isMoved && own && <OwnPlace place={getMapPoint(own)} />}
+              {isMoved && <OwnPlace place={getMapPoint(own)} />}
               <PointHandle
                 point={point}
                 description={description}

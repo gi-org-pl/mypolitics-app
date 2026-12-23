@@ -29,6 +29,29 @@ describe("usePlayedAxes", () => {
     });
   });
 
+  describe("given axes without a percent on both sides", () => {
+    it("takes the next one of the group, or leaves the group out", () => {
+      const [first, second, third] = SCENE_MULTI_AXIS.groups;
+      const [axis] = first.axes;
+      const bare = {
+        ...axis,
+        id: "bare",
+        end: { ...axis.end, value: undefined },
+      };
+
+      expect(
+        getAxes([
+          { ...first, axes: [bare, axis] },
+          { ...second, axes: [bare] },
+          third,
+        ]).map(({ id }) => id),
+      ).toEqual(["transport", "buildings"]);
+      expect(getAxes([{ axes: [bare, axis] }]).map(({ id }) => id)).toEqual([
+        "transport",
+      ]);
+    });
+  });
+
   describe("given one group", () => {
     it("takes its axes, called by their sides", () => {
       expect(

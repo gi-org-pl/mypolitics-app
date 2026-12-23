@@ -31,6 +31,7 @@ export const PlayedAxisRow = ({
         end={end}
         marker={marker}
         showLabels
+        hasDetails={false}
       />
       <span
         data-end="start"

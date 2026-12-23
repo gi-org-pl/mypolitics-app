@@ -94,12 +94,12 @@ describe("<DoubleAxisScene />", () => {
     });
   });
 
-  describe("given an axis without a result and without names", () => {
-    it("starts in the middle and calls the sides by their places", () => {
+  describe("given an axis without names", () => {
+    it("calls the sides by their places", () => {
       const { axis } = SCENE_AXIS;
       const strip = (side: typeof axis.start) => ({
+        ...side,
         orientation: { ...side.orientation, name: "" },
-        value: undefined,
       });
 
       renderScene(
@@ -111,7 +111,6 @@ describe("<DoubleAxisScene />", () => {
         />,
       );
 
-      expect(getSize("start")).toBe(getSize("end"));
       expect(
         screen.getByText("„Lewa strona” to coś dla mnie."),
       ).toBeInTheDocument();

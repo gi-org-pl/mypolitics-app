@@ -43,7 +43,5 @@ export const useRaceLine = ({
   const { places } = getAward(own.length, earlier.length, last);
   const list = toList(places.map((place) => names[place]));
 
-  return places.length > 0
-    ? t`Punkty dla: ${list}.`
-    : t`Tym razem nikt nie dostaje punktów.`;
+  return t`Punkty dla: ${list}.`;
 };

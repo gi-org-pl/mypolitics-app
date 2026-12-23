@@ -80,19 +80,24 @@ describe("<HorizontalBarScene />", () => {
   });
 
   describe("given results without a value", () => {
-    it("starts all of them in the middle", () => {
+    it("races the others, and makes no percent up", () => {
       renderScene(
         <HorizontalBarScene
           module={{
             ...SCENE_RANKING,
-            entries: SCENE_RANKING.entries
-              .slice(0, 2)
-              .map((entry) => ({ ...entry, value: undefined })),
+            entries: SCENE_RANKING.entries.map((entry, index) =>
+              index === 1 ? { ...entry, value: undefined } : entry,
+            ),
           }}
         />,
       );
 
-      expect(getBars()).toEqual(["Kierowcy: 50%", "Rowerzyści: 50%"]);
+      expect(getBars()).toEqual([
+        "Piesi: 64%",
+        "Pasażerowie: 52%",
+        "Kierowcy: 38%",
+        "Turyści: 22%",
+      ]);
     });
   });
 });

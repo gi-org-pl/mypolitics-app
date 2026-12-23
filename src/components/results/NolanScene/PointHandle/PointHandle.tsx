@@ -31,7 +31,7 @@ export const PointHandle = (props: PointHandleProps) => {
     onMove(
       stepPoint(
         getPointAt(event, event.currentTarget.getBoundingClientRect()),
-        {},
+        { x: 0, y: 0 },
       ),
     );
     handleRef.current?.focus({ preventScroll: true });

@@ -42,6 +42,24 @@ const renderRow = (props: Partial<AxisRowProps> = {}) =>
   );
 
 describe("<AxisRow />", () => {
+  describe("given a row that does not open details", () => {
+    it("draws its bar without the buttons a card has on it", () => {
+      const start = {
+        orientation: { ...progressivism, description: "Opis." },
+        value: 69,
+      };
+      const { unmount } = renderRow({ start });
+
+      expect(
+        screen.getByRole("button", { name: "Szczegóły: Progresywizm" }),
+      ).toBeInTheDocument();
+      unmount();
+      renderRow({ start, hasDetails: false });
+
+      expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    });
+  });
+
   describe("given a name and a lead name", () => {
     it("renders the name quiet and the lead name strong", () => {
       renderRow({ name: "Światopogląd", leadName: "Progresywizm" });

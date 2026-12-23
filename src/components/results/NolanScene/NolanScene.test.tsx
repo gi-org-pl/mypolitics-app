@@ -82,13 +82,9 @@ describe("<NolanScene />", () => {
     });
   });
 
-  describe("given a compass without a result", () => {
-    it("starts in the middle and can still be moved", () => {
+  describe("given percents that fall between two whole ones", () => {
+    it("writes them as the card does, on an axis the point was not moved along", () => {
       const { horizontal, vertical } = SCENE_COMPASS;
-      const clear = <Side extends { value?: number }>(side: Side) => ({
-        ...side,
-        value: undefined,
-      });
 
       renderScene(
         <NolanScene
@@ -96,22 +92,76 @@ describe("<NolanScene />", () => {
             ...SCENE_COMPASS,
             horizontal: {
               ...horizontal,
-              start: clear(horizontal.start),
-              end: clear(horizontal.end),
+              start: { ...horizontal.start, value: 50 },
+              end: { ...horizontal.end, value: (23 / 40) * 100 },
             },
             vertical: {
               ...vertical,
-              start: clear(vertical.start),
-              end: clear(vertical.end),
+              start: { ...vertical.start, value: 30 },
+              end: { ...vertical.end, value: 80 },
             },
           }}
         />,
       );
 
-      expect(getPlace()).toBe("Złoty środek. Ulice: 0.0, Zabudowa: 0.0");
-      press("Przesuń w stronę: Ruch pieszy");
-      expect(getPlace()).toContain("Ulice: -0.2");
-      expect(screen.queryByTestId("own-place")).not.toBeInTheDocument();
+      expect(screen.getByText("57%")).toBeInTheDocument();
+
+      press("Przesuń w stronę: Wysoka zabudowa");
+      expect(screen.queryByText("80%")).not.toBeInTheDocument();
+      expect(screen.getByText("57%")).toBeInTheDocument();
+    });
+  });
+
+  describe("when the point is let go over the backdrop", () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+      Object.defineProperty(Element.prototype, "setPointerCapture", {
+        configurable: true,
+        value: vi.fn(),
+      });
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+      Reflect.deleteProperty(Element.prototype, "setPointerCapture");
+    });
+
+    it("keeps the dialog, which a press of the backdrop closes", () => {
+      const onClose = vi.fn();
+
+      renderScene(<NolanScene module={SCENE_COMPASS} />, undefined, onClose);
+
+      const handle = screen.getByRole("slider");
+      const backdrop = screen.getByRole("dialog").parentElement as HTMLElement;
+
+      fireEvent.pointerDown(handle, { pointerId: 1 });
+      fireEvent.pointerUp(handle, { pointerId: 1 });
+      fireEvent.click(backdrop);
+      expect(onClose).not.toHaveBeenCalled();
+
+      vi.runAllTimers();
+      fireEvent.click(backdrop);
+      expect(onClose).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("given a compass without a result", () => {
+    it("draws no point, which would be made up", () => {
+      const { horizontal } = SCENE_COMPASS;
+
+      renderScene(
+        <NolanScene
+          module={{
+            ...SCENE_COMPASS,
+            horizontal: {
+              ...horizontal,
+              start: { ...horizontal.start, value: undefined },
+            },
+          }}
+        />,
+      );
+
+      expect(screen.queryByRole("slider")).not.toBeInTheDocument();
     });
   });
 });

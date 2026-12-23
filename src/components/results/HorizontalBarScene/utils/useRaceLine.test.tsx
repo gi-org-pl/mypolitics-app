@@ -35,11 +35,5 @@ describe("useRaceLine", () => {
     it("says who got its points", () => {
       expect(getLine([3])).toBe("Punkty dla: „Lew” i „Lis”.");
     });
-
-    it("says that nobody did, where there is nobody else", () => {
-      expect(getLine([3], { own: [60], names: ["Lew"] })).toBe(
-        "Tym razem nikt nie dostaje punktów.",
-      );
-    });
   });
 });

@@ -25,6 +25,21 @@ const renderRow = (
   );
 
 describe("<RankedRow />", () => {
+  describe("given a row that does not open details", () => {
+    it("draws its bar without the buttons a card has on it", () => {
+      const entry = { orientation: { ...orientation, description: "Opis." } };
+      const { unmount } = renderRow(entry);
+
+      expect(
+        screen.getByRole("button", { name: "Szczegóły: Liberalizm" }),
+      ).toBeInTheDocument();
+      unmount();
+      renderRow(entry, { hasDetails: false });
+
+      expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    });
+  });
+
   it("renders the name and a one-sided bar with no marker and no labels", () => {
     renderRow();
 

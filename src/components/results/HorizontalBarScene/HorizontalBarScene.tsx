@@ -3,7 +3,9 @@ import { useRef } from "react";
 import type { PressAnswer } from "@/components/results/AnswerScale/AnswerScale.types";
 import { AnswerStage } from "@/components/results/AnswerStage/AnswerStage";
 import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
-import { SAMPLE_VALUE } from "@/constants/module-scene";
+import type { Race } from "@/types/module-scene";
+import { getOwnValue } from "@/utils/module-scene/getOwnValue";
+import { getRace } from "@/utils/module-scene/getRace";
 import { useSampleAnswers } from "@/utils/module-scene/samples/useSampleAnswers";
 import { useArrival } from "@/utils/module-scene/useArrival";
 
@@ -11,9 +13,10 @@ import { RaceToy } from "./RaceToy/RaceToy";
 import { getAward } from "./utils/getAward";
 import { raceValues } from "./utils/raceValues";
 import { rankRacers } from "./utils/rankRacers";
-import { useRace } from "./utils/useRace";
 import { useRaceLine } from "./utils/useRaceLine";
 import { useRaceStatements } from "./utils/useRaceStatements";
+
+const NOBODY: Race = { racers: [] };
 
 interface HorizontalBarSceneProps {
   module: ResolvedModuleOf<"horizontal_bar">;
@@ -26,8 +29,8 @@ export const HorizontalBarScene = ({ module }: HorizontalBarSceneProps) => {
   const { answers, toss, addAnswer } = useSampleAnswers();
   const listRef = useRef<HTMLOListElement>(null);
   const hasArrived = useArrival();
-  const { racers, category } = useRace(module);
-  const own = racers.map(({ value }) => value ?? SAMPLE_VALUE);
+  const { racers, category } = getRace(module) ?? NOBODY;
+  const own = racers.map(getOwnValue);
   const names = racers.map(({ orientation }) => orientation.name ?? "");
   const statements = useRaceStatements(names);
   const line = useRaceLine({ own, names, answers, category });

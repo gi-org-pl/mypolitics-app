@@ -33,7 +33,9 @@ describe("<PointHandle />", () => {
     });
   });
 
-  afterEach(() => {
+  afterEach(async () => {
+    // The click of a press is dropped until the task of its release is over.
+    await new Promise((resolve) => setTimeout(resolve));
     vi.restoreAllMocks();
     Reflect.deleteProperty(Element.prototype, "setPointerCapture");
   });
@@ -132,6 +134,34 @@ describe("<PointHandle />", () => {
         clientY: 100,
       });
       expect(onMove).not.toHaveBeenCalled();
+    });
+
+    it("stays with the first finger when a second one comes and goes", () => {
+      const { handle, onMove, onHoldChange } = renderHandle();
+
+      fireEvent.pointerDown(handle, {
+        pointerId: 1,
+        clientX: 100,
+        clientY: 100,
+      });
+      fireEvent.pointerDown(handle, {
+        pointerId: 2,
+        clientX: 120,
+        clientY: 100,
+      });
+      fireEvent.pointerUp(handle, { pointerId: 2 });
+      fireEvent.lostPointerCapture(handle, { pointerId: 2 });
+      expect(onHoldChange.mock.calls).toEqual([[true]]);
+
+      fireEvent.pointerMove(handle, {
+        pointerId: 1,
+        clientX: 150,
+        clientY: 100,
+      });
+      expect(onMove).toHaveBeenLastCalledWith({ x: 0.5, y: 0 });
+
+      fireEvent.pointerUp(handle, { pointerId: 1 });
+      expect(onHoldChange.mock.calls).toEqual([[true], [false]]);
     });
   });
 

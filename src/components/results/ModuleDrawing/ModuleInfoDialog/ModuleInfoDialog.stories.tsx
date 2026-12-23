@@ -122,9 +122,21 @@ export const HorizontalBarCategories: Story = {
   args: { module: describeModule(SCENE_CATEGORY_RANKING, DESCRIPTIONS.long) },
 };
 
-// A selection that left nobody to rank is played with sample results.
-export const HorizontalBarEmpty: Story = {
-  args: { module: describeModule({ ...SCENE_RANKING, entries: [] }) },
+// Parties linked to an identity have no percents: there is nothing to play
+// with, so the module is explained in words.
+export const HorizontalBarWithoutValues: Story = {
+  args: {
+    module: describeModule(
+      {
+        ...SCENE_RANKING,
+        entries: SCENE_RANKING.entries.map((entry) => ({
+          ...entry,
+          value: undefined,
+        })),
+      },
+      DESCRIPTIONS.ranking,
+    ),
+  },
 };
 
 export const SingleAxis: Story = {

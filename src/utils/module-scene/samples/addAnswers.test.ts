@@ -7,6 +7,10 @@ describe("addAnswers", () => {
     it("is the person's own percent", () => {
       expect(addAnswers(69, [])).toBe(69);
     });
+
+    it("is not rounded up to a threshold it is under", () => {
+      expect(addAnswers(49.505, [])).toBe(49.505);
+    });
   });
 
   describe("given answers that gave all, a part and none of the points", () => {

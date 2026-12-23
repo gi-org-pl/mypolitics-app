@@ -4,10 +4,10 @@ import { AxisRow } from "@/components/results/AxisRow/AxisRow";
 import type { NolanAxis } from "@/components/results/NolanChart/NolanChart.types";
 import { SIDE_ARROW_ICONS } from "@/constants/compass";
 import type { NolanAxisDirection, NolanPoleSide } from "@/types/results";
+import { useSceneName } from "@/utils/module-scene/useSceneName";
 import { getPoleName } from "@/utils/results/compass/getPoleName";
 import { getRowEntry } from "@/utils/results/compass/getRowEntry";
 import { getRowSideColor } from "@/utils/results/compass/getRowSideColor";
-import { toSingleLine } from "@/utils/text/toSingleLine";
 
 import { ROW_STEP } from "../NolanScene.constants";
 
@@ -31,6 +31,10 @@ export const NolanSceneRow = ({
   onStep,
 }: NolanSceneRowProps) => {
   const { t } = useLingui();
+  const names = {
+    start: useSceneName(axis.start.entry.orientation),
+    end: useSceneName(axis.end.entry.orientation),
+  };
 
   const drawSide = (side: NolanPoleSide) =>
     getRowEntry(
@@ -39,7 +43,7 @@ export const NolanSceneRow = ({
       getRowSideColor(side, lean, color),
     );
   const pushTo = (side: NolanPoleSide) => {
-    const pole = toSingleLine(axis[side].entry.orientation.name);
+    const pole = names[side];
 
     return {
       label: t`Przesuń w stronę: ${pole}`,

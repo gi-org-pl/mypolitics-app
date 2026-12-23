@@ -85,21 +85,42 @@ describe("<ArchetypeScene />", () => {
     });
   });
 
-  describe("given an identity without a name and a result", () => {
-    it("starts in the middle under a neutral word", () => {
+  describe("given a result right under a partial match", () => {
+    it("names nobody, as the card does", () => {
+      const [entry] = SCENE_ARCHETYPE.entries;
+
+      renderScene(
+        <ArchetypeScene
+          module={{
+            ...SCENE_ARCHETYPE,
+            entries: [{ ...entry, value: 49.505 }],
+          }}
+        />,
+      );
+
+      expect(getBand()).toBe("none");
+      expect(screen.getByTestId("archetype-toy-name")).toHaveTextContent(
+        "Brak dopasowania",
+      );
+      expect(screen.queryByText(/49[.,]/)).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given an identity without a name", () => {
+    it("goes under a neutral word", () => {
       const [{ orientation }] = SCENE_ARCHETYPE.entries;
 
       renderScene(
         <ArchetypeScene
           module={{
             ...SCENE_ARCHETYPE,
-            entries: [{ orientation: { ...orientation, name: "" } }],
+            entries: [{ orientation: { ...orientation, name: "" }, value: 60 }],
           }}
         />,
       );
 
       expect(
-        screen.getByRole("img", { name: "Wynik: 50%" }),
+        screen.getByRole("img", { name: "Wynik: 60%" }),
       ).toBeInTheDocument();
     });
   });

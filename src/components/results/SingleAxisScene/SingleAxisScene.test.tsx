@@ -65,20 +65,23 @@ describe("<SingleAxisScene />", () => {
     });
   });
 
-  describe("given an orientation without a name and a result", () => {
-    it("starts in the middle under a neutral word", () => {
+  describe("given an orientation without a name", () => {
+    it("goes under a neutral word", () => {
       const { orientation } = SCENE_SINGLE_AXIS.entry;
 
       renderScene(
         <SingleAxisScene
           module={{
             ...SCENE_SINGLE_AXIS,
-            entry: { orientation: { ...orientation, name: "" } },
+            entry: {
+              ...SCENE_SINGLE_AXIS.entry,
+              orientation: { ...orientation, name: "" },
+            },
           }}
         />,
       );
 
-      expect(screen.getByText("50%")).toBeInTheDocument();
+      expect(screen.getByText("44%")).toBeInTheDocument();
       expect(screen.getByText("„Wynik” to coś dla mnie.")).toBeInTheDocument();
     });
   });

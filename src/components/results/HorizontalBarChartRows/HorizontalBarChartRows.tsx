@@ -15,6 +15,7 @@ interface HorizontalBarChartRowsProps {
   ranking: RankedEntry[];
   comparison?: RankedComparison;
   comparisons?: RankedComparison[]; // every other of a group, each a marker on every row
+  hasDetails?: boolean; // false = the marks of the bars do not open their orientations
 }
 
 const getKey = ({ key }: KeyedItem<RankedEntry>) => key;
@@ -32,6 +33,7 @@ export const HorizontalBarChartRows = ({
   ranking,
   comparison,
   comparisons,
+  hasDetails,
 }: HorizontalBarChartRowsProps) => {
   const isRanked = hasBars(ranking, comparison, comparisons);
   const keyed = withKeys(ranking, getEntryId);
@@ -49,6 +51,7 @@ export const HorizontalBarChartRows = ({
         entry={item}
         comparison={getComparisonEntry(comparison, item.orientation?.id)}
         group={getGroupEntries(comparisons, item.orientation?.id)}
+        hasDetails={hasDetails}
         hasBar={isRanked}
       />
     </li>

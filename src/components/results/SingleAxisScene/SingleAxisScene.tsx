@@ -3,7 +3,7 @@ import { useRef } from "react";
 import type { PressAnswer } from "@/components/results/AnswerScale/AnswerScale.types";
 import { AnswerStage } from "@/components/results/AnswerStage/AnswerStage";
 import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
-import { SAMPLE_VALUE } from "@/constants/module-scene";
+import { getOwnValue } from "@/utils/module-scene/getOwnValue";
 import { addAnswers } from "@/utils/module-scene/samples/addAnswers";
 import { toShares } from "@/utils/module-scene/samples/toShares";
 import { useSampleAnswers } from "@/utils/module-scene/samples/useSampleAnswers";
@@ -28,7 +28,8 @@ export const SingleAxisScene = ({
   const { answers, toss, addAnswer } = useSampleAnswers();
   const riderRef = useRef<HTMLDivElement>(null);
   const hasArrived = useArrival();
-  const { orientation, value: own = SAMPLE_VALUE } = entry;
+  const { orientation } = entry;
+  const own = getOwnValue(entry);
   const name = useSceneName(orientation);
   const statements = useSampleStatements()(name);
   const line = usePointsLine({ orientation, own, marker, answers });

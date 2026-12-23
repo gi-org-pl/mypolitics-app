@@ -8,12 +8,14 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { ROW_STEP } from "../NolanScene.constants";
 import { NolanSceneRow } from "./NolanSceneRow";
 
-const renderRow = () => {
+const { horizontal } = toNolanChartProps(SCENE_COMPASS);
+
+const renderRow = (axis = horizontal) => {
   const onStep = vi.fn();
 
   renderWithI18n(
     <NolanSceneRow
-      axis={toNolanChartProps(SCENE_COMPASS).horizontal}
+      axis={axis}
       direction="horizontal"
       coordinate={-0.55}
       lean="start"
@@ -35,6 +37,22 @@ describe("<NolanSceneRow />", () => {
       );
       expect(screen.getByText("76%")).toBeInTheDocument();
       expect(screen.getByText("21%")).toBeInTheDocument();
+    });
+  });
+
+  describe("given a side without a name", () => {
+    it("calls it by a neutral word on its arrow", () => {
+      const { start } = horizontal;
+      const orientation = { ...start.entry.orientation, name: " " };
+
+      renderRow({
+        ...horizontal,
+        start: { ...start, entry: { ...start.entry, orientation } },
+      });
+
+      expect(
+        screen.getByRole("button", { name: "Przesuń w stronę: Wynik" }),
+      ).toBeInTheDocument();
     });
   });
 

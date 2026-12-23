@@ -41,7 +41,13 @@ export const DoubleAxisToy = ({
           />
         ))}
       </div>
-      <UniversalAxis start={start} end={end} marker={marker} showLabels />
+      <UniversalAxis
+        start={start}
+        end={end}
+        marker={marker}
+        showLabels
+        hasDetails={false}
+      />
     </div>
   );
 };

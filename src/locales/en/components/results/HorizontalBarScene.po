@@ -20,11 +20,11 @@ msgstr "{0, plural, one {{list} is right on this one.} other {{list} are right o
 msgid "„{name}” wychodzi na prowadzenie."
 msgstr "“{name}” takes the lead."
 
-msgid "Wynik {letter}"
-msgstr "Result {letter}"
+#~ msgid "Wynik {letter}"
+#~ msgstr "Result {letter}"
 
-msgid "Tym razem nikt nie dostaje punktów."
-msgstr "Nobody gets points this time."
+#~ msgid "Tym razem nikt nie dostaje punktów."
+#~ msgstr "Nobody gets points this time."
 
 msgid "Tu liczą się tylko pytania z kategorii „{category}”."
 msgstr "Only the questions of the category “{category}” count here."

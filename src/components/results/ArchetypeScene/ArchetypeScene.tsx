@@ -3,8 +3,8 @@ import { useRef } from "react";
 import type { PressAnswer } from "@/components/results/AnswerScale/AnswerScale.types";
 import { AnswerStage } from "@/components/results/AnswerStage/AnswerStage";
 import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
-import { SAMPLE_VALUE } from "@/constants/module-scene";
 import { getClosestEntry } from "@/utils/module-scene/getClosestEntry";
+import { getOwnValue } from "@/utils/module-scene/getOwnValue";
 import { addAnswers } from "@/utils/module-scene/samples/addAnswers";
 import { toShares } from "@/utils/module-scene/samples/toShares";
 import { useSampleAnswers } from "@/utils/module-scene/samples/useSampleAnswers";
@@ -29,11 +29,11 @@ export const ArchetypeScene = ({
   const { answers, toss, addAnswer } = useSampleAnswers();
   const portraitRef = useRef<HTMLDivElement>(null);
   const hasArrived = useArrival();
-  const { orientation, value: ownValue = SAMPLE_VALUE } =
-    getClosestEntry(entries);
+  const closest = getClosestEntry(entries);
+  const { orientation } = closest;
   const name = useSceneName(orientation);
   const statements = useSampleStatements()(name);
-  const value = addAnswers(ownValue, toShares(answers));
+  const value = addAnswers(getOwnValue(closest), toShares(answers));
   const line = useMatchLine(value, answers.length > 0);
 
   const handleAnswer: PressAnswer = (answer, from) =>

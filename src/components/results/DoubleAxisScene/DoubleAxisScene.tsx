@@ -3,9 +3,10 @@ import { useRef } from "react";
 import type { PressAnswer } from "@/components/results/AnswerScale/AnswerScale.types";
 import { AnswerStage } from "@/components/results/AnswerStage/AnswerStage";
 import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
-import { SAMPLE_VALUE } from "@/constants/module-scene";
+import { UNTOUCHED_VALUES } from "@/constants/module-scene";
 import { answerValues } from "@/utils/module-scene/axis/answerValues";
 import { getAskedSide } from "@/utils/module-scene/axis/getAskedSide";
+import { getOwnValue } from "@/utils/module-scene/getOwnValue";
 import { useSampleAnswers } from "@/utils/module-scene/samples/useSampleAnswers";
 import { useArrival } from "@/utils/module-scene/useArrival";
 import { DoubleAxisToy } from "./DoubleAxisToy/DoubleAxisToy";
@@ -30,15 +31,13 @@ export const DoubleAxisScene = ({
   const portraitRefs = { start: startRef, end: endRef };
   const hasArrived = useArrival();
   const own = {
-    start: axis.start.value ?? SAMPLE_VALUE,
-    end: axis.end.value ?? SAMPLE_VALUE,
+    start: getOwnValue(axis.start),
+    end: getOwnValue(axis.end),
   };
   const names = usePoleNames(axis);
   const statements = useStatements(names, own);
   const line = useAnswerLine(own, answers, names);
-  const values = hasArrived
-    ? answerValues(own, answers)
-    : { start: SAMPLE_VALUE, end: SAMPLE_VALUE };
+  const values = hasArrived ? answerValues(own, answers) : UNTOUCHED_VALUES;
 
   const handleAnswer: PressAnswer = (answer, from) => {
     const side = getAskedSide(answers.length, own);

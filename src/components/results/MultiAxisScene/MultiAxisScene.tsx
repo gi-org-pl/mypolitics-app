@@ -3,8 +3,9 @@ import { useRef } from "react";
 import type { PressAnswer } from "@/components/results/AnswerScale/AnswerScale.types";
 import { AnswerStage } from "@/components/results/AnswerStage/AnswerStage";
 import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
-import { SAMPLE_VALUE } from "@/constants/module-scene";
+import { UNTOUCHED_VALUES } from "@/constants/module-scene";
 import { answerValues } from "@/utils/module-scene/axis/answerValues";
+import { getOwnValue } from "@/utils/module-scene/getOwnValue";
 import { useSampleAnswers } from "@/utils/module-scene/samples/useSampleAnswers";
 import { useArrival } from "@/utils/module-scene/useArrival";
 
@@ -18,8 +19,6 @@ interface MultiAxisSceneProps {
   module: ResolvedModuleOf<"multi_axis">;
 }
 
-const UNTOUCHED = { start: SAMPLE_VALUE, end: SAMPLE_VALUE };
-
 // Several axes at once, each with questions of its own: the statements ask
 // about one axis after another, and an answer moves only the bar it is
 // about while the others stand still.
@@ -31,8 +30,8 @@ export const MultiAxisScene = ({
   const hasArrived = useArrival();
   const axes = usePlayedAxes(groups);
   const own = axes.map(({ start, end }) => ({
-    start: start.value ?? SAMPLE_VALUE,
-    end: end.value ?? SAMPLE_VALUE,
+    start: getOwnValue(start),
+    end: getOwnValue(end),
   }));
   const statements = useAxisStatements(axes, own);
   const line = useAxisLine(axes, answers.length);
@@ -42,7 +41,7 @@ export const MultiAxisScene = ({
           value,
           answers.filter((_, index) => index % axes.length === place),
         )
-      : UNTOUCHED,
+      : UNTOUCHED_VALUES,
   );
 
   const handleAnswer: PressAnswer = (answer, from) => {

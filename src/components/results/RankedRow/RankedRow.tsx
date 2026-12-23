@@ -19,6 +19,7 @@ export const RankedRow = ({
   group,
   prefix,
   isHeading = false,
+  hasDetails,
   hasBar = true,
 }: RankedRowProps) => {
   const orientation = entry?.orientation;
@@ -52,6 +53,7 @@ export const RankedRow = ({
           comparison={comparison}
           group={group}
           marker={false}
+          hasDetails={hasDetails}
         />
       )}
     </div>
