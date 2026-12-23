@@ -2,6 +2,7 @@ import {
   PRODUCTION_HOSTNAMES,
   PRODUCTION_ORIGIN,
   QUIZ_ADDRESS,
+  REDIRECT_CACHE_CONTROL,
   RESULT_ADDRESS,
   SHELL_ADDRESSES,
 } from "@/constants/host";
@@ -48,6 +49,7 @@ export const answerRequest = async (
       new Response(null, {
         status,
         headers: {
+          "Cache-Control": REDIRECT_CACHE_CONTROL,
           Location: target.startsWith("/") ? `${origin}${target}` : target,
         },
       }),

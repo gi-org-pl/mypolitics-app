@@ -38,6 +38,11 @@ export const SHELL_ADDRESSES: readonly RegExp[] = [
 // served without knowing it.
 export const QUIZ_LOOKUP_TIMEOUT_MS = 2000;
 
+// How long a browser may keep a redirect. Without it a permanent one is kept
+// for good, and it would lead to a missing page if the site ever went back to
+// the old product, which does not have the new addresses.
+export const REDIRECT_CACHE_CONTROL = "public, max-age=3600";
+
 // What a page may load, by the hosts the app uses: the API, the hosts of the
 // quiz pictures, the captcha of the registration and, once a visitor allows
 // it, Google Tag Manager with Google Analytics. The prerendered pages carry

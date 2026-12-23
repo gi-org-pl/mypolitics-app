@@ -247,6 +247,12 @@ describe("answerRequest()", () => {
       });
     });
 
+    it("lets a browser forget the redirect, so the way back stays open", async () => {
+      const { headers } = await visit("/rules");
+
+      expect(headers.get("Cache-Control")).toBe("public, max-age=3600");
+    });
+
     it("leads to another site as the map names it", async () => {
       expect(await visit("/analysis/polls")).toMatchObject({
         status: 301,
