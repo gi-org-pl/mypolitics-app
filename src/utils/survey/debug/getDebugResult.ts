@@ -8,9 +8,8 @@ import { buildResultInput } from "@/utils/survey/result/buildResultInput";
 
 import { getOrientationRanking } from "./getOrientationRanking";
 
-// What the answers of a session add up to now, computed the way the mock of
-// whole quizzes calculates a result (`calculateMockResult`): the running
-// scores of the hand-in the session would send - its answers, and the
+// What the answers of a session add up to now, computed in the browser: the
+// running scores of the hand-in the session would send - its answers, and the
 // categories only once they are confirmed - resolved by the result screen's
 // own `resolveResult`. A quiz the API scores is scored by the API; this is
 // the front end's estimate of it.
