@@ -297,6 +297,26 @@ describe("useDraftAutosave()", () => {
     });
   });
 
+  describe("when the editor is left after a save the store refused", () => {
+    it("tries once more", async () => {
+      const { store, hook } = await setup();
+      vi.spyOn(store, "save").mockResolvedValueOnce({
+        ok: false,
+        error: "storage",
+      });
+
+      act(() => hook.result.current.apply(retitle("A")));
+      await act(async () => {
+        await hook.result.current.saveNow();
+      });
+      expect(hook.result.current.status).toBe("failed");
+      hook.unmount();
+      await act(() => vi.advanceTimersByTimeAsync(0));
+
+      expect(await storedTitle(store)).toBe("A");
+    });
+  });
+
   describe("when the draft is reloaded but the store no longer has it", () => {
     it("keeps the draft in memory", async () => {
       const { store, hook } = await setup();
@@ -440,6 +460,33 @@ describe("useDraftAutosave()", () => {
         hook.result.current.draft.status,
         hook.result.current.status,
       ]).toEqual(["draft", "saved"]);
+    });
+
+    it("saves nothing of the locked draft when left after a withdrawal that failed", async () => {
+      const store = createMemoryDraftStore();
+
+      await store.create(createTestDraft());
+      const save = vi.fn(store.save);
+      const refusing = {
+        ...store,
+        save,
+        withdraw: () =>
+          Promise.resolve({ ok: false as const, error: "storage" as const }),
+      };
+      const hook = renderHook(() =>
+        useDraftAutosave(refusing, createTestDraft()),
+      );
+
+      await act(async () => {
+        await hook.result.current.requestReview();
+      });
+      await act(async () => {
+        await hook.result.current.withdraw();
+      });
+      expect(hook.result.current.status).toBe("failed");
+      hook.unmount();
+
+      expect(save).not.toHaveBeenCalled();
     });
 
     it("keeps the review note when the store refuses the send", async () => {

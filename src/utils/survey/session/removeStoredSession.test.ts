@@ -22,9 +22,9 @@ describe("removeStoredSession()", () => {
 
   describe("given a record in the storage of the browser and older copies under the key of the survey", () => {
     it("removes them all, and only the quiz's own", () => {
-      storeSurveyRecord("mypolitics", { answers: 1 });
-      storeSurveyRecord("mypolitics", { answers: 1, keyedBySurvey: true });
-      storeSurveyRecord("mypolitics", {
+      storeSurveyRecord("qt-2025", { answers: 1 });
+      storeSurveyRecord("qt-2025", { answers: 1, keyedBySurvey: true });
+      storeSurveyRecord("qt-2025", {
         answers: 1,
         fingerprint: null,
         storage: sessionStorage,

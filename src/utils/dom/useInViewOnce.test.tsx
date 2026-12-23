@@ -106,6 +106,22 @@ describe("useInViewOnce()", () => {
     });
   });
 
+  describe("when the page scrolls to it before the first report arrives", () => {
+    it("is seen, as the later of the two reports says", () => {
+      const { observers } = mockIntersectionObserver();
+      const { container } = render(<Probe />);
+
+      act(() =>
+        observers[0].callback([
+          { isIntersecting: false, intersectionRatio: 0 },
+          { isIntersecting: true, intersectionRatio: 1 },
+        ]),
+      );
+
+      expect(container).toHaveTextContent(/^seen$/);
+    });
+  });
+
   describe("where the browser cannot tell", () => {
     it("counts the element as seen", () => {
       vi.stubGlobal("IntersectionObserver", undefined);

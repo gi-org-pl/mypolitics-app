@@ -11,7 +11,7 @@ import type { TranslatedText } from "@/types/text";
 // read, wherever the header comes from. A quiz whose list has no header
 // (2137values) has no comparison, so it has no name here.
 export const QUIZ_COMPARE_LABELS: Record<string, TranslatedText> = {
-  mypolitics: { pl: "Z tożsamością", en: "With an identity" },
+  "qt-2025": { pl: "Z tożsamością", en: "With an identity" },
   prezydencki2025: { pl: "Z kandydatem", en: "With a candidate" },
   "wyborczy-2023": { pl: "Z komitetem", en: "With a committee" },
   "warszawski-radar-wyborczy": { pl: "Z kandydatem", en: "With a candidate" },

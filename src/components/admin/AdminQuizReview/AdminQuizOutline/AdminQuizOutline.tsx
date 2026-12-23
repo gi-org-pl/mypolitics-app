@@ -1,5 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 
+import { toParagraphs } from "@/utils/rich-text/toParagraphs";
+
 import { AdminQuizAxis } from "./AdminQuizAxis/AdminQuizAxis";
 import type { AdminQuizOutlineProps } from "./AdminQuizOutline.types";
 import { AdminQuizQuestion } from "./AdminQuizQuestion/AdminQuizQuestion";
@@ -14,7 +16,7 @@ export const AdminQuizOutline = ({
   <div className="flex flex-col gap-6">
     {description && (
       <p className="text-base leading-6 wrap-break-word whitespace-pre-line">
-        {description}
+        {toParagraphs(description).join("\n\n")}
       </p>
     )}
     <section className="flex flex-col gap-3">

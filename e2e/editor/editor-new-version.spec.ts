@@ -67,7 +67,6 @@ test.describe("Feature: An admin updates a published quiz from the editor", () =
     const api = await mockNewVersionApi(page);
 
     await test.step("Given an admin with a ready draft read from a published quiz with no owner", async () => {
-      await openPage(page, "/editor/not-a-draft");
       await seedDrafts(page, [fromPublishedQuiz]);
       await openPage(page, `/editor/${readyDraft.id}`);
       await expect(titleField(page)).toHaveValue(DRAFT_TITLE);

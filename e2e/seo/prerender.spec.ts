@@ -5,14 +5,14 @@ import { openPage } from "../layout/openPage";
 
 startWithDecidedConsent();
 
-const QUIZ_PATH = "/quizzes/mypolitics";
+const QUIZ_PATH = "/quizzes/qt-2025";
 const QUIZ_TITLE = "Test poglądów politycznych | myPolitics";
 const HOME_TITLE = "myPolitics - quizy polityczne i test poglądów";
 // A quiz of the home page's list: the identity quiz is the hero, which
 // starts its questionnaire instead of opening its page.
 const FEATURED_QUIZ = "Quiz Prezydencki 2025";
 const FEATURED_QUIZ_PATH = "/quizzes/prezydencki2025";
-const HERO_START_PATH = "/surveys/mypolitics";
+const HERO_START_PATH = "/surveys/qt-2025";
 
 // The messages React writes to the console when the HTML of the server and
 // the first render in the browser differ; a production build reports them
@@ -56,7 +56,7 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
       expect(html).toContain(`<title>${QUIZ_TITLE}</title>`);
       expect(html).toContain('name="description"');
       expect(html).toMatch(
-        /rel="canonical" href="https?:\/\/[^"]+\/quizzes\/mypolitics"/,
+        /rel="canonical" href="https?:\/\/[^"]+\/quizzes\/qt-2025"/,
       );
     });
 

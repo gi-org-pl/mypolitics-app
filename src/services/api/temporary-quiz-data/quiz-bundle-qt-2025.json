@@ -4032,7 +4032,7 @@
             },
             "weight": 6,
             "orientationIds": [
-              "4daf4e78-cdf8-4b59-b369-040c645ef121",
+              "4f912cfe-9eb5-44e2-ad28-ad8b362d9eea",
               "a6ef4109-7141-4b0b-9924-b87a700d90b5",
               "4cf08882-e9f9-4f5d-a27c-eac3f24e3a77"
             ]
@@ -4043,7 +4043,7 @@
             },
             "weight": 3,
             "orientationIds": [
-              "4daf4e78-cdf8-4b59-b369-040c645ef121",
+              "4f912cfe-9eb5-44e2-ad28-ad8b362d9eea",
               "4a1c3bef-42fc-49d2-b8c7-279a446aa9e3",
               "a6ef4109-7141-4b0b-9924-b87a700d90b5",
               "4cf08882-e9f9-4f5d-a27c-eac3f24e3a77",
@@ -4131,7 +4131,7 @@
             },
             "weight": 1,
             "orientationIds": [
-              "4daf4e78-cdf8-4b59-b369-040c645ef121",
+              "4f912cfe-9eb5-44e2-ad28-ad8b362d9eea",
               "4a1c3bef-42fc-49d2-b8c7-279a446aa9e3",
               "a6ef4109-7141-4b0b-9924-b87a700d90b5",
               "4cf08882-e9f9-4f5d-a27c-eac3f24e3a77",
@@ -4145,7 +4145,7 @@
               "pl": "Zdecydowanie przeciw"
             },
             "weight": 2,
-            "orientationIds": ["4daf4e78-cdf8-4b59-b369-040c645ef121"]
+            "orientationIds": ["4f912cfe-9eb5-44e2-ad28-ad8b362d9eea"]
           }
         ]
       },
@@ -4163,7 +4163,7 @@
               "pl": "Zdecydowanie za"
             },
             "weight": 2,
-            "orientationIds": ["4daf4e78-cdf8-4b59-b369-040c645ef121"]
+            "orientationIds": ["4f912cfe-9eb5-44e2-ad28-ad8b362d9eea"]
           },
           {
             "text": {
@@ -4171,7 +4171,7 @@
             },
             "weight": 1,
             "orientationIds": [
-              "4daf4e78-cdf8-4b59-b369-040c645ef121",
+              "4f912cfe-9eb5-44e2-ad28-ad8b362d9eea",
               "010a5a3d-0729-4315-b231-c9dd081d0d55",
               "4a1c3bef-42fc-49d2-b8c7-279a446aa9e3",
               "a6ef4109-7141-4b0b-9924-b87a700d90b5",
@@ -4255,7 +4255,7 @@
             },
             "weight": 1,
             "orientationIds": [
-              "4daf4e78-cdf8-4b59-b369-040c645ef121",
+              "4f912cfe-9eb5-44e2-ad28-ad8b362d9eea",
               "010a5a3d-0729-4315-b231-c9dd081d0d55",
               "4a1c3bef-42fc-49d2-b8c7-279a446aa9e3",
               "a6ef4109-7141-4b0b-9924-b87a700d90b5",
@@ -4272,7 +4272,7 @@
             },
             "weight": 2,
             "orientationIds": [
-              "4daf4e78-cdf8-4b59-b369-040c645ef121",
+              "4f912cfe-9eb5-44e2-ad28-ad8b362d9eea",
               "a6ef4109-7141-4b0b-9924-b87a700d90b5",
               "4cf08882-e9f9-4f5d-a27c-eac3f24e3a77"
             ]
@@ -4319,7 +4319,7 @@
             },
             "weight": 1,
             "orientationIds": [
-              "4daf4e78-cdf8-4b59-b369-040c645ef121",
+              "4f912cfe-9eb5-44e2-ad28-ad8b362d9eea",
               "010a5a3d-0729-4315-b231-c9dd081d0d55",
               "4a1c3bef-42fc-49d2-b8c7-279a446aa9e3",
               "a6ef4109-7141-4b0b-9924-b87a700d90b5",
@@ -4338,7 +4338,7 @@
               "pl": "Zdecydowanie przeciw"
             },
             "weight": 2,
-            "orientationIds": ["4daf4e78-cdf8-4b59-b369-040c645ef121"]
+            "orientationIds": ["4f912cfe-9eb5-44e2-ad28-ad8b362d9eea"]
           }
         ]
       },
@@ -4356,7 +4356,7 @@
               "pl": "Zdecydowanie za"
             },
             "weight": 6,
-            "orientationIds": ["4daf4e78-cdf8-4b59-b369-040c645ef121"]
+            "orientationIds": ["4f912cfe-9eb5-44e2-ad28-ad8b362d9eea"]
           },
           {
             "text": {
@@ -4364,7 +4364,7 @@
             },
             "weight": 3,
             "orientationIds": [
-              "4daf4e78-cdf8-4b59-b369-040c645ef121",
+              "4f912cfe-9eb5-44e2-ad28-ad8b362d9eea",
               "8625fa1f-e39e-4183-8a37-5d78fa6c3c85",
               "59d45ff8-6e4c-47b8-895e-1846a2d0fe94"
             ]

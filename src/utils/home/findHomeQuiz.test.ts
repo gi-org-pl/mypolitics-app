@@ -7,7 +7,7 @@ import { findHomeQuiz } from "./findHomeQuiz";
 describe("findHomeQuiz()", () => {
   describe("given a slug of the home page", () => {
     it("finds the featured quiz and every quiz of the list, in any letter case", () => {
-      expect(findHomeQuiz("MyPolitics")).toBe(FEATURED_QUIZ);
+      expect(findHomeQuiz("QT-2025")).toBe(FEATURED_QUIZ);
       for (const quiz of HOME_QUIZZES) {
         expect(findHomeQuiz(quiz.id)).toBe(quiz);
       }

@@ -9,8 +9,8 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import type { AxisTitleFieldProps } from "./AxisTitleField.types";
 
 // An axis's title typed in place: bold text with a pencil after it, a white
-// box with a primary edge while it is typed in, the pencil gone. Enter or
-// leaving the field saves it, Escape puts the saved one back. A long title
+// box with a primary edge while it is typed in, the pencil gone. It is
+// saved while typed, Escape puts the one from before back. A long title
 // wraps: the text area takes its height, and on a computer its width, from
 // an invisible copy of its text in the same grid cell. An axis with no
 // title says "Nazwa osi", dimmed.

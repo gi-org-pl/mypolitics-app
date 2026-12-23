@@ -8,8 +8,8 @@ import { useAccountUpdate } from "@/utils/account/settings/useAccountUpdate";
 
 // The name of the account edited in its row: the pencil opens a field with
 // the name, the tick saves it (checked by the API's rule first), the cross or
-// Escape puts it back. What went wrong stays under the field. When the field
-// closes, the focus returns to the pencil.
+// Escape puts it back. What went wrong stays under the field, which takes the
+// focus. When the field closes, the focus returns to the pencil.
 export const useNameEdit = (name: string) => {
   const { t } = useLingui();
   const update = useAccountUpdate();
@@ -22,6 +22,7 @@ export const useNameEdit = (name: string) => {
   const [error, setError] = useState<string>();
   const [isSaving, setIsSaving] = useState(false);
   const pencilRef = useRef<HTMLButtonElement>(null);
+  const fieldRef = useRef<HTMLInputElement>(null);
   const wasEditing = useRef(false);
 
   useEffect(() => {
@@ -47,6 +48,7 @@ export const useNameEdit = (name: string) => {
 
     if (issue) {
       setError(issueText(issue));
+      fieldRef.current?.focus();
       return;
     }
 
@@ -72,6 +74,7 @@ export const useNameEdit = (name: string) => {
         ? t`Tego imienia nie da się zapisać. Zmień je i spróbuj jeszcze raz.`
         : failureText(outcome),
     );
+    fieldRef.current?.focus();
   };
 
   return {
@@ -80,6 +83,7 @@ export const useNameEdit = (name: string) => {
     error,
     isSaving,
     pencilRef,
+    fieldRef,
     start,
     cancel,
     submit,

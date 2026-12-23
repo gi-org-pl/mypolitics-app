@@ -15,10 +15,9 @@ startWithDecidedConsent();
 
 const PHONE_VIEWPORT = { width: 390, height: 844 };
 
-// Drafts live in the browser: the scenario puts them there from a page of the
-// app, then opens the draft on its Pytania tab.
+// Drafts live in the browser: the scenario puts them there, then opens the
+// draft on its Pytania tab.
 const openQuestionsTab = async (page: Page) => {
-  await openPage(page, "/editor/not-a-draft");
   await seedDrafts(page, [draftWithItems, readyDraft]);
   await openPage(page, `/editor/${DRAFT_ID}?tab=questions`);
   await expect(

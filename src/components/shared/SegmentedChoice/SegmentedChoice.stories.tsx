@@ -44,4 +44,6 @@ export const NothingChosen: Story = { args: { value: undefined } };
 
 export const Disabled: Story = { args: { isDisabled: true } };
 
+export const Busy: Story = { args: { isBusy: true } };
+
 export const Raised: Story = { args: { look: "raised" } };

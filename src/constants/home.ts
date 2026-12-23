@@ -366,9 +366,6 @@ export const HOME_PRESS: readonly HomePressEntry[] = [
   },
 ];
 
-// The quiz the home page features above the others, in its hero.
-export const HOME_FEATURED_QUIZ_SLUG = "mypolitics";
-
 // The hero's picture is the identity quiz's own pattern drawn in the
 // myPolitics blues instead of the quiz's colours (the owner's decision,
 // #617): `--color-mp-light-blue`, `--color-mp-blue`, `--color-mp-dark-blue`
@@ -391,7 +388,7 @@ export const HOME_HERO_SAMPLE_SLIDE_MS = 450;
 // The quizzes of the home page before the catalogue (#615): the landing pages
 // of the quizzes the catalogue does not hold yet still read them.
 export const FEATURED_QUIZ: HomeQuiz = {
-  id: "mypolitics",
+  id: "qt-2025",
   name: msg`myPolitics`,
   categories: [],
   logoUrl: myPoliticsLogo,

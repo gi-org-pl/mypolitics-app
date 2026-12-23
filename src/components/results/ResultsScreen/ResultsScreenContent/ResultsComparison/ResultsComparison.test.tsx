@@ -683,6 +683,19 @@ describe("<ResultsComparison />", () => {
       await waitFor(() => expect(container.firstElementChild).toHaveFocus());
     });
 
+    it("moves the focus to the comparison with another orientation, whose chip is gone from the switch", async () => {
+      const { container } = renderComparison();
+
+      pick("Liberał");
+      const chip = within(
+        screen.getByRole("navigation", { name: "Inne orientacje" }),
+      ).getByRole("button", { name: /^Socjalista/ });
+      chip.focus();
+      fireEvent.click(chip);
+
+      await waitFor(() => expect(container.firstElementChild).toHaveFocus());
+    });
+
     it("leaves the focus alone when the tab is first drawn", () => {
       const { container } = renderComparison();
 
@@ -960,7 +973,7 @@ describe("<ResultsComparison />", () => {
             {...moduleTaker}
             survey={{
               ...moduleTaker.survey,
-              projectId: QUIZ_PROJECT_IDS.mypolitics,
+              projectId: QUIZ_PROJECT_IDS["qt-2025"],
             }}
             linkPeople={LINK}
           />
@@ -973,7 +986,7 @@ describe("<ResultsComparison />", () => {
         screen.getByRole("link", { name: "Rozwiąż quiz i dołącz" }),
       ).toHaveAttribute(
         "href",
-        `/surveys/mypolitics?compare=${LINK_IDS.join(".")}`,
+        `/surveys/qt-2025?compare=${LINK_IDS.join(".")}`,
       );
     });
 

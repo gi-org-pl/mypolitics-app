@@ -24,7 +24,7 @@ test.describe("Feature: What a quiz is about, who made it and who paid for it", 
     });
 
     await test.step("When they open its page", async () => {
-      await openPage(page, "/quizzes/mypolitics");
+      await openPage(page, "/quizzes/qt-2025");
       await expect(
         page.getByRole("heading", { level: 1, name: RESULT_QUIZ_NAME }),
       ).toBeVisible();

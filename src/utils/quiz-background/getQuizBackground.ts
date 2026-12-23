@@ -10,12 +10,13 @@ import { getQuizBackgroundBase } from "./getQuizBackgroundBase";
 import { getQuizBackgroundStyle } from "./getQuizBackgroundStyle";
 import { getQuizColors } from "./getQuizColors";
 import { getQuizPalette } from "./getQuizPalette";
+import { getQuizSeed } from "./getQuizSeed";
 
 // The background of a band of a quiz's landing page: big, rounded, flat
 // shapes in the quiz's colours over the whole band, calm where the text
 // stands; a page that needs the picture fainter scales every colour's share
 // by an intensity, so the same shapes stand calmer on the same base. Pure and
-// deterministic - the slug picks the style and, with the
+// deterministic - the quiz's seed picks the style and, with the
 // style and the size, seeds every random choice - so the server, the
 // prerender and the browser draw the same picture.
 export const getQuizBackground = ({
@@ -33,7 +34,7 @@ export const getQuizBackground = ({
   // colours keeps the plain dark teal, whatever its fallback palette.
   const base = getQuizBackgroundBase(getQuizColors(colors), mode);
   const random = createMulberry32(
-    getFnv1aHash(`${slug}:${style}:${width}x${height}`),
+    getFnv1aHash(`${getQuizSeed(slug)}:${style}:${width}x${height}`),
   );
   const canvas = createQuizBackgroundCanvas({
     width,

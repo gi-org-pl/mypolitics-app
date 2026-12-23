@@ -14,8 +14,16 @@ import {
   DRAFT_ID,
   DRAFT_TITLE,
   draftWithItems,
+  READY_DRAFT_ID,
   readyDraft,
 } from "./draft.fixture";
+import {
+  expectWaitingForReview,
+  savedOnAccount,
+  sendForReview,
+  titleField,
+} from "./editorPath";
+import { mockPublishApi, SURVEY_ID } from "./mockPublishApi";
 import { seedAccountCopy } from "./seedAccountCopy";
 import { seedDrafts } from "./seedDrafts";
 
@@ -136,10 +144,9 @@ const mockDeletableQuizzes = async (
   return deleted;
 };
 
-// Drafts live in the browser: the scenario puts them there from a page of the
-// app, then opens the list.
+// Drafts live in the browser: the scenario puts them there, then opens the
+// list.
 const openListWithDrafts = async (page: Page) => {
-  await openPage(page, "/editor");
   await seedDrafts(page, [draftWithItems, readyDraft]);
   await openPage(page, "/editor");
 };
@@ -193,6 +200,129 @@ test.describe("Feature: The author's quizzes", () => {
       await expect(
         page.getByRole("textbox", { name: "Tytuł quizu", exact: true }),
       ).toHaveValue(DRAFT_TITLE);
+    });
+  });
+
+  test("Scenario: An author signs in from the list and sends a draft they made before", async ({
+    page,
+  }) => {
+    // Routes registered later are asked first: the session is the one of
+    // mockAuthApi, signed out at first, and the rest of the account is the
+    // publishing mock's.
+    const api = await mockPublishApi(page);
+    await mockAuthApi(page);
+
+    await test.step("Given a signed-out author with two drafts saved in this browser", async () => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openListWithDrafts(page);
+      await expect(cards(page)).toHaveCount(2);
+    });
+
+    await test.step("When they follow the sign-in link of the list and continue with Google", async () => {
+      await page
+        .getByRole("main")
+        .getByRole("link", { name: "Zaloguj się" })
+        .click();
+      await page.getByRole("button", { name: "Kontynuuj z Google" }).click();
+    });
+
+    await test.step("Then they are back on the list, signed in, with both drafts", async () => {
+      await expect(page).toHaveURL(/\/editor$/);
+      await expect(
+        page
+          .getByRole("banner")
+          .getByRole("button", { name: MOCK_ACCOUNT.name }),
+      ).toBeVisible();
+      await expect(cards(page)).toHaveCount(2);
+      await expect(
+        page.getByRole("main").getByRole("link", { name: "Zaloguj się" }),
+      ).toBeHidden();
+    });
+
+    await test.step("When they open the draft that is ready", async () => {
+      await page
+        .getByRole("main")
+        .locator(`a[href="/editor/${READY_DRAFT_ID}"]`)
+        .click();
+      await expect(titleField(page)).toHaveValue(DRAFT_TITLE);
+    });
+
+    await test.step("Then it is saved on their account without a change of theirs", async () => {
+      await savedOnAccount(page, "Gotowe do wysłania");
+    });
+
+    await test.step("When they send it for review", async () => {
+      await sendForReview(page);
+    });
+
+    await test.step("Then it waits for review, as the one quiz the account got", async () => {
+      await expectWaitingForReview(page);
+      expect(
+        api.writes.filter(
+          ({ method, path }) => method === "POST" && path === "/survey",
+        ),
+      ).toHaveLength(1);
+      expect(
+        api.writes
+          .filter(({ path }) => path === `/survey/${SURVEY_ID}/status`)
+          .map(({ body }) => body),
+      ).toEqual([{ status: "READY_FOR_REVIEW" }]);
+    });
+  });
+
+  test("Scenario: An author imports a quiz from a file into the list", async ({
+    page,
+  }, testInfo) => {
+    await mockAuthApi(page);
+    const quizFile = testInfo.outputPath("quiz.json");
+
+    const importFile = async (
+      file: string | { name: string; mimeType: string; buffer: Buffer },
+    ) => {
+      const chooser = page.waitForEvent("filechooser");
+      await page.getByRole("button", { name: "Importuj z pliku" }).click();
+      await (await chooser).setFiles(file);
+    };
+
+    await test.step("Given two drafts in the list and a file one of them was exported to", async () => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openListWithDrafts(page);
+      await expect(cards(page)).toHaveCount(2);
+      await cards(page)
+        .first()
+        .getByRole("button", { name: `Więcej: ${DRAFT_TITLE}` })
+        .click();
+      const download = page.waitForEvent("download");
+      await page.getByRole("menuitem", { name: "Eksportuj do pliku" }).click();
+      await (await download).saveAs(quizFile);
+    });
+
+    await test.step("When the author picks a file that is not a quiz", async () => {
+      await importFile({
+        name: "notes.json",
+        mimeType: "application/json",
+        buffer: Buffer.from('{"notes":[]}'),
+      });
+    });
+
+    await test.step("Then the page says so and the list stays as it was", async () => {
+      await expect(page.getByRole("main").getByRole("alert")).toHaveText(
+        "Ten plik nie jest quizem z edytora.",
+      );
+      await expect(cards(page)).toHaveCount(2);
+    });
+
+    await test.step("When they pick the file of the quiz", async () => {
+      await importFile(quizFile);
+    });
+
+    await test.step("Then the quiz joins the list and the message is gone", async () => {
+      await expect(cards(page)).toHaveCount(3);
+      await expect(page.getByText("3 quizy")).toBeVisible();
+      await expect(
+        page.getByRole("article", { name: DRAFT_TITLE, exact: true }),
+      ).toHaveCount(3);
+      await expect(page.getByRole("main").getByRole("alert")).toBeHidden();
     });
   });
 
@@ -539,7 +669,6 @@ test.describe("Feature: The author's quizzes", () => {
 
     await test.step("Given a draft of this browser with its copy on the account, listed once", async () => {
       await page.setViewportSize({ width: 1280, height: 900 });
-      await openPage(page, "/editor");
       await seedDrafts(page, [draftWithItems]);
       await seedAccountCopy(page, {
         draftId: DRAFT_ID,

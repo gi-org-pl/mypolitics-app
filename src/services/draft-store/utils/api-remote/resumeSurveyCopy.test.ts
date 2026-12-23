@@ -1,4 +1,4 @@
-import type { AxiosAdapter } from "axios";
+import { type AxiosAdapter, AxiosError } from "axios";
 import { describe, expect, it } from "vitest";
 
 import { readSurvey } from "@/services/api/utils/survey/readSurvey";
@@ -14,6 +14,7 @@ import {
   ORIENTATION_B,
   QUESTION_ID,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
+import { createApiError } from "@/utils/vitest/api/createApiError";
 import { createApiReply } from "@/utils/vitest/api/createApiReply";
 import { routeRequests } from "@/utils/vitest/api/routeRequests";
 import { createAccountHttp } from "@/utils/vitest/auth/createAccountHttp";
@@ -128,7 +129,13 @@ const resume = (
     status = "DRAFT",
     owned = ["s1"],
     isReadable = true,
-  }: { status?: string; owned?: string[]; isReadable?: boolean } = {},
+    replaced = {},
+  }: {
+    status?: string;
+    owned?: string[];
+    isReadable?: boolean;
+    replaced?: Record<string, AxiosAdapter>;
+  } = {},
 ) => {
   const { survey, sections } = toAnswer(held);
   const routes: Record<string, AxiosAdapter> = {
@@ -145,6 +152,7 @@ const resume = (
         reviewNote: null,
       })),
     ),
+    ...replaced,
   };
 
   return resumeSurveyCopy(
@@ -233,6 +241,33 @@ describe("resumeSurveyCopy()", () => {
         ok: false,
         error: "unreachable",
       });
+    });
+
+    it.each(["GET /v1/survey/s1", "GET /v1/survey/s1/result-sections"])(
+      "is given up when the copy is gone: %s answers 404",
+      async (route) => {
+        const link = createLink({ fingerprint: toFingerprint(half) });
+
+        await expect(
+          resume(link, half, { replaced: { [route]: createApiReply(404) } }),
+        ).resolves.toEqual({ ok: true, value: { ...link, sent: null } });
+      },
+    );
+
+    it.each<[string, AxiosAdapter]>([
+      ["no connection", createApiError(AxiosError.ERR_NETWORK)],
+      ["a timeout", createApiError(AxiosError.ETIMEDOUT)],
+      ["401", createApiReply(401)],
+      ["403", createApiReply(403)],
+      ["429", createApiReply(429)],
+      ["500", createApiReply(500)],
+      ["503", createApiReply(503)],
+    ])("rejects, so the link stays as it is, on %s", async (_, reply) => {
+      const link = createLink({ fingerprint: toFingerprint(half) });
+
+      await expect(
+        resume(link, half, { replaced: { "GET /v1/survey/s1": reply } }),
+      ).rejects.toBeDefined();
     });
   });
 

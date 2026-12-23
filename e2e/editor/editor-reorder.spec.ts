@@ -26,7 +26,6 @@ const draft = {
 };
 
 const open = async (page: Page, search = "") => {
-  await openPage(page, "/editor/not-a-draft");
   await seedDrafts(page, [draft]);
   await openPage(page, `/editor/${DRAFT_ID}${search}`);
 };
@@ -159,5 +158,33 @@ test.describe("Feature: The order of questions and axes", () => {
         .poll(() => axisNames(page))
         .toEqual(["Oś: Budżet", "Oś: Transport"]);
     });
+  });
+});
+
+test.describe("Feature: The order of axes where the page has to scroll", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  // Given a draft with two axes, the first one at the bottom of the window
+  test("Scenario: An author moves an axis to a place out of view", async ({
+    page,
+  }) => {
+    await open(page);
+    await expect
+      .poll(() => axisNames(page))
+      .toEqual(["Oś: Transport", "Oś: Budżet"]);
+    await grip(page, "Transport").evaluate((element) =>
+      element.scrollIntoView({ block: "end" }),
+    );
+
+    // When the author moves it one place down with the keyboard
+    await pickUp(page, "Transport");
+    await page.keyboard.press("ArrowDown");
+
+    // Then the page scrolls to the next place and the axis lands there
+    await expectOver(page, "Transport", "Budżet");
+    await page.keyboard.press("Space");
+    await expect
+      .poll(() => axisNames(page))
+      .toEqual(["Oś: Budżet", "Oś: Transport"]);
   });
 });

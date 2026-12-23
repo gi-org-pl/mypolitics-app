@@ -84,6 +84,20 @@ describe("getLoaderCardState()", () => {
     });
   });
 
+  describe("given a run whose quiz was replaced", () => {
+    it("is quiz-updated, whatever became of the link", () => {
+      for (const link of LINK_STATES) {
+        expect(
+          getLoaderCardState({
+            handIn: HandInState.Replaced,
+            link,
+            isReadyToLeave: false,
+          }),
+        ).toBe("quiz-updated");
+      }
+    });
+  });
+
   describe("given a link that was not sent", () => {
     it("is link-not-sent when the run is ready to leave and the link was not sent", () => {
       expect(

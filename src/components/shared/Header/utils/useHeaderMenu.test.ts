@@ -1,4 +1,5 @@
 import { act, fireEvent, renderHook } from "@testing-library/react";
+import type { KeyboardEvent } from "react";
 import { MemoryRouter, useNavigate } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -10,6 +11,8 @@ const appendElement = <T extends keyof HTMLElementTagNameMap>(tagName: T) => {
 
   return element;
 };
+
+const press = (key: string) => ({ key }) as KeyboardEvent;
 
 const renderOpenMenu = () => {
   const menu = appendElement("nav");
@@ -134,6 +137,36 @@ describe("useHeaderMenu()", () => {
       fireEvent.mouseDown(button);
 
       expect(result.current.isOpen).toBe(true);
+    });
+  });
+
+  describe("when a key is pressed in the open menu", () => {
+    it("closes it on Escape and gives the focus back to its button", () => {
+      const { result, button } = renderOpenMenu();
+
+      act(() => result.current.onKeyDown(press("Escape")));
+
+      expect(result.current.isOpen).toBe(false);
+      expect(button).toHaveFocus();
+    });
+
+    it("keeps it open on any other key", () => {
+      const { result } = renderOpenMenu();
+
+      act(() => result.current.onKeyDown(press("ArrowDown")));
+
+      expect(result.current.isOpen).toBe(true);
+    });
+  });
+
+  describe("when Escape is pressed while the menu is closed", () => {
+    it("leaves the focus alone", () => {
+      const { result, button } = renderOpenMenu();
+      act(() => result.current.close());
+
+      act(() => result.current.onKeyDown(press("Escape")));
+
+      expect(button).not.toHaveFocus();
     });
   });
 

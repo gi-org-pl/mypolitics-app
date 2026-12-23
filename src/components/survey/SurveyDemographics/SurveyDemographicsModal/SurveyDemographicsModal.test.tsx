@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { renderWithInlineClose } from "@/utils/vitest/renderWithInlineClose";
 
 import { SurveyDemographicsModal } from "./SurveyDemographicsModal";
 
@@ -167,6 +168,26 @@ describe("<SurveyDemographicsModal />", () => {
       await user.keyboard("{Escape}");
 
       expect(onClose).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("when the parent renders again with a new close callback", () => {
+    it("does not send the focus to the opener and back", () => {
+      const opener = document.createElement("button");
+      const onFocus = vi.fn();
+
+      document.body.append(opener);
+      opener.focus();
+      opener.addEventListener("focus", onFocus);
+
+      const { rerender } = renderWithInlineClose((close) => (
+        <SurveyDemographicsModal isOpen onClose={close} />
+      ));
+
+      rerender();
+
+      expect(onFocus).not.toHaveBeenCalled();
+      opener.remove();
     });
   });
 });

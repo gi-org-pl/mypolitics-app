@@ -6,6 +6,7 @@ import { renameLegacyParams } from "@/utils/query-params/renameLegacyParams";
 import { isAppQuizSlug } from "@/utils/quiz-slugs/isAppQuizSlug";
 
 import { getLegacyQuizRedirect } from "./getLegacyQuizRedirect";
+import { isHeroAddress } from "./isHeroAddress";
 
 const LANGUAGE_PREFIX = new RegExp(
   `^/(?:${LEGACY_LANGUAGE_PREFIXES.join("|")})(?=/|$)`,
@@ -19,7 +20,7 @@ const toSafePath = (path: string) => `/${path.replace(/^\/+/, "")}`;
 //    (`getLegacyQuizRedirect`);
 // 2. a group of legacy addresses with one replacement
 //    (`LEGACY_PATH_REDIRECTS`), unless the address is a slug of a quiz of
-//    this app;
+//    this app or the standing address of the quiz in the hero;
 // 3. an address that only has a language prefix, which this app does not
 //    use: the same address without it.
 // The prefix is taken off first, so each rule sees one address, and the
@@ -34,7 +35,7 @@ export const getLegacyRedirect = (pathname: string, search = "") => {
 
   const slug = /^\/quizzes\/([^/]+)\/?$/.exec(unprefixed)?.[1];
 
-  if (slug === undefined || !isAppQuizSlug(slug)) {
+  if (slug === undefined || (!isAppQuizSlug(slug) && !isHeroAddress(slug))) {
     const group = LEGACY_PATH_REDIRECTS.find(({ pattern }) =>
       pattern.test(unprefixed),
     );

@@ -323,6 +323,35 @@ describe("toOrientationRequest()", () => {
     });
   });
 
+  describe("given a plain name in the default language and the forms of another", () => {
+    const request = toOrientationRequest(
+      orientation({
+        copies: [
+          { key: "name", lang: "pl", value: "Partia" },
+          { key: "name.m", lang: "en", value: "Candidate" },
+          { key: "name.f", lang: "en", value: "Woman candidate" },
+        ],
+      }),
+      languages,
+    );
+    const read = (generalName?: string) =>
+      toQuizOrientation(
+        orientationResponseSchema.parse({ ...request, generalName }),
+        { isOfficialQuiz: false },
+      );
+
+    it("reads back with the plain name there, and with the forms in their own language", () => {
+      expect(read(request.generalName.pl)).toMatchObject({
+        name: "Partia",
+        nameForms: undefined,
+      });
+      expect(read(request.generalName.en).nameForms).toEqual({
+        masculine: "Candidate",
+        feminine: "Woman candidate",
+      });
+    });
+  });
+
   describe("given a website that is not https", () => {
     it("sends no website", () => {
       expect(

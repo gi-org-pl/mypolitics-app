@@ -1,4 +1,10 @@
-import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -6,6 +12,7 @@ import { DEFAULT_LANGUAGE } from "@/constants/common";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_PROJECT_IDS } from "@/constants/survey";
 import { createResult } from "@/services/api/client/createResult";
+import { findNewerSurveyId } from "@/services/api/client/findNewerSurveyId";
 import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
 import { getResult } from "@/services/api/client/getResult";
 import { getSurvey } from "@/services/api/client/getSurvey";
@@ -28,6 +35,7 @@ import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import SurveyPage from "./surveys.$quizSlug";
 
 vi.mock("@/services/api/client/createResult");
+vi.mock("@/services/api/client/findNewerSurveyId");
 vi.mock("@/services/api/client/getLatestSurvey");
 vi.mock("@/services/api/client/getResult");
 vi.mock("@/services/api/client/getSurvey");
@@ -104,6 +112,30 @@ describe("<SurveyPage />", () => {
     sessionStorage.clear();
   });
 
+  describe("given the standing address of the quiz in the hero", () => {
+    it.each(["mypolitics", "MyPolitics"])(
+      "moves from /surveys/%s to the questionnaire of that quiz, replacing the visit",
+      async (slug) => {
+        const router = renderPage(`/surveys/${slug}?utm_source=x#top`);
+
+        await waitFor(() =>
+          expect(router.state.location).toMatchObject({
+            pathname: "/surveys/qt-2025",
+            search: "?utm_source=x",
+            hash: "#top",
+          }),
+        );
+        expect(router.state.historyAction).toBe("REPLACE");
+        expect(getLatestSurveyMock).toHaveBeenCalledWith(
+          QUIZ_PROJECT_IDS["qt-2025"],
+          DEFAULT_LANGUAGE,
+          { signal: expect.any(AbortSignal) },
+        );
+        expect(getSurvey).not.toHaveBeenCalled();
+      },
+    );
+  });
+
   describe("given a slug of no quiz", () => {
     it("asks the API for a quiz of the community, then shows the not-found page", async () => {
       vi.mocked(getSurvey).mockResolvedValue({
@@ -131,11 +163,11 @@ describe("<SurveyPage />", () => {
     it("reads the quiz of the slug in the language of the app, once", async () => {
       const finish = holdReading();
 
-      renderPage("/surveys/mypolitics");
+      renderPage("/surveys/qt-2025");
 
       expect(getLatestSurveyMock).toHaveBeenCalledTimes(1);
       expect(getLatestSurveyMock).toHaveBeenCalledWith(
-        QUIZ_PROJECT_IDS.mypolitics,
+        QUIZ_PROJECT_IDS["qt-2025"],
         DEFAULT_LANGUAGE,
         { signal: expect.any(AbortSignal) },
       );
@@ -162,7 +194,7 @@ describe("<SurveyPage />", () => {
     it("shows the screen while the quiz loads", async () => {
       const finish = holdReading();
 
-      renderPage("/surveys/mypolitics");
+      renderPage("/surveys/qt-2025");
 
       expect(screen.getByRole("status")).toHaveTextContent("Wczytywanie quizu");
       expect(
@@ -173,7 +205,7 @@ describe("<SurveyPage />", () => {
     });
 
     it("shows the screen when the quiz failed to load, and reads it again on retry", async () => {
-      renderPage("/surveys/mypolitics");
+      renderPage("/surveys/qt-2025");
 
       const retryButton = await screen.findByRole("button", {
         name: "Spróbuj ponownie",
@@ -199,7 +231,7 @@ describe("<SurveyPage />", () => {
         survey: createMigratedSurvey(),
       });
 
-      renderPage("/surveys/mypolitics");
+      renderPage("/surveys/qt-2025");
 
       expect(
         await screen.findByRole("group", { name: PROMPT }),
@@ -216,7 +248,7 @@ describe("<SurveyPage />", () => {
         survey: createMigratedSurvey(),
       });
 
-      renderPage("/surveys/mypolitics");
+      renderPage("/surveys/qt-2025");
 
       await waitFor(() =>
         expect(document.title).toBe("Quiz testowy | myPolitics"),
@@ -229,7 +261,7 @@ describe("<SurveyPage />", () => {
         survey: createMigratedSurvey(),
       });
 
-      renderPage("/surveys/mypolitics?debug");
+      renderPage("/surveys/qt-2025?debug");
 
       expect(
         await screen.findByRole(
@@ -247,7 +279,7 @@ describe("<SurveyPage />", () => {
         survey: createSurvey({ resultModules: [] }),
       });
 
-      renderPage("/surveys/mypolitics");
+      renderPage("/surveys/qt-2025");
 
       expect(
         await screen.findByRole("heading", {
@@ -265,7 +297,7 @@ describe("<SurveyPage />", () => {
         status: SurveyLoadStatus.NotFound,
       });
 
-      renderPage("/surveys/mypolitics");
+      renderPage("/surveys/qt-2025");
 
       expect(
         await screen.findByRole("heading", {
@@ -305,12 +337,12 @@ describe("<SurveyPage />", () => {
         survey,
       });
 
-      const router = renderPage("/surveys/mypolitics");
+      const router = renderPage("/surveys/qt-2025");
 
       // The quiz is read first; the loader starts once it is there.
       await act(async () => undefined);
 
-      expect(router.state.location.pathname).toBe("/surveys/mypolitics");
+      expect(router.state.location.pathname).toBe("/surveys/qt-2025");
 
       for (let elapsed = 0; elapsed < LOADER_STAY_MS; elapsed += 1200) {
         await act(() => vi.advanceTimersByTimeAsync(1200));
@@ -323,9 +355,9 @@ describe("<SurveyPage />", () => {
       const { router, id } = await finishLoader();
 
       // The quiz is finished before the full result is asked for.
-      expect(router.state.location.pathname).toBe("/surveys/mypolitics");
+      expect(router.state.location.pathname).toBe("/surveys/qt-2025");
       expect(track).toHaveBeenCalledWith("survey_finish", {
-        quiz: "mypolitics",
+        quiz: "qt-2025",
       });
 
       openFullResult();
@@ -389,7 +421,7 @@ describe("<SurveyPage />", () => {
       const { id } = store.getState();
       const router = renderPage("/results/1");
 
-      await act(() => router.navigate("/surveys/mypolitics"));
+      await act(() => router.navigate("/surveys/qt-2025"));
 
       expect(
         await screen.findByRole("group", { name: PROMPT }),
@@ -403,7 +435,7 @@ describe("<SurveyPage />", () => {
       const { store } = leaveShortResults();
       const { id } = store.getState();
 
-      renderPage("/surveys/mypolitics");
+      renderPage("/surveys/qt-2025");
 
       expect(
         await screen.findByRole("button", { name: "Zobacz pełne wyniki" }),
@@ -426,7 +458,7 @@ describe("<SurveyPage />", () => {
 
       const router = renderPage("/results/1");
 
-      await act(() => router.navigate("/surveys/mypolitics"));
+      await act(() => router.navigate("/surveys/qt-2025"));
 
       expect(
         await screen.findByRole("group", { name: survey.questions[1].text }),
@@ -462,7 +494,7 @@ describe("<SurveyPage />", () => {
       });
 
       const router = renderPage(
-        `/surveys/mypolitics?compare=${FRIEND_IDS[0]}.${FRIEND_IDS[1]}&name=&name=Ola`,
+        `/surveys/qt-2025?compare=${FRIEND_IDS[0]}.${FRIEND_IDS[1]}&name=&name=Ola`,
       );
 
       await act(async () => undefined);
@@ -506,7 +538,7 @@ describe("<SurveyPage />", () => {
         survey,
       });
 
-      const router = renderPage("/surveys/mypolitics?compare=//evil.example");
+      const router = renderPage("/surveys/qt-2025?compare=//evil.example");
 
       await act(async () => undefined);
 
@@ -521,9 +553,53 @@ describe("<SurveyPage />", () => {
     });
   });
 
+  describe("when the quiz was replaced by a newer version while it was taken", () => {
+    it("starts anew in that version, and keeps the comparison the taker joined", async () => {
+      const survey = createMigratedSurvey();
+      const newerSurvey = createMigratedSurvey();
+      const comparison = `?compare=${FRIEND_IDS[0]}&name=Ola`;
+
+      getSurveySessionStore(survey).setState(
+        {
+          ...createStartedSession(survey, survey.questions.length),
+          phase: "results-calculation",
+        },
+        true,
+      );
+      getLatestSurveyMock.mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey,
+      });
+      vi.mocked(createResult).mockResolvedValue(CreateResultOutcome.Refused);
+      vi.mocked(findNewerSurveyId).mockResolvedValue(newerSurvey.id);
+      vi.mocked(getSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: newerSurvey,
+      });
+
+      const router = renderPage(`/surveys/qt-2025${comparison}`);
+
+      fireEvent.click(
+        within(await screen.findByRole("alert")).getByRole("button", {
+          name: "Zacznij od nowa",
+        }),
+      );
+
+      expect(
+        await screen.findByRole("group", { name: PROMPT }),
+      ).toBeInTheDocument();
+      expect(router.state.location.pathname).toBe(PATHS.survey(newerSurvey.id));
+      expect(router.state.location.search).toBe(comparison);
+      expect(router.state.historyAction).toBe("REPLACE");
+      expect(getSurvey).toHaveBeenCalledWith(newerSurvey.id, DEFAULT_LANGUAGE, {
+        signal: expect.any(AbortSignal),
+      });
+    });
+  });
+
   describe("when the address changes to another quiz", () => {
     it("reads the other quiz", async () => {
-      const router = renderPage("/surveys/mypolitics");
+      const router = renderPage("/surveys/qt-2025");
 
       await screen.findByRole("button", { name: "Spróbuj ponownie" });
       await act(() => router.navigate("/surveys/prezydencki2025"));

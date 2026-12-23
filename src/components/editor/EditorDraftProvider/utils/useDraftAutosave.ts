@@ -186,10 +186,16 @@ export const useDraftAutosave = (
   );
 
   // Leaving the editor - a link to another page or another draft - saves an
-  // edit still waiting for its delay at once, so it is never lost.
+  // edit still waiting for its delay at once, and tries again to save one
+  // the browser refused. A draft waiting for review has no edits: there a
+  // withdrawal failed, not a save.
   useEffect(
     () => () => {
-      if (statusRef.current === "unsaved") void saveNowRef.current();
+      const isRefused =
+        statusRef.current === "failed" && draftRef.current.status === "draft";
+
+      if (statusRef.current === "unsaved" || isRefused)
+        void saveNowRef.current();
     },
     [],
   );

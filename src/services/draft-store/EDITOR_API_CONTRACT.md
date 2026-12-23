@@ -59,7 +59,7 @@ for. Names and descriptions become plain translated texts again. Details in "Pro
 
 Four drafts: the editor's sample quiz (`createReadySampleQuiz`) with every orientation, category, axis, answer
 and module key filled at least once and an English translation of part of it, and three quiz bundles read the
-way the editor imports them (`mypolitics` - 58 orientations, compass axes and every module type;
+way the editor imports them (`qt-2025` - 58 orientations, compass axes and every module type;
 `prezydencki2025` - candidates with photos and for/against answers; `wyborczy-2023` - parties with logos and
 icons). For each draft:
 
@@ -80,7 +80,7 @@ icons). For each draft:
 | Draft           | Requests | Refused by the API | Fields     | Same       | Lost    | Bent    | Added on the way back |
 | --------------- | -------- | ------------------ | ---------- | ---------- | ------- | ------- | --------------------- |
 | sample (pl, en) | 65       | 5                  | 285        | 245        | 15      | 25      | 61                    |
-| mypolitics      | 253      | 117                | 4 816      | 4 742      | 74      | 0       | 37                    |
+| qt-2025         | 253      | 117                | 4 816      | 4 742      | 74      | 0       | 37                    |
 | prezydencki2025 | 141      | 47                 | 3 535      | 3 391      | 32      | 112     | 10                    |
 | wyborczy-2023   | 161      | 39                 | 2 050      | 2 030      | 20      | 0       | 0                     |
 | **total**       | **620**  | **208**            | **10 686** | **10 408** | **141** | **137** | **108**               |
@@ -255,13 +255,16 @@ Since the API takes an incomplete draft (API #562), a creator's draft is written
 change. The fields above travel exactly as they do on a send; only the texts the API takes no empty value for are held
 back while they are empty (`toSavablePayload`): a draft without a title is not written until it has one, a title
 cleared later keeps the one the account has, and a question whose text or an answer's text is empty keeps the version
-the account has, or waits until it is filled. An admin's session writes nothing until it sends.
+the account has, or waits until it is filled. The link of such a copy is `isPartial`: the account lacks something of the
+draft, so opening the draft never takes the account's version over it. An admin's session writes nothing until it
+sends. A link keeps the account that wrote the copy (`accountId`), and another creator signed in on the same browser
+writes nothing of that quiz.
 
 The API has no revision or time of the last change of a survey, so another device's change of the copy is found by a
 fingerprint of what `GET /v1/survey/{id}` and its result sections answer in the default language (content fields
-only, `COPY_CONTENT_KEYS`), read after each write and compared before the next one. What it does not see: a change
-made between a write and the read after it, a change of a text in another language only, and a copy whose fingerprint
-could not be read after the last write (the next write goes ahead).
+only, `COPY_CONTENT_KEYS`), read after each write and compared before the next one, a save or a send. What it does
+not see: a change made between a write and the read after it, a change of a text in another language only, and a copy
+whose fingerprint could not be read after the last write (the next write goes ahead).
 
 A write that breaks off half way leaves the copy between two contents. Its link then remembers what was being written
 (`attempt`) and the fingerprint read right after the break, and the next write first reads the copy back
@@ -269,7 +272,9 @@ A write that breaks off half way leaves the copy between two contents. Its link 
 fingerprint is still the known one, or its content is what the broken write was sending. Any other copy may hold
 another device's change: the author is asked, as with any conflict, and nothing is written or deleted. A new survey
 that was never whole and cannot be told to be this device's own is given up instead: the next write makes another, and
-the one left behind is deleted only while its fingerprint is the known one.
+the one left behind is deleted only while its fingerprint is the known one. A copy the read finds gone (`404`, which
+the API answers only for a survey that does not exist) has nothing to go on from either, so the next write makes a new
+survey; any other failure keeps the copy and what was being written.
 
 `PUT /v1/survey/{id}/status` to READY_FOR_REVIEW answers `422` with `context.problems: [{ code, path }]` when the
 survey is incomplete. The editor turns each path's API id back into the draft's id through the copy's link

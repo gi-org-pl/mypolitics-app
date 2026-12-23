@@ -7,7 +7,7 @@ describe("hasQuizLanding()", () => {
     it("returns true", () => {
       expect(hasQuizLanding("prezydencki2025")).toBe(true);
       expect(hasQuizLanding("filozoficzny")).toBe(true);
-      expect(hasQuizLanding("MyPolitics")).toBe(true);
+      expect(hasQuizLanding("QT-2025")).toBe(true);
     });
   });
 

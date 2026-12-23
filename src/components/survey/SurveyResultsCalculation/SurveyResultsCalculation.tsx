@@ -4,7 +4,10 @@ import { SurveyResultField } from "@/components/survey/SurveyResultField/SurveyR
 import { SurveyResultMessage } from "@/components/survey/SurveyResultMessage/SurveyResultMessage";
 import { withKeys } from "@/utils/array/withKeys";
 import { RESULTS_CALCULATION_MESSAGES } from "./SurveyResultsCalculation.constants";
-import type { SurveyResultsCalculationProps } from "./SurveyResultsCalculation.types";
+import type {
+  ResultsCalculationMessageState,
+  SurveyResultsCalculationProps,
+} from "./SurveyResultsCalculation.types";
 import { SurveyResultsCalculationLine } from "./SurveyResultsCalculationLine/SurveyResultsCalculationLine";
 
 // The loader card: the field of rings, and under it the two result actions,
@@ -21,11 +24,18 @@ export const SurveyResultsCalculation = ({
   state,
   lines,
   onRetry,
+  onStartOver,
   onSeeResults,
 }: SurveyResultsCalculationProps) => {
   const { i18n, t } = useLingui();
   const message =
     state === "running" ? undefined : RESULTS_CALCULATION_MESSAGES[state];
+  const actions: Record<ResultsCalculationMessageState, () => void> = {
+    "failed-not-saved": onRetry,
+    "quiz-updated": onStartOver,
+    "failed-not-ready": onRetry,
+    "link-not-sent": onSeeResults,
+  };
 
   return (
     <div className="flex w-full min-w-0 flex-col items-center gap-4">
@@ -44,12 +54,12 @@ export const SurveyResultsCalculation = ({
             ))}
           </ul>
         )}
-        {message !== undefined && (
+        {state !== "running" && message !== undefined && (
           <SurveyResultMessage
             key={state}
             text={i18n._(message.text)}
             actionLabel={i18n._(message.actionLabel)}
-            onAction={state === "link-not-sent" ? onSeeResults : onRetry}
+            onAction={actions[state]}
           />
         )}
       </SurveyResultField>
