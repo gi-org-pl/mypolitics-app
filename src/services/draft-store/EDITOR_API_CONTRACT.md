@@ -255,13 +255,16 @@ Since the API takes an incomplete draft (API #562), a creator's draft is written
 change. The fields above travel exactly as they do on a send; only the texts the API takes no empty value for are held
 back while they are empty (`toSavablePayload`): a draft without a title is not written until it has one, a title
 cleared later keeps the one the account has, and a question whose text or an answer's text is empty keeps the version
-the account has, or waits until it is filled. An admin's session writes nothing until it sends.
+the account has, or waits until it is filled. The link of such a copy is `isPartial`: the account lacks something of the
+draft, so opening the draft never takes the account's version over it. An admin's session writes nothing until it
+sends. A link keeps the account that wrote the copy (`accountId`), and another creator signed in on the same browser
+writes nothing of that quiz.
 
 The API has no revision or time of the last change of a survey, so another device's change of the copy is found by a
 fingerprint of what `GET /v1/survey/{id}` and its result sections answer in the default language (content fields
-only, `COPY_CONTENT_KEYS`), read after each write and compared before the next one. What it does not see: a change
-made between a write and the read after it, a change of a text in another language only, and a copy whose fingerprint
-could not be read after the last write (the next write goes ahead).
+only, `COPY_CONTENT_KEYS`), read after each write and compared before the next one, a save or a send. What it does
+not see: a change made between a write and the read after it, a change of a text in another language only, and a copy
+whose fingerprint could not be read after the last write (the next write goes ahead).
 
 A write that breaks off half way leaves the copy between two contents. Its link then remembers what was being written
 (`attempt`) and the fingerprint read right after the break, and the next write first reads the copy back

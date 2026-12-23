@@ -1177,8 +1177,54 @@ describe("createSurveyApiRemote()", () => {
 
       await expect(remote.save(createTestDraft(), link)).resolves.toEqual({
         ok: true,
-        value: link,
+        value: { ...link, accountId: "account-1", isPartial: false },
       });
+      expect(routesCalled()).toEqual(["GET /v1/account/me"]);
+    });
+
+    it("remembers that the copy leaves out a question without a text, until a write has it whole", async () => {
+      const unfinished: SurveyPayload = {
+        ...PAYLOAD,
+        questions: [
+          ...PAYLOAD.questions,
+          {
+            draftId: "q2",
+            request: { ...PAYLOAD.questions[0].request, text: { pl: "" } },
+          },
+        ],
+      };
+      vi.mocked(toSurveyPayload).mockReturnValue({
+        ok: true,
+        payload: unfinished,
+      });
+      const { remote } = setup();
+
+      const partial = await remote.save(createTestDraft(), sentLink());
+
+      expect(partial).toMatchObject({
+        ok: true,
+        value: { sent: PAYLOAD, isPartial: true },
+      });
+
+      vi.mocked(toSurveyPayload).mockReturnValue({
+        ok: true,
+        payload: PAYLOAD,
+      });
+
+      await expect(
+        remote.save(createTestDraft(), partial.ok ? partial.value : undefined),
+      ).resolves.toMatchObject({ ok: true, value: { isPartial: false } });
+    });
+
+    it("writes nothing of a copy another account wrote", async () => {
+      const { remote, routesCalled } = setup();
+
+      await expect(
+        remote.save(
+          createTestDraft(),
+          sentLink({ accountId: "account-2", sent: null }),
+        ),
+      ).resolves.toEqual({ ok: false, error: "forbidden", link: undefined });
       expect(routesCalled()).toEqual(["GET /v1/account/me"]);
     });
 
@@ -1243,6 +1289,21 @@ describe("createSurveyApiRemote()", () => {
       expect(routesCalled()).toEqual(["GET /v1/account/me"]);
     });
 
+    it.each([
+      ["cannot be reached", createApiError("ERR_NETWORK")],
+      ["breaks", createApiReply(500)],
+    ])(
+      "is unreachable, not signed-out, while the session's API %s",
+      async (_, reply) => {
+        const { remote } = setup({ "GET /v1/account/me": reply });
+
+        await expect(remote.save(createTestDraft())).resolves.toMatchObject({
+          ok: false,
+          error: "unreachable",
+        });
+      },
+    );
+
     it("is signed-out without a session", async () => {
       const { remote } = setup({ "GET /v1/account/me": createApiReply(401) });
 
@@ -1260,7 +1321,35 @@ describe("createSurveyApiRemote()", () => {
       await expect(remote.save(createTestDraft())).resolves.toMatchObject({
         ok: false,
         error: "unreachable",
-        link: { surveyId: "api-1", sent: null },
+        link: { surveyId: "api-1", sent: null, accountId: "account-1" },
+      });
+    });
+  });
+
+  describe("publish() given a copy with an account", () => {
+    it("writes nothing when another creator's account wrote it", async () => {
+      const { remote, routesCalled } = setup();
+
+      await expect(
+        remote.publish(createTestDraft(), sentLink({ accountId: "account-2" })),
+      ).resolves.toEqual({ ok: false, error: "forbidden", link: undefined });
+      expect(routesCalled()).toEqual(["GET /v1/account/me"]);
+    });
+
+    it("sends it from an admin's session and keeps it the creator's", async () => {
+      const { remote } = setup({
+        "GET /v1/account/me": createApiReply(200, {
+          ...ACCOUNT,
+          roles: ["CREATOR", "ADMIN"],
+        }),
+        "PUT /v1/survey/api-old/status": createApiReply(200, READY_FOR_REVIEW),
+      });
+
+      await expect(
+        remote.publish(createTestDraft(), sentLink({ accountId: "account-2" })),
+      ).resolves.toMatchObject({
+        ok: true,
+        value: { surveyId: "api-old", accountId: "account-2" },
       });
     });
   });
