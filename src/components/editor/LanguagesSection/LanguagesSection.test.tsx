@@ -1,4 +1,5 @@
-import { fireEvent, screen, within } from "@testing-library/react";
+import { act, fireEvent, screen, within } from "@testing-library/react";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -133,6 +134,33 @@ describe("<LanguagesSection />", () => {
       renderSection({ default: "pl", supported: ["pl", "en", "uk", "de"] });
 
       expect(screen.queryByRole("button", { name: "Dodaj język" })).toBeNull();
+    });
+  });
+
+  describe("when the removed language is gone", () => {
+    it("moves the focus to the section", () => {
+      const Section = () => {
+        const [supported, setSupported] = useState(["pl", "en"]);
+
+        return (
+          <LanguagesSection
+            languages={{ default: "pl", supported }}
+            onAdd={vi.fn()}
+            onRemove={(code) =>
+              setSupported(supported.filter((each) => each !== code))
+            }
+          />
+        );
+      };
+      renderWithI18n(<Section />);
+      const button = screen.getByRole("button", { name: "Usuń: angielski" });
+
+      act(() => button.focus());
+      fireEvent.click(button);
+      fireEvent.keyDown(screen.getByRole("slider"), { key: "Enter" });
+
+      expect(rows()).toHaveLength(1);
+      expect(screen.getByRole("region", { name: "Języki" })).toHaveFocus();
     });
   });
 });

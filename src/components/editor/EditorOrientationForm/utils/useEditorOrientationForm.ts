@@ -30,6 +30,7 @@ const GENDERED_NAME_KEYS = ["name.m", "name.f"];
 export const useEditorOrientationForm = (
   orientationId: string | undefined,
   onClose: () => void,
+  onDelete?: (id: string) => void,
 ) => {
   const { i18n } = useLingui();
   const { draft, apply } = useEditorDraft();
@@ -85,6 +86,7 @@ export const useEditorOrientationForm = (
     },
     onDelete: orientation
       ? () => {
+          onDelete?.(orientation.id);
           apply((current) =>
             removeListItem(current, "orientations", orientation.id),
           );
