@@ -107,7 +107,12 @@ export interface DraftAssetRef {
 // which store is behind it: the browser's now, the API's after integration.
 // Every adapter passes the same contract tests (`describeDraftStoreContract`).
 export interface QuizDraftStore {
-  list(): Promise<DraftSummary[]>; // newest first
+  // Newest first. The store that talks to the API then asks it for the
+  // statuses of the copies, and gives the list again if one changed; without
+  // the callback it does not ask.
+  list(
+    onStatusChange?: (summaries: DraftSummary[]) => void,
+  ): Promise<DraftSummary[]>;
   load(id: string): Promise<DraftLoadResult>;
   create(draft: QuizDraft): Promise<DraftStoreResult>;
   // Creates a draft that continues a survey of the account its owner can
