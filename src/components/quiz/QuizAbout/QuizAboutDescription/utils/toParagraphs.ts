@@ -1,8 +1,10 @@
-// The paragraphs of a quiz's description, by its line breaks. The marks of
-// bold text some authors type are left out.
+import { decodeMarkdownCharacters } from "./decodeMarkdownCharacters";
+import { stripMarkdownMarks } from "./stripMarkdownMarks";
+
+// The paragraphs of a quiz's description, by its line breaks, as plain text:
+// a description written in the editor is Markdown.
 export const toParagraphs = (text: string): string[] =>
   text
-    .replaceAll("**", "")
     .split(/\n+/)
-    .map((paragraph) => paragraph.trim())
+    .map((line) => decodeMarkdownCharacters(stripMarkdownMarks(line)).trim())
     .filter(Boolean);

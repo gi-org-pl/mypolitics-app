@@ -20,7 +20,7 @@ import {
   forgetSignInReturn,
   peekSignInReturn,
 } from "@/utils/auth/signInReturn";
-import { useAuthSession } from "@/utils/auth/useAuthSession";
+import { useConfirmedSession } from "@/utils/auth/useConfirmedSession";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 import { toSafeNextPath } from "@/utils/url/toSafeNextPath";
 
@@ -38,10 +38,11 @@ export const meta = ({ matches }: MetaArgs) =>
 // in, the page sends the person to `next` - the one in its address, or the
 // one a Google sign-in left in the tab - a path inside the app, or home; the
 // visit to this page is replaced, so going back does not land on it again.
-// It shows nothing until the session is known.
+// It shows nothing until the session is known; one the app already held is
+// asked for again first, so an ended session gets the card, not a way back.
 export default function SignInPage() {
   const { t } = useLingui();
-  const { session } = useAuthSession();
+  const session = useConfirmedSession();
   const [searchParams] = useSearchParams();
   const { pathname, search, hash } = useLocation();
   const navigate = useNavigate();

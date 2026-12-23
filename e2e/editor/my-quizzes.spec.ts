@@ -6,7 +6,7 @@ import {
   test,
 } from "@playwright/test";
 
-import { mockAuthApi } from "../account/mockAuthApi";
+import { MOCK_ACCOUNT, mockAuthApi } from "../account/mockAuthApi";
 import { REVIEWED_QUIZ } from "../admin/mockAdminQuizApi";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
@@ -238,6 +238,57 @@ test.describe("Feature: The author's quizzes", () => {
     await test.step("Then only the returned quiz is listed", async () => {
       await expect(cards(page)).toHaveCount(1);
       await expect(cards(page)).toContainText("Miasto, w którym chcę żyć");
+    });
+  });
+
+  test("Scenario: An author whose session ended signs in again from the list", async ({
+    page,
+  }) => {
+    const header = page.getByRole("banner");
+
+    await test.step("Given an author on the home page, whose session ended after it opened", async () => {
+      await mockAuthApi(page, { signedIn: true });
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openPage(page, "/");
+      await expect(
+        header.getByRole("button", { name: MOCK_ACCOUNT.name }),
+      ).toBeVisible();
+      await mockAuthApi(page);
+      await page.route("**/v1/account/me/surveys**", (route) =>
+        route.request().method() === "OPTIONS"
+          ? answer(route, 204)
+          : answer(route, 401, { statusCode: 401, message: "Unauthorized" }),
+      );
+    });
+
+    await test.step('When they choose "Moje quizy" in the account menu', async () => {
+      await header.getByRole("button", { name: MOCK_ACCOUNT.name }).click();
+      await header.getByRole("link", { name: "Moje quizy" }).click();
+    });
+
+    await test.step("Then the header no longer shows them signed in", async () => {
+      await expect(page).toHaveURL(/\/editor$/);
+      await expect(
+        header.getByRole("link", { name: "Zaloguj się" }),
+      ).toBeVisible();
+    });
+
+    await test.step("When they press the sign-in link of the list", async () => {
+      await page
+        .getByRole("main")
+        .getByRole("link", { name: "Zaloguj się" })
+        .click();
+    });
+
+    await test.step("Then the sign-in page asks them to sign in", async () => {
+      await expect(page).toHaveURL(/\/sign-in\?next=%2Feditor$/);
+      await expect(
+        page.getByRole("heading", {
+          level: 1,
+          name: "Zaloguj się",
+          exact: true,
+        }),
+      ).toBeVisible();
     });
   });
 

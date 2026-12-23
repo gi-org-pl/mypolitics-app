@@ -12,6 +12,9 @@ import { readSurveyFromApi } from "@/services/draft-store/utils/api-import/readS
 import { toSurveyPayload } from "@/services/draft-store/utils/api-publish/toSurveyPayload";
 import { withoutImages } from "@/services/draft-store/utils/api-publish/withoutImages";
 import { needsNewSurvey } from "@/services/draft-store/utils/api-remote/needsNewSurvey";
+import { OwnershipError } from "@/services/draft-store/utils/api-remote/OwnershipError";
+import { resumeSurveyCopy } from "@/services/draft-store/utils/api-remote/resumeSurveyCopy";
+import { toBrokenOffLink } from "@/services/draft-store/utils/api-remote/toBrokenOffLink";
 import { toRemoteError } from "@/services/draft-store/utils/api-remote/toRemoteError";
 import { updateSurveyCopy } from "@/services/draft-store/utils/api-remote/updateSurveyCopy";
 import { writeSurveyCopy } from "@/services/draft-store/utils/api-remote/writeSurveyCopy";
@@ -72,11 +75,14 @@ export const createSurveyApiRemote = (
 ): DraftRemote => {
   // Writes the copy - the payload of the draft for a send, what
   // `toSavablePayload` keeps of it for a save - and tells what the account
-  // holds of it afterwards. A copy that broke off half way is given back
-  // without its payload, so the next write makes a new survey.
+  // holds of it afterwards. A copy a write broke off on is given back with
+  // that write's payload, and the next write goes on from what the API holds
+  // of it: it stops when another device may have changed the copy since. A
+  // new survey the sender may not keep writing is given back without its
+  // payload, so the next write makes another.
   const write = async (
     draft: QuizDraft,
-    link: PublicationLink | undefined,
+    known: PublicationLink | undefined,
     isSave: boolean,
   ): Promise<RemoteResult<PublicationLink>> => {
     const account = await getCurrentAccount(http).catch(() => null);
@@ -91,10 +97,27 @@ export const createSurveyApiRemote = (
     if (!built.ok) return fail("language");
 
     const full = isAdmin ? built.payload : withoutImages(built.payload);
+    const isEditable =
+      !!known && EDITABLE_PUBLICATION_STATUSES.includes(known.status);
+    let link = known;
+
+    if (known?.attempt && isEditable) {
+      const resumed = await resumeSurveyCopy(
+        http,
+        { ...known, attempt: known.attempt },
+        {
+          read: read ?? getSurveyDraft,
+          sender: { accountId: account.id, isAdmin },
+        },
+      ).catch((error: unknown) => fail(toRemoteError(error)));
+
+      if (!resumed.ok) return resumed;
+
+      link = resumed.value;
+    }
+
     const canUpdate =
-      !!link?.sent &&
-      EDITABLE_PUBLICATION_STATUSES.includes(link.status) &&
-      !needsNewSurvey(link.sent, full);
+      !!link?.sent && isEditable && !needsNewSurvey(link.sent, full);
     const payload: SurveyPayload | undefined = isSave
       ? toSavablePayload(full, canUpdate ? link?.sent : undefined)
       : full;
@@ -105,7 +128,8 @@ export const createSurveyApiRemote = (
     if (canUpdate && link?.sent && isDeepEqual(link.sent, payload))
       return { ok: true, value: link };
 
-    let progress = link;
+    // The copy being written: none until a new survey exists.
+    let progress = canUpdate ? link : undefined;
 
     try {
       const copy =
@@ -138,10 +162,12 @@ export const createSurveyApiRemote = (
         },
       };
     } catch (error) {
-      return fail(
-        toRemoteError(error),
-        progress && { ...progress, sent: null },
-      );
+      const reason = toRemoteError(error);
+
+      if (!progress || error instanceof OwnershipError)
+        return fail(reason, progress ?? link);
+
+      return fail(reason, await toBrokenOffLink(http, progress, payload));
     }
   };
 

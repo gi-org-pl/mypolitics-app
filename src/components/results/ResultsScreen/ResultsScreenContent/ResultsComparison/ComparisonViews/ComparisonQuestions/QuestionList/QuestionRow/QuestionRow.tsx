@@ -11,9 +11,8 @@ import type { QuestionRowProps } from "./QuestionRow.types";
 // belong to the question. Nothing opens: the answers of up to six people are
 // all there is to see.
 //
-// The card is tinted by how the taker and the other side stand on the
-// question, and the mark beside the question - a tick or a cross - says the
-// same without the colour; it is read out as a word. A question that cannot
+// The card is tinted by how the people stand on the question, and the mark
+// beside the question - a tick or a cross - says the same without the colour; it is read out as a word. A question that cannot
 // be compared has neither, and says so to a screen reader.
 //
 // Its padding is the 16 px of the design less its 1 px border.

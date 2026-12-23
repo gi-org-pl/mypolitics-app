@@ -15,6 +15,8 @@ vi.mock("@/utils/url/goToUrl", () => ({ goToUrl: vi.fn() }));
 
 const GOOGLE_URL = "https://api.mypolitics.test/api/v1/session/google";
 
+const MALFORMED = "To nie wygląda na adres e-mail.";
+
 const renderFlow = (
   error?: SignInError,
   isSetupAsked = false,
@@ -166,6 +168,27 @@ describe("SignInFlow", () => {
       expect(await screen.findByRole("alert")).toHaveTextContent(
         "Nieprawidłowy e-mail lub hasło",
       );
+    });
+  });
+
+  describe("given an address the API refused", () => {
+    it("says so under the field, each time, and shows no other message", async () => {
+      const client = {
+        signInWithPassword: vi
+          .fn()
+          .mockResolvedValue({ kind: "invalid-email" }),
+      };
+      renderFlow(undefined, false, client);
+
+      for (const times of [1, 2]) {
+        screen.getByLabelText("Hasło").focus();
+        signInWithPassword();
+
+        expect(client.signInWithPassword).toHaveBeenCalledTimes(times);
+        expect(await screen.findByText(MALFORMED)).toBeInTheDocument();
+        expect(screen.getByLabelText("E-mail")).toHaveFocus();
+      }
+      expect(screen.queryByText("Coś poszło nie tak")).toBeNull();
     });
   });
 

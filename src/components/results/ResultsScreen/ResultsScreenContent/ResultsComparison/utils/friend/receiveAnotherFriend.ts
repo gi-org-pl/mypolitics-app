@@ -13,8 +13,10 @@ import { toFriendsState } from "./toFriendsState";
 
 // The read of the result asked for through the entry of one more friend
 // ended. A result that can be used joins the comparison as the last friend,
-// the entry closes and the view shown stays; one that cannot is refused in
-// the entry. A read that was not waited for changes nothing. A comparison
+// the entry closes, and the view shown with its filter and a pair opened
+// meanwhile stay; one that cannot is refused in the entry. The note of the
+// missing goes: the new friend may take the letter it names. A read that was
+// not waited for changes nothing. A comparison
 // opened from a link keeps the result of the page with its people, so that
 // result does not take a place of the friends.
 export const receiveAnotherFriend = (
@@ -53,5 +55,7 @@ export const receiveAnotherFriend = (
       nameFriend,
     ),
     view: state.view,
+    questionFilter: state.questionFilter,
+    pair: state.pair,
   };
 };

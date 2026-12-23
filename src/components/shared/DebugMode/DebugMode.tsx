@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 
+import { ErrorBoundary } from "@/components/shared/ErrorBoundary/ErrorBoundary";
 import { useDebugMode } from "@/utils/debug/useDebugMode";
 
 import { LazyDebugBadge } from "./DebugMode.constants";
@@ -12,8 +13,10 @@ export const DebugMode = () => {
   if (!isActive) return null;
 
   return (
-    <Suspense fallback={null}>
-      <LazyDebugBadge onTurnOff={turnOff} />
-    </Suspense>
+    <ErrorBoundary>
+      <Suspense fallback={null}>
+        <LazyDebugBadge onTurnOff={turnOff} />
+      </Suspense>
+    </ErrorBoundary>
   );
 };

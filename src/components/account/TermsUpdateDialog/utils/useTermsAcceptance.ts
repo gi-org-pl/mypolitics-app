@@ -7,16 +7,16 @@ export type TermsAcceptanceError = "terms-outdated" | "failed";
 
 // The answer to the changed terms: "Akceptuję" sends the version the app
 // knows and reads the session again, which then says the terms are current
-// and the dialog goes; a version the API no longer holds as current asks
-// for a reload. When the session read after the acceptance still says the
-// terms are outdated (the read failed, or the API did not take it), the
-// dialog says it did not work instead of staying as it was. "Wyloguj się"
-// ends the session instead.
+// and the dialog goes; a session that has ended is read again too, and the
+// dialog goes with it. A version the API no longer holds as current asks for
+// a reload. When the session read again still says the terms are outdated
+// (the read failed, or the API did not take it), the dialog says it did not
+// work instead of staying as it was. Signing out ends the session instead.
 export const useTermsAcceptance = () => {
   const { session, client, refresh, signOut } = useAuthSession();
   const [isBusy, setIsBusy] = useState(false);
   const [error, setError] = useState<TermsAcceptanceError>();
-  const [hasAccepted, setHasAccepted] = useState(false);
+  const [isSettled, setIsSettled] = useState(false);
   const isOutdated =
     session.status === "signed-in" && !session.account.termsUpToDate;
 
@@ -24,15 +24,15 @@ export const useTermsAcceptance = () => {
     if (isBusy) return;
     setIsBusy(true);
     setError(undefined);
-    setHasAccepted(false);
+    setIsSettled(false);
 
     const outcome = await settleRequest(() =>
       client.acceptTerms(ACCOUNT_TERMS_VERSION),
     );
 
-    if (outcome.kind === "done") {
+    if (outcome.kind === "done" || outcome.kind === "signed-out") {
       await refresh();
-      setHasAccepted(true);
+      setIsSettled(true);
     } else {
       setError(outcome.kind === "terms-outdated" ? "terms-outdated" : "failed");
     }
@@ -49,7 +49,7 @@ export const useTermsAcceptance = () => {
 
   return {
     isBusy,
-    error: error ?? (hasAccepted && isOutdated ? "failed" : undefined),
+    error: error ?? (isSettled && isOutdated ? "failed" : undefined),
     accept,
     leave,
   };

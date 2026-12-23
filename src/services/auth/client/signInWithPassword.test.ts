@@ -86,6 +86,11 @@ describe("signInWithPassword()", () => {
         createApiReply(403, { context: { reason: "account_suspended" } }),
         "suspended",
       ],
+      [
+        "an address the API does not take",
+        createApiReply(400, { violations: { email: ["invalid"] } }),
+        "invalid-email",
+      ],
       ["a 403 with another reason", createApiReply(403, {}), "failed"],
       ["a server error", createApiReply(500), "failed"],
       ["no connection", createApiError(AxiosError.ERR_NETWORK), "failed"],

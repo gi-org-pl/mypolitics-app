@@ -4,6 +4,7 @@ import { Suspense, useId } from "react";
 import { Link } from "react-router";
 
 import arrowIcon from "@/assets/icons/arrow-right.svg";
+import { ErrorBoundary } from "@/components/shared/ErrorBoundary/ErrorBoundary";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { FORCED_COLORS_BORDER_CLASS_NAME } from "@/constants/forced-colors";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
@@ -23,7 +24,7 @@ import type { HomeEditorPromoProps } from "./HomeEditorPromo.types";
 // card comes between the line and the button, which is as wide as the block.
 // The text and the button are there at once; the illustration is loaded
 // when the block comes near the screen, into a card that already has its
-// size.
+// size. If it cannot be loaded, the card stays empty.
 export const HomeEditorPromo = ({ to }: HomeEditorPromoProps) => {
   const { t } = useLingui();
   const headingId = useId();
@@ -54,9 +55,11 @@ export const HomeEditorPromo = ({ to }: HomeEditorPromoProps) => {
         className={`${ILLUSTRATION_CARD_CLASS_NAME} lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center`}
       >
         {isNear && (
-          <Suspense fallback={null}>
-            <LazyHomeEditorIllustration />
-          </Suspense>
+          <ErrorBoundary>
+            <Suspense fallback={null}>
+              <LazyHomeEditorIllustration />
+            </Suspense>
+          </ErrorBoundary>
         )}
       </div>
       <Button

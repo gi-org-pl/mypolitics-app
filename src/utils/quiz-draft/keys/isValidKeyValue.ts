@@ -1,6 +1,6 @@
 import { ORIENTATION_PALETTE } from "@/constants/color";
 import type { ConfigValue, QuizDraftKeyDefinition } from "@/types/quiz-draft";
-import { isHttpsAddress } from "@/utils/url/isHttpsAddress";
+import { toPublicHttpsAddress } from "@/utils/url/toPublicHttpsAddress";
 
 const COLOR_PATTERN = /^#[\da-f]{6}$/i;
 const NOT_BLANK_PATTERN = /\S/;
@@ -31,7 +31,9 @@ export const isValidKeyValue = (
         : typeof value === "string" && COLOR_PATTERN.test(value);
     }
     case "url": {
-      return typeof value === "string" && isHttpsAddress(value);
+      return (
+        typeof value === "string" && toPublicHttpsAddress(value) !== undefined
+      );
     }
     case "assetId": {
       return typeof value === "string" && NOT_BLANK_PATTERN.test(value);

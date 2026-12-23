@@ -34,11 +34,15 @@ export const createPublicationLinks = (
 
   let database: Promise<IDBPDatabase<PublicationDatabase>> | undefined;
 
-  // Opened once; an open that fails is not kept, so the next call tries again.
+  // Opened once; an open that fails, or a connection the browser closes on its
+  // own, is not kept, so the next call opens again.
   const open = () => {
     database ??= openDB<PublicationDatabase>(dbName, PUBLICATION_DB_VERSION, {
       upgrade(db) {
         db.createObjectStore("links", { keyPath: "draftId" });
+      },
+      terminated() {
+        database = undefined;
       },
     }).catch((error: unknown) => {
       database = undefined;

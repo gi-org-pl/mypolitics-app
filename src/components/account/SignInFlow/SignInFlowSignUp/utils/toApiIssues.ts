@@ -3,6 +3,7 @@ import type {
   SignUpValues,
 } from "@/components/account/SignUpForm/SignUpForm.types";
 import { ACCOUNT_NAME_MAX_LENGTH, PASSWORD_MAX_LENGTH } from "@/constants/auth";
+import { countCharacters } from "@/utils/text/countCharacters";
 
 // The fields the API refused, as the form says them, or nothing when the
 // API refused none of the form's fields (the captcha's token, the language):
@@ -21,7 +22,7 @@ export const toApiIssues = (
       : undefined,
     email: fields.includes("email") ? "email-malformed" : undefined,
     password: fields.includes("password")
-      ? values.password.length > PASSWORD_MAX_LENGTH
+      ? countCharacters(values.password) > PASSWORD_MAX_LENGTH
         ? "password-too-long"
         : "password-too-short"
       : undefined,

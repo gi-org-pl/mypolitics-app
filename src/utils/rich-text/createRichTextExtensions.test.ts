@@ -18,6 +18,23 @@ const open = (
   return editor;
 };
 
+const getLines = (opened: Editor) =>
+  opened.getText({ blockSeparator: "\n" }).split("\n");
+
+const type = (lines: string[]) => {
+  const typed = open("");
+
+  typed.commands.setContent({
+    type: "doc",
+    content: lines.map((text) => ({
+      type: "paragraph",
+      content: [{ type: "text", text }],
+    })),
+  });
+
+  return typed;
+};
+
 describe("createRichTextExtensions()", () => {
   afterEach(() => {
     editor?.destroy();
@@ -39,6 +56,49 @@ describe("createRichTextExtensions()", () => {
 
       expect(open(html, "html").getMarkdown()).toBe(
         "Tytuł\n\na b c\n\n- d\n\ne [f](https://x.pl)",
+      );
+    });
+  });
+
+  describe("given lines typed like Markdown the field has no format for", () => {
+    it.each([
+      [["Zasady:", "1. Czytaj uważnie", "2) Odpowiadaj szczerze", "Dalej"]],
+      [["Wstęp", "# Nagłówek", "dalej"]],
+      [["Wstęp", "---", "dalej"]],
+      [["Pytanie", "==="]],
+      [["Wstęp", "    wcięte"]],
+      [["+ 5 punktów", "- - -"]],
+      [["```", "kod", "```"]],
+      [["| a | b |", "| - | - |", "| 1 | 2 |"]],
+      [["[x]: https://x.pl", "https://x.pl/a_b", "a_b@x.pl"]],
+    ])("shows %j again when the text is reopened", (lines) => {
+      const stored = type(lines).getMarkdown();
+
+      expect(getLines(open(stored))).toEqual(lines);
+    });
+  });
+
+  describe("given stored Markdown the field has no format for", () => {
+    it.each([
+      "## O quizie\n\nTen quiz mierzy poglądy.\n\n1. Odpowiedz\n2. Zobacz wynik",
+      "Wstęp\n\n---\n\n1. **Czytaj** uważnie",
+      "- punkt\n\n1. krok",
+    ])("keeps all of %j when a character is added", (markdown) => {
+      const opened = open(markdown);
+      opened.commands.insertContentAt(opened.state.doc.content.size - 1, "X");
+
+      expect(opened.getMarkdown()).toBe(`${markdown}X`);
+    });
+
+    it("keeps code as its characters", () => {
+      expect(getLines(open("Kod `abc` i **x**"))).toEqual(["Kod `abc` i x"]);
+    });
+  });
+
+  describe("given an https address without a link", () => {
+    it("reads it as a link", () => {
+      expect(open("Zobacz https://x.pl i").getMarkdown()).toBe(
+        "Zobacz [https://x.pl](https://x.pl) i",
       );
     });
   });

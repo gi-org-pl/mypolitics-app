@@ -528,6 +528,24 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(getContent(SECOND_STATEMENT)).toHaveFocus();
     });
 
+    it("moves the focus again to the content when the next question changes it", () => {
+      renderScreen(onQuestion(0));
+
+      fireEvent.click(getSkipButton());
+
+      const content = getContent(SECOND_STATEMENT);
+      const onFocus = vi.fn();
+
+      expect(content).toHaveFocus();
+
+      content.addEventListener("focus", onFocus);
+      finishChange();
+      fireEvent.click(getSkipButton());
+
+      expect(content).toHaveFocus();
+      expect(onFocus).toHaveBeenCalledTimes(1);
+    });
+
     it("returns the view to the top of the screen", () => {
       renderScreen(onQuestion(0));
 
@@ -1017,8 +1035,10 @@ describe("<SurveyQuestionnaireSession />", () => {
   });
 
   describe("when onLeave is called", () => {
-    it("removes the stored session, then opens the result of that session", async () => {
-      const { survey, getSession } = renderScreen(onQuestion(ALL_DONE));
+    it("opens the result of that session, and removes the stored session once the screen is gone", async () => {
+      const { survey, getSession, unmount } = renderScreen(
+        onQuestion(ALL_DONE),
+      );
       const storageKey = getSessionStorageKey(survey.id);
       const stored: (string | null)[] = [];
 
@@ -1040,7 +1060,11 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(createResult).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledWith(getSession().id);
-      expect(stored).toEqual([null]);
+      expect(stored).toEqual([localStorage.getItem(storageKey)]);
+      expect(stored[0]).not.toBeNull();
+
+      unmount();
+
       expect(localStorage.getItem(storageKey)).toBeNull();
     });
 
@@ -1168,7 +1192,7 @@ describe("<SurveyQuestionnaireSession />", () => {
         ResultLinkOutcome.Unavailable,
       );
 
-      const { survey, getSession } = renderScreen(
+      const { survey, getSession, unmount } = renderScreen(
         inCalculation({
           email: { address: "biuro@mypolitics.pl", hasConsent: true },
         }),
@@ -1192,6 +1216,9 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(requestResultLink).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledWith(getSession().id);
+
+      unmount();
+
       expect(localStorage.getItem(getSessionStorageKey(survey.id))).toBeNull();
     });
   });

@@ -414,6 +414,23 @@ describe("useMyQuizHandlers()", () => {
     });
   });
 
+  describe("when the API says the session has ended", () => {
+    it("reads the account's quizzes again and leaves a failure", async () => {
+      const { result, onStale } = render({
+        operations: createOperations({
+          changeStatus: vi
+            .fn()
+            .mockResolvedValue({ ok: false, error: "signed-out" }),
+        }),
+      });
+
+      await act(async () => result.current.handlers.onSend(ACCOUNT_DRAFT));
+
+      expect(onStale).toHaveBeenCalledTimes(1);
+      expect(result.current.failure).toMatchObject({ kind: "send" });
+    });
+  });
+
   describe("when the API says the status had changed meanwhile", () => {
     it("reads the account's quizzes again and shows no failure", async () => {
       const { result, onStale } = render({

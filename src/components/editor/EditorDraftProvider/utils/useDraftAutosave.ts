@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import {
   DRAFT_KEPT_ERRORS,
@@ -17,6 +24,7 @@ import type {
   EditorDraftValue,
 } from "@/types/editor";
 import type { QuizDraft } from "@/types/quiz-draft";
+import { AuthSessionContext } from "@/utils/auth/authSessionContext";
 
 import { useAccountAutosave } from "./useAccountAutosave";
 
@@ -34,6 +42,7 @@ export const useDraftAutosave = (
   initial: QuizDraft,
   delayMs: number = DEFAULT_AUTOSAVE_DELAY_MS,
 ): EditorDraftValue => {
+  const refreshSession = useContext(AuthSessionContext)?.refresh;
   const [draft, setDraft] = useState(initial);
   const [status, setStatus] = useState<DraftSaveStatus>("saved");
   const [error, setError] = useState<DraftStoreError>();
@@ -217,7 +226,8 @@ export const useDraftAutosave = (
   // the store at once - and can be tried again after a failure. A failed
   // save or a refused change leaves the draft as it was. A review note is
   // shown until the next send: it stays through the send, and the draft that
-  // comes back from a withdrawal is saved without it.
+  // comes back from a withdrawal is saved without it. When the API answers
+  // that there is no session, the app reads its own again.
   const changeReview = useCallback(
     async (action: "requestReview" | "withdraw"): Promise<boolean> => {
       if (action === "requestReview") {
@@ -240,6 +250,7 @@ export const useDraftAutosave = (
 
       if (!result.ok) {
         if (result.problems) setReviewProblems(result.problems);
+        if (result.error === "signed-out") void refreshSession?.();
 
         // The API did not take the change: the draft is saved and stays as
         // it was, only the reason is kept for the status line.
@@ -247,7 +258,9 @@ export const useDraftAutosave = (
           changeStatus(statusRef.current, result.error);
         else
           changeStatus(
-            result.error === "conflict" ? "conflict" : "failed",
+            result.error === "conflict" || result.error === "account-conflict"
+              ? "conflict"
+              : "failed",
             result.error,
           );
 
@@ -279,7 +292,14 @@ export const useDraftAutosave = (
 
       return true;
     },
-    [changeStatus, pauseAccount, refreshAccount, saveNow, store],
+    [
+      changeStatus,
+      pauseAccount,
+      refreshAccount,
+      refreshSession,
+      saveNow,
+      store,
+    ],
   );
 
   const requestReview = useCallback(
@@ -314,7 +334,11 @@ export const useDraftAutosave = (
       ownRevisionRef.current = undefined;
       refreshAccount();
 
-      if (!result.ok) return result;
+      if (!result.ok) {
+        if (result.error === "signed-out") void refreshSession?.();
+
+        return result;
+      }
 
       revisionRef.current = result.revision;
       draftRef.current = {
@@ -329,7 +353,14 @@ export const useDraftAutosave = (
 
       return result;
     },
-    [changeStatus, pauseAccount, refreshAccount, saveNow, store],
+    [
+      changeStatus,
+      pauseAccount,
+      refreshAccount,
+      refreshSession,
+      saveNow,
+      store,
+    ],
   );
 
   return useMemo(

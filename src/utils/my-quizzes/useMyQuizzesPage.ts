@@ -43,13 +43,18 @@ export interface MyQuizzesPageValue {
 // language of the page.
 export const useMyQuizzesPage = (store: QuizDraftStore): MyQuizzesPageValue => {
   const { i18n } = useLingui();
-  const { session } = useAuthSession();
+  const { session, refresh } = useAuthSession();
   const language = i18n.locale;
 
-  const loadOwned = useCallback(
-    () => listOwnedQuizzes(getOwnerQuizzesHttp(), language),
-    [language],
-  );
+  // No list means no session: one the app still holds has ended, so it is
+  // read again, for the header and the rest of the app.
+  const loadOwned = useCallback(async () => {
+    const owned = await listOwnedQuizzes(getOwnerQuizzesHttp(), language);
+
+    if (!owned) void refresh();
+
+    return owned;
+  }, [language, refresh]);
   const loadPreview = useCallback(
     (quiz: MyQuiz) => loadMyQuizPreview(quiz, { store, language }),
     [store, language],

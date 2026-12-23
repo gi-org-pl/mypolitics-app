@@ -8,7 +8,7 @@ import { readCopy } from "@/utils/quiz-draft/keys/readCopy";
 import { isBlank } from "@/utils/text/isBlank";
 
 // The issues of the quiz as a whole: its title, whether it has orientations,
-// enough questions and a result module, and the soft limits of its lists.
+// enough questions and a result module, and the limits of its lists.
 export const findQuizIssues = (draft: QuizDraft): QuizDraftIssue[] => {
   const lang = draft.languages.default;
   const issues: QuizDraftIssue[] = [];
@@ -33,7 +33,7 @@ export const findQuizIssues = (draft: QuizDraft): QuizDraftIssue[] => {
   if (draft.categories.length > QUIZ_DRAFT_LIMITS.categories)
     add("limit.categories", "questions", false);
   if (draft.resultModules.length > QUIZ_DRAFT_LIMITS.resultModules)
-    add("limit.modules", "results", false);
+    add("limit.modules", "results");
 
   return issues;
 };

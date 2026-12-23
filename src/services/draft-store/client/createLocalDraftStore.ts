@@ -58,8 +58,9 @@ export const createLocalDraftStore = (
   let database: Promise<IDBPDatabase<DraftDatabase>> | undefined;
 
   // The database is opened once and shared. An open that fails - a blocked
-  // upgrade, private mode, a full disk - is not kept: the next call tries
-  // again, so a passing failure does not last until the page is reloaded.
+  // upgrade, private mode, a full disk - is not kept, and neither is a
+  // connection the browser closes later on its own: the next call opens again,
+  // so a passing failure does not last until the page is reloaded.
   const open = () => {
     database ??= openDB<DraftDatabase>(dbName, DRAFT_STORE_DB_VERSION, {
       upgrade(db) {
@@ -68,6 +69,9 @@ export const createLocalDraftStore = (
           "byDraft",
           "draftId",
         );
+      },
+      terminated() {
+        database = undefined;
       },
     }).catch((error: unknown) => {
       database = undefined;

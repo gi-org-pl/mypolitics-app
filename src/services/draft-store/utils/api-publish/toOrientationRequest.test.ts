@@ -379,4 +379,48 @@ describe("toOrientationRequest()", () => {
       ).toBe("OTHER");
     });
   });
+
+  describe("given addresses the API refuses", () => {
+    it.each(["https://partia", "https://moja_partia.pl", "http://partia.pl"])(
+      "leaves out %s",
+      (value) => {
+        const request = toOrientationRequest(
+          orientation({
+            config: [
+              { key: "website", value },
+              { key: "image", value },
+            ],
+          }),
+          languages,
+        );
+
+        expect(request).not.toHaveProperty("website");
+        expect(request).not.toHaveProperty("logoUrl");
+      },
+    );
+
+    it("sends one with a space in its path the way browsers read it", () => {
+      expect(
+        toOrientationRequest(
+          orientation({
+            config: [
+              { key: "website", value: "https://partia.pl/nasz program" },
+            ],
+          }),
+          languages,
+        ).website,
+      ).toBe("https://partia.pl/nasz%20program");
+    });
+  });
+
+  describe("given an orientation linked to itself", () => {
+    it("sends only its links to others", () => {
+      expect(
+        toOrientationRequest(
+          orientation({ linkedOrientationIds: [ID, LINKED_ID] }),
+          languages,
+        ).linkedOrientations,
+      ).toEqual([LINKED_ID]);
+    });
+  });
 });
