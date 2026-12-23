@@ -17,9 +17,10 @@ const getKeys = (item: Partial<MockQuizListItem>): string[] => [
 // An adapter that adds the quizzes that are not in the API yet to its list
 // of quizzes by tags, as they will be there once they are uploaded and
 // tagged. A quiz the API's list already has is the API's alone, so an
-// uploaded quiz replaces its prepared copy by itself. When the API does not
-// answer, or is not to be asked (`isOffline`), the list is the prepared
-// quizzes alone. Every other request goes to `adapter` as it is.
+// uploaded quiz replaces its prepared copy by itself. No prepared quiz is the
+// hero when the API's list has one, as the hero shows one quiz. When the API
+// does not answer, or is not to be asked (`isOffline`), the list is the
+// prepared quizzes alone. Every other request goes to `adapter` as it is.
 export const withMockQuizList = (
   adapter: AxiosAdapter,
   prepared: readonly MockQuizListItem[],
@@ -55,11 +56,17 @@ export const withMockQuizList = (
     const wanted = tags.split(",");
     const listed = isOffline ? [] : await readList(config);
     const known = new Set(listed.flatMap(getKeys));
-    const added = prepared.filter(
-      (item) =>
-        item.tags.some((tag) => wanted.includes(tag)) &&
-        !getKeys(item).some((key) => known.has(key)),
-    );
+    const hasHero = listed.some((item) => item.tags?.includes("hero"));
+    const added = prepared
+      .map((item) => ({
+        ...item,
+        tags: item.tags.filter((tag) => !(hasHero && tag === "hero")),
+      }))
+      .filter(
+        (item) =>
+          item.tags.some((tag) => wanted.includes(tag)) &&
+          !getKeys(item).some((key) => known.has(key)),
+      );
 
     return toMockReply(config, HttpStatusCode.Ok, [...listed, ...added]);
   };

@@ -80,6 +80,34 @@ describe("withMockQuizList", () => {
     });
   });
 
+  describe("given a prepared quiz that is the hero", () => {
+    const hero = { ...LISTED, tags: ["hero", "listing"] };
+    const own = { ...hero, id: "new", slugs: [], project: { id: "p-new" } };
+
+    const readItems = async (listed: unknown[], tags: string) => {
+      const mocked = withMockQuizList(createApiReply(200, listed), [hero], {
+        isOffline: false,
+      });
+
+      return JSON.parse((await mocked(request({ params: { tags } }))).data);
+    };
+
+    it("is no hero next to that of the API, and stays in the other lists", async () => {
+      expect(await readItems([own], "hero")).toEqual([own]);
+      expect(await readItems([own], "hero,listing")).toEqual([
+        own,
+        { ...hero, tags: ["listing"] },
+      ]);
+    });
+
+    it("is the hero when the API has none", async () => {
+      const other = { ...own, tags: ["listing"] };
+
+      expect(await readItems([], "hero")).toEqual([hero]);
+      expect(await readItems([other], "hero,listing")).toEqual([other, hero]);
+    });
+  });
+
   describe("given an API that does not answer with a list", () => {
     it.each([
       ["an error", createApiError(AxiosError.ERR_NETWORK)],
