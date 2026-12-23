@@ -11,6 +11,7 @@ import {
   expectListedQuizzes as expectQuizzesOfTab,
   expectToolbarShowsNarrowing,
   FILTERS,
+  getListedQuizCards,
   getSearchField,
   NARROWING,
   narrowQuizList,
@@ -48,6 +49,28 @@ const HISTORY_CHIP = "Usuń filtr Temat: Historia";
 const HISTORY_QUIZZES = ["Polskie Lata 90.", "Kraje starożytne"];
 const MISSING_SEARCH = "kompas gospodarczy";
 const CLEAR_ALL = "Wyczyść wyszukiwanie i filtry";
+// A quiz the lists do not have: what the API's list says of it, and what only
+// the quiz itself does.
+const NEW_QUIZ = {
+  id: "5d0e8a52-3f3b-4c68-9d0c-6a1f2b7c9e10",
+  title: "Test na kraje Azji",
+  description: null,
+  imageUrl: null,
+  questionCount: 17,
+  orientations: [],
+  tags: ["listing"],
+  slugs: ["kraje-azji"],
+  project: {
+    id: "8f1c2d3e-4b5a-4697-8899-aabbccddeeff",
+    totalSolvedSurveys: 0,
+  },
+};
+const NEW_QUIZ_DETAILS = {
+  orientations: [],
+  averageFinishTime: 4,
+  createdAt: "2026-12-23T08:00:00.000Z",
+};
+const LIST_ADDRESS = /\/v1\/survey\?/;
 // What React reports when the first render in the browser differs from the
 // prerendered HTML; a production build reports it by number.
 const HYDRATION_ERROR = /hydrat|Minified React error #(418|423|425)/i;
@@ -247,6 +270,53 @@ test.describe("Feature: The list of all quizzes", () => {
           () => document.documentElement.scrollWidth <= window.innerWidth,
         ),
       ).toBe(true);
+    });
+  });
+
+  test("Scenario: A visitor sees a quiz published after the site was built", async ({
+    page,
+  }) => {
+    const card = page
+      .getByRole("main")
+      .getByRole("link", { name: NEW_QUIZ.title });
+
+    await test.step("Given the API lists a quiz the site was built without", async () => {
+      await page.route(LIST_ADDRESS, async (route) => {
+        const response = await route.fetch();
+        const quizzes = await response.json();
+
+        await route.fulfill({ response, json: [...quizzes, NEW_QUIZ] });
+      });
+    });
+
+    await test.step("When a user opens the list of all quizzes and the quiz itself cannot be read", async () => {
+      const refused = page.waitForResponse(
+        (response) =>
+          response.url().includes(NEW_QUIZ.id) && response.status() === 404,
+      );
+
+      await page.setViewportSize(LAPTOP_WINDOW.size);
+      await openPage(page, LIST_PATH);
+      await refused;
+    });
+
+    await test.step("Then every quiz is listed, the new one with what the list says of it", async () => {
+      await expect(card).toHaveAccessibleDescription("17 pytań");
+      await expect(card).toHaveAttribute("href", "/quizzes/kraje-azji");
+      await expect(getListedQuizCards(page, ALL_TAB)).toHaveCount(
+        ALL_QUIZZES.length + 1,
+      );
+    });
+
+    await test.step("When they open the list again and the quiz can be read, then its card says the time too", async () => {
+      await page.route(`**/v1/survey/${NEW_QUIZ.id}?*`, (route) =>
+        route.fulfill({
+          json: { ...NEW_QUIZ, ...NEW_QUIZ_DETAILS },
+          headers: { "access-control-allow-origin": "*" },
+        }),
+      );
+      await page.reload();
+      await expect(card).toHaveAccessibleDescription(/^17 pytań\s*ok\. 4 min$/);
     });
   });
 

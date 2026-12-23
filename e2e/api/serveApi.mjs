@@ -1,10 +1,11 @@
 import { createServer } from "node:http";
 
-import { readQuizList } from "./readQuizList.mjs";
+import { readQuizDetails, readQuizList } from "./quizReplies.mjs";
 
 // Stands in for the API while the tested build is made and served: it has the
-// lists of quizzes, which the pages are prerendered from, and nothing else -
-// nobody is signed in and every other address is not found. A scenario that
+// lists of quizzes, which the pages are prerendered from, and of each quiz by
+// its identifier what a list leaves out. Nobody is signed in, and every other
+// address is not found. A scenario that
 // needs more mocks it in the browser. Started by `playwright.config.ts` with
 // the port as its argument.
 const LIST_PATH = "/api/v1/survey";
@@ -20,7 +21,11 @@ const getReply = (address) => {
     return [401, { statusCode: 401, message: "Unauthorized" }];
   }
 
-  return [404, { statusCode: 404, message: "Not Found" }];
+  const quiz = pathname.startsWith(`${LIST_PATH}/`)
+    ? readQuizDetails(pathname.slice(LIST_PATH.length + 1))
+    : undefined;
+
+  return quiz ? [200, quiz] : [404, { statusCode: 404, message: "Not Found" }];
 };
 
 createServer((request, response) => {

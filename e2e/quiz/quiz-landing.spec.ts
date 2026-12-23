@@ -276,7 +276,7 @@ test.describe("Feature: The landing page of a quiz", () => {
     await test.step("Given a visitor is on the landing page of a social quiz", async () => {
       await mockQuizBySlug(page, {
         slug: "kraje-starozytne",
-        name: "Test na kraje starożytne",
+        title: "Test na kraje starożytne",
       });
       await openPage(page, "/quizzes/kraje-starozytne");
     });

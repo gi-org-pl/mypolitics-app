@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 
-import { readQuizList } from "./readQuizList.mjs";
+import { readQuizList } from "./quizReplies.mjs";
 
 // Every address of the API, whichever host the build asks.
 const API_ADDRESS = /^https?:\/\/[^/]+\/api\/v1\//;

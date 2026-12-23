@@ -32,7 +32,7 @@ test.describe("Feature: Finding a quiz with the quiz finder", () => {
         await mockSurveyApi(page);
         await mockQuizBySlug(page, {
           slug: "polskie-lata-90",
-          name: "Polskie Lata 90.",
+          title: "Polskie Lata 90.",
         });
         await page.setViewportSize(window.size);
         await openPage(page, HOME_PATH);
