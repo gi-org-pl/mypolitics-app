@@ -29,7 +29,7 @@ describe("useLeave()", () => {
   });
 
   describe("when onLeave is called", () => {
-    it("removes the stored session, then opens the result of that session", () => {
+    it("opens the result of that session and keeps the stored session", () => {
       const survey = createQuiz();
       const storageKey = getSessionStorageKey(survey.id);
       const { result } = renderLeave(survey);
@@ -38,7 +38,9 @@ describe("useLeave()", () => {
 
       act(() => result.current.session.skipCategories());
 
-      expect(localStorage.getItem(storageKey)).not.toBeNull();
+      const before = localStorage.getItem(storageKey);
+
+      expect(before).not.toBeNull();
 
       onResultOpen.mockImplementation(() => {
         stored.push(localStorage.getItem(storageKey));
@@ -47,7 +49,8 @@ describe("useLeave()", () => {
 
       expect(onResultOpen).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledWith(id);
-      expect(stored).toEqual([null]);
+      expect(stored).toEqual([before]);
+      expect(localStorage.getItem(storageKey)).toBe(before);
     });
 
     it("keeps the session in memory as it was", () => {
@@ -99,6 +102,21 @@ describe("useLeave()", () => {
       expect(next.current.session.session.id).not.toBe(id);
       expect(next.current.session.session.phase).toBe("category-select");
       expect(next.current.session.session.entries).toEqual([]);
+    });
+
+    it("removes the stored session", () => {
+      const survey = createQuiz();
+      const storageKey = getSessionStorageKey(survey.id);
+      const { result, unmount } = renderLeave(survey);
+
+      act(() => result.current.session.skipCategories());
+
+      expect(localStorage.getItem(storageKey)).not.toBeNull();
+
+      act(() => result.current.leave());
+      unmount();
+
+      expect(localStorage.getItem(storageKey)).toBeNull();
     });
 
     it("stores nothing of the new session", () => {

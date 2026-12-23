@@ -20,6 +20,7 @@ const FILE_NAME =
 const COMMITTEE = "Trzecia Droga";
 const API_ADDRESS = "https://api.mypolitics.pl/**";
 const RESULT_ADDRESS = /\/results\/[0-9a-f-]{36}$/;
+const RESULTS_SCRIPT_ADDRESS = /\/assets\/results\._resultId-[^/]*\.js$/;
 const PNG_SIGNATURE = "89504e470d0a1a0a";
 const PICTURE_WIDTH = 1080;
 const DRAW_TIMEOUT_MS = 30_000;
@@ -229,6 +230,44 @@ test.describe("Feature: The short results card", () => {
     });
 
     await test.step("And the full result opens as usual", async () => {
+      await getButton(page, "Zobacz pełne wyniki").click();
+      await expect(page).toHaveURL(RESULT_ADDRESS);
+    });
+  });
+
+  test("Scenario: The full result fails to load and the taker finds the card again", async ({
+    page,
+  }) => {
+    let failedLoads = 0;
+
+    await test.step("Given a user finished the quiz and sees the card", async () => {
+      await finishQuiz(page);
+    });
+
+    await test.step("And the script of the results page fails to load once", async () => {
+      await page.route(RESULTS_SCRIPT_ADDRESS, (route) => {
+        if (failedLoads > 0) return route.continue();
+
+        failedLoads += 1;
+
+        return route.abort();
+      });
+    });
+
+    await test.step('When they press "Zobacz pełne wyniki"', async () => {
+      await getButton(page, "Zobacz pełne wyniki").click();
+    });
+
+    await test.step("Then the page reloads on the quiz, and they see the same card again", async () => {
+      await expectShortResults(page);
+      expect(failedLoads).toBe(1);
+      await expect(page).toHaveURL(`/surveys/${QUIZ_SLUG}?debug`);
+      await expect(
+        getCard(page).getByTestId("short-results-identity"),
+      ).toContainText(COMMITTEE);
+    });
+
+    await test.step("And the full result opens when they press the button again", async () => {
       await getButton(page, "Zobacz pełne wyniki").click();
       await expect(page).toHaveURL(RESULT_ADDRESS);
     });
