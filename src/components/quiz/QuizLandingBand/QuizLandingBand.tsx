@@ -26,7 +26,7 @@ export const QuizLandingBand = ({
   start,
 }: QuizLandingBandProps) => {
   const textRef = useRef<HTMLDivElement>(null);
-  const facts = useQuizFacts(survey);
+  const facts = useQuizFacts(survey, slug);
   const colors = useMemo(
     () => survey.orientations.map(({ color }) => color),
     [survey.orientations],

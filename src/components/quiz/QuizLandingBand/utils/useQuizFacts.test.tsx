@@ -19,8 +19,11 @@ const wrapper = ({ children }: { children: ReactNode }) => (
   <I18nProvider i18n={i18n}>{children}</I18nProvider>
 );
 
-const getLabels = (survey: Parameters<typeof useQuizFacts>[0]) =>
-  renderHook(() => useQuizFacts(survey), { wrapper }).result.current.map(
+const getLabels = (
+  survey: Parameters<typeof useQuizFacts>[0],
+  slug = "qt-2025",
+) =>
+  renderHook(() => useQuizFacts(survey, slug), { wrapper }).result.current.map(
     ({ label }) => label.replaceAll("\u00a0", " "),
   );
 
@@ -87,6 +90,20 @@ describe("useQuizFacts()", () => {
           }),
         ),
       ).toEqual(["5 pytań", "ok. 6 min"]);
+    });
+  });
+
+  describe("given a quiz solved on the old site", () => {
+    it("counts those takers, as its card does", () => {
+      expect(
+        getLabels(
+          createSurvey({
+            questions: withQuestions(5),
+            totalSolvedSurveys: 3,
+          }),
+          "eurowyborczy-2024",
+        ),
+      ).toEqual(["5 pytań", "40 000+ rozwiązań"]);
     });
   });
 
