@@ -4,6 +4,7 @@ import {
   ACCOUNT_PULL_TIMEOUT_MS,
   PUBLICATION_STATUS_TIMEOUT_MS,
 } from "@/constants/draft-store";
+import type { DraftSummary, QuizDraftStore } from "@/types/draft-store";
 import type {
   DraftRemote,
   PublicationLink,
@@ -770,13 +771,29 @@ describe("createPublishingDraftStore()", () => {
   });
 
   describe("list()", () => {
+    // The list as it is once the API has answered.
+    const listUpdated = (store: QuizDraftStore) =>
+      new Promise<DraftSummary[]>((resolve) => {
+        void store.list(resolve);
+      });
+
     it("does not ask the API when no draft was sent", async () => {
       const { store, remote } = await setup();
 
-      const summaries = await store.list();
+      const summaries = await store.list(vi.fn());
 
       expect(summaries.map(({ id }) => id)).toEqual([DRAFT_ID]);
       expect(summaries[0].publication).toBeUndefined();
+      expect(remote.statuses).not.toHaveBeenCalled();
+    });
+
+    it("does not ask the API for a caller that takes no update", async () => {
+      const { store, remote, map } = await setup({ isSent: true });
+      map.set(DRAFT_ID, link());
+
+      await expect(store.list()).resolves.toMatchObject([
+        { status: "in_review", publication: { surveyId: "s1" } },
+      ]);
       expect(remote.statuses).not.toHaveBeenCalled();
     });
 
@@ -784,7 +801,7 @@ describe("createPublishingDraftStore()", () => {
       const { store, remote, map } = await setup({ isSent: true });
       map.set(DRAFT_ID, link({ surveyId: "s1" }));
 
-      const [summary] = await store.list();
+      const [summary] = await store.list(vi.fn());
 
       expect(remote.statuses).toHaveBeenCalledWith(["s1"]);
       expect(summary).toMatchObject({
@@ -793,20 +810,39 @@ describe("createPublishingDraftStore()", () => {
       });
     });
 
-    it("shows an approved copy as approved and public", async () => {
+    it("lists the drafts while the API has not answered, and again once it has", async () => {
       const { store, map, remote } = await setup({ isSent: true });
       map.set(DRAFT_ID, link());
-      remote.statuses.mockResolvedValue({
+      let answer: (statuses: RemoteResult<RemoteStatus[]>) => void = () =>
+        undefined;
+      remote.statuses.mockReturnValue(
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+      );
+      const onStatusChange = vi.fn();
+
+      await expect(store.list(onStatusChange)).resolves.toMatchObject([
+        { status: "in_review", publication: { status: "in_review" } },
+      ]);
+      expect(onStatusChange).not.toHaveBeenCalled();
+
+      answer({
         ok: true,
         value: [statusOf({ status: "approved", isPublic: true })],
       });
 
-      const [summary] = await store.list();
-
-      expect(summary).toMatchObject({
-        status: "approved",
-        publication: { surveyId: "s1", isPublic: true },
-      });
+      await vi.waitFor(() =>
+        expect(onStatusChange).toHaveBeenCalledExactlyOnceWith([
+          expect.objectContaining({
+            status: "approved",
+            publication: expect.objectContaining({
+              surveyId: "s1",
+              isPublic: true,
+            }),
+          }),
+        ]),
+      );
     });
 
     it("gives back a draft a reviewer returned, with the note", async () => {
@@ -817,7 +853,7 @@ describe("createPublishingDraftStore()", () => {
         value: [statusOf({ status: "draft", reviewNote: "Fix the axes" })],
       });
 
-      const [summary] = await store.list();
+      const [summary] = await listUpdated(store);
 
       expect(summary).toMatchObject({
         status: "draft",
@@ -835,7 +871,7 @@ describe("createPublishingDraftStore()", () => {
         value: [statusOf({ status: "rejected", reviewNote: "Obraża." })],
       });
 
-      const [summary] = await store.list();
+      const [summary] = await listUpdated(store);
 
       expect(summary).toMatchObject({
         status: "draft",
@@ -849,45 +885,94 @@ describe("createPublishingDraftStore()", () => {
       const { store, links } = await setup();
       links.list.mockRejectedValue(new Error("storage"));
 
-      await expect(store.list()).resolves.toHaveLength(1);
+      await expect(store.list(vi.fn())).resolves.toHaveLength(1);
     });
 
-    it.each([
-      ["a refusal", () => Promise.resolve(failure("signed-out"))],
-      ["a failure", () => Promise.reject(new Error("down"))],
-    ])(
-      "leaves things as they were after %s of the statuses",
-      async (_, answer) => {
-        const { store, map, remote } = await setup({ isSent: true });
-        map.set(DRAFT_ID, link());
-        remote.statuses.mockImplementation(answer);
+    describe("given a draft that changes here before the API answers", () => {
+      // The status the API had read before the change.
+      const listThenAnswer = async (
+        { store, remote }: Awaited<ReturnType<typeof setup>>,
+        change: () => Promise<unknown>,
+        status: RemoteStatus,
+      ) => {
+        let answer: (statuses: RemoteResult<RemoteStatus[]>) => void = () =>
+          undefined;
+        remote.statuses.mockReturnValueOnce(
+          new Promise((resolve) => {
+            answer = resolve;
+          }),
+        );
+        const onStatusChange = vi.fn();
 
-        const [summary] = await store.list();
+        await store.list(onStatusChange);
+        await change();
+        answer({ ok: true, value: [status] });
+        await vi.waitFor(() => expect(onStatusChange).toHaveBeenCalledOnce());
 
-        expect(summary).toMatchObject({
-          status: "in_review",
-          publication: { surveyId: "s1" },
-        });
-        expect(map.get(DRAFT_ID)?.status).toBe("in_review");
-      },
-    );
+        return onStatusChange.mock.calls[0][0] as DraftSummary[];
+      };
 
-    describe("given an API that is slow to answer", () => {
+      it("keeps a deleted draft deleted", async () => {
+        const given = await setup();
+        given.map.set(DRAFT_ID, link({ status: "draft" }));
+
+        const summaries = await listThenAnswer(
+          given,
+          () => given.store.remove(DRAFT_ID),
+          statusOf({ status: "draft", reviewNote: "Note" }),
+        );
+
+        expect(summaries).toEqual([]);
+        expect(given.map.has(DRAFT_ID)).toBe(false);
+      });
+
+      it("keeps a draft sent for review in review", async () => {
+        const given = await setup();
+        given.map.set(DRAFT_ID, link({ status: "draft" }));
+        given.remote.publish.mockResolvedValue({ ok: true, value: link() });
+
+        const summaries = await listThenAnswer(
+          given,
+          async () => {
+            given.remote.statuses.mockResolvedValueOnce({
+              ok: true,
+              value: [statusOf({ status: "draft" })],
+            });
+            await given.store.requestReview(DRAFT_ID, 0);
+          },
+          statusOf({ status: "draft", reviewNote: "Note" }),
+        );
+
+        expect(summaries).toMatchObject([
+          { status: "in_review", publication: { status: "in_review" } },
+        ]);
+        expect(await loadStatus(given.local)).toBe("in_review");
+      });
+    });
+
+    describe("given no news from the API", () => {
       beforeEach(() => {
         vi.useFakeTimers();
       });
 
-      it("gives up after the timeout and leaves things as they were", async () => {
+      it.each<[string, () => ReturnType<DraftRemote["statuses"]>]>([
+        ["the same status", async () => ({ ok: true, value: [statusOf()] })],
+        ["a refusal", async () => failure("signed-out")],
+        ["a failure", () => Promise.reject(new Error("down"))],
+        ["no answer in time", () => new Promise(() => undefined)],
+      ])("leaves things as they were after %s", async (_, answer) => {
         const { store, map, remote } = await setup({ isSent: true });
         map.set(DRAFT_ID, link());
-        remote.statuses.mockReturnValue(new Promise(() => undefined));
+        remote.statuses.mockImplementation(answer);
+        const onStatusChange = vi.fn();
 
-        const listed = store.list();
-        await vi.advanceTimersByTimeAsync(PUBLICATION_STATUS_TIMEOUT_MS);
-
-        await expect(listed).resolves.toMatchObject([
+        await expect(store.list(onStatusChange)).resolves.toMatchObject([
           { status: "in_review", publication: { surveyId: "s1" } },
         ]);
+        await vi.advanceTimersByTimeAsync(PUBLICATION_STATUS_TIMEOUT_MS);
+
+        expect(onStatusChange).not.toHaveBeenCalled();
+        expect(map.get(DRAFT_ID)?.status).toBe("in_review");
       });
     });
   });
