@@ -24,6 +24,10 @@ export const SITE_URL =
 // page asks not to be indexed, whatever the host does with headers.
 export const SITE_NOINDEX = isNoIndexBuild(import.meta.env.VITE_NOINDEX);
 
+// The longest description of a page, in characters: a search result shows no
+// more of it.
+export const PAGE_DESCRIPTION_MAX_LENGTH = 160;
+
 // The language and region of the pages, for link previews. The app is in
 // Polish only.
 export const OG_LOCALE = "pl_PL";

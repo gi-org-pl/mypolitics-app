@@ -31,6 +31,20 @@ describe("getLlmsTxt()", () => {
     }
   });
 
+  it("has a line for every quiz the build read from the API's list, after them", () => {
+    const quizzes = getLlmsTxt([
+      { slug: "new-quiz", name: "Nowy quiz", description: "Quiz o wodzie." },
+    ])
+      .split("\n## Jak liczymy wyniki\n")[0]
+      .trimEnd();
+
+    expect(
+      quizzes.endsWith(
+        "\n- [Nowy quiz](https://mypolitics.pl/quizzes/new-quiz): Quiz o wodzie.",
+      ),
+    ).toBe(true);
+  });
+
   it("links the method of the results", () => {
     expect(linkLines("Jak liczymy wyniki")).toEqual([
       expect.stringContaining("(https://mypolitics.pl/static/whitepaper.pdf)"),

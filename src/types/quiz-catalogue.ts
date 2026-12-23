@@ -73,6 +73,14 @@ export interface QuizListEntry extends QuizCatalogueEntry {
   hasDetails: boolean; // whether what only the quiz itself says is known: its time, its day, its types and colours
 }
 
+// The page of a quiz where only plain text goes: its head, its share image
+// and its line of `/llms.txt`.
+export interface QuizPageText {
+  slug: string;
+  name: string;
+  description: string;
+}
+
 // Where the list of quizzes is: `failed` only with nothing to show instead.
 export type QuizCatalogueStatus = "loading" | "ready" | "failed";
 

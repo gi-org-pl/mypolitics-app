@@ -102,6 +102,8 @@ export default defineConfig({
       // The pages are prerendered from the list of quizzes, which must not
       // depend on what the API holds on the day of the run.
       VITE_QUIZ_LIST_OFFLINE: "true",
+      // Every quiz of that list has its page, as on the dev site.
+      VITE_QUIZ_LIST_MIN: "1",
       // The editor's pages exist only in a build with its flag, as on the
       // dev site.
       VITE_EDITOR: "true",
