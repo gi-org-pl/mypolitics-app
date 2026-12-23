@@ -115,7 +115,8 @@ export default defineConfig({
       /* Locally, a preview that already answers on the port is reused: make
          sure it serves this build. CI always builds and serves its own. */
       reuseExistingServer: !process.env.CI,
-      timeout: 180_000,
+      /* The build writes a page and a share image for every quiz. */
+      timeout: 300_000,
     },
   ],
 });
