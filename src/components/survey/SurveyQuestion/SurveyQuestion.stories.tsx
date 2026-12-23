@@ -39,6 +39,14 @@ export const ExplanationFallback: Story = {
   },
 };
 
+export const ExplanationOpensWithQuestion: Story = {
+  args: {
+    question: "Czy wszystkie państwa UE używają euro?",
+    explanation:
+      "Co to znaczy? Euro to wspólna waluta wprowadzona w 1999 r., a w gotówce od 2002 r.",
+  },
+};
+
 export const NoExplanation: Story = {
   args: {
     question:
