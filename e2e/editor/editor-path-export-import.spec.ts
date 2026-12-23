@@ -10,10 +10,9 @@ startWithDecidedConsent();
 
 const DRAFT_ADDRESS = /\/editor\/[\da-f-]{36}(\?|$)/;
 
-// The drafts live in the browser: the scenario puts one there from a page of
-// the app, then opens the author's list.
+// The drafts live in the browser: the scenario puts one there, then opens the
+// author's list.
 const openList = async (page: Page) => {
-  await openPage(page, "/editor");
   await seedDrafts(page, [draftWithItems]);
   await openPage(page, "/editor");
   await expect(page.getByRole("article", { name: DRAFT_TITLE })).toBeVisible();

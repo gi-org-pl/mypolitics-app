@@ -50,7 +50,6 @@ const readStoredDrafts = (page: Page) =>
   );
 
 const openReadyDraft = async (page: Page) => {
-  await openPage(page, "/editor/not-a-draft");
   await seedDrafts(page, [draftWithItems, readyDraft]);
   await openPage(page, `/editor/${READY_DRAFT_ID}`);
   await expect(

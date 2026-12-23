@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
+import { expectFocusInside } from "../layout/expectFocusInside";
 import { openPage } from "../layout/openPage";
 import {
   COUNTS_DESCRIPTION,
@@ -1190,7 +1191,7 @@ test.describe("Feature: Questionnaire", () => {
     await test.step("Then the quiz asks before starting again, and the arrows do nothing behind the dialog", async () => {
       const dialog = page.getByRole("dialog", { name: "Rozpocząć od nowa?" });
 
-      await expect(dialog).toBeVisible();
+      await expectFocusInside(dialog);
       await page.keyboard.press("ArrowLeft");
       await page.keyboard.press("Escape");
       await expect(page.getByRole("dialog")).toHaveCount(0);

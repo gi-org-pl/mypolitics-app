@@ -11,6 +11,7 @@ import { getOwnerQuizzesHttp } from "@/services/owner-quizzes/client/getOwnerQui
 import type { QuizDraftStore } from "@/types/draft-store";
 import type { MyQuizOperations } from "@/types/my-quizzes";
 import { downloadTextFile } from "@/utils/file/downloadTextFile";
+import { readFileText } from "@/utils/file/readFileText";
 
 const succeeds = (task: () => Promise<unknown>) =>
   task().then(
@@ -63,11 +64,13 @@ export const useMyQuizOperations = (
         changeQuizStatus(getOwnerQuizzesHttp(), quizId, status),
       deleteQuiz: (quizId) => deleteQuiz(getOwnerQuizzesHttp(), quizId),
       importFile: async (file) => {
-        const text = await file.text().catch(() => undefined);
+        const read = await readFileText([file]);
 
-        if (text === undefined) return { ok: false, error: "not-json" };
+        if (!read || "isUnreadable" in read) {
+          return { ok: false, error: "not-json" };
+        }
 
-        return importDraftFile(text, store, { fileName: file.name }).catch(
+        return importDraftFile(read.text, store, { fileName: read.name }).catch(
           () => ({ ok: false as const, error: "storage" as const }),
         );
       },
