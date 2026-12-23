@@ -1,6 +1,7 @@
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { namedGroup, unnamedGroup } from "../ClosestResults.fixtures";
@@ -41,6 +42,20 @@ describe("<ClosestRow />", () => {
           within(person).getByRole("img").getAttribute("aria-label"),
         ),
       ).toEqual(["Ty", "Znajomy B", "Znajomy D"]);
+    });
+  });
+
+  describe("given a result with a drawn avatar", () => {
+    it("draws it in place of the image", () => {
+      renderRow({
+        ...namedGroup,
+        orientation: createOrientation("liberal", "Liberał", {
+          imageUrl: "/liberal.svg",
+          avatar: { kind: "emoji", emoji: "🗽" },
+        }),
+      });
+
+      expect(screen.getByTestId("avatar-renderer")).toHaveTextContent("🗽");
     });
   });
 

@@ -99,6 +99,38 @@ describe("<NolanSideDialog />", () => {
       );
     });
 
+    it("tags them so that the influences add up to the value it says", () => {
+      renderDialog({
+        pole: {
+          entry: { orientation: market, value: 31 },
+          members: [
+            { orientation: market, value: 31, pull: 10.25 },
+            { orientation: taxes, value: 31, pull: 10.375 },
+            { orientation: property, value: 31, pull: 10.375 },
+          ],
+        },
+      });
+
+      expect(
+        screen
+          .getAllByTestId("ranked-row-badge")
+          .map((badge) => badge.textContent),
+      ).toEqual(["Wpływ na oś: 11%", "Wpływ na oś: 10%", "Wpływ na oś: 10%"]);
+      expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
+        /masz 31% punktów/,
+      );
+    });
+
+    it("does not say they add up when an orientation that is not listed brought a part", () => {
+      renderDialog({
+        pole: { ...SEVERAL, entry: { orientation: market, value: 42 } },
+      });
+
+      expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
+        "Po tej stronie osi „gospodarczo” masz 42% punktów.",
+      );
+    });
+
     it("draws each bar as the taker's own score in the orientation", () => {
       renderDialog({ pole: SEVERAL });
 

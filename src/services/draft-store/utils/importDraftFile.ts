@@ -22,8 +22,9 @@ const parse = (text: string): unknown => {
 // Reads a draft file - from a file or pasted text - and stores it: as a new
 // draft with a new id, or, with `replace`, over the draft it names, keeping
 // that id, its status and continuing its revision; the draft returned is the
-// one stored. The document is migrated and checked
-// first; its images get new ids, owned by the stored draft only.
+// one stored. The document is migrated and checked first; its images get new
+// ids, owned by the stored draft only, and the review of the quiz the file was
+// saved from is left out.
 export const importDraftFile = async (
   text: string,
   store: Pick<QuizDraftStore, "create" | "save" | "load" | "putAsset">,
@@ -61,8 +62,9 @@ export const importDraftFile = async (
     assets.set(assetId, await store.putAsset(id, file));
   }
 
+  const { review: _review, ...rest } = remapAssets(read.draft, assets);
   const draft: QuizDraft = {
-    ...remapAssets(read.draft, assets),
+    ...rest,
     id,
     status: "draft",
     source: { kind: "file", ref: fileName, importedAt: now().toISOString() },

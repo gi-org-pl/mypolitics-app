@@ -1,11 +1,14 @@
 import { act, renderHook } from "@testing-library/react";
+import { createElement, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { CheckpointAggregates } from "@/types/checkpoint";
 import type { Survey, SurveySession } from "@/types/survey";
 import { getSessionCheckpoint } from "@/utils/checkpoint/engine/getSessionCheckpoint";
 import { loadCheckpointAggregates } from "@/utils/survey/checkpoints/loadCheckpointAggregates";
+import { createLocalSessionStore } from "@/utils/survey/session/createLocalSessionStore";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
+import { LocalSessionContext } from "@/utils/survey/session/localSessionContext";
 import { useSurveySession } from "@/utils/survey/session/useSurveySession";
 import { createNineQuestionSurvey } from "@/utils/vitest/survey/createNineQuestionSurvey";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
@@ -190,6 +193,35 @@ describe("useQuestionActions()", () => {
         expect(
           vi.mocked(getSessionCheckpoint).mock.calls[0][1].entries,
         ).toHaveLength(5);
+      });
+
+      it("asks for a card in a local run, from the store of that run", () => {
+        const survey = createNineQuestionSurvey({ id: crypto.randomUUID() });
+        const store = createLocalSessionStore(survey);
+
+        store.setState(createStartedSession(survey, 4), true);
+
+        const { result } = renderHook(
+          () => {
+            const session = useSurveySession(survey);
+
+            return {
+              session: session.session,
+              actions: useQuestionActions(survey, session),
+            };
+          },
+          {
+            wrapper: ({ children }: { children: ReactNode }) =>
+              createElement(LocalSessionContext, { value: store }, children),
+          },
+        );
+
+        CHECKPOINT_CARDS.halfway = StubCard;
+        act(() => result.current.actions.answer("q5-a1"));
+
+        expect(getSessionCheckpoint).toHaveBeenCalledTimes(1);
+        expect(result.current.session.phase).toBe("checkpoints");
+        expect(getSurveySessionStore(survey).getState().entries).toEqual([]);
       });
 
       it("asks for nothing when the answer is not one of the question", () => {

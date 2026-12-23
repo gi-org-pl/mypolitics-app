@@ -1,11 +1,14 @@
 import { renderHook } from "@testing-library/react";
+import { createElement, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { SURVEY_SESSION_VERSION } from "@/constants/survey";
 import type { Survey, SurveySession } from "@/types/survey";
+import { createLocalSessionStore } from "@/utils/survey/session/createLocalSessionStore";
 import { getSessionStorageKey } from "@/utils/survey/session/getSessionStorageKey";
 import { getSurveyFingerprint } from "@/utils/survey/session/getSurveyFingerprint";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
+import { LocalSessionContext } from "@/utils/survey/session/localSessionContext";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
@@ -132,6 +135,23 @@ describe("useQuestionTimer()", () => {
     expect(result.current()).toBe(1);
 
     unmount();
+
+    expect(result.current()).toBeUndefined();
+  });
+
+  it("takes the store of a local run, not the one of the quiz", () => {
+    const survey = createQuiz();
+    const store = createLocalSessionStore(survey);
+
+    // The run was loaded onto its session: nothing is known of the question.
+    store.restoredSession = store.getState();
+
+    const { result } = renderHook(() => useQuestionTimer(survey, "q1"), {
+      wrapper: ({ children }: { children: ReactNode }) =>
+        createElement(LocalSessionContext, { value: store }, children),
+    });
+
+    now += 2000;
 
     expect(result.current()).toBeUndefined();
   });

@@ -1,10 +1,14 @@
-import type { CompassMapPoint } from "@/components/shared/CompassMap/CompassMap.types";
+import type {
+  CompassMapOther,
+  CompassMapPoint,
+} from "@/components/shared/CompassMap/CompassMap.types";
 import type { Orientation } from "@/types/orientation";
 import type {
   CompassSideMember,
   NolanAxisValues,
   NolanLevel,
   NolanPoleSide,
+  NolanPosition,
   NolanQuadrantKey,
   ResolvedNolanContributions,
   ResultEntry,
@@ -44,6 +48,11 @@ export interface NolanComparison {
   horizontal: NolanAxisValues;
   vertical: NolanAxisValues;
   region?: CompassMapPoint[]; // the uncertainty region of the other's position; absent = their halo
+}
+
+// Somebody else on the map, with everything their position says.
+export interface NolanOther extends CompassMapOther {
+  position: NolanPosition;
 }
 
 export interface NolanAxisLevel {

@@ -9,7 +9,7 @@ import type { TextStorage } from "@/types/storage";
 // the build it reloaded from is kept in the tab's storage, so a chunk of the
 // same build that fails again - a network that is down, a copy of the old HTML
 // still cached - leaves the failure to the page instead of reloading in a
-// loop. Without a build to name or a storage to keep it in, nothing reloads.
+// loop. Without a build to name or a storage that keeps it, nothing reloads.
 export const reloadOnStaleChunk = (
   build: string | undefined,
   storage: TextStorage | undefined,
@@ -19,5 +19,10 @@ export const reloadOnStaleChunk = (
   if (storage.getItem(STALE_CHUNK_RELOAD_STORAGE_KEY) === build) return;
 
   storage.setItem(STALE_CHUNK_RELOAD_STORAGE_KEY, build);
+
+  // A full or restricted storage drops the write; without the note every load
+  // of the page would reload it once more.
+  if (storage.getItem(STALE_CHUNK_RELOAD_STORAGE_KEY) !== build) return;
+
   reload();
 };

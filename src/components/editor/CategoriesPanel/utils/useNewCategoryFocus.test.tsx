@@ -5,15 +5,23 @@ import {
   renderHook,
   screen,
 } from "@testing-library/react";
-import { useState } from "react";
-import { describe, expect, it } from "vitest";
+import { useLayoutEffect, useState } from "react";
+import { describe, expect, it, vi } from "vitest";
 
 import { useNewCategoryFocus } from "./useNewCategoryFocus";
 
 // A list of names with an add button, as the panel lays them out.
-const Names = ({ isExpecting }: { isExpecting: boolean }) => {
+const Names = ({
+  isExpecting,
+  onLayout,
+}: {
+  isExpecting: boolean;
+  onLayout?: (focused: Element | null) => void;
+}) => {
   const [ids, setIds] = useState(["a"]);
   const focus = useNewCategoryFocus(ids);
+
+  useLayoutEffect(() => onLayout?.(document.activeElement));
 
   return (
     <>
@@ -45,6 +53,16 @@ describe("useNewCategoryFocus()", () => {
       fireEvent.click(screen.getByRole("button"));
 
       expect(document.activeElement).toBe(screen.getByLabelText("n1"));
+    });
+
+    it("does so before the page is shown, so no key falls in between", () => {
+      const onLayout = vi.fn();
+
+      render(<Names isExpecting onLayout={onLayout} />);
+      fireEvent.click(screen.getByRole("button"));
+
+      expect(onLayout).toHaveBeenLastCalledWith(screen.getByLabelText("n1"));
+      expect(onLayout).toHaveBeenCalledTimes(2);
     });
   });
 

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 
+import { OrientationAvatar } from "@/components/shared/OrientationAvatar/OrientationAvatar";
 import { IMAGE_FIT_CLASS_NAMES } from "@/constants/image";
 import { MOVE_CLASS_NAME } from "@/constants/motion";
 import { getSafeColor } from "@/utils/color/getSafeColor";
@@ -10,8 +11,9 @@ import type { AxisGroupMarkerProps } from "./AxisGroupMarker.types";
 
 // One person of a group on a bar: the 22 px disc of a comparison without the
 // line and the hatch, which pile up with several people - a friend as the
-// person glyph on their tint, anyone else as their image on their colour.
-// It is decoration: the bar's description names everyone.
+// person glyph on their tint, anyone else as their avatar, or else as their
+// image on their colour. It is decoration: the bar's description names
+// everyone.
 export const AxisGroupMarker = ({
   orientation,
   position,
@@ -39,7 +41,14 @@ export const AxisGroupMarker = ({
         } as CSSProperties
       }
     >
-      {orientation.imageUrl && (
+      {orientation.avatar && (
+        <OrientationAvatar
+          avatar={orientation.avatar}
+          color={orientation.color}
+          size="fill"
+        />
+      )}
+      {!orientation.avatar && orientation.imageUrl && (
         <img
           src={orientation.imageUrl}
           alt=""

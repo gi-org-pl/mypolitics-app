@@ -1,3 +1,4 @@
+import { QUIZ_DRAFT_LIMITS } from "@/constants/quiz-draft";
 import type {
   ApiQuestionRequest,
   SurveyPayload,
@@ -5,6 +6,7 @@ import type {
 } from "@/types/survey-publish";
 
 type QuestionRequest = Omit<ApiQuestionRequest, "id">;
+type AxisItem = SurveyPayload["axes"][number];
 
 const NOT_BLANK_PATTERN = /\S/;
 
@@ -48,14 +50,30 @@ const toKept = (
   };
 };
 
+// An axis with every orientation once, on one of its ends: the API refuses
+// one that repeats an orientation.
+const toUnrepeated = (axis: AxisItem): AxisItem => {
+  const positive = new Set(axis.positiveOrientations);
+
+  return {
+    ...axis,
+    positiveOrientations: [...positive],
+    negativeOrientations: [...new Set(axis.negativeOrientations)].filter(
+      (id) => !positive.has(id),
+    ),
+  };
+};
+
 // What of a draft the account can keep while the draft is being written:
-// the payload of a send, less the empty texts the API refuses. Without a
+// the payload of a send, less what the API refuses. Without a
 // title the quiz keeps the title and the description the account has, and
 // with none there yet nothing can be kept (undefined). A question whose
 // text, or the text of one of its answers, is empty keeps the version the
-// account has, or is left out until it is filled. Everything else goes as a
-// send sends it: the texts of other languages are filled from the default
-// one (`readFilledText`), so a text is empty in every language or in none.
+// account has, or is left out until it is filled. An axis goes without the
+// orientations it repeats, and result modules over the API's limit are left
+// out. Everything else goes as a send sends it: the texts of other languages
+// are filled from the default one (`readFilledText`), so a text is empty in
+// every language or in none.
 export const toSavablePayload = (
   payload: SurveyPayload,
   sent?: SurveyPayload | null,
@@ -76,6 +94,8 @@ export const toSavablePayload = (
   return {
     ...payload,
     fields,
+    axes: payload.axes.map(toUnrepeated),
+    sections: payload.sections.slice(0, QUIZ_DRAFT_LIMITS.resultModules),
     questions: payload.questions.flatMap((question) => {
       if (isComplete(question.request)) return [question];
 
