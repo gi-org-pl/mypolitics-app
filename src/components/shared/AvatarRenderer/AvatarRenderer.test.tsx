@@ -1,12 +1,14 @@
 import { createHash } from "node:crypto";
 import { render, screen, waitFor } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { renderToString } from "react-dom/server";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AVATAR_PRESETS } from "@/constants/avatar/avatarPresets";
 import { ORIENTATION_ICONS } from "@/constants/orientation-icon/orientationIcons";
 import type { AvatarConfig } from "@/types/avatar";
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { drawAvatarBadge } from "@/utils/avatar/drawing/drawAvatarBadge";
+import { loadAvatarDrawing } from "@/utils/avatar/drawing/loadAvatarDrawing";
 
 import { AvatarRenderer } from "./AvatarRenderer";
 import { AVATAR_SYSTEM_PREVIEWS, V8_PREVIEWS } from "./AvatarRenderer.fixtures";
@@ -219,6 +221,33 @@ describe("<AvatarRenderer />", () => {
 
       expect(screen.queryByRole("img")).not.toBeInTheDocument();
       expect(getAvatar().querySelector("img")).toHaveAttribute("alt", "");
+    });
+  });
+
+  describe("given a drawing that is ready", () => {
+    const avatar = <AvatarRenderer config={ROWERZYSTA} color="#2a9d8f" />;
+
+    beforeEach(async () => {
+      await loadAvatarDrawing(ROWERZYSTA, "#2a9d8f");
+    });
+
+    it("is the disc alone in the prerendered HTML, as in a browser that has loaded nothing yet", () => {
+      const html = renderToString(avatar);
+
+      expect(html).toContain("--avatar-disc:#2a9d8f");
+      expect(html).not.toContain("<img");
+    });
+
+    it("hydrates the prerendered HTML without an error and shows the drawing after", () => {
+      const container = document.createElement("div");
+      const onRecoverableError = vi.fn();
+
+      container.innerHTML = renderToString(avatar).replace(/<img[^>]*>/, "");
+      document.body.append(container);
+      render(avatar, { container, hydrate: true, onRecoverableError });
+
+      expect(onRecoverableError).not.toHaveBeenCalled();
+      expect(getAvatar().querySelector("img")).not.toBeNull();
     });
   });
 
