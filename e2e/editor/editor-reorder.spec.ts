@@ -40,6 +40,14 @@ const expectOver = (page: Page, label: string, over: string) =>
     1,
   );
 
+// The drag listens to the keys only from a timer set at its start, so a key
+// pressed before that timer would be lost.
+const pickUp = async (page: Page, label: string) => {
+  await grip(page, label).press("Space");
+  await expectOver(page, label, label);
+  await page.evaluate(() => new Promise((resolve) => setTimeout(resolve)));
+};
+
 const questionText = (page: Page, number: number) =>
   page
     .getByRole("group", { name: `Pytanie ${number}`, exact: true })
@@ -90,8 +98,7 @@ test.describe("Feature: The order of questions and axes", () => {
       page,
     }) => {
       // When the author moves the first question one place down
-      await grip(page, "Pytanie 1").press("Space");
-      await expectOver(page, "Pytanie 1", "Pytanie 1");
+      await pickUp(page, "Pytanie 1");
       await page.keyboard.press("ArrowDown");
 
       // Then it is over the open question, not over one of its answers
@@ -100,8 +107,7 @@ test.describe("Feature: The order of questions and axes", () => {
       await expect(questionText(page, 2)).toHaveValue(FIRST);
 
       // When the author moves the open question, now the first, back down
-      await grip(page, "Pytanie 1").press("Space");
-      await expectOver(page, "Pytanie 1", "Pytanie 1");
+      await pickUp(page, "Pytanie 1");
       await page.keyboard.press("ArrowDown");
 
       // Then it goes below the shorter question after it
@@ -142,8 +148,7 @@ test.describe("Feature: The order of questions and axes", () => {
       page,
     }) => {
       // When the author moves the first axis down and presses the arrow again
-      await grip(page, "Transport").press("Space");
-      await expectOver(page, "Transport", "Transport");
+      await pickUp(page, "Transport");
       await page.keyboard.press("ArrowDown");
       await expectOver(page, "Transport", "Budżet");
       await page.keyboard.press("ArrowDown");
