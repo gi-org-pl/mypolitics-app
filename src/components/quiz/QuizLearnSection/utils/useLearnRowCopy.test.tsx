@@ -48,5 +48,15 @@ describe("useLearnRowCopy()", () => {
         text: "Jeden z 4 wyników, z opisem i dopasowaniem w procentach.",
       });
     });
+
+    it("counts a single result in the singular", () => {
+      const copy = renderHook(() => useLearnRowCopy("identity", 1, false), {
+        wrapper,
+      }).result.current;
+
+      expect(copy.text).toBe(
+        "Jeden z 1 wyniku, z opisem i dopasowaniem w procentach.",
+      );
+    });
   });
 });

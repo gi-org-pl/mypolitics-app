@@ -99,4 +99,32 @@ describe("<SegmentedChoice />", () => {
       expect(screen.getByRole("radiogroup").className).toContain("opacity-50");
     });
   });
+
+  describe("given its last choice is being saved", () => {
+    it("takes no other and does not disable the radio that has the focus", () => {
+      const onChange = vi.fn();
+
+      render(
+        <>
+          <span id="name">Strona</span>
+          <SegmentedChoice
+            labelledBy="name"
+            options={OPTIONS}
+            value="a"
+            onChange={onChange}
+            isBusy
+          />
+        </>,
+      );
+      fireEvent.click(screen.getByRole("radio", { name: "Prawa" }));
+
+      expect(onChange).not.toHaveBeenCalled();
+      expect(screen.getByRole("radio", { name: "Lewa" })).toBeEnabled();
+      expect(screen.getByRole("radiogroup")).toHaveAttribute(
+        "aria-disabled",
+        "true",
+      );
+      expect(screen.getByRole("radiogroup").className).toContain("opacity-50");
+    });
+  });
 });

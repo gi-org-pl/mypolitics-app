@@ -1,4 +1,8 @@
-import { screen } from "@testing-library/react";
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
+import { act, screen } from "@testing-library/react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
@@ -68,6 +72,41 @@ describe("<FooterLeft />", () => {
       renderWithI18n(<FooterLeft />);
 
       expect(screen.getByText("© 2031")).toBeInTheDocument();
+    });
+  });
+
+  describe("given a page prerendered in an earlier year", () => {
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it("hydrates it without an error and shows the year of the browser", async () => {
+      const page = (
+        <I18nProvider i18n={i18n}>
+          <FooterLeft />
+        </I18nProvider>
+      );
+      const container = document.createElement("div");
+      const onRecoverableError = vi.fn();
+
+      vi.setSystemTime(new Date("2030-12-31T12:00:00"));
+      container.innerHTML = renderToString(page);
+      expect(container).toHaveTextContent("© 2030");
+
+      vi.setSystemTime(new Date("2031-01-01T12:00:00"));
+      const root = await act(async () =>
+        hydrateRoot(container, page, { onRecoverableError }),
+      );
+
+      expect(container).toHaveTextContent("© 2031");
+      expect(container).not.toHaveTextContent("2030");
+      expect(onRecoverableError).not.toHaveBeenCalled();
+
+      await act(async () => root.unmount());
     });
   });
 });

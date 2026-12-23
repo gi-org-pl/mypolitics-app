@@ -28,6 +28,15 @@ const openField = () => {
   return screen.getByRole("textbox", { name: "Imię w wiadomościach" });
 };
 
+const saveWithTick = async () => {
+  const tick = screen.getByRole("button", { name: "Zapisz" });
+
+  tick.focus();
+  await act(async () => {
+    fireEvent.click(tick);
+  });
+};
+
 describe("<AccountNameRow />", () => {
   describe("given the row", () => {
     it("shows the name and the pencil", () => {
@@ -72,16 +81,30 @@ describe("<AccountNameRow />", () => {
   });
 
   describe("given an empty name", () => {
-    it("says so under the field", async () => {
+    it("says so under the field and focuses it", async () => {
       renderRow();
 
       const field = openField();
       fireEvent.change(field, { target: { value: "" } });
-      await act(async () => {
-        fireEvent.submit(field);
-      });
+      await saveWithTick();
 
       expect(field).toHaveAccessibleDescription("Wpisz imię.");
+      expect(field).toHaveFocus();
+    });
+  });
+
+  describe("given the API does not save the name", () => {
+    it("says why under the field and focuses it", async () => {
+      renderRow(vi.fn().mockResolvedValue({ kind: "failed" }));
+
+      const field = openField();
+      fireEvent.change(field, { target: { value: "Alicja" } });
+      await saveWithTick();
+
+      expect(field).toHaveAccessibleDescription(
+        "Nie udało się zapisać imienia. Spróbuj jeszcze raz.",
+      );
+      expect(field).toHaveFocus();
     });
   });
 

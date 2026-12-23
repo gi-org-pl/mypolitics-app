@@ -9,13 +9,14 @@ import type { EditorDragData, EditorDropData } from "@/types/editor-dnd";
 import { getNextPlaceCoordinates } from "./getNextPlaceCoordinates";
 import { isDropTargetFor } from "./isDropTargetFor";
 
-const AHEAD: Record<string, (target: ClientRect, from: ClientRect) => boolean> =
-  {
-    ArrowRight: (target, from) => target.left >= from.right,
-    ArrowLeft: (target, from) => target.right <= from.left,
-    ArrowDown: (target, from) => target.top >= from.bottom,
-    ArrowUp: (target, from) => target.bottom <= from.top,
-  };
+const AHEAD: Partial<
+  Record<string, (target: ClientRect, from: ClientRect) => boolean>
+> = {
+  ArrowRight: (target, from) => target.left >= from.right,
+  ArrowLeft: (target, from) => target.right <= from.left,
+  ArrowDown: (target, from) => target.top >= from.bottom,
+  ArrowUp: (target, from) => target.bottom <= from.top,
+};
 
 const distance = (a: ClientRect, b: ClientRect) =>
   Math.hypot(
@@ -24,23 +25,26 @@ const distance = (a: ClientRect, b: ClientRect) =>
   );
 
 // Where an arrow moves a dragged item with the keyboard: a list item to the
-// next place in its list; a pill of the pool onto the nearest slot that way,
-// so a few presses reach any answer; and, with no slot that way, by the
-// usual small step.
+// next place in its list and nowhere past its ends; a pill of the pool onto
+// the nearest slot that way, so a few presses reach any answer; and, with no
+// slot that way, by the usual small step.
 export const getEditorKeyboardCoordinates: KeyboardCoordinateGetter = (
   event,
   args,
 ) => {
-  const inList = getNextPlaceCoordinates(event, args);
+  const isAhead = AHEAD[event.code];
 
-  if (inList) return inList;
+  // dnd-kit cancels the key only when it moves the item, not when it scrolls
+  // the page to it instead: the browser would scroll as well.
+  if (isAhead) event.preventDefault();
 
   const { active, collisionRect, droppableRects, droppableContainers, over } =
     args.context;
   const dragged = active?.data.current as EditorDragData | undefined;
-  const isAhead = AHEAD[event.code];
 
-  if (dragged?.kind !== "item" && collisionRect && isAhead) {
+  if (dragged?.kind === "item") return getNextPlaceCoordinates(event, args);
+
+  if (collisionRect && isAhead) {
     const nearest = droppableContainers
       .getEnabled()
       .flatMap(({ id, data }) => {
@@ -60,11 +64,7 @@ export const getEditorKeyboardCoordinates: KeyboardCoordinateGetter = (
         (a, b) => distance(a, collisionRect) - distance(b, collisionRect),
       )[0];
 
-    if (nearest) {
-      event.preventDefault();
-
-      return { x: nearest.left, y: nearest.top };
-    }
+    if (nearest) return { x: nearest.left, y: nearest.top };
   }
 
   return defaultKeyboardCoordinateGetter(event, args);

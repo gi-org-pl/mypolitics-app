@@ -31,6 +31,7 @@ export const SurveyQuestionnaireSession = ({
   survey,
   onFinish,
   onResultOpen,
+  onNewerVersionOpen,
 }: SurveyQuestionnaireSessionProps) => {
   const session = useSurveySession(survey);
   const { contentKey, direction } = useContentChange(session.session);
@@ -68,6 +69,7 @@ export const SurveyQuestionnaireSession = ({
               lock={lock}
               onFinish={finish}
               onLeave={leave}
+              onNewerVersionOpen={onNewerVersionOpen}
             />
           )}
         </SurveyQuestionnaireTransition>

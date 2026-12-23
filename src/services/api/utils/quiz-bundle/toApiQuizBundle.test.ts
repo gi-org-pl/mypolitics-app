@@ -376,6 +376,31 @@ describe("toApiQuizBundle", () => {
     });
   });
 
+  describe("given an answer whose points go to another orientation", () => {
+    it("writes the new orientation in that answer, with its weight", () => {
+      const { survey } = toApiQuizBundle(exportFile, [], {
+        answerPoints: [
+          { from: IDS.left, to: IDS.right, answerIds: [IDS.agree] },
+        ],
+      });
+
+      expect(survey.questions[0].possibleAnswers[0]).toMatchObject({
+        weight: 2,
+        orientationIds: [IDS.right],
+      });
+    });
+
+    it("throws for an orientation the quiz does not have", () => {
+      expect(() =>
+        toApiQuizBundle(exportFile, [], {
+          answerPoints: [
+            { from: IDS.left, to: IDS.section, answerIds: [IDS.agree] },
+          ],
+        }),
+      ).toThrow();
+    });
+  });
+
   describe("given a file of the asset library for an orientation", () => {
     const tile =
       "https://assets.mypolitics.pl/assets/library/party-razem.0123abcd.webp";

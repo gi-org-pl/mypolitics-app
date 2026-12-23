@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { DRAFT_SUMMARY } from "./myQuizzes.fixtures";
+import { createMyQuiz, DRAFT_SUMMARY } from "./myQuizzes.fixtures";
 import { toMyQuizFromDraft } from "./toMyQuizFromDraft";
 
 describe("toMyQuizFromDraft()", () => {
@@ -27,7 +27,7 @@ describe("toMyQuizFromDraft()", () => {
   });
 
   describe("given a draft without a title", () => {
-    it.each([undefined, ""])("has no title for %j", (title) => {
+    it.each([undefined, "", "   "])("has no title for %j", (title) => {
       expect(toMyQuizFromDraft({ ...DRAFT_SUMMARY, title }).title).toBe(
         undefined,
       );
@@ -70,6 +70,36 @@ describe("toMyQuizFromDraft()", () => {
         toMyQuizFromDraft({ ...DRAFT_SUMMARY, status: "approved", publication })
           .status,
       ).toBe("unlisted");
+    });
+  });
+
+  describe("given a draft whose copy the account lists as published", () => {
+    it("names the copy and has the address of its page", () => {
+      const copy = createMyQuiz({
+        id: "s1",
+        source: "account",
+        status: "published",
+        address: "woda",
+      });
+
+      expect(toMyQuizFromDraft(DRAFT_SUMMARY, copy)).toMatchObject({
+        id: "d1",
+        source: "device",
+        publishedId: "s1",
+        address: "woda",
+      });
+    });
+  });
+
+  describe("given a draft whose copy is not published", () => {
+    it("has neither", () => {
+      const quiz = toMyQuizFromDraft(
+        DRAFT_SUMMARY,
+        createMyQuiz({ id: "s1", source: "account", status: "in-review" }),
+      );
+
+      expect(quiz).not.toHaveProperty("publishedId");
+      expect(quiz).not.toHaveProperty("address");
     });
   });
 

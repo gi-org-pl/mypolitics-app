@@ -37,11 +37,17 @@ msgstr "Your myPolitics account: how you sign in, the name and language of our e
 msgid "Jak przeprowadzić quiz myPolitics na lekcji lub w organizacji i jak omówić wyniki. Scenariusze lekcji i karty pracy do pobrania."
 msgstr "How to run a myPolitics quiz in class or in an organisation and how to discuss the results. Lesson plans and worksheets to download."
 
+msgid "Szkic quizu w edytorze myPolitics: podstawy, wyniki, pytania i wysłanie do sprawdzenia."
+msgstr "A quiz draft in the myPolitics editor: the basics, the results, the questions and sending it for review."
+
 msgid "Badanie postaw obywatelskich osób w wieku 15-29 lat: jak młodzi widzą demokrację i swój udział w niej. Anonimowo, raport w 2027."
 msgstr "A study of the civic attitudes of people aged 15-29: how young people see democracy and their part in it. Anonymous, report in 2027."
 
 msgid "Potwierdź adres e-mail swojego konta w myPolitics i ustaw hasło, którym będziesz się logować."
 msgstr "Confirm the email address of your myPolitics account and set the password you will sign in with."
+
+msgid "Szkic quizu tak, jak zobaczy go osoba, która go rozwiązuje: pytania i ekran wyniku, bez publikacji."
+msgstr "The quiz draft as a person taking it will see it: the questions and the result screen, with nothing published."
 
 msgid "Potwierdź adres e-mail"
 msgstr "Confirm your email address"
@@ -54,6 +60,9 @@ msgstr "A quiz for creators"
 
 msgid "Quiz dla organizacji"
 msgstr "A quiz for organisations"
+
+msgid "Wypróbuj quiz"
+msgstr "Try the quiz"
 
 msgid "Opisz pomysł, a AI ułoży pytania i wyniki quizu obywatelskiego. Dla nauczycieli, rad młodzieżowych, organizacji i twórców. Bezpłatnie."
 msgstr "Describe your idea, and AI writes the questions and results of a civic quiz. For teachers, youth councils, organisations and creators. Free."
@@ -88,6 +97,12 @@ msgstr "myPolitics - political quizzes and a test of your views"
 msgid "Zaloguj się"
 msgstr "Sign in"
 
+msgid "Nowy quiz"
+msgstr "New quiz"
+
+msgid "Zacznij nowy quiz w edytorze myPolitics: od pustego szkicu, z pomocą AI albo z pliku."
+msgstr "Start a new quiz in the myPolitics editor: from an empty draft, with the help of AI or from a file."
+
 msgid "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
 msgstr "The most advanced test of political views. Discover your identity, your closest ideology and party, and compare the result with friends."
 
@@ -111,6 +126,9 @@ msgstr "A quiz about your organisation's cause: for a campaign, volunteer recrui
 
 msgid "Stwórz własny quiz"
 msgstr "Create your own quiz"
+
+msgid "Edycja quizu"
+msgstr "Edit the quiz"
 
 msgid "Nie znaleziono strony"
 msgstr "Page not found"

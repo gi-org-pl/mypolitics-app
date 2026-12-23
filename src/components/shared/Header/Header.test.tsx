@@ -226,6 +226,21 @@ describe("<Header />", () => {
     });
   });
 
+  describe("when Escape is pressed in the open menu", () => {
+    it("closes the menu and gives the focus back to its button", () => {
+      renderHeader();
+      const link = within(openMenu()).getAllByRole("link")[0];
+      link.focus();
+
+      fireEvent.keyDown(link, { key: "Escape" });
+
+      expect(getNavigations()).toHaveLength(1);
+      expect(
+        screen.getByRole("button", { name: OPEN_MENU_NAME }),
+      ).toHaveFocus();
+    });
+  });
+
   describe("when the user presses inside the open menu", () => {
     it("keeps the menu open", () => {
       renderHeader();

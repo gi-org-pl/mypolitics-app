@@ -1,5 +1,6 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { useLingui } from "@lingui/react";
+import { useRef } from "react";
 
 import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
 import { countQuizFilterOptions } from "@/utils/quiz-filters/countQuizFilterOptions";
@@ -15,13 +16,15 @@ import { HOME_GRID_LENGTH } from "../HomeQuizzes.constants";
 // page does not show above it, so each quiz is on the page once; a search or
 // a filter looks through every quiz, as the person asked for one. The tile
 // counts the quizzes the list of all quizzes will hold with the same
-// filters, and shows pictures of those the grid does not.
+// filters, and shows pictures of those the grid does not. Clearing takes the
+// button that did it away, so the focus moves to the list (`panelRef`).
 export const useHomeQuizzes = (
   quizzes: readonly QuizCatalogueEntry[],
   catalogue: readonly QuizCatalogueEntry[],
 ) => {
   const { i18n } = useLingui();
   const { filters, changeFilters, clearFilters } = useQuizFilters();
+  const panelRef = useRef<HTMLDivElement>(null);
   const translate = (message: MessageDescriptor) => i18n._(message);
   const matching = filterQuizzes(catalogue, filters, translate);
   const shown = (
@@ -34,7 +37,11 @@ export const useHomeQuizzes = (
   return {
     filters,
     changeFilters,
-    clearFilters,
+    clearFilters: () => {
+      clearFilters();
+      panelRef.current?.focus({ preventScroll: true });
+    },
+    panelRef,
     shown,
     count: matching.length,
     counts: countQuizFilterOptions(catalogue, filters, translate),

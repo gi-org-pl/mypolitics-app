@@ -1,9 +1,13 @@
 import { describe, expect, it } from "vitest";
 
+import { ComparisonMode } from "@/types/comparison";
+
 import {
   choosingFriend,
+  coveredOrientation,
   groupComparison,
   moduleTaker,
+  orientationComparison,
 } from "../ResultsComparison.fixtures";
 import { getShownKey } from "./getShownKey";
 import { openPair } from "./pair/openPair";
@@ -24,5 +28,17 @@ describe("getShownKey()", () => {
     expect(getShownKey(groupComparison, 2)).not.toBe(
       getShownKey(groupComparison, 1),
     );
+  });
+
+  it("tells a comparison with another orientation from the one before", () => {
+    expect(
+      getShownKey({
+        ...orientationComparison,
+        other: {
+          mode: ComparisonMode.Orientation,
+          orientation: coveredOrientation,
+        },
+      }),
+    ).not.toBe(getShownKey(orientationComparison));
   });
 });
