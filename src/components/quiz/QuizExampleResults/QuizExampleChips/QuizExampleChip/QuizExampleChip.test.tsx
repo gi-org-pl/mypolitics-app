@@ -56,6 +56,24 @@ describe("<QuizExampleChip />", () => {
     });
   });
 
+  describe("given an example led by an orientation with a drawn avatar", () => {
+    it("draws it in place of the image", () => {
+      renderWithI18n(
+        <QuizExampleChip
+          leader={createOrientation("cd", "Centrowy demokrata", {
+            imageUrl: "/cd.svg",
+            avatar: { kind: "emoji", emoji: "🗽" },
+          })}
+          number={1}
+          isActive
+          onSelect={vi.fn()}
+        />,
+      );
+
+      expect(screen.getByTestId("avatar-renderer")).toHaveTextContent("🗽");
+    });
+  });
+
   describe("given an example nothing leads", () => {
     it("names it by its number", () => {
       renderWithI18n(

@@ -11,6 +11,7 @@ export const QuizIdentityGalleryFigure = ({
     <figure className="flex flex-col items-center gap-3 text-center">
       <OrientationAvatar
         imageUrl={orientation.imageUrl}
+        avatar={orientation.avatar}
         color={orientation.color}
         size="portrait"
       />

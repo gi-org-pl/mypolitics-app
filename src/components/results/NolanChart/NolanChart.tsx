@@ -47,6 +47,9 @@ export const NolanChart = ({
     comparison?.horizontal,
     comparison?.vertical,
   );
+  const others = getOtherPositions(
+    comparisons ?? (comparison ? [comparison] : undefined),
+  );
   const horizontalName = toSingleLine(horizontal?.name);
   const verticalName = toSingleLine(vertical?.name);
 
@@ -56,8 +59,7 @@ export const NolanChart = ({
     horizontalName,
     verticalName,
     position,
-    otherName: comparison?.orientation?.name,
-    otherPosition,
+    others,
     quadrants,
     centreName,
   });
@@ -99,9 +101,7 @@ export const NolanChart = ({
             region={region}
             otherOrientation={comparison?.orientation}
             otherPosition={otherPosition}
-            others={getOtherPositions(
-              comparisons ?? (comparison ? [comparison] : undefined),
-            )}
+            others={others}
           />
         </div>
         <MotionSwap viewKey={isOpen ? "axes" : "map"}>

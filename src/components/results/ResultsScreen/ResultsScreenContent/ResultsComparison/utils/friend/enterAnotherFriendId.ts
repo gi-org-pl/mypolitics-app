@@ -8,8 +8,10 @@ import {
 
 // The field of the entry of one more friend changed. The text is kept as
 // typed. A result identifier is asked for, unless it is the taker's own or
-// one already in the comparison, which are refused without a request. A
-// text that holds none asks for nothing.
+// one already in the comparison, which are refused without a request. In a
+// comparison opened from a link by someone who is not in it, the result of
+// the page is one of its people, not the viewer's own. A text that holds none
+// asks for nothing.
 export const enterAnotherFriendId = (
   state: ComparisonState,
   text: string,
@@ -26,7 +28,13 @@ export const enterAnotherFriendId = (
   }
 
   if (requestedId === readResultId(ownId)) {
-    return { ...state, entry: { friendId: text, refusal: FriendRefusal.Own } };
+    return {
+      ...state,
+      entry: {
+        friendId: text,
+        refusal: state.taker ? FriendRefusal.Added : FriendRefusal.Own,
+      },
+    };
   }
 
   if (

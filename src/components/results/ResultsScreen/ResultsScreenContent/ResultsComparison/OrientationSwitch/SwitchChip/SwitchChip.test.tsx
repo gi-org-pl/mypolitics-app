@@ -21,6 +21,25 @@ describe("<SwitchChip />", () => {
     });
   });
 
+  describe("given an orientation with a drawn avatar", () => {
+    it("draws it in place of the image", () => {
+      const orientation = {
+        ...choices[0].orientation,
+        imageUrl: "/liberal.svg",
+        avatar: { kind: "emoji", emoji: "🗽" } as const,
+      };
+
+      renderWithI18n(
+        <SwitchChip
+          choice={{ ...choices[0], orientation }}
+          onSwitch={vi.fn()}
+        />,
+      );
+
+      expect(screen.getByTestId("avatar-renderer")).toHaveTextContent("🗽");
+    });
+  });
+
   describe("given another one", () => {
     it("is not pressed, and switches to it", () => {
       const onSwitch = vi.fn();

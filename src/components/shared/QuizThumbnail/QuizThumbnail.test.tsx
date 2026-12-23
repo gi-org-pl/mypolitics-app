@@ -2,8 +2,9 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { QuizThumbnail } from "./QuizThumbnail";
+import type { QuizThumbnailProps } from "./QuizThumbnail.types";
 
-const ORIENTATIONS = [
+const ORIENTATIONS: QuizThumbnailProps["orientations"] = [
   { name: "A", color: "#1E88E5", imageUrl: "/a.svg" },
   { name: "B", color: "#E53935", imageUrl: "/b.svg" },
 ];
@@ -45,6 +46,18 @@ describe("<QuizThumbnail />", () => {
       );
       expect(screen.getByTestId("quiz-thumbnail-track")).not.toHaveClass(
         "-translate-x-16",
+      );
+    });
+  });
+
+  describe("given an orientation with a drawn avatar", () => {
+    it("draws it in place of the image", () => {
+      renderThumbnail(undefined, [
+        { ...ORIENTATIONS[0], avatar: { kind: "emoji", emoji: "🗽" } },
+      ]);
+
+      expect(screen.getAllByTestId("avatar-renderer")[0]).toHaveTextContent(
+        "🗽",
       );
     });
   });

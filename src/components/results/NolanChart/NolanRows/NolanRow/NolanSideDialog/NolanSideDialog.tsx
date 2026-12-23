@@ -11,6 +11,7 @@ import {
 } from "@/constants/dialog";
 import { SIDE_TITLES } from "../../../NolanChart.constants";
 import type { NolanSideDialogProps } from "./NolanSideDialog.types";
+import { getListedTotal } from "./utils/getListedTotal";
 import { getSideMembers } from "./utils/getSideMembers";
 import { useSideDescription } from "./utils/useSideDescription";
 import { useSideRows } from "./utils/useSideRows";
@@ -21,8 +22,10 @@ import { useSideRows } from "./utils/useSideRows";
 // hold several orientations, and together they make its value. The dialog
 // lists them as the rows of a ranking, the strongest influence first, each
 // bar the taker's own score in the orientation and each tag its influence on
-// the axis, which add up to the side's value; a row's own mark still opens the
-// card of its orientation. Closing hands the focus back to the arrow.
+// the axis. They add up to the side's value, and the dialog says so - unless
+// an orientation hidden from takers brought a part of it. A row's own mark
+// still opens the card of its orientation. Closing hands the focus back to
+// the arrow.
 export const NolanSideDialog = ({
   axisName,
   pole,
@@ -34,11 +37,12 @@ export const NolanSideDialog = ({
   const { i18n, t } = useLingui();
   const descriptionId = useId();
   const members = getSideMembers(pole);
-  const rows = useSideRows(members);
+  const total = getListedTotal(members, pole.entry.value);
+  const rows = useSideRows(members, total);
   const description = useSideDescription(
     axisName,
     pole.entry.value,
-    members.length,
+    members.length > 1 && total === pole.entry.value,
   );
 
   return (
