@@ -4,15 +4,16 @@ import { EditorDraftMissing } from "@/components/editor/EditorDraftMissing/Edito
 import { EditorDraftSkeleton } from "@/components/editor/EditorDraftSkeleton/EditorDraftSkeleton";
 import { EditorPreview } from "@/components/editor/EditorPreview/EditorPreview";
 import { Error404 } from "@/components/shared/Error404/Error404";
+import { EDITOR_TRY_HEAD } from "@/constants/page-heads";
 import { getDraftStore } from "@/services/draft-store/client/getDraftStore";
-import { withParentMeta } from "@/utils/document/withParentMeta";
+import { getPageMeta } from "@/utils/document/getPageMeta";
 import { isEditorEnabled } from "@/utils/editor/isEditorEnabled";
 import { useDraftLoad } from "@/utils/editor/useDraftLoad";
 import { useEditorTab } from "@/utils/editor/useEditorTab";
 
 // A draft is nobody's business: "Wypróbuj" is never to be indexed.
 export const meta = ({ matches }: MetaArgs) =>
-  withParentMeta(matches, [{ name: "robots", content: "noindex" }]);
+  getPageMeta({ head: EDITOR_TRY_HEAD, noIndex: true }, matches);
 
 // "Wypróbuj" of a draft: /editor/:draftId/try, beside the editor rather than
 // inside it (the trailing `_` of the file name). Only in a build with the

@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import type { AdminAccountsOutcome } from "@/types/admin";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { renderWithInlineClose } from "@/utils/vitest/renderWithInlineClose";
 
 import { AdminOwnerDialog } from "./AdminOwnerDialog";
 import type { AdminOwnerDialogProps } from "./AdminOwnerDialog.types";
@@ -156,6 +157,25 @@ describe("<AdminOwnerDialog />", () => {
       fireEvent.click(screen.getByRole("button", { name: "Anuluj" }));
 
       await waitFor(() => expect(onCancel).toHaveBeenCalledTimes(1));
+    });
+  });
+
+  describe("when the parent renders again with a new close callback", () => {
+    it("leaves the focus where it was", () => {
+      const { rerender } = renderWithInlineClose((close) => (
+        <AdminOwnerDialog
+          isSending={false}
+          searchAccounts={() => Promise.resolve(LISTED)}
+          onConfirm={vi.fn()}
+          onCancel={close}
+        />
+      ));
+      const control = screen.getByRole("textbox", { name: "Powód" });
+
+      control.focus();
+      rerender();
+
+      expect(control).toHaveFocus();
     });
   });
 });

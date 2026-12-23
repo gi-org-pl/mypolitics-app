@@ -2,6 +2,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { renderWithInlineClose } from "@/utils/vitest/renderWithInlineClose";
 
 import { SlideConfirmModal } from "./SlideConfirmModal";
 
@@ -104,6 +105,25 @@ describe("<SlideConfirmModal />", () => {
       fireEvent.keyDown(slider, { key: "End" });
 
       expect(onConfirm).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("when the parent renders again with a new close callback", () => {
+    it("leaves the focus where it was", () => {
+      const { rerender } = renderWithInlineClose((close) => (
+        <SlideConfirmModal
+          isOpen
+          title="Usunąć oś „Transport”?"
+          onConfirm={vi.fn()}
+          onCancel={close}
+        />
+      ));
+      const control = screen.getByRole("slider");
+
+      control.focus();
+      rerender();
+
+      expect(control).toHaveFocus();
     });
   });
 });

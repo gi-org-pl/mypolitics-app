@@ -18,6 +18,27 @@ describe("extractReplyJson()", () => {
     });
   });
 
+  describe("given three backticks inside a text of the JSON", () => {
+    it.each([
+      ["in the middle", '{ "text": "Co robi ```git add```?", "a": 1 }'],
+      ["at its end", '{\n  "text": "Co robi ```git add```",\n  "a": 1\n}'],
+    ])("answers the whole block: %s", (_, json) => {
+      expect(
+        extractReplyJson(
+          `Oto quiz:\n\`\`\`json\n${json}\n\`\`\`\nUzupełnij {x}.`,
+        ),
+      ).toEqual({ ok: true, json });
+    });
+  });
+
+  describe("given a block closed on its last line", () => {
+    it("answers what the block holds", () => {
+      expect(
+        extractReplyJson('```json\n{ "a": 1 }```\nUzupełnij {x}.'),
+      ).toEqual({ ok: true, json: '{ "a": 1 }' });
+    });
+  });
+
   describe("given several code blocks", () => {
     it("answers the longest one that holds an object", () => {
       const text = [

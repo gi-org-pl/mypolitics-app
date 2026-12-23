@@ -9,8 +9,9 @@ export const CATALOGUE_ORIENTATION_LIMIT = 16;
 // (identities by default - what a quiz with identities is about) when the
 // quiz has any, otherwise all of them; only those shown to a person, in the
 // quiz's order, at most 16. They alternate their female and male forms, as
-// the quiz's own gallery shows identities. An image address loses the
-// timestamp the old site put in its query, so a picture is fetched once.
+// the quiz's own gallery shows identities, each with the avatar it has. An
+// image address loses the timestamp the old site put in its query, so a
+// picture is fetched once.
 export const getCatalogueOrientations = (
   orientations: readonly QuizOrientation[],
   type: OrientationType = "identity",
@@ -22,7 +23,7 @@ export const getCatalogueOrientations = (
   return chosen
     .slice(0, CATALOGUE_ORIENTATION_LIMIT)
     .map((orientation, index) => {
-      const { name, color, imageUrl } = toDisplayOrientation(
+      const { name, color, imageUrl, avatar } = toDisplayOrientation(
         orientation,
         index % 2 === 0 ? "female" : "male",
       );
@@ -33,6 +34,7 @@ export const getCatalogueOrientations = (
         ...(imageUrl === undefined
           ? {}
           : { imageUrl: toCacheableImageUrl(imageUrl) }),
+        ...(avatar === undefined ? {} : { avatar }),
       };
     });
 };

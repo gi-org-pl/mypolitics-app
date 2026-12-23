@@ -36,6 +36,21 @@ describe("<AccountLanguageRow />", () => {
     });
   });
 
+  describe("given another language is being saved", () => {
+    it("takes no other, and the chosen one can keep the focus", () => {
+      const { updateAccount } = renderRow(
+        vi.fn(() => new Promise<never>(() => undefined)),
+      );
+
+      fireEvent.click(screen.getByRole("radio", { name: "angielski" }));
+      fireEvent.click(screen.getByRole("radio", { name: "polski" }));
+
+      expect(updateAccount).toHaveBeenCalledOnce();
+      expect(screen.getByRole("radio", { name: "angielski" })).toBeChecked();
+      expect(screen.getByRole("radio", { name: "angielski" })).toBeEnabled();
+    });
+  });
+
   describe("given another language is chosen and not saved", () => {
     it("saves it, then goes back and says why", async () => {
       const { updateAccount } = renderRow();

@@ -17,9 +17,9 @@ describe("getPlainTextMarked()", () => {
 
   describe("given blocks a quiz text cannot have", () => {
     it("reads each as a paragraph", () => {
-      expect(getTokenTypes("# a\n\n1. b\n\n---\n\n+ c\n\n    d")).toEqual(
-        Array.from({ length: 5 }, () => "paragraph"),
-      );
+      expect(
+        getTokenTypes("# a\n\n1. b\n\n---\n\n+ c\n\n    d\n\n> e"),
+      ).toEqual(Array.from({ length: 6 }, () => "paragraph"));
     });
   });
 });

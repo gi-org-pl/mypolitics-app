@@ -2,6 +2,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithSession } from "@/utils/vitest/auth/renderWithSession";
+import { renderWithInlineClose } from "@/utils/vitest/renderWithInlineClose";
 
 import { SignOutEverywhereModal } from "./SignOutEverywhereModal";
 
@@ -63,6 +64,25 @@ describe("<SignOutEverywhereModal />", () => {
       renderModal({ isOpen: false });
 
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("when the parent renders again with a new close callback", () => {
+    it("leaves the focus where it was", () => {
+      const { rerender } = renderWithInlineClose((close) => (
+        <SignOutEverywhereModal
+          isOpen
+          isBusy={false}
+          onConfirm={vi.fn()}
+          onCancel={close}
+        />
+      ));
+      const control = screen.getByRole("button", { name: "Wyloguj wszędzie" });
+
+      control.focus();
+      rerender();
+
+      expect(control).toHaveFocus();
     });
   });
 });

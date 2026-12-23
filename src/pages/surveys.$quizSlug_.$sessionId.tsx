@@ -1,17 +1,19 @@
 import { type MetaArgs, Navigate, useParams } from "react-router";
 
 import { Error404 } from "@/components/shared/Error404/Error404";
+import { NOT_FOUND_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
-import { withParentMeta } from "@/utils/document/withParentMeta";
+import { getPageMeta } from "@/utils/document/getPageMeta";
 import { legacyAddressLoader } from "@/utils/redirects/legacyAddressLoader";
 import { getProjectId } from "@/utils/survey/getProjectId";
 
 // A legacy quiz address (#885) leads to the landing page of the quiz first.
 export const clientLoader = legacyAddressLoader;
 
-// A legacy address never reaches the index.
+// A legacy address never reaches the index. The only one that stays on screen
+// is one that leads nowhere, so the head is that of the not-found page.
 export const meta = ({ matches }: MetaArgs) =>
-  withParentMeta(matches, [{ name: "robots", content: "noindex" }]);
+  getPageMeta({ head: NOT_FOUND_HEAD, noIndex: true }, matches);
 
 // The address of a session in the legacy app: /surveys/:quizSlug/:sessionId.
 // Links to it keep working: the address becomes the questionnaire of the quiz

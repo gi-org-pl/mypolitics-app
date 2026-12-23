@@ -10,7 +10,14 @@ import { DEFAULT_LANGUAGE } from "./constants/common";
 import { FONT_PRELOAD_LINKS } from "./constants/fonts";
 import { PATHS } from "./constants/paths";
 import { VIEW_VISIT_STORAGE_KEY_PREFIX } from "./constants/storage";
-import App, { HydrateFallback, Layout, links, meta } from "./root";
+import NotFound from "./pages/$";
+import App, {
+  ErrorBoundary,
+  HydrateFallback,
+  Layout,
+  links,
+  meta,
+} from "./root";
 import { withParentMeta } from "./utils/document/withParentMeta";
 import { reserveScrollRoom } from "./utils/scroll/reserveScrollRoom";
 import { stubReducedMotion } from "./utils/vitest/stubReducedMotion";
@@ -315,6 +322,112 @@ describe("root Layout", () => {
 
       expect(await screen.findByText(NEXT_ROUTE_CONTENT)).toBeVisible();
       expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
+    });
+  });
+});
+
+describe("root ErrorBoundary", () => {
+  const ERROR_MESSAGE = "Failed to fetch dynamically imported module";
+
+  const BrokenContent = () => {
+    throw new TypeError(ERROR_MESSAGE);
+  };
+
+  const RootError = () => (
+    <Layout>
+      <ErrorBoundary />
+    </Layout>
+  );
+
+  const renderAt = (address: string, RootComponent = Root) => {
+    const Stub = createRoutesStub([
+      {
+        path: "/",
+        Component: RootComponent,
+        ErrorBoundary: RootError,
+        meta,
+        children: [
+          { index: true, Component: RouteContent },
+          { path: "broken", Component: BrokenContent },
+          {
+            path: "loader-fails",
+            Component: RouteContent,
+            loader: () => Promise.reject(new TypeError(ERROR_MESSAGE)),
+          },
+          { path: "*", Component: NotFound },
+        ],
+      },
+    ]);
+
+    render(<Stub initialEntries={[address]} />, { container: document });
+  };
+
+  const expectErrorScreen = async () => {
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Coś poszło nie tak",
+    );
+    expect(screen.getByRole("link", { name: "Strona główna" })).toHaveAttribute(
+      "href",
+      PATHS.home,
+    );
+    expect(document.body).not.toHaveTextContent(ERROR_MESSAGE);
+    expect(document.body.querySelector("pre")).toBeNull();
+  };
+
+  beforeEach(() => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+  });
+
+  describe("given a page that fails to draw", () => {
+    it("shows the error screen in place of the app, and nothing of the error", async () => {
+      renderAt("/broken");
+
+      await expectErrorScreen();
+      expect(screen.queryByRole("banner")).not.toBeInTheDocument();
+      expect(screen.queryByRole("contentinfo")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given a page whose loader fails", () => {
+    it("shows the error screen and logs the error", async () => {
+      renderAt("/loader-fails");
+
+      await expectErrorScreen();
+      expect(console.error).toHaveBeenCalledWith(new TypeError(ERROR_MESSAGE));
+    });
+  });
+
+  describe("given a shell that fails to draw", () => {
+    it("shows the error screen, which needs nothing of the shell", async () => {
+      renderAt("/", BrokenContent);
+
+      await expectErrorScreen();
+    });
+  });
+
+  describe("when the retry button is pressed", () => {
+    it("loads the document again", async () => {
+      const reload = vi.fn();
+      renderAt("/broken");
+      await screen.findByRole("alert");
+
+      vi.stubGlobal("location", { reload });
+      fireEvent.click(screen.getByRole("button", { name: "Spróbuj ponownie" }));
+      vi.unstubAllGlobals();
+
+      expect(reload).toHaveBeenCalledOnce();
+    });
+  });
+
+  describe("given an address the app has no page for", () => {
+    it("leaves it to the 404 page, inside the shell", async () => {
+      renderAt("/no-such-page");
+
+      expect(
+        await screen.findByRole("heading", { name: /To jest błąd 404/ }),
+      ).toBeVisible();
+      expect(screen.getByRole("banner")).toBeInTheDocument();
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     });
   });
 });

@@ -42,12 +42,14 @@ export const CREATE_RESULT_TIMEOUT_MS = 10_000;
 export const RESULTS_CALCULATION_DRAW = "results-calculation";
 
 // The result state the frame reads, for each state of the hand-in. A failure
-// of either step is what turns reset on.
+// of either step is what turns reset on. A replaced quiz leaves it off: a
+// reset would start the version that takes no answers any more.
 export const RESULT_STATES: Record<HandInState, SurveyResultState> = {
   [HandInState.Sending]: SurveyResultState.Sending,
   [HandInState.Created]: SurveyResultState.Created,
   [HandInState.Calculated]: SurveyResultState.Calculated,
   [HandInState.NotSaved]: SurveyResultState.Failed,
+  [HandInState.Replaced]: SurveyResultState.NotSent,
   [HandInState.NotReady]: SurveyResultState.Failed,
 };
 

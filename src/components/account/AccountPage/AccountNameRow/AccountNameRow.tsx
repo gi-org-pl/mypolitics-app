@@ -52,6 +52,7 @@ export const AccountNameRow = ({ name }: AccountNameRowProps) => {
               autoComplete="given-name"
               maxLength={ACCOUNT_NAME_MAX_LENGTH * 2}
               autoFocus
+              inputRef={edit.fieldRef}
               onValueChange={edit.change}
             />
           </div>
