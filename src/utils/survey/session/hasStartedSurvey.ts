@@ -16,16 +16,17 @@ import { parseStoredRecord } from "./parseStoredRecord";
 // compared: a record for an older survey of the project still counts until
 // the landing page or the questionnaire reads the quiz and drops it. A record
 // an earlier version of the app kept under the key of the survey is not seen
-// until one of them moves it. A quiz the app does not know, a storage that is
-// refused and a record that cannot be read are all "not started". Nothing is
-// written or removed.
+// until one of them moves it. The slug names the project only of the quizzes
+// the app keeps one for; for any other the caller gives the project the API
+// sent. A quiz without a known project, a storage that is refused and a
+// record that cannot be read are all "not started". Nothing is written or
+// removed.
 export const hasStartedSurvey = (
   slug: string | undefined,
   local: TextStorage | undefined,
+  projectId: string | undefined = getProjectId(slug),
   now: number = Date.now(),
 ): boolean => {
-  const projectId = getProjectId(slug);
-
   if (projectId === undefined) return false;
 
   const state = parseStoredRecord(

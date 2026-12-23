@@ -83,10 +83,9 @@ export const useQuizLanding = (
   }
 
   const load = toPublishedQuizLoad(community.load);
-  const address =
-    load.status === SurveyLoadStatus.Ready
-      ? getQuizAddress(load.survey)
-      : undefined;
+  const survey =
+    load.status === SurveyLoadStatus.Ready ? load.survey : undefined;
+  const address = survey && getQuizAddress(survey);
 
   return {
     load,
@@ -94,7 +93,7 @@ export const useQuizLanding = (
     address,
     start:
       address !== undefined && isQuizMigrated(load) === true
-        ? { type: "survey", slug: address }
+        ? { type: "survey", slug: address, projectId: survey?.projectId }
         : undefined,
   };
 };
