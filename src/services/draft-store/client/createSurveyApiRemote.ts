@@ -87,6 +87,7 @@ export const createSurveyApiRemote = (
     draft: QuizDraft,
     known: PublicationLink | undefined,
     isSave: boolean,
+    onStart?: (link: PublicationLink) => void,
   ): Promise<RemoteResult<PublicationLink>> => {
     // A save made while the session cannot be read is tried again later.
     const account = await getCurrentAccount(http).catch(() =>
@@ -159,6 +160,7 @@ export const createSurveyApiRemote = (
               previous: link,
               onProgress: (started) => {
                 progress = { ...started, accountId };
+                onStart?.({ ...progress, attempt: payload });
               },
               sender: { accountId: account.id, isAdmin },
             });
@@ -193,10 +195,10 @@ export const createSurveyApiRemote = (
   };
 
   return {
-    save: (draft, link) => write(draft, link, true),
+    save: (draft, link, onStart) => write(draft, link, true, onStart),
 
-    publish: async (draft, link) => {
-      const written = await write(draft, link, false);
+    publish: async (draft, link, onStart) => {
+      const written = await write(draft, link, false, onStart);
 
       if (!written.ok) return written;
 

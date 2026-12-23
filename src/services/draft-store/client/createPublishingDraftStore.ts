@@ -279,6 +279,13 @@ export const createPublishingDraftStore = (
     }
   };
 
+  // Remembers a new survey while it is still being written for the draft at
+  // `revision`: when the page is left before the write ends, the next write
+  // goes on with that survey instead of making a second one.
+  const keepStarted = (revision: number) => (started: PublicationLink) => {
+    links.put({ ...started, syncedRevision: revision }).catch(() => undefined);
+  };
+
   // What is left of a write that did not go through: the copy as far as it
   // got, so the next write knows what to replace.
   const keepFailure = async (failure: RemoteResult<unknown>) => {
@@ -538,7 +545,11 @@ export const createPublishingDraftStore = (
         await links.put(link).catch(() => undefined);
       }
 
-      const sent = await remote.publish(loaded.draft, link);
+      const sent = await remote.publish(
+        loaded.draft,
+        link,
+        keepStarted(expectedRevision),
+      );
 
       if (!sent.ok) {
         // A quiz the API finds incomplete is on the account as it is here:
@@ -666,7 +677,11 @@ export const createPublishingDraftStore = (
         if (link && (await isChangedElsewhere(link))) return "conflict";
         if (!isOpen) return "off";
 
-        const saved = await remote.save(draft, link);
+        const saved = await remote.save(
+          draft,
+          link,
+          keepStarted(draft.revision),
+        );
 
         if (!saved.ok) {
           await keepFailure(saved);
