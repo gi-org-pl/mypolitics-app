@@ -9,8 +9,9 @@ import {
 // A title typed in place - the quiz's, a result module's, an axis's, in an
 // input or in a text area that wraps it: what is typed stays in the field
 // until Enter (which adds no line) or leaving the field saves it, trimmed,
-// when it changed; Escape puts back the saved title. A title changed from
-// outside (a reload) shows up as long as the author is not typing.
+// when it changed; Escape puts back the saved title, and goes on to what is
+// around the field only when there was nothing to put back. A title changed
+// from outside (a reload) shows up as long as the author is not typing.
 type TitleElement = HTMLInputElement | HTMLTextAreaElement;
 
 export const useTitleField = (
@@ -38,6 +39,7 @@ export const useTitleField = (
         event.currentTarget.blur();
       }
       if (event.key === "Escape") {
+        if (value !== title) event.stopPropagation();
         isCancelledRef.current = true;
         setValue(title);
         event.currentTarget.blur();

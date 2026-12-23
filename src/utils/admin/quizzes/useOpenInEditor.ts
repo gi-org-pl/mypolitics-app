@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
 import { PATHS } from "@/constants/paths";
@@ -33,20 +33,32 @@ const toDraftId = async (
 
 // Opening a quiz of the panel in the editor: its draft in this browser, then
 // the editor on it. `isFailed` when the quiz could not be read or stored;
-// the panel says so and the button can be pressed again.
+// the panel says so and the button can be pressed again. An admin who left
+// the quiz meanwhile stays where they went.
 export const useOpenInEditor = (
   surveyId: string,
   getStore: () => OpeningStore = getAppStore,
 ) => {
   const navigate = useNavigate();
+  const isOnQuiz = useRef(true);
   const [isOpening, setIsOpening] = useState(false);
   const [isFailed, setIsFailed] = useState(false);
+
+  useEffect(() => {
+    isOnQuiz.current = true;
+
+    return () => {
+      isOnQuiz.current = false;
+    };
+  }, []);
 
   const open = useCallback(async () => {
     setIsOpening(true);
     setIsFailed(false);
 
     const draftId = await toDraftId(surveyId, getStore());
+
+    if (!isOnQuiz.current) return;
 
     setIsOpening(false);
 

@@ -261,9 +261,15 @@ The API has no revision or time of the last change of a survey, so another devic
 fingerprint of what `GET /v1/survey/{id}` and its result sections answer in the default language (content fields
 only, `COPY_CONTENT_KEYS`), read after each write and compared before the next one. What it does not see: a change
 made between a write and the read after it, a change of a text in another language only, and a copy whose fingerprint
-could not be read after the last write (the next write goes ahead). When a write breaks off half way, the next one
-makes a new survey and deletes the draft copy it replaces; that copy is not compared first, because this device's own
-partial writes have already changed it.
+could not be read after the last write (the next write goes ahead).
+
+A write that breaks off half way leaves the copy between two contents. Its link then remembers what was being written
+(`attempt`) and the fingerprint read right after the break, and the next write first reads the copy back
+(`resumeSurveyCopy`) and brings that same survey up to date. It does so only when the copy is this device's own: its
+fingerprint is still the known one, or its content is what the broken write was sending. Any other copy may hold
+another device's change: the author is asked, as with any conflict, and nothing is written or deleted. A new survey
+that was never whole and cannot be told to be this device's own is given up instead: the next write makes another, and
+the one left behind is deleted only while its fingerprint is the known one.
 
 `PUT /v1/survey/{id}/status` to READY_FOR_REVIEW answers `422` with `context.problems: [{ code, path }]` when the
 survey is incomplete. The editor turns each path's API id back into the draft's id through the copy's link

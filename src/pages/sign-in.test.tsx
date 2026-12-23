@@ -1,7 +1,7 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { createMemoryRouter, RouterProvider } from "react-router";
+import { createMemoryRouter, Link, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
 import type { Account, AccountClient } from "@/types/auth";
@@ -9,6 +9,7 @@ import {
   peekSignInReturn,
   rememberSignInReturn,
 } from "@/utils/auth/signInReturn";
+import { useAuthSession } from "@/utils/auth/useAuthSession";
 import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { goToUrl } from "@/utils/url/goToUrl";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
@@ -21,6 +22,12 @@ vi.mock("@/utils/url/goToUrl", () => ({ goToUrl: vi.fn() }));
 
 const HEADING = "Zaloguj się";
 
+// A page of the app with a link to /sign-in, named by the session the app
+// holds.
+const SignInLink = () => (
+  <Link to="/sign-in">{useAuthSession().session.status}</Link>
+);
+
 // The page at /sign-in next to a stand-in for the page it sends people to.
 const renderPage = (client: AccountClient, entry = "/sign-in") => {
   const router = createMemoryRouter(
@@ -28,6 +35,7 @@ const renderPage = (client: AccountClient, entry = "/sign-in") => {
       { path: "/sign-in", element: <SignInPage /> },
       { path: "/", element: <p>Strona główna</p> },
       { path: "/quizzes/:quizSlug", element: <p>Strona quizu</p> },
+      { path: "/account", element: <SignInLink /> },
     ],
     { initialEntries: [entry] },
   );
@@ -133,6 +141,21 @@ describe("SignInPage", () => {
 
       expect(await screen.findByText("Strona quizu")).toBeInTheDocument();
       expect(router.state.historyAction).toBe("REPLACE");
+    });
+
+    it("shows the card when the session ended since the app read it", async () => {
+      const getSession = vi
+        .fn<AccountClient["getSession"]>()
+        .mockResolvedValueOnce(createAuthAccount())
+        .mockResolvedValue(null);
+      renderPage(createFakeAuthClient({ getSession }), "/account");
+
+      fireEvent.click(await screen.findByRole("link", { name: "signed-in" }));
+
+      expect(
+        await screen.findByRole("heading", { level: 1, name: HEADING }),
+      ).toBeInTheDocument();
+      expect(getSession).toHaveBeenCalledTimes(2);
     });
 
     it("sends them home when next leaves the app", async () => {

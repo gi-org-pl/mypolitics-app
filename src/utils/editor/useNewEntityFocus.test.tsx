@@ -1,4 +1,5 @@
 import { act, renderHook } from "@testing-library/react";
+import { useLayoutEffect } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { EDITOR_ENTITY_ATTRIBUTE } from "@/constants/editor";
@@ -32,6 +33,25 @@ describe("useNewEntityFocus()", () => {
       expect(field).toHaveFocus();
       expect(field.selectionStart).toBe(2);
       expect(field.selectionEnd).toBe(2);
+    });
+
+    it("focuses it before the page is shown, so no key falls in between", () => {
+      const field = addEntity("q1");
+      const focused: (Element | null)[] = [];
+      const { result } = renderHook(() => {
+        const setFocusId = useNewEntityFocus(["q1"]);
+
+        useLayoutEffect(() => {
+          focused.push(document.activeElement);
+        });
+
+        return setFocusId;
+      });
+
+      focused.length = 0;
+      act(() => result.current("q1"));
+
+      expect(focused[0]).toBe(field);
     });
 
     it("focuses only once", () => {

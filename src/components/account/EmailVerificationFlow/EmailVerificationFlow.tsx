@@ -70,6 +70,7 @@ export const EmailVerificationFlow = ({
         <EmailRequestForm
           submitLabel={t`Wyślij nowy link`}
           isSubmitting={state.isSubmitting}
+          emailIssue={state.emailIssue}
           onSubmit={requestLink}
         />
       </AuthCard>

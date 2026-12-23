@@ -251,8 +251,7 @@ export const exampleSecondFriendSide: FriendSide = {
 
 // The questions of the example quiz as each comparison lists them, with
 // everyone's answers: the taker and the orientation, the taker and the
-// friend, and the taker with both friends - a group measured against the
-// first friend.
+// friend, and the taker with both friends.
 const compareWith = (other: OtherSide): ComparedQuestion[] =>
   getComparedQuestions(exampleQuiz, exampleAnswers, other);
 

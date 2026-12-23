@@ -1,6 +1,13 @@
-import { act, renderHook } from "@testing-library/react";
+import { act, render, renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { MemoryRouter, Route, Routes, useLocation } from "react-router";
+import {
+  createMemoryRouter,
+  MemoryRouter,
+  Route,
+  RouterProvider,
+  Routes,
+  useLocation,
+} from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
@@ -15,7 +22,7 @@ vi.mock("@/services/draft-store/utils/api-import/importSurveyFromApi", () => ({
 
 const SURVEY_ID = "5a0e7c1b-3d2f-4e6a-9b8c-0000000000f1";
 
-const render = (store = createMemoryDraftStore()) => {
+const renderOpening = (store = createMemoryDraftStore()) => {
   let path = "";
   const Probe = () => {
     path = useLocation().pathname;
@@ -37,12 +44,39 @@ const render = (store = createMemoryDraftStore()) => {
   return { hook, path: () => path };
 };
 
+// The hook inside the page of the quiz, which goes when the admin leaves.
+const renderOnQuiz = () => {
+  const store = createMemoryDraftStore();
+  let open = (): Promise<void> => Promise.resolve();
+  const getStore = () => store;
+  const QuizPage = () => {
+    open = useOpenInEditor(SURVEY_ID, getStore).open;
+
+    return null;
+  };
+  const router = createMemoryRouter(
+    [
+      { path: "/admin/quizzes/:surveyId", element: <QuizPage /> },
+      { path: "*", element: null },
+    ],
+    { initialEntries: [`/admin/quizzes/${SURVEY_ID}`] },
+  );
+
+  render(<RouterProvider router={router} />);
+
+  return {
+    open: () => open(),
+    path: () => router.state.location.pathname,
+    leave: () => router.navigate("/admin/quizzes"),
+  };
+};
+
 describe("useOpenInEditor()", () => {
   describe("given a quiz this browser has no draft of", () => {
     it("reads it into a draft and opens the editor on it", async () => {
       const draft = { ...createTestDraft(), id: SURVEY_ID };
       vi.mocked(importSurveyFromApi).mockResolvedValue({ ok: true, draft });
-      const { hook, path } = render();
+      const { hook, path } = renderOpening();
 
       await act(() => hook.result.current.open());
 
@@ -59,12 +93,37 @@ describe("useOpenInEditor()", () => {
       vi.mocked(importSurveyFromApi).mockClear();
       const store = createMemoryDraftStore();
       await store.create({ ...createTestDraft(), id: SURVEY_ID });
-      const { hook, path } = render(store);
+      const { hook, path } = renderOpening(store);
 
       await act(() => hook.result.current.open());
 
       expect(path()).toBe(`/editor/${SURVEY_ID}`);
       expect(importSurveyFromApi).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("given an admin who left the quiz while it was read", () => {
+    it("does not take them to the editor", async () => {
+      const draft = { ...createTestDraft(), id: SURVEY_ID };
+      let answer = (): void => undefined;
+      vi.mocked(importSurveyFromApi).mockReturnValue(
+        new Promise((resolve) => {
+          answer = () => resolve({ ok: true, draft });
+        }),
+      );
+      const { open, path, leave } = renderOnQuiz();
+      let opening = Promise.resolve();
+
+      await act(async () => {
+        opening = open();
+      });
+      await act(leave);
+      await act(async () => {
+        answer();
+        await opening;
+      });
+
+      expect(path()).toBe("/admin/quizzes");
     });
   });
 
@@ -74,7 +133,7 @@ describe("useOpenInEditor()", () => {
         ok: false,
         error: "conflict",
       });
-      const { hook, path } = render();
+      const { hook, path } = renderOpening();
 
       await act(() => hook.result.current.open());
 
@@ -91,7 +150,7 @@ describe("useOpenInEditor()", () => {
   ])("given a quiz that %s", (_, outcome) => {
     it("stays on the panel and says it failed", async () => {
       vi.mocked(importSurveyFromApi).mockImplementation(outcome);
-      const { hook, path } = render();
+      const { hook, path } = renderOpening();
 
       await act(() => hook.result.current.open());
 

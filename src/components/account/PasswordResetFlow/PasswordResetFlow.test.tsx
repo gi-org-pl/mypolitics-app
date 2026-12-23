@@ -12,6 +12,8 @@ import { PasswordResetFlow } from "./PasswordResetFlow";
 
 vi.mock("@/utils/url/goToUrl", () => ({ goToUrl: vi.fn() }));
 
+const MALFORMED = "To nie wygląda na adres e-mail.";
+
 const renderFlow = (
   token: string | undefined,
   client: Partial<AccountClient> = {},
@@ -24,6 +26,29 @@ const renderFlow = (
   );
 
 describe("PasswordResetFlow", () => {
+  describe("given an address the API refused", () => {
+    it("says so under the field, each time, and shows no other message", async () => {
+      const requestPasswordReset = vi
+        .fn()
+        .mockResolvedValue({ kind: "invalid-email" });
+      renderFlow(undefined, { requestPasswordReset });
+
+      for (const email of ["ala@wp.p", "ola@wp.p"]) {
+        const field = screen.getByLabelText("E-mail");
+
+        fireEvent.change(field, { target: { value: email } });
+        expect(screen.queryByText(MALFORMED)).toBeNull();
+        fireEvent.click(screen.getByRole("button", { name: "Wyślij link" }));
+
+        expect(await screen.findByText(MALFORMED)).toBeInTheDocument();
+        expect(field).toHaveFocus();
+        expect(field).toHaveValue(email);
+      }
+      expect(requestPasswordReset).toHaveBeenCalledTimes(2);
+      expect(screen.queryByText("Coś poszło nie tak")).toBeNull();
+    });
+  });
+
   describe("given no token", () => {
     it("asks for the address, with the way back and Google", () => {
       renderFlow(undefined);

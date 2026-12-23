@@ -3,7 +3,11 @@ import {
   defaultKeyboardCoordinateGetter,
   type KeyboardCoordinateGetter,
 } from "@dnd-kit/core";
-import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
+
+import type { EditorDragData, EditorDropData } from "@/types/editor-dnd";
+
+import { getNextPlaceCoordinates } from "./getNextPlaceCoordinates";
+import { isDropTargetFor } from "./isDropTargetFor";
 
 const AHEAD: Record<string, (target: ClientRect, from: ClientRect) => boolean> =
   {
@@ -27,21 +31,28 @@ export const getEditorKeyboardCoordinates: KeyboardCoordinateGetter = (
   event,
   args,
 ) => {
-  const inList = sortableKeyboardCoordinates(event, args);
+  const inList = getNextPlaceCoordinates(event, args);
 
   if (inList) return inList;
 
-  const { collisionRect, droppableRects, droppableContainers, over } =
+  const { active, collisionRect, droppableRects, droppableContainers, over } =
     args.context;
+  const dragged = active?.data.current as EditorDragData | undefined;
   const isAhead = AHEAD[event.code];
 
-  if (collisionRect && isAhead) {
+  if (dragged?.kind !== "item" && collisionRect && isAhead) {
     const nearest = droppableContainers
       .getEnabled()
-      .flatMap(({ id }) => {
+      .flatMap(({ id, data }) => {
         const rect = droppableRects.get(id);
 
-        return rect && id !== over?.id && isAhead(rect, collisionRect)
+        return rect &&
+          isDropTargetFor(
+            dragged,
+            data.current as EditorDragData | EditorDropData | undefined,
+          ) &&
+          id !== over?.id &&
+          isAhead(rect, collisionRect)
           ? [rect]
           : [];
       })

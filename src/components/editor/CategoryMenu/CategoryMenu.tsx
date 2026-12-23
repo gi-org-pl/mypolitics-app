@@ -1,8 +1,8 @@
-import { useLingui } from "@lingui/react/macro";
 import { useEffect } from "react";
 
 import { CategoryChoice } from "@/components/editor/CategoryChoice/CategoryChoice";
 import { POP_IN_CLASS_NAME } from "@/constants/motion";
+import { useCategoryName } from "@/utils/editor/useCategoryName";
 import type { CategoryMenuProps } from "./CategoryMenu.types";
 
 // The menu under a question's category pill - of a card, or of the outline
@@ -18,7 +18,7 @@ export const CategoryMenu = ({
   categoryId,
   onPick,
 }: CategoryMenuProps) => {
-  const { t } = useLingui();
+  const toName = useCategoryName();
 
   useEffect(() => {
     menuRef.current
@@ -37,13 +37,13 @@ export const CategoryMenu = ({
       {categories.map((category) => (
         <CategoryChoice
           key={category.id}
-          name={category.name}
+          name={toName(category)}
           isChecked={category.id === categoryId}
           onPick={() => onPick(category.id)}
         />
       ))}
       <CategoryChoice
-        name={t`Bez kategorii`}
+        name={toName(undefined)}
         isChecked={categoryId === null}
         onPick={() => onPick(null)}
       />

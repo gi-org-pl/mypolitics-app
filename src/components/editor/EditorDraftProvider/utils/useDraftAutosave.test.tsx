@@ -18,6 +18,7 @@ import {
 
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
+import { SessionWrapper } from "@/utils/vitest/auth/SessionWrapper";
 
 import { useDraftAutosave } from "./useDraftAutosave";
 
@@ -528,6 +529,33 @@ describe("useDraftAutosave()", () => {
       expect(hook.result.current.draft.status).toBe("draft");
     });
 
+    it("is a conflict when another device changed the account's copy", async () => {
+      const store = createMemoryDraftStore();
+
+      await store.create(createTestDraft());
+      const refusing = {
+        ...store,
+        requestReview: () =>
+          Promise.resolve({
+            ok: false as const,
+            error: "account-conflict" as const,
+          }),
+      };
+      const hook = renderHook(() =>
+        useDraftAutosave(refusing, createTestDraft()),
+      );
+
+      await act(async () => {
+        await hook.result.current.requestReview();
+      });
+
+      expect([hook.result.current.status, hook.result.current.error]).toEqual([
+        "conflict",
+        "account-conflict",
+      ]);
+      expect(hook.result.current.draft.status).toBe("draft");
+    });
+
     it("has failed when the store refuses the change", async () => {
       const store = createMemoryDraftStore();
 
@@ -664,6 +692,34 @@ describe("useDraftAutosave()", () => {
       expect(result).toEqual({ ok: false, error: "storage" });
       expect(failing.publishNewVersion).not.toHaveBeenCalled();
     });
+  });
+
+  describe("when the API answers that the session has ended", () => {
+    const refuse = async () => ({
+      ok: false as const,
+      error: "signed-out" as const,
+    });
+
+    it.each(["requestReview", "withdraw", "publishNewVersion"] as const)(
+      "reads the session again after %s",
+      async (action) => {
+        const store = createMemoryDraftStore();
+        const session = createSessionValue();
+
+        await store.create(createTestDraft());
+        const refusing = { ...store, [action]: refuse };
+        const hook = renderHook(
+          () => useDraftAutosave(refusing, createTestDraft()),
+          { wrapper: SessionWrapper(session) },
+        );
+
+        await act(async () => {
+          await hook.result.current[action]("Powód");
+        });
+
+        expect(session.refresh).toHaveBeenCalledOnce();
+      },
+    );
   });
 
   describe("when the API does not take a send or a withdrawal", () => {

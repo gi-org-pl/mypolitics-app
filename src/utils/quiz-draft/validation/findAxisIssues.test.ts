@@ -48,9 +48,23 @@ describe("findAxisIssues()", () => {
     it("finds nothing", () => {
       const each = { ...axis(), kind: "compass_x" };
 
-      each.sides.start = [ORIENTATION_A, ORIENTATION_B];
+      each.sides = {
+        start: [ORIENTATION_A, "orientation-c"],
+        end: [ORIENTATION_B],
+      };
 
       expect(findAxisIssues(each)).toEqual([]);
+    });
+  });
+
+  describe("given an orientation that is on a compass axis twice", () => {
+    it.each([
+      ["at both ends", [ORIENTATION_A, ORIENTATION_B], [ORIENTATION_A]],
+      ["at one end", [ORIENTATION_A, ORIENTATION_A], [ORIENTATION_B]],
+    ])("lists axis.side when it is %s", (_, start, end) => {
+      expect(
+        findAxisIssues({ ...axis(), kind: "compass_x", sides: { start, end } }),
+      ).toEqual([ISSUE]);
     });
   });
 });

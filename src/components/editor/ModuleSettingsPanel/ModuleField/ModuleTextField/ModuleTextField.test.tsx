@@ -128,4 +128,24 @@ describe("<ModuleTextField />", () => {
       expect(onChange).toHaveBeenCalledWith(undefined);
     });
   });
+
+  describe("given any text of a module", () => {
+    it.each([
+      ["description", "Opis dla uczestnika"],
+      ["label.link", "Tekst przycisku"],
+    ] as const)("takes no more of %s than the API does", (textKey, label) => {
+      renderWithI18n(
+        <ModuleTextField
+          textKey={textKey}
+          module={MODULE}
+          lang="pl"
+          onChange={vi.fn()}
+        />,
+      );
+
+      expect(screen.getByLabelText(label).getAttribute("maxlength")).toBe(
+        "5000",
+      );
+    });
+  });
 });

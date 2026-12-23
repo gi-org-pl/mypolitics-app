@@ -10,6 +10,7 @@ const CATEGORIES = [
   { id: "transport", name: "Transport" },
   { id: "finance", name: "Finanse" },
   { id: "local", name: "Samorząd" },
+  { id: "new", name: "" },
 ];
 
 const renderCategory = (value: AxisCategoryValue) => {
@@ -34,6 +35,14 @@ describe("<AxisCategory />", () => {
       expect(pill.getAttribute("aria-label")).toBe("Kategoria osi: Finanse");
       expect(pill.getAttribute("aria-expanded")).toBe("false");
       expect(screen.queryByRole("menu")).toBeNull();
+    });
+  });
+
+  describe("given an axis in a category without a name", () => {
+    it("says that it has none", () => {
+      const { pill } = renderCategory({ categoryId: "new", groupLead: false });
+
+      expect(pill.textContent).toBe("Kategoria bez nazwy");
     });
   });
 
@@ -92,7 +101,13 @@ describe("<AxisCategory />", () => {
       expect(pill.querySelector(".rotate-180")).toBeTruthy();
       expect(
         screen.getAllByRole("menuitemradio").map((item) => item.textContent),
-      ).toEqual(["Transport", "Finanse", "Samorząd", "Bez kategorii"]);
+      ).toEqual([
+        "Transport",
+        "Finanse",
+        "Samorząd",
+        "Kategoria bez nazwy",
+        "Bez kategorii",
+      ]);
       expect(document.activeElement?.textContent).toBe("Finanse");
       expect(screen.getByRole("menuitemcheckbox").textContent).toBe(
         "Ta oś nazywa grupę",
@@ -197,6 +212,7 @@ describe("<AxisCategory />", () => {
       });
 
       fireEvent.click(pill);
+      fireEvent.keyDown(screen.getByRole("menu"), { key: "ArrowDown" });
       fireEvent.keyDown(screen.getByRole("menu"), { key: "ArrowDown" });
       expect(document.activeElement?.textContent).toBe("Bez kategorii");
 

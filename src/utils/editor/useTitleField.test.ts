@@ -10,15 +10,18 @@ const type = (text: string) =>
 const press = (key: string) => {
   const blur = vi.fn();
   const preventDefault = vi.fn();
+  const stopPropagation = vi.fn();
 
   return {
     event: {
       key,
       preventDefault,
+      stopPropagation,
       currentTarget: { blur },
     } as unknown as KeyboardEvent<HTMLInputElement>,
     blur,
     preventDefault,
+    stopPropagation,
   };
 };
 
@@ -73,7 +76,7 @@ describe("useTitleField", () => {
     it("puts back the saved title and saves nothing", () => {
       const onRename = vi.fn();
       const { result } = renderHook(() => useTitleField("Quiz", onRename));
-      const { event, blur } = press("Escape");
+      const { event, blur, stopPropagation } = press("Escape");
 
       act(() => result.current.onChange(type("Inny")));
       act(() => result.current.onKeyDown(event));
@@ -82,6 +85,16 @@ describe("useTitleField", () => {
       expect(blur).toHaveBeenCalled();
       expect(result.current.value).toBe("Quiz");
       expect(onRename).not.toHaveBeenCalled();
+      expect(stopPropagation).toHaveBeenCalled();
+    });
+
+    it("leaves the key to what is around the field when nothing was typed", () => {
+      const { result } = renderHook(() => useTitleField("Quiz", vi.fn()));
+      const { event, stopPropagation } = press("Escape");
+
+      act(() => result.current.onKeyDown(event));
+
+      expect(stopPropagation).not.toHaveBeenCalled();
     });
   });
 

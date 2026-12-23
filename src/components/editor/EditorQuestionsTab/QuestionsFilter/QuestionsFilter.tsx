@@ -5,6 +5,7 @@ import { SearchField } from "@/components/shared/SearchField/SearchField";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { TINT_CLASS_NAME } from "@/constants/motion";
+import { useCategoryName } from "@/utils/editor/useCategoryName";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import { QuestionsChip } from "./QuestionsChip/QuestionsChip";
@@ -25,6 +26,7 @@ export const QuestionsFilter = ({
   onOpenCategories,
 }: QuestionsFilterProps) => {
   const { t } = useLingui();
+  const toName = useCategoryName();
 
   return (
     <div className="flex w-full flex-col gap-3">
@@ -49,7 +51,7 @@ export const QuestionsFilter = ({
             {chips.map((chip) => (
               <QuestionsChip
                 key={chip.id}
-                name={chip.name || t`Kategoria bez nazwy`}
+                name={toName(chip)}
                 count={chip.count}
                 isActive={filter.categoryId === chip.id}
                 onSelect={() => onCategoryChange(chip.id)}
