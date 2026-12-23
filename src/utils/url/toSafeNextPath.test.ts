@@ -23,6 +23,7 @@ describe("toSafeNextPath()", () => {
     "//example.com/path",
     String.raw`/\example.com`,
     "/\t/example.com",
+    "/\t/[",
     "javascript:alert(1)",
     "quizzes",
   ])("given %s", (next) => {

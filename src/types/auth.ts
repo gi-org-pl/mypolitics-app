@@ -183,6 +183,7 @@ export type EmailLinkOutcome =
 export type AcceptTermsOutcome =
   | { kind: "done" }
   | { kind: "terms-outdated"; currentTermsVersion?: string }
+  | { kind: "signed-out" } // the session has ended
   | { kind: "failed" };
 
 // What the account page changes: the name, the language of the e-mails, or

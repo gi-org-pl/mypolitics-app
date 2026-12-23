@@ -46,8 +46,16 @@ describe("acceptTerms()", () => {
     });
   });
 
+  describe("given a session that has ended", () => {
+    it("is signed out", async () => {
+      await expect(accept(createApiReply(401))).resolves.toEqual({
+        kind: "signed-out",
+      });
+    });
+  });
+
   describe("given any other failure", () => {
-    it.each([401, 429, 500])("fails on %i", async (status) => {
+    it.each([429, 500])("fails on %i", async (status) => {
       await expect(accept(createApiReply(status))).resolves.toEqual({
         kind: "failed",
       });
