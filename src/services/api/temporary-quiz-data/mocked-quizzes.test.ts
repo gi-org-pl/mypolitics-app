@@ -7,6 +7,8 @@ import { describe, expect, it, vi } from "vitest";
 
 import { OrientationAvatar } from "@/components/shared/OrientationAvatar/OrientationAvatar";
 
+import { EDU_QUIZZES } from "@/constants/edu";
+import { FUNDING_MARKS } from "@/constants/funding";
 import { MOCK_ID_SUFFIXES } from "@/constants/quiz-mocks";
 import {
   MOCKED_QUIZ_PROJECT_IDS,
@@ -20,6 +22,7 @@ import { readProject } from "@/services/api/utils/project/readProject";
 import { readSurvey } from "@/services/api/utils/survey/readSurvey";
 import { SurveyLoadStatus } from "@/types/survey";
 import { createMemoryStorage } from "@/utils/storage/createMemoryStorage";
+import { getQuizFunding } from "@/utils/survey/getQuizFunding";
 import { createApiReply } from "@/utils/vitest/api/createApiReply";
 
 import { loadTemporaryMockedQuizzes } from "./index";
@@ -180,6 +183,29 @@ describe("TEMPORARY_MOCKED_QUIZZES", () => {
       });
     },
   );
+
+  // The landing page of a quiz shows the marking its tags name, and every
+  // quiz of the educational section is a result of the youth fund's grant.
+  it.each(
+    Object.values(EDU_QUIZZES).flatMap((quizzes) =>
+      quizzes.map(({ slug }) => slug),
+    ),
+  )("carries the marking of the youth fund for %s", async (slug) => {
+    const surveyId = toMockId(TEMPORARY_MOCKED_QUIZZES[slug].legacySurveyId);
+    const client = axios.create({
+      adapter: createMockAdapter(
+        vi.fn(createApiReply(404)),
+        TEMPORARY_MOCKED_QUIZZES,
+        createMemoryStorage(),
+      ),
+    });
+    const survey = await client.get(`/v1/survey/${surveyId}`);
+    const read = readSurvey(survey.data, [], surveyId, "pl");
+
+    if (read.status !== SurveyLoadStatus.Ready) throw new Error("not read");
+
+    expect(getQuizFunding(read.survey.tags)).toEqual([FUNDING_MARKS.fm]);
+  });
 
   // An ideology of a mocked quiz is drawn with an icon of the app's set in
   // place of the picture it had on the old site (#775).

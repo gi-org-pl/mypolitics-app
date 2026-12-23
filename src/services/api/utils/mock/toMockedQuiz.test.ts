@@ -65,6 +65,16 @@ describe("toMockedQuiz", () => {
     });
   });
 
+  describe("given a bundle with tags", () => {
+    it("has them on its survey", () => {
+      const tags = ["politics", "funding-fm"];
+
+      expect(
+        toMockedQuiz({ ...quizBundle, tags }, LEGACY_IDS.survey).survey.tags,
+      ).toEqual(tags);
+    });
+  });
+
   describe("given a project with no name in the quiz's language", () => {
     it("has a project with no name", () => {
       expect(
