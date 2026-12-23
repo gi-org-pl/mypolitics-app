@@ -6,17 +6,17 @@ import { runnerImport } from "vite";
 // `@` alias is not resolved.
 import { readQuizListMinimum } from "../quiz-list/readQuizListMinimum";
 
-type ListedQuizzesModule =
-  typeof import("../../services/api/listedQuizzesLoader");
+type ListedQuizSlugsModule =
+  typeof import("../../services/api/listedQuizSlugs");
 
 // Vite loads the config, and so this file, several times in one build. The
 // list is read once, so that the prerender and the sitemap have the same
 // quizzes.
-const cache = globalThis as { listedQuizSlugs?: Promise<string[]> };
+const cache = globalThis as { listedQuizSlugs?: Promise<readonly string[]> };
 
-const readSlugs = async (): Promise<string[]> => {
-  const { module } = await runnerImport<ListedQuizzesModule>(
-    path.resolve("src/services/api/listedQuizzesLoader.ts"),
+const readSlugs = async (): Promise<readonly string[]> => {
+  const { module } = await runnerImport<ListedQuizSlugsModule>(
+    path.resolve("src/services/api/listedQuizSlugs.ts"),
     {
       configFile: false,
       mode: "production",
@@ -25,7 +25,7 @@ const readSlugs = async (): Promise<string[]> => {
     },
   );
 
-  return (await module.listedQuizzesLoader()).map(({ slug }) => slug);
+  return module.LISTED_QUIZ_SLUGS;
 };
 
 // The slugs of the quizzes of the API's list that get a page when the site is
@@ -33,7 +33,7 @@ const readSlugs = async (): Promise<string[]> => {
 // a module of the app, which needs the alias and the macros of Vite's config:
 // here it runs with them, apart from the build. It rejects, and so stops the
 // build, when the build needs the list and the API does not give it.
-export const loadListedQuizSlugs = async (): Promise<string[]> => {
+export const loadListedQuizSlugs = async (): Promise<readonly string[]> => {
   if (readQuizListMinimum(process.env.VITE_QUIZ_LIST_MIN) === undefined) {
     return [];
   }
