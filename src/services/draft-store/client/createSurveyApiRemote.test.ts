@@ -1366,6 +1366,38 @@ describe("createSurveyApiRemote()", () => {
       ).toEqual(["PATCH /v1/survey/api-old"]);
     });
 
+    it("makes a new survey when the copy was deleted since", async () => {
+      const { link } = await breakOff();
+      const { remote, routesCalled } = setup();
+      vi.mocked(toSurveyPayload).mockReturnValue({ ok: true, payload: next });
+
+      const saved = await remote.save(createTestDraft(), link);
+
+      expect(saved).toMatchObject({
+        ok: true,
+        value: {
+          surveyId: "api-1",
+          sent: next,
+          orphanedSurveyIds: ["api-old"],
+        },
+      });
+      expect(saved.ok && saved.value.attempt).toBeUndefined();
+      expect(routesCalled()).toContain("POST /v1/survey");
+    });
+
+    it("tries the same copy again after a failure that is not its deletion", async () => {
+      const { link } = await breakOff();
+      const { remote, routesCalled } = setup({
+        ...oldCopyRoutes("Tytuł"),
+        "GET /v1/survey/api-old": createApiReply(503),
+      });
+
+      const saved = await remote.save(createTestDraft(), link);
+
+      expect(saved).toEqual({ ok: false, error: "unreachable" });
+      expect(routesCalled()).not.toContain("POST /v1/survey");
+    });
+
     it("writes nothing over a copy another device changed since", async () => {
       const { link } = await breakOff();
       const { remote, routesCalled } = setup(
