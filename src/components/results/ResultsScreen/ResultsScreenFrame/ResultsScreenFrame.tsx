@@ -24,6 +24,9 @@ import type { ResultsScreenFrameProps } from "./ResultsScreenFrame.types";
 // While the result is on its way, the band stands empty and the section has
 // the plain light base, both at their final size, so nothing jumps when the
 // quiz arrives.
+//
+// The section takes the height a result shorter than the screen leaves over,
+// so its background always ends at the footer (`data-fills-main`, root.tsx).
 export const ResultsScreenFrame = ({
   survey,
   shortResults,
@@ -43,7 +46,8 @@ export const ResultsScreenFrame = ({
           className={`w-full bg-mp-dark-teal ${RESULTS_BAND_PLACEHOLDER_CLASS_NAME}`}
         />
         <div
-          className="w-full"
+          data-fills-main
+          className="w-full shrink-0 grow"
           style={{ backgroundColor: QUIZ_BACKGROUND_LIGHT_BASE }}
         >
           <div className={RESULTS_COLUMN_CLASS_NAME}>{children}</div>
@@ -72,7 +76,10 @@ export const ResultsScreenFrame = ({
         shortResults={shortResults}
         fileName={getCardFileName(survey)}
       />
-      <div className="relative w-full overflow-hidden">
+      <div
+        data-fills-main
+        className="relative w-full shrink-0 grow overflow-hidden"
+      >
         <QuizBackground
           {...background}
           mode="light"
