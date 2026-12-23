@@ -223,6 +223,19 @@ export const longNamesShortResults: ShortResults = {
   ],
 };
 
+// An axis whose sides are equal, beside one with a lead.
+export const tiedShortResults: ShortResults = {
+  ...fullShortResults,
+  axes: [
+    createAxis(
+      "Gospodarka",
+      createEntry("Regulacjonizm", 50, "#d64550", "fa-gears"),
+      createEntry("Leseferyzm", 50, "#2f9e44", "fa-coins"),
+    ),
+    worldviewAxis,
+  ],
+};
+
 // More axes than fit in one column, in a quiz with no compass and no matches.
 export const manyAxesShortResults: ShortResults = {
   identity: fullShortResults.identity,

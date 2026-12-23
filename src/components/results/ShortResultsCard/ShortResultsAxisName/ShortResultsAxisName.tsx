@@ -14,7 +14,7 @@ export const ShortResultsAxisName = ({
   isTied = false,
 }: ShortResultsAxisNameProps) => {
   const { t } = useLingui();
-  const lead = isTied ? t`Brak dopasowania` : leadName;
+  const lead = isTied ? t`Remis` : leadName;
 
   return (
     <p className="min-w-0 text-base leading-5 font-bold wrap-break-word">
