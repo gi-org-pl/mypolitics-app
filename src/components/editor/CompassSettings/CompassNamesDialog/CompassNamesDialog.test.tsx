@@ -2,6 +2,7 @@ import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { renderWithInlineClose } from "@/utils/vitest/renderWithInlineClose";
 
 import { CompassNamesDialog } from "./CompassNamesDialog";
 
@@ -239,6 +240,27 @@ describe("<CompassNamesDialog />", () => {
 
       expect(dialog.className).toContain("h-dvh");
       expect(dialog.className).not.toContain("w-160");
+    });
+  });
+
+  describe("when the parent renders again with a new close callback", () => {
+    it("leaves the focus where it was", () => {
+      const { rerender } = renderWithInlineClose((close) => (
+        <CompassNamesDialog
+          module={MODULE as never}
+          lang="pl"
+          colors={COLORS}
+          axisNames={{}}
+          onSave={vi.fn()}
+          onClose={close}
+        />
+      ));
+      const control = screen.getByRole("textbox", { name: "Środek" });
+
+      control.focus();
+      rerender();
+
+      expect(control).toHaveFocus();
     });
   });
 });

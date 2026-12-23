@@ -14,6 +14,9 @@ msgstr "All in agreement ({0})"
 msgid "Link skopiowany"
 msgstr "Link copied"
 
+msgid "Odpowiedzi na {answered} z {total, plural, one {# pytania} few {# pytań} many {# pytań} other {# pytania}}"
+msgstr "Answers to {answered} of {total, plural, one {# question} other {# questions}}"
+
 msgid "Pytania"
 msgstr "Questions"
 
@@ -120,6 +123,11 @@ msgstr "Copy the identifier"
 msgid "Różnice"
 msgstr "Differences"
 
+#. placeholder {0}: coverage.answered
+#. placeholder {1}: coverage.total
+msgid "Odpowiedzi na {0} z {1, plural, one {# pytania} few {# pytań} many {# pytań} other {# pytania}}"
+msgstr "Answers to {0} of {1, plural, one {# question} other {# questions}}"
+
 msgid "Tu się różnią"
 msgstr "Where they differ"
 
@@ -191,8 +199,8 @@ msgstr "Swap result identifiers with a friend to compare your answers."
 msgid "Ten quiz nie ma jeszcze widoku wyników"
 msgstr "This quiz has no result view yet"
 
-msgid "Odpowiedzi na {answered} z {total} pytań"
-msgstr "Answers to {answered} of {total} questions"
+#~ msgid "Odpowiedzi na {answered} z {total} pytań"
+#~ msgstr "Answers to {answered} of {total} questions"
 
 msgid "Nie udało się skopiować. Zaznacz link i skopiuj go ręcznie."
 msgstr "Copying failed. Select the link and copy it by hand."
@@ -240,8 +248,8 @@ msgstr "Take the quiz and join"
 
 #. placeholder {0}: coverage.answered
 #. placeholder {1}: coverage.total
-msgid "Odpowiedzi na {0} z {1} pytań"
-msgstr "Answers to {0} of {1} questions"
+#~ msgid "Odpowiedzi na {0} z {1} pytań"
+#~ msgstr "Answers to {0} of {1} questions"
 
 msgid "Tu się zgadzacie"
 msgstr "Where you agree"

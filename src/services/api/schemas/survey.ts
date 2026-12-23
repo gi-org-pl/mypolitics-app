@@ -89,6 +89,7 @@ export const authorResponseSchema = z.object({
 export const surveyResponseSchema = z.object({
   slugs: list,
   status: text,
+  createdAt: text,
   title: text,
   description: text,
   logoUrl: text,

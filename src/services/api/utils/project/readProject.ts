@@ -18,6 +18,7 @@ export const readProject = (
       ...(data.totalSolvedSurveys !== undefined && {
         totalSolvedSurveys: data.totalSolvedSurveys,
       }),
+      ...(data.surveys !== undefined && { publishedSurveys: data.surveys }),
     },
   };
 };

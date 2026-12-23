@@ -2,6 +2,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { renderWithInlineClose } from "@/utils/vitest/renderWithInlineClose";
 
 import { SendForReviewModal } from "./SendForReviewModal";
 
@@ -59,6 +60,27 @@ describe("<SendForReviewModal />", () => {
       expect(
         screen.getByRole("button", { name: /Wyślij do sprawdzenia/ }),
       ).toBeDisabled();
+    });
+  });
+
+  describe("when the parent renders again with a new close callback", () => {
+    it("leaves the focus where it was", () => {
+      const { rerender } = renderWithInlineClose((close) => (
+        <SendForReviewModal
+          isOpen
+          isSending={false}
+          onConfirm={vi.fn()}
+          onCancel={close}
+        />
+      ));
+      const control = screen.getByRole("button", {
+        name: "Wyślij do sprawdzenia",
+      });
+
+      control.focus();
+      rerender();
+
+      expect(control).toHaveFocus();
     });
   });
 });

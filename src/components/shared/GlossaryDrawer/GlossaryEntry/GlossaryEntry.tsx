@@ -5,11 +5,13 @@ import type { GlossaryEntryProps } from "./GlossaryEntry.types";
 // One word and what it means. The entry the glossary was opened on stands
 // out on a tint, in a larger type, and is scrolled to.
 export const GlossaryEntry = ({
+  id,
   term,
   text,
   isOpened = false,
 }: GlossaryEntryProps) => (
   <div
+    id={id}
     ref={isOpened ? scrollIntoView : undefined}
     data-opened={isOpened || undefined}
     className={`flex flex-col gap-1.5 rounded-2xl px-4 ${isOpened ? "bg-gi-ash py-3.5" : "py-3"}`}
