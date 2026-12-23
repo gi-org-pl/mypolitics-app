@@ -32,8 +32,8 @@ interface MyQuizHandlersOptions {
 // draft and the editor opens it, the same way. A duplicate,
 // a file, a deletion and a draft taken back from review show on the list
 // through the store. Sending or taking back a quiz of the account changes
-// its card in place; when the API says its status had already changed, the
-// list is read again instead. Deleting asks first; a draft of the account
+// its card in place; when the API says its status had already changed, or
+// that the session has ended, the list is read again. Deleting asks first; a draft of the account
 // is deleted on the API, a draft of this browser with its copy there.
 export const useMyQuizHandlers = ({
   quizzes,
@@ -116,6 +116,7 @@ export const useMyQuizHandlers = ({
         onStale();
         return true;
       }
+      if (changed.error === "signed-out") onStale();
 
       return false;
     };
