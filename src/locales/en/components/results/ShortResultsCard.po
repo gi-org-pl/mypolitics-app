@@ -10,14 +10,14 @@ msgstr ""
 msgid "Skrócone wyniki: {quiz}"
 msgstr "Short results: {quiz}"
 
+msgid "Remis"
+msgstr "Tie"
+
 msgid "Skrócone wyniki"
 msgstr "Short results"
 
 msgid "Brak dopasowania"
 msgstr "No match"
-
-msgid "Remis"
-msgstr "Tie"
 
 msgid "{confidence}% pewności"
 msgstr "{confidence}% confidence"

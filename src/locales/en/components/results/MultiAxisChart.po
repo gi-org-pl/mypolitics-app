@@ -10,6 +10,9 @@ msgstr ""
 msgid "Wróć do grup"
 msgstr "Back to groups"
 
+msgid "Remis"
+msgstr "Tie"
+
 msgid "{startName} / {endName}"
 msgstr "{startName} / {endName}"
 
@@ -21,6 +24,3 @@ msgstr "Back to groups, close group: {name}"
 
 msgid "Pokaż grupę"
 msgstr "Show group"
-
-msgid "Remis"
-msgstr "Tie"
