@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 
-import { formatCoordinate } from "../../../utils/formatCoordinate";
+import { formatCoordinate } from "@/utils/results/compass-title/formatCoordinate";
 import { ARROW_TURN } from "./TopAnswerCard.constants";
 import type { TopAnswerCardProps } from "./TopAnswerCard.types";
 

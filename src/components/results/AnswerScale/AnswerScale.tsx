@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 
 import type { AnswerScaleProps } from "./AnswerScale.types";
+import { PressableStops } from "./PressableStops/PressableStops";
 import { ScaleChip } from "./ScaleChip/ScaleChip";
 import { ScaleStops } from "./ScaleStops/ScaleStops";
 import { isOnScale } from "./utils/isOnScale";
@@ -12,16 +13,27 @@ import { toScaleDrawing } from "./utils/toScaleDrawing";
 // over an orientation's several answers - and as chips for any other
 // question - or one where someone chose an answer that is not a stop of the
 // scale - one chip per answer with the icons of who chose it. A screen
-// reader hears each person's answer in words instead.
+// reader hears each person's answer in words instead. With `onAnswer` the
+// stops are pressed to answer, and then they are its only words.
 export const AnswerScale = ({
   question,
   answers,
   people,
+  onAnswer,
 }: AnswerScaleProps) => {
   const { t } = useLingui();
   const chips = [
     ...new Map(answers.flat().map((answer) => [answer.id, answer])).values(),
   ];
+
+  if (onAnswer && isOnScale(question, answers)) {
+    return (
+      <PressableStops
+        stops={toScaleDrawing(question, answers).stops}
+        onAnswer={onAnswer}
+      />
+    );
+  }
 
   return (
     <div className="min-w-0">

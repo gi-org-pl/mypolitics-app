@@ -1,17 +1,34 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 import { fn } from "storybook/test";
 
+import type { ResolvedModule } from "@/types/results";
+import { QuizVoiceContext } from "@/utils/module-scene/quizVoiceContext";
+import {
+  SCENE_AVATAR_AXIS,
+  SCENE_AXIS,
+  SCENE_COMPASS,
+} from "@/utils/module-scene/sceneModules.fixtures";
+import { findModule } from "@/utils/result-modules/resolvedModules.fixtures";
 import { ModuleInfoDialog } from "./ModuleInfoDialog";
 
-// The explanation of a result module: what its type computes and how to read
-// it, and the author's description when there is one. Fixture text in the
-// source language.
+const SHORT = "Ranking wartości najbliższych Twoim odpowiedziom.";
+const LONG =
+  "Wynik quizu prezentowany jest na osi pomiędzy początkującym samorządowcem a ekspertem. Każde pytanie dotyczy jednej z ustaw samorządowych.\n\nPytania ułożyliśmy z osobami, które na co dzień pracują w urzędach gmin. Najpierw sprawdzamy podstawy, potem przepisy, z którymi mało kto styka się poza urzędem.\n\nJeśli wynik zaskakuje, przeczytaj wyjaśnienia przy pytaniach: przy każdym podaliśmy artykuł ustawy.";
+
+const TYPICAL =
+  "Oś pokazuje, czy Twoje poglądy są bliższe Federalizmowi, czy Eurosceptycyzmowi.";
+
+const describeModule = (
+  module: ResolvedModule,
+  description?: string,
+): ResolvedModule => ({ ...module, description });
+
 const meta = {
   title: "Results/ModuleInfoDialog",
   component: ModuleInfoDialog,
   args: {
-    type: "horizontal_bar",
-    title: "Partie",
+    module: describeModule(SCENE_COMPASS, TYPICAL),
     isOpen: true,
     onClose: fn(),
   },
@@ -21,17 +38,68 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const AuthorDescription: Story = {
-  args: {
-    description:
-      "W quizie tożsamościowym nie dopasowujemy partii do Twoich wyników według odpowiedzi.",
-  },
+export const Compass: Story = {};
+
+export const CompassShortDescription: Story = {
+  args: { module: describeModule(SCENE_COMPASS, SHORT) },
 };
 
-// No description from the author: the explanation of the type alone.
-export const TypeExplanationOnly: Story = {};
+export const CompassLongDescription: Story = {
+  args: { module: describeModule(SCENE_COMPASS, LONG) },
+};
 
-// The compass, whose explanation is the longest.
-export const Compass: Story = {
-  args: { type: "nolan_chart", title: "Kompas" },
+// On the results of a quiz the words are its author's, under their name.
+export const CompassNamedAuthor: Story = {
+  render: (args) => (
+    <QuizVoiceContext value={{ name: "Miasto dla ludzi" }}>
+      <ModuleInfoDialog {...args} />
+    </QuizVoiceContext>
+  ),
+};
+
+export const CompassWithoutDescription: Story = {
+  args: { module: describeModule(SCENE_COMPASS) },
+};
+
+export const DoubleAxis: Story = {
+  args: { module: describeModule(SCENE_AXIS, TYPICAL) },
+};
+
+// The poles of an axis can be drawn avatars as well as icons.
+export const DoubleAxisAvatars: Story = {
+  args: { module: describeModule(SCENE_AVATAR_AXIS, SHORT) },
+};
+
+export const DoubleAxisLongDescription: Story = {
+  args: { module: describeModule(SCENE_AXIS, LONG) },
+};
+
+export const DoubleAxisWithoutDescription: Story = {
+  args: { module: describeModule(SCENE_AXIS) },
+};
+
+// A module without a scene keeps its illustration and the texts.
+export const WithoutScene: Story = {
+  args: { module: describeModule(findModule("traits"), TYPICAL) },
+};
+
+// Opened from a button and closed again, as a reader does it.
+export const Opened: Story = {
+  args: { isOpen: false },
+  render: function OpenedStory(args) {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <>
+        <button type="button" onClick={() => setIsOpen(true)}>
+          Informacje
+        </button>
+        <ModuleInfoDialog
+          {...args}
+          isOpen={isOpen}
+          onClose={() => setIsOpen(false)}
+        />
+      </>
+    );
+  },
 };

@@ -6,17 +6,17 @@ import { ModuleWrapper } from "@/components/shared/ModuleWrapper/ModuleWrapper";
 import { MotionSwap } from "@/components/shared/MotionSwap/MotionSwap";
 import { getAxisValues } from "@/utils/results/compass/getAxisValues";
 import { getQuadrantColor } from "@/utils/results/compass/getQuadrantColor";
+import { useMapDescription } from "@/utils/results/compass-title/useMapDescription";
+import { useNolanTitle } from "@/utils/results/compass-title/useNolanTitle";
 import { getNolanPosition } from "@/utils/results/getNolanPosition";
 import { toSingleLine } from "@/utils/text/toSingleLine";
+import { NolanMap } from "../NolanMap/NolanMap";
+import { QuadrantTitle } from "../QuadrantTitle/QuadrantTitle";
 import { ContributionsDialog } from "./ContributionsDialog/ContributionsDialog";
 import type { NolanChartProps } from "./NolanChart.types";
-import { NolanMap } from "./NolanMap/NolanMap";
 import { NolanRows } from "./NolanRows/NolanRows";
 import { OpenControl } from "./OpenControl/OpenControl";
-import { QuadrantTitle } from "./QuadrantTitle/QuadrantTitle";
 import { getOtherPositions } from "./utils/getOtherPositions";
-import { useMapDescription } from "./utils/useMapDescription";
-import { useNolanTitle } from "./utils/useNolanTitle";
 import { useOpenRows } from "./utils/useOpenRows";
 
 export const NolanChart = ({

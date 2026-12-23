@@ -1,0 +1,122 @@
+import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
+import { AVATAR_PRESETS } from "@/constants/avatar/avatarPresets";
+import type { OrientationIconId } from "@/constants/orientation-icon/orientationIcons";
+import type { ResultEntry } from "@/types/results";
+import { toOrientationIconUrl } from "@/utils/orientation-icon/toOrientationIconUrl";
+
+// Modules as a quiz sends them, with every name and picture a scene can
+// draw, for the stories and tests of the scenes.
+const createEntry = (
+  name: string,
+  value: number,
+  color: string,
+  icon: OrientationIconId,
+): ResultEntry => ({
+  orientation: {
+    id: name,
+    type: "ideology",
+    name,
+    color,
+    imageUrl: toOrientationIconUrl(icon, color),
+  },
+  value,
+});
+
+export const SCENE_COMPASS: ResolvedModuleOf<"nolan_chart"> = {
+  type: "nolan_chart",
+  id: "scene-compass",
+  position: 1,
+  column: "start",
+  title: "Kompas miasta",
+  horizontal: {
+    id: "streets",
+    name: "Ulice",
+    start: createEntry("Ruch pieszy", 76, "#2f9e44", "fa-feather"),
+    end: createEntry("Ruch samochodowy", 21, "#c0632b", "fa-gears"),
+  },
+  vertical: {
+    id: "buildings",
+    name: "Zabudowa",
+    start: createEntry("Niska zabudowa", 34, "#8443e9", "fa-church"),
+    end: createEntry("Wysoka zabudowa", 62, "#2f80ed", "fa-crown"),
+  },
+  labels: {
+    centre: "Złoty środek",
+    topLeftModerate: "Miasto kompaktowe",
+    topLeftExtreme: "Miasto pięciu minut",
+    topRightModerate: "Metropolia",
+    topRightExtreme: "Miasto wieżowców",
+    bottomLeftModerate: "Miasto ogród",
+    bottomLeftExtreme: "Zielona osada",
+    bottomRightModerate: "Przedmieścia",
+    bottomRightExtreme: "Miasto willowe",
+    horizontalStartModerate: "raczej pieszo",
+    horizontalStartExtreme: "tylko pieszo",
+    horizontalEndModerate: "raczej autem",
+    horizontalEndExtreme: "tylko autem",
+    verticalStartModerate: "raczej niska",
+    verticalStartExtreme: "tylko niska",
+    verticalEndModerate: "raczej wysoka",
+    verticalEndExtreme: "tylko wysoka",
+  },
+  colors: {},
+};
+
+export const SCENE_AXIS: ResolvedModuleOf<"double_axis"> = {
+  type: "double_axis",
+  id: "scene-axis",
+  position: 2,
+  column: "start",
+  title: "Integracja europejska",
+  marker: 50,
+  axis: {
+    id: "integration",
+    start: createEntry("Eurosceptycyzm", 38, "#b57459", "fa-church"),
+    end: createEntry("Federalizm", 69, "#1976be", "fa-check-to-slot"),
+  },
+};
+
+export const SCENE_AVATAR_AXIS: ResolvedModuleOf<"double_axis"> = {
+  ...SCENE_AXIS,
+  id: "scene-avatar-axis",
+  title: "Dwa charaktery",
+  axis: {
+    id: "characters",
+    start: {
+      orientation: {
+        id: "cyclist",
+        type: "character",
+        name: "Cyklista",
+        color: "#2f9e44",
+        avatar: {
+          kind: "drawing",
+          config: {
+            style: "01",
+            symbol: "bicycle",
+            preset: "m",
+            ...AVATAR_PRESETS.m,
+          },
+        },
+      },
+      value: 72,
+    },
+    end: {
+      orientation: {
+        id: "european",
+        type: "character",
+        name: "Europejczyk",
+        color: "#2f80ed",
+        avatar: {
+          kind: "drawing",
+          config: {
+            style: "01",
+            symbol: "eu",
+            preset: "f",
+            ...AVATAR_PRESETS.f,
+          },
+        },
+      },
+      value: 41,
+    },
+  },
+};

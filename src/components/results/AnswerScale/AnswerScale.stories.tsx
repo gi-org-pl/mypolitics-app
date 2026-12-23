@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { fn } from "storybook/test";
 
 import { AnswerScale } from "./AnswerScale";
 import {
@@ -68,4 +69,9 @@ export const OneOfMany: Story = {
     question: choiceQuestion,
     answers: [[council], [taxes]],
   },
+};
+
+// The stops as answers to press.
+export const ToAnswerOn: Story = {
+  args: { answers: [[]], people: people.slice(0, 1), onAnswer: fn() },
 };

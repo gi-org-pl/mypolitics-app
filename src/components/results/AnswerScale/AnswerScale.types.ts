@@ -1,10 +1,14 @@
 import type { DrawnPerson } from "@/types/comparison";
 import type { SurveyPossibleAnswer, SurveyQuestion } from "@/types/survey";
 
+// An answer was pressed: which stop of the scale, and the element of it.
+export type PressAnswer = (position: number, stop: Element) => void;
+
 export interface AnswerScaleProps {
   question: SurveyQuestion;
   answers: SurveyPossibleAnswer[][]; // the answers of each person, in the order of the people
   people: DrawnPerson[]; // everyone of the comparison, the taker first
+  onAnswer?: PressAnswer; // given = the stops are answers to press, with nobody on them
 }
 
 // The people standing on one stop of the scale, and its answer.

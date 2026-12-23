@@ -1,5 +1,5 @@
-import { screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -72,6 +72,27 @@ describe("<AnswerScale />", () => {
       expect(
         within(chips[0]).getAllByRole("img", { hidden: true }),
       ).toHaveLength(2);
+    });
+  });
+
+  describe("given a scale to answer on", () => {
+    it("draws its stops as buttons, which are its only words", () => {
+      const onAnswer = vi.fn();
+
+      renderWithI18n(
+        <AnswerScale
+          question={scaleQuestion}
+          answers={[[]]}
+          people={people.slice(0, 1)}
+          onAnswer={onAnswer}
+        />,
+      );
+
+      const button = screen.getByRole("button", { name: "Częściowo za" });
+      fireEvent.click(button);
+
+      expect(onAnswer).toHaveBeenCalledExactlyOnceWith(1, button);
+      expect(screen.queryByTestId("answer-words")).not.toBeInTheDocument();
     });
   });
 });

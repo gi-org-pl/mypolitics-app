@@ -29,9 +29,7 @@ export const ModuleDrawing = ({
     <>
       <Component {...props} onInfoClick={info.open} />
       <ModuleInfoDialog
-        type={module.type}
-        title={module.title}
-        description={module.description}
+        module={module}
         isOpen={info.isOpen}
         onClose={info.close}
       />

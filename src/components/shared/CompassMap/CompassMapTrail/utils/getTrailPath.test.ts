@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-
+import { getPositionStyle } from "@/utils/results/compass/getPositionStyle";
 import type { CompassMapPoint } from "../../CompassMap.types";
-import { getPositionStyle } from "../../utils/getPositionStyle";
 import { TRAIL_VIEW_SIZE } from "../CompassMapTrail.constants";
 import { getTrailPath } from "./getTrailPath";
 
