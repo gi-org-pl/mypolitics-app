@@ -4,6 +4,7 @@ import { openDB } from "idb";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { PublicationLink } from "@/types/survey-publish";
+import { closeOpenedDatabases } from "@/utils/vitest/draft-store/closeOpenedDatabases";
 
 import { createPublicationLinks } from "./createPublicationLinks";
 
@@ -105,6 +106,21 @@ describe("createPublicationLinks()", () => {
 
       expect(await links.get("d1")).toEqual(link("d1"));
       expect(openDB).toHaveBeenCalledTimes(2);
+    });
+  });
+
+  describe("given a browser that closes the database while it is in use", () => {
+    it("opens it again and still has the links", async () => {
+      const open = vi.spyOn(indexedDB, "open");
+      const links = createPublicationLinks(dbName());
+
+      await links.put(link("d1"));
+      await closeOpenedDatabases(open);
+
+      expect(await links.get("d1")).toEqual(link("d1"));
+      expect(openDB).toHaveBeenCalledTimes(2);
+
+      open.mockRestore();
     });
   });
 

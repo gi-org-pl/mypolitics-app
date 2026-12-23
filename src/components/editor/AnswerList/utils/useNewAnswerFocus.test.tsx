@@ -1,18 +1,23 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { useLayoutEffect } from "react";
+import { describe, expect, it, vi } from "vitest";
 
 import { useNewAnswerFocus } from "./useNewAnswerFocus";
 
 const List = ({
   ids,
   expectNew = false,
+  onLayout,
 }: {
   ids: string[];
   expectNew?: boolean;
+  onLayout?: (focused: Element | null) => void;
 }) => {
   const focus = useNewAnswerFocus(ids);
 
   if (expectNew) focus.expect();
+
+  useLayoutEffect(() => onLayout?.(document.activeElement));
 
   return (
     <ol ref={focus.listRef}>
@@ -36,6 +41,15 @@ describe("useNewAnswerFocus()", () => {
 
       expect(document.activeElement).toBe(field);
       expect(field.selectionStart).toBe(field.value.length);
+    });
+
+    it("does so before the page is shown, so no key falls in between", () => {
+      const onLayout = vi.fn();
+      const { rerender } = render(<List ids={["a1"]} expectNew />);
+
+      rerender(<List ids={["a1", "a2"]} onLayout={onLayout} />);
+
+      expect(onLayout).toHaveBeenCalledWith(screen.getByLabelText("a2"));
     });
   });
 

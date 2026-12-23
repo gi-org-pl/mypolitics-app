@@ -7,6 +7,7 @@ import {
   EDITOR_LONG_TEXT_AREA_CLASS_NAME,
   EDITOR_TEXT_AREA_WRAPPER_CLASS_NAME,
 } from "@/constants/editor";
+import { MODULE_TEXT_MAX_LENGTH } from "@/constants/quiz-draft";
 import { findModuleValue } from "@/utils/quiz-draft/keys/findModuleValue";
 import { readModuleText } from "@/utils/quiz-draft/keys/readModuleText";
 import { withModuleText } from "@/utils/quiz-draft/keys/withModuleText";
@@ -46,6 +47,7 @@ export const ModuleTextField = ({
           <TextArea
             id={id}
             rows={2}
+            maxLength={MODULE_TEXT_MAX_LENGTH}
             value={text}
             placeholder={i18n._(placeholder)}
             className={EDITOR_LONG_TEXT_AREA_CLASS_NAME}
@@ -55,6 +57,7 @@ export const ModuleTextField = ({
       ) : (
         <Input
           id={id}
+          maxLength={MODULE_TEXT_MAX_LENGTH}
           value={text}
           placeholder={i18n._(placeholder)}
           className={EDITOR_INPUT_CLASS_NAME}

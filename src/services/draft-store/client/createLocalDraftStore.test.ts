@@ -6,6 +6,7 @@ import {
   createTestDraft,
   DRAFT_ID,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
+import { closeOpenedDatabases } from "@/utils/vitest/draft-store/closeOpenedDatabases";
 import { describeDraftStoreContract } from "@/utils/vitest/draft-store/describeDraftStoreContract";
 
 import { createLocalDraftStore } from "./createLocalDraftStore";
@@ -75,6 +76,23 @@ describe("createLocalDraftStore()", () => {
       await first.create(createTestDraft());
 
       expect(await heard).toEqual({ id: DRAFT_ID, revision: 0 });
+    });
+  });
+
+  describe("given a browser that closes the database while it is in use", () => {
+    it("opens it again and goes on with the stored drafts", async () => {
+      const open = vi.spyOn(indexedDB, "open");
+      const store = createStore();
+
+      await store.create(createTestDraft());
+      await closeOpenedDatabases(open);
+
+      expect(await store.list()).toHaveLength(1);
+      expect(await store.save(createTestDraft(), 0)).toMatchObject({
+        ok: true,
+      });
+      expect(await store.load(DRAFT_ID)).toMatchObject({ ok: true });
+      expect(open).toHaveBeenCalledTimes(2);
     });
   });
 

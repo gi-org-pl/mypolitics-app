@@ -46,6 +46,16 @@ export const Orientation: Story = {
   },
 };
 
+export const OrientationWithAvatar: Story = {
+  args: {
+    orientation: {
+      color: "#5a6cc2",
+      avatar: { kind: "emoji", emoji: "🗽" },
+      type: "ideology",
+    },
+  },
+};
+
 export const AtTheStart: Story = {
   args: { ...Friend.args, position: 0 },
 };

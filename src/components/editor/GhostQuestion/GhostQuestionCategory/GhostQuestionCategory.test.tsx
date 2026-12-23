@@ -9,6 +9,7 @@ import type { GhostQuestionCategoryProps } from "./GhostQuestionCategory.types";
 const CATEGORIES = [
   { id: "transport", name: "Transport" },
   { id: "finance", name: "Finanse" },
+  { id: "new", name: "" },
 ];
 
 const renderPill = (props: Partial<GhostQuestionCategoryProps> = {}) => {
@@ -48,6 +49,15 @@ describe("<GhostQuestionCategory />", () => {
       expect(pill.textContent).toBe("Transport");
       expect(pill.getAttribute("title")).toBe("Transport");
       expect(pill.className).not.toContain("text-gi-primary/45");
+    });
+  });
+
+  describe("given a category without a name", () => {
+    it("says that it has none", () => {
+      const { pill } = renderPill({ categoryId: "new" });
+
+      expect(pill.textContent).toBe("Kategoria bez nazwy");
+      expect(pill.getAttribute("title")).toBe("Kategoria bez nazwy");
     });
   });
 

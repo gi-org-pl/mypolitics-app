@@ -74,6 +74,25 @@ export const LightColor: Story = {
   args: { orientation: { ...monarchism, color: "#ffe066" } },
 };
 
+// A trait and another side with an emoji avatar in place of an image.
+export const WithAvatars: Story = {
+  args: {
+    orientation: {
+      ...monarchism,
+      imageUrl: undefined,
+      avatar: { kind: "emoji", emoji: "👑" },
+    },
+    holder: "both",
+    otherOrientation: {
+      id: "liberalism",
+      type: "ideology",
+      name: "Liberalizm",
+      color: "#f2c94c",
+      avatar: { kind: "emoji", emoji: "🗽" },
+    },
+  },
+};
+
 // The pill is as wide as its parent at most and cuts the name to one line.
 export const LongName: Story = {
   args: {

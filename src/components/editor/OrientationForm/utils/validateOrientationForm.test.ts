@@ -42,6 +42,17 @@ describe("validateOrientationForm()", () => {
       ).toBe(false);
     });
 
+    it("refuses an address on a host the API does not take", () => {
+      expect(
+        validateOrientationForm({ ...values, website: "https://rower" })
+          .isWebsiteInvalid,
+      ).toBe(true);
+      expect(
+        validateOrientationForm({ ...values, website: "https://moj_rower.pl" })
+          .isWebsiteInvalid,
+      ).toBe(true);
+    });
+
     it("refuses http and text that is not an address", () => {
       expect(
         validateOrientationForm({ ...values, website: "http://rower.pl" })

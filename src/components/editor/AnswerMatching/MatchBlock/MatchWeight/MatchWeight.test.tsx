@@ -19,5 +19,11 @@ describe("<MatchWeight />", () => {
 
       expect(container.textContent).toBe("Waga ×6");
     });
+
+    it("writes a fraction as the page's language does", () => {
+      const { container } = renderWithI18n(<MatchWeight weight={1.5} />);
+
+      expect(container.textContent).toBe("Waga ×1,5");
+    });
   });
 });

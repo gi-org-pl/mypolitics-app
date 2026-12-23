@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { QUIZ_TITLE_MAX_LENGTH } from "@/constants/quiz-draft";
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import type { QuizDraft } from "@/types/quiz-draft";
 import {
@@ -118,6 +119,26 @@ describe("duplicateDraft()", () => {
 
       expect(copy?.status).toBe("draft");
       expect(copy).not.toHaveProperty("review");
+    });
+  });
+
+  describe("given a title as long as a title can be", () => {
+    it("still marks the copy", async () => {
+      const store = createMemoryDraftStore();
+      await storeDraft(store, (draft) => ({
+        ...draft,
+        copies: [
+          {
+            key: "title",
+            lang: "pl",
+            value: "a".repeat(QUIZ_TITLE_MAX_LENGTH),
+          },
+        ],
+      }));
+
+      const copy = await duplicateDraft(store, DRAFT_ID, OPTIONS);
+
+      expect(copy?.copies[0].value).toMatch(/^a+ \(kopia\)$/);
     });
   });
 

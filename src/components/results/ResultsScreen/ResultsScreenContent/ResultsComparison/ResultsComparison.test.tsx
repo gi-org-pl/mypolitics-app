@@ -1028,7 +1028,7 @@ describe("<ResultsComparison />", () => {
     });
   });
 
-  describe("given a group, when a cell of its matrix is chosen", () => {
+  describe("given a group", () => {
     beforeEach(() => {
       getResultMock.mockImplementation(async (id) =>
         id === SECOND_FRIEND_ID
@@ -1057,7 +1057,7 @@ describe("<ResultsComparison />", () => {
       );
     };
 
-    it("opens the comparison of the two friends, nobody being Ty, and goes back to the group", async () => {
+    it("opens the pair of two friends from a cell of its matrix, nobody being Ty, and goes back to the group", async () => {
       await openGroup();
       fireEvent.click(getTab("Podsumowanie"));
       fireEvent.click(
@@ -1075,6 +1075,20 @@ describe("<ResultsComparison />", () => {
         within(queryBar() as HTMLElement).getByText("i 2 osoby"),
       ).toBeVisible();
       expect(screen.getAllByTestId("pair-matrix-cell")).toHaveLength(3);
+    });
+
+    it("puts the focus on the summary when a friend is removed", async () => {
+      await openGroup();
+
+      const remove = screen.getByRole("button", {
+        name: "Usuń z porównania: Znajomy B",
+      });
+
+      remove.focus();
+      fireEvent.click(remove);
+
+      expect(remove).not.toBeInTheDocument();
+      expect(document.activeElement).toBe(queryBar()?.parentElement);
     });
   });
 });

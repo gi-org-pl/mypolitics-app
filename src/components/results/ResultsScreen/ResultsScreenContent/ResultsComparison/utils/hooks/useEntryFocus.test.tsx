@@ -4,8 +4,14 @@ import { describe, expect, it } from "vitest";
 import { useEntryFocus } from "./useEntryFocus";
 
 // The summary and, while it is open, the entry with its field.
-const Place = ({ isEntryOpen }: { isEntryOpen: boolean }) => {
-  const { summaryRef, entryRef } = useEntryFocus(isEntryOpen);
+const Place = ({
+  isEntryOpen,
+  friendCount = 1,
+}: {
+  isEntryOpen: boolean;
+  friendCount?: number;
+}) => {
+  const { summaryRef, entryRef } = useEntryFocus(isEntryOpen, friendCount);
 
   return (
     <>
@@ -46,6 +52,29 @@ describe("useEntryFocus()", () => {
       rerender(<Place isEntryOpen={false} />);
 
       expect(screen.getByTestId("summary")).toHaveFocus();
+    });
+  });
+
+  describe("when a friend is removed from a group", () => {
+    it("puts the focus on the summary, also while the entry is open", () => {
+      const { rerender } = render(<Place isEntryOpen friendCount={3} />);
+
+      rerender(<Place isEntryOpen friendCount={2} />);
+
+      expect(screen.getByTestId("summary")).toHaveFocus();
+    });
+  });
+
+  describe("when a friend is added, or the comparison with friends ends", () => {
+    it("moves nothing", () => {
+      const { rerender } = render(
+        <Place isEntryOpen={false} friendCount={1} />,
+      );
+
+      rerender(<Place isEntryOpen={false} friendCount={2} />);
+      rerender(<Place isEntryOpen={false} friendCount={0} />);
+
+      expect(document.body).toHaveFocus();
     });
   });
 });

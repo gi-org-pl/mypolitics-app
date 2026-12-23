@@ -90,6 +90,7 @@ export const ResultsComparison = ({
   );
   const { summaryRef, entryRef } = useEntryFocus(
     state.status === ComparisonStatus.Comparing && Boolean(state.entry),
+    state.status === ComparisonStatus.Comparing ? state.friends.length : 0,
   );
 
   return (

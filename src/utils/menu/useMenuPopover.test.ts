@@ -42,12 +42,31 @@ describe("useMenuPopover()", () => {
   });
 
   describe("when Escape is pressed while closed", () => {
-    it("stays closed", () => {
+    it("stays closed and leaves the key to what is around it", () => {
       const { result } = renderHook(useMenuPopover);
+      const stopPropagation = vi.fn();
 
-      act(() => result.current.onKeyDown({ key: "Escape" } as never));
+      act(() =>
+        result.current.onKeyDown({ key: "Escape", stopPropagation } as never),
+      );
 
       expect(result.current.isOpen).toBe(false);
+      expect(stopPropagation).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("when Escape is pressed while open", () => {
+    it("closes only the menu", () => {
+      const { result } = renderHook(useMenuPopover);
+      const stopPropagation = vi.fn();
+
+      act(() => result.current.toggle());
+      act(() =>
+        result.current.onKeyDown({ key: "Escape", stopPropagation } as never),
+      );
+
+      expect(result.current.isOpen).toBe(false);
+      expect(stopPropagation).toHaveBeenCalled();
     });
   });
 
