@@ -12,8 +12,8 @@ import { QuizAbout } from "../../QuizAbout/QuizAbout";
 import { QuizClosingBand } from "../../QuizClosingBand/QuizClosingBand";
 import { QuizExampleResults } from "../../QuizExampleResults/QuizExampleResults";
 import { QuizHowItWorks } from "../../QuizHowItWorks/QuizHowItWorks";
-import { QuizIdentityGallery } from "../../QuizIdentityGallery/QuizIdentityGallery";
 import { QuizLearnSection } from "../../QuizLearnSection/QuizLearnSection";
+import { QuizOrientations } from "../../QuizOrientations/QuizOrientations";
 import { QuizSimilarQuizzes } from "../../QuizSimilarQuizzes/QuizSimilarQuizzes";
 import { QuizStartLink } from "../../QuizStartLink/QuizStartLink";
 import { QuizStickyStart } from "../../QuizStickyStart/QuizStickyStart";
@@ -22,7 +22,7 @@ import { hasQuizResults } from "./utils/hasQuizResults";
 
 // The sections of the landing page of a quiz under its band, top to bottom:
 // what the quiz is and who made it, its example results with the action that
-// starts it, what a person learns about themselves, the identities it can give, how
+// starts it, what a person learns about themselves, the results it can give, how
 // it works, similar quizzes, the closing band and, as on /edu, the marking of
 // the programme that paid for it; on a phone the start stays at hand in a bar
 // at the bottom. A quiz the app holds no answers or result
@@ -61,7 +61,7 @@ export const QuizLandingContent = ({
           <QuizLearnSection survey={survey} example={examples[0]} />
         </>
       )}
-      <QuizIdentityGallery survey={survey} slug={slug} colors={colors} />
+      <QuizOrientations survey={survey} slug={slug} colors={colors} />
       <QuizHowItWorks />
       <QuizSimilarQuizzes slug={slug} colors={colors} />
       {start && (
