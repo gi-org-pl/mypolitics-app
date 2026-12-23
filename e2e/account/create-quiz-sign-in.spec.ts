@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
+import { expectFocusInside } from "../layout/expectFocusInside";
 import { openPage } from "../layout/openPage";
 import { mockAuthApi } from "./mockAuthApi";
 
@@ -77,6 +78,7 @@ test.describe("Feature: Asking for an account before creating a quiz", () => {
       });
 
     await test.step("When they press Escape", async () => {
+      await expectFocusInside(dialog);
       await page.keyboard.press("Escape");
     });
 

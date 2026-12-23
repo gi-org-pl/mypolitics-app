@@ -25,10 +25,9 @@ const draft = {
   ],
 };
 
-// The draft lives in the browser: the scenario puts it there from a page of
-// the app, then opens it on its first tab.
+// The draft lives in the browser: the scenario puts it there, then opens it on
+// its first tab.
 const openBasics = async (page: Page) => {
-  await openPage(page, "/editor/not-a-draft");
   await seedDrafts(page, [draft]);
   await openPage(page, `/editor/${DRAFT_ID}`);
   await expect(axes(page).getByRole("group", { name: /^Oś:/ })).toHaveCount(1);
