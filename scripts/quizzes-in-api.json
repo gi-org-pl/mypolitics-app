@@ -6,6 +6,14 @@
     "edu-programme": "Quiz edukacyjny",
     "edu-partner": "Quiz partnera"
   },
+  "fundingTags": {
+    "funding-fm": "Fundusz Młodzieżowy",
+    "funding-proo": "PROO"
+  },
+  "fundingBySpecialTag": {
+    "edu-programme": "funding-fm",
+    "edu-partner": "funding-fm"
+  },
   "topics": {
     "elections": "Wybory",
     "politics": "Polityka",

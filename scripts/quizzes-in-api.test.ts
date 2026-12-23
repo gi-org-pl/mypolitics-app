@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 
 import { QUIZ_PROJECT_IDS, QUIZ_PROJECT_TAGS } from "@/constants/quiz";
+import { QUIZ_FUNDING_TAGS } from "@/constants/quiz-funding-tags";
 import { QUIZ_SPECIAL_TAGS, QUIZ_TAGS } from "@/constants/quiz-tags";
 import quizList from "@/utils/vitest/quiz-list.json";
 
 import table from "./quizzes-in-api.json";
 
-const { quizzes, specialTags, topics } = table;
+const { quizzes, specialTags, fundingTags, topics } = table;
 
 describe("the table of the quizzes the API has to have", () => {
   it("names every quiz of the lists once", () => {
@@ -18,6 +19,9 @@ describe("the table of the quizzes the API has to have", () => {
   it("knows the tags of the app, and no other", () => {
     expect(Object.keys(specialTags).sort()).toEqual(
       Object.keys(QUIZ_SPECIAL_TAGS).sort(),
+    );
+    expect(Object.keys(fundingTags).sort()).toEqual(
+      Object.keys(QUIZ_FUNDING_TAGS).sort(),
     );
     expect(Object.keys(topics).sort()).toEqual(Object.keys(QUIZ_TAGS).sort());
   });

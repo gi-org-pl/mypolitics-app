@@ -26,9 +26,10 @@ const COUNT_NAMES = {
   axis: "axes",
 };
 
-const { specialTags, topics, quizzes } = JSON.parse(
-  await readFile(new URL("quizzes-in-api.json", import.meta.url), "utf8"),
-);
+const { specialTags, fundingTags, fundingBySpecialTag, topics, quizzes } =
+  JSON.parse(
+    await readFile(new URL("quizzes-in-api.json", import.meta.url), "utf8"),
+  );
 
 /** The body of a reply, or `undefined` when the API has nothing there. */
 const read = async (path, params = {}, attempt = 1) => {
@@ -80,6 +81,33 @@ const quote = (names) => names.map((name) => `"${name}"`).join(", ");
 
 const nameOf = (tag) => specialTags[tag] ?? topics[tag];
 
+// The page of a quiz shows the marking of the grant only with its tag, which
+// no file of a quiz carries. The special tags in the table tell the grant.
+const getFundingProblems = (quiz, tags) => {
+  const expected = quiz.specialTags.map((tag) => fundingBySpecialTag[tag]);
+  const missing = Object.keys(fundingTags).filter(
+    (tag) => expected.includes(tag) && !tags.includes(tag),
+  );
+  const extra = Object.keys(fundingTags).filter(
+    (tag) => tags.includes(tag) && !expected.includes(tag),
+  );
+  const problems = [];
+
+  if (missing.length > 0) {
+    problems.push(
+      `its page lacks the marking of the grant that paid for it: switch on ${quote(missing.map((tag) => fundingTags[tag]))} under "Finansowanie"`,
+    );
+  }
+
+  if (extra.length > 0) {
+    problems.push(
+      `its page shows the marking of a grant that did not pay for it: switch off ${quote(extra.map((tag) => fundingTags[tag]))} under "Finansowanie"`,
+    );
+  }
+
+  return problems;
+};
+
 const getTagProblems = (quiz, survey) => {
   const tags = survey.tags ?? [];
   const missing = (expected) => expected.filter((tag) => !tags.includes(tag));
@@ -106,7 +134,7 @@ const getTagProblems = (quiz, survey) => {
     );
   }
 
-  return problems;
+  return [...problems, ...getFundingProblems(quiz, tags)];
 };
 
 const getContentProblems = (quiz, survey) => {
