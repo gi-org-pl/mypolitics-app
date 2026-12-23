@@ -101,8 +101,9 @@ jobs:
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
           # The build stops when the API lists fewer quizzes than this, so
           # that a failed reading never takes the pages of quizzes off the
-          # site. Raise it when quizzes are added to the API.
-          VITE_QUIZ_LIST_MIN: "24"
+          # site. Raise the variable when quizzes are added to the API, and
+          # lower it before a quiz is taken off the lists.
+          VITE_QUIZ_LIST_MIN: ${{ vars.QUIZ_LIST_MIN || '24' }}
           VITE_EDITOR: "true"
 
       # Stops before anything is published when the build is not one of
