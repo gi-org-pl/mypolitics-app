@@ -1,6 +1,7 @@
 import { type AxiosAdapter, AxiosError } from "axios";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { QUIZ_LIST_DETAILS_TIMEOUT_MS } from "@/constants/quiz-list";
 import { createApiError } from "@/utils/vitest/api/createApiError";
 import { createApiReply } from "@/utils/vitest/api/createApiReply";
 
@@ -38,6 +39,7 @@ describe("getQuizListDetails()", () => {
       expect(adapter.mock.calls[0][0]).toMatchObject({
         url: "/v1/survey/a%2Fb",
         params: { lang: "pl" },
+        timeout: QUIZ_LIST_DETAILS_TIMEOUT_MS,
       });
     });
 
@@ -60,12 +62,16 @@ describe("getQuizListDetails()", () => {
         averageFinishTime: 5,
       });
       expect(adapter.mock.calls[1][0].params).toBeUndefined();
+      expect(adapter.mock.calls[1][0].timeout).toBe(
+        QUIZ_LIST_DETAILS_TIMEOUT_MS,
+      );
     });
   });
 
   describe("given a quiz that cannot be read", () => {
     it.each([
       ["no reply", createApiError(AxiosError.ERR_NETWORK)],
+      ["no reply in time", createApiError(AxiosError.ECONNABORTED)],
       ["refused twice", createApiReply(400, {})],
       ["no quiz", createApiReply(200, "<!doctype html>")],
     ])("gives nothing (%s)", async (_, reply) => {

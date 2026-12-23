@@ -17,6 +17,10 @@ export const QUIZ_LIST_MAX_AGE_MS = 5 * 60 * 1000;
 // How many quizzes are asked for their details at the same time.
 export const QUIZ_LIST_DETAILS_LIMIT = 5;
 
+// How long the details of one quiz are waited for: the list is shown only once
+// they are read or given up, and a card can do without them.
+export const QUIZ_LIST_DETAILS_TIMEOUT_MS = 5000;
+
 // How long the file of the build is waited for: it only fills the time until
 // the API answers.
 export const QUIZ_LIST_SNAPSHOT_TIMEOUT_MS = 5000;

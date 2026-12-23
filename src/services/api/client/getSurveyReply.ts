@@ -1,5 +1,7 @@
 import { isRefusal } from "@/services/api/utils/error/isRefusal";
 import { toApiFailure } from "@/services/api/utils/error/toApiFailure";
+import { toRequestConfig } from "@/services/api/utils/request/toRequestConfig";
+import type { ApiRequestOptions } from "@/types/api";
 
 import { apiClient } from "./apiClient";
 
@@ -9,13 +11,15 @@ import { apiClient } from "./apiClient";
 export const getSurveyReply = async (
   surveyId: string,
   language: string,
+  options?: ApiRequestOptions,
 ): Promise<unknown> => {
   const url = `/v1/survey/${encodeURIComponent(surveyId)}`;
+  const config = toRequestConfig(options);
   const { data } = await apiClient
-    .get<unknown>(url, { params: { lang: language } })
+    .get<unknown>(url, { ...config, params: { lang: language } })
     .catch((error: unknown) =>
       isRefusal(toApiFailure(error))
-        ? apiClient.get<unknown>(url)
+        ? apiClient.get<unknown>(url, config)
         : Promise.reject(error),
     );
 

@@ -70,11 +70,21 @@ describe("<QuizLandingBand />", () => {
       renderWithI18n(
         <QuizLandingBand
           survey={createSurvey({ averageFinishTime: 10 })}
-          slug="filozoficzny"
+          slug="qt-2025"
         />,
       );
 
       expect(screen.queryByText(/rozwiązań/)).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given a quiz solved on the old site", () => {
+    it("counts those takers", () => {
+      renderWithI18n(
+        <QuizLandingBand survey={createSurvey()} slug="filozoficzny" />,
+      );
+
+      expect(screen.getByText(/30.000\+ rozwiązań/)).toBeInTheDocument();
     });
   });
 
