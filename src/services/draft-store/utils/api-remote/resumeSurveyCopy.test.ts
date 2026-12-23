@@ -254,12 +254,14 @@ describe("resumeSurveyCopy()", () => {
       },
     );
 
-    it.each([
+    it.each<[string, AxiosAdapter]>([
       ["no connection", createApiError(AxiosError.ERR_NETWORK)],
       ["a timeout", createApiError(AxiosError.ETIMEDOUT)],
-      ...[401, 403, 429, 500, 503].map(
-        (status) => [`${status}`, createApiReply(status)] as const,
-      ),
+      ["401", createApiReply(401)],
+      ["403", createApiReply(403)],
+      ["429", createApiReply(429)],
+      ["500", createApiReply(500)],
+      ["503", createApiReply(503)],
     ])("rejects, so the link stays as it is, on %s", async (_, reply) => {
       const link = createLink({ fingerprint: toFingerprint(half) });
 
