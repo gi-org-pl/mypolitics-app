@@ -7,7 +7,6 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import LegacySurveyPage, { meta } from "./surveys.$quizSlug_.$sessionId";
 
-const NOT_FOUND_HEADING = /to jest błąd 404/i;
 const QUESTIONNAIRE = "Kwestionariusz";
 
 const renderPage = (address: string) => {
@@ -58,26 +57,26 @@ describe("<LegacySurveyPage />", () => {
   });
 
   describe("given a slug the app does not know", () => {
-    it("shows the not-found page and stays at the address", () => {
-      const router = renderPage("/surveys/nie-ma-takiego-quizu/abc");
+    it("leads to the questionnaire, which reads the quiz from the API", () => {
+      const router = renderPage("/surveys/quiz-z-api/abc");
 
-      expect(
-        screen.getByRole("heading", { level: 1, name: NOT_FOUND_HEADING }),
-      ).toBeInTheDocument();
-      expect(router.state.location.pathname).toBe(
-        "/surveys/nie-ma-takiego-quizu/abc",
-      );
+      expect(router.state.location.pathname).toBe("/surveys/quiz-z-api");
+      expect(router.state.historyAction).toBe("REPLACE");
+      expect(screen.getByText(QUESTIONNAIRE)).toBeInTheDocument();
     });
+  });
 
-    it("has the title of the not-found page and is not indexed", () => {
+  describe("given any of these addresses", () => {
+    it("is not indexed", () => {
       const tags = meta({
+        params: { quizSlug: "quiz-z-api", sessionId: "abc" },
         matches: [{ meta: getSiteMeta() }, { meta: [] }],
       } as unknown as Parameters<typeof meta>[0]);
 
       expect(tags).toContainEqual({
-        title: "Nie znaleziono strony | myPolitics",
+        name: "robots",
+        content: "noindex, follow",
       });
-      expect(tags).toContainEqual({ name: "robots", content: "noindex" });
     });
   });
 });

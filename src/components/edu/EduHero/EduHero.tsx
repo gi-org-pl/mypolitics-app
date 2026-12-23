@@ -44,7 +44,7 @@ export const EduHero = ({ quizzes, scenarioCount }: EduHeroProps) => {
           className="flex min-w-0 flex-col items-start gap-4 lg:max-w-160"
         >
           <h1 className="font-(family-name:--font-family-poppins) text-4xl leading-11 font-bold md:text-[56px] md:leading-16">
-            <Trans>Quizy Edukacyjne</Trans>
+            <Trans>Quizy edukacyjne</Trans>
           </h1>
           <p className="text-base leading-5.5 md:text-lg md:leading-6.5">
             <Trans>

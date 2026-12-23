@@ -34,7 +34,7 @@ export const TEMPORARY_QUIZ_DESCRIPTIONS: Record<
           "Nurt, który stawia w centrum wolność jednostki: swobody obywatelskie, gospodarkę rynkową i państwo prawa ograniczające władzę. W sprawach światopoglądowych zostawia wybór obywatelom.",
         Libertarianizm:
           "Pogląd, że państwo powinno być jak najmniejsze: chronić życie, wolność i własność, a poza tym nie wtrącać się ani w gospodarkę, ani w prywatne wybory obywateli.",
-        "Konserwatyzmy liberalizm":
+        "Konserwatywny liberalizm":
           "Połączenie wolnorynkowej gospodarki z przywiązaniem do tradycji, rodziny i religii. Państwo ma być oszczędne i nie przeszkadzać w przedsiębiorczości, ale stać na straży wspólnych wartości.",
         Konserwatyzm:
           "Nurt, który ceni ciągłość: tradycję, rodzinę, religię i sprawdzone instytucje. Zmiany społeczne przyjmuje ostrożnie i stopniowo, a państwo widzi jako strażnika wspólnoty.",
@@ -564,7 +564,7 @@ export const TEMPORARY_QUIZ_DESCRIPTIONS: Record<
           "Lewicowy sojusz powstały w 1991 roku, od 1999 roku partia, wywodząca się ze środowiska dawnej PZPR i SdRP. Z jego szeregów pochodził prezydent Aleksander Kwaśniewski.",
         "Konfederacja Polski Niepodległej":
           "Partia niepodległościowa założona w 1979 roku przez Leszka Moczulskiego, jedna z pierwszych zorganizowanych partii opozycyjnych w PRL. Łączyła hasła niepodległości z wizją silnego państwa.",
-        "Samoobrona Rzeczpospolitej Polskiej":
+        "Samoobrona Rzeczypospolitej Polskiej":
           "Partia populistyczna i agrarna, założona w 1992 roku przez Andrzeja Leppera, wyrosła z ruchu protestów rolników. Domagała się wsparcia dla rolnictwa i ochrony krajowych producentów.",
         'Partia "X" Stana Tymińskiego':
           "Partia założona w 1990 roku przez Stana Tymińskiego, biznesmena z Kanady i Peru, który startował w wyborach prezydenckich w 1990 roku. Miała charakter populistyczny.",
@@ -572,7 +572,7 @@ export const TEMPORARY_QUIZ_DESCRIPTIONS: Record<
           "Partia komunistyczna, rządząca Polską od 1948 do 1990 roku, w systemie jednopartyjnym. Rozwiązała się w styczniu 1990 roku, a jej następczynią została Socjaldemokracja Rzeczypospolitej Polskiej.",
         'Akcja Wyborcza "Solidarność"':
           "Koalicja prawicowych ugrupowań wokół związku NSZZ „Solidarność”, utworzona w 1996 roku, kierowana przez Mariana Krzaklewskiego. Po wyborach 1997 roku współrządziła z Unią Wolności.",
-        "Porozumienie Centtum":
+        "Porozumienie Centrum":
           "Partia centroprawicowa założona w 1990 roku przez Jarosława Kaczyńskiego, popierająca Lecha Wałęsę w wyborach prezydenckich. Odwoływała się do wartości chrześcijańskich i dekomunizacji.",
         "Kongres Liberalno-Demokratyczny":
           "Partia liberalna założona w 1988 roku w Gdańsku, z Donaldem Tuskiem i Januszem Lewandowskim wśród liderów. Postulowała gospodarkę wolnorynkową; w 1994 roku połączyła się z Unią Demokratyczną.",

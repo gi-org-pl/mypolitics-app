@@ -1,7 +1,8 @@
 name: deploy-dev
 
 # Publishes the app to the dev site, https://dev.mypolitics.pl, with GitHub
-# Pages: on every push to the default branch, and by hand from the Actions tab.
+# Pages: on every push to the default branch, by hand from the Actions tab,
+# and, checked once an hour, when the quizzes of the public lists change.
 # What has to be set up outside this file is in the README, under "Dev site".
 on:
   push:
@@ -12,19 +13,87 @@ on:
         description: "Branch, tag or commit to publish. Empty: the branch the run is started on"
         type: string
         default: ""
+  schedule:
+    # Minute 23 of every hour. Not on the hour: GitHub delays runs queued then.
+    - cron: "23 * * * *"
 
 permissions:
   contents: read
 
 # One deployment at a time. A run that is publishing is left to finish, and of
-# the runs waiting behind it only the newest is kept.
+# the runs waiting behind it only the newest is kept. A scheduled run publishes
+# nothing itself, so it has a group of its own: in this one it would replace a
+# push that waits.
 concurrency:
-  group: deploy-dev
+  group: deploy-dev${{ github.event_name == 'schedule' && '-check' || '' }}
   cancel-in-progress: false
 
+env:
+  SITE_URL: ${{ vars.DEV_SITE_URL || 'https://dev.mypolitics.pl' }}
+  # Published with the site: the version of the quiz lists it was built from.
+  VERSION_FILE: quiz-list-version.txt
+
 jobs:
+  # The version of the quiz lists: a hash of what the API answers for the tags
+  # that put a quiz on a list of the app (QUIZ_SPECIAL_TAGS), without what
+  # changes with every solved quiz. A scheduled run compares it with the
+  # version the site was published with, and starts a deployment when they
+  # differ. When the API or the site cannot be read, it fails and starts
+  # nothing; any other run goes on without a version.
+  quizzes:
+    name: Read the quiz lists
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # to start the deployment
+    outputs:
+      version: ${{ steps.lists.outputs.version }}
+    steps:
+      - name: Read the version of the lists
+        id: lists
+        continue-on-error: ${{ github.event_name != 'schedule' }}
+        shell: bash # stops at a failure anywhere in a pipe
+        env:
+          API_URL: ${{ vars.DEV_API_URL || 'https://api.mypolitics.pl/api' }}
+          TAGS: featured,hero,listing,edu-programme,edu-partner
+        run: |
+          version="$(
+            curl -fsS --retry 3 --max-time 30 "$API_URL/v1/survey?tags=$TAGS&lang=pl" |
+              jq -ceS '
+                if type == "array" then . else error("not a list") end
+                | map({
+                    id, title, description, imageUrl,
+                    slugs: (.slugs // [] | sort),
+                    tags: (.tags // [] | sort)
+                  })
+                | sort_by(.id)' |
+              sha256sum | cut -d ' ' -f 1
+          )"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Start a deployment if the lists changed
+        if: github.event_name == 'schedule'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.lists.outputs.version }}
+        run: |
+          status="$(curl -sS --retry 3 --max-time 30 -o published.txt -w '%{http_code}' "$SITE_URL/$VERSION_FILE")"
+          case "$status" in
+            200) published="$(cat published.txt)" ;;
+            404) published="" ;; # a site published without a version
+            *) echo "$SITE_URL/$VERSION_FILE answered $status" >&2; exit 1 ;;
+          esac
+          if [ "$published" = "$VERSION" ]; then
+            echo "The quiz lists have not changed."
+          else
+            gh workflow run deploy-dev.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+          fi
+
   build:
     name: Build the dev site
+    needs: quizzes
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -63,7 +132,7 @@ jobs:
           VITE_RESULTS_EMAIL_URL: ${{ vars.DEV_RESULTS_EMAIL_URL }}
           VITE_ANSWER_COUNTS_URL: ${{ vars.DEV_ANSWER_COUNTS_URL }}
           VITE_NOINDEX: "true"
-          VITE_SITE_URL: ${{ vars.DEV_SITE_URL || 'https://dev.mypolitics.pl' }}
+          VITE_SITE_URL: ${{ env.SITE_URL }}
           # The public site key of the registration's captcha (Cloudflare
           # Turnstile); empty = no captcha widget.
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
@@ -110,6 +179,15 @@ jobs:
             exit 1
           fi
           cp __spa-fallback.html 404.html
+
+      # Without a version there is no file, and the next scheduled run starts a
+      # deployment. The version is read before the build: a quiz published
+      # meanwhile is a change to the next run, never missed.
+      - name: Add the version of the quiz lists
+        if: needs.quizzes.outputs.version != ''
+        env:
+          VERSION: ${{ needs.quizzes.outputs.version }}
+        run: echo "$VERSION" > "build/client/$VERSION_FILE"
 
       - name: Upload the site
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
