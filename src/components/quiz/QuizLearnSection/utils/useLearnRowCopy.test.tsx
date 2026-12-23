@@ -29,6 +29,14 @@ describe("useLearnRowCopy()", () => {
     });
   });
 
+  describe("given the map row", () => {
+    it("names no axis, as every compass has its own", () => {
+      expect(getCopy("map").text).toBe(
+        "Dwie osie i Twoje miejsce między nimi.",
+      );
+    });
+  });
+
   describe("given the identity row", () => {
     it("counts the quiz's identities", () => {
       expect(getCopy("identity", 15).text).toBe(
