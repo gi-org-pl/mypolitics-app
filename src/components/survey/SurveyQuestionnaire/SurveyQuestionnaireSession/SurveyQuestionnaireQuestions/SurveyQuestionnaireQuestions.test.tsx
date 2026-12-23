@@ -2,10 +2,12 @@ import { act, fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { Survey } from "@/types/survey";
+import { stepBack } from "@/utils/survey/phases/stepBack";
 import { skipQuestion } from "@/utils/survey/questions/skipQuestion";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
+import { createSurveyQuestion } from "@/utils/vitest/survey/createSurveyQuestion";
 import { renderPhaseContent } from "@/utils/vitest/survey/renderPhaseContent";
 
 import { SurveyQuestionnaireQuestions } from "./SurveyQuestionnaireQuestions";
@@ -19,6 +21,33 @@ const SECOND_STATEMENT = "Z czego Polska powinna czerpać energię?";
 // The stores live as long as the module does, so every test takes a quiz of
 // its own.
 const createQuiz = (): Survey => createSurvey({ id: crypto.randomUUID() });
+
+// A quiz that checks knowledge: the first answer of each question is the right
+// one. The third question has no explanation.
+const KNOWLEDGE_EXPLANATION = "Stolicą Kalifornii jest Sacramento.";
+const createKnowledgeQuiz = (): Survey =>
+  createSurvey({
+    id: crypto.randomUUID(),
+    questions: [KNOWLEDGE_EXPLANATION, "Stolicą Teksasu jest Austin.", ""].map(
+      (explanation, place) => {
+        const question = createSurveyQuestion(`k${place + 1}`, [
+          "Sacramento",
+          "Austin",
+          "Denver",
+        ]);
+
+        return {
+          ...question,
+          explanation,
+          answerType: "one-of-many",
+          possibleAnswers: question.possibleAnswers.map((answer, index) => ({
+            ...answer,
+            orientationIds: index === 0 ? ["right"] : [],
+          })),
+        };
+      },
+    ),
+  });
 
 const renderPhase = (done = 0, survey = createQuiz()) =>
   renderPhaseContent(
@@ -263,6 +292,106 @@ describe("<SurveyQuestionnaireQuestions />", () => {
 
       expect(getSession().entries).toEqual([{ questionId: "q1" }]);
       expect(lock).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("given a quiz that checks knowledge", () => {
+    const giveAnswer = (name = "Austin") => {
+      fireEvent.click(getAnswer(name));
+      finishAcknowledgement();
+    };
+    const queryExplanation = () =>
+      screen.queryByRole("button", { expanded: true }) ??
+      screen.queryByRole("button", { expanded: false });
+    const getContinueButton = () =>
+      screen.getByRole("button", { name: "Dalej" });
+
+    it("shows no explanation before the answer", () => {
+      renderPhase(0, createKnowledgeQuiz());
+
+      expect(screen.getByText("Stwierdzenie k1.")).toBeVisible();
+      expect(queryExplanation()).not.toBeInTheDocument();
+      expect(screen.queryByText(KNOWLEDGE_EXPLANATION)).not.toBeInTheDocument();
+    });
+
+    it("stays on the answered question with its explanation unfolded, and records nothing yet", () => {
+      const { getSession } = renderPhase(0, createKnowledgeQuiz());
+
+      giveAnswer();
+
+      expect(screen.getByText("Stwierdzenie k1.")).toBeVisible();
+      expect(screen.getByRole("button", { expanded: true })).toBeVisible();
+      expect(screen.getByRole("status")).toHaveTextContent(
+        KNOWLEDGE_EXPLANATION,
+      );
+      expect(screen.getByRole("button", { pressed: true })).toHaveTextContent(
+        "Austin",
+      );
+      expect(getSession().entries).toEqual([]);
+    });
+
+    it("records the answer and goes on by the continue button, with nothing of the next question given away", () => {
+      const { getSession } = renderPhase(0, createKnowledgeQuiz());
+
+      giveAnswer();
+      fireEvent.click(getContinueButton());
+
+      expect(getSession().entries).toEqual([
+        { questionId: "k1", answerId: "k1-a2" },
+      ]);
+      expect(screen.getByText("Stwierdzenie k2.")).toBeVisible();
+      expect(queryExplanation()).not.toBeInTheDocument();
+      expect(getSkipButton()).toBeVisible();
+    });
+
+    it("takes the open explanation along when the question slides out", () => {
+      allowMotion();
+      renderPhase(0, createKnowledgeQuiz());
+
+      giveAnswer();
+      fireEvent.click(getContinueButton());
+
+      const leaving = getBubble("Stwierdzenie k1.");
+
+      expect(leaving).toHaveAttribute("data-leaving", "forwards");
+      expect(leaving.querySelector("[aria-expanded='true']")).not.toBeNull();
+    });
+
+    it("skips a question at once, without its explanation", () => {
+      const { getSession } = renderPhase(0, createKnowledgeQuiz());
+
+      fireEvent.click(getSkipButton());
+
+      expect(getSession().entries).toEqual([{ questionId: "k1" }]);
+      expect(queryExplanation()).not.toBeInTheDocument();
+    });
+
+    it("goes on at once from a question with no explanation", () => {
+      const { getSession } = renderPhase(2, createKnowledgeQuiz());
+
+      giveAnswer();
+
+      expect(getSession().entries).toHaveLength(3);
+    });
+
+    it("opens a question again with no trace of the answer that waited", () => {
+      const survey = createKnowledgeQuiz();
+      const { getSession } = renderPhase(1, survey);
+      const store = getSurveySessionStore(survey);
+
+      giveAnswer();
+      act(() => store.setState(stepBack(survey, store.getState()), true));
+
+      expect(screen.getByText("Stwierdzenie k1.")).toBeVisible();
+
+      fireEvent.click(getSkipButton());
+
+      expect(getSession().entries).toEqual([{ questionId: "k1" }]);
+      expect(screen.getByText("Stwierdzenie k2.")).toBeVisible();
+      expect(queryExplanation()).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole("button", { pressed: true }),
+      ).not.toBeInTheDocument();
     });
   });
 
