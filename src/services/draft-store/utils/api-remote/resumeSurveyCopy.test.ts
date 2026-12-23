@@ -122,15 +122,38 @@ const createLink = (
   ...overrides,
 });
 
+// The payload with these custom answers in every question. A number is the
+// weight of an answer.
+const withAnswers = (
+  payload: SurveyPayload,
+  answers: [text: string, weight: number][],
+): SurveyPayload => ({
+  ...payload,
+  questions: payload.questions.map((question) => ({
+    ...question,
+    request: {
+      ...question.request,
+      possibleAnswers: answers.map(([text, weight]) => ({
+        text: { pl: text },
+        type: "CUSTOM",
+        weight,
+        orientationIds: [ORIENTATION_A],
+      })),
+    },
+  })),
+});
+
 const resume = (
   link: PublicationLink,
   held: SurveyPayload,
   {
+    attempt = ATTEMPT,
     status = "DRAFT",
     owned = ["s1"],
     isReadable = true,
     replaced = {},
   }: {
+    attempt?: SurveyPayload;
     status?: string;
     owned?: string[];
     isReadable?: boolean;
@@ -157,7 +180,7 @@ const resume = (
 
   return resumeSurveyCopy(
     createAccountHttp(routeRequests(routes)),
-    { ...link, attempt: ATTEMPT },
+    { ...link, attempt },
     {
       read: async (surveyId, language) =>
         isReadable
@@ -291,6 +314,68 @@ describe("resumeSurveyCopy()", () => {
         ok: true,
         value: link,
       });
+    });
+
+    it("goes on when the API lists the answers in another order, and tells that order", async () => {
+      const held = withAnswers(start, [
+        ["Tak", 1],
+        ["Nie", 2],
+        ["Tak", 3],
+      ]);
+      const attempt = withAnswers(ATTEMPT, [
+        ["Tak", 3],
+        ["Tak", 1],
+        ["Nie", 2],
+      ]);
+
+      await expect(resume(link, held, { attempt })).resolves.toEqual({
+        ok: true,
+        value: { ...link, sent: held, fingerprint: toFingerprint(held) },
+      });
+    });
+
+    it.each<[string, [text: string, weight: number][]]>([
+      [
+        "has another text",
+        [
+          ["Tak", 1],
+          ["Tak", 1],
+          ["Może", 1],
+        ],
+      ],
+      [
+        "has another weight",
+        [
+          ["Tak", 1],
+          ["Tak", 2],
+          ["Nie", 1],
+        ],
+      ],
+      [
+        "is there another number of times",
+        [
+          ["Tak", 1],
+          ["Nie", 1],
+          ["Nie", 1],
+        ],
+      ],
+      [
+        "is missing",
+        [
+          ["Tak", 1],
+          ["Nie", 1],
+        ],
+      ],
+    ])("is given up when an answer %s", async (_, answers) => {
+      const attempt = withAnswers(ATTEMPT, [
+        ["Tak", 1],
+        ["Tak", 1],
+        ["Nie", 1],
+      ]);
+
+      await expect(
+        resume(link, withAnswers(start, answers), { attempt }),
+      ).resolves.toEqual({ ok: true, value: link });
     });
   });
 });
