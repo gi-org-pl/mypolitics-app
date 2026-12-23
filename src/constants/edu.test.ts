@@ -1,4 +1,7 @@
+import { i18n } from "@lingui/core";
 import { describe, expect, it } from "vitest";
+
+import { readQuizText } from "@/utils/quiz-catalogue/readQuizText";
 
 import {
   EDU_DOWNLOADS,
@@ -41,14 +44,14 @@ describe("the educational section's content", () => {
     it("closes every Polish quotation mark with the Polish one", () => {
       const names = Object.values(EDU_QUIZZES)
         .flat()
-        .map((quiz) => quiz.name.message ?? "");
+        .map((quiz) => readQuizText(quiz.name, i18n));
 
       expect(names.filter((name) => /„[^”]*(“|$)/.test(name))).toEqual([]);
     });
 
     it("ends every description with a full stop", () => {
-      const descriptions = EDU_QUIZZES.programme.map(
-        (quiz) => quiz.description?.message ?? "",
+      const descriptions = EDU_QUIZZES.programme.map((quiz) =>
+        quiz.description ? readQuizText(quiz.description, i18n) : "",
       );
 
       expect(descriptions.filter((text) => !text.endsWith("."))).toEqual([]);
