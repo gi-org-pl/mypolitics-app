@@ -205,7 +205,8 @@ export interface MockedQuiz {
 
 // A request of the API the mock may answer: a read of a project, a survey,
 // the result sections of a survey or a result - by the identifier in its
-// path, or by a slug for a survey - or the creation of a result.
+// path, or by a slug for a survey, which the API is asked for first - or the
+// creation of a result.
 export type MockRoute =
   | { kind: "project" | "survey" | "sections" | "result"; id: string }
   | { kind: "create-result" };

@@ -13,10 +13,11 @@ export const apiClient = axios.create({
 });
 
 // With VITE_QUIZ_MOCKS=true the quizzes of the old site that are not in the
-// API yet are answered in the browser (`createMockAdapter`), and every other
-// request goes to the API as before. The mock and its quizzes are loaded on
-// the first request. Vite writes the value of the variable into the build, so
-// a build without it drops this branch, and with it every line of the mock.
+// API yet are answered in the browser (`createMockAdapter`), once the API says
+// it has none at their slug, and every other request goes to the API as
+// before. The mock and its quizzes are loaded on the first request. Vite
+// writes the value of the variable into the build, so a build without it drops
+// this branch, and with it every line of the mock.
 if (import.meta.env.VITE_QUIZ_MOCKS === "true") {
   const realAdapter = axios.getAdapter(apiClient.defaults.adapter);
 

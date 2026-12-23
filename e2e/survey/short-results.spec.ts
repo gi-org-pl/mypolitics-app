@@ -3,7 +3,11 @@ import { type Download, expect, type Page, test } from "@playwright/test";
 import { mockAuthApi } from "../account/mockAuthApi";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
-import { ANSWER_COUNTS_ADDRESS, RESULT_LINK_ADDRESS } from "./mockSurveyApi";
+import {
+  ANSWER_COUNTS_ADDRESS,
+  mockMissingQuiz,
+  RESULT_LINK_ADDRESS,
+} from "./mockSurveyApi";
 import { expectShortResults } from "./openFullResult";
 
 startWithDecidedConsent();
@@ -37,6 +41,7 @@ const getStartLink = (page: Page) =>
 // A finished quiz with the loader over: the short card is on screen.
 const finishQuiz = async (page: Page) => {
   await page.route(API_ADDRESS, (route) => route.abort());
+  await mockMissingQuiz(page, QUIZ_SLUG);
   await page.route(`${ANSWER_COUNTS_ADDRESS}**`, (route) => route.abort());
   await page.route(RESULT_LINK_ADDRESS, (route) => route.abort());
   await mockAuthApi(page);
