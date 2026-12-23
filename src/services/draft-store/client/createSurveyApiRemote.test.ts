@@ -5,14 +5,23 @@ import { readSurvey } from "@/services/api/utils/survey/readSurvey";
 import { toSurveyPayload } from "@/services/draft-store/utils/api-publish/toSurveyPayload";
 import { remapIds } from "@/services/draft-store/utils/api-remote/remapIds";
 import { SurveyLoadStatus } from "@/types/survey";
-import type { PublicationLink, SurveyPayload } from "@/types/survey-publish";
-import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
+import type {
+  PublicationLink,
+  PublicationLinks,
+  SurveyPayload,
+} from "@/types/survey-publish";
+import {
+  createTestDraft,
+  DRAFT_ID,
+} from "@/utils/quiz-draft/quizDraft.fixtures";
 import { identityQuiz } from "@/utils/running-state/identityQuiz.fixtures";
 import { createApiError } from "@/utils/vitest/api/createApiError";
 import { createApiReply } from "@/utils/vitest/api/createApiReply";
 import { routeRequests } from "@/utils/vitest/api/routeRequests";
 import { createAccountHttp } from "@/utils/vitest/auth/createAccountHttp";
 
+import { createMemoryDraftStore } from "./createMemoryDraftStore";
+import { createPublishingDraftStore } from "./createPublishingDraftStore";
 import { createSurveyApiRemote } from "./createSurveyApiRemote";
 
 vi.mock("@/services/draft-store/utils/api-publish/toSurveyPayload", () => ({
@@ -174,6 +183,48 @@ const oldCopyRoutes = (title: string): Record<string, AxiosAdapter> => ({
   "GET /v1/survey/api-old": createApiReply(200, { status: "DRAFT", title }),
   "GET /v1/survey/api-old/result-sections": createApiReply(200, []),
 });
+
+// The copy of `sentLink` read back from the API, with this title.
+const readOldCopy = (title: string) =>
+  readSurvey(
+    {
+      title,
+      type: "COMMUNITY",
+      averageFinishTime: 3,
+      supportedLanguages: ["pl"],
+      defaultLanguage: "pl",
+      categories: [{ id: "old-c1", name: "Kategoria", weight: 1 }],
+      orientations: [{ id: "old-o1", type: "IDEOLOGY", generalName: "Jeden" }],
+      axis: [
+        {
+          id: "old-a1",
+          name: "Oś",
+          positiveOrientations: ["old-o1"],
+          negativeOrientations: [],
+        },
+      ],
+      questions: [
+        {
+          id: "old-q1",
+          categoryId: "old-c1",
+          text: "Pytanie",
+          status: "LIVE",
+          possibleAnswers: [
+            {
+              id: "old-answer",
+              text: "Tak",
+              weight: 1,
+              orientationIds: ["old-o1"],
+            },
+          ],
+        },
+      ],
+    },
+    [{ id: "old-m1", type: "header", position: 0, axisIds: ["old-a1"] }],
+    "api-old",
+    "pl",
+    { isDraft: true },
+  );
 
 describe("createSurveyApiRemote()", () => {
   beforeEach(() => {
@@ -1451,14 +1502,14 @@ describe("createSurveyApiRemote()", () => {
       const left = setup({
         "POST /v1/survey/api-1/axis": () => new Promise(() => undefined),
       });
-      const onStart = vi.fn<(link: PublicationLink) => void>();
+      const onProgress = vi.fn<(link: PublicationLink) => void>();
 
-      void left.remote.publish(createTestDraft(), undefined, onStart);
+      void left.remote.publish(createTestDraft(), undefined, onProgress);
       await vi.waitFor(() =>
         expect(left.routesCalled()).toContain("POST /v1/survey/api-1/axis"),
       );
 
-      const [link] = onStart.mock.calls[0];
+      const [link] = onProgress.mock.calls[0];
 
       expect(link).toMatchObject({
         surveyId: "api-1",
@@ -1545,49 +1596,7 @@ describe("createSurveyApiRemote()", () => {
       ...sentLink().questionIds,
       ...sentLink().sectionIds,
     });
-    const read = vi.fn(async () =>
-      readSurvey(
-        {
-          title: "Tytuł",
-          type: "COMMUNITY",
-          averageFinishTime: 3,
-          supportedLanguages: ["pl"],
-          defaultLanguage: "pl",
-          categories: [{ id: "old-c1", name: "Kategoria", weight: 1 }],
-          orientations: [
-            { id: "old-o1", type: "IDEOLOGY", generalName: "Jeden" },
-          ],
-          axis: [
-            {
-              id: "old-a1",
-              name: "Oś",
-              positiveOrientations: ["old-o1"],
-              negativeOrientations: [],
-            },
-          ],
-          questions: [
-            {
-              id: "old-q1",
-              categoryId: "old-c1",
-              text: "Pytanie",
-              status: "LIVE",
-              possibleAnswers: [
-                {
-                  id: "old-answer",
-                  text: "Tak",
-                  weight: 1,
-                  orientationIds: ["old-o1"],
-                },
-              ],
-            },
-          ],
-        },
-        [{ id: "old-m1", type: "header", position: 0, axisIds: ["old-a1"] }],
-        "api-old",
-        "pl",
-        { isDraft: true },
-      ),
-    );
+    const read = vi.fn(async () => readOldCopy("Tytuł"));
 
     const breakOff = async () => {
       vi.mocked(toSurveyPayload).mockReturnValue({ ok: true, payload: next });
@@ -1683,6 +1692,188 @@ describe("createSurveyApiRemote()", () => {
         true,
       );
     });
+  });
+
+  describe("given a page left in the middle of an update", () => {
+    const withTitle = (title: string): SurveyPayload => ({
+      ...PAYLOAD,
+      fields: { ...PAYLOAD.fields, title: { pl: title } },
+    });
+
+    // An account that holds the copy of `sentLink`, and a browser with the
+    // draft of it under a new title. Each `open` is a page; the one that is
+    // left gets no answer to a request `isLeftAt` picks.
+    const setupAccount = async () => {
+      const account = { title: "Tytuł", status: "DRAFT" };
+      const local = createMemoryDraftStore();
+      const stored = new Map<string, PublicationLink>();
+      const links: PublicationLinks = {
+        get: async (id) => stored.get(id),
+        put: async (link) => {
+          stored.set(link.draftId, link);
+        },
+        remove: async (id) => {
+          stored.delete(id);
+        },
+        list: async () => [...stored.values()],
+      };
+      const open = (isLeftAt: (route: string) => boolean = () => false) => {
+        const answer =
+          (route: string, reply: (body: unknown) => unknown): AxiosAdapter =>
+          (config) => {
+            const data = reply(
+              config.data ? JSON.parse(config.data as string) : undefined,
+            );
+
+            return isLeftAt(route)
+              ? new Promise(() => undefined)
+              : createApiReply(200, data)(config);
+          };
+        const { remote, routesCalled } = setup(
+          {
+            "GET /v1/account/me/surveys": answer("list", () => [
+              owned("api-old", account.status),
+            ]),
+            "GET /v1/survey/api-old": answer("read", () => ({ ...account })),
+            "GET /v1/survey/api-old/result-sections": createApiReply(200, []),
+            "PATCH /v1/survey/api-old": answer("update", () => {
+              account.title = "Nowy tytuł";
+
+              return {};
+            }),
+            "PUT /v1/survey/api-old/status": answer("status", (body) => {
+              Object.assign(account, body);
+
+              return { status: account.status, reviewNote: null };
+            }),
+          },
+          async () => readOldCopy(account.title),
+        );
+
+        return {
+          store: createPublishingDraftStore(local, remote, links),
+          remote,
+          writes: () =>
+            routesCalled().filter((route) => !route.startsWith("GET ")),
+        };
+      };
+
+      vi.mocked(toSurveyPayload).mockImplementation(({ id }) => ({
+        ok: true,
+        payload:
+          id === DRAFT_ID
+            ? withTitle("Nowy tytuł")
+            : remapIds(withTitle(account.title), {
+                ...sentLink().ids,
+                ...sentLink().questionIds,
+                ...sentLink().sectionIds,
+              }),
+      }));
+      await local.create(createTestDraft());
+      await local.save(createTestDraft(), 0);
+
+      const copy = await open().remote.inspect("api-old");
+
+      await links.put(
+        sentLink({
+          draftId: DRAFT_ID,
+          accountId: "account-1",
+          syncedRevision: 0,
+          fingerprint: copy?.fingerprint,
+        }),
+      );
+
+      const forget = async () => {
+        const link = stored.get(DRAFT_ID);
+
+        if (link) await links.put({ ...link, fingerprint: undefined });
+      };
+
+      return { account, open, forget };
+    };
+
+    // The page is left once the copy is updated, before it is read back.
+    const setupLeft = async () => {
+      const { account, open } = await setupAccount();
+      let isUpdated = false;
+      const left = open((route) => {
+        isUpdated ||= route === "update";
+
+        return route === "read" && isUpdated;
+      });
+
+      void left.store.syncToAccount?.(DRAFT_ID);
+      await vi.waitFor(() => expect(isUpdated).toBe(true));
+      await new Promise((resolve) => setTimeout(resolve));
+
+      return { account, ...open() };
+    };
+
+    it("knows the copy as its own", async () => {
+      const { store, writes } = await setupLeft();
+
+      await expect(store.syncToAccount?.(DRAFT_ID)).resolves.toBe("saved");
+      await expect(store.readAccountSync?.(DRAFT_ID)).resolves.toBe("saved");
+      expect(writes()).toEqual([]);
+    });
+
+    it("updates the copy when the update did not reach the account", async () => {
+      const { account, store, writes } = await setupLeft();
+      account.title = "Tytuł";
+
+      await expect(store.syncToAccount?.(DRAFT_ID)).resolves.toBe("saved");
+      expect(writes()).toEqual(["PATCH /v1/survey/api-old"]);
+    });
+
+    it("sends the copy again when the page was left while asking for the review", async () => {
+      const { account, open } = await setupAccount();
+      const left = open((route) => route === "status");
+
+      void left.store.requestReview(DRAFT_ID, 1);
+      await vi.waitFor(() => expect(account.status).toBe("READY_FOR_REVIEW"));
+
+      const { store, writes } = open();
+
+      await store.load(DRAFT_ID);
+      await expect(store.requestReview(DRAFT_ID, 1)).resolves.toMatchObject({
+        ok: true,
+      });
+      expect(writes()).toEqual([
+        "PUT /v1/survey/api-old/status",
+        "PUT /v1/survey/api-old/status",
+      ]);
+    });
+
+    it("writes over a copy it has no fingerprint of", async () => {
+      const { account, open, forget } = await setupAccount();
+      await forget();
+      const left = open((route) => route === "update");
+
+      void left.store.syncToAccount?.(DRAFT_ID);
+      await vi.waitFor(() => expect(left.writes()).toHaveLength(1));
+      account.title = "Tytuł";
+
+      await expect(open().store.syncToAccount?.(DRAFT_ID)).resolves.toBe(
+        "saved",
+      );
+      expect(account.title).toBe("Nowy tytuł");
+    });
+
+    it.each(["DRAFT", "READY_FOR_REVIEW"])(
+      "asks about a change another device made since, and writes nothing, on %s",
+      async (status) => {
+        const { account, store, writes } = await setupLeft();
+        Object.assign(account, { title: "Z innego urządzenia", status });
+
+        await store.load(DRAFT_ID);
+        await expect(store.syncToAccount?.(DRAFT_ID)).resolves.toBe("conflict");
+        await expect(store.requestReview(DRAFT_ID, 1)).resolves.toEqual({
+          ok: false,
+          error: "account-conflict",
+        });
+        expect(writes()).toEqual([]);
+      },
+    );
   });
 
   describe("inspect()", () => {

@@ -87,7 +87,7 @@ export const createSurveyApiRemote = (
     draft: QuizDraft,
     known: PublicationLink | undefined,
     isSave: boolean,
-    onStart?: (link: PublicationLink) => void,
+    onProgress?: (link: PublicationLink) => void,
   ): Promise<RemoteResult<PublicationLink>> => {
     // A save made while the session cannot be read is tried again later.
     const account = await getCurrentAccount(http).catch(() =>
@@ -145,6 +145,11 @@ export const createSurveyApiRemote = (
     // The copy being written: none until a new survey exists.
     let progress = canUpdate ? link : undefined;
 
+    // Without a fingerprint nothing tells an own copy from a changed one, and
+    // the next write goes ahead.
+    if (progress?.fingerprint !== undefined)
+      onProgress?.({ ...progress, accountId, attempt: payload });
+
     try {
       const written =
         link?.sent && canUpdate
@@ -160,7 +165,7 @@ export const createSurveyApiRemote = (
               previous: link,
               onProgress: (started) => {
                 progress = { ...started, accountId };
-                onStart?.({ ...progress, attempt: payload });
+                onProgress?.({ ...progress, attempt: payload });
               },
               sender: { accountId: account.id, isAdmin },
             });
@@ -195,14 +200,17 @@ export const createSurveyApiRemote = (
   };
 
   return {
-    save: (draft, link, onStart) => write(draft, link, true, onStart),
+    save: (draft, link, onProgress) => write(draft, link, true, onProgress),
 
-    publish: async (draft, link, onStart) => {
-      const written = await write(draft, link, false, onStart);
+    publish: async (draft, link, onProgress) => {
+      const written = await write(draft, link, false, onProgress);
 
       if (!written.ok) return written;
 
       const copy = written.value;
+
+      onProgress?.(copy);
+
       const change = await changeQuizStatus(
         http,
         copy.surveyId,
