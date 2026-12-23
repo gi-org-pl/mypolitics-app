@@ -86,6 +86,38 @@ describe("<QuizListActiveFilters />", () => {
 
       expect(handleChange).toHaveBeenCalledWith({ resultKinds: ["identity"] });
     });
+
+    it.each([
+      ["Wynik: Partie", "Temat: Historia"],
+      ["Czas: do 10 min", "Temat: Historia"],
+    ])("moves the focus from %s to the chip beside it, %s", (pressed, next) => {
+      renderFilters(CHOSEN);
+
+      const chip = screen.getByRole("button", {
+        name: `Usuń filtr ${pressed}`,
+      });
+      chip.focus();
+      fireEvent.click(chip);
+
+      expect(
+        screen.getByRole("button", { name: `Usuń filtr ${next}` }),
+      ).toHaveFocus();
+    });
+  });
+
+  describe("when the only chip is pressed", () => {
+    it("clears the options, as there is no other to focus", () => {
+      const { handleClear } = renderFilters({
+        ...DEFAULT_QUIZ_FILTERS,
+        tags: ["history"],
+      });
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Usuń filtr Temat: Historia" }),
+      );
+
+      expect(handleClear).toHaveBeenCalledTimes(1);
+    });
   });
 
   describe('when "Wyczyść filtry" is pressed', () => {

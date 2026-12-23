@@ -126,7 +126,7 @@
         "description": {
           "pl": "Silna samodzielność, szerokie kompetencje własne."
         },
-        "color": "#B24C4C",
+        "color": "22",
         "logoUrl": null,
         "avatar": "1;4;1:105",
         "explanation": {
@@ -148,7 +148,7 @@
         "description": {
           "pl": "Silna koordynacja rządowa, jednolite standardy ogólnokrajowe."
         },
-        "color": "#B24C4C",
+        "color": "14",
         "logoUrl": null,
         "avatar": "1;4;1:261",
         "explanation": {
@@ -170,7 +170,7 @@
         "description": {
           "pl": "Silne regiony i metropolie."
         },
-        "color": "#B24C4C",
+        "color": "38",
         "logoUrl": null,
         "avatar": "1;4;1:238",
         "explanation": {
@@ -192,7 +192,7 @@
         "description": {
           "pl": "Równoważenie potencjału mniejszych gmin."
         },
-        "color": "#B24C4C",
+        "color": "29",
         "logoUrl": null,
         "avatar": "1;4;1:68",
         "explanation": {
@@ -214,7 +214,7 @@
         "description": {
           "pl": "Równowaga organów, kluczowa rola organu stanowiącego."
         },
-        "color": "#B24C4C",
+        "color": "34",
         "logoUrl": null,
         "avatar": "1;4;1:238",
         "explanation": {
@@ -236,7 +236,7 @@
         "description": {
           "pl": "Sprawne, jednoosobowe przywództwo wykonawcze."
         },
-        "color": "#B24C4C",
+        "color": "39",
         "logoUrl": null,
         "avatar": "1;4;1:238",
         "explanation": {
@@ -258,7 +258,7 @@
         "description": {
           "pl": "Bezpośredni wpływ mieszkańców na decyzje."
         },
-        "color": "#B24C4C",
+        "color": "26",
         "logoUrl": null,
         "avatar": "1;4;1:238",
         "explanation": {
@@ -280,7 +280,7 @@
         "description": {
           "pl": "Zarządzanie eksperckie i sprawne decyzje wybranych organów."
         },
-        "color": "#B24C4C",
+        "color": "41",
         "logoUrl": null,
         "avatar": "1;4;1:238",
         "explanation": {
@@ -302,7 +302,7 @@
         "description": {
           "pl": "Referenda, inicjatywy, wiążące konsultacje."
         },
-        "color": "#B24C4C",
+        "color": "24",
         "logoUrl": null,
         "avatar": "1;4;1:116",
         "explanation": {
@@ -324,7 +324,7 @@
         "description": {
           "pl": "Mandat wolny radnych i rozliczanie przy urnie."
         },
-        "color": "#B24C4C",
+        "color": "42",
         "logoUrl": null,
         "avatar": "1;4;1:116",
         "explanation": {
@@ -346,7 +346,7 @@
         "description": {
           "pl": "Silny głos młodzieży, seniorów i mniejszych grup."
         },
-        "color": "#B24C4C",
+        "color": "25",
         "logoUrl": null,
         "avatar": "1;4;1:238",
         "explanation": {
@@ -368,7 +368,7 @@
         "description": {
           "pl": "Klasyczny mandat ogólny bez ciał grupowych."
         },
-        "color": "#B24C4C",
+        "color": "40",
         "logoUrl": null,
         "avatar": "1;4;1:256",
         "explanation": {
@@ -390,7 +390,7 @@
         "description": {
           "pl": "Maksymalna otwartość danych, umów i majątku."
         },
-        "color": "#B24C4C",
+        "color": "44",
         "logoUrl": null,
         "avatar": "1;4;1:238",
         "explanation": {
@@ -412,7 +412,7 @@
         "description": {
           "pl": "Ochrona sfery prywatnej urzędników i płynności pracy."
         },
-        "color": "#B24C4C",
+        "color": "36",
         "logoUrl": null,
         "avatar": "1;4;1:223",
         "explanation": {
@@ -434,7 +434,7 @@
         "description": {
           "pl": "Nadzór ograniczony do kontroli legalności, sprawowany przez niezależne sądy administracyjne."
         },
-        "color": "#B24C4C",
+        "color": "35",
         "logoUrl": null,
         "avatar": "1;4;1:128",
         "explanation": {
@@ -456,7 +456,7 @@
         "description": {
           "pl": "Aktywna kontrola celowości i rzetelności przez rząd."
         },
-        "color": "#B24C4C",
+        "color": "27",
         "logoUrl": null,
         "avatar": "1;4;1:176",
         "explanation": {
@@ -478,7 +478,7 @@
         "description": {
           "pl": "Silny sektor komunalny, mieszkania i usługi realizowane przez JST."
         },
-        "color": "#B24C4C",
+        "color": "23",
         "logoUrl": null,
         "avatar": "1;4;1:90",
         "explanation": {
@@ -500,7 +500,7 @@
         "description": {
           "pl": "Zlecanie usług firmom prywatnym i NGO, ograniczanie spółek JST."
         },
-        "color": "#B24C4C",
+        "color": "28",
         "logoUrl": null,
         "avatar": "1;4;1:96",
         "explanation": {
@@ -522,7 +522,7 @@
         "description": {
           "pl": "„Władza zaczyna się na Twojej ulicy!\""
         },
-        "color": "#B24C4C",
+        "color": "26",
         "logoUrl": null,
         "avatar": "1;4;1:182",
         "explanation": {
@@ -544,7 +544,7 @@
         "description": {
           "pl": "„Sprawna gmina działa jak dobrze zarządzany projekt.\""
         },
-        "color": "#B24C4C",
+        "color": "40",
         "logoUrl": null,
         "avatar": "1;4;1:165",
         "explanation": {
@@ -566,7 +566,7 @@
         "description": {
           "pl": "„Publiczne pieniądze wymagają szklanych ścian.\""
         },
-        "color": "#B24C4C",
+        "color": "34",
         "logoUrl": null,
         "avatar": "1;4;1:200",
         "explanation": {
@@ -588,7 +588,7 @@
         "description": {
           "pl": "„Przyszłość należy do silnych regionów i zintegrowanych aglomeracji.\""
         },
-        "color": "#B24C4C",
+        "color": "24",
         "logoUrl": null,
         "avatar": "1;4;1:238",
         "explanation": {
@@ -610,7 +610,7 @@
         "description": {
           "pl": "„Jednolite państwo to równe szanse i pewność prawa dla każdego obywatela.\""
         },
-        "color": "#B24C4C",
+        "color": "36",
         "logoUrl": null,
         "avatar": "1;4;1:73",
         "explanation": {
@@ -632,7 +632,7 @@
         "description": {
           "pl": "„Samorząd to wspólny majątek i solidarność sąsiedzka.\""
         },
-        "color": "#B24C4C",
+        "color": "29",
         "logoUrl": null,
         "avatar": "1;4;1:203",
         "explanation": {
@@ -654,7 +654,7 @@
         "description": {
           "pl": "Metropolia to przyszłość - z własnymi pieniędzmi i twardymi kompetencjami."
         },
-        "color": "#B24C4C",
+        "color": "37",
         "logoUrl": null,
         "avatar": "1;4;1:238",
         "explanation": {
@@ -676,7 +676,7 @@
         "description": {
           "pl": "Żadnych konfliktów interesów - bez wyjątków."
         },
-        "color": "#B24C4C",
+        "color": "34",
         "logoUrl": null,
         "avatar": "1;4;1:281",
         "explanation": {
@@ -698,7 +698,7 @@
         "description": {
           "pl": "Silna administracja rządowa w terenie i samorząd ściśle z nią powiązany."
         },
-        "color": "#B24C4C",
+        "color": "28",
         "logoUrl": null,
         "avatar": "1;4;1:238",
         "explanation": {
@@ -720,7 +720,7 @@
         "description": {
           "pl": "Trzy szczeble samorządu to o jeden za dużo."
         },
-        "color": "#B24C4C",
+        "color": "40",
         "logoUrl": null,
         "avatar": "1;4;1:238",
         "explanation": {
@@ -4017,5 +4017,5 @@
       "copies": []
     }
   ],
-  "tags": ["politics"]
+  "tags": ["politics", "funding-fm"]
 }

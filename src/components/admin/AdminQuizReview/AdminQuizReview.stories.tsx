@@ -201,6 +201,15 @@ export const WithSpecialTags: Story = {
   },
 };
 
+// A published quiz a programme paid for: its funding tag is on, in the group
+// of the funders.
+export const WithFundingTag: Story = {
+  args: {
+    state: { ...READY, status: "PUBLISHED" },
+    tags: ["ecology", "listing", "funding-fm"],
+  },
+};
+
 // Another published quiz is the hero of the home page: the hero row names it.
 export const HeroElsewhere: Story = {
   args: {

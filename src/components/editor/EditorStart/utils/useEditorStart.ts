@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import type { QuizDraft } from "@/types/quiz-draft";
 import { readAiReply } from "@/utils/quiz-draft/ai/readAiReply";
@@ -98,6 +98,11 @@ export const useEditorStart = ({
   }, [mode, title, copied, choice, fileRead, file, replyRead, reply.name]);
   const counts: DraftPartCounts | undefined =
     preview && countDraftParts(preview);
+
+  // A failure is about the draft that was tried, not the one described now.
+  useEffect(() => {
+    setState((current) => (current === "failed" ? "idle" : current));
+  }, [input]);
 
   const create = async () => {
     if (!input || state === "creating") return;

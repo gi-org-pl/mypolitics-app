@@ -50,5 +50,9 @@ describe("describeModule()", () => {
     it("names it by the type's key", () => {
       expect(describeModule(module("unknown"), i18n).typeName).toBe("unknown");
     });
+
+    it.each(["unknown", "constructor"])("has no title field for %s", (type) => {
+      expect(describeModule(module(type), i18n).hasTitleField).toBe(false);
+    });
   });
 });

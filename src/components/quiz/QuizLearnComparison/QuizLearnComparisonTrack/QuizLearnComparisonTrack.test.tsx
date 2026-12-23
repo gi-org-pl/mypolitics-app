@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { createOrientation } from "@/utils/vitest/createOrientation";
@@ -8,6 +8,19 @@ import { QuizLearnComparisonTrack } from "./QuizLearnComparisonTrack";
 const PEOPLE = ["a", "b", "c"].map((id) => createOrientation(id, id));
 
 describe("<QuizLearnComparisonTrack />", () => {
+  describe("given a person with a drawn avatar", () => {
+    it("draws it in place of the image", () => {
+      const person = createOrientation("a", "a", {
+        imageUrl: "/a.svg",
+        avatar: { kind: "emoji", emoji: "🗽" },
+      });
+
+      render(<QuizLearnComparisonTrack people={[person]} positions={[6]} />);
+
+      expect(screen.getByTestId("avatar-renderer")).toHaveTextContent("🗽");
+    });
+  });
+
   describe("given three people and where they stand", () => {
     it("puts each of them at its place on the axis, the first on top", () => {
       const { container } = render(

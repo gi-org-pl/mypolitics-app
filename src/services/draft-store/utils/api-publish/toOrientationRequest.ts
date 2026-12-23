@@ -15,8 +15,7 @@ import { getDraftOrientationIcon } from "@/utils/orientation-icon/getDraftOrient
 import { getNameIcon } from "@/utils/orientation-icon/getNameIcon";
 import { readConfig } from "@/utils/quiz-draft/keys/readConfig";
 import { readSetting } from "@/utils/quiz-draft/to-app/readSetting";
-import { isHttpsAddress } from "@/utils/url/isHttpsAddress";
-import { toWebAddress } from "@/utils/url/toWebAddress";
+import { toPublicHttpsAddress } from "@/utils/url/toPublicHttpsAddress";
 
 import { hasText } from "./hasText";
 import { readFilledText } from "./readFilledText";
@@ -33,8 +32,8 @@ const GENDERED_NAME_KEYS = ["name.m", "name.f"];
 
 // An orientation as the API takes it, every key in a field of its own. The
 // API replaces the whole orientation on an update, so every field is sent.
-// `logoUrl` and `website` are only https addresses, as the API types them;
-// anything else stays in the draft and is not sent. How the orientation is
+// `logoUrl` and `website` are only public https addresses, as the API types
+// them; anything else stays in the draft and is not sent. How the orientation is
 // drawn goes in `avatar`, as the avatar string: its avatar, or else the icon
 // of the set the editor draws - the one it stores, or for an orientation with
 // no look of its own the one that fits its name (`getDraftOrientationIcon`) -
@@ -60,16 +59,28 @@ export const toOrientationRequest = (
         )
       : undefined;
   const https = (key: string) => {
-    const value = toWebAddress(
-      readSetting<string>(orientation.config, key, "string"),
-    );
+    const value = readSetting<string>(orientation.config, key, "string");
 
-    return value !== undefined && isHttpsAddress(value) ? value : undefined;
+    return value === undefined ? undefined : toPublicHttpsAddress(value);
   };
   const isMarked = (key: string) =>
     readConfig("orientation", orientation.config, key) === true;
   const name = (lang: string) =>
     text("name", lang) ?? text("name.m", lang) ?? text("name.f", lang);
+  // A form hides the plain name when it is read, so beside a plain name only
+  // the forms of this language and of the default one go, as the editor draws
+  // it: a new name in one language leaves the forms of the others.
+  const form = (key: string, lang: string) =>
+    readFilledText(
+      text("name", lang) === undefined
+        ? orientation.copies
+        : orientation.copies.filter((copy) =>
+            [lang, languages.default].includes(copy.lang),
+          ),
+      key,
+      lang,
+      languages.default,
+    ) || undefined;
 
   const icon = getDraftOrientationIcon(
     orientation.config,
@@ -101,8 +112,8 @@ export const toOrientationRequest = (
       hasForms
         ? JSON.stringify({
             name: text("name", lang),
-            m: text("name.m", lang),
-            f: text("name.f", lang),
+            m: form("name.m", lang),
+            f: form("name.f", lang),
             imageF,
           })
         : (name(lang) ?? EMPTY_API_TEXT),
@@ -122,6 +133,8 @@ export const toOrientationRequest = (
     ...(avatar ? { avatar } : {}),
     isHidden: isMarked("hidden"),
     isOfficial: isMarked("official"),
-    linkedOrientations: orientation.linkedOrientationIds,
+    linkedOrientations: orientation.linkedOrientationIds.filter(
+      (id) => id !== orientation.id,
+    ),
   };
 };

@@ -53,8 +53,8 @@ const meta = {
     viewport: { options: INITIAL_VIEWPORTS },
   },
   args: {
-    examples: getQuizExamples(identityResultQuiz, "mypolitics"),
-    slug: "mypolitics",
+    examples: getQuizExamples(identityResultQuiz, "qt-2025"),
+    slug: "qt-2025",
     colors: identityResultQuiz.orientations.map(({ color }) => color),
   },
 } satisfies Meta<typeof QuizExampleResults>;

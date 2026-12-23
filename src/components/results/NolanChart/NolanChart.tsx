@@ -4,18 +4,17 @@ import { useCallback, useState } from "react";
 import pathIcon from "@/assets/icons/path.svg";
 import { ModuleWrapper } from "@/components/shared/ModuleWrapper/ModuleWrapper";
 import { MotionSwap } from "@/components/shared/MotionSwap/MotionSwap";
+import { getAxisValues } from "@/utils/results/compass/getAxisValues";
+import { getQuadrantColor } from "@/utils/results/compass/getQuadrantColor";
 import { getNolanPosition } from "@/utils/results/getNolanPosition";
 import { toSingleLine } from "@/utils/text/toSingleLine";
-
 import { ContributionsDialog } from "./ContributionsDialog/ContributionsDialog";
 import type { NolanChartProps } from "./NolanChart.types";
 import { NolanMap } from "./NolanMap/NolanMap";
 import { NolanRows } from "./NolanRows/NolanRows";
 import { OpenControl } from "./OpenControl/OpenControl";
 import { QuadrantTitle } from "./QuadrantTitle/QuadrantTitle";
-import { getAxisValues } from "./utils/getAxisValues";
 import { getOtherPositions } from "./utils/getOtherPositions";
-import { getQuadrantColor } from "./utils/getQuadrantColor";
 import { useMapDescription } from "./utils/useMapDescription";
 import { useNolanTitle } from "./utils/useNolanTitle";
 import { useOpenRows } from "./utils/useOpenRows";
@@ -48,6 +47,9 @@ export const NolanChart = ({
     comparison?.horizontal,
     comparison?.vertical,
   );
+  const others = getOtherPositions(
+    comparisons ?? (comparison ? [comparison] : undefined),
+  );
   const horizontalName = toSingleLine(horizontal?.name);
   const verticalName = toSingleLine(vertical?.name);
 
@@ -57,8 +59,7 @@ export const NolanChart = ({
     horizontalName,
     verticalName,
     position,
-    otherName: comparison?.orientation?.name,
-    otherPosition,
+    others,
     quadrants,
     centreName,
   });
@@ -100,9 +101,7 @@ export const NolanChart = ({
             region={region}
             otherOrientation={comparison?.orientation}
             otherPosition={otherPosition}
-            others={getOtherPositions(
-              comparisons ?? (comparison ? [comparison] : undefined),
-            )}
+            others={others}
           />
         </div>
         <MotionSwap viewKey={isOpen ? "axes" : "map"}>

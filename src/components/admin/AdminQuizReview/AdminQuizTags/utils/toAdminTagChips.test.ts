@@ -22,9 +22,9 @@ describe("toAdminTagChips()", () => {
     });
   });
 
-  describe("given a quiz with a special tag", () => {
-    it("leaves it to the special tags, offering the topics only", () => {
-      const chips = toAdminTagChips(["featured", "history"]);
+  describe("given a quiz with a special tag and a funding tag", () => {
+    it("leaves them to their own groups, offering the topics only", () => {
+      const chips = toAdminTagChips(["featured", "history", "funding-fm"]);
 
       expect(chips.map(({ value }) => value)).toEqual(
         QUIZ_TAG_OPTIONS.map(({ value }) => value),

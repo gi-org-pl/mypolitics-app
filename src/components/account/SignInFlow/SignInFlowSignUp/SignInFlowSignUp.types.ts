@@ -17,6 +17,7 @@ export type RegistrationState =
       step: "form";
       isSubmitting: boolean;
       error?: SignUpError;
+      isWidgetError?: boolean; // the error came from the captcha widget, not the API
       apiIssues?: SignUpIssues;
       captchaResetKey: number;
     }

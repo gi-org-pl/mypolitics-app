@@ -5,14 +5,14 @@ import { createOrientation } from "@/utils/vitest/createOrientation";
 
 import { getLearnPeople } from "./getLearnPeople";
 
+const IMAGE = { type: "identity", imageUrl: "/person.svg" } as const;
+
 describe("getLearnPeople()", () => {
   describe("given a quiz with several identities", () => {
     it("takes its first three identities", () => {
       const orientations = [
         createOrientation("ideology", "Liberalizm"),
-        ...["a", "b", "c", "d"].map((id) =>
-          createOrientation(id, id, { type: "identity" }),
-        ),
+        ...["a", "b", "c", "d"].map((id) => createOrientation(id, id, IMAGE)),
       ];
 
       expect(getLearnPeople({ orientations }).map(({ id }) => id)).toEqual([
@@ -26,8 +26,8 @@ describe("getLearnPeople()", () => {
   describe("given a quiz with hidden identities", () => {
     it("leaves them out, as the gallery does", () => {
       const orientations = [
-        createOrientation("a", "a", { type: "identity", isHidden: true }),
-        createOrientation("b", "b", { type: "identity" }),
+        createOrientation("a", "a", { ...IMAGE, isHidden: true }),
+        createOrientation("b", "b", IMAGE),
       ];
 
       expect(getLearnPeople({ orientations }).map(({ id }) => id)).toEqual([
@@ -35,6 +35,17 @@ describe("getLearnPeople()", () => {
         PLACEHOLDER_ORIENTATIONS.purple.id,
         PLACEHOLDER_ORIENTATIONS.green.id,
       ]);
+    });
+  });
+
+  describe("given identities without a picture", () => {
+    it("passes them over, since a marker would be a blank disc", () => {
+      const orientations = [
+        createOrientation("a", "a", { type: "identity" }),
+        createOrientation("b", "b", IMAGE),
+      ];
+
+      expect(getLearnPeople({ orientations })[0]?.id).toBe("b");
     });
   });
 

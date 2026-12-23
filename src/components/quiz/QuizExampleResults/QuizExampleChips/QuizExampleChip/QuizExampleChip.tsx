@@ -30,6 +30,7 @@ export const QuizExampleChip = ({
     >
       <OrientationAvatar
         imageUrl={leader?.imageUrl}
+        avatar={leader?.avatar}
         color={leader?.color}
         size="example"
       />

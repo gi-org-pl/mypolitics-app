@@ -57,7 +57,40 @@ describe("readAnswerText()", () => {
     });
   });
 
+  describe("given a stepped answer with only spaces in the language asked for", () => {
+    it("gives its step's wording there", () => {
+      expect(
+        readAnswerText(
+          stepped([
+            { key: "text", lang: "pl", value: "Mocno tak" },
+            { key: "text", lang: "en", value: " " },
+          ]),
+          "en",
+          "pl",
+        ),
+      ).toBe("Strongly agree");
+    });
+  });
+
   describe("given a custom answer", () => {
+    describe("when it has only spaces in the language asked for", () => {
+      it("gives the default language's text", () => {
+        expect(
+          readAnswerText(
+            answer(
+              [],
+              [
+                { key: "text", lang: "pl", value: "To zależy" },
+                { key: "text", lang: "en", value: " " },
+              ],
+            ),
+            "en",
+            "pl",
+          ),
+        ).toBe("To zależy");
+      });
+    });
+
     describe("when it has no text in the language asked for", () => {
       it("gives the default language's text", () => {
         expect(

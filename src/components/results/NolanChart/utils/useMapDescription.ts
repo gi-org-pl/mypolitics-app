@@ -3,7 +3,7 @@ import { useLingui } from "@lingui/react/macro";
 import type { NolanPosition } from "@/types/results";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
-import type { NolanQuadrants } from "../NolanChart.types";
+import type { NolanOther, NolanQuadrants } from "../NolanChart.types";
 import { formatCoordinate } from "./formatCoordinate";
 import { getQuadrantName } from "./getQuadrantName";
 
@@ -12,8 +12,7 @@ export interface MapDescriptionInput {
   horizontalName: string;
   verticalName: string;
   position: NolanPosition | null;
-  otherName?: string;
-  otherPosition: NolanPosition | null;
+  others?: readonly NolanOther[]; // everyone else on the map
   quadrants?: Partial<NolanQuadrants>;
   centreName?: string;
 }
@@ -23,8 +22,7 @@ export const useMapDescription = ({
   horizontalName: xAxis,
   verticalName: yAxis,
   position,
-  otherName,
-  otherPosition,
+  others = [],
   quadrants,
   centreName,
 }: MapDescriptionInput): string => {
@@ -45,12 +43,14 @@ export const useMapDescription = ({
     parts.push(title);
   }
 
-  const name = toSingleLine(otherName);
-  const quadrant = otherPosition
-    ? getQuadrantName(quadrants, otherPosition).name || toSingleLine(centreName)
-    : "";
+  for (const { orientation, position: otherPosition } of others) {
+    const name = toSingleLine(orientation?.name);
+    const quadrant =
+      getQuadrantName(quadrants, otherPosition).name ||
+      toSingleLine(centreName);
 
-  if (name && quadrant) parts.push(t`${name}: ${quadrant}`);
+    if (name && quadrant) parts.push(t`${name}: ${quadrant}`);
+  }
 
   return parts.join(". ");
 };

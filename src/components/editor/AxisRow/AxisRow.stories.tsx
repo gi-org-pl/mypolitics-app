@@ -161,6 +161,16 @@ export const NoTitle: Story = {
 // A long title wraps; long orientation names are cut in their pills.
 export const LongNames: Story = { args: { axis: LONG_NAMES_AXIS } };
 
+// A word wider than the row breaks inside it.
+export const LongWord: Story = {
+  args: {
+    axis: {
+      ...REGULAR_AXIS,
+      name: "https://www.sejm.gov.pl/sejm10.nsf/PrzebiegProc.xsp?nr=1234",
+    },
+  },
+};
+
 // The axis drawer of Wyniki shows the row without the list's grip.
 export const WithoutGrip: Story = {
   args: { axis: COMPASS_X_AXIS },

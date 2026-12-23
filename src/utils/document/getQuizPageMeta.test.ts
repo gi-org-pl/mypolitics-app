@@ -10,7 +10,7 @@ const canonicalOf = (meta: ReturnType<typeof getQuizPageMeta>) =>
 
 describe("getQuizPageMeta()", () => {
   describe("given the slug of a quiz the app knows", () => {
-    const meta = getQuizPageMeta("mypolitics", MATCHES);
+    const meta = getQuizPageMeta("qt-2025", MATCHES);
 
     it("titles the page with the quiz and the site", () => {
       expect(meta).toContainEqual({
@@ -32,7 +32,7 @@ describe("getQuizPageMeta()", () => {
         {
           tagName: "link",
           rel: "canonical",
-          href: "https://mypolitics.pl/quizzes/mypolitics",
+          href: "https://mypolitics.pl/quizzes/qt-2025",
         },
       ]);
     });
@@ -105,12 +105,12 @@ describe("structured data of the page of a quiz", () => {
       );
 
   it("has the organisation and a web page about the quiz", () => {
-    const [organization, page] = blocks("mypolitics");
+    const [organization, page] = blocks("qt-2025");
 
     expect(organization["@type"]).toBe("Organization");
     expect(page).toMatchObject({
       "@type": "WebPage",
-      url: "https://mypolitics.pl/quizzes/mypolitics",
+      url: "https://mypolitics.pl/quizzes/qt-2025",
       name: "Test poglądów politycznych",
       about: {
         "@type": "Quiz",
@@ -138,7 +138,7 @@ describe("share image of the page of a quiz", () => {
         { property: "og:image:height", content: "630" },
         {
           property: "og:image:alt",
-          content: "Quiz prezydencki 2025 - quiz myPolitics",
+          content: "Quiz Prezydencki 2025 - quiz myPolitics",
         },
         {
           name: "twitter:image",
@@ -149,7 +149,7 @@ describe("share image of the page of a quiz", () => {
   });
 
   it("names each image tag once, replacing the image of the site", () => {
-    const images = getQuizPageMeta("mypolitics", MATCHES).filter(
+    const images = getQuizPageMeta("qt-2025", MATCHES).filter(
       (tag) => "property" in tag && tag.property === "og:image",
     );
 

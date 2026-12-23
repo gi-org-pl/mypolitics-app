@@ -3,6 +3,8 @@ import StarterKit from "@tiptap/starter-kit";
 
 import { isHttpsAddress } from "@/utils/url/isHttpsAddress";
 
+import { getPlainTextMarked } from "./getPlainTextMarked";
+
 // The formats a quiz text may have - bold, italic, a link and a bulleted
 // list - and Markdown, which the text is stored as. Everything else is left
 // out of the schema, so pasted rich text keeps only these four: a heading
@@ -25,5 +27,5 @@ export const createRichTextExtensions = () => [
       isAllowedUri: (url) => isHttpsAddress(url),
     },
   }),
-  Markdown,
+  Markdown.configure({ marked: getPlainTextMarked() }),
 ];

@@ -1,4 +1,5 @@
 import {
+  authorResponseSchema,
   axisResponseSchema,
   categoryResponseSchema,
   questionResponseSchema,
@@ -77,6 +78,7 @@ export const readSurvey = (
       projectId: data.projectId,
       slugs: slugs.length > 0 ? slugs : undefined,
       status: data.status,
+      createdAt: data.createdAt,
       name: data.title,
       description: data.description,
       logoUrl: data.logoUrl,
@@ -93,10 +95,16 @@ export const readSurvey = (
       categories,
       axes,
       questions,
+      authors: uniqueBy(
+        parseItems(data.authors, authorResponseSchema),
+        ({ id }) => id,
+      ),
+      tags: parseItems(data.tags, trimmedTextSchema),
       resultModules: readSurveyResultModules(
         sections,
         { slug: getQuizSlug(data.projectId), language },
         { orientationIds, axisIds },
+        orientations,
       ),
     },
   };

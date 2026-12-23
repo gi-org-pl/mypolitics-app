@@ -62,11 +62,29 @@ describe("<SurveyQuestionExplanation />", () => {
     });
   });
 
+  describe("given an explanation that opens with a question", () => {
+    it("shows the fallback text", () => {
+      renderExplanation("Co to znaczy? Euro to wspólna waluta.");
+
+      expect(screen.getByRole("button", { name: FALLBACK })).toBeVisible();
+    });
+  });
+
   describe("given a trigger phrase only inside a longer word", () => {
     it("shows the fallback text", () => {
       renderExplanation("Autonomia regionów, które stoją osobno.");
 
       expect(screen.getByRole("button", { name: FALLBACK })).toBeVisible();
+    });
+  });
+
+  describe("given an explanation of several paragraphs", () => {
+    it("keeps its line breaks", () => {
+      renderExplanation("Federacja - wspólny rząd.\n\nWspólnota - sam rynek.");
+
+      expect(screen.getByRole("paragraph", { hidden: true })).toHaveClass(
+        "whitespace-pre-line",
+      );
     });
   });
 
@@ -119,6 +137,19 @@ describe("<SurveyQuestionExplanation />", () => {
 
       expect(screen.getByRole("paragraph")).toHaveClass("mask-top");
       expect(screen.getByRole("paragraph")).not.toHaveClass("mask-bottom");
+    });
+
+    it("shows the text only after the preview has faded out", async () => {
+      const user = renderExplanation();
+      const panel = screen.getByRole("paragraph", {
+        hidden: true,
+      }).parentElement;
+
+      expect(panel).not.toHaveClass("delay-100");
+
+      await user.click(screen.getByRole("button", { name: PREVIEW }));
+
+      expect(panel).toHaveClass("delay-100");
     });
 
     it("turns every transition off for reduced motion", () => {

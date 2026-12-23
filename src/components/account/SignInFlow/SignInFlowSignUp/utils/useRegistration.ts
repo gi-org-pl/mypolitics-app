@@ -85,7 +85,12 @@ export const useRegistration = () => {
       step: "sent",
       email: state.email,
       isResending: false,
-      resend: outcome.kind === "accepted" ? "sent" : outcome.kind,
+      resend:
+        outcome.kind === "accepted"
+          ? "sent"
+          : outcome.kind === "rate-limited"
+            ? "rate-limited"
+            : "failed",
       retryAfterSeconds:
         outcome.kind === "rate-limited" ? outcome.retryAfterSeconds : undefined,
     });
@@ -95,10 +100,30 @@ export const useRegistration = () => {
   const markCaptchaUnavailable = () => {
     setState((current) =>
       current.step === "form"
-        ? { ...current, error: { kind: "captcha-unavailable" } }
+        ? {
+            ...current,
+            error: { kind: "captcha-unavailable" },
+            isWidgetError: true,
+          }
         : current,
     );
   };
 
-  return { state, register, resend, markCaptchaUnavailable };
+  // The widget gave a token, so its own error is over. What the API answered
+  // stays: the widget gives a new token after every refused registration.
+  const markCaptchaReady = () => {
+    setState((current) =>
+      current.step === "form" && current.isWidgetError
+        ? { ...current, error: undefined, isWidgetError: false }
+        : current,
+    );
+  };
+
+  return {
+    state,
+    register,
+    resend,
+    markCaptchaUnavailable,
+    markCaptchaReady,
+  };
 };

@@ -12,7 +12,8 @@ import { HomeHeroSampleSizer } from "./HomeHeroSampleSizer/HomeHeroSampleSizer";
 // lays out every name for the hero to measure) and hides what slides past
 // its edges. No visible label (the owner's decision, #617). The changing
 // examples are decoration and are hidden from assistive technology, which
-// hears that this is an example and one example that does not change.
+// hears that this is an example and one example that does not change. On the
+// narrowest phones the card gives some of its padding to the names.
 export const HomeHeroSample = ({
   ref,
   orientation,
@@ -28,7 +29,7 @@ export const HomeHeroSample = ({
     <figure
       ref={ref}
       aria-label={t`Przykładowy wynik`}
-      className="flex w-full min-w-0 overflow-hidden rounded-3xl border border-white/20 bg-mp-dark-teal/80 p-5 lg:w-95 lg:shrink-0"
+      className="flex w-full min-w-0 overflow-hidden rounded-3xl border border-white/20 bg-mp-dark-teal/80 p-5 max-[360px]:p-4 lg:w-95 lg:shrink-0"
     >
       <div aria-hidden="true" className="grid w-full min-w-0 grid-cols-1">
         <HomeHeroSampleSizer

@@ -31,7 +31,7 @@ export const ConsentQuestion = ({ titleId }: ConsentQuestionProps) => {
         </h2>
         <p>
           <Trans>
-            Nasza strona internetowa używa plików cookies (tzw. ciasteczka) w
+            Nasza strona internetowa używa plików cookies (tzw. ciasteczek) w
             celach statystycznych, reklamowych oraz funkcjonalnych. Dzięki nim
             możemy indywidualnie dostosować stronę do Twoich potrzeb. Podstawą
             przetwarzania cookies jest Twoja zgoda. W każdej chwili możesz

@@ -2,6 +2,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { renderWithInlineClose } from "@/utils/vitest/renderWithInlineClose";
 
 import { SlideConfirmModal } from "./SlideConfirmModal";
 
@@ -74,6 +75,29 @@ describe("<SlideConfirmModal />", () => {
     });
   });
 
+  describe("when Escape is pressed in a dialog opened from a drawer", () => {
+    it("cancels once and leaves the drawer alone", () => {
+      const onCancel = vi.fn();
+      const onDrawerKeyDown = vi.fn();
+
+      renderWithI18n(
+        <section onKeyDown={onDrawerKeyDown}>
+          <SlideConfirmModal
+            isOpen
+            title="Usunąć oś „Transport”?"
+            onConfirm={vi.fn()}
+            onCancel={onCancel}
+          />
+        </section>,
+      );
+
+      fireEvent.keyDown(screen.getByRole("slider"), { key: "Escape" });
+
+      expect(onCancel).toHaveBeenCalledTimes(1);
+      expect(onDrawerKeyDown).not.toHaveBeenCalled();
+    });
+  });
+
   describe("given a field, its own words for the track and a disabled slide", () => {
     it("shows the field above the track, names the slider with the words and holds the knob", () => {
       const onConfirm = vi.fn();
@@ -104,6 +128,25 @@ describe("<SlideConfirmModal />", () => {
       fireEvent.keyDown(slider, { key: "End" });
 
       expect(onConfirm).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("when the parent renders again with a new close callback", () => {
+    it("leaves the focus where it was", () => {
+      const { rerender } = renderWithInlineClose((close) => (
+        <SlideConfirmModal
+          isOpen
+          title="Usunąć oś „Transport”?"
+          onConfirm={vi.fn()}
+          onCancel={close}
+        />
+      ));
+      const control = screen.getByRole("slider");
+
+      control.focus();
+      rerender();
+
+      expect(control).toHaveFocus();
     });
   });
 });

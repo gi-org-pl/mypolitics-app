@@ -60,7 +60,7 @@ test.describe("Feature: The page of a quiz of the community", () => {
     await test.step("Then the questionnaire of the quiz opens at its slug", async () => {
       await expect(page).toHaveURL("/surveys/woda-w-miescie");
       await expect(
-        page.getByRole("main").getByText(QUIZ_NAME, { exact: true }),
+        page.getByRole("main").getByText(QUIZ_NAME, { exact: true }).last(),
       ).toBeVisible();
     });
   });

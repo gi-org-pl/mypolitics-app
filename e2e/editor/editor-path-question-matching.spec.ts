@@ -11,10 +11,9 @@ startWithDecidedConsent();
 const QUESTION =
   "Miasto może zaciągnąć kredyt na budowę nowej linii tramwajowej.";
 
-// The draft lives in the browser: the scenario puts it there from a page of
-// the app, then opens it on the questions tab.
+// The draft lives in the browser: the scenario puts it there, then opens it on
+// the questions tab.
 const openQuestions = async (page: Page) => {
-  await openPage(page, "/editor/not-a-draft");
   await seedDrafts(page, [draftWithItems]);
   await openPage(page, `/editor/${DRAFT_ID}?tab=questions`);
   await expect(page.getByRole("group", { name: "Pytanie 1" })).toBeVisible();

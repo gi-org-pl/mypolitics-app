@@ -13,7 +13,9 @@ interface PhaseFocus {
 // phase is. A content that marks an element of its own for it gets the focus
 // there instead: a checkpoint card is read from its text, not from its
 // visual. The content that is on screen when the screen appears is left
-// alone: nothing changed, and the page keeps its own focus and scroll.
+// alone: nothing changed, and the page keeps its own focus and scroll. The
+// focus is put on the target again when it is on it already, so every change
+// is announced, also after a key that leaves the focus where it was.
 export const usePhaseFocus = (contentKey: string): PhaseFocus => {
   const topRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -29,6 +31,10 @@ export const usePhaseFocus = (contentKey: string): PhaseFocus => {
 
     shownKey.current = contentKey;
     topRef.current?.scrollIntoView({ block: "nearest" });
+    // A target that has the focus already gets no focus event from focus(), and
+    // a screen reader would say nothing of the new content.
+    if (target && document.activeElement === target) target.blur();
+
     target?.focus({ preventScroll: true });
   }, [contentKey]);
 

@@ -44,11 +44,22 @@ export interface SurveyAxis {
   isMain: boolean;
 }
 
+// One author of a quiz, as the API keeps it (`Author`): a person or an
+// organisation, by name, with its picture and the line under its name, when it
+// has them.
+export interface QuizAuthor {
+  id: string;
+  name: string;
+  imageUrl?: string; // a photo, a logo or an avatar; absent: its initials stand in
+  description?: string; // the line under its name
+}
+
 export interface Survey {
   id: string; // the identifier of the quiz: the one it was asked for by, or the API's for a quiz asked for by a slug
   projectId?: string; // the project the quiz belongs to: what its address is known by
   slugs?: string[]; // the addresses a reviewer gave the quiz, the main one first; none when the API does not say
   status?: string; // the review status the API gives (PUBLISHED, DRAFT, ...); none when it does not say
+  createdAt?: string; // when this version of the quiz was made; none when the API does not say
   name?: string;
   description?: string; // in the language the quiz was read in
   logoUrl?: string; // the address of the quiz's logo
@@ -64,6 +75,8 @@ export interface Survey {
   questions: SurveyQuestion[]; // in the API's order, at least one
   totalSolvedSurveys?: number; // how many times the quiz's project was solved, read with the project; absent when the API does not say
   resultModules: ResultModule[]; // in the order they are drawn; at most one header, and it comes first
+  authors?: QuizAuthor[]; // in the API's order; absent or empty: the page names none
+  tags?: string[]; // its topics and special tags, as the API keeps them
 }
 
 // Where reading a quiz stands: on its way, or how it ended. An enum - see
@@ -193,7 +206,7 @@ export type SurveyPhase =
   | "demographics"
   | "email-capture"
   | "results-calculation"
-  | "short-results"; // the results module's phase: part of the contract, never entered here
+  | "short-results"; // the card of the result, once it is calculated
 
 export interface SurveyAnswerEntry {
   questionId: string;
@@ -318,6 +331,7 @@ export interface SurveySessionApi {
   setEmail: (email: SurveyEmail | null) => void;
   leaveEmailCapture: (isGiven: boolean) => void; // true = the send button, false = the skip button
   setResultState: (resultState: SurveyResultState) => void;
+  showShortResults: () => void; // the wait is over: the card of the result follows
   reset: () => void;
   leave: () => void; // the taker is sent to the results: the stored record is removed
   startOver: () => void; // a brand-new session, nothing carried over
@@ -340,7 +354,9 @@ export interface SurveyPhaseContentProps {
   survey: Survey;
   session: SurveySessionApi; // from useSurveySession(survey); the screen calls the hook once
   lock: () => void; // call at a press that changes the screen only after a delay; the screen releases it
+  onFinish: () => void; // the result is calculated: go on to its short card
   onLeave: () => void; // end the session and open its result
+  onNewerVersionOpen?: (surveyId: string) => void; // the quiz was replaced while it was taken: open its newer version
 }
 
 // What an event makes of a session. It returns the very session it was handed

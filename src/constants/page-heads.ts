@@ -43,6 +43,23 @@ export const MY_QUIZZES_HEAD: PageHead = {
   description: msg`Twoje quizy w jednym miejscu: szkice z tej przeglądarki i quizy z konta, z ich stanem - do poprawy, czekające na sprawdzenie i opublikowane.`,
 };
 
+// The pages of the quiz editor: the start of a new quiz, a draft and a try of
+// it. None of them names the draft, whose name is the author's own business.
+export const EDITOR_NEW_HEAD: PageHead = {
+  title: msg`Nowy quiz`,
+  description: msg`Zacznij nowy quiz w edytorze myPolitics: od pustego szkicu, z pomocą AI albo z pliku.`,
+};
+
+export const EDITOR_DRAFT_HEAD: PageHead = {
+  title: msg`Edycja quizu`,
+  description: msg`Szkic quizu w edytorze myPolitics: podstawy, wyniki, pytania i wysłanie do sprawdzenia.`,
+};
+
+export const EDITOR_TRY_HEAD: PageHead = {
+  title: msg`Wypróbuj quiz`,
+  description: msg`Szkic quizu tak, jak zobaczy go osoba, która go rozwiązuje: pytania i ekran wyniku, bez publikacji.`,
+};
+
 export const ADMIN_HEAD: PageHead = {
   title: msg`Moderacja`,
   description: msg`Panel administratorów myPolitics: sprawdzanie quizów przed publikacją i konta osób, które je tworzą.`,
@@ -111,12 +128,12 @@ export const RESULT_HEAD: PageHead = {
 
 // One entry per quiz that has a page: per slug of `QUIZ_PROJECT_IDS`.
 export const QUIZ_HEADS: Record<string, PageHead> = {
-  mypolitics: {
+  "qt-2025": {
     title: msg`Test poglądów politycznych`,
     description: msg`Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi.`,
   },
   prezydencki2025: {
-    title: msg`Quiz prezydencki 2025`,
+    title: msg`Quiz Prezydencki 2025`,
     description: msg`Sprawdź, który kandydat w wyborach prezydenckich 2025 ma poglądy najbliższe Twoim, i porównaj z nimi swoje odpowiedzi.`,
   },
 };

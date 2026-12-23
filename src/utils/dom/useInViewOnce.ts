@@ -25,9 +25,15 @@ export const useInViewOnce = <Element extends HTMLElement>(): [
     }
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        // The first report comes for any overlap, whatever the threshold.
-        if (entry?.isIntersecting && entry.intersectionRatio >= IN_VIEW_SHARE) {
+      (entries) => {
+        // A busy page gets several reports at once, oldest first. The first
+        // report comes for any overlap, whatever the threshold.
+        if (
+          entries.some(
+            ({ isIntersecting, intersectionRatio }) =>
+              isIntersecting && intersectionRatio >= IN_VIEW_SHARE,
+          )
+        ) {
           setIsSeen(true);
           observer.disconnect();
         }

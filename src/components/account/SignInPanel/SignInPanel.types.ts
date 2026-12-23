@@ -1,5 +1,6 @@
 import type { AuthCardLayout } from "@/components/account/AuthCard/AuthCard.types";
 import type {
+  FieldIssue,
   IdentityProvider,
   PasswordCredentials,
   SignInError,
@@ -10,6 +11,7 @@ export type SignInPanelView = {
   waitingFor?: IdentityProvider; // the page is leaving for the provider
   isSigningIn?: boolean; // the sign-in with the password is on its way
   error?: SignInError;
+  emailIssue?: FieldIssue; // the API refused the address
   isResending?: boolean; // a new confirmation link is on its way
   sentTo?: string; // a new confirmation link went to this address
 };

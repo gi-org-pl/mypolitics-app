@@ -65,14 +65,18 @@ export const SurveyQuestionExplanation = ({
           </span>
         </button>
         <div
+          // Opening waits for the preview to fade out (100ms), so the two texts
+          // never show through each other.
           id={panelId}
           aria-hidden={!isOpen}
-          className={`pointer-events-none col-start-1 row-span-2 row-start-1 min-h-0 overflow-hidden rounded-b-2xl transition-[opacity,visibility] duration-300 ease-out motion-reduce:transition-none ${
-            isOpen ? "visible opacity-100" : "invisible opacity-0"
+          className={`pointer-events-none col-start-1 row-span-2 row-start-1 min-h-0 overflow-hidden rounded-b-2xl transition-[opacity,visibility] ease-out motion-reduce:transition-none ${
+            isOpen
+              ? "visible opacity-100 delay-100 duration-200"
+              : "invisible opacity-0 duration-300"
           }`}
         >
           <p
-            className={`mask-[linear-gradient(to_bottom,#000_50%,transparent)] mask-size-[100%_200%] mask-no-repeat p-2 text-left text-sm leading-[17px] font-semibold wrap-break-word text-white transition-[mask-position,-webkit-mask-position] duration-300 ease-in motion-reduce:transition-none ${
+            className={`mask-[linear-gradient(to_bottom,#000_50%,transparent)] mask-size-[100%_200%] mask-no-repeat p-2 text-left text-sm leading-[17px] font-semibold wrap-break-word whitespace-pre-line text-white transition-[mask-position,-webkit-mask-position] duration-300 ease-in motion-reduce:transition-none ${
               isOpen ? "mask-top" : "mask-bottom"
             }`}
           >

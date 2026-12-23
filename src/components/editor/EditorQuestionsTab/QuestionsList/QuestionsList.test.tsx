@@ -1,9 +1,11 @@
 import { act, render, screen } from "@testing-library/react";
+import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { EditorSortableListProps } from "@/components/editor/EditorSortableList/EditorSortableList.types";
 import type { QuestionCardProps } from "@/components/editor/QuestionCard/QuestionCard.types";
 import type { QuizDraft } from "@/types/quiz-draft";
+import { useEditorDraft } from "@/utils/editor/useEditorDraft";
 import {
   createSampleQuiz,
   SAMPLE_CATEGORY_IDS,
@@ -38,7 +40,10 @@ vi.mock("@/components/editor/QuestionCard/QuestionCard", () => ({
   QuestionCard: (props: QuestionCardProps) => {
     cards.push(props);
     return (
-      <section aria-label={`Karta ${props.question.number}`}>
+      <section
+        aria-label={`Karta ${props.question.number}`}
+        data-editor-entity={props.question.id}
+      >
         {props.isExpanded && props.renderPanel("answers")}
       </section>
     );
@@ -63,7 +68,31 @@ const rows = (): QuestionsListProps["questions"] =>
     answerCount: 4,
   }));
 
-const setup = (props: Partial<QuestionsListProps> = {}) => {
+// The list with the questions the draft has now, as the questions tab
+// passes them; each keeps the number it had first.
+const DraftQuestions = (props: QuestionsListProps) => {
+  const { draft } = useEditorDraft();
+
+  return (
+    <div role="tabpanel">
+      <QuestionsList
+        {...props}
+        questions={draft.questions.map(({ id }) => ({
+          ...rows()[0],
+          id,
+          number: SAMPLE_QUESTION_IDS.indexOf(id) + 1,
+        }))}
+      />
+    </div>
+  );
+};
+
+const setup = (
+  props: Partial<QuestionsListProps> = {},
+  List: (props: QuestionsListProps) => ReactNode = QuestionsList,
+  questionCount?: number,
+) => {
+  const draft = createSampleQuiz();
   const onChange = vi.fn();
   const onExpandedChange = vi.fn();
   const onTabChange = vi.fn();
@@ -71,8 +100,11 @@ const setup = (props: Partial<QuestionsListProps> = {}) => {
   cards.length = 0;
   panels.length = 0;
   renderWithI18n(
-    <EditorDraftScene draft={createSampleQuiz()} onChange={onChange}>
-      <QuestionsList
+    <EditorDraftScene
+      draft={{ ...draft, questions: draft.questions.slice(0, questionCount) }}
+      onChange={onChange}
+    >
+      <List
         questions={rows()}
         categories={[]}
         issues={new Map([[Q1, ["Wpisz treść pytania"]]])}
@@ -210,6 +242,26 @@ describe("<QuestionsList />", () => {
           .questions.slice(0, 3)
           .map(({ id }) => id),
       ).toEqual([Q2, Q0, Q1]);
+    });
+  });
+
+  describe("when a question is deleted", () => {
+    it("moves the focus to the card that took its place", () => {
+      const { card } = setup({}, DraftQuestions);
+
+      act(() => card(1).onDelete());
+
+      expect(screen.getAllByRole("region")).toHaveLength(5);
+      expect(screen.getByRole("region", { name: "Karta 3" })).toHaveFocus();
+    });
+
+    it("moves the focus to the tab when no question is left", () => {
+      const { card } = setup({}, DraftQuestions, 1);
+
+      act(() => card(0).onDelete());
+
+      expect(screen.queryByRole("region")).toBeNull();
+      expect(screen.getByRole("tabpanel")).toHaveFocus();
     });
   });
 });

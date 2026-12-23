@@ -2,7 +2,7 @@ import { Trans } from "@lingui/react/macro";
 
 import { StartButton } from "@/components/shared/StartButton/StartButton";
 import { PATHS } from "@/constants/paths";
-import { QUIZ_START_WATCHED_ATTRIBUTE } from "@/constants/quiz-landing";
+import { STICKY_START_YIELD_ATTRIBUTE } from "@/constants/quiz-landing";
 import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTransitionAllowed";
 import { useHasStartedSurvey } from "@/utils/survey/session/useHasStartedSurvey";
 
@@ -27,7 +27,10 @@ export const QuizStartLink = ({
 }: QuizStartLinkProps) => {
   const isTransitionAllowed = useIsPageTransitionAllowed();
   const isSurvey = start.type === "survey";
-  const isContinue = useHasStartedSurvey(isSurvey ? start.slug : undefined);
+  const isContinue = useHasStartedSurvey(
+    isSurvey ? start.slug : undefined,
+    isSurvey ? start.projectId : undefined,
+  );
   const isShort = appearance === "band";
   const continueLabel = isShort ? (
     <Trans>Kontynuuj</Trans>
@@ -53,7 +56,7 @@ export const QuizStartLink = ({
       viewTransition={isSurvey ? isTransitionAllowed : undefined}
       className={START_LINK_CLASS_NAMES[appearance]}
       dataAttributes={
-        isWatched ? { [QUIZ_START_WATCHED_ATTRIBUTE]: "" } : undefined
+        isWatched ? { [STICKY_START_YIELD_ATTRIBUTE]: "" } : undefined
       }
     />
   );

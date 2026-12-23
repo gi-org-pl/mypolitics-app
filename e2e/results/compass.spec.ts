@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
+import { expectFocusInside } from "../layout/expectFocusInside";
 import { openPage } from "../layout/openPage";
 import { CORS_HEADERS } from "../survey/mockSurveyApi";
 import {
@@ -186,7 +187,7 @@ test.describe("Feature: What moves you along an axis of the compass", () => {
         name: "Co przesuwa Cię w lewo",
       });
 
-      await expect(dialog).toBeVisible();
+      await expectFocusInside(dialog);
       await expect(dialog.getByText("Interwencjonizm")).toBeVisible();
       await expect(
         page.getByRole("dialog", { name: "Interwencjonizm" }),

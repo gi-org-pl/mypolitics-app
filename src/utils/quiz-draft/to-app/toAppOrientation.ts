@@ -37,7 +37,9 @@ export const toAppOrientation = (
 
   return {
     id: orientation.id,
-    type: APP_ORIENTATION_TYPES[orientation.kind] ?? "other",
+    type: Object.hasOwn(APP_ORIENTATION_TYPES, orientation.kind)
+      ? APP_ORIENTATION_TYPES[orientation.kind]
+      : "other",
     name: text("name"),
     nameForms: toForms(text("name.m"), text("name.f")),
     // An icon of the app's set is drawn in place of the image; one with no

@@ -41,6 +41,14 @@ describe("<AdminActivityList />", () => {
         screen.getByLabelText("Wczytujemy").getAttribute("aria-busy"),
       ).toBe("true");
     });
+
+    it("stands still under reduced motion", () => {
+      setup({ kind: "loading" });
+
+      for (const bar of screen.getByLabelText("Wczytujemy").children) {
+        expect(bar).toHaveClass("animate-pulse", "motion-reduce:animate-none");
+      }
+    });
   });
 
   describe("given a page that could not be read", () => {

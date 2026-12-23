@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { EditorSortableList } from "@/components/editor/EditorSortableList/EditorSortableList";
 import { OrientationPill } from "@/components/shared/OrientationPill/OrientationPill";
 import { OrientationSlot } from "@/components/shared/OrientationSlot/OrientationSlot";
 import type { EditorDropAction } from "@/types/editor-dnd";
@@ -129,3 +130,44 @@ export const PoolAndAnswers = ({
     </EditorDragAndDrop>
   );
 };
+
+// Three questions in order, the second one open with a list of answers in it,
+// each of them holding a slot, as deep as the editor nests its targets.
+export const OpenQuestion = ({
+  onDrop,
+}: {
+  onDrop: (action: EditorDropAction) => void;
+}) => (
+  <EditorDragAndDrop onDrop={onDrop}>
+    <EditorSortableList
+      listId="questions"
+      ids={["q1", "q2", "q3"]}
+      getLabel={(id) => id}
+      onReorder={() => undefined}
+      renderItem={(id, item) => (
+        <div ref={item.setNodeRef} data-testid={id}>
+          <button type="button" {...item.handleProps} />
+          {id === "q2" && (
+            <EditorSortableList
+              listId="answers:q2"
+              ids={["a1", "a2"]}
+              getLabel={(answerId) => answerId}
+              onReorder={() => undefined}
+              renderItem={(answerId, answer) => (
+                <div ref={answer.setNodeRef} data-testid={answerId}>
+                  <button type="button" {...answer.handleProps} />
+                  <Slot
+                    targetId={answerId}
+                    name={answerId}
+                    ids={[]}
+                    onAdd={() => undefined}
+                  />
+                </div>
+              )}
+            />
+          )}
+        </div>
+      )}
+    />
+  </EditorDragAndDrop>
+);

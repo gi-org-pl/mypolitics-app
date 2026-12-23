@@ -1,11 +1,11 @@
 import type { ComparedQuestion, DifferenceFilter } from "@/types/comparison";
 import type { SurveyPossibleAnswer } from "@/types/survey";
 
-// A question as the list shows it: how the taker and the other side stand on
-// it, how far apart their answers are, and the answers of everyone of the
-// comparison, the taker first (an orientation may have several).
+// A question as the list shows it: how the people of the comparison stand on
+// it, how far apart their answers are, and the answers of each of them, the
+// taker first (an orientation may have several).
 export interface ListedQuestion extends ComparedQuestion {
-  distance?: number; // steps between the answers. Absent = a side has none
+  distance?: number; // steps between the answers. Absent = somebody has none
   answers: SurveyPossibleAnswer[][];
 }
 

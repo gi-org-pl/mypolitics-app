@@ -2,10 +2,12 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
+import { openFullResult } from "../survey/openFullResult";
 import {
   expectWaitingForReview,
   isPhone,
   leftToDo,
+  moduleSettings,
   openTab,
   PATH_VIEWPORTS,
   savedOnAccount,
@@ -127,9 +129,7 @@ for (const viewport of PATH_VIEWPORTS) {
           await page.getByRole("button", { name: "Dodaj moduł" }).click();
         }
         await page.getByRole("button", { name: /^Ranking/ }).click();
-        const settings = page.getByRole("region", {
-          name: "Ustawienia: Ranking",
-        });
+        const settings = moduleSettings(page, "Ranking");
         await expect(settings).toBeVisible();
         await settings
           .getByRole("button", { name: "Orientacje", exact: true })
@@ -165,6 +165,7 @@ for (const viewport of PATH_VIEWPORTS) {
         }
         // The identity card at the end is optional.
         await page.getByRole("button", { name: "Pomiń" }).click();
+        await openFullResult(page);
       });
 
       await test.step("Then the ranking puts the orientation those answers support first", async () => {

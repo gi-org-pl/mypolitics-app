@@ -21,8 +21,9 @@ export const useIsInView = <Element extends HTMLElement>(): [
       return;
     }
 
-    const observer = new IntersectionObserver(([entry]) =>
-      setIsInView(entry?.isIntersecting ?? false),
+    // A busy page gets several reports at once: the last one is how it is now.
+    const observer = new IntersectionObserver((entries) =>
+      setIsInView(entries.at(-1)?.isIntersecting ?? false),
     );
 
     observer.observe(element);

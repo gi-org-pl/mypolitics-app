@@ -683,6 +683,19 @@ describe("<ResultsComparison />", () => {
       await waitFor(() => expect(container.firstElementChild).toHaveFocus());
     });
 
+    it("moves the focus to the comparison with another orientation, whose chip is gone from the switch", async () => {
+      const { container } = renderComparison();
+
+      pick("Liberał");
+      const chip = within(
+        screen.getByRole("navigation", { name: "Inne orientacje" }),
+      ).getByRole("button", { name: /^Socjalista/ });
+      chip.focus();
+      fireEvent.click(chip);
+
+      await waitFor(() => expect(container.firstElementChild).toHaveFocus());
+    });
+
     it("leaves the focus alone when the tab is first drawn", () => {
       const { container } = renderComparison();
 
@@ -919,11 +932,14 @@ describe("<ResultsComparison />", () => {
 
       await waitFor(() => expect(queryBar()).toBeInTheDocument());
 
-      expect(
-        localStorage.getItem(
-          `mypolitics:comparison:link:${LINK_IDS.join(".")}`,
-        ),
-      ).not.toBeNull();
+      // The comparison is written in an effect after it is drawn.
+      await waitFor(() =>
+        expect(
+          localStorage.getItem(
+            `mypolitics:comparison:link:${LINK_IDS.join(".")}`,
+          ),
+        ).not.toBeNull(),
+      );
       expect(
         localStorage.getItem(`mypolitics:comparison:${TAKER_ID}`),
       ).toBeNull();
@@ -957,7 +973,7 @@ describe("<ResultsComparison />", () => {
             {...moduleTaker}
             survey={{
               ...moduleTaker.survey,
-              projectId: QUIZ_PROJECT_IDS.mypolitics,
+              projectId: QUIZ_PROJECT_IDS["qt-2025"],
             }}
             linkPeople={LINK}
           />
@@ -970,7 +986,7 @@ describe("<ResultsComparison />", () => {
         screen.getByRole("link", { name: "Rozwiąż quiz i dołącz" }),
       ).toHaveAttribute(
         "href",
-        `/surveys/mypolitics?compare=${LINK_IDS.join(".")}`,
+        `/surveys/qt-2025?compare=${LINK_IDS.join(".")}`,
       );
     });
 
@@ -1016,7 +1032,8 @@ describe("<ResultsComparison />", () => {
       expect(
         within(queryBar() as HTMLElement).getByTestId("summary-names"),
       ).toHaveTextContent("Ty i Znajomy");
-      expect(onLinkUsed).toHaveBeenCalled();
+      // The link is let go in an effect after the comparison is drawn.
+      await waitFor(() => expect(onLinkUsed).toHaveBeenCalled());
       expect(keptWhenLetGo).toEqual([true]);
       expect(
         localStorage.getItem(`mypolitics:comparison:${TAKER_ID}`),
@@ -1024,7 +1041,7 @@ describe("<ResultsComparison />", () => {
     });
   });
 
-  describe("given a group, when a cell of its matrix is chosen", () => {
+  describe("given a group", () => {
     beforeEach(() => {
       getResultMock.mockImplementation(async (id) =>
         id === SECOND_FRIEND_ID
@@ -1053,7 +1070,7 @@ describe("<ResultsComparison />", () => {
       );
     };
 
-    it("opens the comparison of the two friends, nobody being Ty, and goes back to the group", async () => {
+    it("opens the pair of two friends from a cell of its matrix, nobody being Ty, and goes back to the group", async () => {
       await openGroup();
       fireEvent.click(getTab("Podsumowanie"));
       fireEvent.click(
@@ -1071,6 +1088,20 @@ describe("<ResultsComparison />", () => {
         within(queryBar() as HTMLElement).getByText("i 2 osoby"),
       ).toBeVisible();
       expect(screen.getAllByTestId("pair-matrix-cell")).toHaveLength(3);
+    });
+
+    it("puts the focus on the summary when a friend is removed", async () => {
+      await openGroup();
+
+      const remove = screen.getByRole("button", {
+        name: "Usuń z porównania: Znajomy B",
+      });
+
+      remove.focus();
+      fireEvent.click(remove);
+
+      expect(remove).not.toBeInTheDocument();
+      expect(document.activeElement).toBe(queryBar()?.parentElement);
     });
   });
 });

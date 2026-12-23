@@ -1,8 +1,8 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { AXIS_OTHER_SIDE_COLOR } from "@/constants/axis";
+import { SIDE_ARROW_ICONS } from "@/constants/compass";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-import { SIDE_ARROW_ICONS } from "../../NolanChart.constants";
 import type { NolanAxis } from "../../NolanChart.types";
 import { NolanRow } from "./NolanRow";
 

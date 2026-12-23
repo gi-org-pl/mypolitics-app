@@ -11,13 +11,13 @@ describe("<QuizHowItWorksStep />", () => {
           <QuizHowItWorksStep
             icon={<svg data-testid="icon" />}
             title="Odpowiadasz"
-            text="Na tezy, w swoim tempie."
+            text="Na pytania, w swoim tempie."
           />
         </ol>,
       );
 
       expect(screen.getByRole("listitem")).toHaveTextContent(
-        "OdpowiadaszNa tezy, w swoim tempie.",
+        "OdpowiadaszNa pytania, w swoim tempie.",
       );
       expect(screen.getByTestId("icon")).toBeInTheDocument();
     });

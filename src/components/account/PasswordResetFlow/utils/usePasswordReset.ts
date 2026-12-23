@@ -8,11 +8,12 @@ import type { PasswordResetState } from "../PasswordResetFlow.types";
 // accepted for any address - the API sends nothing to an unknown, suspended
 // or Google-only one - so the page says only that a message went out. With
 // the token, the new password (12-128) is set; it also confirms an address
-// not confirmed yet, and does not sign the person in. A link that no longer
+// not confirmed yet, and does not sign the person in: it ends every session
+// of the account, so the app reads its own again. A link that no longer
 // works (one hour) asks for the address again. A new password that was set
 // is reported (with analytics allowed, without who).
 export const usePasswordReset = (token: string | undefined) => {
-  const { client } = useAuthSession();
+  const { client, refresh } = useAuthSession();
   const track = useTrackEvent();
   const [state, setState] = useState<PasswordResetState>(
     token
@@ -29,11 +30,18 @@ export const usePasswordReset = (token: string | undefined) => {
       client.requestPasswordReset(email),
     );
 
-    setState(
-      outcome.kind === "accepted"
-        ? { step: "sent", email, isResending: false }
-        : { step: "request", isExpired, isSubmitting: false, failure: outcome },
-    );
+    if (outcome.kind === "accepted") {
+      setState({ step: "sent", email, isResending: false });
+    } else {
+      setState({
+        step: "request",
+        isExpired,
+        isSubmitting: false,
+        failure: outcome.kind === "invalid-email" ? undefined : outcome,
+        emailIssue:
+          outcome.kind === "invalid-email" ? "email-malformed" : undefined,
+      });
+    }
   };
 
   const resend = async () => {
@@ -48,7 +56,12 @@ export const usePasswordReset = (token: string | undefined) => {
       step: "sent",
       email: state.email,
       isResending: false,
-      resend: outcome.kind === "accepted" ? "sent" : outcome.kind,
+      resend:
+        outcome.kind === "accepted"
+          ? "sent"
+          : outcome.kind === "rate-limited"
+            ? "rate-limited"
+            : "failed",
       retryAfterSeconds:
         outcome.kind === "rate-limited" ? outcome.retryAfterSeconds : undefined,
     });
@@ -64,6 +77,7 @@ export const usePasswordReset = (token: string | undefined) => {
 
     if (outcome.kind === "done") {
       track("password_reset_completed");
+      void refresh();
       setState({ step: "done" });
     } else if (outcome.kind === "invalid-token") {
       setState({ step: "request", isExpired: true, isSubmitting: false });

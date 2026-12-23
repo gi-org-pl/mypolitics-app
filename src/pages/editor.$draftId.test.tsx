@@ -6,6 +6,7 @@ import { GlossaryProvider } from "@/components/shared/GlossaryProvider/GlossaryP
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import { getDraftStore } from "@/services/draft-store/client/getDraftStore";
 import { AuthSessionContext } from "@/utils/auth/authSessionContext";
+import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import {
   createTestDraft,
   DRAFT_ID,
@@ -83,15 +84,16 @@ describe("<EditorDraftRoute />", () => {
   });
 
   describe("meta", () => {
-    it("asks search engines not to index the address, and keeps the title of the app", () => {
-      expect(
-        meta({
-          matches: [{ meta: [{ title: "myPolitics" }] }, { meta: [] }],
-        } as unknown as Parameters<typeof meta>[0]),
-      ).toEqual([
-        { title: "myPolitics" },
-        { name: "robots", content: "noindex" },
-      ]);
+    const tags = meta({
+      matches: [{ meta: getSiteMeta() }, { meta: [] }],
+    } as unknown as Parameters<typeof meta>[0]);
+
+    it("gives the page its own title", () => {
+      expect(tags).toContainEqual({ title: "Edycja quizu | myPolitics" });
+    });
+
+    it("asks search engines not to index the address", () => {
+      expect(tags).toContainEqual({ name: "robots", content: "noindex" });
     });
   });
 });

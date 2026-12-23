@@ -19,7 +19,9 @@ export const AxisTrack = ({
   onSideChange,
 }: AxisTrackProps) => {
   const { i18n } = useLingui();
-  const definition = AXIS_KINDS[axis.kind];
+  const definition = Object.hasOwn(AXIS_KINDS, axis.kind)
+    ? AXIS_KINDS[axis.kind]
+    : undefined;
 
   return (
     <div className="relative flex items-start justify-between gap-4">

@@ -1,5 +1,6 @@
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useRef } from "react";
 
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 
@@ -10,7 +11,9 @@ import { toActiveQuizFilters } from "./utils/toActiveQuizFilters";
 // The chosen options of the filters under the toolbar: a removable chip per
 // option, "Wyczyść filtry", which takes all of them back, and how many
 // quizzes the list holds. Nothing while no option is chosen. The count is
-// announced by the list itself, so here it is only shown.
+// announced by the list itself, so here it is only shown. A pressed chip goes
+// away, so the focus moves to the one beside it; taking the last one back is
+// clearing them all, after which the list takes care of the focus.
 export const QuizListActiveFilters = ({
   filters,
   count,
@@ -18,18 +21,35 @@ export const QuizListActiveFilters = ({
   onClear,
 }: QuizListActiveFiltersProps) => {
   const { t, i18n } = useLingui();
+  const listRef = useRef<HTMLUListElement>(null);
   const active = toActiveQuizFilters(filters);
 
   if (active.length === 0) return null;
 
+  const remove = (index: number) => {
+    if (active.length === 1) {
+      onClear();
+      return;
+    }
+
+    const chips = listRef.current?.querySelectorAll("button");
+
+    (chips?.[index + 1] ?? chips?.[index - 1])?.focus();
+    onChange(active[index].removal);
+  };
+
   return (
     <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2">
-      <ul aria-label={t`Wybrane filtry`} className="flex flex-wrap gap-2">
-        {active.map(({ key, group, option, removal }) => (
+      <ul
+        ref={listRef}
+        aria-label={t`Wybrane filtry`}
+        className="flex flex-wrap gap-2"
+      >
+        {active.map(({ key, group, option }, index) => (
           <li key={key}>
             <QuizListActiveFilterChip
               label={`${i18n._(group)}: ${i18n._(option)}`}
-              onRemove={() => onChange(removal)}
+              onRemove={() => remove(index)}
             />
           </li>
         ))}

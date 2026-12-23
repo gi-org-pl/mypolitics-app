@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useId } from "react";
+import { useId, useRef } from "react";
 
 import closeIcon from "@/assets/icons/close.svg";
 import { GlossaryTerm } from "@/components/shared/GlossaryTerm/GlossaryTerm";
@@ -8,7 +8,7 @@ import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { SLIDE_UP_CLASS_NAME, TINT_CLASS_NAME } from "@/constants/motion";
 import { ADD_MODULE_LINES } from "@/constants/result-modules";
 import { HEADER_MODULE_TYPE, RESULT_MODULE_TYPES } from "@/constants/results";
-import { focusElement } from "@/utils/dom/focusElement";
+import { useDialogFocus } from "@/utils/dom/useDialogFocus";
 import { getModuleTypeName } from "@/utils/result-modules/getModuleTypeName";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import { AddModuleTile } from "../AddModuleTile/AddModuleTile";
@@ -17,8 +17,9 @@ import type { AddModuleMenuProps } from "./AddModuleMenu.types";
 // "Dodaj moduł": the eight result module types, each with a small picture of
 // the module and one line of what it shows. On a computer it is the side
 // panel of the results tab; on a phone a sheet from the bottom over the
-// dimmed editor, opened from "Dodaj moduł" under the modules, which takes the
-// focus and closes with the cross, Escape or a press on the dimmed editor.
+// dimmed editor, opened from "Dodaj moduł" under the modules: a dialog, which
+// keeps the focus inside and closes with the cross, Escape or a press on the
+// dimmed editor.
 // A quiz has at most one header: once it has one, the header stays in the
 // list, dimmed and marked "Dodany", and cannot be added again.
 export const AddModuleMenu = ({
@@ -29,6 +30,8 @@ export const AddModuleMenu = ({
 }: AddModuleMenuProps) => {
   const { t, i18n } = useLingui();
   const headingId = useId();
+  const sectionRef = useRef<HTMLElement>(null);
+  const handleKeyDown = useDialogFocus(sectionRef, onClose, isSheetOpen);
 
   return (
     <>
@@ -40,12 +43,12 @@ export const AddModuleMenu = ({
         />
       )}
       <section
-        ref={isSheetOpen ? focusElement : undefined}
+        ref={sectionRef}
+        role={isSheetOpen ? "dialog" : undefined}
+        aria-modal={isSheetOpen || undefined}
         tabIndex={-1}
         aria-labelledby={headingId}
-        onKeyDown={(event) => {
-          if (isSheetOpen && event.key === "Escape") onClose();
-        }}
+        onKeyDown={handleKeyDown}
         className={`${isSheetOpen ? `fixed inset-x-0 bottom-0 z-50 flex max-h-[90dvh] overflow-y-auto rounded-t-3xl border-t border-gi-dark-ash px-4 pt-3 pb-6 ${SLIDE_UP_CLASS_NAME}` : "hidden"} w-full flex-col gap-3 bg-white outline-none md:static md:z-auto md:flex md:max-h-none md:gap-4 md:overflow-visible md:rounded-2xl md:border-0 md:p-4`}
       >
         <span

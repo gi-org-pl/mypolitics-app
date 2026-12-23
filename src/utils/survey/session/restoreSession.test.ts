@@ -391,7 +391,6 @@ describe("restoreSession()", () => {
         [done, "category-select", "demographics"],
         [done, "questions", "demographics"],
         [done, "checkpoints", "demographics"],
-        [done, "short-results", "demographics"],
         [done, "summary", "demographics"],
       ];
 

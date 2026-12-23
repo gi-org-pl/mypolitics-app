@@ -65,6 +65,18 @@ describe("usePhaseFocus()", () => {
       expect(focus).toHaveBeenCalledWith({ preventScroll: true });
     });
 
+    it("moves the focus again when it is on the top of the content already", () => {
+      const { rerender } = render(<Screen contentKey="first" />);
+      const onFocus = vi.fn();
+
+      rerender(<Screen contentKey="second" />);
+      screen.getByTestId("content").addEventListener("focus", onFocus);
+      rerender(<Screen contentKey="third" />);
+
+      expect(screen.getByTestId("content")).toHaveFocus();
+      expect(onFocus).toHaveBeenCalledTimes(1);
+    });
+
     it("returns the view to the top of the screen, only as far as needed", () => {
       const { rerender } = render(<Screen contentKey="first" />);
 

@@ -9,7 +9,7 @@ describe("toHomeQuizSurvey()", () => {
   describe("given a quiz of the home page", () => {
     it("names it, with nothing to answer or to draw", () => {
       expect(toHomeQuizSurvey(FEATURED_QUIZ, i18n)).toMatchObject({
-        id: "mypolitics",
+        id: "qt-2025",
         name: "myPolitics",
         questions: [],
         orientations: [],

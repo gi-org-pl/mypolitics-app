@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import {
+  CONSERVATIVE_DESCRIPTION,
   resultSectionsFixture,
   resultSurveyFixture,
 } from "../results/result.fixture";
@@ -11,11 +12,13 @@ import { QUIZ_NAME, surveyFixture } from "../survey/survey.fixture";
 
 startWithDecidedConsent();
 
-const LANDING_PATH = "/quizzes/mypolitics";
-const SURVEY_PATH = "/surveys/mypolitics";
+const LANDING_PATH = "/quizzes/qt-2025";
+const RESULTS_HEADING = "Możliwe wyniki";
+const SURVEY_PATH = "/surveys/qt-2025";
 const LEGACY_SURVEY_PATH = "/surveys/mypolitics/5f2c0d8e1a2b3c4d5e6f7a8b";
 const UNKNOWN_LANDING_PATH = "/quizzes/nie-ma-takiego-quizu";
-const UNKNOWN_LEGACY_PATH = "/surveys/nie-ma-takiego-quizu/abc";
+const UNKNOWN_SURVEY_PATH = "/surveys/nie-ma-takiego-quizu";
+const UNKNOWN_LEGACY_PATH = `${UNKNOWN_SURVEY_PATH}/abc`;
 const NOT_FOUND_HEADING = /to jest błąd 404/i;
 
 test.describe("Feature: The landing page of a quiz", () => {
@@ -71,7 +74,7 @@ test.describe("Feature: The landing page of a quiz", () => {
     await test.step("Then the questionnaire of the quiz opens", async () => {
       await expect(page).toHaveURL(SURVEY_PATH);
       await expect(
-        page.getByRole("main").getByText(QUIZ_NAME, { exact: true }),
+        page.getByRole("main").getByText(QUIZ_NAME, { exact: true }).last(),
       ).toBeVisible();
     });
   });
@@ -93,7 +96,7 @@ test.describe("Feature: The landing page of a quiz", () => {
     await test.step("Then the address becomes the questionnaire of the quiz", async () => {
       await expect(page).toHaveURL(SURVEY_PATH);
       await expect(
-        page.getByRole("main").getByText(QUIZ_NAME, { exact: true }),
+        page.getByRole("main").getByText(QUIZ_NAME, { exact: true }).last(),
       ).toBeVisible();
     });
 
@@ -106,16 +109,19 @@ test.describe("Feature: The landing page of a quiz", () => {
   test("Scenario: A visitor opens the addresses of a quiz the app does not have", async ({
     page,
   }) => {
-    for (const path of [UNKNOWN_LANDING_PATH, UNKNOWN_LEGACY_PATH]) {
+    for (const [path, finalPath] of [
+      [UNKNOWN_LANDING_PATH, UNKNOWN_LANDING_PATH],
+      [UNKNOWN_LEGACY_PATH, UNKNOWN_SURVEY_PATH],
+    ] as const) {
       await test.step(`When they open ${path}`, async () => {
         await openPage(page, path);
       });
 
-      await test.step("Then they see the not-found page at that address", async () => {
+      await test.step(`Then they see the not-found page at ${finalPath}`, async () => {
         await expect(
           page.getByRole("heading", { level: 1, name: NOT_FOUND_HEADING }),
         ).toBeVisible();
-        await expect(page).toHaveURL(path);
+        await expect(page).toHaveURL(finalPath);
       });
     }
   });
@@ -195,20 +201,40 @@ test.describe("Feature: The landing page of a quiz", () => {
       ).toHaveCount(0);
     });
 
-    await test.step("And the gallery shows every identity the quiz can give", async () => {
-      await expect(
-        page.getByRole("heading", { level: 2, name: "Tożsamości" }),
-      ).toBeVisible();
-      await expect(
-        page
-          .getByRole("region", { name: "Tożsamości quizu" })
-          .getByRole("figure"),
-      ).toHaveText([
+    const results = page.locator("section").filter({
+      has: page.getByRole("heading", { level: 2, name: RESULTS_HEADING }),
+    });
+    const result = results.getByRole("button", {
+      name: "Narodowy konserwatysta",
+    });
+
+    await test.step("And every result the quiz can give is listed, the identities first", async () => {
+      await expect(results.getByRole("listitem")).toHaveText([
         "Zielony postępowiec",
         "Narodowy konserwatysta",
         "Pragmatyczny centrysta",
         "Liberalny demokrata",
+        "Zieloni",
+        "Nowa Lewica",
+        "Prawica",
+        "Interwencjonizm",
+        "Wolny rynek",
+        "Progresywizm",
+        "Tradycjonalizm",
       ]);
+    });
+
+    await test.step("When they press one of them, then they read what it is", async () => {
+      await result.click();
+      await expect(
+        page.getByRole("dialog").getByText(CONSERVATIVE_DESCRIPTION),
+      ).toBeVisible();
+    });
+
+    await test.step("And closing it brings them back to the list", async () => {
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(result).toBeFocused();
     });
   });
 
@@ -231,9 +257,9 @@ test.describe("Feature: The landing page of a quiz", () => {
       await expect(bar).toHaveAttribute("inert", "");
     });
 
-    await test.step("When they scroll on to the identities, away from every start", async () => {
+    await test.step("When they scroll on to the results, away from every start", async () => {
       await page
-        .getByRole("heading", { level: 2, name: "Tożsamości" })
+        .getByRole("heading", { level: 2, name: RESULTS_HEADING })
         .scrollIntoViewIfNeeded();
     });
 
@@ -293,7 +319,7 @@ test.describe("Feature: The landing page of a quiz", () => {
     const robots = page.locator('meta[name="robots"]');
 
     await test.step("When the landing page of the identity quiz is opened", async () => {
-      await openPage(page, "/quizzes/MyPolitics");
+      await openPage(page, "/quizzes/QT-2025");
     });
 
     await test.step("Then it has its own title and description, and one canonical address equal to og:url", async () => {
@@ -305,11 +331,11 @@ test.describe("Feature: The landing page of a quiz", () => {
       await expect(canonical).toHaveCount(1);
       await expect(canonical).toHaveAttribute(
         "href",
-        "https://mypolitics.pl/quizzes/mypolitics",
+        "https://mypolitics.pl/quizzes/qt-2025",
       );
       await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
         "content",
-        "https://mypolitics.pl/quizzes/mypolitics",
+        "https://mypolitics.pl/quizzes/qt-2025",
       );
       await expect(robots).toHaveAttribute("content", "index, follow");
     });
@@ -322,7 +348,7 @@ test.describe("Feature: The landing page of a quiz", () => {
       await expect(robots).toHaveAttribute("content", "noindex, follow");
       await expect(canonical).toHaveAttribute(
         "href",
-        "https://mypolitics.pl/quizzes/mypolitics",
+        "https://mypolitics.pl/quizzes/qt-2025",
       );
     });
   });
@@ -377,6 +403,12 @@ test.describe("Feature: The landing page of a quiz", () => {
       await page.setViewportSize({ width: 360, height: 740 });
       await mockSurveyApi(page, resultSurveyFixture, resultSectionsFixture);
       await openPage(page, LANDING_PATH);
+    });
+
+    await test.step("When they scroll to the examples, under the quiz's description", async () => {
+      await examples.evaluate((element) =>
+        element.scrollIntoView({ block: "center" }),
+      );
     });
 
     await test.step("Then the examples are three big symbols in one row, all in view", async () => {

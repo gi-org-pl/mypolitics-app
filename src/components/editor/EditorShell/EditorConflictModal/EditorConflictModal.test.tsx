@@ -2,6 +2,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { renderWithInlineClose } from "@/utils/vitest/renderWithInlineClose";
 
 import { EditorConflictModal } from "./EditorConflictModal";
 
@@ -83,6 +84,22 @@ describe("<EditorConflictModal />", () => {
       );
 
       expect(screen.queryByText("Szkic zmienił się w innej karcie")).toBeNull();
+    });
+  });
+
+  describe("when the parent renders again with a new close callback", () => {
+    it("leaves the focus where it was", () => {
+      const { rerender } = renderWithInlineClose((close) => (
+        <EditorConflictModal isOpen onReload={close} onExport={vi.fn()} />
+      ));
+      const control = screen.getByRole("button", {
+        name: "Wczytaj zapisany szkic",
+      });
+
+      control.focus();
+      rerender();
+
+      expect(control).toHaveFocus();
     });
   });
 });

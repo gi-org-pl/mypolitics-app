@@ -26,8 +26,8 @@ startWithDecidedConsent();
 
 // The happy paths of the home page, in the order of its sections: the hero,
 // the featured quizzes, the list of quizzes and its toolbar, the editor's
-// section, the press, the wall of partners and the contact. The quiz
-// finder above the list has its own feature (../quiz/quiz-finder.spec.ts); the
+// section, the press, the wall of partners, the contact and the closing band.
+// The quiz finder above the list has its own feature (../quiz/quiz-finder.spec.ts); the
 // editor's section leads to the editor's landing pages
 // (../editor-landing/editor-landing.spec.ts).
 
@@ -35,7 +35,7 @@ const HOME_PATH = "/";
 const LIST_PATH = "/quizzes";
 const HERO_QUIZ = "Quiz Tożsamościowy";
 const HERO_START = "Rozpocznij quiz";
-const HERO_START_ADDRESS = "/surveys/mypolitics";
+const HERO_START_ADDRESS = "/surveys/qt-2025";
 const HERO_FACTS = ["102 pytania", "ok. 15 min"];
 const SAMPLE_RESULT = "Przykładowy wynik";
 // The two quizzes featured under the hero.
@@ -95,6 +95,7 @@ const WALL_ALL_COUNT = { partners: 11, media: 22 };
 const CONTACT_QUESTION = "Masz pytanie albo pomysł na współpracę?";
 const CONTACT_LINK = "Napisz do nas (otwiera się w nowej karcie)";
 const CONTACT_ADDRESS = "https://gi.org.pl/#kontakt";
+const CLOSING_LINE = "Poznaj lepiej siebie i innych";
 const TABLET_WINDOW = { width: 768, height: 1024 };
 // Twice the regular gap between two tabs: more than that is a hole in the row.
 const WIDEST_TAB_GAP = 16;
@@ -271,7 +272,7 @@ test.describe("Feature: Home page", () => {
         // The API is answered by the quiz of the survey tests.
         await expect(page).toHaveURL(HERO_START_ADDRESS);
         await expect(
-          page.getByRole("main").getByText(QUIZ_NAME, { exact: true }),
+          page.getByRole("main").getByText(QUIZ_NAME, { exact: true }).last(),
         ).toBeVisible();
         await expect(
           page.getByRole("progressbar", { name: "Postęp quizu" }),
@@ -799,6 +800,48 @@ test.describe("Feature: Home page", () => {
         await expect(link).toBeVisible();
         await expect(link).toHaveAttribute("href", CONTACT_ADDRESS);
         await expect(link).toHaveAttribute("target", "_blank");
+      });
+    });
+  }
+
+  for (const window of HAPPY_PATH_WINDOWS) {
+    test(`Scenario: A visitor reaches the end of the page (${window.label})`, async ({
+      page,
+    }) => {
+      const band = page.locator("section").filter({ hasText: CLOSING_LINE });
+
+      await test.step(`Given a user opens the home page on a ${window.name}`, async () => {
+        await page.setViewportSize(window.size);
+        await openHomePage(page);
+      });
+
+      await test.step("When they scroll to the end of the page", async () => {
+        await band.scrollIntoViewIfNeeded();
+      });
+
+      await test.step("Then the closing band is there, with its line and no action", async () => {
+        await expect(band.getByText(CLOSING_LINE)).toBeInViewport();
+        await expect(band.getByRole("link")).toHaveCount(0);
+      });
+
+      await test.step("And it is as wide as the footer and touches it", async () => {
+        await expect
+          .poll(async () => {
+            const [box, footer] = await Promise.all([
+              band.boundingBox(),
+              page.getByRole("contentinfo").boundingBox(),
+            ]);
+
+            return (
+              !!box &&
+              !!footer &&
+              box.x === footer.x &&
+              box.width === footer.width &&
+              Math.abs(box.y + box.height - footer.y) < 1
+            );
+          })
+          .toBe(true);
+        expect(await isPageAsWideAsWindow(page)).toBe(true);
       });
     });
   }

@@ -99,6 +99,15 @@ describe("<EditorPreview />", () => {
         await act(() => vi.advanceTimersByTimeAsync(LOADER_LINE_MS));
       }
 
+      // The short card of the result comes first, drawn from the same answers.
+      expect(screen.getByTestId("short-results-card")).toHaveTextContent(
+        "Miasto pieszych",
+      );
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Zobacz pełne wyniki" }),
+      );
+
       expect(
         screen.getByRole("heading", { level: 2, name: "Miasto pieszych" }),
       ).toBeVisible();

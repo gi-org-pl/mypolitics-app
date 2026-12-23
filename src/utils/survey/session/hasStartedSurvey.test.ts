@@ -9,7 +9,7 @@ import {
   storeSurveyRecord,
 } from "./hasStartedSurvey.fixtures";
 
-const SLUG = "mypolitics";
+const SLUG = "qt-2025";
 const PROJECT_ID = "5ab50822-e95e-4c7c-a1d6-14aceb68f108";
 
 const started = (slug: string | undefined = SLUG) =>
@@ -26,6 +26,14 @@ describe("hasStartedSurvey()", () => {
       storeSurveyRecord(SLUG, { answers: 3 });
 
       expect(started()).toBe(true);
+    });
+
+    it("is kept under the project of the quiz, so a new address does not lose it", () => {
+      storeSurveyRecord(SLUG, { answers: 3 });
+
+      expect(Object.keys(localStorage)).toEqual([
+        `mypolitics:survey-session:${PROJECT_ID}`,
+      ]);
     });
 
     it("is started for a record of the project's survey, which is not the project", () => {
@@ -47,7 +55,7 @@ describe("hasStartedSurvey()", () => {
     it("is started for the slug in any letter case", () => {
       storeSurveyRecord(SLUG, { answers: 1 });
 
-      expect(started("MyPolitics")).toBe(true);
+      expect(started("QT-2025")).toBe(true);
     });
   });
 
@@ -56,6 +64,24 @@ describe("hasStartedSurvey()", () => {
       storeSurveyRecord(SLUG, { areCategoriesConfirmed: true });
 
       expect(started()).toBe(true);
+    });
+  });
+
+  describe("given a record with every answer in it", () => {
+    it("is started while the result is being calculated", () => {
+      storeSurveyRecord(SLUG, { answers: 3, phase: "results-calculation" });
+
+      expect(started()).toBe(true);
+    });
+
+    it("is not started once the taker has seen the short results", () => {
+      storeSurveyRecord(SLUG, {
+        answers: 3,
+        areCategoriesConfirmed: true,
+        phase: "short-results",
+      });
+
+      expect(started()).toBe(false);
     });
   });
 
@@ -153,6 +179,25 @@ describe("hasStartedSurvey()", () => {
 
       expect(started("no-such-quiz")).toBe(false);
       expect(hasStartedSurvey(undefined, localStorage)).toBe(false);
+    });
+  });
+
+  describe("given a quiz of the API whose slug names no project", () => {
+    const API_PROJECT_ID = "project-of-the-api";
+
+    it("is started by the record of the project the caller gives", () => {
+      storeSurveyRecord(API_PROJECT_ID, { answers: 2 });
+
+      expect(hasStartedSurvey("woda", localStorage, API_PROJECT_ID)).toBe(true);
+      expect(hasStartedSurvey("woda", localStorage)).toBe(false);
+    });
+
+    it("is not started by the record of another project", () => {
+      storeSurveyRecord(SLUG, { answers: 2 });
+
+      expect(hasStartedSurvey("woda", localStorage, API_PROJECT_ID)).toBe(
+        false,
+      );
     });
   });
 

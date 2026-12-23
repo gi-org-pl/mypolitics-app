@@ -44,6 +44,7 @@ export interface MyQuiz {
   status: MyQuizStatus;
   reviewNote?: string;
   address?: string; // of the page of a published quiz of the account: its main slug, or its identifier while it has none
+  publishedId?: string; // of the account's published quiz a draft of this browser became, once the account's list has it
   changedAt: string; // ISO 8601
   questionCount?: number;
   orientationCount?: number;
@@ -62,7 +63,7 @@ export interface MyQuizzesState {
   isLoading: boolean; // until the drafts of this browser are read
   quizzes: MyQuiz[];
   account: MyQuizzesAccountState;
-  retry: () => void; // reads the account's quizzes again
+  retry: (deletedId?: string) => void; // reads the list again, without a quiz just deleted from the account
 }
 
 // What the API answers to the owner's status change.
@@ -158,7 +159,7 @@ export type QuizDeleteResult =
 // "more" menu offers each where the quiz's status and place allow it.
 export interface MyQuizHandlers {
   onCopy: (quizId: string) => void; // a quiz of the account into this browser
-  onNewVersion: (quiz: MyQuiz) => void; // a published quiz of the account, edited as a new version
+  onNewVersion: (quiz: MyQuiz) => void; // a published quiz of the account - listed as itself or as the draft it was made from - edited as a new version
   onDuplicate: (quizId: string) => void;
   onExport: (quizId: string) => void;
   onDelete: (quiz: MyQuiz) => void; // asks first
@@ -176,10 +177,13 @@ export type MyQuizTaskKind =
   | "send"
   | "withdraw";
 
-// Why a deletion was refused, when the author is told more than that it
-// did not work: the quiz got answers or changed meanwhile, or it is not
-// theirs to delete.
-export type MyQuizFailureReason = "conflict" | "forbidden";
+// Why a deletion or a status change was refused, when the author is told more
+// than that it did not work.
+export type MyQuizFailureReason =
+  | "conflict" // the quiz got answers or changed meanwhile
+  | "forbidden" // not theirs to change
+  | "not-ready" // incomplete for review
+  | "signed-out"; // the session has ended
 
 // A task on one quiz that did not work, and the way to try it again.
 export interface MyQuizFailure {

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 
 import type {
   MyQuiz,
@@ -20,11 +20,20 @@ export const useStatusOverrides = (quizzes: MyQuiz[]) => {
   const [overrides, setOverrides] = useState<Record<string, StatusOverride>>(
     {},
   );
+  // The list as read: a quiz on screen may show an earlier change already.
+  const quizzesRef = useRef(quizzes);
+  quizzesRef.current = quizzes;
 
-  const record = useCallback((quiz: MyQuiz, change: QuizStatusChange) => {
+  const record = useCallback((quizId: string, change: QuizStatusChange) => {
+    const read = quizzesRef.current.find(
+      ({ source, id }) => source === "account" && id === quizId,
+    );
+
+    if (!read) return;
+
     setOverrides((current) => ({
       ...current,
-      [quiz.id]: { from: quiz.status, change },
+      [quizId]: { from: read.status, change },
     }));
   }, []);
 

@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import { OWN_IMAGE_ORIGIN } from "@/constants/image";
 import { ORIENTATION_ICONS } from "@/constants/orientation-icon/orientationIcons";
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
+import { QUIZ_FUNDING_TAGS } from "@/constants/quiz-funding-tags";
 import { QUIZ_SPECIAL_TAGS, QUIZ_TAGS } from "@/constants/quiz-tags";
 import {
   type BundleText,
@@ -229,6 +230,7 @@ describe("the upload bundles", () => {
       const known = [
         ...Object.keys(QUIZ_TAGS),
         ...Object.keys(QUIZ_SPECIAL_TAGS),
+        ...Object.keys(QUIZ_FUNDING_TAGS),
       ];
 
       expect(data.tags.filter((tag) => !known.includes(tag))).toEqual([]);
@@ -255,6 +257,12 @@ describe("the upload bundles", () => {
         data.survey.supportedLanguages,
       );
       expect(data.project.defaultLanguage).toBe(data.survey.defaultLanguage);
+    });
+
+    it("closes every Polish quotation mark with the Polish one", () => {
+      expect(
+        toTexts(data).filter(({ text }) => /„[^”]*“/.test(text.pl ?? "")),
+      ).toEqual([]);
     });
 
     it("has every text in every language the quiz supports", () => {

@@ -7,9 +7,11 @@ import { HomeHero } from "@/components/home/HomeHero/HomeHero";
 import { HomePress } from "@/components/home/HomePress/HomePress";
 import { HomeQuizzes } from "@/components/home/HomeQuizzes/HomeQuizzes";
 import { PartnersList } from "@/components/home/PartnersList/PartnersList";
+import { QuizClosingBand } from "@/components/quiz/QuizClosingBand/QuizClosingBand";
 import { QuizFinder } from "@/components/shared/QuizFinder/QuizFinder";
 import {
-  HOME_FEATURED_QUIZ_SLUG,
+  HOME_CLOSING_SLUG,
+  HOME_HERO_COLORS,
   HOME_PARTNER_SECTIONS,
   HOME_PRESS,
 } from "@/constants/home";
@@ -17,6 +19,7 @@ import { HOME_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { getPageMeta } from "@/utils/document/getPageMeta";
+import { getHeroQuiz } from "@/utils/quiz-catalogue/getHeroQuiz";
 import { getQuizzesWithSpecialTag } from "@/utils/quiz-catalogue/getQuizzesWithSpecialTag";
 import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
 import { splitFeaturedQuiz } from "@/utils/quiz-catalogue/splitFeaturedQuiz";
@@ -38,12 +41,12 @@ export const meta = ({ matches }: MetaArgs) =>
     matches,
   );
 
-// The identity quiz is the hero and the quizzes tagged featured are under it,
-// in the order of the catalogue; the list holds the other quizzes of the catalogue, the most popular first, so that
-// each quiz is on the page once.
+// The quiz tagged hero is the hero and the quizzes tagged featured are under
+// it, in the order of the catalogue; the list holds the other quizzes of the
+// catalogue, the most popular first, so that each quiz is on the page once.
 const { featured, others: notInHero } = splitFeaturedQuiz(
   sortQuizzes(QUIZ_CATALOGUE, "popular"),
-  HOME_FEATURED_QUIZ_SLUG,
+  getHeroQuiz(QUIZ_CATALOGUE)?.slug,
 );
 const { highlighted, others } = splitHighlightedQuizzes(
   notInHero,
@@ -56,24 +59,30 @@ const { highlighted, others } = splitHighlightedQuizzes(
 // The quiz finder comes before the list of quizzes: it is the shorter way to
 // a quiz (the owner's decision, #920). Creating a quiz has a section of its
 // own after the list, which leads to the editor's landing page.
+// The closing band is as wide as the window and touches the footer, as on the
+// page of a quiz.
 export default function HomePage() {
   return (
-    <div className="mx-auto box-content flex max-w-300 flex-col gap-4 px-4 pt-4 pb-8 md:gap-8 md:pt-8 md:pb-24">
-      {featured && <HomeHero quiz={featured} />}
+    <>
+      <div className="mx-auto box-content flex max-w-300 flex-col gap-4 px-4 pt-4 pb-12 md:gap-8 md:pt-8 md:pb-24">
+        {featured && <HomeHero quiz={featured} />}
 
-      <HomeFeatured quizzes={highlighted} />
+        <HomeFeatured quizzes={highlighted} />
 
-      <QuizFinder catalogue={QUIZ_CATALOGUE} />
+        <QuizFinder catalogue={QUIZ_CATALOGUE} />
 
-      <HomeQuizzes quizzes={others} catalogue={QUIZ_CATALOGUE} />
+        <HomeQuizzes quizzes={others} catalogue={QUIZ_CATALOGUE} />
 
-      <HomeEditorPromo to={PATHS.editorLanding} />
+        <HomeEditorPromo to={PATHS.editorLanding} />
 
-      <HomePress entries={HOME_PRESS} />
+        <HomePress entries={HOME_PRESS} />
 
-      <PartnersList sections={HOME_PARTNER_SECTIONS} />
+        <PartnersList sections={HOME_PARTNER_SECTIONS} />
 
-      <HomeContact />
-    </div>
+        <HomeContact />
+      </div>
+
+      <QuizClosingBand slug={HOME_CLOSING_SLUG} colors={HOME_HERO_COLORS} />
+    </>
   );
 }

@@ -18,7 +18,7 @@ describe("getSurveyRecordKey()", () => {
 
     it("is the key the slug of the quiz names", () => {
       expect(getSurveyRecordKey({ id: SURVEY_ID, projectId: PROJECT_ID })).toBe(
-        getSessionStorageKey(getProjectId("mypolitics") ?? ""),
+        getSessionStorageKey(getProjectId("qt-2025") ?? ""),
       );
     });
   });

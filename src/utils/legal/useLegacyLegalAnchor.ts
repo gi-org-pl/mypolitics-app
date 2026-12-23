@@ -6,7 +6,11 @@ import { LEGACY_LEGAL_ANCHORS } from "@/constants/legal";
 // hash that is not one.
 export const toLegalAnchor = (hash: string): string | undefined => {
   try {
-    return LEGACY_LEGAL_ANCHORS[decodeURIComponent(hash.replace(/^#/, ""))];
+    const anchor = decodeURIComponent(hash.replace(/^#/, ""));
+
+    return Object.hasOwn(LEGACY_LEGAL_ANCHORS, anchor)
+      ? LEGACY_LEGAL_ANCHORS[anchor]
+      : undefined;
   } catch {
     return undefined;
   }

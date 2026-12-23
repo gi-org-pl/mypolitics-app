@@ -12,7 +12,7 @@ const LONG_EXPLANATION = [
   "Konkordat to umowa międzynarodowa zawierana między państwem a Stolicą Apostolską, która reguluje położenie Kościoła katolickiego w danym kraju.",
   "W Polsce obowiązuje konkordat podpisany w 1993 roku i ratyfikowany w 1998 roku. Określa on między innymi zasady nauczania religii w szkołach publicznych, skutki cywilne małżeństw wyznaniowych, status prawny kościelnych osób prawnych oraz zasady finansowania uczelni katolickich.",
   "Zwolennicy jego utrzymania wskazują na stabilność relacji państwa z Kościołem, a przeciwnicy na nierówne traktowanie innych wyznań i osób niewierzących.",
-].join(" ");
+].join("\n\n");
 
 const meta: Meta<typeof SurveyQuestion> = {
   title: "Survey/SurveyQuestion",
@@ -36,6 +36,14 @@ export const ExplanationFallback: Story = {
   args: {
     explanation:
       "Działanie lub wypowiedź, które w opinii osób wierzących znieważają ich wiarę, symbole religijne lub praktyki.",
+  },
+};
+
+export const ExplanationOpensWithQuestion: Story = {
+  args: {
+    question: "Czy wszystkie państwa UE używają euro?",
+    explanation:
+      "Co to znaczy? Euro to wspólna waluta wprowadzona w 1999 r., a w gotówce od 2002 r.",
   },
 };
 

@@ -1,17 +1,17 @@
 {
   "project": {
     "name": {
-      "pl": "Quiz historyczny „Dylematy przeszłości“"
+      "pl": "Quiz historyczny „Dylematy przeszłości”"
     },
     "defaultLanguage": "pl",
     "supportedLanguages": ["pl"]
   },
   "survey": {
     "title": {
-      "pl": "Quiz historyczny „Dylematy przeszłości“"
+      "pl": "Quiz historyczny „Dylematy przeszłości”"
     },
     "description": {
-      "pl": "Spróbuj spojrzeć na historię oczami ludzi, którzy musieli podejmować trudne decyzje, nie znając ich przyszłych konsekwencji. Sprawdź, jak oceniasz historyczne wybory i czy w obliczu dylematów bliżej Ci do kompromisu czy walki o ideały"
+      "pl": "Spróbuj spojrzeć na historię oczami ludzi, którzy musieli podejmować trudne decyzje, nie znając ich przyszłych konsekwencji. Sprawdź, jak oceniasz historyczne wybory i czy w obliczu dylematów bliżej Ci do kompromisu czy walki o ideały."
     },
     "type": "COMMUNITY",
     "isPublic": false,
@@ -3355,5 +3355,5 @@
       "copies": []
     }
   ],
-  "tags": ["history"]
+  "tags": ["history", "funding-fm"]
 }

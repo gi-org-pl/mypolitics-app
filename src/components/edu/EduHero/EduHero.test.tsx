@@ -14,7 +14,7 @@ describe("<EduHero />", () => {
       );
 
       expect(
-        screen.getByRole("heading", { level: 1, name: "Quizy Edukacyjne" }),
+        screen.getByRole("heading", { level: 1, name: "Quizy edukacyjne" }),
       ).toBeInTheDocument();
     });
 

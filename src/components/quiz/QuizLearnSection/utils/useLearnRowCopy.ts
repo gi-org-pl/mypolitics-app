@@ -1,10 +1,13 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 
 import type { QuizLearnRowKind } from "../QuizLearnSection.types";
 
 // The sentence of a row and its line of explanation. The identity's line
 // counts the results of the quiz's archetype; when those are not identities
-// (states, styles, parties) the row speaks of a result instead.
+// (states, styles, parties) the row speaks of a result instead. The map's line
+// names no axis: a compass has the axes its author chose, and their names are
+// not written to stand in a sentence.
 export const useLearnRowCopy = (
   kind: QuizLearnRowKind,
   archetypeCount: number,
@@ -16,7 +19,7 @@ export const useLearnRowCopy = (
     case "map":
       return {
         title: t`Zobaczysz, gdzie stoisz na mapie poglądów.`,
-        text: t`Dwie osie - gospodarka i światopogląd - i Twoje miejsce między nimi.`,
+        text: t`Dwie osie i Twoje miejsce między nimi.`,
       };
     case "identity":
       return areIdentities
@@ -26,7 +29,7 @@ export const useLearnRowCopy = (
           }
         : {
             title: t`Poznasz wynik, który najlepiej Cię opisuje.`,
-            text: t`Jeden z ${archetypeCount} wyników, z opisem i dopasowaniem w procentach.`,
+            text: t`Jeden z ${plural(archetypeCount, { one: "# wyniku", few: "# wyników", many: "# wyników", other: "# wyniku" })}, z opisem i dopasowaniem w procentach.`,
           };
     case "ranking":
       return {

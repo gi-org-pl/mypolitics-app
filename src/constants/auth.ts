@@ -92,3 +92,7 @@ export const TURNSTILE_SITE_KEY: string | undefined = toTrimmedText(
 // draws the widget where the form asks for it.
 export const TURNSTILE_SCRIPT_URL =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+
+// How long the script of the widget may take to load before it counts as one
+// that could not be loaded.
+export const TURNSTILE_SCRIPT_TIMEOUT_MS = 15_000;

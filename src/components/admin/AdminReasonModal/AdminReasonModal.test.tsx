@@ -2,6 +2,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { renderWithInlineClose } from "@/utils/vitest/renderWithInlineClose";
 
 import { AdminReasonModal } from "./AdminReasonModal";
 import type { AdminReasonModalProps } from "./AdminReasonModal.types";
@@ -89,6 +90,30 @@ describe("<AdminReasonModal />", () => {
       fireEvent.click(screen.getByRole("button", { name: "Anuluj" }));
 
       expect(onCancel).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("when the parent renders again with a new close callback", () => {
+    it("leaves the focus where it was", () => {
+      const { rerender } = renderWithInlineClose((close) => (
+        <AdminReasonModal
+          isOpen
+          title="Przywrócić konto?"
+          label="Powód"
+          reason=""
+          onReasonChange={vi.fn()}
+          confirmLabel="Przywróć"
+          isSending={false}
+          onConfirm={vi.fn()}
+          onCancel={close}
+        />
+      ));
+      const control = screen.getByRole("textbox", { name: "Powód" });
+
+      control.focus();
+      rerender();
+
+      expect(control).toHaveFocus();
     });
   });
 });

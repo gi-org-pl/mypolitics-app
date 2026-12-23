@@ -20,7 +20,7 @@ interface MyQuizHandlersOptions {
   copyToDevice: (quizId: string) => Promise<string | undefined>;
   startNewVersion: (quizId: string) => Promise<string | undefined>;
   operations: MyQuizOperations;
-  onStale: () => void; // reads the account's quizzes again
+  onStale: (deletedId?: string) => void; // reads the list again, without a quiz just deleted from the account
 }
 
 // What the "more" menu and the main actions of the author's quizzes do. A
@@ -29,12 +29,14 @@ interface MyQuizHandlersOptions {
 // finishes after the author has left the list stays saved and opens nothing,
 // so nobody is pulled back into the editor. A published quiz of the account
 // is edited as a new version: the API starts it, this browser keeps it as a
-// draft and the editor opens it, the same way. A duplicate,
-// a file, a deletion and a draft taken back from review show on the list
-// through the store. Sending or taking back a quiz of the account changes
-// its card in place; when the API says its status had already changed, the
-// list is read again instead. Deleting asks first; a draft of the account
-// is deleted on the API.
+// draft and the editor opens it, the same way; one listed as the draft it
+// was made from is that quiz of the account, and its draft stays as it is.
+// A duplicate, a file, a deletion and a draft taken back from review show on
+// the list through the store. Sending or taking back a quiz of the account changes
+// its card in place; when the API says its status had already changed, or
+// that the session has ended, the list is read again. Deleting asks first; a
+// draft of the account is deleted on the API, a draft of this browser with
+// its copy there.
 export const useMyQuizHandlers = ({
   quizzes,
   copyToDevice,
@@ -55,11 +57,22 @@ export const useMyQuizHandlers = ({
 
     run(quizKey, "delete", () =>
       quiz.source === "device"
-        ? operations.remove(quiz.id)
+        ? deleteFromDevice(quiz.id)
         : deleteFromAccount(quiz.id),
     );
   });
   const { record } = statuses;
+
+  // The account keeps a copy of a signed-in author's draft, listed only once
+  // the draft is gone. Deleting the draft deletes the copy too, so the list
+  // is read again: the one read before would show the copy as a quiz.
+  async function deleteFromDevice(quizId: string): Promise<MyQuizTaskOutcome> {
+    const isRemoved = await operations.remove(quizId);
+
+    if (isRemoved) onStale();
+
+    return isRemoved;
+  }
 
   // A draft of the account is deleted on the API, and the list is read
   // again; a quiz the API no longer has counts as deleted. When the API
@@ -69,13 +82,12 @@ export const useMyQuizHandlers = ({
     const removed = await operations.deleteQuiz(quizId);
     const isGone = removed.ok || removed.error === "not-found";
 
-    if (
-      isGone ||
-      removed.error === "conflict" ||
-      removed.error === "signed-out"
-    )
+    if (isGone) {
+      onStale(quizId);
+      return true;
+    }
+    if (removed.error === "conflict" || removed.error === "signed-out")
       onStale();
-    if (isGone) return true;
 
     return removed.error === "conflict" || removed.error === "forbidden"
       ? removed.error
@@ -94,24 +106,32 @@ export const useMyQuizHandlers = ({
   const handlers = useMemo((): MyQuizHandlers => {
     const isOnDevice = (quizId: string) =>
       quizzes.some(({ source, id }) => source === "device" && id === quizId);
-    const changeStatus = async (quiz: MyQuiz, status: OwnerQuizMove) => {
+    const changeStatus = async (
+      quiz: MyQuiz,
+      status: OwnerQuizMove,
+    ): Promise<MyQuizTaskOutcome> => {
       const changed = await operations.changeStatus(quiz.id, status);
 
       if (changed.ok) {
-        record(quiz, changed);
+        record(quiz.id, changed);
         return true;
       }
       if (changed.error === "conflict") {
         onStale();
         return true;
       }
+      if (changed.error === "signed-out") onStale();
 
-      return false;
+      return changed.error === "signed-out" ||
+        changed.error === "forbidden" ||
+        changed.error === "not-ready"
+        ? changed.error
+        : false;
     };
     const runOn = (
       quiz: Pick<MyQuiz, "source" | "id">,
       kind: Parameters<typeof run>[1],
-      task: () => Promise<boolean>,
+      task: () => Promise<MyQuizTaskOutcome>,
     ) => run(getMyQuizKey(quiz), kind, task);
 
     return {
@@ -128,7 +148,7 @@ export const useMyQuizHandlers = ({
         }),
       onNewVersion: (quiz) =>
         runOn(quiz, "new-version", async () => {
-          const draftId = await startNewVersion(quiz.id);
+          const draftId = await startNewVersion(quiz.publishedId ?? quiz.id);
 
           if (draftId === undefined) return false;
 

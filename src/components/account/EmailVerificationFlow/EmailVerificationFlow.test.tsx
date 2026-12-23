@@ -9,6 +9,8 @@ import { renderWithSession } from "@/utils/vitest/auth/renderWithSession";
 
 import { EmailVerificationFlow } from "./EmailVerificationFlow";
 
+const MALFORMED = "To nie wygląda na adres e-mail.";
+
 const renderFlow = (
   token: string | undefined,
   client: Partial<AccountClient> = {},
@@ -57,6 +59,31 @@ describe("EmailVerificationFlow", () => {
       expect(await screen.findByRole("alert")).toHaveTextContent(
         "Coś poszło nie tak",
       );
+    });
+  });
+
+  describe("given an address the API refused", () => {
+    it("says so under the field, each time, and shows no other message", async () => {
+      const resendVerification = vi
+        .fn()
+        .mockResolvedValue({ kind: "invalid-email" });
+      renderFlow(undefined, { resendVerification });
+
+      for (const email of ["ala@wp.p", "ola@wp.p"]) {
+        const field = screen.getByLabelText("E-mail");
+
+        fireEvent.change(field, { target: { value: email } });
+        expect(screen.queryByText(MALFORMED)).toBeNull();
+        fireEvent.click(
+          screen.getByRole("button", { name: "Wyślij nowy link" }),
+        );
+
+        expect(await screen.findByText(MALFORMED)).toBeInTheDocument();
+        expect(field).toHaveFocus();
+        expect(field).toHaveValue(email);
+      }
+      expect(resendVerification).toHaveBeenCalledTimes(2);
+      expect(screen.queryByText("Coś poszło nie tak")).toBeNull();
     });
   });
 

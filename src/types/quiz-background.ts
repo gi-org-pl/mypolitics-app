@@ -28,6 +28,12 @@ export type QuizBackgroundStyle =
 // Light: a light tonal base under dark text (the section bands).
 export type QuizBackgroundMode = "dark" | "light";
 
+// The quiz a background is of.
+export interface QuizBackgroundSource {
+  slug: string; // picks the style and seeds the picture
+  colors: readonly (string | undefined)[]; // of the quiz's orientations, in the quiz's order
+}
+
 export interface QuizBackgroundRect {
   x: number;
   y: number;

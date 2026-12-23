@@ -36,6 +36,9 @@ describe("<OrientationGroup />", () => {
       expect(
         screen.queryByRole("button", { name: /Pokaż wszystkie/ }),
       ).not.toBeInTheDocument();
+      expect(
+        screen.getAllByTestId("orientation-name")[4].closest("button"),
+      ).toHaveFocus();
     });
   });
 

@@ -8,14 +8,16 @@ import {
   TEMPORARY_DRAFT_QUIZ_TAGS,
   TEMPORARY_DRAFT_QUIZZES,
 } from "@/services/api/temporary-quiz-data/mocked-quizzes";
+import { TEMPORARY_ORIENTATION_COLORS } from "@/services/api/temporary-quiz-data/orientation-colors";
 import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz";
 
 import { toDraftQuizBundle } from "./toDraftQuizBundle";
 
 // The generator of the bundles of the mocked quizzes made as drafts: run with
 // UPDATE_QUIZ_BUNDLES=true, it writes the bundle of every one of them from its
-// draft file (`draft-<slug>.json`) and its topics. Without it, it checks that every committed
-// bundle is still what its draft gives.
+// draft file (`draft-<slug>.json`), its topics and the colours given for it.
+// Without it, it checks that every committed bundle is still what its draft
+// gives.
 const isUpdate = process.env.UPDATE_QUIZ_BUNDLES === "true";
 const TEMPORARY_QUIZ_DATA = "src/services/api/temporary-quiz-data";
 const toDraftPath = (slug: string) =>
@@ -64,6 +66,16 @@ describe("toDraftQuizBundle", () => {
     it("carries the tags it is given", () => {
       expect(bundle.tags).toEqual(["history"]);
     });
+
+    it("gives an orientation the colour it is given, the others keep theirs", () => {
+      const [first, ...others] = bundle.survey.orientations;
+      const colored = toDraftQuizBundle(draft, [], {
+        [first.type]: { [first.generalName.pl ?? ""]: 22 },
+      }).survey.orientations;
+
+      expect(colored[0].color).toBe("22");
+      expect(colored.slice(1)).toEqual(others);
+    });
   });
 
   describe("given a file that is not a draft", () => {
@@ -97,6 +109,7 @@ describe("toDraftQuizBundle", () => {
       const bundle = toDraftQuizBundle(
         JSON.parse(readFileSync(toDraftPath(slug), "utf8")),
         TEMPORARY_DRAFT_QUIZ_TAGS[slug],
+        TEMPORARY_ORIENTATION_COLORS[slug],
       );
 
       if (isUpdate) {

@@ -1,5 +1,4 @@
 import { useLingui } from "@lingui/react/macro";
-import type { KeyboardEvent } from "react";
 
 import chevronIcon from "@/assets/icons/chevron-down.svg";
 import { ColorChoice } from "@/components/editor/ColorChoice/ColorChoice";
@@ -31,10 +30,6 @@ export const CornerColorButton = ({
   const { t } = useLingui();
   const menu = useMenuPopover();
   const title = t`Kolor ćwiartki: ${name}`;
-  const handleKeyDown = (event: KeyboardEvent) => {
-    if (menu.isOpen && event.key === "Escape") event.stopPropagation();
-    menu.onKeyDown(event);
-  };
   const choice = (
     <ColorChoice
       menuId={menu.menuId}
@@ -52,7 +47,10 @@ export const CornerColorButton = ({
   );
 
   return (
-    <div className="flex flex-col items-center gap-1" onKeyDown={handleKeyDown}>
+    <div
+      className="flex flex-col items-center gap-1"
+      onKeyDown={menu.onKeyDown}
+    >
       <button
         ref={menu.buttonRef}
         type="button"

@@ -2,8 +2,9 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { QuizThumbnail } from "./QuizThumbnail";
+import type { QuizThumbnailProps } from "./QuizThumbnail.types";
 
-const ORIENTATIONS = [
+const ORIENTATIONS: QuizThumbnailProps["orientations"] = [
   { name: "A", color: "#1E88E5", imageUrl: "/a.svg" },
   { name: "B", color: "#E53935", imageUrl: "/b.svg" },
 ];
@@ -49,6 +50,18 @@ describe("<QuizThumbnail />", () => {
     });
   });
 
+  describe("given an orientation with a drawn avatar", () => {
+    it("draws it in place of the image", () => {
+      renderThumbnail(undefined, [
+        { ...ORIENTATIONS[0], avatar: { kind: "emoji", emoji: "🗽" } },
+      ]);
+
+      expect(screen.getAllByTestId("avatar-renderer")[0]).toHaveTextContent(
+        "🗽",
+      );
+    });
+  });
+
   describe("while it moves on", () => {
     it("slides the next orientation in from the right", () => {
       renderThumbnail({ offset: 0, isShifting: true });
@@ -67,7 +80,21 @@ describe("<QuizThumbnail />", () => {
       expect(container).toHaveTextContent("F");
       expect(container.querySelector("img")).toBeNull();
     });
+
+    it("shows a whole emoji when the name starts with one", () => {
+      render(
+        <QuizThumbnail
+          slug="klimat"
+          name="🌳 Klimat"
+          colors={["#1E88E5"]}
+          orientations={[]}
+        />,
+      );
+
+      expect(screen.getByText("🌳")).toBeInTheDocument();
+    });
   });
+
   describe("given no shift", () => {
     it("rests on the first orientation", () => {
       const { container } = render(

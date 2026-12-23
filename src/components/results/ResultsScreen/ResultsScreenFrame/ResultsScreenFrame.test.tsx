@@ -1,8 +1,9 @@
 import { screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { Survey } from "@/types/survey";
+import { storeSurveyRecord } from "@/utils/survey/session/hasStartedSurvey.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
@@ -37,6 +38,10 @@ const renderFrame = (survey?: Survey) =>
 
 const getStart = () => screen.getByRole("link", { name: "Rozpocznij" });
 
+// The part of the page the sheet stands on.
+const getSection = () =>
+  screen.getByText("The sheet of the result").parentElement?.parentElement;
+
 describe("<ResultsScreenFrame />", () => {
   describe("given a quiz of myPolitics", () => {
     it("shows its band and takes it again from its slug", () => {
@@ -50,7 +55,7 @@ describe("<ResultsScreenFrame />", () => {
       expect(screen.getByTestId("results-quiz-band")).toHaveTextContent(
         "Quiz testowy",
       );
-      expect(getStart()).toHaveAttribute("href", "/surveys/mypolitics");
+      expect(getStart()).toHaveAttribute("href", "/surveys/qt-2025");
     });
 
     it("stands the result on the light background of the quiz", () => {
@@ -64,6 +69,13 @@ describe("<ResultsScreenFrame />", () => {
         "true",
       );
       expect(sheet.parentElement).toHaveClass("relative", "max-w-178");
+    });
+
+    it("takes the height a short result leaves over", () => {
+      renderFrame(createSurvey({ projectId: MYPOLITICS_PROJECT_ID }));
+
+      expect(getSection()).toHaveAttribute("data-fills-main");
+      expect(getSection()).toHaveClass("grow", "shrink-0");
     });
   });
 
@@ -81,6 +93,24 @@ describe("<ResultsScreenFrame />", () => {
   });
 
   describe("given a quiz of the community", () => {
+    afterEach(() => localStorage.clear());
+
+    it("says to continue it when the taker has begun it again", () => {
+      storeSurveyRecord("project-of-the-api", { answers: 2 });
+      renderFrame(
+        createSurvey({
+          projectId: "project-of-the-api",
+          isOfficial: false,
+          slugs: ["moj-quiz"],
+        }),
+      );
+
+      expect(screen.getByRole("link", { name: "Kontynuuj" })).toHaveAttribute(
+        "href",
+        "/surveys/moj-quiz",
+      );
+    });
+
     it("takes it again at its main slug", () => {
       renderFrame(
         createSurvey({
@@ -131,6 +161,13 @@ describe("<ResultsScreenFrame />", () => {
       expect(screen.queryByTestId("results-quiz-band")).not.toBeInTheDocument();
       expect(screen.queryByRole("link")).not.toBeInTheDocument();
       expect(screen.getByText("The sheet of the result")).toBeInTheDocument();
+    });
+
+    it("takes the height the page leaves over, as the result will", () => {
+      renderFrame();
+
+      expect(getSection()).toHaveAttribute("data-fills-main");
+      expect(getSection()).toHaveClass("grow", "shrink-0");
     });
   });
 });

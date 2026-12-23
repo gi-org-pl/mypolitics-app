@@ -29,7 +29,7 @@ describe("useStatusOverrides()", () => {
       const quizzes = [ACCOUNT_DRAFT, DEVICE_DRAFT];
       const { result } = renderHook(() => useStatusOverrides(quizzes));
 
-      act(() => result.current.record(ACCOUNT_DRAFT, SENT));
+      act(() => result.current.record(ACCOUNT_DRAFT.id, SENT));
 
       expect(result.current.quizzes.map(({ status }) => status)).toEqual([
         "in-review",
@@ -45,10 +45,41 @@ describe("useStatusOverrides()", () => {
         { initialProps: { quizzes: [ACCOUNT_DRAFT] } },
       );
 
-      act(() => result.current.record(ACCOUNT_DRAFT, SENT));
+      act(() => result.current.record(ACCOUNT_DRAFT.id, SENT));
       rerender({ quizzes: [{ ...ACCOUNT_DRAFT, status: "published" }] });
 
       expect(result.current.quizzes[0].status).toBe("published");
+    });
+  });
+
+  describe("when a quiz is sent and then taken back", () => {
+    it("shows the last change, whatever the list had", () => {
+      const quizzes: MyQuiz[] = [
+        { ...ACCOUNT_DRAFT, status: "returned", reviewNote: "Pytanie 4." },
+      ];
+      const { result } = renderHook(() => useStatusOverrides(quizzes));
+
+      act(() => result.current.record(ACCOUNT_DRAFT.id, SENT));
+      act(() =>
+        result.current.record(ACCOUNT_DRAFT.id, {
+          status: "DRAFT",
+          reviewNote: null,
+        }),
+      );
+
+      expect(result.current.quizzes[0].status).toBe("draft");
+      expect(result.current.quizzes[0].reviewNote).toBeUndefined();
+    });
+  });
+
+  describe("when the quiz has left the list meanwhile", () => {
+    it("changes nothing", () => {
+      const quizzes = [DEVICE_DRAFT];
+      const { result } = renderHook(() => useStatusOverrides(quizzes));
+
+      act(() => result.current.record(ACCOUNT_DRAFT.id, SENT));
+
+      expect(result.current.quizzes).toEqual(quizzes);
     });
   });
 });

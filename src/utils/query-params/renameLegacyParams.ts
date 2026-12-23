@@ -7,13 +7,17 @@ import { LEGACY_QUERY_PARAMS } from "@/constants/query-params";
 export const renameLegacyParams = (
   params: URLSearchParams,
 ): URLSearchParams | undefined => {
-  if (![...params.keys()].some((key) => key in LEGACY_QUERY_PARAMS))
+  if (
+    ![...params.keys()].some((key) => Object.hasOwn(LEGACY_QUERY_PARAMS, key))
+  )
     return undefined;
 
   const renamed = new URLSearchParams();
 
   for (const [key, value] of params) {
-    const current = LEGACY_QUERY_PARAMS[key];
+    const current = Object.hasOwn(LEGACY_QUERY_PARAMS, key)
+      ? LEGACY_QUERY_PARAMS[key]
+      : undefined;
 
     if (current === undefined) renamed.append(key, value);
     else if (!params.has(current)) renamed.append(current, value);

@@ -25,5 +25,5 @@ export const getPillContent = ({
     return { text: categoryText, count };
   }
 
-  return { text: toTrimmedText(quizName) };
+  return { text: toTrimmedText(quizName), isQuizName: true };
 };

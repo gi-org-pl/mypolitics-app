@@ -30,8 +30,8 @@ export const EDU_QUIZZES: Record<EduQuizGroup, EduQuizOwn[]> = {
     },
     {
       slug: "history",
-      name: msg`Quiz historyczny „Dylematy przeszłości“`,
-      description: msg`Spróbuj spojrzeć na historię oczami ludzi, którzy musieli podejmować trudne decyzje, nie znając ich przyszłych konsekwencji. Sprawdź, jak oceniasz historyczne wybory i czy w obliczu dylematów bliżej Ci do kompromisu czy walki o ideały`,
+      name: msg`Quiz historyczny „Dylematy przeszłości”`,
+      description: msg`Spróbuj spojrzeć na historię oczami ludzi, którzy musieli podejmować trudne decyzje, nie znając ich przyszłych konsekwencji. Sprawdź, jak oceniasz historyczne wybory i czy w obliczu dylematów bliżej Ci do kompromisu czy walki o ideały.`,
     },
   ],
   partners: [
@@ -238,7 +238,7 @@ export const EDU_GUIDE_CHAPTERS: EduCardItem[] = [
     id: "educational-quizzes",
     icon: "rules",
     heading: msg`Czym są quizy edukacyjne`,
-    text: msg`Quiz, który uczy: każde pytanie ma wyjaśnienie tematu.`,
+    text: msg`Quiz, który uczy: wiele pytań ma wyjaśnienie tematu.`,
   },
   {
     id: "in-class",

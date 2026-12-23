@@ -10,8 +10,9 @@ import type { QuizBundleColors } from "@/types/quiz-mock";
 // candidate - keeps its colour. Each fits its orientation by association; no
 // two orientations of one card are the same. A party whose image is a tile of
 // the asset library has the colour of the tile instead (`party-tile-colors.ts`),
-// so it has no entry here. The bundle generator
-// (`toQuizBundle`) writes them; read only by its test.
+// so it has no entry here. A quiz made as a draft has an entry when its draft
+// gives no colours. The bundle generators (`toQuizBundle`,
+// `toDraftQuizBundle`) write them; read only by their tests.
 
 export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
   "600-pytan": {
@@ -115,7 +116,7 @@ export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
     IDEOLOGY: {
       Liberalizm: 17,
       Libertarianizm: 29,
-      "Konserwatyzmy liberalizm": 21,
+      "Konserwatywny liberalizm": 21,
       Konserwatyzm: 35,
       Nacjonalizm: 36,
       Socjalliberalizm: 26,
@@ -250,6 +251,44 @@ export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
       Heteroseksualizm: 41,
       Biseksualizm: 22,
       Aseksualizm: 24,
+    },
+  },
+  // Its draft has no colours. Text stands on every one of them, so each is a
+  // colour white text reads on (4.5:1).
+  "local-government": {
+    IDEOLOGY: {
+      Decentralizm: 22, // the blue of the self-governing side
+      Centralizm: 14, // the red of the state
+      "Regionalizm i Metropolizacja": 38,
+      "Unitaryzm i Równomierny rozwój": 29, // earth, the whole country alike
+      "Silna Rada": 34,
+      "Silny Wójt": 39,
+      Partycypacja: 26, // the warm side, people
+      Menedżeryzm: 41, // the cold side, steel
+      "Demokracja bezpośrednia": 24,
+      "Demokracja przedstawicielska": 42,
+      Inkluzywność: 25,
+      "Tradycyjna reprezentacja": 40, // the dark suit of a notable
+      "Radykalna jawność": 44, // light, gold
+      "Ochrona prywatności i sprawności": 36, // the dark, closed side
+      "Nadzór prawny (Sądowy)": 35, // the navy of the law
+      "Nadzór merytoryczny (Rządowy)": 27, // the dark red of the government
+      Komunalizm: 23,
+      "Subsydiarność rynkowa": 28,
+    },
+    IDENTITY: {
+      "Lokalny Partycypator": 26, // as participation
+      "Samorządowy Menedżer": 40, // graphite, business
+      "Obywatelski Kontroler": 34, // clear water, transparency
+      "Metropolitalny Wizjoner": 24, // violet, vision
+      "Państwowiec-Legalista": 36, // the navy of the state and the law
+      "Strażnik Wspólnoty": 29, // earth, home
+    },
+    VALUE: {
+      "Radykalny Metropolita": 37,
+      "Purysta Antykorupcyjny": 34, // clean water
+      "Zwolennik Modelu z lat 1928–1939": 28, // sepia
+      "Likwidator Powiatów": 40, // struck off the map
     },
   },
 };

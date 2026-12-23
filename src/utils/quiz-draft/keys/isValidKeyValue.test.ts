@@ -64,6 +64,9 @@ describe("isValidKeyValue()", () => {
       expect(isValidKeyValue(orientation.website, "http://example.org")).toBe(
         false,
       );
+      expect(isValidKeyValue(orientation.website, "https://example")).toBe(
+        false,
+      );
       expect(isValidKeyValue(orientation.website, "not an address")).toBe(
         false,
       );

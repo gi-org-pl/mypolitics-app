@@ -4,9 +4,12 @@ import type {
   ApiSectionRequest,
   TranslatableText,
 } from "@/types/survey-publish";
+import { uniqueBy } from "@/utils/array/uniqueBy";
+import { isBlank } from "@/utils/text/isBlank";
 
 import { isSectionColor } from "./isSectionColor";
 import { isSectionCopy } from "./isSectionCopy";
+import { readFilledText } from "./readFilledText";
 import { toApiColor } from "./toApiColor";
 import { toTranslatableText } from "./toTranslatableText";
 
@@ -17,7 +20,9 @@ const HEADER_REFUSED_KEY = "label.compare";
 // A result module as the API's result section, at `position`. Its values are
 // split into config and copies as the app reads them back. A copy holds every
 // language, filled from the default one; a copy with no text in any language
-// is left out, and so is a colour the API cannot take.
+// is left out, and so is a colour the API cannot take. The API refuses a
+// repeated key or id, so each goes once: the first value of a key, which is the
+// one the editor shows.
 export const toSectionRequest = (
   module: ResultModuleDraft,
   position: number,
@@ -26,7 +31,7 @@ export const toSectionRequest = (
   const config: NonNullable<ApiSectionRequest["config"]> = [];
   const copies: { key: string; value: TranslatableText }[] = [];
 
-  for (const { key, value } of module.values) {
+  for (const { key, value } of uniqueBy(module.values, (each) => each.key)) {
     if (!isSectionCopy(key, value)) {
       const setting = isSectionColor(key) ? toApiColor(value) : value;
 
@@ -34,16 +39,20 @@ export const toSectionRequest = (
     } else if (
       !(module.type === HEADER_MODULE_TYPE && key === HEADER_REFUSED_KEY)
     ) {
-      const text = toTranslatableText(languages.supported, (lang) =>
+      const texts =
         typeof value === "object"
-          ? value[lang] ||
-            value[languages.default] ||
-            Object.values(value).find(Boolean) ||
-            ""
-          : String(value),
+          ? Object.entries(value).map(([lang, text]) => ({
+              key,
+              lang,
+              value: text,
+            }))
+          : [{ key, lang: languages.default, value: String(value) }];
+      const text = toTranslatableText(languages.supported, (lang) =>
+        readFilledText(texts, key, lang, languages.default),
       );
 
-      if (Object.values(text).some(Boolean)) copies.push({ key, value: text });
+      if (!Object.values(text).every(isBlank))
+        copies.push({ key, value: text });
     }
   }
 
@@ -51,8 +60,8 @@ export const toSectionRequest = (
     type: module.type,
     position,
     column: module.column,
-    orientationIds: module.orientationIds,
-    axisIds: module.axisIds,
+    orientationIds: uniqueBy(module.orientationIds, String),
+    axisIds: uniqueBy(module.axisIds, String),
     config,
     copies,
   };

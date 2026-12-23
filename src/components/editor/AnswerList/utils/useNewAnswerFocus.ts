@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 // After an answer is created from the outline row, the focus moves to the
 // new answer's text, with the caret after what was typed, so that typing
@@ -8,7 +8,7 @@ export const useNewAnswerFocus = (answerIds: readonly string[]) => {
   const listRef = useRef<HTMLOListElement | null>(null);
   const knownRef = useRef<readonly string[] | null>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const known = knownRef.current;
 
     if (!known) return;

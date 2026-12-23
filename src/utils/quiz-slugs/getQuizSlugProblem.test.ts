@@ -39,10 +39,20 @@ describe("getQuizSlugProblem()", () => {
     });
   });
 
+  describe("given an address of the old site, which redirects", () => {
+    it.each(["wyborczy2023", "warszawski2024", "initialize"])(
+      "is reserved: %s",
+      (slug) => {
+        expect(getQuizSlugProblem(slug, [])).toBe("reserved");
+      },
+    );
+  });
+
   describe("given a word of the API's own addresses or an identifier", () => {
     it("is reserved", () => {
       expect(getQuizSlugProblem("all", [])).toBe("reserved");
       expect(getQuizSlugProblem("review-queue", [])).toBe("reserved");
+      expect(getQuizSlugProblem("mypolitics", [])).toBe("reserved");
       expect(
         getQuizSlugProblem("4f1e2d3c-5b6a-4798-8a9b-0c1d2e3f4a5b", []),
       ).toBe("reserved");
@@ -51,7 +61,7 @@ describe("getQuizSlugProblem()", () => {
 
   describe("given the address of one of the app's own quizzes", () => {
     it("is taken by the app", () => {
-      expect(getQuizSlugProblem("mypolitics", [])).toBe("app");
+      expect(getQuizSlugProblem("qt-2025", [])).toBe("app");
     });
   });
 
