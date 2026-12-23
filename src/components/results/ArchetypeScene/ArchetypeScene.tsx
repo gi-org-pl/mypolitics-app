@@ -4,12 +4,12 @@ import type { PressAnswer } from "@/components/results/AnswerScale/AnswerScale.t
 import { AnswerStage } from "@/components/results/AnswerStage/AnswerStage";
 import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
 import { SAMPLE_VALUE } from "@/constants/module-scene";
-import { addAnswers } from "@/utils/module-scene/addAnswers";
 import { getClosestEntry } from "@/utils/module-scene/getClosestEntry";
-import { toShares } from "@/utils/module-scene/toShares";
+import { addAnswers } from "@/utils/module-scene/samples/addAnswers";
+import { toShares } from "@/utils/module-scene/samples/toShares";
+import { useSampleAnswers } from "@/utils/module-scene/samples/useSampleAnswers";
+import { useSampleStatements } from "@/utils/module-scene/samples/useSampleStatements";
 import { useArrival } from "@/utils/module-scene/useArrival";
-import { useSampleAnswers } from "@/utils/module-scene/useSampleAnswers";
-import { useSampleStatements } from "@/utils/module-scene/useSampleStatements";
 import { useSceneName } from "@/utils/module-scene/useSceneName";
 
 import { MATCH_POINT_COLOR } from "./ArchetypeScene.constants";

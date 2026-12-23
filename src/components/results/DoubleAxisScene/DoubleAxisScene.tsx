@@ -4,12 +4,11 @@ import type { PressAnswer } from "@/components/results/AnswerScale/AnswerScale.t
 import { AnswerStage } from "@/components/results/AnswerStage/AnswerStage";
 import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
 import { SAMPLE_VALUE } from "@/constants/module-scene";
+import { answerValues } from "@/utils/module-scene/axis/answerValues";
+import { getAskedSide } from "@/utils/module-scene/axis/getAskedSide";
+import { useSampleAnswers } from "@/utils/module-scene/samples/useSampleAnswers";
 import { useArrival } from "@/utils/module-scene/useArrival";
-import { useSampleAnswers } from "@/utils/module-scene/useSampleAnswers";
-
 import { DoubleAxisToy } from "./DoubleAxisToy/DoubleAxisToy";
-import { answerValues } from "./utils/answerValues";
-import { getAskedSide } from "./utils/getAskedSide";
 import { useAnswerLine } from "./utils/useAnswerLine";
 import { usePoleNames } from "./utils/usePoleNames";
 import { useStatements } from "./utils/useStatements";

@@ -190,3 +190,82 @@ export const SCENE_CATEGORY_RANKING: Extract<
     },
   ],
 };
+
+export const SCENE_SINGLE_AXIS: ResolvedModuleOf<"single_axis"> = {
+  type: "single_axis",
+  id: "scene-single-axis",
+  position: 6,
+  column: "start",
+  title: "Zieleń",
+  marker: 60,
+  entry: createEntry("Życie w zieleni", 44, "#2f9e44", "fa-feather"),
+};
+
+export const SCENE_AVATAR_SINGLE_AXIS: ResolvedModuleOf<"single_axis"> = {
+  ...SCENE_SINGLE_AXIS,
+  id: "scene-avatar-single-axis",
+  entry: SCENE_AVATAR_AXIS.axis.start,
+};
+
+export const SCENE_TRAITS: ResolvedModuleOf<"traits"> = {
+  type: "traits",
+  id: "scene-traits",
+  position: 7,
+  column: "start",
+  title: "Twoje cechy",
+  traits: [
+    createEntry("Zawsze autem", 0, "#c0632b", "fa-gears").orientation,
+    createEntry("Rowerem przez cały rok", 0, "#2f9e44", "fa-feather")
+      .orientation,
+    createEntry("Bywalec rynku", 0, "#2f80ed", "fa-crown").orientation,
+  ],
+  earnedIds: ["Rowerem przez cały rok"],
+};
+
+export const SCENE_MULTI_AXIS: ResolvedModuleOf<"multi_axis"> = {
+  type: "multi_axis",
+  id: "scene-multi-axis",
+  position: 8,
+  column: "start",
+  title: "Miasto w szczegółach",
+  marker: 50,
+  groups: [
+    {
+      name: "Transport",
+      axes: [
+        {
+          id: "transport",
+          start: createEntry("Autobus", 38, "#2f9e44", "fa-feather"),
+          end: createEntry("Samochód", 69, "#c0632b", "fa-gears"),
+        },
+      ],
+    },
+    {
+      name: "Zieleń",
+      axes: [
+        {
+          id: "greenery",
+          start: createEntry("Parki", 72, "#1976be", "fa-crown"),
+          end: createEntry("Parkingi", 24, "#b57459", "fa-gears"),
+        },
+      ],
+    },
+    {
+      name: "Zabudowa",
+      axes: [
+        {
+          id: "buildings",
+          start: createEntry("Kamienice", 55, "#8443e9", "fa-church"),
+          end: createEntry("Wieżowce", 41, "#2f80ed", "fa-check-to-slot"),
+        },
+      ],
+    },
+  ],
+};
+
+// The same axes in the only group of the module, which has no name.
+export const SCENE_ONE_GROUP: ResolvedModuleOf<"multi_axis"> = {
+  ...SCENE_MULTI_AXIS,
+  id: "scene-one-group",
+  groups: [{ axes: SCENE_MULTI_AXIS.groups.flatMap(({ axes }) => axes) }],
+};

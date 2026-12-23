@@ -1,10 +1,9 @@
 import type { Ref } from "react";
 
 import { OrientationAvatar } from "@/components/shared/OrientationAvatar/OrientationAvatar";
+import type { PoleSide } from "@/types/module-scene";
 import type { Orientation } from "@/types/orientation";
-
 import { SMALLEST_PORTRAIT } from "../DoubleAxisScene.constants";
-import type { PoleSide } from "../DoubleAxisScene.types";
 
 interface PolePortraitProps {
   ref: Ref<HTMLDivElement>;

@@ -3,7 +3,7 @@ import { PointThrow } from "@/components/results/PointThrow/PointThrow";
 import { SampleStatement } from "@/components/results/SampleStatement/SampleStatement";
 import { SceneStage } from "@/components/results/SceneStage/SceneStage";
 import { AMBIENT_PACE_CLASS_NAME } from "@/constants/motion";
-import { useSampleQuestion } from "@/utils/module-scene/useSampleQuestion";
+import { useSampleQuestion } from "@/utils/module-scene/samples/useSampleQuestion";
 
 import { NOBODY } from "./AnswerStage.constants";
 import type { AnswerStageProps } from "./AnswerStage.types";

@@ -2,11 +2,10 @@ import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 
 import { SAMPLE_ANSWERS } from "@/constants/module-scene";
-
+import type { PoleSide, PoleValues } from "@/types/module-scene";
+import { answerValues } from "@/utils/module-scene/axis/answerValues";
+import { getAskedSide } from "@/utils/module-scene/axis/getAskedSide";
 import { HIGH_VALUE } from "../DoubleAxisScene.constants";
-import type { PoleSide, PoleValues } from "../DoubleAxisScene.types";
-import { answerValues } from "./answerValues";
-import { getAskedSide } from "./getAskedSide";
 
 const isBothHigh = ({ start, end }: PoleValues): boolean =>
   start >= HIGH_VALUE && end >= HIGH_VALUE;

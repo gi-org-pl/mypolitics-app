@@ -1,5 +1,5 @@
 import { SAMPLE_ANSWER_MAX_POINTS } from "@/constants/module-scene";
-import { addAnswers } from "@/utils/module-scene/addAnswers";
+import { addAnswers } from "@/utils/module-scene/samples/addAnswers";
 
 import { getAward } from "./getAward";
 

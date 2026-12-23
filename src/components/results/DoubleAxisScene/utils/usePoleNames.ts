@@ -1,9 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-
+import type { PoleSide } from "@/types/module-scene";
 import type { ResolvedAxis } from "@/types/results";
 import { toSingleLine } from "@/utils/text/toSingleLine";
-
-import type { PoleSide } from "../DoubleAxisScene.types";
 
 // What the scene calls the two sides: their names, or where they stand.
 export const usePoleNames = ({

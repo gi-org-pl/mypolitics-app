@@ -27,4 +27,19 @@ export const MODULE_SCENES: ModuleScenes = {
       ({ HorizontalBarScene }) => ({ default: HorizontalBarScene }),
     ),
   ),
+  single_axis: lazy(() =>
+    import("@/components/results/SingleAxisScene/SingleAxisScene").then(
+      ({ SingleAxisScene }) => ({ default: SingleAxisScene }),
+    ),
+  ),
+  traits: lazy(() =>
+    import("@/components/results/TraitsScene/TraitsScene").then(
+      ({ TraitsScene }) => ({ default: TraitsScene }),
+    ),
+  ),
+  multi_axis: lazy(() =>
+    import("@/components/results/MultiAxisScene/MultiAxisScene").then(
+      ({ MultiAxisScene }) => ({ default: MultiAxisScene }),
+    ),
+  ),
 };

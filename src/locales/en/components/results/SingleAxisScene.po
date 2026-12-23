@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Ta odpowiedź daje {points} z {SAMPLE_ANSWER_MAX_POINTS} możliwych punktów."
+msgstr "This answer gives {points} of {SAMPLE_ANSWER_MAX_POINTS} possible points."
+
+msgid "Pasek pokazuje, jaka część możliwych punktów jest Twoja."
+msgstr "The bar shows how many of the possible points are yours."
+
+msgid "Wynik przekracza linię, więc nazwa nabiera koloru."
+msgstr "The result passes the line, so the name takes its colour."
+
+msgid "Poniżej linii nazwa traci kolor."
+msgstr "Below the line the name loses its colour."

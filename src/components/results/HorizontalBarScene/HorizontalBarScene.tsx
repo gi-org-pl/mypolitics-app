@@ -4,8 +4,8 @@ import type { PressAnswer } from "@/components/results/AnswerScale/AnswerScale.t
 import { AnswerStage } from "@/components/results/AnswerStage/AnswerStage";
 import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
 import { SAMPLE_VALUE } from "@/constants/module-scene";
+import { useSampleAnswers } from "@/utils/module-scene/samples/useSampleAnswers";
 import { useArrival } from "@/utils/module-scene/useArrival";
-import { useSampleAnswers } from "@/utils/module-scene/useSampleAnswers";
 
 import { RaceToy } from "./RaceToy/RaceToy";
 import { getAward } from "./utils/getAward";

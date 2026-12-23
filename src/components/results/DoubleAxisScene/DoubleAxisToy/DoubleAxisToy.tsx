@@ -2,10 +2,9 @@ import type { Ref } from "react";
 
 import { OrientationChip } from "@/components/shared/OrientationChip/OrientationChip";
 import { UniversalAxis } from "@/components/shared/UniversalAxis/UniversalAxis";
+import type { PoleSide, PoleValues } from "@/types/module-scene";
 import type { ResolvedAxis } from "@/types/results";
 import { useDoubleAxisTitle } from "@/utils/results/useDoubleAxisTitle";
-
-import type { PoleSide, PoleValues } from "../DoubleAxisScene.types";
 import { PolePortrait } from "../PolePortrait/PolePortrait";
 
 interface DoubleAxisToyProps {

@@ -1,11 +1,9 @@
 import type { Ref } from "react";
-
+import { RingBurst } from "@/components/results/RingBurst/RingBurst";
 import { NoMatchMark } from "@/components/shared/NoMatchMark/NoMatchMark";
 import { ResultRing } from "@/components/shared/ResultRing/ResultRing";
 import type { Orientation } from "@/types/orientation";
 import { getMatchBand } from "@/utils/results/getMatchBand";
-
-import { MatchBurst } from "../MatchBurst/MatchBurst";
 import { PortraitLayer } from "../PortraitLayer/PortraitLayer";
 
 interface MatchPortraitProps {
@@ -45,7 +43,7 @@ export const MatchPortrait = ({
           color={color}
         />
       </PortraitLayer>
-      {band === "match" && <MatchBurst />}
+      {band === "match" && <RingBurst />}
     </div>
   );
 };

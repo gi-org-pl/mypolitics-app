@@ -8,13 +8,17 @@ import {
   SCENE_ARCHETYPE,
   SCENE_AVATAR_ARCHETYPE,
   SCENE_AVATAR_AXIS,
+  SCENE_AVATAR_SINGLE_AXIS,
   SCENE_AXIS,
   SCENE_CATEGORY_RANKING,
   SCENE_COMPASS,
   SCENE_LOW_ARCHETYPE,
+  SCENE_MULTI_AXIS,
+  SCENE_ONE_GROUP,
   SCENE_RANKING,
+  SCENE_SINGLE_AXIS,
+  SCENE_TRAITS,
 } from "@/utils/module-scene/sceneModules.fixtures";
-import { findModule } from "@/utils/result-modules/resolvedModules.fixtures";
 import { ModuleInfoDialog } from "./ModuleInfoDialog";
 
 const SHORT = "Ranking wartości najbliższych Twoim odpowiedziom.";
@@ -108,9 +112,30 @@ export const HorizontalBarEmpty: Story = {
   args: { module: describeModule({ ...SCENE_RANKING, entries: [] }) },
 };
 
-// A module without a scene keeps its illustration and the texts.
-export const WithoutScene: Story = {
-  args: { module: describeModule(findModule("traits"), TYPICAL) },
+export const SingleAxis: Story = {
+  args: { module: describeModule(SCENE_SINGLE_AXIS, SHORT) },
+};
+
+export const SingleAxisAvatar: Story = {
+  args: { module: describeModule(SCENE_AVATAR_SINGLE_AXIS, TYPICAL) },
+};
+
+export const Traits: Story = {
+  args: { module: describeModule(SCENE_TRAITS, SHORT) },
+};
+
+// With no trait of the person the scene is about the first of the quiz.
+export const TraitsNoneEarned: Story = {
+  args: { module: describeModule({ ...SCENE_TRAITS, earnedIds: [] }, LONG) },
+};
+
+export const MultiAxis: Story = {
+  args: { module: describeModule(SCENE_MULTI_AXIS, SHORT) },
+};
+
+// The axes of a module with one group have no titles, only their sides.
+export const MultiAxisOneGroup: Story = {
+  args: { module: describeModule(SCENE_ONE_GROUP) },
 };
 
 // Opened from a button and closed again, as a reader does it.

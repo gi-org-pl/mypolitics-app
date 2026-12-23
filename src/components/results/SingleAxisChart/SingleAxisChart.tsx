@@ -4,9 +4,9 @@ import { UniversalAxis } from "@/components/shared/UniversalAxis/UniversalAxis";
 import type { AxisEntry } from "@/types/axis";
 import { isNumber } from "@/utils/number/isNumber";
 import { hasOrientationTitle } from "@/utils/results/hasOrientationTitle";
+import { isAxisEmphasised } from "@/utils/results/isAxisEmphasised";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 import type { SingleAxisChartProps } from "./SingleAxisChart.types";
-import { isAxisEmphasised } from "./utils/isAxisEmphasised";
 
 export const SingleAxisChart = ({
   orientation,
