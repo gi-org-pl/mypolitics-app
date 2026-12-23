@@ -13,7 +13,9 @@ export const findModuleIssues = (
   module: ResultModuleDraft,
   axes: readonly AxisDraft[],
 ): QuizDraftIssue[] => {
-  const needs = RESULT_MODULE_REQUIREMENTS[module.type];
+  const needs = Object.hasOwn(RESULT_MODULE_REQUIREMENTS, module.type)
+    ? RESULT_MODULE_REQUIREMENTS[module.type]
+    : undefined;
   const kinds = new Set(
     axes
       .filter(({ id }) => module.axisIds.includes(id))

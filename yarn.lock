@@ -801,10 +801,10 @@
   resolved "https://registry.yarnpkg.com/@fontsource/poppins/-/poppins-5.3.1.tgz#cadb422cef9c40401b13cb3284dce0a205d43c66"
   integrity sha512-sH7ktN6Hs8VatX6SgvQCVDXk3HonZZNMPhjJT3PaY/4qhzDWKDcqydQG/550sqbjiSLrEqHTsr0EnAT+zcgq/A==
 
-"@gi-org-pl/athena@^1.5.1":
-  version "1.5.1"
-  resolved "https://registry.yarnpkg.com/@gi-org-pl/athena/-/athena-1.5.1.tgz#57f9ed09b868ff677d7f7d163cec4144994efb57"
-  integrity sha512-u84ywdQWOeZ0X3+zdSElK75KnIUbVddp96ZYqpIA7qcqkzU/8ReOPyrs8yAilcgkoBI1a6DQGwCs9+O0VKYu5A==
+"@gi-org-pl/athena@^1.5.2":
+  version "1.5.2"
+  resolved "https://registry.yarnpkg.com/@gi-org-pl/athena/-/athena-1.5.2.tgz#11c665e066d9f8808de8cb515f251f0ed673cc75"
+  integrity sha512-I8tQ06sktJVm1oQpx7dQjPAugM2YVGBnn2ausTt6g+S4CbOD5vKLXmG/fnWISOv1JVMZ+qqaiYV8Z4B3lroG/Q==
   dependencies:
     "@radix-ui/react-checkbox" "^1.4.1"
     "@radix-ui/react-dropdown-menu" "^2.2.1"

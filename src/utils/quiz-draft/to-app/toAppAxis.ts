@@ -19,7 +19,9 @@ export const toAppAxis = (
   return {
     id: axis.id,
     name: readText(axis.copies, "name", lang, defaultLang),
-    type: APP_AXIS_TYPES[axis.kind] ?? axis.kind,
+    type: Object.hasOwn(APP_AXIS_TYPES, axis.kind)
+      ? APP_AXIS_TYPES[axis.kind]
+      : axis.kind,
     description: readText(axis.copies, "description", lang, defaultLang),
     negativeOrientationIds: axis.sides.start,
     positiveOrientationIds: axis.sides.end,

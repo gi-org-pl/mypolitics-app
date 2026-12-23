@@ -59,7 +59,11 @@ export const useQuizLanding = (
       address,
       start:
         isQuizMigrated(load) === true
-          ? { type: "survey", slug: address ?? slug }
+          ? {
+              type: "survey",
+              slug: address ?? slug,
+              projectId: load.survey.projectId,
+            }
           : legacyStart,
     };
   }

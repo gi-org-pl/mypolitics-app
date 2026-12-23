@@ -1,7 +1,19 @@
+// The paths with an identifier in them, and what analytics sees in their
+// place: whoever has the identifier of a result can read the result, and the
+// one of a draft, an account or a quiz under review points at a person's
+// work. The router matches without regard to letter case, so these do the
+// same, and everything after the segment goes - only the page that tries a
+// draft out keeps its ending.
+const PRIVATE_PATHS: readonly (readonly [RegExp, string])[] = [
+  [/(^|\/)results\/.+$/i, "$1results/:resultId"],
+  [/(^|\/)editor\/(?!new\/?$).+?(\/try)?\/?$/i, "$1editor/:draftId$2"],
+  [/(^|\/)admin\/+accounts\/.+$/i, "$1admin/accounts/:accountId"],
+  [/(^|\/)admin\/+quizzes\/.+$/i, "$1admin/quizzes/:surveyId"],
+];
+
 // The address of a page as analytics may see it: no query and no fragment,
-// and the identifier of a result replaced by a placeholder - whoever has it
-// can read the result - however the path is spelled. An address that
-// cannot be read, or none, is empty.
+// and a private identifier replaced by a placeholder, however the path is
+// spelled. An address that cannot be read, or none, is empty.
 export const toAnalyticsLocation = (href: string): string => {
   let url: URL;
 
@@ -13,13 +25,16 @@ export const toAnalyticsLocation = (href: string): string => {
 
   let path = url.pathname;
 
+  // The router matches after decoding, so the check does the same.
   try {
     path = decodeURIComponent(path);
   } catch {
     // A malformed escape: the path is checked as it is.
   }
 
-  // The router matches without regard to letter case and after decoding,
-  // so the check does the same: everything after a results segment goes.
-  return `${url.origin}${path.replace(/(^|\/)results\/.+$/i, "$1results/:resultId")}`;
+  for (const [pattern, placeholder] of PRIVATE_PATHS) {
+    path = path.replace(pattern, placeholder);
+  }
+
+  return `${url.origin}${path}`;
 };

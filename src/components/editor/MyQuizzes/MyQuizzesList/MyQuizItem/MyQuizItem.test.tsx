@@ -150,6 +150,28 @@ describe("<MyQuizItem />", () => {
     });
   });
 
+  describe("given a status change the API refused with a reason", () => {
+    it.each([
+      ["send", "not-ready", "Nie wysłano: quiz ma braki."],
+      ["send", "signed-out", "Sesja wygasła. Zaloguj się ponownie."],
+      ["send", "forbidden", "Nie możesz wysłać tego quizu do sprawdzenia."],
+      ["withdraw", "signed-out", "Sesja wygasła. Zaloguj się ponownie."],
+      [
+        "withdraw",
+        "forbidden",
+        "Nie możesz wycofać tego quizu ze sprawdzania.",
+      ],
+      // A reason with no words of its own for the task.
+      ["withdraw", "conflict", "Nie udało się wycofać quizu ze sprawdzania."],
+    ] as const)("says why (%s, %s)", (kind, reason, message) => {
+      render(createMyQuiz({ source: "account", title: "Miasto" }), "card", {
+        failure: { quizKey: "account-q", kind, reason, retry: vi.fn() },
+      });
+
+      expect(screen.getByRole("alert")).toHaveTextContent(message);
+    });
+  });
+
   describe("given a quiz without a note", () => {
     it("has no note", () => {
       render(createMyQuiz({ source: "account", status: "draft" }));

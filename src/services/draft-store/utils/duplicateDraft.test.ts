@@ -163,15 +163,20 @@ describe("duplicateDraft()", () => {
   });
 
   describe("given a store that refuses the copy", () => {
-    it("gives nothing", async () => {
+    it("gives nothing and keeps no image of the copy", async () => {
       const store = createMemoryDraftStore();
       await storeDraft(store);
+      const putAsset = vi.spyOn(store, "putAsset");
       vi.spyOn(store, "create").mockResolvedValue({
         ok: false,
         error: "storage",
       });
 
       expect(await duplicateDraft(store, DRAFT_ID, OPTIONS)).toBeUndefined();
+
+      const { id } = await putAsset.mock.results[0].value;
+
+      expect(await store.getAsset(id)).toBeUndefined();
     });
   });
 

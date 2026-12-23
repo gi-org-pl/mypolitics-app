@@ -78,7 +78,7 @@ test.describe("Feature: The educational section", () => {
     await test.step("Then they see the section's landing, marked as funded", async () => {
       await expect(page).toHaveURL(EDU_PATH);
       await expect(page).toHaveTitle("Quizy edukacyjne | myPolitics");
-      await expect(getTitle(page, "Quizy Edukacyjne")).toBeVisible();
+      await expect(getTitle(page, "Quizy edukacyjne")).toBeVisible();
       await expect(
         page.getByRole("banner").getByRole("link", { name: HOME_LINK }),
       ).toBeVisible();

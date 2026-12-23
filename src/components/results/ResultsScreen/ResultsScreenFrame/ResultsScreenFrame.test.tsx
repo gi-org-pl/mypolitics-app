@@ -1,8 +1,9 @@
 import { screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { Survey } from "@/types/survey";
+import { storeSurveyRecord } from "@/utils/survey/session/hasStartedSurvey.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
@@ -81,6 +82,24 @@ describe("<ResultsScreenFrame />", () => {
   });
 
   describe("given a quiz of the community", () => {
+    afterEach(() => localStorage.clear());
+
+    it("says to continue it when the taker has begun it again", () => {
+      storeSurveyRecord("project-of-the-api", { answers: 2 });
+      renderFrame(
+        createSurvey({
+          projectId: "project-of-the-api",
+          isOfficial: false,
+          slugs: ["moj-quiz"],
+        }),
+      );
+
+      expect(screen.getByRole("link", { name: "Kontynuuj" })).toHaveAttribute(
+        "href",
+        "/surveys/moj-quiz",
+      );
+    });
+
     it("takes it again at its main slug", () => {
       renderFrame(
         createSurvey({
