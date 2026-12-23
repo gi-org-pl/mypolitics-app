@@ -317,14 +317,16 @@ describe("<SurveyPage />", () => {
   describe("when the result of the taker is calculated", () => {
     // A taker on the loader of a quiz, the loader's stay over; the address of
     // their result is then open.
-    const finishLoader = async () => {
+    const finishLoader = async (
+      survey = createMigratedSurvey(),
+      address = "/surveys/qt-2025",
+    ) => {
       vi.useFakeTimers();
       vi.mocked(createResult).mockResolvedValue(CreateResultOutcome.Stored);
       vi.mocked(getResult).mockResolvedValue(
         createResultLoad({ isCalculated: true }),
       );
 
-      const survey = createMigratedSurvey();
       const store = getSurveySessionStore(survey);
 
       store.setState(
@@ -342,12 +344,12 @@ describe("<SurveyPage />", () => {
         survey,
       });
 
-      const router = renderPage("/surveys/qt-2025");
+      const router = renderPage(address);
 
       // The quiz is read first; the loader starts once it is there.
       await act(async () => undefined);
 
-      expect(router.state.location.pathname).toBe("/surveys/qt-2025");
+      expect(router.state.location.pathname).toBe(address);
 
       for (let elapsed = 0; elapsed < LOADER_STAY_MS; elapsed += 1200) {
         await act(() => vi.advanceTimersByTimeAsync(1200));
@@ -372,6 +374,25 @@ describe("<SurveyPage />", () => {
       expect(router.state.historyAction).toBe("PUSH");
       expect(screen.getByText(RESULT_PAGE)).toBeInTheDocument();
       expect(track).toHaveBeenCalledTimes(1);
+    });
+
+    it("reports a quiz opened at its identifier by its main slug", async () => {
+      const survey = {
+        ...createMigratedSurvey(),
+        isOfficial: false,
+        slugs: ["quiz-spolecznosci", "dawny-adres"],
+      };
+
+      vi.mocked(getSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey,
+      });
+
+      await finishLoader(survey, `/surveys/${survey.id}`);
+
+      expect(track.mock.calls).toEqual([
+        ["survey_finish", { quiz: "quiz-spolecznosci" }],
+      ]);
     });
 
     it.each([
