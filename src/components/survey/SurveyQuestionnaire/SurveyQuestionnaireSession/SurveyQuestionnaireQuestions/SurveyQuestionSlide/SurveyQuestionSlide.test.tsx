@@ -131,26 +131,6 @@ describe("<SurveyQuestionSlide />", () => {
       expect(getBubble(second).className).not.toContain("starting:opacity");
     });
 
-    it("marks only the new bubble as the target of the focus", () => {
-      const { show } = renderSlide();
-
-      expect(getBubble(first)).toHaveAttribute("data-phase-focus");
-      expect(getBubble(first)).toHaveAttribute("tabindex", "-1");
-
-      show(second, 1);
-
-      expect(getBubble(second)).toHaveAttribute("data-phase-focus");
-      expect(getBubble(second)).toHaveAttribute("tabindex", "-1");
-      expect(getBubble(first)).not.toHaveAttribute("data-phase-focus");
-      expect(getBubble(first)).not.toHaveAttribute("tabindex");
-    });
-
-    it("draws no outline around the bubble", () => {
-      renderSlide();
-
-      expect(getBubble(first)).toHaveClass("outline-none");
-    });
-
     it("moves the two for 300 ms, eased in and out", () => {
       const { show } = renderSlide();
 

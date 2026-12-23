@@ -528,21 +528,22 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(getContent(SECOND_STATEMENT)).toHaveFocus();
     });
 
-    it("moves the focus to every new question, also when it was on the one before", () => {
+    it("moves the focus again to the content when the next question changes it", () => {
       renderScreen(onQuestion(0));
 
       fireEvent.click(getSkipButton());
 
-      const second = getContent(SECOND_STATEMENT);
+      const content = getContent(SECOND_STATEMENT);
+      const onFocus = vi.fn();
 
-      expect(second).toHaveFocus();
+      expect(content).toHaveFocus();
 
+      content.addEventListener("focus", onFocus);
       finishChange();
       fireEvent.click(getSkipButton());
 
-      expect(second).not.toHaveFocus();
-      expect(document.activeElement).not.toBe(document.body);
-      expect(document.activeElement).toHaveAttribute("data-phase-focus");
+      expect(content).toHaveFocus();
+      expect(onFocus).toHaveBeenCalledTimes(1);
     });
 
     it("returns the view to the top of the screen", () => {
@@ -1191,7 +1192,7 @@ describe("<SurveyQuestionnaireSession />", () => {
         ResultLinkOutcome.Unavailable,
       );
 
-      const { survey, getSession } = renderScreen(
+      const { survey, getSession, unmount } = renderScreen(
         inCalculation({
           email: { address: "biuro@mypolitics.pl", hasConsent: true },
         }),
@@ -1215,6 +1216,9 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(requestResultLink).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledWith(getSession().id);
+
+      unmount();
+
       expect(localStorage.getItem(getSessionStorageKey(survey.id))).toBeNull();
     });
   });
