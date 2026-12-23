@@ -6,42 +6,34 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { MultiAxisToy } from "./MultiAxisToy";
 
-const AXIS = {
-  id: "transport",
-  label: "Transport",
-  start: { orientation: createOrientation("bus", "Autobus") },
-  end: { orientation: createOrientation("car", "Samochód") },
-};
-
-const drawToy = (title?: string) =>
-  renderWithI18n(
-    <MultiAxisToy
-      axes={[{ ...AXIS, title }]}
-      values={[{ start: 60, end: 20 }]}
-      marker={50}
-      listRef={null}
-    />,
-  );
+const createAxis = (start: string, end: string) => ({
+  id: start,
+  label: start,
+  start: { orientation: createOrientation(start, start) },
+  end: { orientation: createOrientation(end, end) },
+});
 
 describe("<MultiAxisToy />", () => {
-  describe("given an axis of a named group", () => {
-    it("draws it under the name of the group and of the side that leads", () => {
-      drawToy("Transport");
-
-      expect(screen.getByRole("heading")).toHaveTextContent(
-        /Transport.*Autobus/,
+  describe("given several axes", () => {
+    it("draws each of them with its own percents", () => {
+      renderWithI18n(
+        <MultiAxisToy
+          axes={[
+            createAxis("Autobus", "Samochód"),
+            createAxis("Parki", "Parkingi"),
+          ]}
+          values={[
+            { start: 60, end: 20 },
+            { start: 10, end: 30 },
+          ]}
+          marker={false}
+          listRef={null}
+        />,
       );
+
       expect(
-        screen.getByRole("img", { name: "Autobus: 60%, Samochód: 20%" }),
-      ).toBeInTheDocument();
-    });
-  });
-
-  describe("given an axis without a title", () => {
-    it("draws the bar with its labels alone", () => {
-      drawToy();
-
-      expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+        screen.getAllByRole("img").map((bar) => bar.getAttribute("aria-label")),
+      ).toEqual(["Autobus: 60%, Samochód: 20%", "Parki: 10%, Parkingi: 30%"]);
     });
   });
 });

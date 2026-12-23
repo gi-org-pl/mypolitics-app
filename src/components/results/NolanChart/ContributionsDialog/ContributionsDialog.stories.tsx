@@ -22,6 +22,16 @@ const withLongNames: ResolvedNolanContributions = {
   ),
 };
 
+const { topLeft, topRight, bottomLeft, bottomRight } =
+  DEFAULT_COMPASS_QUADRANTS;
+
+const NAMED_QUADRANTS = {
+  topLeft: { ...topLeft, names: { moderate: "Miasto kompaktowe" } },
+  topRight: { ...topRight, names: { moderate: "Metropolia" } },
+  bottomLeft: { ...bottomLeft, names: { moderate: "Miasto ogród" } },
+  bottomRight: { ...bottomRight, names: { moderate: "Przedmieścia" } },
+};
+
 const meta = {
   title: "Results/NolanChart/ContributionsDialog",
   component: ContributionsDialog,
@@ -30,7 +40,8 @@ const meta = {
     horizontalName: "gospodarczo",
     verticalName: "światopoglądowo",
     position: getNolanPosition({ start: 55, end: 45 }, { start: 59, end: 41 }),
-    quadrants: DEFAULT_COMPASS_QUADRANTS,
+    quadrants: NAMED_QUADRANTS,
+    centreName: "Złoty środek",
     isOpen: true,
     onClose: fn(),
   },
@@ -51,6 +62,11 @@ export const WithDescription: Story = {
 
 export const WithRegion: Story = {
   args: { contributions: RESULT_WITH_REGION, region: RESULT_REGION },
+};
+
+// A quiz that names no place of its compass.
+export const WithoutNames: Story = {
+  args: { quadrants: DEFAULT_COMPASS_QUADRANTS, centreName: undefined },
 };
 
 export const LongName: Story = { args: { contributions: withLongNames } };

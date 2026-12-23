@@ -2,6 +2,7 @@ import { NolanSceneTitle } from "@/components/results/NolanSceneTitle/NolanScene
 import { SceneStage } from "@/components/results/SceneStage/SceneStage";
 import { useContributionsDescription } from "@/utils/compass/contributions/useContributionsDescription";
 import { getPaceStyle } from "@/utils/module-scene/getPaceStyle";
+import { hasPlaceNames } from "@/utils/results/compass-title/hasPlaceNames";
 import { useNolanTitle } from "@/utils/results/compass-title/useNolanTitle";
 
 import { CategoryStops } from "./CategoryStops/CategoryStops";
@@ -50,7 +51,9 @@ export const ContributionsScene = ({
             className="mx-auto flex w-full max-w-md min-w-0 flex-col gap-4 px-2 md:px-0"
             style={isMoved ? undefined : getPaceStyle(walk.stepMs)}
           >
-            <NolanSceneTitle {...title} />
+            {hasPlaceNames(quadrants, centreName) && (
+              <NolanSceneTitle {...title} />
+            )}
             <ContributionsMap
               zoomWindow={contributions.window}
               arrows={way.arrows}

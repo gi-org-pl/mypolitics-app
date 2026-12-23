@@ -109,7 +109,7 @@ describe("<MultiAxisChart />", () => {
       ).toEqual([
         "Światopogląd — Progresywizm",
         "Gospodarka — Wolny rynek",
-        "Polityka zagraniczna",
+        "Polityka zagraniczna — Remis",
       ]);
       expect(getGroups()).toHaveLength(3);
       expect(screen.getAllByTestId("axis-row")).toHaveLength(3);
@@ -160,11 +160,11 @@ describe("<MultiAxisChart />", () => {
   });
 
   describe("given a group whose headline axis is a tie", () => {
-    it("heads it with the group name alone", () => {
+    it("heads it with the group name and says that the sides are equal", () => {
       renderChart({ groups: [foreignPolicy] });
 
       expect(screen.getByRole("heading", { level: 3 }).textContent).toBe(
-        "Polityka zagraniczna",
+        "Polityka zagraniczna — Remis",
       );
     });
 
@@ -181,7 +181,7 @@ describe("<MultiAxisChart />", () => {
       });
 
       expect(screen.getByRole("heading", { level: 3 }).textContent).toBe(
-        "Ustrój",
+        "Ustrój — Remis",
       );
     });
   });
@@ -355,14 +355,14 @@ describe("<MultiAxisChart />", () => {
         groups: [
           {
             axes: [
-              createAxis("a", "Globalizm", "Suwerenizm", 50, 50),
+              createAxis("a", "", "Suwerenizm", 60, 40),
               createAxis("b", "Pacyfizm", "Militaryzm", 5, 95),
             ],
           },
         ],
       });
 
-      fireEvent.click(getOpenControl("Globalizm / Suwerenizm"));
+      fireEvent.click(getOpenControl("Suwerenizm"));
 
       expect(
         screen.queryByRole("heading", { level: 3 }),
@@ -625,7 +625,7 @@ describe("<MultiAxisChart />", () => {
       expect(getOpenControl("Wolny rynek")).toBeVisible();
     });
 
-    it("renders no heading on a tie and names its control after both poles", () => {
+    it("says a tie alone in the heading and names its control after both poles", () => {
       renderChart({
         groups: [
           {
@@ -637,9 +637,9 @@ describe("<MultiAxisChart />", () => {
         ],
       });
 
-      expect(
-        screen.queryByRole("heading", { level: 3 }),
-      ).not.toBeInTheDocument();
+      expect(screen.getByRole("heading", { level: 3 }).textContent).toBe(
+        "Remis",
+      );
       expect(getOpenControl("Globalizm / Suwerenizm")).toBeVisible();
     });
 
@@ -706,7 +706,7 @@ describe("<MultiAxisChart />", () => {
   });
 
   describe("given an axis with both values absent", () => {
-    it("renders an empty double-sided track and a tie", () => {
+    it("renders an empty double-sided track and names no lead", () => {
       renderChart({
         groups: [
           {
@@ -803,7 +803,7 @@ describe("<MultiAxisChart />", () => {
       ).toEqual([
         "Światopogląd — Progresywizm",
         "Gospodarka — Wolny rynek",
-        "Polityka zagraniczna",
+        "Polityka zagraniczna — Remis",
       ]);
     });
 

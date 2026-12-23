@@ -10,6 +10,9 @@ msgstr ""
 msgid "Skrócone wyniki: {quiz}"
 msgstr "Short results: {quiz}"
 
+msgid "Remis"
+msgstr "Tie"
+
 msgid "Skrócone wyniki"
 msgstr "Short results"
 

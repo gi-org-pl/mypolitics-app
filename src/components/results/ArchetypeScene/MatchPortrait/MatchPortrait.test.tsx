@@ -46,7 +46,7 @@ describe("<MatchPortrait />", () => {
         "stroke-dasharray",
         "64 100",
       );
-      expect(screen.queryByTestId("match-burst")).toBeNull();
+      expect(screen.queryByTestId("ring-burst")).toBeNull();
     });
   });
 
@@ -54,7 +54,7 @@ describe("<MatchPortrait />", () => {
     it("celebrates it", () => {
       draw(80, true);
 
-      expect(screen.getByTestId("match-burst")).toBeInTheDocument();
+      expect(screen.getByTestId("ring-burst")).toBeInTheDocument();
     });
   });
 });

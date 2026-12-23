@@ -9,6 +9,7 @@ import { getAxisValues } from "@/utils/results/compass/getAxisValues";
 import { getMapPoint } from "@/utils/results/compass/getMapPoint";
 import { getQuadrantColor } from "@/utils/results/compass/getQuadrantColor";
 import { toNolanChartProps } from "@/utils/results/compass/toNolanChartProps";
+import { hasPlaceNames } from "@/utils/results/compass-title/hasPlaceNames";
 import { useMapDescription } from "@/utils/results/compass-title/useMapDescription";
 import { useNolanTitle } from "@/utils/results/compass-title/useNolanTitle";
 import { getNolanPosition } from "@/utils/results/getNolanPosition";
@@ -63,7 +64,9 @@ export const NolanScene = ({ module }: NolanSceneProps) => {
       <SceneStage
         toy={
           <div className="mx-auto flex w-full max-w-md min-w-0 flex-col gap-4 px-2 md:px-0">
-            <NolanSceneTitle {...title} />
+            {hasPlaceNames(chart.quadrants, chart.centreName) && (
+              <NolanSceneTitle {...title} />
+            )}
             <NolanMap
               description={description}
               horizontalName={horizontalName}

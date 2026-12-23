@@ -16,7 +16,7 @@ describe("<ShortResultsAxisName />", () => {
 
   it("says that nobody leads when the sides are equal", () => {
     expect(getText({ name: "Ustrój", leadName: "", isTied: true })).toBe(
-      "Ustrój— Brak dopasowania",
+      "Ustrój— Remis",
     );
   });
 
