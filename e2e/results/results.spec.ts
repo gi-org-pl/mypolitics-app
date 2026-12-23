@@ -222,6 +222,10 @@ test.describe("Feature: Results", () => {
     await test.step("And a sample answer moves the ranking in the dialog, until they go back to their result", async () => {
       const dialog = page.getByRole("dialog", { name: "Partie" });
       const rows = dialog.getByRole("listitem");
+
+      // The bars grow from zero when the dialog opens.
+      await expect(rows.first()).toContainText(/[1-9]\d*%/);
+
       const ownRows = await rows.allTextContents();
 
       await dialog.getByRole("button", { name: "Zdecydowanie za" }).click();
