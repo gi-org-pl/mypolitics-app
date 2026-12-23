@@ -8,14 +8,14 @@ const EDU_PATH = "/edu";
 const QUIZ_PATH = "/quizzes/europe";
 const QUIZ = "myPolitics Europa 3.0 – Jakiej Europy chcesz?";
 
-// Keeps back every answer whose address matches, until it is let through.
-const hold = async (page: Page, address: string | RegExp) => {
+// Keeps the scripts of the app back until they are let through.
+const holdScripts = async (page: Page) => {
   let release = () => {};
   const released = new Promise<void>((resolve) => {
     release = resolve;
   });
 
-  await page.route(address, async (route) => {
+  await page.route(/\/assets\/[^/]+\.js$/, async (route) => {
     await released;
     await route.continue();
   });
@@ -23,41 +23,30 @@ const hold = async (page: Page, address: string | RegExp) => {
   return release;
 };
 
-test.describe("Feature: A page that is still starting", () => {
-  // Firefox gives up the loads of a page as soon as a link of it is followed,
-  // so the app never starts there after the press.
-  test.skip(
-    ({ browserName }) => browserName === "firefox",
-    "the app does not start after the press",
-  );
-
-  test("Scenario: A visitor follows a link before the app has started", async ({
+test.describe("Feature: The card of a quiz on a page that is still starting", () => {
+  test("Scenario: The app takes over the page while a visitor presses a card", async ({
     page,
   }) => {
-    const startApp = await hold(page, /\/assets\/[^/]+\.js$/);
-    const answerQuizPage = await hold(page, /\/quizzes\/europe\/?$/);
+    const startApp = await holdScripts(page);
 
     await test.step("Given a page whose scripts have not arrived yet", async () => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(EDU_PATH, { waitUntil: "commit" });
+      await expect(page.locator("[data-prehydration]").first()).toBeAttached();
     });
 
     await test.step("When they press the card of a quiz", async () => {
-      const asked = page.waitForRequest(/\/quizzes\/europe\/?$/);
-
       await page
         .getByRole("main")
         .getByRole("link", { name: QUIZ, exact: true })
-        .first()
-        .click({ noWaitAfter: true });
-      await asked;
+        .hover();
+      await page.mouse.down();
     });
 
-    await test.step("And the app starts before the page of the quiz arrives", async () => {
+    await test.step("And the app takes over before they let go", async () => {
       startApp();
-      await expect(page.locator("html")).toHaveAttribute(
-        "data-page-transition",
-      );
-      answerQuizPage();
+      await expect(page.locator("[data-prehydration]")).toHaveCount(0);
+      await page.mouse.up();
     });
 
     await test.step("Then the page of the quiz opens", async () => {
