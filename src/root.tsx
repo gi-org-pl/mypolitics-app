@@ -1,6 +1,6 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import {
   Links,
   Meta,
@@ -8,11 +8,13 @@ import {
   Scripts,
   ScrollRestoration,
   useMatches,
+  useRouteError,
 } from "react-router";
 import { TermsUpdateGate } from "./components/account/TermsUpdateGate/TermsUpdateGate";
 import { AnalyticsLoader } from "./components/consent/AnalyticsLoader/AnalyticsLoader";
 import { ConsentDialog } from "./components/consent/ConsentDialog/ConsentDialog";
 import { ConsentProvider } from "./components/consent/ConsentProvider/ConsentProvider";
+import { AppError } from "./components/shared/AppError/AppError";
 import { AuthDialogProvider } from "./components/shared/AuthDialogProvider/AuthDialogProvider";
 import { AuthSessionProvider } from "./components/shared/AuthSessionProvider/AuthSessionProvider";
 import { DebugMode } from "./components/shared/DebugMode/DebugMode";
@@ -101,6 +103,26 @@ export function Layout({ children }: { children: ReactNode }) {
  */
 export function HydrateFallback() {
   return null;
+}
+
+// What is shown when the app cannot be: an error of rendering nothing closer
+// has caught, a lazy part that did not load, or a loader that failed. (When
+// the module of a route does not load, React Router reloads the page.) It
+// stands without the providers, the header and the footer, because any of
+// them may be what failed. The error itself is only logged; React Router does
+// not log that of a loader.
+export function ErrorBoundary() {
+  const error = useRouteError();
+
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
+
+  return (
+    <I18nProvider i18n={i18n}>
+      <AppError onRetry={() => location.reload()} />
+    </I18nProvider>
+  );
 }
 
 export default function App() {
