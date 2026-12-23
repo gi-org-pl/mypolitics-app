@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
 import { EDU_QUIZZES } from "./edu";
-import { HOME_FEATURED_QUIZ_SLUG } from "./home";
 import { QUIZ_CATALOGUE } from "./quiz-catalogue";
 import { QUIZ_CATALOGUE_DATA } from "./quiz-catalogue-data";
 import { QUIZ_SPECIAL_TAGS, QUIZ_TAGS } from "./quiz-tags";
@@ -59,12 +58,12 @@ describe("QUIZ_CATALOGUE", () => {
       ).toEqual([]);
     });
 
-    it("puts one quiz in the hero, the one the home page shows", () => {
+    it("puts one quiz in the hero", () => {
       expect(
         QUIZ_CATALOGUE.filter((quiz) => quiz.specialTags?.includes("hero")).map(
           ({ slug }) => slug,
         ),
-      ).toEqual([HOME_FEATURED_QUIZ_SLUG]);
+      ).toEqual(["qt-2025"]);
     });
 
     it("uses only special tags of the dictionary, once each", () => {

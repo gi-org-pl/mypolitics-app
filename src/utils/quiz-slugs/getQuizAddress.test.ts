@@ -18,7 +18,7 @@ describe("getQuizAddress()", () => {
           projectId: "5ab50822-e95e-4c7c-a1d6-14aceb68f108",
           slugs: ["inny-adres"],
         }),
-      ).toBe("mypolitics");
+      ).toBe("qt-2025");
     });
   });
 

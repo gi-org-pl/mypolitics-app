@@ -83,7 +83,7 @@ describe("prerendered pages", () => {
 
   describe("given the page of a quiz", () => {
     it("renders the loading state of the quiz, which hydration starts from", () => {
-      expect(renderPage("/quizzes/mypolitics")).toContain('role="status"');
+      expect(renderPage("/quizzes/qt-2025")).toContain('role="status"');
     });
   });
 

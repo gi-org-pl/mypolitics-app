@@ -8,7 +8,7 @@ export const TEMPORARY_API_QUIZ_OVERRIDES: Record<
   string,
   ApiQuizBundleOverrides
 > = {
-  mypolitics: {
+  "qt-2025": {
     // The compass axes, renamed by the owner on 2026-12-12.
     axisNames: {
       "8bd5f826-1aed-409b-8a6e-da4a76189c03": "Gospodarka", // compass_x_axis

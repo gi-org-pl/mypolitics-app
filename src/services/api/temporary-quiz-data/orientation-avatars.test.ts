@@ -77,7 +77,7 @@ describe("TEMPORARY_ORIENTATION_AVATARS", () => {
         (slug) => !Object.hasOwn(TEMPORARY_MOCKED_QUIZZES, slug),
       ),
     ).toEqual([]);
-    expect(TEMPORARY_ORIENTATION_AVATARS).not.toHaveProperty("mypolitics");
+    expect(TEMPORARY_ORIENTATION_AVATARS).not.toHaveProperty("qt-2025");
     expect(TEMPORARY_ORIENTATION_AVATARS).not.toHaveProperty("prezydencki2025");
   });
 

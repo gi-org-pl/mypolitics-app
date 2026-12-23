@@ -85,7 +85,7 @@ describe("getOwnResultModules()", () => {
       ["jak-oszczedzac-wode"],
       ["60beb898-a4e4-4160-88c4-07a9931ab499"],
       [""],
-      ["MyPolitics"],
+      ["QT-2025"],
       ["constructor"],
       ["toString"],
       ["__proto__"],

@@ -28,7 +28,7 @@ const meta = {
   },
   args: {
     survey: identityResultQuiz,
-    example: getQuizExamples(identityResultQuiz, "mypolitics")[0],
+    example: getQuizExamples(identityResultQuiz, "qt-2025")[0],
   },
 } satisfies Meta<typeof QuizLearnSection>;
 

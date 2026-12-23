@@ -4,7 +4,7 @@ import type { QuizCatalogueData } from "@/types/quiz-catalogue";
 // not edit by hand. To regenerate: UPDATE_QUIZ_CATALOGUE=true yarn vitest
 // run src/constants/quiz-catalogue-data.test.ts, then yarn lint:fix.
 export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
-  mypolitics: {
+  "qt-2025": {
     questionCount: 102,
     minutes: 15,
     takers: 398_129,

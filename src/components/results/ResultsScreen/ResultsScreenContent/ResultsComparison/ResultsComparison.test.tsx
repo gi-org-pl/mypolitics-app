@@ -960,7 +960,7 @@ describe("<ResultsComparison />", () => {
             {...moduleTaker}
             survey={{
               ...moduleTaker.survey,
-              projectId: QUIZ_PROJECT_IDS.mypolitics,
+              projectId: QUIZ_PROJECT_IDS["qt-2025"],
             }}
             linkPeople={LINK}
           />
@@ -973,7 +973,7 @@ describe("<ResultsComparison />", () => {
         screen.getByRole("link", { name: "Rozwiąż quiz i dołącz" }),
       ).toHaveAttribute(
         "href",
-        `/surveys/mypolitics?compare=${LINK_IDS.join(".")}`,
+        `/surveys/qt-2025?compare=${LINK_IDS.join(".")}`,
       );
     });
 

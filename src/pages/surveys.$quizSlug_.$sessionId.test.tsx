@@ -30,9 +30,9 @@ const renderPage = (address: string) => {
 describe("<LegacySurveyPage />", () => {
   describe("given the legacy address of a session of a known quiz", () => {
     it("replaces the address with the questionnaire of the quiz, dropping the identifier", () => {
-      const router = renderPage("/surveys/mypolitics/abc");
+      const router = renderPage("/surveys/qt-2025/abc");
 
-      expect(router.state.location.pathname).toBe("/surveys/mypolitics");
+      expect(router.state.location.pathname).toBe("/surveys/qt-2025");
       expect(router.state.historyAction).toBe("REPLACE");
       expect(screen.getByText(QUESTIONNAIRE)).toBeInTheDocument();
     });
@@ -42,6 +42,18 @@ describe("<LegacySurveyPage />", () => {
 
       expect(router.state.location.pathname).toBe("/surveys/Prezydencki2025");
     });
+  });
+
+  describe("given a session at the standing address of the quiz in the hero", () => {
+    it.each(["mypolitics", "MyPolitics"])(
+      "leads /surveys/%s/abc to the quiz that had the address before",
+      (slug) => {
+        const router = renderPage(`/surveys/${slug}/abc`);
+
+        expect(router.state.location.pathname).toBe("/surveys/qt-2025");
+        expect(router.state.historyAction).toBe("REPLACE");
+      },
+    );
   });
 
   describe("given a slug the app does not know", () => {

@@ -26,7 +26,7 @@ API (`api.mypolitics.pl`). It is not part of the app's code: once the API serves
 
 | Quiz (slug)                                                                       | In the API                   | Data here                                                                              |
 | --------------------------------------------------------------------------------- | ---------------------------- | -------------------------------------------------------------------------------------- |
-| `mypolitics` (the identity quiz)                                                  | yes, without result sections | its list, its export and its bundle (made from the export, the list and its overrides) |
+| `qt-2025` (the identity quiz)                                                     | yes, without result sections | its list, its export and its bundle (made from the export, the list and its overrides) |
 | `prezydencki2025` (Prezydencki 2025)                                              | yes, without result sections | its list, its export and its bundle                                                    |
 | `wyborczy-2023`, `warszawski-radar-wyborczy`, `eurowyborczy-2024`, `polityka-usa` | no                           | its list, its bundle (made from the list and the legacy data) and its legacy data      |
 | `2137values`, `600-pytan`, `polskie-lata-90`, `kraje-starozytne`                  | no                           | the same                                                                               |
@@ -97,7 +97,7 @@ draft file is imported in the editor and sent for review like any other.
 
 ### A quiz of the API
 
-The app still reads `mypolitics` and `prezydencki2025` from the API; their bundles are what the migration uploads. To
+The app still reads `qt-2025` and `prezydencki2025` from the API; their bundles are what the migration uploads. To
 refresh them after a change in the API:
 
 ```sh

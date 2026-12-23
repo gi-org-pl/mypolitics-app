@@ -144,7 +144,7 @@ describe("readProject()", () => {
   describe("given the live shapes", () => {
     it("reads the project of the identity quiz", () => {
       expect(
-        readProject(identityQuizProject, QUIZ_PROJECT_IDS.mypolitics),
+        readProject(identityQuizProject, QUIZ_PROJECT_IDS["qt-2025"]),
       ).toEqual({
         status: SurveyLoadStatus.Ready,
         project: {
