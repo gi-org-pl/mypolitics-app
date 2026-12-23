@@ -29,7 +29,7 @@ const press = (code: string, slots = SLOTS) => {
   const containers = [...slots.keys()].map((id) => ({
     id,
     disabled: false,
-    data: { current: { kind: "slot" } },
+    data: { current: { kind: id.startsWith("slot:") ? "slot" : "item" } },
   }));
 
   vi.spyOn(event, "preventDefault");
@@ -80,6 +80,17 @@ describe("getEditorKeyboardCoordinates()", () => {
     });
   });
 
+  describe("given a list item that is in the way of a slot", () => {
+    it("moves onto the slot, where the pill can be dropped", () => {
+      const rects = new Map([
+        ["questions:q1", rect(0, 100)],
+        ["slot:below", rect(0, 200)],
+      ]);
+
+      expect(press("ArrowDown", rects).coordinates).toEqual({ x: 0, y: 200 });
+    });
+  });
+
   describe("given a key that is not an arrow", () => {
     it("leaves the item where it is", () => {
       expect(press("KeyA").coordinates).toBeUndefined();
@@ -107,7 +118,11 @@ describe("getEditorKeyboardCoordinates()", () => {
               droppableRects: slots,
               droppableContainers: {
                 getEnabled: () =>
-                  [...slots.keys()].map((id) => ({ id, disabled: false })),
+                  [...slots.keys()].map((id) => ({
+                    id,
+                    disabled: false,
+                    data: { current: { kind: "slot" } },
+                  })),
                 get: () => undefined,
               },
               over: over ? { id: over } : null,
