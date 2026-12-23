@@ -38,7 +38,7 @@ export const FriendNarrow: Story = {
   globals: narrow,
 };
 
-// A group of three, measured against the first friend.
+// A group of three.
 export const Group: Story = {
   args: { questions: groupQuestions, people: groupPeople },
 };

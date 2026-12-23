@@ -919,11 +919,14 @@ describe("<ResultsComparison />", () => {
 
       await waitFor(() => expect(queryBar()).toBeInTheDocument());
 
-      expect(
-        localStorage.getItem(
-          `mypolitics:comparison:link:${LINK_IDS.join(".")}`,
-        ),
-      ).not.toBeNull();
+      // The comparison is written in an effect after it is drawn.
+      await waitFor(() =>
+        expect(
+          localStorage.getItem(
+            `mypolitics:comparison:link:${LINK_IDS.join(".")}`,
+          ),
+        ).not.toBeNull(),
+      );
       expect(
         localStorage.getItem(`mypolitics:comparison:${TAKER_ID}`),
       ).toBeNull();
@@ -1016,7 +1019,8 @@ describe("<ResultsComparison />", () => {
       expect(
         within(queryBar() as HTMLElement).getByTestId("summary-names"),
       ).toHaveTextContent("Ty i Znajomy");
-      expect(onLinkUsed).toHaveBeenCalled();
+      // The link is let go in an effect after the comparison is drawn.
+      await waitFor(() => expect(onLinkUsed).toHaveBeenCalled());
       expect(keptWhenLetGo).toEqual([true]);
       expect(
         localStorage.getItem(`mypolitics:comparison:${TAKER_ID}`),

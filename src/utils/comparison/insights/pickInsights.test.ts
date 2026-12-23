@@ -54,6 +54,21 @@ describe("pickInsights()", () => {
     });
   });
 
+  describe("given orientations everyone has the same value of", () => {
+    const { agree, differ } = pickInsights(
+      [0, 6, 0].map((spread, index) => toOrientation(`o${index}`, spread)),
+      [],
+    );
+
+    it("differs only on those with a spread", () => {
+      expect(ids(differ.orientations)).toEqual(["o1"]);
+    });
+
+    it("agrees on them first", () => {
+      expect(ids(agree.orientations)).toEqual(["o0", "o2", "o1"]);
+    });
+  });
+
   describe("given nothing to pick", () => {
     it("has empty cards", () => {
       expect(pickInsights([], [])).toEqual({
