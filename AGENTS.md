@@ -32,7 +32,7 @@ When generating developer tasks based on this document:
 
 | Layer              | Tool                                                 | Min version | Notes                                                           |
 | ------------------ | ---------------------------------------------------- | ----------- | --------------------------------------------------------------- |
-| Runtime            | Node.js                                              | >= 24       | Latest LTS only.                                                |
+| Runtime            | Node.js                                              | >= 24.15    | Latest LTS only.                                                |
 | Package manager    | Yarn                                                 | >= 1.22     | Lockfile must be committed. No npm/pnpm mixing.                 |
 | Language           | TypeScript                                           | >= 5.9      | Strict mode assumed.                                            |
 | UI lib             | React                                                | >= 19       |                                                                 |
@@ -371,7 +371,7 @@ assumptions about the frame it was drawn in.
 
 ### 4.1 Fundamentals
 
-- Node 24+, Yarn 1.22+, TypeScript 5.9+ — see §1.
+- Node 24.15+, Yarn 1.22+, TypeScript 5.9+ — see §1.
 - New projects must declare engines in `package.json` matching these versions.
 
 ### 4.2 React stack
@@ -587,7 +587,7 @@ assumptions about the frame it was drawn in.
 ### 8.1 Before running anything
 
 - Run `node -v` first. The shell's default Node can be older than the required 24, and then every
-  `yarn` script and the pre-commit hook fail with errors that look unrelated. Switch to Node >= 24
+  `yarn` script and the pre-commit hook fail with errors that look unrelated. Switch to Node >= 24.15
   (e.g. `nvm use 24`) in the same shell before any script or commit. Do not bypass the hook
   (`--no-verify`) to get around a wrong Node version.
 

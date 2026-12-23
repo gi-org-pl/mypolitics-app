@@ -16,7 +16,7 @@ describe("<QuizFactChip />", () => {
       const icon = chip.querySelector("span");
 
       expect(chip).toHaveTextContent("ok. 15 min");
-      expect(icon).toHaveStyle({ maskImage: 'url("/clock.svg")' });
+      expect(icon?.style.maskImage).toBe('url("/clock.svg")');
       expect(icon).toHaveAttribute("aria-hidden", "true");
     });
   });

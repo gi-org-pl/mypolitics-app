@@ -111,12 +111,8 @@ describe("<SurveyControlsCount />", () => {
 
       rerender(withI18n(29));
 
-      expect(screen.getByText("30")).toHaveStyle({
-        transitionDuration: DURATION,
-      });
-      expect(screen.getByText("29")).toHaveStyle({
-        transitionDuration: DURATION,
-      });
+      expect(screen.getByText("30").style.transitionDuration).toBe(DURATION);
+      expect(screen.getByText("29").style.transitionDuration).toBe(DURATION);
     });
 
     it("does not animate under reduced motion", () => {

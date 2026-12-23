@@ -33,10 +33,10 @@ describe("<AccountRow />", () => {
         <AccountRow icon="/mail.svg" label="E-mail" />,
       );
 
-      const tile = container.querySelector('[aria-hidden="true"]');
-      expect(tile?.firstElementChild).toHaveStyle({
-        maskImage: 'url("/mail.svg")',
-      });
+      const icon = container.querySelector<HTMLElement>(
+        '[aria-hidden="true"] > :first-child',
+      );
+      expect(icon?.style.maskImage).toBe('url("/mail.svg")');
     });
   });
 

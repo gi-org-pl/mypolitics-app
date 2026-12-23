@@ -10,7 +10,7 @@ Project is using tools in versions listed below:
 
 | Technology | Version |
 | ---------- | ------- |
-| Node.js    | ^24.x   |
+| Node.js    | ^24.15  |
 | TypeScript | ^5.9    |
 | Yarn       | ^1.22   |
 
@@ -52,7 +52,7 @@ This is a frontend-only project that runs locally using Vite development server.
 
 This app uses Node.js and Yarn package manager. In order to set up project, follow these steps:
 
-1. Install Node.js (v24.x or higher):
+1. Install Node.js (v24.15 or higher):
    - Download from [nodejs.org](https://nodejs.org/)
    - Use a version manager like [nvm](https://github.com/nvm-sh/nvm)
 
