@@ -1,5 +1,6 @@
 import { use, useEffect, useState } from "react";
 
+import { findNewerSurveyId } from "@/services/api/client/findNewerSurveyId";
 import {
   CreateResultOutcome,
   type SurveyPhaseContentProps,
@@ -7,14 +8,19 @@ import {
 import { buildResultInput } from "@/utils/survey/result/buildResultInput";
 import { LocalSessionContext } from "@/utils/survey/session/localSessionContext";
 
-import { RESULT_STATES } from "../SurveyQuestionnaireResultsCalculation.constants";
-import { HandInState } from "../SurveyQuestionnaireResultsCalculation.types";
+import {
+  CREATE_RESULT_TIMEOUT_MS,
+  RESULT_STATES,
+} from "../SurveyQuestionnaireResultsCalculation.constants";
+import {
+  HandInState,
+  type ResultHandIn,
+} from "../SurveyQuestionnaireResultsCalculation.types";
 import { sendHandIn } from "./sendHandIn";
 import { waitForResult } from "./waitForResult";
 
-interface ReachedState {
+interface ReachedState extends ResultHandIn {
   run: number; // the run the state belongs to
-  state: HandInState;
 }
 
 // Steps 1 and 3 of a run: the hand-in is sent when the run starts, and once
@@ -22,6 +28,10 @@ interface ReachedState {
 // hand-in that was built when the phase opened - it is never changed to get
 // it accepted, and a result that already exists counts as stored - so a
 // retry and a refresh simply start from the hand-in again.
+//
+// The API refuses the answers to a quiz that was replaced by a newer version
+// with the same reply as those to a quiz that was withdrawn. So a refusal is
+// followed by a look for that version.
 //
 // The result state of the session follows the run; that is all the frame
 // reads. A run that is left - the phase is over, or a retry replaced it - is
@@ -36,7 +46,8 @@ export const useResultHandIn = (
     session: { session, setResultState },
   }: Pick<SurveyPhaseContentProps, "survey" | "session">,
   run: number,
-): HandInState => {
+): ResultHandIn => {
+  const { id, projectId, createdAt } = survey;
   const isLocal = use(LocalSessionContext) !== undefined;
   const [input] = useState(() => buildResultInput(survey, session));
   const [reached, setReached] = useState<ReachedState>({
@@ -48,8 +59,8 @@ export const useResultHandIn = (
     const controller = new AbortController();
     const { signal } = controller;
 
-    const reach = (state: HandInState) => {
-      setReached({ run, state });
+    const reach = (state: HandInState, newerSurveyId?: string) => {
+      setReached({ run, state, newerSurveyId });
       setResultState(RESULT_STATES[state]);
     };
 
@@ -57,6 +68,21 @@ export const useResultHandIn = (
       const outcome = await sendHandIn(input, signal);
 
       if (signal.aborted) return;
+
+      if (outcome === CreateResultOutcome.Refused) {
+        const newerSurveyId = await findNewerSurveyId(
+          { id, projectId, createdAt },
+          { signal, timeoutMs: CREATE_RESULT_TIMEOUT_MS },
+        );
+
+        if (signal.aborted) return;
+
+        if (newerSurveyId !== undefined) {
+          reach(HandInState.Replaced, newerSurveyId);
+
+          return;
+        }
+      }
 
       if (outcome !== CreateResultOutcome.Stored) {
         reach(HandInState.NotSaved);
@@ -83,8 +109,8 @@ export const useResultHandIn = (
     handIn();
 
     return () => controller.abort();
-  }, [input, isLocal, run, setResultState]);
+  }, [id, projectId, createdAt, input, isLocal, run, setResultState]);
 
   // A new run is sending from the render that starts it.
-  return reached.run === run ? reached.state : HandInState.Sending;
+  return reached.run === run ? reached : { state: HandInState.Sending };
 };

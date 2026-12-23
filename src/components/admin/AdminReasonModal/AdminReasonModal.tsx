@@ -12,6 +12,7 @@ import {
   INFO_DIALOG_TEXT_CLASS_NAME,
   INFO_DIALOG_TITLE_CLASS_NAME,
 } from "@/constants/dialog";
+import { useStableCallback } from "@/utils/function/useStableCallback";
 
 import { AdminDialogFailure } from "../AdminDialogFailure/AdminDialogFailure";
 import { AdminReasonField } from "../AdminReasonField/AdminReasonField";
@@ -35,6 +36,7 @@ export const AdminReasonModal = ({
   onCancel,
 }: AdminReasonModalProps) => {
   const { t } = useLingui();
+  const close = useStableCallback(onCancel);
   const descriptionId = useId();
 
   return (
@@ -42,7 +44,7 @@ export const AdminReasonModal = ({
       <Modal
         closeLabel={t`Zamknij okno`}
         isOpen={isOpen}
-        onClose={onCancel}
+        onClose={close}
         aria-describedby={description ? descriptionId : undefined}
         className={INFO_DIALOG_CLASS_NAME}
         title={<span className={INFO_DIALOG_TITLE_CLASS_NAME}>{title}</span>}

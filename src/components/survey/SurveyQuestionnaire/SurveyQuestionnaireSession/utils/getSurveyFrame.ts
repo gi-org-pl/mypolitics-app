@@ -9,6 +9,7 @@ import {
   ALMOST_DONE_LABEL,
   ALMOST_READY_LABEL,
   GO_BACK_LABEL,
+  SHORT_RESULTS_LABEL,
 } from "../SurveyQuestionnaireSession.constants";
 import type { SurveyFrame } from "../SurveyQuestionnaireSession.types";
 
@@ -63,8 +64,7 @@ export const getSurveyFrame = (
       };
     case "results-calculation":
       return { ...controls, label: ALMOST_READY_LABEL };
-    default:
-      // Short results are the results module's: no bar, and the quiz name.
-      return controls;
+    case "short-results":
+      return { ...controls, label: SHORT_RESULTS_LABEL };
   }
 };

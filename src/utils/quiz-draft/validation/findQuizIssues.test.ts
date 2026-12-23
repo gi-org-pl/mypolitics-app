@@ -60,8 +60,8 @@ describe("findQuizIssues()", () => {
     });
   });
 
-  describe("given lists over their soft limits", () => {
-    it("warns without blocking", () => {
+  describe("given lists over their limits", () => {
+    it("warns, and blocks only for the result modules", () => {
       const draft = createReadyDraft();
       const many = <Item>(item: Item, count: number): Item[] =>
         Array.from({ length: count }, () => item);
@@ -77,7 +77,7 @@ describe("findQuizIssues()", () => {
         { code: "limit.axes", tab: "basics", blocking: false },
         { code: "limit.questions", tab: "questions", blocking: false },
         { code: "limit.categories", tab: "questions", blocking: false },
-        { code: "limit.modules", tab: "results", blocking: false },
+        { code: "limit.modules", tab: "results", blocking: true },
       ]);
     });
   });

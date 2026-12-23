@@ -9,8 +9,8 @@ import {
 import { toFriendsState } from "./toFriendsState";
 
 // A friend goes by the name the taker typed - in this browser only. An empty
-// name gives the default one back. The tint, the order, the view shown and
-// an open entry stay.
+// name gives the default one back. The tint, the order, the view shown with
+// its filter, the note of the missing and an open entry stay.
 export const renameFriend = (
   state: ComparisonState,
   resultId: string,
@@ -30,6 +30,8 @@ export const renameFriend = (
       nameFriend,
     ),
     view: state.view,
+    questionFilter: state.questionFilter,
+    missing: state.missing,
     entry: state.entry,
   };
 };

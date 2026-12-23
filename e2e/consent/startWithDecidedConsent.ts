@@ -1,10 +1,7 @@
 import { test } from "@playwright/test";
 
-import {
-  CONSENT_OPTIONAL_CATEGORIES,
-  CONSENT_POLICY_VERSION,
-  CONSENT_STORAGE_KEY,
-} from "../../src/constants/consent";
+import { CONSENT_STORAGE_KEY } from "../../src/constants/consent";
+import { createDecidedConsent } from "./createDecidedConsent";
 
 // Starts every scenario of the calling spec in a browser that has already
 // answered the cookie question, refusing everything optional, so the dialog
@@ -21,16 +18,7 @@ export const startWithDecidedConsent = () => {
             localStorage: [
               {
                 name: CONSENT_STORAGE_KEY,
-                value: JSON.stringify({
-                  version: CONSENT_POLICY_VERSION,
-                  decidedAt: new Date().toISOString(),
-                  categories: Object.fromEntries(
-                    CONSENT_OPTIONAL_CATEGORIES.map((category) => [
-                      category,
-                      false,
-                    ]),
-                  ),
-                }),
+                value: createDecidedConsent(),
               },
             ],
           },

@@ -14,6 +14,26 @@ const terms = () =>
   screen.getAllByRole("term").map(({ textContent }) => textContent);
 
 describe("<GlossaryDrawer />", () => {
+  describe("given the term it is opened from", () => {
+    it("is described by the entry of that term, so it is read out with the dialog", () => {
+      renderWithI18n(<GlossaryDrawer entryId="poles" onClose={vi.fn()} />);
+
+      expect(
+        screen.getByRole("dialog", { name: "Słowniczek" }),
+      ).toHaveAccessibleDescription(/^Bieguny/);
+    });
+  });
+
+  describe("given no term", () => {
+    it("has no description", () => {
+      renderWithI18n(<GlossaryDrawer onClose={vi.fn()} />);
+
+      expect(
+        screen.getByRole("dialog", { name: "Słowniczek" }),
+      ).not.toHaveAttribute("aria-describedby");
+    });
+  });
+
   describe("when a search is typed", () => {
     it("filters the entries by their term and by their text", () => {
       renderWithI18n(<GlossaryDrawer onClose={vi.fn()} />);

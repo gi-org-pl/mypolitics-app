@@ -13,20 +13,26 @@ msgstr "Try again"
 msgid "Nie udało się wysłać linku na Twój e-mail. Twoje wyniki są gotowe. Zapisz adres strony z wynikami, żeby móc do nich wrócić."
 msgstr "We could not send the link to your e-mail. Your results are ready. Save the address of the results page to be able to come back to them."
 
+msgid "Quiz został w międzyczasie zaktualizowany i nie możemy zapisać odpowiedzi z poprzedniej wersji. Zacznij od nowa, żeby poznać swoje wyniki."
+msgstr "The quiz was updated in the meantime and we cannot save answers to its previous version. Start over to see your results."
+
 msgid "Zobacz wyniki"
 msgstr "See results"
 
-msgid "Pełne wyniki"
-msgstr "Full results"
+#~ msgid "Pełne wyniki"
+#~ msgstr "Full results"
 
 msgid "Liczenie wyników trwa dłużej niż zwykle. Twoje odpowiedzi są zapisane. Spróbuj ponownie za chwilę."
 msgstr "Calculating your results is taking longer than usual. Your answers are saved. Try again in a moment."
 
+msgid "Zacznij od nowa"
+msgstr "Start over"
+
 msgid "Nie udało się zapisać Twoich odpowiedzi. Sprawdź połączenie i spróbuj ponownie."
 msgstr "Your answers could not be saved. Check your connection and try again."
 
-msgid "Pobierz"
-msgstr "Download"
+#~ msgid "Pobierz"
+#~ msgstr "Download"
 
 msgid "Liczymy Twoje wyniki"
 msgstr "We are calculating your results"

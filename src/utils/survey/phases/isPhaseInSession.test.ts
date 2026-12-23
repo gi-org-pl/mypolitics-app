@@ -54,7 +54,7 @@ describe("isPhaseInSession()", () => {
   });
 
   describe("given a phase every session has", () => {
-    it("always has questions, demographics and results-calculation", () => {
+    it("always has questions, demographics, results-calculation and short-results", () => {
       const bare = createSurvey({ categories: [] });
       const optedOut = turnSessionCheckpointsOff(bare, createSession(bare));
 
@@ -62,6 +62,7 @@ describe("isPhaseInSession()", () => {
         "questions",
         "demographics",
         "results-calculation",
+        "short-results",
       ] as const) {
         expect(isPhaseInSession(phase, survey, session, EMAIL_ON)).toBe(true);
         expect(isPhaseInSession(phase, bare, optedOut, EMAIL_OFF)).toBe(true);
@@ -148,29 +149,13 @@ describe("isPhaseInSession()", () => {
     });
   });
 
-  describe("given the short results phase", () => {
-    it("never has short-results", () => {
-      expect(isPhaseInSession("short-results", survey, session, EMAIL_ON)).toBe(
-        false,
-      );
-      expect(
-        isPhaseInSession(
-          "short-results",
-          survey,
-          createStartedSession(survey, 5),
-          EMAIL_OFF,
-        ),
-      ).toBe(false);
-    });
-  });
-
   describe("given each of the seven phases", () => {
     it("answers for every phase of the list", () => {
       expect(
         SURVEY_PHASES.map((phase) =>
           isPhaseInSession(phase, survey, session, EMAIL_ON),
         ),
-      ).toEqual([true, true, true, true, true, true, false]);
+      ).toEqual([true, true, true, true, true, true, true]);
     });
   });
 });

@@ -18,6 +18,8 @@ const NOT_READY =
   "Liczenie wyników trwa dłużej niż zwykle. Twoje odpowiedzi są zapisane. Spróbuj ponownie za chwilę.";
 const NOT_SENT =
   "Nie udało się wysłać linku na Twój e-mail. Twoje wyniki są gotowe. Zapisz adres strony z wynikami, żeby móc do nich wrócić.";
+const UPDATED =
+  "Quiz został w międzyczasie zaktualizowany i nie możemy zapisać odpowiedzi z poprzedniej wersji. Zacznij od nowa, żeby poznać swoje wyniki.";
 const RETRY = "Spróbuj ponownie";
 const SEE_RESULTS = "Zobacz wyniki";
 const LINES = [
@@ -28,12 +30,14 @@ const LINES = [
 const STATES: SurveyResultsCalculationState[] = [
   "running",
   "failed-not-saved",
+  "quiz-updated",
   "failed-not-ready",
   "link-not-sent",
 ];
 
 const renderCard = (props: Partial<SurveyResultsCalculationProps> = {}) => {
   const onRetry = vi.fn();
+  const onStartOver = vi.fn();
   const onSeeResults = vi.fn();
 
   return {
@@ -42,11 +46,13 @@ const renderCard = (props: Partial<SurveyResultsCalculationProps> = {}) => {
         state="running"
         lines={LINES}
         onRetry={onRetry}
+        onStartOver={onStartOver}
         onSeeResults={onSeeResults}
         {...props}
       />,
     ),
     onRetry,
+    onStartOver,
     onSeeResults,
   };
 };
@@ -81,12 +87,12 @@ describe("<SurveyResultsCalculation />", () => {
       expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     });
 
-    it('shows "Pobierz" and "Pełne wyniki" disabled', () => {
+    it('shows "Zobacz pełne wyniki" and "Pobierz" disabled', () => {
       renderCard();
 
       expect(screen.getByRole("button", { name: "Pobierz" })).toBeDisabled();
       expect(
-        screen.getByRole("button", { name: "Pełne wyniki" }),
+        screen.getByRole("button", { name: "Zobacz pełne wyniki" }),
       ).toBeDisabled();
     });
 
@@ -145,6 +151,27 @@ describe("<SurveyResultsCalculation />", () => {
     });
   });
 
+  describe("given quiz-updated", () => {
+    it("says so and offers only a new start", () => {
+      const { container, onRetry, onStartOver } = renderCard({
+        state: "quiz-updated",
+      });
+      const message = screen.getByRole("alert");
+
+      expect(message).toHaveTextContent(UPDATED);
+      expect(within(message).getAllByRole("button")).toHaveLength(1);
+      expect(screen.queryByRole("listitem")).not.toBeInTheDocument();
+      expect(getRings(container)).toHaveAttribute("data-moving", "false");
+
+      fireEvent.click(
+        within(message).getByRole("button", { name: "Zacznij od nowa" }),
+      );
+
+      expect(onStartOver).toHaveBeenCalledTimes(1);
+      expect(onRetry).not.toHaveBeenCalled();
+    });
+  });
+
   describe("given failed-not-ready", () => {
     it('shows its message and "Spróbuj ponownie"', () => {
       const { onRetry } = renderCard({ state: "failed-not-ready" });
@@ -187,7 +214,7 @@ describe("<SurveyResultsCalculation />", () => {
 
   describe("when a failure follows a run", () => {
     it("moves the focus to the button of the message", () => {
-      const { rerender, onRetry, onSeeResults } = renderCard();
+      const { rerender, onRetry, onStartOver, onSeeResults } = renderCard();
 
       expect(document.body).toHaveFocus();
 
@@ -197,6 +224,7 @@ describe("<SurveyResultsCalculation />", () => {
             state="failed-not-ready"
             lines={LINES}
             onRetry={onRetry}
+            onStartOver={onStartOver}
             onSeeResults={onSeeResults}
           />
         </I18nProvider>,
@@ -217,8 +245,8 @@ describe("<SurveyResultsCalculation />", () => {
           .filter((button) => button.closest("[role='alert']") === null);
 
         expect(actions.map((action) => action.textContent)).toEqual([
+          "Zobacz pełne wyniki",
           "Pobierz",
-          "Pełne wyniki",
         ]);
 
         for (const action of actions) {

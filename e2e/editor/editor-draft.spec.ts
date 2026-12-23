@@ -16,10 +16,9 @@ startWithDecidedConsent();
 
 const PHONE_VIEWPORT = { width: 390, height: 844 };
 
-// Drafts live in the browser: the scenario puts them there from a page of the
-// app, then opens the draft's address.
+// Drafts live in the browser: the scenario puts them there, then opens the
+// draft's address.
 const openDraft = async (page: Page, draftId: string) => {
-  await openPage(page, "/editor/not-a-draft");
   await seedDrafts(page, [draftWithItems, readyDraft]);
   await openPage(page, `/editor/${draftId}`);
   await expect(titleField(page)).toHaveValue(DRAFT_TITLE);
@@ -46,6 +45,24 @@ test.describe("Feature: A draft in the editor", () => {
     // When the author types a new title and presses Enter
     await titleField(page).fill("Miasto dla ludzi");
     await titleField(page).press("Enter");
+    await expect(page.getByRole("status").first()).toHaveText(
+      "Szkic · zapisano",
+    );
+
+    // Then the title is kept after a reload
+    await page.reload();
+    await expect(titleField(page)).toHaveValue("Miasto dla ludzi");
+  });
+
+  test("Scenario: An author types a new title, stays in the field and finds it after a reload", async ({
+    page,
+  }) => {
+    // Given a draft saved in this browser
+    await openDraft(page, DRAFT_ID);
+
+    // When the author types a new title and does not leave the field
+    await titleField(page).fill("Miasto dla ludzi");
+    await expect(titleField(page)).toBeFocused();
     await expect(page.getByRole("status").first()).toHaveText(
       "Szkic · zapisano",
     );

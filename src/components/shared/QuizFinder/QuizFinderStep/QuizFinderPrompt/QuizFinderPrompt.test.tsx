@@ -26,6 +26,20 @@ describe("<QuizFinderPrompt />", () => {
         screen.getByRole("button", { name: "Poprzednie pytanie" }),
       ).toBeDisabled();
     });
+
+    it("never cuts its place short for the pictures beside it", () => {
+      renderWithI18n(
+        <QuizFinderPrompt
+          position={1}
+          count={3}
+          text="Co Cię interesuje?"
+          icons={ICONS}
+          onBack={vi.fn()}
+        />,
+      );
+
+      expect(screen.getByText("pytanie 1 z 3")).toHaveClass("shrink-0");
+    });
   });
 
   describe("given a later question", () => {

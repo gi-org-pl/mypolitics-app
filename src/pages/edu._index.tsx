@@ -6,8 +6,8 @@ import { EduHero } from "@/components/edu/EduHero/EduHero";
 import { EduQuizzes } from "@/components/edu/EduQuizzes/EduQuizzes";
 import { EduSurveyTeaser } from "@/components/edu/EduSurveyTeaser/EduSurveyTeaser";
 import { EduUses } from "@/components/edu/EduUses/EduUses";
-import { FundingMarks } from "@/components/edu/FundingMarks/FundingMarks";
 import { HomeContact } from "@/components/home/HomeContact/HomeContact";
+import { FundingMarks } from "@/components/shared/FundingMarks/FundingMarks";
 import {
   EDU_DOWNLOADS,
   EDU_GUIDE_FILE_ID,

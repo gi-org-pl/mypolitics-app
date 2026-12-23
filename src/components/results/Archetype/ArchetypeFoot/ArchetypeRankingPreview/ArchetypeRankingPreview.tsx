@@ -1,6 +1,7 @@
 import { Avatar } from "@gi-org-pl/athena";
 
 import plusIcon from "@/assets/icons/plus.svg";
+import { OrientationAvatar } from "@/components/shared/OrientationAvatar/OrientationAvatar";
 import { AVATAR_IMAGE_FIT_CLASS_NAMES } from "@/constants/image";
 import { withKeys } from "@/utils/array/withKeys";
 import { getImageKind } from "@/utils/url/getImageKind";
@@ -23,17 +24,31 @@ export const ArchetypeRankingPreview = ({
       data-testid="archetype-ranking-preview"
       className="flex shrink-0 -space-x-1"
     >
-      {withKeys(images, (imageUrl) => imageUrl).map(({ item, key }) => (
-        <Avatar
-          key={key}
-          size="small"
-          src={item}
-          alt=""
-          dataTestId="archetype-ranking-preview-image"
-          className={`${ITEM_CLASS_NAME} ${AVATAR_IMAGE_FIT_CLASS_NAMES[getImageKind(item)]} ${getImageKind(item) === "glyph" ? PREVIEW_GLYPH_CLASS_NAME : ""}`}
-          onErrorCapture={() => markFailed(item)}
-        />
-      ))}
+      {withKeys(images, ({ id }) => id).map(({ item, key }) =>
+        item.avatar ? (
+          <span
+            key={key}
+            data-testid="archetype-ranking-preview-image"
+            className={`flex overflow-hidden ${ITEM_CLASS_NAME}`}
+          >
+            <OrientationAvatar
+              avatar={item.avatar}
+              color={item.color}
+              size="fill"
+            />
+          </span>
+        ) : (
+          <Avatar
+            key={key}
+            size="small"
+            src={item.imageUrl}
+            alt=""
+            dataTestId="archetype-ranking-preview-image"
+            className={`${ITEM_CLASS_NAME} ${AVATAR_IMAGE_FIT_CLASS_NAMES[getImageKind(item.imageUrl)]} ${getImageKind(item.imageUrl) === "glyph" ? PREVIEW_GLYPH_CLASS_NAME : ""}`}
+            onErrorCapture={() => markFailed(item.imageUrl)}
+          />
+        ),
+      )}
       {ranking.length > images.length && (
         <span
           data-testid="archetype-ranking-preview-more"

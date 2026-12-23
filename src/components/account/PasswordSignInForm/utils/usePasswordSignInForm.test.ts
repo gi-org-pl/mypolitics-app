@@ -43,6 +43,24 @@ describe("usePasswordSignInForm", () => {
     });
   });
 
+  describe("given an address the API refused", () => {
+    it("says so until the person types", () => {
+      const { result } = renderHook(() =>
+        usePasswordSignInForm({
+          isLocked: false,
+          emailIssue: "email-malformed",
+          onSubmit: vi.fn(),
+        }),
+      );
+
+      expect(result.current.issues).toEqual({ email: "email-malformed" });
+
+      act(() => result.current.setEmail("ala@example.com"));
+
+      expect(result.current.issues.email).toBeUndefined();
+    });
+  });
+
   describe("given an address and a password", () => {
     it("hands them out, the address without the spaces around it", () => {
       const onSubmit = vi.fn();

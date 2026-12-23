@@ -27,6 +27,25 @@ describe("<AxisGroupMarker />", () => {
     });
   });
 
+  describe("given an orientation with an avatar", () => {
+    it("draws the avatar in place of the image", () => {
+      render(
+        <AxisGroupMarker
+          orientation={{
+            avatar: { kind: "emoji", emoji: "🗽" },
+            imageUrl: "https://example.org/a.svg",
+            color: "#00d492",
+            type: "ideology",
+          }}
+          position={42}
+        />,
+      );
+
+      expect(getMarker()).toHaveTextContent("🗽");
+      expect(getMarker().querySelector("img")).toBeNull();
+    });
+  });
+
   describe("given a friend", () => {
     it("draws the person glyph on their tint, not their image", () => {
       render(

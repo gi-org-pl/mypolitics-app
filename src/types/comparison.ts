@@ -1,3 +1,4 @@
+import type { AvatarValue } from "@/types/avatar";
 import type { Orientation, OrientationType } from "@/types/orientation";
 import type {
   SurveyPossibleAnswer,
@@ -104,13 +105,15 @@ export type PersonKind = (typeof PersonKind)[keyof typeof PersonKind];
 
 // A person of a comparison as it is drawn: who they are, the name they go by
 // here, and their colour - the tint of a friend, the colour of an
-// orientation - and, for an orientation, its image.
+// orientation - and, for an orientation, its image and its avatar, which wins
+// over the image.
 export interface DrawnPerson {
   id: string;
   kind: PersonKind;
   name: string;
   color?: string;
   imageUrl?: string;
+  avatar?: AvatarValue;
 }
 
 // An orientation of the quiz as the other side. It has answers and no result.

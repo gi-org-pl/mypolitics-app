@@ -17,4 +17,20 @@ describe("<QuizLearnStage />", () => {
       ).toHaveTextContent("rysunek");
     });
   });
+
+  describe("given a drawing made of a component with a button", () => {
+    it("keeps the button out of reach, and the image itself in the page", () => {
+      render(
+        <QuizLearnStage label="Mapa poglądów">
+          <button type="button">Szczegóły</button>
+        </QuizLearnStage>,
+      );
+      const stage = screen.getByRole("img", { name: "Mapa poglądów" });
+
+      expect(stage.closest("[inert]")).toBeNull();
+      expect(screen.getByText("Szczegóły").closest("[inert]")).toBe(
+        stage.firstElementChild,
+      );
+    });
+  });
 });

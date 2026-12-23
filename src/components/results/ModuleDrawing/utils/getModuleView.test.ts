@@ -17,6 +17,7 @@ import {
   findFriendModule,
   findModule,
 } from "@/utils/result-modules/resolvedModules.fixtures";
+import { toNolanChartProps } from "@/utils/results/compass/toNolanChartProps";
 import { MODULE_DRAWERS } from "../ModuleDrawing.constants";
 import { MODULE_TEXTS } from "../ModuleDrawing.fixtures";
 import { toArchetypeComparison } from "./comparison/toArchetypeComparison";
@@ -31,7 +32,6 @@ import { toArchetypeProps } from "./props/toArchetypeProps";
 import { toDoubleAxisProps } from "./props/toDoubleAxisProps";
 import { toHorizontalBarProps } from "./props/toHorizontalBarProps";
 import { toMultiAxisProps } from "./props/toMultiAxisProps";
-import { toNolanChartProps } from "./props/toNolanChartProps";
 import { toSingleAxisProps } from "./props/toSingleAxisProps";
 import { toTraitsProps } from "./props/toTraitsProps";
 

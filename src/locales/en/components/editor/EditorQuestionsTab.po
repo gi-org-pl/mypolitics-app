@@ -13,8 +13,8 @@ msgstr "Categories"
 msgid "Szukaj pytania"
 msgstr "Search the questions"
 
-msgid "Kategoria bez nazwy"
-msgstr "Unnamed category"
+#~ msgid "Kategoria bez nazwy"
+#~ msgstr "Unnamed category"
 
 #. placeholder {0}: questions.find((question) => question.id === id)?.number
 msgid "Pytanie {0}"

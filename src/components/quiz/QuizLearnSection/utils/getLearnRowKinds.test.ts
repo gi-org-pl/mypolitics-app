@@ -55,10 +55,8 @@ describe("getLearnRowKinds()", () => {
   });
 
   describe("given a quiz with neither", () => {
-    it("has the comparison alone", () => {
-      expect(getLearnRowKinds(withModules("multi_axis"))).toEqual([
-        "comparison",
-      ]);
+    it("has no row", () => {
+      expect(getLearnRowKinds(withModules("double_axis"))).toEqual([]);
     });
   });
 });

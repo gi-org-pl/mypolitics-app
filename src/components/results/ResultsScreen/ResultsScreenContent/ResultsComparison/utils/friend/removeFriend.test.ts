@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { DifferenceFilter } from "@/types/comparison";
+
 import {
   FRIEND_ID,
   friendComparison,
@@ -11,6 +13,7 @@ import {
 import {
   type ComparingState,
   ComparisonView,
+  FriendRefusal,
 } from "../../ResultsComparison.types";
 import { removeFriend } from "./removeFriend";
 
@@ -40,6 +43,46 @@ describe("removeFriend()", () => {
 
       // The second friend answered as the taker did.
       expect(state.score).toBe(100);
+    });
+  });
+
+  describe("given a chosen filter and a note of the missing", () => {
+    it("keeps both", () => {
+      expect(
+        remove(
+          {
+            ...groupComparison,
+            questionFilter: DifferenceFilter.Difference,
+            missing: ["Znajomy C"],
+          },
+          FRIEND_ID,
+        ),
+      ).toMatchObject({
+        questionFilter: DifferenceFilter.Difference,
+        missing: ["Znajomy C"],
+      });
+    });
+  });
+
+  describe("given an open entry", () => {
+    const refused = {
+      ...groupComparison,
+      entry: {
+        friendId: ` ${FRIEND_ID.toUpperCase()}`,
+        refusal: FriendRefusal.Added,
+      },
+    };
+
+    it("empties an entry that refused the friend as already added", () => {
+      expect((remove(refused, FRIEND_ID) as ComparingState).entry).toEqual({
+        friendId: "",
+      });
+    });
+
+    it("keeps an entry about somebody else", () => {
+      expect(
+        (remove(refused, SECOND_FRIEND_ID) as ComparingState).entry,
+      ).toEqual(refused.entry);
     });
   });
 

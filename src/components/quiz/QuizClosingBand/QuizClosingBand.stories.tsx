@@ -21,9 +21,9 @@ const meta = {
     viewport: { options: INITIAL_VIEWPORTS },
   },
   args: {
-    slug: "mypolitics",
+    slug: "qt-2025",
     colors: ["#945BA4", "#4EB96F", "#0092B8"],
-    start: { type: "survey", slug: "mypolitics" },
+    start: { type: "survey", slug: "qt-2025" },
   },
 } satisfies Meta<typeof QuizClosingBand>;
 

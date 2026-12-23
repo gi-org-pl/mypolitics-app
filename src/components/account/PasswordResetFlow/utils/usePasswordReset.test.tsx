@@ -100,6 +100,7 @@ describe("usePasswordReset", () => {
       });
       expect(result.current.state).toEqual({ step: "done" });
       expect(track).toHaveBeenCalledExactlyOnceWith("password_reset_completed");
+      expect(value.refresh).toHaveBeenCalledOnce();
     });
 
     it("asks for the address again when the link no longer works", async () => {
@@ -119,7 +120,7 @@ describe("usePasswordReset", () => {
     });
 
     it("keeps a failed request on the password step", async () => {
-      const { result } = renderReset("t-1");
+      const { result, value } = renderReset("t-1");
 
       await act(() => result.current.setPassword("a-long-password"));
 
@@ -129,6 +130,7 @@ describe("usePasswordReset", () => {
         failure: { kind: "failed" },
       });
       expect(track).not.toHaveBeenCalled();
+      expect(value.refresh).not.toHaveBeenCalled();
     });
   });
 

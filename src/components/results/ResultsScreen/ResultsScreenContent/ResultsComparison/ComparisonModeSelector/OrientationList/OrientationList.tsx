@@ -13,7 +13,8 @@ import type {
 
 // The orientations a taker can compare with, as a list to pick one from, and
 // a search field over it. The list is grouped by the types of orientation
-// the quiz uses, in the order it first uses them, whatever the agreement;
+// the quiz uses, in the order it first uses them, whatever the agreement,
+// each group under the quiz's own name of it when there is one;
 // with the choices given, each row says the agreement a comparison would
 // give, the closest first within its group. The search narrows the list by
 // name, ignoring letter case; it is kept only while the list is shown.
@@ -25,6 +26,7 @@ import type {
 export const OrientationList = ({
   orientations,
   choices,
+  groupLabels,
   onPick,
 }: OrientationListProps) => {
   const { t } = useLingui();
@@ -57,6 +59,7 @@ export const OrientationList = ({
         <OrientationGroup
           key={type}
           type={type}
+          label={groupLabels?.[type]}
           entries={items}
           isSearching={search.trim() !== ""}
           onPick={onPick}

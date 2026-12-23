@@ -45,7 +45,7 @@ const stubIntersection = () => {
     });
 };
 
-const renderHero = (quiz = createCatalogueQuiz()) =>
+const renderHero = (quiz = createCatalogueQuiz({ slug: "qt-2025" })) =>
   renderWithI18n(
     <MemoryRouter>
       <HomeHero quiz={quiz} />
@@ -94,7 +94,7 @@ describe("<HomeHero />", () => {
       expect(screen.getByText("ok. 15 min")).toBeInTheDocument();
       expect(
         screen.getByRole("link", { name: "Rozpocznij quiz" }),
-      ).toHaveAttribute("href", "/surveys/mypolitics");
+      ).toHaveAttribute("href", "/surveys/qt-2025");
     });
 
     it("draws the quiz's pattern in the brand blues", () => {

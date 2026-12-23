@@ -5,6 +5,7 @@ import {
   useSearchParams,
 } from "react-router";
 
+import { HeroAddressRedirect } from "@/components/quiz/HeroAddressRedirect/HeroAddressRedirect";
 import { Error404 } from "@/components/shared/Error404/Error404";
 import { SurveyDebug } from "@/components/survey/SurveyDebug/SurveyDebug";
 import { SurveyQuestionnaire } from "@/components/survey/SurveyQuestionnaire/SurveyQuestionnaire";
@@ -17,8 +18,10 @@ import { toJoinedLink } from "@/utils/comparison/link/toJoinedLink";
 import { getSurveyPageMeta } from "@/utils/document/getSurveyPageMeta";
 import { useDocumentTitle } from "@/utils/dom/useDocumentTitle";
 import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTransitionAllowed";
+import { isHeroAddress } from "@/utils/redirects/isHeroAddress";
 import { legacyAddressLoader } from "@/utils/redirects/legacyAddressLoader";
 import { isQuizMigrated } from "@/utils/survey/isQuizMigrated";
+import { useNewAttempt } from "@/utils/survey/session/useNewAttempt";
 import { useQuizSurvey } from "@/utils/survey/useQuizSurvey";
 
 // A legacy quiz address (#885) leads to the landing page of the quiz first.
@@ -45,6 +48,16 @@ export const meta = ({ params, matches }: MetaArgs) =>
 // is built from the result identifiers and the names alone, each one
 // encoded, so nothing else the address carries can send the taker anywhere.
 //
+// The standing address of the quiz in the hero (`HERO_ADDRESS`) leads to the
+// questionnaire of that quiz.
+//
+// A quiz replaced by a newer version while it was taken starts anew in that
+// version, at its identifier: a slug may lead to the old version for some
+// minutes more.
+//
+// Opened from a link after a finished attempt, the quiz starts anew
+// (`useNewAttempt`).
+//
 // The spacing around the screen is the page's, and so is its width: one
 // centred column at every width, never wider than a comfortable line of text.
 // The column is `relative`: the debug panel is placed against it.
@@ -60,6 +73,10 @@ export default function SurveyPage() {
   const track = useTrackEvent();
   const isTransitionAllowed = useIsPageTransitionAllowed();
 
+  useNewAttempt(
+    load.status === SurveyLoadStatus.Ready ? load.survey : undefined,
+  );
+
   // The questionnaire is named after its quiz; without a title of its own it
   // would keep the shell's, which is the title of a result.
   useDocumentTitle(
@@ -67,6 +84,10 @@ export default function SurveyPage() {
       ? `${load.survey.name ?? quizSlug} | ${SITE_NAME}`
       : undefined,
   );
+
+  if (isHeroAddress(quizSlug)) {
+    return <HeroAddressRedirect toPath={PATHS.survey} />;
+  }
 
   if (
     load.status === SurveyLoadStatus.NotFound ||
@@ -80,8 +101,8 @@ export default function SurveyPage() {
       <SurveyQuestionnaire
         load={load}
         onRetry={retry}
+        onFinish={() => track("survey_finish", { quiz: quizSlug })}
         onResultOpen={(resultId) => {
-          track("survey_finish", { quiz: quizSlug });
           navigate(
             PATHS.result(
               resultId,
@@ -90,6 +111,9 @@ export default function SurveyPage() {
             { viewTransition: isTransitionAllowed },
           );
         }}
+        onNewerVersionOpen={(surveyId) =>
+          navigate(PATHS.survey(surveyId, searchParams), { replace: true })
+        }
       />
       {load.status === SurveyLoadStatus.Ready && (
         <SurveyDebug survey={load.survey} />

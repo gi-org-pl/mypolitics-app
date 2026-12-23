@@ -20,6 +20,7 @@ import { usePasswordSignInForm } from "./utils/usePasswordSignInForm";
 export const PasswordSignInForm = ({
   isSubmitting,
   isDisabled = false,
+  emailIssue,
   passwordResetHref,
   onSubmit,
   onLeave,
@@ -28,6 +29,7 @@ export const PasswordSignInForm = ({
   const issueText = useFieldIssueText();
   const form = usePasswordSignInForm({
     isLocked: isSubmitting || isDisabled,
+    emailIssue,
     onSubmit,
   });
   const isFieldDisabled = isSubmitting || isDisabled;

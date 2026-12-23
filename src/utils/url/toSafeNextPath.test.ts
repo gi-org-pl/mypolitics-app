@@ -23,6 +23,7 @@ describe("toSafeNextPath()", () => {
     "//example.com/path",
     String.raw`/\example.com`,
     "/\t/example.com",
+    "/\t/[",
     "javascript:alert(1)",
     "quizzes",
   ])("given %s", (next) => {
@@ -32,8 +33,11 @@ describe("toSafeNextPath()", () => {
   });
 
   describe("given the sign-in page itself", () => {
-    it("is the home page", () => {
-      expect(toSafeNextPath("/sign-in?next=%2Fsign-in")).toBe("/");
-    });
+    it.each(["/sign-in?next=%2Fsign-in", "/sign-in/", "/sign-in/?next=%2F"])(
+      "is the home page for %s",
+      (next) => {
+        expect(toSafeNextPath(next)).toBe("/");
+      },
+    );
   });
 });

@@ -26,3 +26,9 @@ export const PLACEHOLDER_ORIENTATIONS = Object.fromEntries(
     { id: `illustration-${name}`, type: "other", color },
   ]),
 ) as Record<PlaceholderColor, Orientation>;
+
+// A part of a module's illustration that comes in at a later step: it holds
+// its place from the start and fades in, so the illustration keeps its height
+// and the text under it never moves.
+export const ILLUSTRATION_REVEAL_CLASS_NAME =
+  "w-full min-w-0 transition-opacity duration-300 ease-in-out motion-reduce:transition-none";

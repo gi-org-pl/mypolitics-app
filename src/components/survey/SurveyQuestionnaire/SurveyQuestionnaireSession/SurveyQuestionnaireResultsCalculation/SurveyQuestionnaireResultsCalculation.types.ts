@@ -4,10 +4,16 @@ export const HandInState = {
   Created: "created", // the result is stored, and is being waited for
   Calculated: "calculated", // the result is there
   NotSaved: "not-saved", // the run ended: the answers could not be saved
+  Replaced: "replaced", // the run ended: a newer version of the quiz takes the answers now
   NotReady: "not-ready", // the run ended: the result was not calculated in time
 } as const;
 
 export type HandInState = (typeof HandInState)[keyof typeof HandInState];
+
+export interface ResultHandIn {
+  state: HandInState;
+  newerSurveyId?: string; // the version that takes the answers now, when the quiz was replaced
+}
 
 // The link request of a session. It is made once at most, so it outlives the
 // run it was made in.

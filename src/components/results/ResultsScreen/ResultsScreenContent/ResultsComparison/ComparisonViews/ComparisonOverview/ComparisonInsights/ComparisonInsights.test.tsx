@@ -1,4 +1,4 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { DifferenceFilter } from "@/types/comparison";
@@ -9,6 +9,7 @@ import {
   groupComparison,
   linkedComparison,
   moduleTaker,
+  SECOND_FRIEND_ID,
 } from "../../../ResultsComparison.fixtures";
 import type { ComparingState } from "../../../ResultsComparison.types";
 import { ComparisonInsights } from "./ComparisonInsights";
@@ -60,6 +61,25 @@ describe("<ComparisonInsights />", () => {
         [DifferenceFilter.Difference],
         [DifferenceFilter.Agreement],
       ]);
+    });
+  });
+
+  describe("given a friend who answered as the taker did", () => {
+    it("draws nothing they differ on, and says that no question is one", () => {
+      const twin = groupComparison.friends.filter(
+        ({ result }) => result.id === SECOND_FRIEND_ID,
+      );
+
+      renderInsights({ ...friendComparison, other: twin[0], friends: twin });
+
+      const card = within(
+        screen.getByRole("region", { name: "Tu się różnicie" }),
+      );
+
+      expect(card.queryByRole("list")).not.toBeInTheDocument();
+      expect(
+        card.getByRole("button", { name: "Wszystkie różnice (0)" }),
+      ).toBeVisible();
     });
   });
 

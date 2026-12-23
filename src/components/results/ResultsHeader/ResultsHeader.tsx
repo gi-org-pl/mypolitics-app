@@ -1,10 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
 import type { CSSProperties } from "react";
-
+import { NoMatchMark } from "@/components/shared/NoMatchMark/NoMatchMark";
 import { ResultRing } from "@/components/shared/ResultRing/ResultRing";
+import { getHeaderResult } from "@/utils/results/header/getHeaderResult";
 import { getLongestWordLength } from "@/utils/text/getLongestWordLength";
 import { toSingleLine } from "@/utils/text/toSingleLine";
-
 import {
   NAME_SIZE_BESIDE_EXTRAS_CLASS_NAME,
   NAME_SIZE_CLASS_NAME,
@@ -13,10 +13,8 @@ import type { ResultsHeaderProps } from "./ResultsHeader.types";
 import { ResultsHeaderConfidence } from "./ResultsHeaderConfidence/ResultsHeaderConfidence";
 import { ResultsHeaderLinkButton } from "./ResultsHeaderLinkButton/ResultsHeaderLinkButton";
 import { ResultsHeaderLowMatchNotice } from "./ResultsHeaderLowMatchNotice/ResultsHeaderLowMatchNotice";
-import { ResultsHeaderNoMatchMark } from "./ResultsHeaderNoMatchMark/ResultsHeaderNoMatchMark";
 import { ResultsHeaderSlogan } from "./ResultsHeaderSlogan/ResultsHeaderSlogan";
 import { ResultsHeaderTabs } from "./ResultsHeaderTabs/ResultsHeaderTabs";
-import { getHeaderResult } from "./utils/getHeaderResult";
 import { getSafeLink } from "./utils/getSafeLink";
 
 export const ResultsHeader = ({
@@ -55,7 +53,7 @@ export const ResultsHeader = ({
                 color={result.color}
               />
             ) : (
-              <ResultsHeaderNoMatchMark />
+              <NoMatchMark />
             )}
             <div className="min-w-0">
               <Heading

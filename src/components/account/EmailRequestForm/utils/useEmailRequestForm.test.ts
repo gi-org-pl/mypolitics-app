@@ -27,6 +27,24 @@ describe("useEmailRequestForm", () => {
     });
   });
 
+  describe("given an address the API refused", () => {
+    it("says so until the person types", () => {
+      const { result } = renderHook(() =>
+        useEmailRequestForm({
+          isLocked: false,
+          emailIssue: "email-malformed",
+          onSubmit: vi.fn(),
+        }),
+      );
+
+      expect(result.current.issue).toBe("email-malformed");
+
+      act(() => result.current.setEmail("ala@example.com"));
+
+      expect(result.current.issue).toBeUndefined();
+    });
+  });
+
   describe("given an address", () => {
     it("sends it without the spaces around it", () => {
       const onSubmit = vi.fn();

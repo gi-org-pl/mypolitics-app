@@ -97,6 +97,13 @@ describe("readSurvey()", () => {
       expect(read({ status: 7 }).status).toBeUndefined();
     });
 
+    it("reads when this version of the quiz was made", () => {
+      const createdAt = "2026-01-01T10:00:00.000Z";
+
+      expect(read({ createdAt }).createdAt).toBe(createdAt);
+      expect(read({ createdAt: 7 }).createdAt).toBeUndefined();
+    });
+
     it("reads the slugs in their order, and has none when there are none or they are not a list", () => {
       expect(read({ slugs: ["woda", " deszcz ", 7, ""] }).slugs).toEqual([
         "woda",
@@ -105,6 +112,44 @@ describe("readSurvey()", () => {
       expect(read({ slugs: [] }).slugs).toBeUndefined();
       expect(read({ slugs: "woda" }).slugs).toBeUndefined();
       expect(read({}).slugs).toBeUndefined();
+    });
+
+    it("reads the authors in their order, once each, without the fields and authors it cannot show", () => {
+      expect(
+        read({
+          authors: [
+            {
+              id: "gi",
+              name: " Fundacja Generacja Innowacja ",
+              imageUrl: "/gi.svg",
+              description: "Twórcy myPolitics",
+              createdAt: "2026-01-01",
+            },
+            { id: "test", name: "Autor testowy", imageUrl: null },
+            { id: "gi", name: "Fundacja Generacja Innowacja" },
+            { id: "nameless", name: " " },
+            null,
+          ],
+        }).authors,
+      ).toEqual([
+        {
+          id: "gi",
+          name: "Fundacja Generacja Innowacja",
+          imageUrl: "/gi.svg",
+          description: "Twórcy myPolitics",
+        },
+        { id: "test", name: "Autor testowy" },
+      ]);
+      expect(read({}).authors).toEqual([]);
+      expect(read({ authors: "gi" }).authors).toEqual([]);
+    });
+
+    it("reads the tags as the API keeps them", () => {
+      expect(read({ tags: ["history", " funding-fm ", 7, ""] }).tags).toEqual([
+        "history",
+        "funding-fm",
+      ]);
+      expect(read({}).tags).toEqual([]);
     });
 
     it("reads title as the name, and has no name when it is missing or empty", () => {
@@ -229,9 +274,11 @@ describe("readSurvey()", () => {
         ).sort(),
       ).toEqual([
         "algorithm",
+        "authors",
         "averageFinishTime",
         "axes",
         "categories",
+        "createdAt",
         "defaultLanguage",
         "description",
         "id",
@@ -246,6 +293,7 @@ describe("readSurvey()", () => {
         "slugs",
         "status",
         "supportedLanguages",
+        "tags",
       ]);
     });
   });

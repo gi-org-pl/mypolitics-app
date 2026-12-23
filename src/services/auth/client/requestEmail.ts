@@ -1,5 +1,6 @@
 import type { AxiosInstance } from "axios";
 
+import { isEmailRefused } from "@/services/auth/utils/error/isEmailRefused";
 import { readAccountFailure } from "@/services/auth/utils/error/readAccountFailure";
 import { toRequestFailure } from "@/services/auth/utils/error/toRequestFailure";
 import type { EmailRequestOutcome } from "@/types/auth";
@@ -17,6 +18,10 @@ export const requestEmail = async (
 
     return { kind: "accepted" };
   } catch (error) {
-    return toRequestFailure(readAccountFailure(error));
+    const failure = readAccountFailure(error);
+
+    return isEmailRefused(failure)
+      ? { kind: "invalid-email" }
+      : toRequestFailure(failure);
   }
 };

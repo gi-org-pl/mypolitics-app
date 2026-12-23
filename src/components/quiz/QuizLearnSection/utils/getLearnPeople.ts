@@ -6,13 +6,16 @@ import type { Survey } from "@/types/survey";
 const PEOPLE_COUNT = 3;
 
 // The people of the comparison's illustration: the quiz's first identities
-// that are not hidden (the ones the gallery shows), with their avatars,
+// that are not hidden (the ones the gallery shows) and have a picture,
 // filled up with the brand's placeholder people for a quiz with fewer.
 export const getLearnPeople = (
   survey: Pick<Survey, "orientations">,
 ): Orientation[] => {
   const identities = survey.orientations.filter(
-    ({ type, isHidden }) => type === "identity" && !isHidden,
+    ({ type, isHidden, avatar, imageUrl }) =>
+      type === "identity" &&
+      !isHidden &&
+      (avatar !== undefined || imageUrl !== undefined),
   );
   const placeholders = [
     PLACEHOLDER_ORIENTATIONS.purple,

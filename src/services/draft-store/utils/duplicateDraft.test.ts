@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { QUIZ_TITLE_MAX_LENGTH } from "@/constants/quiz-draft";
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import type { QuizDraft } from "@/types/quiz-draft";
 import {
@@ -121,6 +122,26 @@ describe("duplicateDraft()", () => {
     });
   });
 
+  describe("given a title as long as a title can be", () => {
+    it("still marks the copy", async () => {
+      const store = createMemoryDraftStore();
+      await storeDraft(store, (draft) => ({
+        ...draft,
+        copies: [
+          {
+            key: "title",
+            lang: "pl",
+            value: "a".repeat(QUIZ_TITLE_MAX_LENGTH),
+          },
+        ],
+      }));
+
+      const copy = await duplicateDraft(store, DRAFT_ID, OPTIONS);
+
+      expect(copy?.copies[0].value).toMatch(/^a+ \(kopia\)$/);
+    });
+  });
+
   describe("given a draft without a title", () => {
     it("leaves the copy without one", async () => {
       const store = createMemoryDraftStore();
@@ -142,15 +163,20 @@ describe("duplicateDraft()", () => {
   });
 
   describe("given a store that refuses the copy", () => {
-    it("gives nothing", async () => {
+    it("gives nothing and keeps no image of the copy", async () => {
       const store = createMemoryDraftStore();
       await storeDraft(store);
+      const putAsset = vi.spyOn(store, "putAsset");
       vi.spyOn(store, "create").mockResolvedValue({
         ok: false,
         error: "storage",
       });
 
       expect(await duplicateDraft(store, DRAFT_ID, OPTIONS)).toBeUndefined();
+
+      const { id } = await putAsset.mock.results[0].value;
+
+      expect(await store.getAsset(id)).toBeUndefined();
     });
   });
 

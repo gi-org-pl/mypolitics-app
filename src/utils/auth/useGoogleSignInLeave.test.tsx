@@ -23,6 +23,16 @@ const renderLeave = () =>
     ),
   });
 
+// The browser shows the page again, from its cache or freshly loaded.
+const showPage = (persisted: boolean) => {
+  const event = new Event("pageshow") as PageTransitionEvent;
+
+  Object.defineProperty(event, "persisted", { value: persisted });
+  act(() => {
+    window.dispatchEvent(event);
+  });
+};
+
 describe("useGoogleSignInLeave", () => {
   beforeEach(() => {
     vi.useFakeTimers();
@@ -61,6 +71,28 @@ describe("useGoogleSignInLeave", () => {
       act(() => vi.advanceTimersByTime(GOOGLE_LEAVE_TIMEOUT_MS));
 
       expect(result.current.waitingFor).toBeUndefined();
+    });
+  });
+
+  describe("when the browser shows the page again", () => {
+    it("gives the button back and forgets where to go on, from its cache", () => {
+      const { result } = renderLeave();
+
+      act(() => result.current.leave("google"));
+      showPage(true);
+
+      expect(result.current.waitingFor).toBeUndefined();
+      expect(peekSignInReturn()).toBeUndefined();
+    });
+
+    it("changes nothing for a page freshly loaded", () => {
+      const { result } = renderLeave();
+
+      act(() => result.current.leave("google"));
+      showPage(false);
+
+      expect(result.current.waitingFor).toBe("google");
+      expect(peekSignInReturn()).toBe("/editor");
     });
   });
 });

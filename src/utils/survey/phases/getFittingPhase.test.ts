@@ -59,6 +59,9 @@ describe("getFittingPhase()", () => {
       expect(
         getFittingPhase(survey, done, "results-calculation", EMAIL_OFF),
       ).toBe("results-calculation");
+      expect(getFittingPhase(survey, done, "short-results", EMAIL_OFF)).toBe(
+        "short-results",
+      );
     });
   });
 
@@ -99,20 +102,12 @@ describe("getFittingPhase()", () => {
       ["demographics"],
       ["email-capture"],
       ["results-calculation"],
+      ["short-results"],
     ])("repairs %s with open questions", (phase) => {
       expect(getFittingPhase(survey, midway, phase, EMAIL_ON)).toBe(
         "questions",
       );
       expect(getFittingPhase(survey, fresh, phase, EMAIL_ON)).toBe("questions");
-    });
-
-    it("repairs short results, which this code never writes", () => {
-      expect(getFittingPhase(survey, midway, "short-results", EMAIL_ON)).toBe(
-        "questions",
-      );
-      expect(getFittingPhase(survey, done, "short-results", EMAIL_ON)).toBe(
-        "demographics",
-      );
     });
   });
 

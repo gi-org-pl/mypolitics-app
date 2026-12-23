@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import {
@@ -97,6 +97,28 @@ describe("importDraftFile()", () => {
         },
       ]);
       expect((await store.list()).map(({ id }) => id)).toEqual([NEW_ID]);
+    });
+  });
+
+  describe("given a file of a quiz returned from a review", () => {
+    it("leaves the review out of the new draft", async () => {
+      const store = createMemoryDraftStore();
+      const result = await importDraftFile(
+        JSON.stringify({
+          ...createTestDraft(),
+          review: {
+            note: "Pytanie 4.",
+            submittedAt: "2026-12-05T09:00:00.000Z",
+          },
+        }),
+        store,
+        {},
+        () => NEW_ID,
+      );
+      const stored = await store.load(NEW_ID);
+
+      expect(result.ok && result.draft).not.toHaveProperty("review");
+      expect(stored.ok && stored.draft).not.toHaveProperty("review");
     });
   });
 
@@ -305,6 +327,26 @@ describe("importDraftFile()", () => {
           create: async () => ({ ok: false, error: "storage" }),
         }),
       ).toEqual({ ok: false, error: "storage" });
+    });
+
+    it("keeps no image of the file", async () => {
+      const source = createMemoryDraftStore();
+      const { content } = await exportDraft(
+        await createDraftWithBanner(source),
+        source,
+      );
+      const store = createMemoryDraftStore();
+      const putAsset = vi.spyOn(store, "putAsset");
+      vi.spyOn(store, "create").mockResolvedValue({
+        ok: false,
+        error: "storage",
+      });
+
+      await importDraftFile(content, store);
+
+      const { id } = await putAsset.mock.results[0].value;
+
+      expect(await store.getAsset(id)).toBeUndefined();
     });
   });
 });

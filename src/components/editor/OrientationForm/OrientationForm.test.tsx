@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { GlossaryContext } from "@/utils/glossary/glossaryContext";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { renderWithInlineClose } from "@/utils/vitest/renderWithInlineClose";
 
 import { OrientationForm } from "./OrientationForm";
 import {
@@ -265,6 +266,27 @@ describe("<OrientationForm />", () => {
         look: "icon",
         icon: "fa-dove",
       });
+    });
+  });
+
+  describe("when the parent renders again with a new close callback", () => {
+    it("leaves the focus where it was", () => {
+      const { rerender } = renderWithInlineClose((close) => (
+        <GlossaryContext value={vi.fn()}>
+          <OrientationForm
+            isOpen
+            initialValues={EDITED_ORIENTATION_VALUES}
+            onSubmit={vi.fn()}
+            onClose={close}
+          />
+        </GlossaryContext>
+      ));
+      const control = screen.getByRole("textbox", { name: "Krótki opis" });
+
+      control.focus();
+      rerender();
+
+      expect(control).toHaveFocus();
     });
   });
 });

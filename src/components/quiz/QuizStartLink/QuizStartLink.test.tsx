@@ -13,10 +13,7 @@ import type { QuizStartLinkProps } from "./QuizStartLink.types";
 const renderLink = (props: Partial<QuizStartLinkProps> = {}) =>
   renderWithI18n(
     <MemoryRouter>
-      <QuizStartLink
-        start={{ type: "survey", slug: "mypolitics" }}
-        {...props}
-      />
+      <QuizStartLink start={{ type: "survey", slug: "qt-2025" }} {...props} />
     </MemoryRouter>,
   );
 
@@ -28,12 +25,12 @@ describe("<QuizStartLink />", () => {
 
     it("says to continue, shows the continue icon and still leads to the questionnaire", () => {
       stubReducedMotion(false);
-      storeSurveyRecord("mypolitics", { answers: 5 });
+      storeSurveyRecord("qt-2025", { answers: 5 });
       renderLink();
 
       const link = screen.getByRole("link", { name: "Kontynuuj quiz" });
 
-      expect(link).toHaveAttribute("href", "/surveys/mypolitics");
+      expect(link).toHaveAttribute("href", "/surveys/qt-2025");
       expect(
         link
           .querySelector("[data-start-bars] > span:last-child")
@@ -48,7 +45,7 @@ describe("<QuizStartLink />", () => {
     });
 
     it("stays the plain start for a quiz of the legacy app", () => {
-      storeSurveyRecord("mypolitics", { answers: 5 });
+      storeSurveyRecord("qt-2025", { answers: 5 });
       renderLink({
         start: { type: "legacy", url: "https://example.com/quiz" },
       });
@@ -63,7 +60,7 @@ describe("<QuizStartLink />", () => {
     it("is a link to the questionnaire of the quiz, 56 px tall", () => {
       renderLink();
 
-      expect(getLink()).toHaveAttribute("href", "/surveys/mypolitics");
+      expect(getLink()).toHaveAttribute("href", "/surveys/qt-2025");
       expect(getLink()).toHaveClass("h-14");
     });
 
@@ -79,7 +76,7 @@ describe("<QuizStartLink />", () => {
     it("is watched by the sticky bar", () => {
       renderLink();
 
-      expect(getLink()).toHaveAttribute("data-quiz-start");
+      expect(getLink()).toHaveAttribute("data-sticky-start-yield");
     });
   });
 
@@ -101,7 +98,7 @@ describe("<QuizStartLink />", () => {
       renderLink({ appearance: "bar", isWatched: false });
 
       expect(getLink()).toHaveClass("h-12", "w-full");
-      expect(getLink()).not.toHaveAttribute("data-quiz-start");
+      expect(getLink()).not.toHaveAttribute("data-sticky-start-yield");
     });
   });
 
@@ -118,7 +115,7 @@ describe("<QuizStartLink />", () => {
         "href",
         "https://mypolitics.pl/quizzes/wyborczy2023",
       );
-      expect(getLink()).toHaveAttribute("data-quiz-start");
+      expect(getLink()).toHaveAttribute("data-sticky-start-yield");
     });
   });
 
@@ -141,13 +138,13 @@ describe("<QuizStartLink />", () => {
 
         restore = transitions.restore;
         renderInRoutes(
-          <QuizStartLink start={{ type: "survey", slug: "mypolitics" }} />,
+          <QuizStartLink start={{ type: "survey", slug: "qt-2025" }} />,
           ["/surveys/:quizSlug"],
         );
         fireEvent.click(getLink());
 
         expect(
-          await screen.findByText("Arrived at /surveys/mypolitics"),
+          await screen.findByText("Arrived at /surveys/qt-2025"),
         ).toBeInTheDocument();
         expect(transitions.start).toHaveBeenCalledTimes(count);
       },
@@ -162,19 +159,19 @@ describe("<QuizStartLink />", () => {
 
       const link = screen.getByRole("link", { name: "Rozpocznij" });
 
-      expect(link).toHaveAttribute("href", "/surveys/mypolitics");
+      expect(link).toHaveAttribute("href", "/surveys/qt-2025");
       expect(link).toHaveClass("bg-white", "size-12", "md:h-14", "md:w-auto");
       expect(screen.getByText("Rozpocznij")).toHaveClass("max-md:sr-only");
-      expect(link).not.toHaveAttribute("data-quiz-start");
+      expect(link).not.toHaveAttribute("data-sticky-start-yield");
     });
 
     it("says to continue a quiz the taker has begun", () => {
-      storeSurveyRecord("mypolitics", { answers: 5 });
+      storeSurveyRecord("qt-2025", { answers: 5 });
       renderLink({ appearance: "band" });
 
       expect(screen.getByRole("link", { name: "Kontynuuj" })).toHaveAttribute(
         "href",
-        "/surveys/mypolitics",
+        "/surveys/qt-2025",
       );
     });
   });

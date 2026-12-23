@@ -2,6 +2,7 @@ import { ComparisonMode, type OtherSide } from "@/types/comparison";
 import { getAgreementScore } from "@/utils/comparison/agreement/getAgreementScore";
 import { getComparisonCounts } from "@/utils/comparison/agreement/getComparisonCounts";
 import { getComparedQuestions } from "@/utils/comparison/answers/getComparedQuestions";
+import { getOrientationMatch } from "@/utils/comparison/orientation/getOrientationMatch";
 import { getOrientationResult } from "@/utils/comparison/orientation/getOrientationResult";
 import { resolveModules } from "@/utils/result-modules/resolveModules";
 
@@ -14,7 +15,9 @@ import {
 
 // A comparison that starts: the other side, how much the two agree and what
 // that is counted from, and what the comparison can show, with its first view
-// shown.
+// shown. With a friend the score is the share of questions the two agree on;
+// with an orientation it is how close the taker's result is to it, the number
+// the result's ranking gives it, so one orientation never has two numbers.
 //
 // The result of a friend is resolved as the result of the taker is, against
 // the leader of the taker: a list tied to the leader then has the rows the
@@ -37,7 +40,10 @@ export const toComparingState = (
   return {
     status: ComparisonStatus.Comparing,
     other,
-    score: getAgreementScore(survey, result.answers, other),
+    score:
+      other.mode === ComparisonMode.Orientation
+        ? getOrientationMatch(result.scores, other.orientation.id)
+        : getAgreementScore(survey, result.answers, other),
     counts: getComparisonCounts(
       getComparedQuestions(survey, result.answers, other),
     ),

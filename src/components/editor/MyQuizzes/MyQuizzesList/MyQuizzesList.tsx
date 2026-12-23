@@ -15,8 +15,8 @@ import { MyQuizzesSkeleton } from "./MyQuizzesSkeleton/MyQuizzesSkeleton";
 // The author's quizzes, one list for this browser's drafts and the
 // account's quizzes. While the drafts are read, three places in grey; an
 // author with nothing, the dashed "Nowy quiz"; at the end, a place for the
-// account's quizzes on their way, or the row that says why they are not
-// there.
+// account's quizzes on their way, or the row that says why they were not
+// read.
 export const MyQuizzesList = ({
   quizzes,
   isLoading,

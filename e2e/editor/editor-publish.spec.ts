@@ -18,10 +18,9 @@ const REVIEW_NOTE = "Pytanie 2 podpowiada odpowiedź.";
 const titleField = (page: Page) =>
   page.getByRole("textbox", { name: "Tytuł quizu", exact: true });
 
-// Drafts live in the browser: the scenario puts them there from a page of the
-// app, then opens the ready draft.
+// Drafts live in the browser: the scenario puts them there, then opens the
+// ready draft.
 const openReadyDraft = async (page: Page) => {
-  await openPage(page, "/editor/not-a-draft");
   await seedDrafts(page, [draftWithItems, readyDraft]);
   await openPage(page, `/editor/${READY_DRAFT_ID}`);
   await expect(titleField(page)).toHaveValue(DRAFT_TITLE);

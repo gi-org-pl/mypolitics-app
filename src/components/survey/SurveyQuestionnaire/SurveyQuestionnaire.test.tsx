@@ -11,6 +11,7 @@ import {
   SurveyLoadStatus,
 } from "@/types/survey";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
+import { createResultModule } from "@/utils/vitest/results/createResultModule";
 import { createResultLoad } from "@/utils/vitest/survey/createResultLoad";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
@@ -26,11 +27,13 @@ const PROMPT = "Wybierz 1 najważniejszy dla Ciebie temat.";
 const LOADER_LINE_MS = 1200;
 const LOADER_MIN_LINES = 5;
 
+const onFinish = vi.fn();
 const onResultOpen = vi.fn<(resultId: string) => void>();
 
 // The stores live as long as the module does, so every test takes a quiz of
 // its own.
-const createQuiz = (): Survey => createSurvey({ id: crypto.randomUUID() });
+const createQuiz = (overrides: Partial<Survey> = {}): Survey =>
+  createSurvey({ id: crypto.randomUUID(), ...overrides });
 
 const getScreenElement = (
   load: SurveyQuestionnaireProps["load"],
@@ -40,6 +43,7 @@ const getScreenElement = (
     <SurveyQuestionnaire
       load={load}
       onRetry={onRetry}
+      onFinish={onFinish}
       onResultOpen={onResultOpen}
     />
   </I18nProvider>
@@ -219,14 +223,17 @@ describe("<SurveyQuestionnaire />", () => {
   });
 
   describe("when the result of the session is calculated and the stay of the loader is over", () => {
-    it("opens the result of the session, once", async () => {
+    it("tells the quiz is finished, and opens the result of the session once it is asked for", async () => {
+      Element.prototype.scrollIntoView = vi.fn();
       vi.useFakeTimers();
       vi.mocked(createResult).mockResolvedValue(CreateResultOutcome.Stored);
       vi.mocked(getResult).mockResolvedValue(
         createResultLoad({ isCalculated: true }),
       );
 
-      const survey = createQuiz();
+      const survey = createQuiz({
+        resultModules: [createResultModule("header", "header")],
+      });
       const store = getSurveySessionStore(survey);
 
       store.setState(
@@ -238,12 +245,23 @@ describe("<SurveyQuestionnaire />", () => {
       );
       renderScreen({ status: SurveyLoadStatus.Ready, survey });
 
-      expect(onResultOpen).not.toHaveBeenCalled();
+      expect(onFinish).not.toHaveBeenCalled();
 
       for (let line = 0; line < LOADER_MIN_LINES; line += 1) {
         await act(() => vi.advanceTimersByTimeAsync(LOADER_LINE_MS));
       }
 
+      // The card slides in; it takes no press until it stands.
+      await act(() => vi.advanceTimersByTimeAsync(LOADER_LINE_MS));
+
+      expect(onFinish).toHaveBeenCalledTimes(1);
+      expect(onResultOpen).not.toHaveBeenCalled();
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Zobacz pełne wyniki" }),
+      );
+
+      expect(onFinish).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledWith(store.getState().id);
     });

@@ -67,6 +67,7 @@ export const SignInPanel = ({
       <PasswordSignInForm
         isSubmitting={isSigningIn}
         isDisabled={waitingFor !== undefined}
+        emailIssue={view.emailIssue}
         passwordResetHref={passwordResetHref}
         onSubmit={onPasswordSubmit}
         onLeave={onLeave}

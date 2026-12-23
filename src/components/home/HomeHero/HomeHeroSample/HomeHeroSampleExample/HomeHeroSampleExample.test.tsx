@@ -46,6 +46,15 @@ describe("<HomeHeroSampleExample />", () => {
       expect(screen.getByText("87%")).toBeInTheDocument();
     });
 
+    it("shortens the bar in a narrow card, so that the percentage fits", () => {
+      renderExample();
+
+      const track = screen.getByTestId("home-hero-sample-bar").parentElement;
+
+      expect(track).toHaveClass("w-30", "min-w-0");
+      expect(track).not.toHaveClass("shrink-0");
+    });
+
     it("lies over the example it replaces, in the middle of the card's height", () => {
       renderExample();
 
@@ -54,6 +63,19 @@ describe("<HomeHeroSampleExample />", () => {
         "row-start-1",
         "items-center",
       );
+    });
+  });
+
+  describe("given an identity with a drawn avatar", () => {
+    it("draws it in place of the image", () => {
+      renderExample({
+        orientation: {
+          ...ORIENTATION,
+          avatar: { kind: "emoji", emoji: "🗽" },
+        },
+      });
+
+      expect(screen.getByTestId("avatar-renderer")).toHaveTextContent("🗽");
     });
   });
 

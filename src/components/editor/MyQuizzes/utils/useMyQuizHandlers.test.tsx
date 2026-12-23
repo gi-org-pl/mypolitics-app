@@ -175,6 +175,22 @@ describe("useMyQuizHandlers()", () => {
       expect(navigate).toHaveBeenCalledWith("/editor/version-draft");
     });
 
+    it("starts it from the account's quiz when it is listed as a draft of this browser", async () => {
+      const quiz = createMyQuiz({
+        id: "d3",
+        status: "published",
+        publishedId: "a3",
+      });
+      const { result, startNewVersion } = render({
+        quizzes: [...QUIZZES, quiz],
+      });
+
+      await act(async () => result.current.handlers.onNewVersion(quiz));
+
+      expect(startNewVersion).toHaveBeenCalledWith("a3");
+      expect(navigate).toHaveBeenCalledWith("/editor/version-draft");
+    });
+
     it("leaves a failure on the quiz when no version is made", async () => {
       const { result } = render({
         quizzes: [...QUIZZES, PUBLISHED],
@@ -252,6 +268,33 @@ describe("useMyQuizHandlers()", () => {
       expect(result.current.deleting).toBeUndefined();
     });
 
+    it("reads the account's quizzes again, as the draft's copy there is gone too", async () => {
+      const { result, onStale } = render();
+
+      act(() => result.current.handlers.onDelete(DEVICE_DRAFT));
+      await act(async () => result.current.confirmDelete());
+
+      expect(onStale).toHaveBeenCalledTimes(1);
+      expect(result.current.failure).toBeUndefined();
+    });
+
+    it("leaves a failure on a draft that was not deleted, and reads nothing", async () => {
+      const { result, onStale } = render({
+        operations: createOperations({
+          remove: vi.fn().mockResolvedValue(false),
+        }),
+      });
+
+      act(() => result.current.handlers.onDelete(DEVICE_DRAFT));
+      await act(async () => result.current.confirmDelete());
+
+      expect(result.current.failure).toMatchObject({
+        quizKey: "device-d1",
+        kind: "delete",
+      });
+      expect(onStale).not.toHaveBeenCalled();
+    });
+
     it("deletes a draft of the account on the API and reads the list again", async () => {
       const { result, operations, onStale } = render();
 
@@ -263,6 +306,7 @@ describe("useMyQuizHandlers()", () => {
       expect(operations.deleteQuiz).toHaveBeenCalledWith("a1");
       expect(operations.remove).not.toHaveBeenCalled();
       expect(onStale).toHaveBeenCalledTimes(1);
+      expect(onStale).toHaveBeenCalledWith("a1");
       expect(result.current.failure).toBeUndefined();
     });
 
@@ -387,6 +431,26 @@ describe("useMyQuizHandlers()", () => {
     });
   });
 
+  describe("when the API says the session has ended", () => {
+    it("reads the account's quizzes again and leaves a failure", async () => {
+      const { result, onStale } = render({
+        operations: createOperations({
+          changeStatus: vi
+            .fn()
+            .mockResolvedValue({ ok: false, error: "signed-out" }),
+        }),
+      });
+
+      await act(async () => result.current.handlers.onSend(ACCOUNT_DRAFT));
+
+      expect(onStale).toHaveBeenCalledTimes(1);
+      expect(result.current.failure).toMatchObject({
+        kind: "send",
+        reason: "signed-out",
+      });
+    });
+  });
+
   describe("when the API says the status had changed meanwhile", () => {
     it("reads the account's quizzes again and shows no failure", async () => {
       const { result, onStale } = render({
@@ -402,6 +466,31 @@ describe("useMyQuizHandlers()", () => {
       expect(onStale).toHaveBeenCalledTimes(1);
       expect(result.current.failure).toBeUndefined();
     });
+  });
+
+  describe("when the API refuses the status change for a known reason", () => {
+    it.each([
+      ["onSend", { ok: false, error: "not-ready", problems: [] }],
+      ["onSend", { ok: false, error: "forbidden" }],
+      ["onWithdraw", { ok: false, error: "forbidden" }],
+    ] as const)(
+      "leaves a failure of %s with the reason of %o",
+      async (handler, answer) => {
+        const { result, onStale } = render({
+          operations: createOperations({
+            changeStatus: vi.fn().mockResolvedValue(answer),
+          }),
+        });
+
+        await act(async () => result.current.handlers[handler](ACCOUNT_DRAFT));
+
+        expect(result.current.failure).toMatchObject({
+          quizKey: "account-a1",
+          reason: answer.error,
+        });
+        expect(onStale).not.toHaveBeenCalled();
+      },
+    );
   });
 
   describe("when the API refuses the status change", () => {
@@ -420,6 +509,7 @@ describe("useMyQuizHandlers()", () => {
         quizKey: "account-a1",
         kind: "send",
       });
+      expect(result.current.failure?.reason).toBeUndefined();
       expect(result.current.quizzes.find(({ id }) => id === "a1")?.status).toBe(
         "draft",
       );

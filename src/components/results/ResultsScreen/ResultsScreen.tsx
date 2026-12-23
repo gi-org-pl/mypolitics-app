@@ -4,10 +4,10 @@ import {
   type ResultsScreenProps,
   ResultsScreenStatus,
 } from "./ResultsScreen.types";
-import { ResultsScreenContent } from "./ResultsScreenContent/ResultsScreenContent";
 import { ResultsScreenFrame } from "./ResultsScreenFrame/ResultsScreenFrame";
 import { RESULTS_COLUMN_CLASS_NAME } from "./ResultsScreenFrame/ResultsScreenFrame.constants";
 import { ResultsScreenNotice } from "./ResultsScreenNotice/ResultsScreenNotice";
+import { ResultsScreenReady } from "./ResultsScreenReady/ResultsScreenReady";
 import { ResultsScreenSkeleton } from "./ResultsScreenSkeleton/ResultsScreenSkeleton";
 import { getQuizName } from "./utils/getQuizName";
 import { useResultsScreenState } from "./utils/useResultsScreenState";
@@ -31,16 +31,14 @@ export const ResultsScreen = ({
 
   if (state.status === ResultsScreenStatus.Ready) {
     return (
-      <ResultsScreenFrame survey={state.survey}>
-        <ResultsScreenContent
-          key={state.result.id}
-          survey={state.survey}
-          result={state.result}
-          resolved={state.resolved}
-          linkPeople={linkPeople}
-          onLinkUsed={onLinkUsed}
-        />
-      </ResultsScreenFrame>
+      <ResultsScreenReady
+        key={state.result.id}
+        survey={state.survey}
+        result={state.result}
+        resolved={state.resolved}
+        linkPeople={linkPeople}
+        onLinkUsed={onLinkUsed}
+      />
     );
   }
 

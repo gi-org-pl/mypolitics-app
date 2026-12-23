@@ -71,6 +71,37 @@ describe("toSectionRequest()", () => {
     });
   });
 
+  describe("given a module that repeats a key and what it points at", () => {
+    it("sends each once, with the first value of the key", () => {
+      expect(
+        toSectionRequest(
+          module({
+            orientationIds: ["o1", "o2", "o1"],
+            axisIds: ["x", "x"],
+            values: [
+              { key: "marker", value: 40 },
+              { key: "description", value: "Opis" },
+              { key: "marker", value: 60 },
+              { key: "description", value: "Inny opis" },
+            ],
+          }),
+          0,
+          languages,
+        ),
+      ).toMatchObject({
+        orientationIds: ["o1", "o2"],
+        axisIds: ["x"],
+        config: [{ key: "marker", value: 40 }],
+        copies: [
+          {
+            key: "description",
+            value: { pl: "Opis", en: "Opis", ua: "Opis" },
+          },
+        ],
+      });
+    });
+  });
+
   describe("given a header with the name of the comparison", () => {
     it("leaves that name out", () => {
       const request = toSectionRequest(
@@ -107,6 +138,28 @@ describe("toSectionRequest()", () => {
 
       expect(request.copies).toEqual([
         { key: "label.compare", value: { pl: "z kandydatem" } },
+      ]);
+    });
+  });
+
+  describe("given texts of spaces only", () => {
+    it("fills them from another language, and leaves out one blank in every language", () => {
+      const request = toSectionRequest(
+        module({
+          values: [
+            { key: "description", value: { pl: "Opis", en: " " } },
+            { key: "label.link", value: { pl: " ", en: "Program" } },
+            { key: "label.empty", value: { pl: " ", en: "" } },
+            { key: "title", value: "  " },
+          ],
+        }),
+        0,
+        { default: "pl", supported: ["pl", "en"] },
+      );
+
+      expect(request.copies).toEqual([
+        { key: "description", value: { pl: "Opis", en: "Opis" } },
+        { key: "label.link", value: { pl: "Program", en: "Program" } },
       ]);
     });
   });

@@ -55,6 +55,15 @@ describe("<OrientationList />", () => {
     });
   });
 
+  describe("given the quiz's own names of the groups", () => {
+    it("heads the group by its own name, not by its type", () => {
+      renderList({ groupLabels: { ideology: "Poglądy" } });
+
+      expect(screen.getByRole("region", { name: "Poglądy" })).toBeVisible();
+      expect(screen.queryByRole("region", { name: "Ideologie" })).toBeNull();
+    });
+  });
+
   describe("when a name is searched for", () => {
     it("narrows the list to the orientations whose name contains it", () => {
       renderList();

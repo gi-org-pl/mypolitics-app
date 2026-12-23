@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
+import { expectFocusInside } from "../layout/expectFocusInside";
 import { openPage } from "../layout/openPage";
 import {
   COUNTS_DESCRIPTION,
@@ -15,6 +16,7 @@ import {
   mockSurveyApi,
   type SurveyApiMock,
 } from "./mockSurveyApi";
+import { openFullResult } from "./openFullResult";
 import {
   CATEGORY_IDS,
   PROJECT_ID,
@@ -51,7 +53,7 @@ import { singleCategorySurveyFixture } from "./survey-single-category.fixture";
 startWithDecidedConsent();
 
 const HOME_PATH = "/";
-const QUIZ_PATH = "/surveys/mypolitics";
+const QUIZ_PATH = "/surveys/qt-2025";
 const UNKNOWN_QUIZ_PATH = "/surveys/nie-ma-takiego-quizu";
 const RESULTS_PATH = "/results/";
 const HERO_QUIZ = "Quiz Tożsamościowy";
@@ -203,19 +205,18 @@ const expectLoader = async (page: Page) => {
   await expect(getProgressBar(page)).toHaveCount(0);
   await expect(getLoaderLines(page).first()).toBeVisible();
   await expect(getButton(page, "Pobierz")).toBeDisabled();
-  await expect(getButton(page, "Pełne wyniki")).toBeDisabled();
+  await expect(getButton(page, "Zobacz pełne wyniki")).toBeDisabled();
   await expect(getButton(page, "Poprzednie pytanie")).toBeDisabled();
 };
 
 // The loader stays for the time of five lines, 6 seconds, however fast the
-// result is. Nothing shortens that for the tests: the wait for the result
-// screen covers it. The result is read inside the app, at the address that
-// ends with the identifier of the session. The quiz of these scenarios has no
+// result is. Nothing shortens that for the tests: the wait for the short card
+// covers it. The card leads to the result, read inside the app at the address
+// that ends with the identifier of the session. The quiz of these scenarios has no
 // orientations, so nobody leads its result: the header says so.
 const expectResultsPage = async (page: Page, sessionId: string) => {
-  await expect(page).toHaveURL(`${RESULTS_PATH}${sessionId}`, {
-    timeout: LEAVE_TIMEOUT_MS,
-  });
+  await openFullResult(page);
+  await expect(page).toHaveURL(`${RESULTS_PATH}${sessionId}`);
   await expect(
     page.getByRole("heading", { level: 1, name: "Brak dopasowania" }),
   ).toBeVisible();
@@ -409,7 +410,7 @@ test.describe("Feature: Questionnaire", () => {
       await getButton(page, "Pomiń").click();
     });
 
-    await test.step('Then they see the loader under "Prawie gotowe", with no progress bar, a first line, and "Pobierz" and "Pełne wyniki" off', async () => {
+    await test.step('Then they see the loader under "Prawie gotowe", with no progress bar, a first line, and "Zobacz pełne wyniki" and "Pobierz" off', async () => {
       await expectLoader(page);
       await expect(getButton(page, "Zacznij od nowa")).toBeDisabled();
     });
@@ -490,7 +491,7 @@ test.describe("Feature: Questionnaire", () => {
       await getButton(page, SEND_LABEL).click();
     });
 
-    await test.step('Then they see the loader under "Prawie gotowe", with no progress bar, a first line, and "Pobierz" and "Pełne wyniki" off', async () => {
+    await test.step('Then they see the loader under "Prawie gotowe", with no progress bar, a first line, and "Zobacz pełne wyniki" and "Pobierz" off', async () => {
       await expectLoader(page);
     });
 
@@ -553,7 +554,7 @@ test.describe("Feature: Questionnaire", () => {
       ).toHaveCount(0);
     });
 
-    await test.step('And they see the loader under "Prawie gotowe", with no progress bar, a first line, and "Pobierz" and "Pełne wyniki" off', async () => {
+    await test.step('And they see the loader under "Prawie gotowe", with no progress bar, a first line, and "Zobacz pełne wyniki" and "Pobierz" off', async () => {
       await expectLoader(page);
     });
 
@@ -1187,7 +1188,7 @@ test.describe("Feature: Questionnaire", () => {
     await test.step("Then the quiz asks before starting again, and the arrows do nothing behind the dialog", async () => {
       const dialog = page.getByRole("dialog", { name: "Rozpocząć od nowa?" });
 
-      await expect(dialog).toBeVisible();
+      await expectFocusInside(dialog);
       await page.keyboard.press("ArrowLeft");
       await page.keyboard.press("Escape");
       await expect(page.getByRole("dialog")).toHaveCount(0);

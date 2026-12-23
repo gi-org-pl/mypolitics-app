@@ -38,9 +38,6 @@ export interface ModulePropsByType {
 
 export type ModuleProps = ModulePropsByType[DrawnModuleType];
 
-// The two axes of the map: the slots of its pole names begin with these.
-export type NolanAxisDirection = "horizontal" | "vertical";
-
 // The texts of the app a module is given beside what its record holds.
 export interface ModuleTexts {
   verifiedLabel: string; // the name of the badge of an official orientation

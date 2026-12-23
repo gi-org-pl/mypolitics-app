@@ -38,18 +38,21 @@ const SEND_ERRORS: Partial<Record<RemoteError, DraftStoreError>> = {
   "languages-changed": "languages-changed", // a version keeps the quiz's languages
   "in-use": "in-use", // the API copy still uses what the draft removed
   "not-ready": "not-ready", // the API lists what the quiz lacks
+  "moved-on": "account-conflict", // the author picks the version to keep
 };
 
 // Where a save to the account that did not go through leaves the copy. No
 // account to keep it on - no session, an admin's session, a language the
 // API does not have, a draft without a title - is "off"; no answer is
-// "offline"; any other refusal is "failed".
+// "offline"; a copy another device may have changed is a "conflict"; any
+// other refusal is "failed".
 const SYNC_STATES: Partial<Record<RemoteError, AccountSyncState>> = {
   "signed-out": "off",
   forbidden: "off",
   language: "off",
   untitled: "off",
   unreachable: "offline",
+  "moved-on": "conflict",
 };
 
 // The statuses of a copy another device may have moved it to while this
@@ -59,16 +62,25 @@ const MOVABLE_STATUSES: readonly PublicationStatus[] = [
   "in_review",
 ];
 
+// Whether another device changed the content of the account's copy since this
+// browser last wrote it.
+const hasOtherContent = (link: PublicationLink, copy: CopyState): boolean =>
+  MOVABLE_STATUSES.includes(copy.status) &&
+  link.fingerprint !== undefined &&
+  copy.fingerprint !== link.fingerprint;
+
 // Whether the account's copy is no longer the one this browser last wrote:
 // another device changed its content, or sent it for review.
 const hasMovedOn = (link: PublicationLink, copy: CopyState): boolean =>
-  MOVABLE_STATUSES.includes(copy.status) &&
-  (copy.status === "in_review" ||
-    (link.fingerprint !== undefined && copy.fingerprint !== link.fingerprint));
+  copy.status === "in_review" || hasOtherContent(link, copy);
 
-// Whether the account has every change of the stored draft.
+// Whether the account has every change of the stored draft. After a save
+// which left out what the API would refuse, it lacks some.
 const isSynced = (draft: QuizDraft, link: PublicationLink): boolean =>
-  link.sent !== null && link.syncedRevision === draft.revision;
+  link.sent !== null &&
+  link.attempt === undefined &&
+  !link.isPartial &&
+  link.syncedRevision === draft.revision;
 
 // The draft store of the editor once it talks to the API: the browser's
 // store keeps every draft and its edits, and the account of a signed-in
@@ -78,9 +90,9 @@ const isSynced = (draft: QuizDraft, link: PublicationLink): boolean =>
 // the copy's status first: a quiz sent back, rejected or removed is a draft
 // again, with the reviewer's words; a published one is read-only. Another
 // device may change the copy too: opening the draft takes its version while
-// this browser has no changes of its own (`pullFromAccount`), and a save
-// over it stops with a conflict. Everything that writes the copy of one
-// draft runs one after another, so a save and a send never both make a
+// this browser has no changes of its own (`pullFromAccount`), and a save or
+// a send over it stops with a conflict. Everything that writes the copy of
+// one draft runs one after another, so a save and a send never both make a
 // survey for it.
 export const createPublishingDraftStore = (
   local: QuizDraftStore,
@@ -136,10 +148,54 @@ export const createPublishingDraftStore = (
 
   const readLink = async (id: string) => links.get(id).catch(() => undefined);
 
+  // Whether the account still holds a copy as this browser last knew it.
+  const isAsLeft = async ({ surveyId, fingerprint }: PublicationLink) =>
+    fingerprint !== undefined &&
+    (await remote.inspect(surveyId))?.fingerprint === fingerprint;
+
+  // Whether another device changed a copy this browser knows whole, asked
+  // before the copy is written over. A copy known to wait for review may be
+  // one this browser sent, so only its content tells. One that cannot be
+  // read counts as unchanged.
+  const isChangedElsewhere = async (link: PublicationLink) => {
+    if (!link.sent || link.attempt || !MOVABLE_STATUSES.includes(link.status))
+      return false;
+
+    const copy = await remote.inspect(link.surveyId);
+
+    if (!copy) return false;
+
+    return link.status === "in_review"
+      ? hasOtherContent(link, copy)
+      : hasMovedOn(link, copy);
+  };
+
+  // Takes back a copy whose link the browser did not store: it does not stay
+  // in review, and a new survey is deleted, so the next write does not leave
+  // the account with a second one.
+  const undo = async (
+    previous: PublicationLink | undefined,
+    copy: PublicationLink,
+  ) => {
+    let draftCopy = copy;
+
+    if (copy.status === "in_review") {
+      const withdrawn = await remote.withdraw(copy);
+
+      if (!withdrawn.ok) return;
+
+      draftCopy = withdrawn.value;
+    }
+    if (previous?.surveyId !== copy.surveyId) await remote.remove(draftCopy);
+  };
+
   // Remembers a copy written for the draft at `revision`. A copy that
   // replaced one the account can still delete - a draft or one sent back,
   // left behind because it could not be brought up to date - deletes it, so
-  // the account does not keep a second draft of the quiz.
+  // the account does not keep a second draft of the quiz. A copy that was
+  // never whole goes only while it is as this browser left it: another
+  // device may have written to it since. Rejects, with the copy taken back,
+  // when the browser does not store the link.
   const keepCopy = async (
     previous: PublicationLink | undefined,
     copy: PublicationLink,
@@ -148,7 +204,8 @@ export const createPublishingDraftStore = (
     const isReplaced =
       previous !== undefined &&
       previous.surveyId !== copy.surveyId &&
-      EDITABLE_PUBLICATION_STATUSES.includes(previous.status);
+      EDITABLE_PUBLICATION_STATUSES.includes(previous.status) &&
+      (previous.sent !== null || (await isAsLeft(previous)));
     const isRemoved =
       isReplaced &&
       (await remote.remove(previous).then(
@@ -156,15 +213,21 @@ export const createPublishingDraftStore = (
         () => false,
       ));
 
-    await links.put({
-      ...copy,
-      syncedRevision: revision,
-      ...(isRemoved && {
-        orphanedSurveyIds: copy.orphanedSurveyIds.filter(
-          (surveyId) => surveyId !== previous.surveyId,
-        ),
-      }),
-    });
+    try {
+      await links.put({
+        ...copy,
+        syncedRevision: revision,
+        ...(isRemoved && {
+          orphanedSurveyIds: copy.orphanedSurveyIds.filter(
+            (surveyId) => surveyId !== previous.surveyId,
+          ),
+        }),
+      });
+    } catch (error) {
+      await undo(previous, copy).catch(() => undefined);
+
+      throw error;
+    }
   };
 
   // What is left of a write that did not go through: the copy as far as it
@@ -208,6 +271,7 @@ export const createPublishingDraftStore = (
     await links.put({
       ...linked,
       draftId: stored.id,
+      accountId: link.accountId,
       status: copy.status,
       isPublic: link.isPublic,
       reviewNote: link.reviewNote,
@@ -304,7 +368,9 @@ export const createPublishingDraftStore = (
           ...(sent.ownerAssigned && { ownerAssigned: true }),
         };
 
-      await links.put(sent.value);
+      // The version is made, and may be public already, so the draft is not
+      // one to send again, even when the browser does not store its link.
+      await links.put(sent.value).catch(() => undefined);
 
       const result = await local.requestReview(id, expectedRevision);
 
@@ -404,6 +470,9 @@ export const createPublishingDraftStore = (
       const stored = await readLink(id);
       let [link] = stored ? await sync([stored]) : [];
 
+      if (link && (await isChangedElsewhere(link)))
+        return { ok: false, error: "account-conflict" };
+
       // A copy still in review behind an editable draft is one an earlier
       // send could not take back: it is taken back now, so this send
       // updates it instead of leaving it in the queue for a new survey.
@@ -413,7 +482,7 @@ export const createPublishingDraftStore = (
         if (!withdrawn.ok) return { ok: false, error: "remote" };
 
         link = withdrawn.value;
-        await links.put(link);
+        await links.put(link).catch(() => undefined);
       }
 
       const sent = await remote.publish(loaded.draft, link);
@@ -436,7 +505,11 @@ export const createPublishingDraftStore = (
         };
       }
 
-      await keepCopy(link, sent.value, expectedRevision);
+      try {
+        await keepCopy(link, sent.value, expectedRevision);
+      } catch {
+        return { ok: false, error: "storage" };
+      }
 
       const result = await local.requestReview(id, expectedRevision);
 
@@ -447,7 +520,8 @@ export const createPublishingDraftStore = (
       if (!result.ok) {
         const withdrawn = await remote.withdraw(sent.value);
 
-        if (withdrawn.ok) await links.put(withdrawn.value);
+        if (withdrawn.ok)
+          await links.put(withdrawn.value).catch(() => undefined);
       }
 
       return result;
@@ -464,7 +538,9 @@ export const createPublishingDraftStore = (
         // not reach what the reviewers see.
         if (!withdrawn.ok) return { ok: false, error: "remote" };
 
-        await links.put(withdrawn.value);
+        // A link the browser does not store is brought up to date when the
+        // copy's status is read next.
+        await links.put(withdrawn.value).catch(() => undefined);
       }
 
       // A reviewer returned the copy before the author took it back: the
@@ -517,9 +593,10 @@ export const createPublishingDraftStore = (
     // Writes the stored draft to the account: a new survey the first time,
     // and after the review closed the last one; the open copy in place
     // after that, with only what changed. A copy waiting for review or
-    // published is left to the review. Before a copy is written over, the
-    // account is asked whether another device changed it since: then this
-    // browser stops with a conflict rather than mixing the two.
+    // published is left to the review. The account is asked first whether
+    // another device changed the copy since, also one that now waits for
+    // review: then this browser stops with a conflict rather than mixing the
+    // two. For a copy a write broke off on, the write itself asks.
     syncToAccount: (id) =>
       inTurn(id, async (): Promise<AccountSyncState> => {
         const loaded = await local.load(id);
@@ -529,15 +606,12 @@ export const createPublishingDraftStore = (
         const { draft } = loaded;
         const link = await readLink(id);
 
-        if (link && !REOPENING_PUBLICATION_STATUSES.includes(link.status))
-          return "off";
-        if (link && isSynced(draft, link)) return "saved";
+        const isOpen =
+          !link || REOPENING_PUBLICATION_STATUSES.includes(link.status);
 
-        if (link?.sent && EDITABLE_PUBLICATION_STATUSES.includes(link.status)) {
-          const copy = await remote.inspect(link.surveyId);
-
-          if (copy && hasMovedOn(link, copy)) return "conflict";
-        }
+        if (link && isOpen && isSynced(draft, link)) return "saved";
+        if (link && (await isChangedElsewhere(link))) return "conflict";
+        if (!isOpen) return "off";
 
         const saved = await remote.save(draft, link);
 

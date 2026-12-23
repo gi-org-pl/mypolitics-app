@@ -51,6 +51,7 @@ export const QuizThumbnail = ({
             >
               <OrientationAvatar
                 imageUrl={item.imageUrl}
+                avatar={item.avatar}
                 color={item.color}
                 size={AVATAR_SIZES[size]}
                 isLazy
@@ -62,7 +63,7 @@ export const QuizThumbnail = ({
         <span
           className={`relative flex size-full items-center justify-center font-(family-name:--font-family-poppins) leading-none font-bold text-white ${LETTER_CLASS_NAMES[size]}`}
         >
-          {name.charAt(0)}
+          {Array.from(name)[0]}
         </span>
       )}
     </span>

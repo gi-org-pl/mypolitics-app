@@ -23,6 +23,7 @@ const meta = {
       "Szukamy Twojej ćwiartki",
     ],
     onRetry: fn(),
+    onStartOver: fn(),
     onSeeResults: fn(),
   },
 } satisfies Meta<typeof SurveyResultsCalculation>;
@@ -59,6 +60,7 @@ const ArrivingLines = (args: Story["args"]) => {
     <SurveyResultsCalculation
       state="running"
       onRetry={args?.onRetry ?? fn()}
+      onStartOver={args?.onStartOver ?? fn()}
       onSeeResults={args?.onSeeResults ?? fn()}
       lines={ARRIVING_LINES.slice(0, count)}
     />
@@ -89,6 +91,10 @@ export const FailedAnswersNotSaved: Story = {
   args: { state: "failed-not-saved" },
 };
 
+export const QuizUpdated: Story = {
+  args: { state: "quiz-updated" },
+};
+
 export const FailedResultNotReady: Story = {
   args: { state: "failed-not-ready" },
 };
@@ -105,7 +111,7 @@ export const FirstLine: Story = {
 // narrower than the line.
 export const LongLine: Story = {
   args: {
-    lines: ["Prostujemy osie", "Sprawdzamy czy przekraczasz próg"],
+    lines: ["Prostujemy osie", "Sprawdzamy, czy przekraczasz próg"],
   },
 };
 

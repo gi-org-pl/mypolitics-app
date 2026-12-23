@@ -320,6 +320,35 @@ describe("toOrientationRequest()", () => {
     });
   });
 
+  describe("given a plain name in the default language and the forms of another", () => {
+    const request = toOrientationRequest(
+      orientation({
+        copies: [
+          { key: "name", lang: "pl", value: "Partia" },
+          { key: "name.m", lang: "en", value: "Candidate" },
+          { key: "name.f", lang: "en", value: "Woman candidate" },
+        ],
+      }),
+      languages,
+    );
+    const read = (generalName?: string) =>
+      toQuizOrientation(
+        orientationResponseSchema.parse({ ...request, generalName }),
+        { isOfficialQuiz: false },
+      );
+
+    it("reads back with the plain name there, and with the forms in their own language", () => {
+      expect(read(request.generalName.pl)).toMatchObject({
+        name: "Partia",
+        nameForms: undefined,
+      });
+      expect(read(request.generalName.en).nameForms).toEqual({
+        masculine: "Candidate",
+        feminine: "Woman candidate",
+      });
+    });
+  });
+
   describe("given a website that is not https", () => {
     it("sends no website", () => {
       expect(
@@ -374,6 +403,50 @@ describe("toOrientationRequest()", () => {
       expect(
         toOrientationRequest(orientation({ kind: "planet" }), languages).type,
       ).toBe("OTHER");
+    });
+  });
+
+  describe("given addresses the API refuses", () => {
+    it.each(["https://partia", "https://moja_partia.pl", "http://partia.pl"])(
+      "leaves out %s",
+      (value) => {
+        const request = toOrientationRequest(
+          orientation({
+            config: [
+              { key: "website", value },
+              { key: "image", value },
+            ],
+          }),
+          languages,
+        );
+
+        expect(request).not.toHaveProperty("website");
+        expect(request).not.toHaveProperty("logoUrl");
+      },
+    );
+
+    it("sends one with a space in its path the way browsers read it", () => {
+      expect(
+        toOrientationRequest(
+          orientation({
+            config: [
+              { key: "website", value: "https://partia.pl/nasz program" },
+            ],
+          }),
+          languages,
+        ).website,
+      ).toBe("https://partia.pl/nasz%20program");
+    });
+  });
+
+  describe("given an orientation linked to itself", () => {
+    it("sends only its links to others", () => {
+      expect(
+        toOrientationRequest(
+          orientation({ linkedOrientationIds: [ID, LINKED_ID] }),
+          languages,
+        ).linkedOrientations,
+      ).toEqual([LINKED_ID]);
     });
   });
 });

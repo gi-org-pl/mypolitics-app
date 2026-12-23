@@ -34,8 +34,22 @@ describe("<SummaryScore />", () => {
         />,
       );
 
-      expect(screen.getByText("Zgadzasz się w 60%")).toBeVisible();
+      expect(screen.getByText("Dopasowanie 60%")).toBeVisible();
       expect(screen.getByText("Odpowiedzi na 42 z 102 pytań")).toBeVisible();
+    });
+  });
+
+  describe("given an orientation of a quiz with one question", () => {
+    it("counts the questions in the singular", () => {
+      renderWithI18n(
+        <SummaryScore
+          mode={ComparisonMode.Orientation}
+          score={100}
+          counts={{ answered: 1, total: 1 }}
+        />,
+      );
+
+      expect(screen.getByText("Odpowiedzi na 1 z 1 pytania")).toBeVisible();
     });
   });
 

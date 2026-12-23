@@ -3,6 +3,7 @@ import { mockAuthApi } from "../account/mockAuthApi";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import { ANSWER_COUNTS_ADDRESS, RESULT_LINK_ADDRESS } from "./mockSurveyApi";
+import { openFullResult } from "./openFullResult";
 
 startWithDecidedConsent();
 
@@ -22,8 +23,6 @@ const STRONGLY_AGREE = "Zdecydowanie za";
 const LEADER_NAME = "Lewica";
 const API_ADDRESS = "https://api.mypolitics.pl/**";
 const RESULT_ADDRESS = /\/results\/[0-9a-f-]{36}$/;
-// Longer than the stay of the loader, 6 seconds.
-const LEAVE_TIMEOUT_MS = 20_000;
 
 const getButton = (page: Page, name: string) =>
   page.getByRole("main").getByRole("button", { name, exact: true });
@@ -158,10 +157,12 @@ test.describe("Feature: A mocked quiz of the old site", () => {
       await getButton(page, "Pomiń").click();
     });
 
-    await test.step(`Then they land on their result, led by "${LEADER_NAME}", with the committees, the ideologies drawn as icons and the axis`, async () => {
-      await expect(page).toHaveURL(RESULT_ADDRESS, {
-        timeout: LEAVE_TIMEOUT_MS,
-      });
+    await test.step("Then the short card of their result opens, and leads to the full one", async () => {
+      await openFullResult(page);
+    });
+
+    await test.step(`And they land on their result, led by "${LEADER_NAME}", with the committees, the ideologies drawn as icons and the axis`, async () => {
+      await expect(page).toHaveURL(RESULT_ADDRESS);
       await expectResult(page);
     });
 

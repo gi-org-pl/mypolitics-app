@@ -37,6 +37,22 @@ describe("the educational section's content", () => {
     it("lists each quiz once", () => {
       expect(new Set(EDU_SLUGS).size).toBe(EDU_SLUGS.length);
     });
+
+    it("closes every Polish quotation mark with the Polish one", () => {
+      const names = Object.values(EDU_QUIZZES)
+        .flat()
+        .map((quiz) => quiz.name.message ?? "");
+
+      expect(names.filter((name) => /„[^”]*(“|$)/.test(name))).toEqual([]);
+    });
+
+    it("ends every description with a full stop", () => {
+      const descriptions = EDU_QUIZZES.programme.map(
+        (quiz) => quiz.description?.message ?? "",
+      );
+
+      expect(descriptions.filter((text) => !text.endsWith("."))).toEqual([]);
+    });
   });
 
   describe("given its files", () => {

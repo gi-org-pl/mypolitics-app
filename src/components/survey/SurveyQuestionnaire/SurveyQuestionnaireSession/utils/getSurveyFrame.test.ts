@@ -16,6 +16,7 @@ import {
   ALMOST_DONE_LABEL,
   ALMOST_READY_LABEL,
   GO_BACK_LABEL,
+  SHORT_RESULTS_LABEL,
 } from "../SurveyQuestionnaireSession.constants";
 import { getSurveyFrame } from "./getSurveyFrame";
 
@@ -220,10 +221,11 @@ describe("getSurveyFrame()", () => {
   });
 
   describe("given short results", () => {
-    it("draws no bar, the quiz name and both controls off", () => {
+    it('draws no bar, "Skrócone wyniki" and both controls off', () => {
       expect(getSurveyFrame(survey, inPhase("short-results", allDone))).toEqual(
-        { canStepBack: false, canReset: false },
+        { label: SHORT_RESULTS_LABEL, canStepBack: false, canReset: false },
       );
+      expect(SHORT_RESULTS_LABEL.message).toBe("Skrócone wyniki");
     });
   });
 });
