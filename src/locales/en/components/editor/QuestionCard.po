@@ -32,8 +32,8 @@ msgstr "Question {0}"
 msgid "Treść pytania"
 msgstr "Question text"
 
-msgid "Bez kategorii"
-msgstr "No category"
+#~ msgid "Bez kategorii"
+#~ msgstr "No category"
 
 msgid "Dopasowanie"
 msgstr "Matching"

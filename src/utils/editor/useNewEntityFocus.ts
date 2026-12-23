@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 
 import { EDITOR_ENTITY_ATTRIBUTE } from "@/constants/editor";
 
@@ -9,7 +9,7 @@ import { EDITOR_ENTITY_ATTRIBUTE } from "@/constants/editor";
 export const useNewEntityFocus = (ids: readonly string[]) => {
   const [focusId, setFocusId] = useState<string | null>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (focusId === null || !ids.includes(focusId)) return;
 
     const field = document.querySelector<HTMLTextAreaElement>(

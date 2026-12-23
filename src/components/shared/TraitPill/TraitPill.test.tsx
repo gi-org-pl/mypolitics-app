@@ -525,3 +525,59 @@ describe("<TraitPill />", () => {
     });
   });
 });
+
+describe("<TraitPill />", () => {
+  const withAvatar = (
+    orientation: Orientation,
+    emoji: string,
+  ): Orientation => ({
+    ...orientation,
+    avatar: { kind: "emoji", emoji },
+  });
+
+  describe("given a trait with an avatar", () => {
+    it("draws the avatar before the name, in place of the image", () => {
+      renderWithI18n(<TraitPill orientation={withAvatar(anarchism, "🏴")} />);
+
+      const avatar = screen.getByTestId("trait-pill-orientation-avatar");
+
+      expect(avatar).toHaveTextContent("🏴");
+      expect(avatar.nextElementSibling).toHaveTextContent("Anarchizm");
+      expect(screen.queryByTestId("trait-pill-image")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given the other side of a comparison with an avatar", () => {
+    const other = withAvatar(
+      { id: "liberalism", type: "ideology", name: "Liberalizm" },
+      "🗽",
+    );
+
+    it("draws their avatar on the pill of a shared trait, not the placeholder", () => {
+      renderWithI18n(
+        <TraitPill
+          orientation={anarchism}
+          holder="both"
+          otherOrientation={other}
+        />,
+      );
+
+      const avatar = screen.getByTestId("trait-pill-avatar");
+
+      expect(avatar).toHaveTextContent("🗽");
+      expect(avatar.querySelector("svg")).toBeNull();
+    });
+
+    it("draws no avatar of theirs on a trait only the taker holds", () => {
+      renderWithI18n(
+        <TraitPill
+          orientation={anarchism}
+          holder="taker"
+          otherOrientation={other}
+        />,
+      );
+
+      expect(screen.queryByTestId("trait-pill-avatar")).not.toBeInTheDocument();
+    });
+  });
+});

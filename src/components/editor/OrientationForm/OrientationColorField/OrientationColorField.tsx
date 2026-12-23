@@ -1,5 +1,4 @@
 import { useLingui } from "@lingui/react/macro";
-import type { KeyboardEvent } from "react";
 
 import chevronIcon from "@/assets/icons/chevron-down.svg";
 import { ColorChoice } from "@/components/editor/ColorChoice/ColorChoice";
@@ -31,10 +30,6 @@ export const OrientationColorField = ({
   const menu = useMenuPopover();
   const color = toOrientationColor(value);
   const nameId = `${labelId}-value`;
-  const handleKeyDown = (event: KeyboardEvent) => {
-    if (menu.isOpen && event.key === "Escape") event.stopPropagation();
-    menu.onKeyDown(event);
-  };
   const choice = (
     <ColorChoice
       menuId={menu.menuId}
@@ -50,7 +45,7 @@ export const OrientationColorField = ({
   );
 
   return (
-    <div className="relative w-full max-w-60" onKeyDown={handleKeyDown}>
+    <div className="relative w-full max-w-60" onKeyDown={menu.onKeyDown}>
       <button
         ref={menu.buttonRef}
         type="button"
