@@ -71,7 +71,7 @@ test.describe("Feature: The landing page of a quiz", () => {
     await test.step("Then the questionnaire of the quiz opens", async () => {
       await expect(page).toHaveURL(SURVEY_PATH);
       await expect(
-        page.getByRole("main").getByText(QUIZ_NAME, { exact: true }),
+        page.getByRole("main").getByText(QUIZ_NAME, { exact: true }).last(),
       ).toBeVisible();
     });
   });
@@ -93,7 +93,7 @@ test.describe("Feature: The landing page of a quiz", () => {
     await test.step("Then the address becomes the questionnaire of the quiz", async () => {
       await expect(page).toHaveURL(SURVEY_PATH);
       await expect(
-        page.getByRole("main").getByText(QUIZ_NAME, { exact: true }),
+        page.getByRole("main").getByText(QUIZ_NAME, { exact: true }).last(),
       ).toBeVisible();
     });
 
