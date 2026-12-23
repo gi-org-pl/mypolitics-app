@@ -28,4 +28,5 @@ export interface SignUpFormProps {
   privacyHref: string;
   onSubmit: (values: SignUpValues) => void;
   onCaptchaUnavailable: () => void;
+  onCaptchaReady: () => void; // the widget gave a token
 }
