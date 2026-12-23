@@ -24,4 +24,5 @@ export interface SignUpPanelProps {
   onProviderSelect: (provider: IdentityProvider) => void;
   onSubmit: (values: SignUpValues) => void;
   onCaptchaUnavailable: () => void;
+  onCaptchaReady: () => void;
 }
