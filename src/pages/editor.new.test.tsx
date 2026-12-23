@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import { getDraftStore } from "@/services/draft-store/client/getDraftStore";
 import type { QuizDraftStore } from "@/types/draft-store";
+import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import EditorNewRoute, { meta } from "./editor.new";
@@ -77,15 +78,16 @@ describe("<EditorNewRoute />", () => {
   });
 
   describe("meta", () => {
-    it("asks search engines not to index the address, and keeps the title of the app", () => {
-      expect(
-        meta({
-          matches: [{ meta: [{ title: "myPolitics" }] }, { meta: [] }],
-        } as unknown as Parameters<typeof meta>[0]),
-      ).toEqual([
-        { title: "myPolitics" },
-        { name: "robots", content: "noindex" },
-      ]);
+    const tags = meta({
+      matches: [{ meta: getSiteMeta() }, { meta: [] }],
+    } as unknown as Parameters<typeof meta>[0]);
+
+    it("gives the page its own title", () => {
+      expect(tags).toContainEqual({ title: "Nowy quiz | myPolitics" });
+    });
+
+    it("asks search engines not to index the address", () => {
+      expect(tags).toContainEqual({ name: "robots", content: "noindex" });
     });
   });
 });

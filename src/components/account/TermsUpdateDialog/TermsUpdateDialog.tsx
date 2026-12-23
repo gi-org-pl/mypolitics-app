@@ -13,6 +13,7 @@ import {
   WAITING_QUIET_BUTTON_CLASS_NAME,
 } from "@/constants/button";
 import { PATHS } from "@/constants/paths";
+import { toLongDate } from "@/utils/date/toLongDate";
 import { useDialogFocus } from "@/utils/dom/useDialogFocus";
 import { useTermsAcceptance } from "./utils/useTermsAcceptance";
 
@@ -30,11 +31,7 @@ export const TermsUpdateDialog = () => {
   const dialogRef = useRef<HTMLDivElement>(null);
   const onKeyDown = useDialogFocus(dialogRef, noop);
   const { isBusy, error, accept, leave } = useTermsAcceptance();
-  const date = i18n.date(new Date(`${ACCOUNT_TERMS_VERSION}T12:00:00Z`), {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+  const date = toLongDate(ACCOUNT_TERMS_VERSION, i18n.locale);
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-gi-dark-primary/40 md:items-center md:p-4">
