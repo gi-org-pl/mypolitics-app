@@ -172,17 +172,22 @@ describe("SignInFlow", () => {
   });
 
   describe("given an address the API refused", () => {
-    it("says so under the field, focuses it and shows no other message", async () => {
-      renderFlow(undefined, false, {
+    it("says so under the field, each time, and shows no other message", async () => {
+      const client = {
         signInWithPassword: vi
           .fn()
           .mockResolvedValue({ kind: "invalid-email" }),
-      });
+      };
+      renderFlow(undefined, false, client);
 
-      signInWithPassword();
+      for (const times of [1, 2]) {
+        screen.getByLabelText("Hasło").focus();
+        signInWithPassword();
 
-      expect(await screen.findByText(MALFORMED)).toBeInTheDocument();
-      expect(screen.getByLabelText("E-mail")).toHaveFocus();
+        expect(client.signInWithPassword).toHaveBeenCalledTimes(times);
+        expect(await screen.findByText(MALFORMED)).toBeInTheDocument();
+        expect(screen.getByLabelText("E-mail")).toHaveFocus();
+      }
       expect(screen.queryByText("Coś poszło nie tak")).toBeNull();
     });
   });
