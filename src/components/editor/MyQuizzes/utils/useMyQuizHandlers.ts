@@ -20,7 +20,7 @@ interface MyQuizHandlersOptions {
   copyToDevice: (quizId: string) => Promise<string | undefined>;
   startNewVersion: (quizId: string) => Promise<string | undefined>;
   operations: MyQuizOperations;
-  onStale: () => void; // reads the account's quizzes again
+  onStale: (deletedId?: string) => void; // reads the list again, without a quiz just deleted from the account
 }
 
 // What the "more" menu and the main actions of the author's quizzes do. A
@@ -81,13 +81,12 @@ export const useMyQuizHandlers = ({
     const removed = await operations.deleteQuiz(quizId);
     const isGone = removed.ok || removed.error === "not-found";
 
-    if (
-      isGone ||
-      removed.error === "conflict" ||
-      removed.error === "signed-out"
-    )
+    if (isGone) {
+      onStale(quizId);
+      return true;
+    }
+    if (removed.error === "conflict" || removed.error === "signed-out")
       onStale();
-    if (isGone) return true;
 
     return removed.error === "conflict" || removed.error === "forbidden"
       ? removed.error
@@ -106,11 +105,14 @@ export const useMyQuizHandlers = ({
   const handlers = useMemo((): MyQuizHandlers => {
     const isOnDevice = (quizId: string) =>
       quizzes.some(({ source, id }) => source === "device" && id === quizId);
-    const changeStatus = async (quiz: MyQuiz, status: OwnerQuizMove) => {
+    const changeStatus = async (
+      quiz: MyQuiz,
+      status: OwnerQuizMove,
+    ): Promise<MyQuizTaskOutcome> => {
       const changed = await operations.changeStatus(quiz.id, status);
 
       if (changed.ok) {
-        record(quiz, changed);
+        record(quiz.id, changed);
         return true;
       }
       if (changed.error === "conflict") {
@@ -119,12 +121,16 @@ export const useMyQuizHandlers = ({
       }
       if (changed.error === "signed-out") onStale();
 
-      return false;
+      return changed.error === "signed-out" ||
+        changed.error === "forbidden" ||
+        changed.error === "not-ready"
+        ? changed.error
+        : false;
     };
     const runOn = (
       quiz: Pick<MyQuiz, "source" | "id">,
       kind: Parameters<typeof run>[1],
-      task: () => Promise<boolean>,
+      task: () => Promise<MyQuizTaskOutcome>,
     ) => run(getMyQuizKey(quiz), kind, task);
 
     return {

@@ -4,6 +4,7 @@ import { createDraftId } from "@/utils/quiz-draft/createDraftId";
 import { readCopy } from "@/utils/quiz-draft/keys/readCopy";
 import { setCopyValue } from "@/utils/quiz-draft/operations/setCopyValue";
 
+import { createDraftWithAssets } from "./createDraftWithAssets";
 import { remapAssets } from "./remapAssets";
 import { toFittingCopyTitle } from "./toFittingCopyTitle";
 
@@ -21,7 +22,10 @@ export interface DraftDuplicateOptions {
 // never takes the other's pictures. The new draft, or nothing when the
 // source cannot be read or the store refuses the copy.
 export const duplicateDraft = async (
-  store: Pick<QuizDraftStore, "load" | "create" | "getAsset" | "putAsset">,
+  store: Pick<
+    QuizDraftStore,
+    "load" | "create" | "remove" | "getAsset" | "putAsset"
+  >,
   draftId: string,
   {
     toCopyTitle,
@@ -35,36 +39,38 @@ export const duplicateDraft = async (
 
   const source = loaded.draft;
   const id = createId();
-  const assets = new Map<string, { id: string; uri: string }>();
+  const created = await createDraftWithAssets(store, id, async () => {
+    const assets = new Map<string, { id: string; uri: string }>();
 
-  for (const asset of source.assets) {
-    if (!asset.uri.startsWith(LOCAL_PREFIX)) continue;
+    for (const asset of source.assets) {
+      if (!asset.uri.startsWith(LOCAL_PREFIX)) continue;
 
-    const file = await store.getAsset(asset.uri.slice(LOCAL_PREFIX.length));
+      const file = await store.getAsset(asset.uri.slice(LOCAL_PREFIX.length));
 
-    if (file) assets.set(asset.id, await store.putAsset(id, file));
-  }
+      if (file) assets.set(asset.id, await store.putAsset(id, file));
+    }
 
-  const lang = source.languages.default;
-  const title = readCopy(source.copies, "title", lang, lang)?.trim();
-  const { review: _review, ...rest } = remapAssets(source, assets);
-  const copy: QuizDraft = {
-    ...rest,
-    id,
-    revision: 0,
-    status: "draft",
-    source: { kind: "copy", ref: source.id, importedAt: now().toISOString() },
-  };
-  const duplicate = title
-    ? setCopyValue(
-        copy,
-        { entity: "quiz" },
-        "title",
-        lang,
-        toFittingCopyTitle(title, toCopyTitle),
-      )
-    : copy;
-  const created = await store.create(duplicate);
+    const lang = source.languages.default;
+    const title = readCopy(source.copies, "title", lang, lang)?.trim();
+    const { review: _review, ...rest } = remapAssets(source, assets);
+    const copy: QuizDraft = {
+      ...rest,
+      id,
+      revision: 0,
+      status: "draft",
+      source: { kind: "copy", ref: source.id, importedAt: now().toISOString() },
+    };
 
-  return created.ok ? duplicate : undefined;
+    return title
+      ? setCopyValue(
+          copy,
+          { entity: "quiz" },
+          "title",
+          lang,
+          toFittingCopyTitle(title, toCopyTitle),
+        )
+      : copy;
+  });
+
+  return created.ok ? created.draft : undefined;
 };

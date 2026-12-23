@@ -62,7 +62,7 @@ export interface MyQuizzesState {
   isLoading: boolean; // until the drafts of this browser are read
   quizzes: MyQuiz[];
   account: MyQuizzesAccountState;
-  retry: () => void; // reads the account's quizzes again
+  retry: (deletedId?: string) => void; // reads the list again, without a quiz just deleted from the account
 }
 
 // What the API answers to the owner's status change.
@@ -176,10 +176,13 @@ export type MyQuizTaskKind =
   | "send"
   | "withdraw";
 
-// Why a deletion was refused, when the author is told more than that it
-// did not work: the quiz got answers or changed meanwhile, or it is not
-// theirs to delete.
-export type MyQuizFailureReason = "conflict" | "forbidden";
+// Why a deletion or a status change was refused, when the author is told more
+// than that it did not work.
+export type MyQuizFailureReason =
+  | "conflict" // the quiz got answers or changed meanwhile
+  | "forbidden" // not theirs to change
+  | "not-ready" // incomplete for review
+  | "signed-out"; // the session has ended
 
 // A task on one quiz that did not work, and the way to try it again.
 export interface MyQuizFailure {

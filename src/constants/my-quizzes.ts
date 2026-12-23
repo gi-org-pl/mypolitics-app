@@ -208,14 +208,29 @@ export const MY_QUIZ_FAILURE_MESSAGES: Record<
   withdraw: msg`Nie udało się wycofać quizu ze sprawdzania.`,
 };
 
-// What the author is told when a deletion was refused for a reason they
-// can understand.
-export const MY_QUIZ_FAILURE_REASON_MESSAGES: Record<
-  MyQuizFailureReason,
-  MessageDescriptor
+const SESSION_ENDED_MESSAGE = msg`Sesja wygasła. Zaloguj się ponownie.`;
+
+// What the author is told when a deletion or a status change was refused for
+// a reason they can understand.
+export const MY_QUIZ_FAILURE_REASON_MESSAGES: Partial<
+  Record<
+    MyQuizTaskKind,
+    Partial<Record<MyQuizFailureReason, MessageDescriptor>>
+  >
 > = {
-  conflict: msg`Tego quizu nie da się już usunąć - ma odpowiedzi albo zmienił się w międzyczasie.`,
-  forbidden: msg`Nie możesz usunąć tego quizu.`,
+  delete: {
+    conflict: msg`Tego quizu nie da się już usunąć - ma odpowiedzi albo zmienił się w międzyczasie.`,
+    forbidden: msg`Nie możesz usunąć tego quizu.`,
+  },
+  send: {
+    forbidden: msg`Nie możesz wysłać tego quizu do sprawdzenia.`,
+    "not-ready": msg`Nie wysłano: quiz ma braki.`,
+    "signed-out": SESSION_ENDED_MESSAGE,
+  },
+  withdraw: {
+    forbidden: msg`Nie możesz wycofać tego quizu ze sprawdzania.`,
+    "signed-out": SESSION_ENDED_MESSAGE,
+  },
 };
 
 // What the author is told when a quiz file did not become a draft.

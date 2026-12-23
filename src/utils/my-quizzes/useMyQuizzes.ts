@@ -23,7 +23,8 @@ const LOADING: AccountPart = { state: "loading", quizzes: [] };
 // The author's quiz list: the drafts of this browser, read again
 // whenever the store says a draft changed (here or in another tab), and -
 // for a signed-in person - the quizzes of their account. The drafts never
-// wait for the account, and an account that fails leaves them on screen.
+// wait for the account, and an account that fails leaves them on screen,
+// with the quizzes it gave before.
 export const useMyQuizzes = (
   store: Pick<QuizDraftStore, "list" | "subscribe">,
   session: AuthSession,
@@ -33,6 +34,8 @@ export const useMyQuizzes = (
   // The account's copies of the drafts listed here: each is listed once, as
   // its draft.
   const [copyIds, setCopyIds] = useState<ReadonlySet<string>>(new Set());
+  // Every copy listed as a draft so far, also of a draft deleted since.
+  const knownCopyIdsRef = useRef(new Set<string>());
   const [account, setAccount] = useState<AccountPart>(LOADING);
   const [attempt, setAttempt] = useState(0);
   // The latest loader, read when the account is asked: a loader written
@@ -47,14 +50,13 @@ export const useMyQuizzes = (
       store.list().then(
         (summaries) => {
           if (!isCurrent) return;
-          setDrafts(summaries.map(toMyQuizFromDraft));
-          setCopyIds(
-            new Set(
-              summaries.flatMap(({ publication }) =>
-                publication ? [publication.surveyId] : [],
-              ),
-            ),
+          const ids = summaries.flatMap(({ publication }) =>
+            publication ? [publication.surveyId] : [],
           );
+
+          for (const id of ids) knownCopyIdsRef.current.add(id);
+          setDrafts(summaries.map(toMyQuizFromDraft));
+          setCopyIds(new Set(ids));
         },
         // A store the browser refuses (private mode, a blocked database)
         // holds nothing this page could show.
@@ -72,7 +74,9 @@ export const useMyQuizzes = (
       isCurrent = false;
       unsubscribe();
     };
-  }, [store]);
+    // `attempt` reads the drafts with the account: one may have got its copy
+    // there since, which the store does not tell.
+  }, [store, attempt]);
 
   const isSignedIn = session.status === "signed-in";
   const isKnown = session.status !== "unknown";
@@ -86,7 +90,7 @@ export const useMyQuizzes = (
     }
 
     let isCurrent = true;
-    setAccount(LOADING);
+    setAccount(({ quizzes }) => ({ state: "loading", quizzes }));
     loadOwnedRef.current().then(
       (owned) => {
         if (!isCurrent) return;
@@ -100,17 +104,28 @@ export const useMyQuizzes = (
         );
       },
       () => {
-        if (isCurrent) setAccount({ state: "failed", quizzes: [] });
+        if (isCurrent)
+          setAccount(({ quizzes }) => ({ state: "failed", quizzes }));
       },
     );
 
     return () => {
       isCurrent = false;
     };
-    // `attempt` asks again after a failure.
+    // `attempt` asks again, after a failure or a change.
   }, [isKnown, isSignedIn, attempt]);
 
-  const retry = useCallback(() => setAttempt((count) => count + 1), []);
+  // Until the account answers, the quizzes it gave before stay - without the
+  // deleted one, and without the copies of drafts, which are deleted with them.
+  const retry = useCallback((deletedId?: string) => {
+    setAccount(({ state, quizzes }) => ({
+      state,
+      quizzes: quizzes.filter(
+        ({ id }) => id !== deletedId && !knownCopyIdsRef.current.has(id),
+      ),
+    }));
+    setAttempt((count) => count + 1);
+  }, []);
   const quizzes = useMemo(
     () => [
       ...(drafts ?? []),
