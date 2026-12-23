@@ -38,6 +38,9 @@ export const MyQuizItem = ({
     : undefined;
   const entry = { quiz, preview, action, busy, handlers };
   const panel = note ? "note" : failure ? "failure" : "none";
+  const reasonMessage =
+    failure?.reason &&
+    MY_QUIZ_FAILURE_REASON_MESSAGES[failure.kind]?.[failure.reason];
 
   return (
     <div
@@ -63,9 +66,7 @@ export const MyQuizItem = ({
         >
           <MyQuizAlert
             message={i18n._(
-              failure.reason
-                ? MY_QUIZ_FAILURE_REASON_MESSAGES[failure.reason]
-                : MY_QUIZ_FAILURE_MESSAGES[failure.kind],
+              reasonMessage ?? MY_QUIZ_FAILURE_MESSAGES[failure.kind],
             )}
             onRetry={failure.retry}
             onDismiss={onDismissFailure}

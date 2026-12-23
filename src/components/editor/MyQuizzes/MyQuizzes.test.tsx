@@ -275,4 +275,15 @@ describe("<MyQuizzes />", () => {
       expect(screen.queryByRole("alert")).toBeNull();
     });
   });
+
+  describe("when the author asks for the account's quizzes again", () => {
+    it("reads them with nothing left out", () => {
+      const retry = vi.fn();
+      render({ account: "failed", retry });
+
+      fireEvent.click(screen.getByRole("button", { name: "Ponów" }));
+
+      expect(retry).toHaveBeenCalledExactlyOnceWith();
+    });
+  });
 });

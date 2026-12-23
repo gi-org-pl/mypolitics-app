@@ -306,6 +306,7 @@ describe("useMyQuizHandlers()", () => {
       expect(operations.deleteQuiz).toHaveBeenCalledWith("a1");
       expect(operations.remove).not.toHaveBeenCalled();
       expect(onStale).toHaveBeenCalledTimes(1);
+      expect(onStale).toHaveBeenCalledWith("a1");
       expect(result.current.failure).toBeUndefined();
     });
 
@@ -443,7 +444,10 @@ describe("useMyQuizHandlers()", () => {
       await act(async () => result.current.handlers.onSend(ACCOUNT_DRAFT));
 
       expect(onStale).toHaveBeenCalledTimes(1);
-      expect(result.current.failure).toMatchObject({ kind: "send" });
+      expect(result.current.failure).toMatchObject({
+        kind: "send",
+        reason: "signed-out",
+      });
     });
   });
 
@@ -464,6 +468,31 @@ describe("useMyQuizHandlers()", () => {
     });
   });
 
+  describe("when the API refuses the status change for a known reason", () => {
+    it.each([
+      ["onSend", { ok: false, error: "not-ready", problems: [] }],
+      ["onSend", { ok: false, error: "forbidden" }],
+      ["onWithdraw", { ok: false, error: "forbidden" }],
+    ] as const)(
+      "leaves a failure of %s with the reason of %o",
+      async (handler, answer) => {
+        const { result, onStale } = render({
+          operations: createOperations({
+            changeStatus: vi.fn().mockResolvedValue(answer),
+          }),
+        });
+
+        await act(async () => result.current.handlers[handler](ACCOUNT_DRAFT));
+
+        expect(result.current.failure).toMatchObject({
+          quizKey: "account-a1",
+          reason: answer.error,
+        });
+        expect(onStale).not.toHaveBeenCalled();
+      },
+    );
+  });
+
   describe("when the API refuses the status change", () => {
     it("leaves a failure on the quiz", async () => {
       const { result } = render({
@@ -480,6 +509,7 @@ describe("useMyQuizHandlers()", () => {
         quizKey: "account-a1",
         kind: "send",
       });
+      expect(result.current.failure?.reason).toBeUndefined();
       expect(result.current.quizzes.find(({ id }) => id === "a1")?.status).toBe(
         "draft",
       );
