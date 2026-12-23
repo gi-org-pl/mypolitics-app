@@ -17,6 +17,29 @@ describe("stripMarkdownMarks()", () => {
     });
   });
 
+  describe("given a very long line", () => {
+    it("leaves brackets that open no link alone", () => {
+      const line = "[".repeat(100_000);
+
+      expect(stripMarkdownMarks(line)).toBe(line);
+    });
+
+    it("reads a link with a text up to the limit, and leaves a longer one", () => {
+      const link = (length: number) => `[${"a".repeat(length)}](https://x.pl)`;
+
+      expect(stripMarkdownMarks(link(500))).toBe("a".repeat(500));
+      expect(stripMarkdownMarks(link(501))).toBe(link(501));
+    });
+
+    it("still reads the link at its end", () => {
+      const text = "słowo ".repeat(20_000);
+
+      expect(stripMarkdownMarks(`${text}[opis](https://x.pl)`)).toBe(
+        `${text}opis`,
+      );
+    });
+  });
+
   describe("given the same characters as plain text", () => {
     it.each([
       "uczestnik*czka i autor*ka",

@@ -30,12 +30,15 @@ describe("readSignInError()", () => {
   });
 
   describe("given a code the app does not know", () => {
-    it("is a failure of Google", () => {
-      expect(readSignInError("#error=google_new_thing")).toEqual({
-        kind: "provider-failed",
-        provider: "google",
-      });
-    });
+    it.each(["google_new_thing", "constructor"])(
+      "is a failure of Google for %s",
+      (code) => {
+        expect(readSignInError(`#error=${code}`)).toEqual({
+          kind: "provider-failed",
+          provider: "google",
+        });
+      },
+    );
   });
 
   describe("given the code that asks for the declarations", () => {

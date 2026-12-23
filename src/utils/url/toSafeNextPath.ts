@@ -25,6 +25,7 @@ export const toSafeNextPath = (next: string | null): string => {
 
   if (
     url.origin !== "https://app.invalid" ||
+    url.pathname.startsWith("//") ||
     matchPath(PATHS.signIn(), url.pathname) !== null
   ) {
     return PATHS.home;

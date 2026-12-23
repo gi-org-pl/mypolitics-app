@@ -97,5 +97,5 @@ export const PATHS = {
   debates: "/debates",
   polls: "https://polls.mypolitics.pl", // external
   data: "https://data.mypolitics.pl", // external
-  whitepaperPDF: "https://mypolitics.pl/static/whitepaper.pdf", // external
+  whitepaperPDF: "https://mypolitics.pl/static/whitepaper.pdf", // the file is in public/
 } as const;

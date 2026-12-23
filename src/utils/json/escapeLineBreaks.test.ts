@@ -47,6 +47,15 @@ describe("escapeLineBreaks()", () => {
     });
   });
 
+  describe("given a very long string with no end", () => {
+    it("returns it unchanged", () => {
+      const json = `{"a":"${'\\"'.repeat(100_000)}`;
+
+      expect(escapeLineBreaks(json)).toBe(json);
+      expect(escapeLineBreaks(`${json}\\`)).toBe(`${json}\\`);
+    });
+  });
+
   describe("given text without a string", () => {
     it("returns it unchanged", () => {
       expect(escapeLineBreaks("")).toBe("");

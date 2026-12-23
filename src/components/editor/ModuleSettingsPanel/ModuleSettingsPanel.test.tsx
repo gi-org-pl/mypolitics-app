@@ -119,20 +119,20 @@ describe("ModuleSettingsPanel", () => {
   });
 
   describe("given a type the table has no fields for", () => {
-    it("shows the heading and the delete button only", () => {
-      renderPanel("single_axis", {
-        module: {
-          ...findSettingsModule(draft, "single_axis"),
-          type: "hologram",
-        },
-      });
+    it.each(["hologram", "constructor"])(
+      "shows the heading and the delete button only for %s",
+      (type) => {
+        renderPanel("single_axis", {
+          module: { ...findSettingsModule(draft, "single_axis"), type },
+        });
 
-      expect(screen.getByRole("heading", { level: 2 }).textContent).toBe(
-        "Ustawienia: hologram",
-      );
-      expect(screen.getByRole("button", { name: "Usuń moduł" })).toBeTruthy();
-      expect(screen.queryByLabelText("Opis dla uczestnika")).toBeNull();
-    });
+        expect(screen.getByRole("heading", { level: 2 }).textContent).toBe(
+          `Ustawienia: ${type}`,
+        );
+        expect(screen.getByRole("button", { name: "Usuń moduł" })).toBeTruthy();
+        expect(screen.queryByLabelText("Opis dla uczestnika")).toBeNull();
+      },
+    );
   });
 
   describe("given a phone", () => {
