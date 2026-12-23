@@ -16,7 +16,7 @@ interface PressableStopsProps {
 // so there is a gap only because the ones beside it are short. A stop the
 // question has no answer for leaves its place empty.
 export const PressableStops = ({ stops, onAnswer }: PressableStopsProps) => (
-  <div className="relative left-1/2 grid w-[clamp(100%,19.5rem,100%+2.5rem)] -translate-x-1/2 grid-cols-4">
+  <div className="relative left-1/2 grid w-[clamp(100%,18.5rem,100%+2.5rem)] -translate-x-1/2 grid-cols-4">
     <span
       aria-hidden="true"
       className="absolute inset-x-[12.5%] top-[21px] h-0.5 bg-gi-dark-ash"

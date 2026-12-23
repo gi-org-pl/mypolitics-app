@@ -20,13 +20,13 @@ describe("<SingleAxisScene />", () => {
   });
 
   describe("given the person's own bar", () => {
-    it("shows its percent under the quiet title, and the rule", () => {
+    it("shows its percent under the title without its colour, and the rule", () => {
       renderScene(<SingleAxisScene module={SCENE_SINGLE_AXIS} />);
 
       expect(
         screen.getByRole("img", { name: "Życie w zieleni: 44%" }),
       ).toBeInTheDocument();
-      expect(getLook()).toBe("quiet");
+      expect(getLook()).toBe("neutral");
       expect(screen.getByRole("status")).toHaveTextContent(
         "Pasek pokazuje, jaka część możliwych punktów jest Twoja.",
       );

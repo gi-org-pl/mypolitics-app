@@ -33,7 +33,7 @@ describe("<SingleAxisToy />", () => {
   });
 
   describe("given a value below it", () => {
-    it("draws the title quietly", () => {
+    it("draws the title without its colour", () => {
       renderWithI18n(
         <SingleAxisToy
           entry={{ orientation, value: 59 }}
@@ -44,7 +44,7 @@ describe("<SingleAxisToy />", () => {
 
       expect(screen.getByTestId("orientation-chip")).toHaveAttribute(
         "data-look",
-        "quiet",
+        "neutral",
       );
     });
   });

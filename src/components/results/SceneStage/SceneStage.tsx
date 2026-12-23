@@ -17,6 +17,7 @@ export const SceneStage = ({ toy, controls, line }: SceneStageProps) => {
     <div className="flex flex-col gap-3 md:grid md:grid-cols-[minmax(0,1fr)_20rem] md:gap-6">
       <div
         data-testid="scene-stage"
+        data-surface="stage"
         className="-mx-[23px] flex min-w-0 flex-col bg-gi-light-gray px-4 py-3 md:mx-0 md:rounded-2xl md:py-4"
       >
         {toy}
