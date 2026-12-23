@@ -151,19 +151,37 @@ export const LEGACY_PATH_REDIRECTS: LegacyPathRedirect[] = [
   {
     pattern: /^\/quizzes\/(?=[^/]*[A-Z])[A-Za-z0-9_-]{10}\/?$/,
     to: PATHS.quizzes,
+    appOnly: true,
   },
   // The page of the legacy app that created a quiz.
   { pattern: /^\/quizzes\/initialize(?:\/.*)?$/i, to: PATHS.editorLanding },
   // A result of the legacy app, read by a database id: it cannot be shown,
   // and its quiz is not known (the results by a UUID are in the API).
-  { pattern: /^\/results\/[0-9a-f]{24}\/?$/i, to: PATHS.quizzes },
+  {
+    pattern: /^\/results\/[0-9a-f]{24}\/?$/i,
+    to: PATHS.quizzes,
+    appOnly: true,
+  },
   // A questionnaire address that was never filled in (`/surveys/[id]`).
   { pattern: /^\/surveys\/\[[a-z]+\](?:\/.*)?$/i, to: PATHS.quizzes },
+  // The pages of the account of the legacy app.
+  { pattern: /^\/auth\/?$/i, to: PATHS.signIn() },
+  { pattern: /^\/auth\/signup\/?$/i, to: PATHS.signUp() },
+  { pattern: /^\/auth\/reset\/?$/i, to: PATHS.passwordReset },
+  { pattern: /^\/user\/?$/i, to: PATHS.account },
+  // The polls of the legacy app, now a site of their own.
+  { pattern: /^\/analysis\/polls\/?$/i, to: PATHS.polls },
+  // The sitemaps of the sections below, which the legacy robots.txt names.
+  {
+    pattern: /^\/(?:blitz|articles|talks)\/sitemap\.xml$/i,
+    to: "/sitemap.xml",
+  },
   // The news and the articles of the legacy app: the articles of the
   // foundation are the nearest.
   {
     pattern: /^\/(?:blitz|articles)(?:\/.*)?$/i,
     to: `${PATHS.generacjaInnowacja}/articles`,
+    appOnly: true,
   },
   // The identity quiz, at its old English address.
   {
@@ -174,6 +192,7 @@ export const LEGACY_PATH_REDIRECTS: LegacyPathRedirect[] = [
   {
     pattern: /^\/talks(?:\/.*)?$/i,
     to: `${PATHS.generacjaInnowacja}/filmy`,
+    appOnly: true,
   },
   ...RENAMED_PATH_REDIRECTS,
 ];
