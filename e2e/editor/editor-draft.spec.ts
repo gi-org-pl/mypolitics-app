@@ -6,6 +6,7 @@ import {
   DRAFT_ID,
   DRAFT_TITLE,
   draftWithItems,
+  draftWithLongTexts,
   READY_DRAFT_ID,
   readyDraft,
 } from "./draft.fixture";
@@ -15,6 +16,8 @@ import { seedDrafts } from "./seedDrafts";
 startWithDecidedConsent();
 
 const PHONE_VIEWPORT = { width: 390, height: 844 };
+const NARROW_PHONE_VIEWPORT = { width: 320, height: 640 };
+const COMPUTER_VIEWPORT = { width: 1280, height: 800 };
 
 // Drafts live in the browser: the scenario puts them there, then opens the
 // draft's address.
@@ -26,6 +29,11 @@ const openDraft = async (page: Page, draftId: string) => {
 
 const titleField = (page: Page) =>
   page.getByRole("textbox", { name: "Tytuł quizu", exact: true });
+
+const isWithinWindow = (page: Page) =>
+  page.evaluate(
+    () => document.documentElement.scrollWidth <= window.innerWidth,
+  );
 
 const tab = (page: Page, name: RegExp) =>
   page
@@ -147,6 +155,41 @@ test.describe("Feature: A draft in the editor", () => {
     ).toHaveAttribute("href", "/editor");
   });
 
+  test("Scenario: Long texts of a draft stay in their place", async ({
+    page,
+  }) => {
+    // Given a draft with a long title, and a question and an axis with a long word
+    await openPage(page, "/editor/not-a-draft");
+    await seedDrafts(page, [draftWithLongTexts]);
+
+    // When the author opens it on a computer
+    await page.setViewportSize(COMPUTER_VIEWPORT);
+    await openPage(page, `/editor/${DRAFT_ID}`);
+    await expect(titleField(page)).toBeVisible();
+
+    // Then the title ends before the actions beside it
+    const title = await titleField(page).boundingBox();
+    const actions = await page
+      .getByRole("region", { name: "Nagłówek edytora" })
+      .getByRole("button", { name: "Słowniczek" })
+      .boundingBox();
+    expect((title?.x ?? 0) + (title?.width ?? 0)).toBeLessThanOrEqual(
+      actions?.x ?? 0,
+    );
+
+    // And on a narrow phone neither the axis nor the question widens the page
+    await page.setViewportSize(NARROW_PHONE_VIEWPORT);
+    await expect(
+      page.getByRole("textbox", { name: "Nazwa osi" }),
+    ).toBeVisible();
+    expect(await isWithinWindow(page)).toBe(true);
+    await openPage(page, `/editor/${DRAFT_ID}?tab=questions`);
+    await expect(
+      page.getByRole("textbox", { name: "Treść pytania" }),
+    ).toBeVisible();
+    expect(await isWithinWindow(page)).toBe(true);
+  });
+
   test("Scenario: An author edits a draft on a phone", async ({ page }) => {
     // Given a phone
     await page.setViewportSize(PHONE_VIEWPORT);
@@ -161,11 +204,7 @@ test.describe("Feature: A draft in the editor", () => {
     expect((box?.y ?? 0) + (box?.height ?? 0)).toBeGreaterThan(
       PHONE_VIEWPORT.height - 80,
     );
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= window.innerWidth,
-      ),
-    ).toBe(true);
+    expect(await isWithinWindow(page)).toBe(true);
 
     // And at the very end of the page the footer is not under the bar
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
