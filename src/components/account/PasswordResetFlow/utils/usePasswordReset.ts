@@ -29,11 +29,18 @@ export const usePasswordReset = (token: string | undefined) => {
       client.requestPasswordReset(email),
     );
 
-    setState(
-      outcome.kind === "accepted"
-        ? { step: "sent", email, isResending: false }
-        : { step: "request", isExpired, isSubmitting: false, failure: outcome },
-    );
+    if (outcome.kind === "accepted") {
+      setState({ step: "sent", email, isResending: false });
+    } else {
+      setState({
+        step: "request",
+        isExpired,
+        isSubmitting: false,
+        failure: outcome.kind === "invalid-email" ? undefined : outcome,
+        emailIssue:
+          outcome.kind === "invalid-email" ? "email-malformed" : undefined,
+      });
+    }
   };
 
   const resend = async () => {
@@ -48,7 +55,12 @@ export const usePasswordReset = (token: string | undefined) => {
       step: "sent",
       email: state.email,
       isResending: false,
-      resend: outcome.kind === "accepted" ? "sent" : outcome.kind,
+      resend:
+        outcome.kind === "accepted"
+          ? "sent"
+          : outcome.kind === "rate-limited"
+            ? "rate-limited"
+            : "failed",
       retryAfterSeconds:
         outcome.kind === "rate-limited" ? outcome.retryAfterSeconds : undefined,
     });

@@ -29,6 +29,17 @@ describe("toApiIssues", () => {
     });
   });
 
+  describe("given a refused password of emoji", () => {
+    it("counts them as the API does", () => {
+      expect(
+        toApiIssues(["password"], {
+          name: "Ala",
+          password: "\u{1F600}".repeat(70),
+        }),
+      ).toEqual({ password: "password-too-short" });
+    });
+  });
+
   describe("given only fields the form does not have", () => {
     it("marks nothing", () => {
       expect(toApiIssues(["captchaToken", "language"], VALUES)).toBeUndefined();

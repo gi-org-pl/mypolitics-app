@@ -1,4 +1,4 @@
-import type { AccountRequestFailure } from "@/types/auth";
+import type { AccountRequestFailure, FieldIssue } from "@/types/auth";
 
 export interface PasswordResetFlowProps {
   token?: string; // the token of the e-mail link; without one, a link is asked for
@@ -13,6 +13,7 @@ export type PasswordResetState =
       isExpired: boolean; // came from a link that no longer works
       isSubmitting: boolean;
       failure?: AccountRequestFailure;
+      emailIssue?: FieldIssue; // the API refused the address
     }
   | {
       step: "sent";

@@ -44,6 +44,14 @@ describe("submitEmailLink()", () => {
       ).resolves.toEqual({ kind: "invalid-token" });
     });
 
+    it("does not blame the token for a refused password", async () => {
+      await expect(
+        submit(
+          createApiReply(400, { violations: { password: ["too short"] } }),
+        ),
+      ).resolves.toEqual({ kind: "failed" });
+    });
+
     it("reads too many requests", async () => {
       await expect(submit(createApiReply(429))).resolves.toEqual({
         kind: "rate-limited",
