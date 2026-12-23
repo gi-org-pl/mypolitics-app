@@ -21,6 +21,7 @@ export const HomeHeroIntro = ({
   ref,
   name,
   slug,
+  projectId,
   description,
   logoUrl,
   facts,
@@ -28,7 +29,7 @@ export const HomeHeroIntro = ({
   const isIdentityQuiz = slug === HERO_ADDRESS_FORMER_QUIZ;
   const heading = isIdentityQuiz ? identityLogo : logoUrl;
   const isTransitionAllowed = useIsPageTransitionAllowed();
-  const isContinue = useHasStartedSurvey(slug);
+  const isContinue = useHasStartedSurvey(slug, projectId);
 
   return (
     <div

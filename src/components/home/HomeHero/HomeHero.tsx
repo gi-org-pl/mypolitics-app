@@ -72,6 +72,7 @@ export const HomeHero = ({ quiz }: HomeHeroProps) => {
           description={quiz.description && readQuizText(quiz.description, i18n)}
           logoUrl={quiz.logoUrl}
           slug={quiz.slug}
+          projectId={quiz.projectId}
           facts={facts}
         />
         {sample && (
