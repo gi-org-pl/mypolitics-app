@@ -25,6 +25,31 @@ describe("toAnalyticsLocation()", () => {
     });
   });
 
+  describe("given the address of a session in the legacy app", () => {
+    it.each([
+      "/surveys/qt-2025/3f0c2a52",
+      "/pl/surveys/qt-2025/3f0c2a52/?debug#top",
+      "/Surveys//qt-2025//3f0c2a52",
+      "/surveys/qt-2025%2F3f0c2a52",
+      "/surveys/qt-2025/3f0c2a52/1",
+    ])("hides the session of %s and keeps the quiz", (path) => {
+      expect(toAnalyticsLocation(`https://mypolitics.pl${path}`)).toMatch(
+        /^https:\/\/mypolitics\.pl(\/pl)?\/surveys\/qt-2025\/:sessionId$/,
+      );
+    });
+  });
+
+  describe("given the address a quiz is taken at", () => {
+    it.each(["/surveys/qt-2025", "/surveys/qt-2025/", "/surveys/results"])(
+      "keeps %s",
+      (path) => {
+        expect(toAnalyticsLocation(`https://mypolitics.pl${path}`)).toBe(
+          `https://mypolitics.pl${path}`,
+        );
+      },
+    );
+  });
+
   describe("given a path with a malformed escape", () => {
     it("still hides the identifier", () => {
       expect(

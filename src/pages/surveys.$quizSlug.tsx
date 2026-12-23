@@ -18,6 +18,7 @@ import { toJoinedLink } from "@/utils/comparison/link/toJoinedLink";
 import { getSurveyPageMeta } from "@/utils/document/getSurveyPageMeta";
 import { useDocumentTitle } from "@/utils/dom/useDocumentTitle";
 import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTransitionAllowed";
+import { getQuizAddress } from "@/utils/quiz-slugs/getQuizAddress";
 import { isHeroAddress } from "@/utils/redirects/isHeroAddress";
 import { legacyAddressLoader } from "@/utils/redirects/legacyAddressLoader";
 import { isQuizMigrated } from "@/utils/survey/isQuizMigrated";
@@ -62,8 +63,9 @@ export const meta = ({ params, matches }: MetaArgs) =>
 // centred column at every width, never wider than a comfortable line of text.
 // The column is `relative`: the debug panel is placed against it.
 //
-// With analytics allowed, the page reports the quiz finished, by its slug
-// alone; the landing page reports the quiz seen.
+// With analytics allowed, the page reports the quiz finished, by its address
+// alone (`getQuizAddress`), whichever of its slugs or identifiers it was
+// opened at; the landing page reports the quiz seen.
 export default function SurveyPage() {
   const { quizSlug } = useParams();
   const navigate = useNavigate();
@@ -71,6 +73,10 @@ export default function SurveyPage() {
   const joinedPeople = decodeComparisonLink(searchParams);
   const { load, retry } = useQuizSurvey(quizSlug);
   const track = useTrackEvent();
+  const address =
+    load.status === SurveyLoadStatus.Ready
+      ? getQuizAddress(load.survey)
+      : undefined;
   const isTransitionAllowed = useIsPageTransitionAllowed();
 
   useNewAttempt(
@@ -101,7 +107,7 @@ export default function SurveyPage() {
       <SurveyQuestionnaire
         load={load}
         onRetry={retry}
-        onFinish={() => track("survey_finish", { quiz: quizSlug })}
+        onFinish={() => track("survey_finish", { quiz: address ?? quizSlug })}
         onResultOpen={(resultId) => {
           navigate(
             PATHS.result(
