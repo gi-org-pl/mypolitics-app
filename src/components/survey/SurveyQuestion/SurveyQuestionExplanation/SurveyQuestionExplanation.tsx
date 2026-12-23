@@ -76,7 +76,7 @@ export const SurveyQuestionExplanation = ({
           }`}
         >
           <p
-            className={`mask-[linear-gradient(to_bottom,#000_50%,transparent)] mask-size-[100%_200%] mask-no-repeat p-2 text-left text-sm leading-[17px] font-semibold wrap-break-word text-white transition-[mask-position,-webkit-mask-position] duration-300 ease-in motion-reduce:transition-none ${
+            className={`mask-[linear-gradient(to_bottom,#000_50%,transparent)] mask-size-[100%_200%] mask-no-repeat p-2 text-left text-sm leading-[17px] font-semibold wrap-break-word whitespace-pre-line text-white transition-[mask-position,-webkit-mask-position] duration-300 ease-in motion-reduce:transition-none ${
               isOpen ? "mask-top" : "mask-bottom"
             }`}
           >

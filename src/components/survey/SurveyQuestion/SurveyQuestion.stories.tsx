@@ -12,7 +12,7 @@ const LONG_EXPLANATION = [
   "Konkordat to umowa międzynarodowa zawierana między państwem a Stolicą Apostolską, która reguluje położenie Kościoła katolickiego w danym kraju.",
   "W Polsce obowiązuje konkordat podpisany w 1993 roku i ratyfikowany w 1998 roku. Określa on między innymi zasady nauczania religii w szkołach publicznych, skutki cywilne małżeństw wyznaniowych, status prawny kościelnych osób prawnych oraz zasady finansowania uczelni katolickich.",
   "Zwolennicy jego utrzymania wskazują na stabilność relacji państwa z Kościołem, a przeciwnicy na nierówne traktowanie innych wyznań i osób niewierzących.",
-].join(" ");
+].join("\n\n");
 
 const meta: Meta<typeof SurveyQuestion> = {
   title: "Survey/SurveyQuestion",
