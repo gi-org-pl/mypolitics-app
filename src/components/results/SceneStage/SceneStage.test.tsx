@@ -22,6 +22,22 @@ describe("<SceneStage />", () => {
     });
   });
 
+  describe("given a phone, where everything lies one under the other", () => {
+    it("puts the sentence right under the stage, before the controls", () => {
+      renderWithI18n(STAGE);
+      const status = screen.getByRole("status");
+      const { DOCUMENT_POSITION_FOLLOWING: AFTER } = Node;
+
+      expect(
+        screen.getByTestId("scene-stage").compareDocumentPosition(status) &
+          AFTER,
+      ).toBeTruthy();
+      expect(
+        status.compareDocumentPosition(screen.getByText("Przyciski")) & AFTER,
+      ).toBeTruthy();
+    });
+  });
+
   describe("given the words of the quiz's author", () => {
     it("lets the author say them", () => {
       renderScene(STAGE, "Tak liczymy.");
