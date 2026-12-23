@@ -58,7 +58,7 @@ msgstr "The report and open data on data.mypolitics.pl - for your own analysis."
 msgid "Nie ucz się tego w kryzysie - obrona cywilna"
 msgstr "Don't learn this in a crisis - civil defence"
 
-msgid "Quiz historyczny „Dylematy przeszłości“"
+msgid "Quiz historyczny „Dylematy przeszłości”"
 msgstr "History quiz \"Dilemmas of the past\""
 
 msgid "Zbieramy odpowiedzi - celem jest 20 000+ osób w wieku 15-29 lat."
@@ -148,8 +148,8 @@ msgstr "Small gesture, big change - how can you help?"
 msgid "Karta pracy: Polska i jej sąsiedzi"
 msgstr "Worksheet: Poland and its neighbours"
 
-msgid "Spróbuj spojrzeć na historię oczami ludzi, którzy musieli podejmować trudne decyzje, nie znając ich przyszłych konsekwencji. Sprawdź, jak oceniasz historyczne wybory i czy w obliczu dylematów bliżej Ci do kompromisu czy walki o ideały"
-msgstr "Look at history through the eyes of people who had to make hard decisions without knowing what would follow. See how you judge the choices of the past and whether, facing a dilemma, you lean towards compromise or towards fighting for ideals"
+msgid "Spróbuj spojrzeć na historię oczami ludzi, którzy musieli podejmować trudne decyzje, nie znając ich przyszłych konsekwencji. Sprawdź, jak oceniasz historyczne wybory i czy w obliczu dylematów bliżej Ci do kompromisu czy walki o ideały."
+msgstr "Look at history through the eyes of people who had to make hard decisions without knowing what would follow. See how you judge the choices of the past and whether, facing a dilemma, you lean towards compromise or towards fighting for ideals."
 
 msgid "Wciel się w projektanta ustroju swojej gminy i zdecyduj, kto powinien mieć decydujący głos w Twojej Małej Ojczyźnie: mieszkańcy, rada czy wójt? Odpowiedz na 50 pytań o samorząd i sprawdź, która z 6 Tożsamości Samorządowych jest Ci najbliższa."
 msgstr "Design how your municipality is run and decide who should have the final say in your home town: the residents, the council or the mayor? Answer 50 questions about local government and see which of the 6 local government identities is closest to you."

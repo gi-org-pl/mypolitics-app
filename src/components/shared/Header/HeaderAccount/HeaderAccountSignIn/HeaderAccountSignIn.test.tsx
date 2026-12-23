@@ -48,5 +48,12 @@ describe("HeaderAccountSignIn", () => {
       expect(link).toHaveAttribute("href", "/sign-in?next=%2Fquizzes");
       expect(link.className).toContain("bg-gi-light-primary ");
     });
+
+    it("is the current page at the address with a trailing slash too", () => {
+      const { link } = renderSignIn("/sign-in/?next=%2Fquizzes");
+
+      expect(link).toHaveAttribute("aria-current", "page");
+      expect(link).toHaveAttribute("href", "/sign-in/?next=%2Fquizzes");
+    });
   });
 });

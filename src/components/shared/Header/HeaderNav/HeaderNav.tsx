@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import { useLocation } from "react-router";
+import { matchPath, useLocation } from "react-router";
 import { HEADER_NAV_LOOKS } from "./HeaderNav.constants";
 import type { HeaderNavProps } from "./HeaderNav.types";
 import { HeaderNavItem } from "./HeaderNavItem/HeaderNavItem";
@@ -28,7 +28,7 @@ export const HeaderNav = ({
           isActive={
             entry.isCurrent
               ? entry.isCurrent(pathname)
-              : pathname === entry.path
+              : matchPath(entry.path, pathname) !== null
           }
           onNavigate={onNavigate}
         />

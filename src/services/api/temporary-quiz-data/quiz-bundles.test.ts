@@ -257,6 +257,12 @@ describe("the upload bundles", () => {
       expect(data.project.defaultLanguage).toBe(data.survey.defaultLanguage);
     });
 
+    it("closes every Polish quotation mark with the Polish one", () => {
+      expect(
+        toTexts(data).filter(({ text }) => /„[^”]*“/.test(text.pl ?? "")),
+      ).toEqual([]);
+    });
+
     it("has every text in every language the quiz supports", () => {
       const languages = data.survey.supportedLanguages;
 
