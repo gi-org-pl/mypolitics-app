@@ -245,6 +245,52 @@ describe("useMyQuizzes()", () => {
       expect(result.current.quizzes.map(({ id }) => id)).toEqual(["d1"]);
     });
 
+    it("gives the draft of a published quiz the quiz and its address, once the account has answered", async () => {
+      let answer: (owned: OwnedQuiz[]) => void = () => undefined;
+      const { result } = render(
+        createStore([
+          {
+            ...DRAFT_SUMMARY,
+            status: "approved",
+            publication: {
+              surveyId: OWNED_QUIZ.id,
+              isPublic: true,
+              status: "approved",
+            },
+          },
+        ]),
+        SIGNED_IN,
+        () =>
+          new Promise((resolve) => {
+            answer = resolve;
+          }),
+      );
+
+      await waitFor(() => expect(result.current.isLoading).toBe(false));
+      expect(result.current.quizzes[0]).not.toHaveProperty("publishedId");
+
+      await act(async () =>
+        answer([
+          {
+            ...OWNED_QUIZ,
+            status: "PUBLISHED",
+            isPublic: true,
+            slugs: ["woda"],
+          },
+        ]),
+      );
+
+      expect(result.current.quizzes).toMatchObject([
+        {
+          id: "d1",
+          source: "device",
+          status: "published",
+          publishedId: OWNED_QUIZ.id,
+          address: "woda",
+        },
+      ]);
+    });
+
     it("lists the other quizzes of the account as before", async () => {
       const { result } = render(createStore([copyOf("another")]), SIGNED_IN);
 

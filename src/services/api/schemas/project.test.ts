@@ -13,7 +13,7 @@ describe("projectResponseSchema", () => {
       expect(projectResponseSchema.parse(project)).toEqual(project);
     });
 
-    it("leaves out the fields that are not carried, and keeps the count of solutions", () => {
+    it("leaves out the fields that are not carried, and keeps the count of solutions and the published versions", () => {
       expect(
         projectResponseSchema.parse({
           id: PROJECT_ID,
@@ -21,7 +21,13 @@ describe("projectResponseSchema", () => {
           latestSurveyId: SURVEY_ID,
           createdAt: "2025-04-28T19:12:01.889Z",
           totalSolvedSurveys: 375_639,
-          surveys: [{ id: SURVEY_ID, version: "mp-qt-1" }],
+          surveys: [
+            {
+              id: SURVEY_ID,
+              version: "mp-qt-1",
+              createdAt: "2025-04-28T19:12:01.889Z",
+            },
+          ],
           defaultLanguage: "pl",
           supportedLanguages: ["pl"],
         }),
@@ -29,8 +35,22 @@ describe("projectResponseSchema", () => {
         id: PROJECT_ID,
         latestSurveyId: SURVEY_ID,
         totalSolvedSurveys: 375_639,
+        surveys: [{ id: SURVEY_ID, createdAt: "2025-04-28T19:12:01.889Z" }],
       });
     });
+
+    it.each([["v1"], [null], [[{ id: SURVEY_ID }]], [["v1"]]])(
+      "drops published versions of %j and keeps the project",
+      (surveys) => {
+        expect(
+          projectResponseSchema.parse({
+            id: PROJECT_ID,
+            latestSurveyId: SURVEY_ID,
+            surveys,
+          }).surveys,
+        ).toBeUndefined();
+      },
+    );
 
     it.each([[-1], [2.5], ["375639"], [null]])(
       "drops a number of solutions of %j and keeps the project",

@@ -55,7 +55,14 @@ export const HomeQuizzes = ({ quizzes, catalogue }: HomeQuizzesProps) => {
             }),
           })}
         </p>
-        <div role="tabpanel" id={panel.id} aria-labelledby={panel.labelledBy}>
+        <div
+          ref={home.panelRef}
+          role="tabpanel"
+          id={panel.id}
+          aria-labelledby={panel.labelledBy}
+          tabIndex={-1}
+          className="outline-none"
+        >
           {home.shown.length > 0 ? (
             <QuizGrid quizzes={home.shown}>
               <HomeQuizzesTile

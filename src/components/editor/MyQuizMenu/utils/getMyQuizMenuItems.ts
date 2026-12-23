@@ -22,7 +22,8 @@ import type { MyQuizMenuItem } from "../MyQuizMenu.types";
 // owner - and copied into this browser; a draft of the account, also one
 // sent back for fixes, can be deleted, and a published one opens its page
 // at its address (#837) and can be edited as a new version, which keeps
-// taking answers until the new one is published.
+// taking answers until the new one is published. A draft of this browser
+// that became such a quiz offers both too, once the account's list has it.
 export const getMyQuizMenuItems = (
   quiz: MyQuiz,
   i18n: I18n,
@@ -73,10 +74,39 @@ export const getMyQuizMenuItems = (
     onSelect: () => handlers.onDelete(quiz),
   };
 
+  const published: MyQuizMenuItem[] = [
+    ...(quiz.address === undefined
+      ? []
+      : [
+          {
+            key: "open",
+            icon: linkIcon,
+            label: i18n._(msg`Otwórz stronę quizu`),
+            to: PATHS.quiz(quiz.address),
+          },
+        ]),
+    {
+      key: "new-version",
+      icon: pencilIcon,
+      label: i18n._(msg`Edytuj jako nową wersję`),
+      onSelect: () => handlers.onNewVersion(quiz),
+    },
+  ];
+
   if (quiz.source === "device") {
-    return quiz.status === "in-review"
-      ? [tryOut, withdraw, duplicate, exportFile]
-      : [tryOut, duplicate, exportFile, remove];
+    if (quiz.status === "in-review")
+      return [tryOut, withdraw, duplicate, exportFile];
+
+    const isPublished =
+      quiz.status === "published" || quiz.status === "unlisted";
+
+    return [
+      ...(isPublished && quiz.publishedId !== undefined ? published : []),
+      tryOut,
+      duplicate,
+      exportFile,
+      remove,
+    ];
   }
 
   switch (quiz.status) {
@@ -88,25 +118,7 @@ export const getMyQuizMenuItems = (
       return [withdraw, copy];
     case "published":
     case "unlisted":
-      return [
-        ...(quiz.address === undefined
-          ? []
-          : [
-              {
-                key: "open",
-                icon: linkIcon,
-                label: i18n._(msg`Otwórz stronę quizu`),
-                to: PATHS.quiz(quiz.address),
-              },
-            ]),
-        {
-          key: "new-version",
-          icon: pencilIcon,
-          label: i18n._(msg`Edytuj jako nową wersję`),
-          onSelect: () => handlers.onNewVersion(quiz),
-        },
-        copy,
-      ];
+      return [...published, copy];
     default:
       return [copy];
   }

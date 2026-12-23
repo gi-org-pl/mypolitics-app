@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import type { AuthSession } from "@/types/auth";
-import type { QuizDraftStore } from "@/types/draft-store";
+import type { DraftSummary, QuizDraftStore } from "@/types/draft-store";
 import type {
   MyQuiz,
   MyQuizzesAccountState,
@@ -30,10 +30,7 @@ export const useMyQuizzes = (
   session: AuthSession,
   loadOwned: () => Promise<OwnedQuiz[] | null>,
 ): MyQuizzesState => {
-  const [drafts, setDrafts] = useState<MyQuiz[] | undefined>(undefined);
-  // The account's copies of the drafts listed here: each is listed once, as
-  // its draft.
-  const [copyIds, setCopyIds] = useState<ReadonlySet<string>>(new Set());
+  const [drafts, setDrafts] = useState<DraftSummary[] | undefined>(undefined);
   // Every copy listed as a draft so far, also of a draft deleted since.
   const knownCopyIdsRef = useRef(new Set<string>());
   const [account, setAccount] = useState<AccountPart>(LOADING);
@@ -50,13 +47,10 @@ export const useMyQuizzes = (
       store.list().then(
         (summaries) => {
           if (!isCurrent) return;
-          const ids = summaries.flatMap(({ publication }) =>
-            publication ? [publication.surveyId] : [],
-          );
 
-          for (const id of ids) knownCopyIdsRef.current.add(id);
-          setDrafts(summaries.map(toMyQuizFromDraft));
-          setCopyIds(new Set(ids));
+          for (const { publication } of summaries)
+            if (publication) knownCopyIdsRef.current.add(publication.surveyId);
+          setDrafts(summaries);
         },
         // A store the browser refuses (private mode, a blocked database)
         // holds nothing this page could show.
@@ -115,24 +109,37 @@ export const useMyQuizzes = (
     // `attempt` asks again, after a failure or a change.
   }, [isKnown, isSignedIn, attempt]);
 
-  // Until the account answers, the quizzes it gave before stay - without the
-  // deleted one, and without the copies of drafts, which are deleted with them.
+  // Until the account answers, the quizzes it gave before stay, without the
+  // deleted one.
   const retry = useCallback((deletedId?: string) => {
     setAccount(({ state, quizzes }) => ({
       state,
-      quizzes: quizzes.filter(
-        ({ id }) => id !== deletedId && !knownCopyIdsRef.current.has(id),
-      ),
+      quizzes: quizzes.filter(({ id }) => id !== deletedId),
     }));
     setAttempt((count) => count + 1);
   }, []);
-  const quizzes = useMemo(
-    () => [
-      ...(drafts ?? []),
+  // The account's copy of a draft listed here is listed once, as its draft.
+  // In quizzes the account gave before, the copy of a draft deleted since is
+  // left out too: it is deleted with its draft.
+  const quizzes = useMemo(() => {
+    const copies = new Map(account.quizzes.map((quiz) => [quiz.id, quiz]));
+    const copyIds =
+      account.state === "ready"
+        ? new Set(
+            (drafts ?? []).map(({ publication }) => publication?.surveyId),
+          )
+        : knownCopyIdsRef.current;
+
+    return [
+      ...(drafts ?? []).map((summary) =>
+        toMyQuizFromDraft(
+          summary,
+          copies.get(summary.publication?.surveyId ?? ""),
+        ),
+      ),
       ...account.quizzes.filter(({ id }) => !copyIds.has(id)),
-    ],
-    [drafts, account.quizzes, copyIds],
-  );
+    ];
+  }, [drafts, account]);
 
   return {
     isLoading: drafts === undefined,

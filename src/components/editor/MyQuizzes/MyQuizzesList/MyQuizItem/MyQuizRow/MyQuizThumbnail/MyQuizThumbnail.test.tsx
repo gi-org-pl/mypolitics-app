@@ -29,6 +29,12 @@ describe("<MyQuizThumbnail />", () => {
       expect(screen.getByText("K")).toBeInTheDocument();
     });
 
+    it("shows a whole emoji when the title starts with one", () => {
+      render(<MyQuizThumbnail quizId="q" title="🌳 Klimat i Ty" />);
+
+      expect(screen.getByText("🌳")).toBeInTheDocument();
+    });
+
     it("shows a question mark when there is no title either", () => {
       render(<MyQuizThumbnail quizId="q" />);
 

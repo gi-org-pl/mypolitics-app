@@ -14,5 +14,9 @@ describe("toAuthorInitials()", () => {
     it("takes the first letters of its first two words", () => {
       expect(toAuthorInitials("autor testowy quizu")).toBe("AT");
     });
+
+    it("takes a whole emoji", () => {
+      expect(toAuthorInitials("🌳 Zieloni Razem")).toBe("🌳Z");
+    });
   });
 });
