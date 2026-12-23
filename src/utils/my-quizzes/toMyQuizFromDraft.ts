@@ -21,8 +21,12 @@ const toStatus = ({
 // back carries the note, a published one is listed or not, one whose newer
 // version replaced it is an older version, and one whose
 // copy the review rejected or removed says so, with the reason, until it is
-// sent again.
-export const toMyQuizFromDraft = (summary: DraftSummary): MyQuiz => ({
+// sent again. While the account lists that copy as published (it has the
+// address of its page), the entry also names the copy and has its address.
+export const toMyQuizFromDraft = (
+  summary: DraftSummary,
+  copy?: MyQuiz,
+): MyQuiz => ({
   id: summary.id,
   source: "device",
   title: summary.title || undefined,
@@ -31,4 +35,7 @@ export const toMyQuizFromDraft = (summary: DraftSummary): MyQuiz => ({
   changedAt: summary.updatedAt,
   questionCount: summary.questionCount,
   orientationCount: summary.orientationCount,
+  ...(copy?.address === undefined
+    ? {}
+    : { publishedId: copy.id, address: copy.address }),
 });
