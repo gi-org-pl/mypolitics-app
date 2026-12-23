@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import {
+  CONSERVATIVE_DESCRIPTION,
   resultSectionsFixture,
   resultSurveyFixture,
 } from "../results/result.fixture";
@@ -12,6 +13,7 @@ import { QUIZ_NAME, surveyFixture } from "../survey/survey.fixture";
 startWithDecidedConsent();
 
 const LANDING_PATH = "/quizzes/qt-2025";
+const RESULTS_HEADING = "Możliwe wyniki";
 const SURVEY_PATH = "/surveys/qt-2025";
 const LEGACY_SURVEY_PATH = "/surveys/mypolitics/5f2c0d8e1a2b3c4d5e6f7a8b";
 const UNKNOWN_LANDING_PATH = "/quizzes/nie-ma-takiego-quizu";
@@ -199,20 +201,40 @@ test.describe("Feature: The landing page of a quiz", () => {
       ).toHaveCount(0);
     });
 
-    await test.step("And the gallery shows every identity the quiz can give", async () => {
-      await expect(
-        page.getByRole("heading", { level: 2, name: "Tożsamości" }),
-      ).toBeVisible();
-      await expect(
-        page
-          .getByRole("region", { name: "Tożsamości quizu" })
-          .getByRole("figure"),
-      ).toHaveText([
+    const results = page.locator("section").filter({
+      has: page.getByRole("heading", { level: 2, name: RESULTS_HEADING }),
+    });
+    const result = results.getByRole("button", {
+      name: "Narodowy konserwatysta",
+    });
+
+    await test.step("And every result the quiz can give is listed, the identities first", async () => {
+      await expect(results.getByRole("listitem")).toHaveText([
         "Zielony postępowiec",
         "Narodowy konserwatysta",
         "Pragmatyczny centrysta",
         "Liberalny demokrata",
+        "Zieloni",
+        "Nowa Lewica",
+        "Prawica",
+        "Interwencjonizm",
+        "Wolny rynek",
+        "Progresywizm",
+        "Tradycjonalizm",
       ]);
+    });
+
+    await test.step("When they press one of them, then they read what it is", async () => {
+      await result.click();
+      await expect(
+        page.getByRole("dialog").getByText(CONSERVATIVE_DESCRIPTION),
+      ).toBeVisible();
+    });
+
+    await test.step("And closing it brings them back to the list", async () => {
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(result).toBeFocused();
     });
   });
 
@@ -235,9 +257,9 @@ test.describe("Feature: The landing page of a quiz", () => {
       await expect(bar).toHaveAttribute("inert", "");
     });
 
-    await test.step("When they scroll on to the identities, away from every start", async () => {
+    await test.step("When they scroll on to the results, away from every start", async () => {
       await page
-        .getByRole("heading", { level: 2, name: "Tożsamości" })
+        .getByRole("heading", { level: 2, name: RESULTS_HEADING })
         .scrollIntoViewIfNeeded();
     });
 
