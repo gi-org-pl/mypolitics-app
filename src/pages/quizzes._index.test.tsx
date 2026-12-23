@@ -2,19 +2,30 @@ import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
+import { getPreparedQuizEntries } from "@/utils/vitest/getPreparedQuizEntries.fixtures";
 
 import QuizListPage, { meta } from "./quizzes._index";
+
+vi.mock("@/services/api/quizCatalogueStore", async () => {
+  const { createSilentQuizCatalogueStore } = await import(
+    "@/utils/vitest/createSilentQuizCatalogueStore"
+  );
+
+  return { quizCatalogueStore: createSilentQuizCatalogueStore() };
+});
+
+const PREPARED = getPreparedQuizEntries();
 
 const renderPage = (address = "/quizzes") =>
   render(
     <I18nProvider i18n={i18n}>
       <MemoryRouter initialEntries={[address]}>
-        <QuizListPage />
+        <QuizListPage loaderData={PREPARED} />
       </MemoryRouter>
     </I18nProvider>,
   );
@@ -69,11 +80,14 @@ describe("<QuizListPage />", () => {
   });
 });
 
-describe("meta of the list of all quizzes", () => {
-  const tags = meta({
+const getTags = (loaderData: typeof PREPARED | null) =>
+  meta({
     matches: [{ meta: getSiteMeta() }, { meta: [] }],
+    loaderData,
   } as unknown as Parameters<typeof meta>[0]);
-  const blocks = tags
+
+const getBlocks = (tags: ReturnType<typeof meta>) =>
+  tags
     .filter((tag) => "script:ld+json" in tag)
     .map(
       (tag) =>
@@ -86,6 +100,10 @@ describe("meta of the list of all quizzes", () => {
           }
         )["script:ld+json"],
     );
+
+describe("meta of the list of all quizzes", () => {
+  const tags = getTags(PREPARED);
+  const blocks = getBlocks(tags);
 
   it("gives it its own title and description", () => {
     expect(tags).toContainEqual({ title: "Wszystkie quizy | myPolitics" });
@@ -125,5 +143,13 @@ describe("meta of the list of all quizzes", () => {
     expect(blocks.at(-1)?.itemListElement?.map(({ url }) => url)).toEqual(
       POPULAR_PATHS.map((path) => `https://mypolitics.pl${path}`),
     );
+  });
+
+  it("leaves the list out when the page came without the quizzes", () => {
+    expect(getBlocks(getTags(null)).map((block) => block["@type"])).toEqual([
+      "Organization",
+      "WebPage",
+      "BreadcrumbList",
+    ]);
   });
 });

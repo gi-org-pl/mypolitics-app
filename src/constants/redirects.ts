@@ -93,6 +93,10 @@ export const HERO_ADDRESS = "mypolitics";
 // quiz, not the one in the hero, still leads to it (`getHeroAddressQuiz`).
 export const HERO_ADDRESS_FORMER_QUIZ = "qt-2025";
 
+// How long a visit to that address waits for the API to name the quiz in the
+// hero, before it is led to the last one known.
+export const HERO_ADDRESS_TIMEOUT_MS = 5000;
+
 // The language prefixes the legacy app served its addresses under.
 export const LEGACY_LANGUAGE_PREFIXES: readonly string[] = [
   "pl",

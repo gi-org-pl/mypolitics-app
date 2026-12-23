@@ -103,9 +103,13 @@ describe("PRERENDER_PATHS", () => {
     );
   });
 
+  it("writes the list of quizzes the pages open with", () => {
+    expect(PRERENDER_PATHS).toContain("/quiz-catalogue.json");
+  });
+
   it("prerenders nothing else", () => {
     expect(PRERENDER_PATHS).toHaveLength(
-      INDEXABLE_PATHS.length + 4 + SHARE_IMAGE_PATHS.length + LLMS_PATHS.length,
+      INDEXABLE_PATHS.length + 5 + SHARE_IMAGE_PATHS.length + LLMS_PATHS.length,
     );
   });
 });

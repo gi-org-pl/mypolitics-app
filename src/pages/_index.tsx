@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import type { MetaArgs } from "react-router";
 
 import { HomeContact } from "@/components/home/HomeContact/HomeContact";
@@ -12,18 +13,18 @@ import { QuizFinder } from "@/components/shared/QuizFinder/QuizFinder";
 import {
   HOME_CLOSING_SLUG,
   HOME_HERO_COLORS,
+  HOME_HERO_FALLBACK,
   HOME_PARTNER_SECTIONS,
   HOME_PRESS,
 } from "@/constants/home";
 import { HOME_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
-import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
+import { quizCatalogueClientLoader } from "@/services/api/quizCatalogueClientLoader";
+import { quizCatalogueLoader } from "@/services/api/quizCatalogueLoader";
+import type { QuizListPageProps } from "@/types/quiz-catalogue";
 import { getPageMeta } from "@/utils/document/getPageMeta";
-import { getHeroQuiz } from "@/utils/quiz-catalogue/getHeroQuiz";
-import { getQuizzesWithSpecialTag } from "@/utils/quiz-catalogue/getQuizzesWithSpecialTag";
-import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
-import { splitFeaturedQuiz } from "@/utils/quiz-catalogue/splitFeaturedQuiz";
-import { splitHighlightedQuizzes } from "@/utils/quiz-catalogue/splitHighlightedQuizzes";
+import { pickHomeQuizzes } from "@/utils/quiz-catalogue/pickHomeQuizzes";
+import { useQuizCatalogue } from "@/utils/quiz-list/useQuizCatalogue";
 import { toOrganizationJsonLd } from "@/utils/structured-data/toOrganizationJsonLd";
 import { toWebSiteJsonLd } from "@/utils/structured-data/toWebSiteJsonLd";
 
@@ -41,17 +42,12 @@ export const meta = ({ matches }: MetaArgs) =>
     matches,
   );
 
-// The quiz tagged hero is the hero and the quizzes tagged featured are under
-// it, in the order of the catalogue; the list holds the other quizzes of the
-// catalogue, the most popular first, so that each quiz is on the page once.
-const { featured, others: notInHero } = splitFeaturedQuiz(
-  sortQuizzes(QUIZ_CATALOGUE, "popular"),
-  getHeroQuiz(QUIZ_CATALOGUE)?.slug,
-);
-const { highlighted, others } = splitHighlightedQuizzes(
-  notInHero,
-  getQuizzesWithSpecialTag(QUIZ_CATALOGUE, "featured"),
-);
+// The list is read when the site is built and again in the browser
+// (`useQuizCatalogue`), never because the address changed: the search and the
+// filters live in it.
+export const loader = quizCatalogueLoader;
+export const clientLoader = quizCatalogueClientLoader;
+export const shouldRevalidate = () => false;
 
 // The spacing around and between the sections belongs to the page: the shell
 // adds none. Every quiz card is a link to the address of its quiz, which
@@ -61,17 +57,26 @@ const { highlighted, others } = splitHighlightedQuizzes(
 // own after the list, which leads to the editor's landing page.
 // The closing band is as wide as the window and touches the footer, as on the
 // page of a quiz.
-export default function HomePage() {
+export default function HomePage({ loaderData }: QuizListPageProps) {
+  const { status, quizzes, retry } = useQuizCatalogue(loaderData);
+  const home = useMemo(() => pickHomeQuizzes(quizzes), [quizzes]);
+  const isLoading = status === "loading";
+
   return (
     <>
       <div className="mx-auto box-content flex max-w-300 flex-col gap-4 px-4 pt-4 pb-12 md:gap-8 md:pt-8 md:pb-24">
-        {featured && <HomeHero quiz={featured} />}
+        <HomeHero quiz={home.hero ?? HOME_HERO_FALLBACK} />
 
-        <HomeFeatured quizzes={highlighted} />
+        <HomeFeatured quizzes={home.highlighted} isLoading={isLoading} />
 
-        <QuizFinder catalogue={QUIZ_CATALOGUE} />
+        <QuizFinder catalogue={home.listing} isLoading={isLoading} />
 
-        <HomeQuizzes quizzes={others} catalogue={QUIZ_CATALOGUE} />
+        <HomeQuizzes
+          quizzes={home.others}
+          catalogue={home.listing}
+          status={status}
+          onRetry={retry}
+        />
 
         <HomeEditorPromo to={PATHS.editorLanding} />
 

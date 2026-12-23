@@ -1,5 +1,6 @@
 import type { QuizOrientation } from "@/types/orientation";
 import type { MockedQuizSource } from "@/types/quiz-mock";
+import type { MockQuizListItem } from "@/types/quiz-mock-list";
 import type { OwnResultModule } from "@/types/results";
 import { TEMPORARY_PREZYDENCKI2025_RESULT_MODULE_ORIENTATIONS } from "./result-module-orientations-prezydencki2025";
 import { TEMPORARY_600_PYTAN_RESULT_MODULES } from "./result-modules-600-pytan";
@@ -70,3 +71,8 @@ export const TEMPORARY_RESULT_MODULE_ORIENTATIONS: Record<
 export const loadTemporaryMockedQuizzes = async (): Promise<
   Record<string, MockedQuizSource>
 > => (await import("./mocked-quizzes")).TEMPORARY_MOCKED_QUIZZES;
+
+// The same quizzes, and the two the API has without their tags, as items of
+// the API's list of quizzes; loaded on demand in the same builds alone.
+export const loadTemporaryQuizList = async (): Promise<MockQuizListItem[]> =>
+  (await import("./quiz-list.json")).default;

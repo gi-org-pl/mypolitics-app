@@ -3,6 +3,7 @@ import { expect, type JSHandle, type Page, test } from "@playwright/test";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
 import { QUIZ_NAME } from "../survey/survey.fixture";
+import { featuredSurveyFixture } from "../survey/survey-featured.fixture";
 import { openPage } from "./openPage";
 
 startWithDecidedConsent();
@@ -87,7 +88,7 @@ const startQuiz = (page: Page) => getStart(page).click();
 
 test.describe("Feature: Moving between the views of the path of a taker", () => {
   test.beforeEach(async ({ page }) => {
-    await mockSurveyApi(page);
+    await mockSurveyApi(page, featuredSurveyFixture);
     await countTransitions(page);
   });
 

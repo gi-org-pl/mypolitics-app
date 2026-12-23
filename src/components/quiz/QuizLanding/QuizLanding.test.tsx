@@ -12,6 +12,14 @@ import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import { QuizLanding } from "./QuizLanding";
 import type { QuizLandingProps } from "./QuizLanding.types";
 
+vi.mock("@/services/api/quizCatalogueStore", async () => {
+  const { createSilentQuizCatalogueStore } = await import(
+    "@/utils/vitest/createSilentQuizCatalogueStore"
+  );
+
+  return { quizCatalogueStore: createSilentQuizCatalogueStore() };
+});
+
 const PageTransition = createPageTransitionWrapper("/", "/quizzes/mypolitics");
 
 const toLanding = (load: QuizLandingProps["load"]) => (

@@ -11,9 +11,13 @@ import type { QuizCardPlayProps } from "./QuizCardPlay.types";
 // with the card. The whole card is the link, so the mark is decoration: no
 // second control, nothing for assistive technology. For a quiz the taker has
 // begun the mark is the continue icon, with a tooltip for a mouse.
-export const QuizCardPlay = ({ layout, slug }: QuizCardPlayProps) => {
+export const QuizCardPlay = ({
+  layout,
+  slug,
+  projectId,
+}: QuizCardPlayProps) => {
   const { t } = useLingui();
-  const isContinue = useHasStartedSurvey(slug);
+  const isContinue = useHasStartedSurvey(slug, projectId);
 
   return (
     <StartButton

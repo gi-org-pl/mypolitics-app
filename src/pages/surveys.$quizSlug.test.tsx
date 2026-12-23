@@ -13,6 +13,7 @@ import { PATHS } from "@/constants/paths";
 import { QUIZ_PROJECT_IDS } from "@/constants/survey";
 import { createResult } from "@/services/api/client/createResult";
 import { findNewerSurveyId } from "@/services/api/client/findNewerSurveyId";
+import { getHeroQuizSlug } from "@/services/api/client/getHeroQuizSlug";
 import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
 import { getResult } from "@/services/api/client/getResult";
 import { getSurvey } from "@/services/api/client/getSurvey";
@@ -36,12 +37,20 @@ import SurveyPage from "./surveys.$quizSlug";
 
 vi.mock("@/services/api/client/createResult");
 vi.mock("@/services/api/client/findNewerSurveyId");
+vi.mock("@/services/api/client/getHeroQuizSlug");
 vi.mock("@/services/api/client/getLatestSurvey");
 vi.mock("@/services/api/client/getResult");
 vi.mock("@/services/api/client/getSurvey");
 
 const { track } = vi.hoisted(() => ({ track: vi.fn() }));
 
+vi.mock("@/services/api/quizCatalogueStore", async () => {
+  const { createSilentQuizCatalogueStore } = await import(
+    "@/utils/vitest/createSilentQuizCatalogueStore"
+  );
+
+  return { quizCatalogueStore: createSilentQuizCatalogueStore() };
+});
 vi.mock("@/utils/analytics/useTrackEvent", () => ({
   useTrackEvent: () => track,
 }));
@@ -100,7 +109,12 @@ const renderPage = (address: string) => {
 };
 
 describe("<SurveyPage />", () => {
+  // The quizzes here are read through their projects: the API has none of
+  // their slugs.
   beforeEach(() => {
+    vi.mocked(getSurvey).mockResolvedValue({
+      status: SurveyLoadStatus.NotFound,
+    });
     getLatestSurveyMock.mockResolvedValue({ status: SurveyLoadStatus.Failed });
     Element.prototype.scrollIntoView = vi.fn();
   });
@@ -116,6 +130,8 @@ describe("<SurveyPage />", () => {
     it.each(["mypolitics", "MyPolitics"])(
       "moves from /surveys/%s to the questionnaire of that quiz, replacing the visit",
       async (slug) => {
+        vi.mocked(getHeroQuizSlug).mockResolvedValue("qt-2025");
+
         const router = renderPage(`/surveys/${slug}?utm_source=x#top`);
 
         await waitFor(() =>
@@ -126,22 +142,34 @@ describe("<SurveyPage />", () => {
           }),
         );
         expect(router.state.historyAction).toBe("REPLACE");
-        expect(getLatestSurveyMock).toHaveBeenCalledWith(
-          QUIZ_PROJECT_IDS["qt-2025"],
-          DEFAULT_LANGUAGE,
-          { signal: expect.any(AbortSignal) },
+        // The page of the new address reads its quiz after the move.
+        await waitFor(() =>
+          expect(getLatestSurveyMock).toHaveBeenCalledWith(
+            QUIZ_PROJECT_IDS["qt-2025"],
+            DEFAULT_LANGUAGE,
+            { signal: expect.any(AbortSignal) },
+          ),
         );
-        expect(getSurvey).not.toHaveBeenCalled();
+        expect(getSurvey).not.toHaveBeenCalledWith(
+          slug,
+          expect.anything(),
+          expect.anything(),
+        );
       },
     );
+
+    it("shows the loading state until that quiz is known", async () => {
+      vi.mocked(getHeroQuizSlug).mockReturnValue(new Promise(() => {}));
+
+      const router = renderPage("/surveys/mypolitics");
+
+      expect(await screen.findByRole("status")).toBeInTheDocument();
+      expect(router.state.location.pathname).toBe("/surveys/mypolitics");
+    });
   });
 
   describe("given a slug of no quiz", () => {
     it("asks the API for a quiz of the community, then shows the not-found page", async () => {
-      vi.mocked(getSurvey).mockResolvedValue({
-        status: SurveyLoadStatus.NotFound,
-      });
-
       renderPage("/surveys/nie-ma-takiego-quizu");
 
       expect(
@@ -165,7 +193,7 @@ describe("<SurveyPage />", () => {
 
       renderPage("/surveys/qt-2025");
 
-      expect(getLatestSurveyMock).toHaveBeenCalledTimes(1);
+      await waitFor(() => expect(getLatestSurveyMock).toHaveBeenCalledTimes(1));
       expect(getLatestSurveyMock).toHaveBeenCalledWith(
         QUIZ_PROJECT_IDS["qt-2025"],
         DEFAULT_LANGUAGE,
@@ -181,10 +209,12 @@ describe("<SurveyPage />", () => {
       const finish = holdReading();
       const router = renderPage("/surveys/Prezydencki2025");
 
-      expect(getLatestSurveyMock).toHaveBeenCalledWith(
-        QUIZ_PROJECT_IDS.prezydencki2025,
-        DEFAULT_LANGUAGE,
-        { signal: expect.any(AbortSignal) },
+      await waitFor(() =>
+        expect(getLatestSurveyMock).toHaveBeenCalledWith(
+          QUIZ_PROJECT_IDS.prezydencki2025,
+          DEFAULT_LANGUAGE,
+          { signal: expect.any(AbortSignal) },
+        ),
       );
       expect(router.state.location.pathname).toBe("/surveys/Prezydencki2025");
 
@@ -215,7 +245,7 @@ describe("<SurveyPage />", () => {
       act(() => retryButton.click());
 
       expect(screen.getByRole("status")).toHaveTextContent("Wczytywanie quizu");
-      expect(getLatestSurveyMock).toHaveBeenCalledTimes(2);
+      await waitFor(() => expect(getLatestSurveyMock).toHaveBeenCalledTimes(2));
 
       await finish({
         status: SurveyLoadStatus.Ready,
@@ -598,10 +628,11 @@ describe("<SurveyPage />", () => {
       });
       vi.mocked(createResult).mockResolvedValue(CreateResultOutcome.Refused);
       vi.mocked(findNewerSurveyId).mockResolvedValue(newerSurvey.id);
-      vi.mocked(getSurvey).mockResolvedValue({
-        status: SurveyLoadStatus.Ready,
-        survey: newerSurvey,
-      });
+      vi.mocked(getSurvey).mockImplementation(async (address) =>
+        address === newerSurvey.id
+          ? { status: SurveyLoadStatus.Ready, survey: newerSurvey }
+          : { status: SurveyLoadStatus.NotFound },
+      );
 
       const router = renderPage(`/surveys/qt-2025${comparison}`);
 

@@ -46,6 +46,9 @@ import youngThinkLogo from "@/assets/images/partners/young-think.png?no-inline";
 import zgrzytLogo from "@/assets/images/partners/zgrzyt.png?no-inline";
 import type { PartnerSection } from "@/components/home/PartnersList/PartnersList.types";
 import type { HomePressEntry, HomeQuiz } from "@/types/home";
+import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
+
+import { HERO_ADDRESS_FORMER_QUIZ } from "./redirects";
 
 // The content of the home page is static until the API that serves it exists.
 
@@ -365,6 +368,19 @@ export const HOME_PRESS: readonly HomePressEntry[] = [
     isHighlighted: true,
   },
 ];
+
+// What the hero says of the identity quiz while the list of quizzes is not
+// there: its name and its address, without its facts and its identities.
+export const HOME_HERO_FALLBACK: QuizCatalogueEntry = {
+  slug: HERO_ADDRESS_FORMER_QUIZ,
+  name: msg`Quiz Tożsamościowy`,
+  category: "social",
+  tags: [],
+  questionCount: 0,
+  colors: [],
+  resultKinds: [],
+  orientations: [],
+};
 
 // The hero's picture is the identity quiz's own pattern drawn in the
 // myPolitics blues instead of the quiz's colours (the owner's decision,

@@ -9,6 +9,7 @@ import { useOrientationRowMotion } from "@/utils/orientation-row/useOrientationR
 import { useOrientationShift } from "@/utils/orientation-row/useOrientationShift";
 import { useQuizTransitionStyle } from "@/utils/page-transition/useQuizTransitionStyle";
 import { useQuizBackgroundBase } from "@/utils/quiz-background/useQuizBackgroundBase";
+import { readQuizText } from "@/utils/quiz-catalogue/readQuizText";
 import { useQuizCatalogueFacts } from "@/utils/quiz-catalogue/useQuizCatalogueFacts";
 import { CARD_FOCUS_CLASS_NAME } from "../QuizCard.constants";
 import { QuizCardFacts } from "../QuizCardFacts/QuizCardFacts";
@@ -48,14 +49,20 @@ export const QuizCardTile = ({ quiz, headingLevel }: QuizCardTileProps) => {
       >
         <div className="flex min-h-12 items-center justify-between gap-3">
           <QuizCardTitle
-            name={i18n._(quiz.name)}
+            name={readQuizText(quiz.name, i18n)}
             logoUrl={quiz.logoUrl}
             layout="tile"
             to={quiz.isExample ? undefined : PATHS.quiz(quiz.slug)}
             describedBy={facts.length > 0 ? factsId : undefined}
             level={headingLevel}
           />
-          {!quiz.isExample && <QuizCardPlay layout="tile" slug={quiz.slug} />}
+          {!quiz.isExample && (
+            <QuizCardPlay
+              layout="tile"
+              slug={quiz.slug}
+              projectId={quiz.projectId}
+            />
+          )}
         </div>
         <QuizCardFacts id={factsId} facts={facts} layout="tile" />
       </div>

@@ -3,8 +3,8 @@ import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
 import { createMessage } from "./createMessage";
 
 // A quiz of the catalogue for a test: a social quiz about society with three
-// orientations and every fact, with any field replaced; `name` is the plain text of its
-// name.
+// orientations and every fact, with any field replaced; `name` is the plain
+// text of its name.
 export const createCatalogueQuiz = ({
   name = "Quiz Tożsamościowy",
   ...entry

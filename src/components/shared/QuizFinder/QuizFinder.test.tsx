@@ -29,6 +29,34 @@ describe("<QuizFinder />", () => {
     vi.useRealTimers();
   });
 
+  describe("while the quizzes are read", () => {
+    it("holds the place of the first question and announces nothing", () => {
+      renderWithI18n(
+        <MemoryRouter initialEntries={["/?finder=world.any.any"]}>
+          <QuizFinder catalogue={[]} isLoading />
+        </MemoryRouter>,
+      );
+
+      expect(
+        screen.getByRole("region", { name: "Znajdź quiz dla siebie" }),
+      ).toHaveAttribute("aria-busy", "true");
+      expect(screen.queryByRole("radio")).not.toBeInTheDocument();
+      expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    });
+  });
+
+  describe("given no quizzes to choose from", () => {
+    it("is not there", () => {
+      const { container } = renderWithI18n(
+        <MemoryRouter>
+          <QuizFinder catalogue={[]} />
+        </MemoryRouter>,
+      );
+
+      expect(container).toBeEmptyDOMElement();
+    });
+  });
+
   describe("given the catalogue of the app", () => {
     it("is a section named by its heading that asks the first of three questions", () => {
       renderSection();

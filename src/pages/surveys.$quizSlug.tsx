@@ -25,6 +25,9 @@ import { isQuizMigrated } from "@/utils/survey/isQuizMigrated";
 import { useNewAttempt } from "@/utils/survey/session/useNewAttempt";
 import { useQuizSurvey } from "@/utils/survey/useQuizSurvey";
 
+const COLUMN_CLASS =
+  "relative mx-auto box-content max-w-120 px-4 pt-4 pb-8 md:pt-8 md:pb-24";
+
 // A legacy quiz address (#885) leads to the landing page of the quiz first.
 export const clientLoader = legacyAddressLoader;
 
@@ -35,13 +38,12 @@ export const meta = ({ params, matches }: MetaArgs) =>
 // The address a quiz is taken at: /surveys/:quizSlug, opened from the landing
 // page of the quiz (/quizzes/:quizSlug). The slug says which quiz, and nothing
 // else is ever in the address - not the phase, not the question, not the
-// session. A quiz of the community is taken at any of its slugs and at its
-// identifier (`useQuizSurvey`, #837). A slug the app does not know, a quiz
-// the API does not have and a quiz that is not migrated all end on the
-// not-found page of the site. A
-// taker whose result is calculated is taken to the address of that result,
-// inside the app, revealed with a view transition. The page reads two
-// parameters. `?debug` turns on the debug mode (`useDebugMode`): the quiz
+// session. A quiz is taken at any of its slugs and at its identifier
+// (`useQuizSurvey`, #837). A quiz the API does not have and a quiz that is
+// not migrated both end on the not-found page of the site. A taker whose
+// result is calculated is taken to the address of that result, inside the app,
+// revealed with a view transition. The page reads two parameters. `?debug`
+// turns on the debug mode (`useDebugMode`): the quiz
 // then has its debug panel after the questionnaire, or beside the column on a
 // wide screen. A comparison link
 // (`decodeComparisonLink`) is a comparison the taker joins: they are then
@@ -95,7 +97,20 @@ export default function SurveyPage() {
   );
 
   if (isHeroAddress(quizSlug)) {
-    return <HeroAddressRedirect toPath={PATHS.survey} />;
+    return (
+      <HeroAddressRedirect
+        toPath={PATHS.survey}
+        fallback={
+          <div className={COLUMN_CLASS}>
+            <SurveyQuestionnaire
+              load={{ status: SurveyLoadStatus.Loading }}
+              onRetry={retry}
+              onResultOpen={() => {}}
+            />
+          </div>
+        }
+      />
+    );
   }
 
   if (
@@ -106,7 +121,7 @@ export default function SurveyPage() {
   }
 
   return (
-    <div className="relative mx-auto box-content max-w-120 px-4 pt-4 pb-8 md:pt-8 md:pb-24">
+    <div className={COLUMN_CLASS}>
       {load.status === SurveyLoadStatus.Ready && (
         <h1 className="sr-only">{load.survey.name ?? quizSlug}</h1>
       )}

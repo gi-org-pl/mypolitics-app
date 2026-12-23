@@ -320,9 +320,12 @@ test.describe("Feature: Questionnaire", () => {
       for (const address of api.projectRequests) {
         expect(address).toContain(`/v1/project/${PROJECT_ID}`);
       }
-      expect(api.surveyRequests).toHaveLength(1);
+      // By its slug first, which no quiz of the API has here, then through its
+      // project.
+      expect(
+        api.surveyRequests.map((address) => new URL(address).pathname),
+      ).toEqual(["/api/v1/survey/qt-2025", `/api/v1/survey/${SURVEY_ID}`]);
       for (const address of api.surveyRequests) {
-        expect(address).toContain(`/v1/survey/${SURVEY_ID}`);
         expect(address).toContain("lang=pl");
       }
     });
@@ -452,9 +455,9 @@ test.describe("Feature: Questionnaire", () => {
     });
 
     await test.step("And the result screen asked for the quiz the result names", async () => {
-      // After the read of the questionnaire.
-      expect(api.surveyRequests).toHaveLength(2);
-      expect(api.surveyRequests[1]).toContain(`/v1/survey/${SURVEY_ID}`);
+      // After the two reads of the questionnaire.
+      expect(api.surveyRequests).toHaveLength(3);
+      expect(api.surveyRequests[2]).toContain(`/v1/survey/${SURVEY_ID}`);
     });
 
     await test.step("And nothing of the session is left in the storage of the browser", async () => {
@@ -988,7 +991,7 @@ test.describe("Feature: Questionnaire", () => {
       await expect(page.getByRole("group", { name: /^Wybierz / })).toHaveCount(
         0,
       );
-      expect(notMigrated.surveyRequests).toHaveLength(1);
+      expect(notMigrated.surveyRequests).toHaveLength(2);
       expect(notMigrated.sectionsRequests).toHaveLength(1);
     });
   });

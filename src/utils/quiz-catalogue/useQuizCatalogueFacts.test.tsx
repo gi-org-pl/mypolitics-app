@@ -33,6 +33,24 @@ describe("useQuizCatalogueFacts()", () => {
     });
   });
 
+  describe("given how many times the quiz was solved", () => {
+    it.each([
+      [1, "1 rozwiązanie"],
+      [3, "3 rozwiązania"],
+      [5, "5 rozwiązań"],
+      [1002, "1 tys. rozwiązań"],
+    ])("says %i in its own form", (takers, expected) => {
+      const { result } = renderHook(
+        () => useQuizCatalogueFacts(createCatalogueQuiz({ takers })),
+        { wrapper },
+      );
+
+      expect(
+        result.current.find(({ key }) => key === "takers")?.accessibleLabel,
+      ).toBe(expected);
+    });
+  });
+
   describe("given a quiz whose takers and time are not known", () => {
     it("leaves them out", () => {
       const { result } = renderHook(
