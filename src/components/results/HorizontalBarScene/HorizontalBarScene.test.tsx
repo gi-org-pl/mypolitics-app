@@ -79,6 +79,38 @@ describe("<HorizontalBarScene />", () => {
     });
   });
 
+  describe("given a result with no name, or a blank one", () => {
+    it.each([
+      ["none", undefined],
+      ["only spaces", "  "],
+    ])(
+      "calls it by the neutral name in its row and in what is said: %s",
+      (_, name) => {
+        renderScene(
+          <HorizontalBarScene
+            module={{
+              ...SCENE_RANKING,
+              entries: SCENE_RANKING.entries.map((entry) =>
+                entry.orientation.name === "Piesi"
+                  ? { ...entry, orientation: { ...entry.orientation, name } }
+                  : entry,
+              ),
+            }}
+          />,
+        );
+
+        expect(screen.getAllByRole("listitem")[1]).toHaveTextContent("Wynik");
+        expect(getBars()[1]).toBe("Wynik: 64%");
+
+        answer("Zdecydowanie za");
+
+        expect(screen.getByRole("status")).toHaveTextContent(
+          "„Wynik” wychodzi na prowadzenie.",
+        );
+      },
+    );
+  });
+
   describe("given results without a value", () => {
     it("races the others, and makes no percent up", () => {
       renderScene(

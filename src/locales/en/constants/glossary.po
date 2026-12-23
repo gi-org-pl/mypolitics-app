@@ -52,8 +52,8 @@ msgstr "Category and its importance"
 msgid "Archetyp"
 msgstr "Archetype"
 
-msgid "Lista możliwych wyników quizu od najlepiej do najsłabiej dopasowanego. Przy każdym jest procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Gdy lista jest podzielona na kategorie pytań, procenty w każdej liczą się tylko z jej pytań."
-msgstr "A list of the possible results of the quiz, from the best to the weakest match. Each has a percentage: the points earned in the answers divided by the most points this result could earn in the quiz. When the list is split into question categories, the percentages in each count only its questions."
+#~ msgid "Lista możliwych wyników quizu od najlepiej do najsłabiej dopasowanego. Przy każdym jest procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Gdy lista jest podzielona na kategorie pytań, procenty w każdej liczą się tylko z jej pytań."
+#~ msgstr "A list of the possible results of the quiz, from the best to the weakest match. Each has a percentage: the points earned in the answers divided by the most points this result could earn in the quiz. When the list is split into question categories, the percentages in each count only its questions."
 
 msgid "Oś"
 msgstr "Axis"
@@ -94,6 +94,9 @@ msgstr "A group of questions, e.g. Transport. The importance multiplies the poin
 msgid "Quiz może mieć kilka wersji językowych. Główny język jest wersją, z której tłumaczysz."
 msgstr "A quiz can have several language versions. The main language is the version you translate from."
 
+msgid "Lista możliwych wyników quizu. Kolejność nie mówi, który pasuje najlepiej."
+msgstr "A list of the possible results of the quiz. The order does not say which one matches best."
+
 msgid "Ikona w znaczku postaci albo sylwetki, np. rower albo liść, z tego samego zestawu co ikony orientacji. Pierwsze pasują do nazwy orientacji."
 msgstr "The icon in the badge of a figure or a silhouette, e.g. a bike or a leaf, from the same set as the orientations' icons. The first ones match the orientation's name."
 
@@ -105,6 +108,9 @@ msgstr "Groups orientations: organisation, idea, identity, value, style, figure,
 
 msgid "Bieguny"
 msgstr "Poles"
+
+msgid "Lista możliwych wyników quizu. Jeśli mają procenty, idą od najlepiej do najsłabiej dopasowanego. Procent to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Gdy lista jest podzielona na kategorie pytań, procenty w każdej liczą się tylko z jej pytań."
+msgstr "A list of the possible results of the quiz. If they have percentages, they go from the best to the weakest match. The percentage is the points earned in the answers divided by the most points this result could earn in the quiz. When the list is split into question categories, the percentages in each count only its questions."
 
 msgid "Orientacje na końcach osi. Na jednym końcu może być kilka orientacji."
 msgstr "The orientations at the ends of an axis. One end can have several orientations."

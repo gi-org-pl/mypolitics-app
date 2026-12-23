@@ -24,7 +24,7 @@ const DESCRIPTION =
   "W quizie tożsamościowym nie dopasowujemy partii do Twoich wyników według odpowiedzi.";
 
 const RANKING_EXPLANATION =
-  "Lista możliwych wyników quizu od najlepiej do najsłabiej dopasowanego. Przy każdym jest procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Gdy lista jest podzielona na kategorie pytań, procenty w każdej liczą się tylko z jej pytań.";
+  "Lista możliwych wyników quizu. Kolejność nie mówi, który pasuje najlepiej.";
 
 const explanationOf = (type: DrawnModuleType) => {
   const entry = findGlossaryEntry(RESULT_MODULE_GLOSSARY_ENTRY[type]);
@@ -212,7 +212,6 @@ describe("<ModuleInfoDialog />", () => {
       "single_axis",
       "double_axis",
       "multi_axis",
-      "horizontal_bar",
       "archetype",
       "traits",
     ] as const)("explains the type in the glossary's words: %s", (type) => {
