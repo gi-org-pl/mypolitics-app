@@ -1,4 +1,5 @@
 import { QUIZ_COMPARE_LABELS } from "@/constants/result-modules";
+import type { QuizOrientation } from "@/types/orientation";
 import type { ResultModule } from "@/types/results";
 import { pickTranslation } from "@/utils/text/pickTranslation";
 
@@ -11,16 +12,21 @@ import { readResultModules } from "./readResultModules";
 // read with `readResultModules`, so one set of rules serves them. The quiz is
 // known by its slug, when the app has one for its project; the header gets
 // the app's name of the comparison of that quiz, in the language asked for.
+// The `orientations` are those of the version that is read.
 export const readSurveyResultModules = (
   response: unknown,
   quiz: { slug?: string; language: string },
   known: Parameters<typeof readResultModules>[1],
+  orientations?: QuizOrientation[],
 ): ResultModule[] => {
   const sent = readResultModules(response, known);
   const modules =
     sent.length > 0
       ? sent
-      : readResultModules(getOwnResultModules(quiz.slug, quiz.language), known);
+      : readResultModules(
+          getOwnResultModules(quiz.slug, quiz.language, orientations),
+          known,
+        );
   const compareLabel =
     quiz.slug !== undefined && Object.hasOwn(QUIZ_COMPARE_LABELS, quiz.slug)
       ? pickTranslation(QUIZ_COMPARE_LABELS[quiz.slug], quiz.language)

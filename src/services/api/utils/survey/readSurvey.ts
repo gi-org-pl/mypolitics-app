@@ -103,6 +103,7 @@ export const readSurvey = (
         sections,
         { slug: getQuizSlug(data.projectId), language },
         { orientationIds, axisIds },
+        orientations,
       ),
     },
   };
