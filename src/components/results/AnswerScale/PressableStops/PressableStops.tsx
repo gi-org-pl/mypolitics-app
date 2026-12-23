@@ -12,7 +12,9 @@ interface PressableStopsProps {
 
 // The stops of a scale as answers to press: the round mark of each answer on
 // the line, as the questionnaire shows it, over its words. The whole column
-// is pressed. A stop the question has no answer for leaves its place empty.
+// is pressed. The words stand one under another: a long one fills its column,
+// so there is a gap only because the ones beside it are short. A stop the
+// question has no answer for leaves its place empty.
 export const PressableStops = ({ stops, onAnswer }: PressableStopsProps) => (
   <div className="relative left-1/2 grid w-[clamp(100%,19.5rem,100%+2.5rem)] -translate-x-1/2 grid-cols-4">
     <span
@@ -37,7 +39,7 @@ export const PressableStops = ({ stops, onAnswer }: PressableStopsProps) => (
               className="size-6"
             />
           </span>
-          <span className="max-w-full text-center text-xs leading-4 wrap-break-word hyphens-auto text-gi-primary max-[350px]:tracking-tighter">
+          <span className="w-min text-center text-xs leading-4 text-gi-primary max-[350px]:tracking-tighter">
             {answer.text}
           </span>
         </button>
