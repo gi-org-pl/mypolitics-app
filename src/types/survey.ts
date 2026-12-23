@@ -58,6 +58,7 @@ export interface Survey {
   id: string; // the identifier of the quiz: the one it was asked for by, or the API's for a quiz asked for by a slug
   projectId?: string; // the project the quiz belongs to: what its address is known by
   slugs?: string[]; // the addresses a reviewer gave the quiz, the main one first; none when the API does not say
+  address?: string; // where a version a newer one replaced is found: the address of the newer one; none for any other
   status?: string; // the review status the API gives (PUBLISHED, DRAFT, ...); none when it does not say
   createdAt?: string; // when this version of the quiz was made; none when the API does not say
   name?: string;

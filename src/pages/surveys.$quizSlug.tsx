@@ -35,13 +35,12 @@ export const meta = ({ params, matches }: MetaArgs) =>
 // The address a quiz is taken at: /surveys/:quizSlug, opened from the landing
 // page of the quiz (/quizzes/:quizSlug). The slug says which quiz, and nothing
 // else is ever in the address - not the phase, not the question, not the
-// session. A quiz of the community is taken at any of its slugs and at its
-// identifier (`useQuizSurvey`, #837). A slug the app does not know, a quiz
-// the API does not have and a quiz that is not migrated all end on the
-// not-found page of the site. A
-// taker whose result is calculated is taken to the address of that result,
-// inside the app, revealed with a view transition. The page reads two
-// parameters. `?debug` turns on the debug mode (`useDebugMode`): the quiz
+// session. A quiz is taken at any of its slugs and at its identifier
+// (`useQuizSurvey`, #837). A quiz the API does not have and a quiz that is
+// not migrated both end on the not-found page of the site. A taker whose
+// result is calculated is taken to the address of that result, inside the app,
+// revealed with a view transition. The page reads two parameters. `?debug`
+// turns on the debug mode (`useDebugMode`): the quiz
 // then has its debug panel after the questionnaire, or beside the column on a
 // wide screen. A comparison link
 // (`decodeComparisonLink`) is a comparison the taker joins: they are then

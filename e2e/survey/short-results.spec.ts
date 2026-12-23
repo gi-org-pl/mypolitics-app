@@ -3,7 +3,11 @@ import { type Download, expect, type Page, test } from "@playwright/test";
 import { mockAuthApi } from "../account/mockAuthApi";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
-import { ANSWER_COUNTS_ADDRESS, RESULT_LINK_ADDRESS } from "./mockSurveyApi";
+import {
+  ANSWER_COUNTS_ADDRESS,
+  mockMissingQuiz,
+  RESULT_LINK_ADDRESS,
+} from "./mockSurveyApi";
 import { expectShortResults } from "./openFullResult";
 
 startWithDecidedConsent();
@@ -15,8 +19,7 @@ startWithDecidedConsent();
 // the card says is known.
 const QUIZ_SLUG = "eurowyborczy-2024";
 const QUIZ_NAME = "#EuroWyborczy2024";
-const FILE_NAME =
-  "mypolitics-eurowyborczy2024-test-pogladow-na-wybory-europarlamentarne.png";
+const FILE_NAME = "mypolitics-eurowyborczy-2024.png";
 const COMMITTEE = "Trzecia Droga";
 const API_ADDRESS = "https://api.mypolitics.pl/**";
 const RESULT_ADDRESS = /\/results\/[0-9a-f-]{36}$/;
@@ -37,6 +40,7 @@ const getStartLink = (page: Page) =>
 // A finished quiz with the loader over: the short card is on screen.
 const finishQuiz = async (page: Page) => {
   await page.route(API_ADDRESS, (route) => route.abort());
+  await mockMissingQuiz(page, QUIZ_SLUG);
   await page.route(`${ANSWER_COUNTS_ADDRESS}**`, (route) => route.abort());
   await page.route(RESULT_LINK_ADDRESS, (route) => route.abort());
   await mockAuthApi(page);

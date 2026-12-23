@@ -29,9 +29,8 @@ describe("toSlugProblemMessage()", () => {
     });
   });
 
-  describe("given a slug that is used already", () => {
-    it("says where", () => {
-      expect(read("app")).toBe("Pod tym adresem jest już quiz myPolitics.");
+  describe("given a slug the quiz has already", () => {
+    it("says so", () => {
       expect(read("duplicate")).toBe("Quiz ma już ten adres.");
     });
   });

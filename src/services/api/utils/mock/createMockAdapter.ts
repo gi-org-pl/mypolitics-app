@@ -1,10 +1,17 @@
-import { type AxiosAdapter, HttpStatusCode } from "axios";
+import {
+  type AxiosAdapter,
+  type AxiosResponse,
+  HttpStatusCode,
+  type InternalAxiosRequestConfig,
+} from "axios";
 
 import {
   MOCK_ID_SUFFIXES,
   MOCK_RESULT_STORAGE_KEY_PREFIX,
 } from "@/constants/quiz-mocks";
 import { resultInputSchema } from "@/services/api/schemas/resultInput";
+import { isNotFound } from "@/services/api/utils/error/isNotFound";
+import { toApiFailure } from "@/services/api/utils/error/toApiFailure";
 import type { MockedQuiz, MockedQuizSource } from "@/types/quiz-mock";
 import type { TextStorage } from "@/types/storage";
 import { safely } from "@/utils/function/safely";
@@ -28,20 +35,28 @@ const UNREADABLE_QUIZ_REPLY = {
 // An adapter of the API client that answers, in the browser, the requests
 // about the quizzes it is given - their project, their survey, its result
 // sections and their results, as the API would answer them once each quiz's
-// upload bundle is created - and hands every other request to the real
-// adapter. A quiz's bundle is loaded on the first request about it. A result
-// is calculated when it is handed in, never reaches the API, and is kept in
-// the storage of the browser shared by its tabs (or in memory, when the
-// browser refuses it), so that a reload of the result page still finds it,
-// and so does another tab of the same browser - the friend comparison of two
-// results taken in two tabs. Another browser or device cannot: the result is
-// not in the API.
+// upload bundle is created and has its slug - and hands every other request to
+// the real adapter. A survey asked for by its slug is the API's when the API
+// has a published quiz there: the mock answers only after its 404, which is
+// remembered until the page is loaded again. Any other failure of the API is
+// passed on, never covered with the mock. The identifiers of the mock are its
+// own, so a request by one of them is answered without the API. A quiz's
+// bundle is loaded on the first request it answers. A result is calculated
+// when it is handed in, never reaches the API, and is kept in the storage of
+// the browser shared by its tabs (or in memory, when the browser refuses it),
+// so that a reload of the result page still finds it, and so does another tab
+// of the same browser - the friend comparison of two results taken in two
+// tabs. Another browser or device cannot: the result is not in the API.
 export const createMockAdapter = (
   realAdapter: AxiosAdapter,
   quizzes: Readonly<Record<string, MockedQuizSource>>,
   storage: TextStorage = getSafeLocalStorage() ?? createMemoryStorage(),
 ): AxiosAdapter => {
-  const sources = Object.values(quizzes);
+  const sources = Object.entries(quizzes).map(([slug, source]) => ({
+    ...source,
+    slug,
+  }));
+  const bySlug = new Map(sources.map((source) => [source.slug, source]));
   const bySurveyId = new Map(
     sources.map((source) => [toMockId(source.legacySurveyId), source]),
   );
@@ -51,20 +66,46 @@ export const createMockAdapter = (
       source,
     ]),
   );
-  const loaded = new Map<MockedQuizSource, Promise<MockedQuiz | undefined>>();
+  const loaded = new Map<string, Promise<MockedQuiz | undefined>>();
+  const missingSlugs = new Set<string>();
   const results = toJsonStorage<unknown>(withMemory(storage));
+
+  // The API's reply about a slug, or nothing when it has no published quiz
+  // there.
+  const askForSlug = async (
+    config: InternalAxiosRequestConfig,
+    slug: string,
+  ): Promise<AxiosResponse | undefined> => {
+    if (missingSlugs.has(slug)) return undefined;
+
+    try {
+      const reply = await realAdapter(config);
+
+      if (reply.status !== HttpStatusCode.NotFound) return reply;
+    } catch (error) {
+      if (!isNotFound(toApiFailure(error))) throw error;
+    }
+
+    missingSlugs.add(slug);
+
+    return undefined;
+  };
 
   // A quiz whose bundle cannot be read stays unreadable until the page is
   // loaded again: its bundle does not change in between.
-  const load = (source: MockedQuizSource): Promise<MockedQuiz | undefined> => {
+  const load = (
+    source: (typeof sources)[number],
+  ): Promise<MockedQuiz | undefined> => {
     const quiz =
-      loaded.get(source) ??
+      loaded.get(source.slug) ??
       source
         .load()
-        .then((bundle) => toMockedQuiz(bundle, source.legacySurveyId))
+        .then((bundle) =>
+          toMockedQuiz(bundle, source.legacySurveyId, source.slug),
+        )
         .catch(() => undefined);
 
-    loaded.set(source, quiz);
+    loaded.set(source.slug, quiz);
 
     return quiz;
   };
@@ -120,12 +161,19 @@ export const createMockAdapter = (
       return toMockReply(config, HttpStatusCode.Created, result);
     }
 
+    const slugSource =
+      route?.kind === "survey" ? bySlug.get(route.id) : undefined;
     const source =
-      route?.kind === "project"
+      slugSource ??
+      (route?.kind === "project"
         ? byProjectId.get(route.id)
-        : route && bySurveyId.get(route.id);
+        : route && bySurveyId.get(route.id));
 
     if (!route || !source) return realAdapter(config);
+
+    const apiReply = slugSource && (await askForSlug(config, slugSource.slug));
+
+    if (apiReply) return apiReply;
 
     const quiz = await load(source);
 
