@@ -78,6 +78,7 @@ export const readSurvey = (
       projectId: data.projectId,
       slugs: slugs.length > 0 ? slugs : undefined,
       status: data.status,
+      createdAt: data.createdAt,
       name: data.title,
       description: data.description,
       logoUrl: data.logoUrl,

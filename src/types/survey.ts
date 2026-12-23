@@ -59,6 +59,7 @@ export interface Survey {
   projectId?: string; // the project the quiz belongs to: what its address is known by
   slugs?: string[]; // the addresses a reviewer gave the quiz, the main one first; none when the API does not say
   status?: string; // the review status the API gives (PUBLISHED, DRAFT, ...); none when it does not say
+  createdAt?: string; // when this version of the quiz was made; none when the API does not say
   name?: string;
   description?: string; // in the language the quiz was read in
   logoUrl?: string; // the address of the quiz's logo
@@ -355,6 +356,7 @@ export interface SurveyPhaseContentProps {
   lock: () => void; // call at a press that changes the screen only after a delay; the screen releases it
   onFinish: () => void; // the result is calculated: go on to its short card
   onLeave: () => void; // end the session and open its result
+  onNewerVersionOpen?: (surveyId: string) => void; // the quiz was replaced while it was taken: open its newer version
 }
 
 // What an event makes of a session. It returns the very session it was handed

@@ -46,6 +46,10 @@ export const meta = ({ params, matches }: MetaArgs) =>
 // is built from the result identifiers and the names alone, each one
 // encoded, so nothing else the address carries can send the taker anywhere.
 //
+// A quiz replaced by a newer version while it was taken starts anew in that
+// version, at its identifier: a slug may lead to the old version for some
+// minutes more.
+//
 // Opened from a link after a finished attempt, the quiz starts anew
 // (`useNewAttempt`).
 //
@@ -98,6 +102,9 @@ export default function SurveyPage() {
             { viewTransition: isTransitionAllowed },
           );
         }}
+        onNewerVersionOpen={(surveyId) =>
+          navigate(PATHS.survey(surveyId, searchParams), { replace: true })
+        }
       />
       {load.status === SurveyLoadStatus.Ready && (
         <SurveyDebug survey={load.survey} />

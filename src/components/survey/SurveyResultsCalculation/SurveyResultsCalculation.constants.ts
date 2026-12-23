@@ -8,7 +8,8 @@ import type {
 const RETRY_LABEL = msg`Spróbuj ponownie`;
 
 // What the field says in each state that is not a run. A failure offers
-// another try; the notice only leads on to the results.
+// another try, an updated quiz a new start; the notice only leads on to the
+// results.
 export const RESULTS_CALCULATION_MESSAGES: Record<
   ResultsCalculationMessageState,
   ResultsCalculationMessage
@@ -16,6 +17,10 @@ export const RESULTS_CALCULATION_MESSAGES: Record<
   "failed-not-saved": {
     text: msg`Nie udało się zapisać Twoich odpowiedzi. Sprawdź połączenie i spróbuj ponownie.`,
     actionLabel: RETRY_LABEL,
+  },
+  "quiz-updated": {
+    text: msg`Quiz został w międzyczasie zaktualizowany i nie możemy zapisać odpowiedzi z poprzedniej wersji. Zacznij od nowa, żeby poznać swoje wyniki.`,
+    actionLabel: msg`Zacznij od nowa`,
   },
   "failed-not-ready": {
     text: msg`Liczenie wyników trwa dłużej niż zwykle. Twoje odpowiedzi są zapisane. Spróbuj ponownie za chwilę.`,
