@@ -86,9 +86,10 @@ const isSynced = (draft: QuizDraft, link: PublicationLink): boolean =>
 // store keeps every draft and its edits, and the account of a signed-in
 // creator keeps a copy of the draft, brought up to date as it is edited
 // (`syncToAccount`) and sent for review from there. A link per draft
-// (`links`) remembers the copy. Opening a sent draft, and the list, read
-// the copy's status first: a quiz sent back, rejected or removed is a draft
-// again, with the reviewer's words; a published one is read-only. Another
+// (`links`) remembers the copy. Opening a sent draft reads the copy's status
+// first, and the list reads the statuses once it has given the drafts: a
+// quiz sent back, rejected or removed is a draft again, with the reviewer's
+// words; a published one is read-only. Another
 // device may change the copy too: opening the draft takes its version while
 // this browser has no changes of its own (`pullFromAccount`), and a save or
 // a send over it stops with a conflict. Everything that writes the copy of
@@ -121,32 +122,80 @@ export const createPublishingDraftStore = (
     return result;
   };
 
-  // Reads the statuses of the known copies and applies those that changed. Waits a
-  // short time only: a slow API must not hold up the drafts.
-  const sync = async (known: PublicationLink[]): Promise<PublicationLink[]> => {
-    if (known.length === 0) return known;
-
+  // The statuses of the known copies; nothing when the API does not give
+  // them in a short time.
+  const readStatuses = async (known: PublicationLink[]) => {
     const statuses = await withTimeout(
       remote.statuses(known.map(({ surveyId }) => surveyId)),
       PUBLICATION_STATUS_TIMEOUT_MS,
       undefined,
     ).catch(() => undefined);
 
-    if (!statuses?.ok) return known;
+    return statuses?.ok ? statuses.value : undefined;
+  };
 
-    return Promise.all(
-      known.map((link) =>
-        applyRemoteStatus(
+  // Brings one draft and its link up to the status its copy has on the API.
+  const sync = async (link: PublicationLink): Promise<PublicationLink> => {
+    const statuses = await readStatuses([link]);
+
+    return statuses
+      ? applyRemoteStatus(
           local,
           links,
           link,
-          statuses.value.find(({ surveyId }) => surveyId === link.surveyId),
-        ),
-      ),
-    );
+          statuses.find(({ surveyId }) => surveyId === link.surveyId),
+        )
+      : link;
   };
 
   const readLink = async (id: string) => links.get(id).catch(() => undefined);
+  const readLinks = async () => links.list().catch(() => []);
+
+  // Brings every listed draft up to its copy's status and says whether the
+  // list is out of date. The author works on the drafts meanwhile, so each
+  // waits for its turn, and one whose copy moved on here since the question
+  // is left as it is.
+  const syncListed = async (known: PublicationLink[]): Promise<boolean> => {
+    if (known.length === 0) return false;
+
+    const statuses = await readStatuses(known);
+
+    if (!statuses) return false;
+
+    const changes = await Promise.all(
+      known.map(({ draftId, surveyId, status }) =>
+        inTurn(draftId, async () => {
+          const link = await readLink(draftId);
+
+          if (link?.surveyId !== surveyId || link.status !== status)
+            return true;
+
+          const synced = await applyRemoteStatus(
+            local,
+            links,
+            link,
+            statuses.find((remoteStatus) => remoteStatus.surveyId === surveyId),
+          );
+
+          return synced !== link;
+        }),
+      ),
+    );
+
+    return changes.includes(true);
+  };
+
+  // The drafts, each with its copy as this browser knows it.
+  const listWith = async (known: PublicationLink[]) => {
+    const summaries = await local.list();
+
+    return summaries.map((summary) =>
+      withPublication(
+        summary,
+        known.find(({ draftId }) => draftId === summary.id),
+      ),
+    );
+  };
 
   // Whether the account still holds a copy as this browser last knew it.
   const isAsLeft = async ({ surveyId, fingerprint }: PublicationLink) =>
@@ -404,21 +453,25 @@ export const createPublishingDraftStore = (
       );
     },
 
-    list: async () => {
-      const known = await sync(await links.list().catch(() => []));
-      const summaries = await local.list();
+    // The drafts never wait for the API: they come with the statuses this
+    // browser knows, and once more when the API has given others.
+    list: async (onStatusChange) => {
+      const known = await readLinks();
+      const listed = await listWith(known);
 
-      return summaries.map((summary) =>
-        withPublication(
-          summary,
-          known.find(({ draftId }) => draftId === summary.id),
-        ),
-      );
+      if (onStatusChange)
+        void syncListed(known)
+          .then(async (isChanged) => {
+            if (isChanged) onStatusChange(await listWith(await readLinks()));
+          })
+          .catch(() => undefined);
+
+      return listed;
     },
 
     load: async (id) => {
       const link = await readLink(id);
-      const [synced] = link ? await sync([link]) : [];
+      const synced = link && (await sync(link));
       const loaded = await local.load(id);
 
       return loaded.ok &&
@@ -476,7 +529,7 @@ export const createPublishingDraftStore = (
         return local.requestReview(id, expectedRevision);
 
       const stored = await readLink(id);
-      let [link] = stored ? await sync([stored]) : [];
+      let link = stored && (await sync(stored));
 
       if (link && (await isChangedElsewhere(link)))
         return { ok: false, error: "account-conflict" };
@@ -541,7 +594,7 @@ export const createPublishingDraftStore = (
 
     withdraw: async (id, expectedRevision) => {
       const stored = await readLink(id);
-      const [link] = stored ? await sync([stored]) : [];
+      const link = stored && (await sync(stored));
 
       if (link?.status === "in_review") {
         const withdrawn = await remote.withdraw(link);

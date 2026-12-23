@@ -1,3 +1,4 @@
+import { PATHS } from "@/constants/paths";
 import {
   MAX_QUIZ_SLUGS,
   QUIZ_SLUG_MAX_LENGTH,
@@ -5,6 +6,7 @@ import {
   RESERVED_QUIZ_SLUGS,
 } from "@/constants/quiz-slugs";
 import type { QuizSlugProblem } from "@/types/quiz-slugs";
+import { getLegacyRedirect } from "@/utils/redirects/getLegacyRedirect";
 
 import { isAppQuizSlug } from "./isAppQuizSlug";
 import { isQuizIdShaped } from "./isQuizIdShaped";
@@ -21,6 +23,8 @@ export const getQuizSlugProblem = (
   if (slug === "") return "empty";
   if (slug.length > QUIZ_SLUG_MAX_LENGTH) return "too-long";
   if (!QUIZ_SLUG_PATTERN.test(slug)) return "format";
+  // A quiz at an address that redirects would never open.
+  if (getLegacyRedirect(PATHS.quiz(slug)) !== undefined) return "reserved";
   if (RESERVED_QUIZ_SLUGS.includes(slug) || isQuizIdShaped(slug))
     return "reserved";
   if (isAppQuizSlug(slug)) return "app";

@@ -54,7 +54,6 @@ describe("useTitleField", () => {
     it("saves it trimmed and keeps the typed space in the field", () => {
       const { result, onRename } = renderSavingField("Quiz");
 
-      act(() => result.current.field.onFocus());
       act(() => result.current.field.onChange(type("Nowy")));
       act(() => result.current.field.onChange(type("Nowy ")));
 
@@ -69,7 +68,6 @@ describe("useTitleField", () => {
       const onRename = vi.fn();
       const { result } = renderHook(() => useTitleField("Quiz", onRename));
 
-      act(() => result.current.onFocus());
       act(() => result.current.onChange(type("  Nowy  ")));
       act(() => result.current.onBlur());
 
@@ -107,7 +105,6 @@ describe("useTitleField", () => {
       const { result } = renderSavingField("Quiz");
       const { event, blur, stopPropagation } = press("Escape");
 
-      act(() => result.current.field.onFocus());
       act(() => result.current.field.onChange(type("Inny")));
       act(() => result.current.field.onChange(type("Inny quiz")));
       act(() => result.current.field.onKeyDown(event));
@@ -122,10 +119,8 @@ describe("useTitleField", () => {
     it("puts back the title the field was last left with", () => {
       const { result } = renderSavingField("Quiz");
 
-      act(() => result.current.field.onFocus());
       act(() => result.current.field.onChange(type("Nowy")));
       act(() => result.current.field.onBlur());
-      act(() => result.current.field.onFocus());
       act(() => result.current.field.onChange(type("Inny")));
       act(() => result.current.field.onKeyDown(press("Escape").event));
 
@@ -171,7 +166,6 @@ describe("useTitleField", () => {
         { initialProps: { title: "Quiz" } },
       );
 
-      act(() => result.current.onFocus());
       act(() => result.current.onChange(type("Mój")));
       rerender({ title: "Wczytany" });
 

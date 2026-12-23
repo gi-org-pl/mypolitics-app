@@ -58,6 +58,9 @@ export const meta = ({ params, matches }: MetaArgs) =>
 // Opened from a link after a finished attempt, the quiz starts anew
 // (`useNewAttempt`).
 //
+// The heading of the page is the name of the quiz, for screen readers alone:
+// the questionnaire shows the name in its controls, and only in some phases.
+//
 // The spacing around the screen is the page's, and so is its width: one
 // centred column at every width, never wider than a comfortable line of text.
 // The column is `relative`: the debug panel is placed against it.
@@ -98,6 +101,9 @@ export default function SurveyPage() {
 
   return (
     <div className="relative mx-auto box-content max-w-120 px-4 pt-4 pb-8 md:pt-8 md:pb-24">
+      {load.status === SurveyLoadStatus.Ready && (
+        <h1 className="sr-only">{load.survey.name ?? quizSlug}</h1>
+      )}
       <SurveyQuestionnaire
         load={load}
         onRetry={retry}
