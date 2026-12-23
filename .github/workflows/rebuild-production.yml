@@ -5,7 +5,9 @@ name: rebuild-production
 # live is built and published again, so that a new quiz gets its own page.
 # While the site publishes no commit - before the app is on mypolitics.pl, and
 # after a return to the old site - it does nothing. When the API or the site
-# cannot be read, it fails and starts nothing.
+# cannot be read, it fails and starts nothing. It also fails when the
+# deployment before this one did: GitHub tells nobody about a run that a
+# workflow started, but it does tell about a failed scheduled run.
 # To switch it off: Actions, rebuild-production, "Disable workflow".
 # Deployments by hand keep working.
 on:
@@ -53,4 +55,11 @@ jobs:
             echo "A deployment is running or waiting."
             exit 0
           fi
+          last="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy-production.yml --status completed --limit 1 --json conclusion --jq '.[0].conclusion // ""')"
           gh workflow run deploy-production.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f ref=live
+          case "$last" in
+            failure | timed_out)
+              echo "::error::The last deploy-production run failed, so the site misses changes of the quiz lists. Started it again."
+              exit 1
+              ;;
+          esac

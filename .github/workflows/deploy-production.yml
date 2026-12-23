@@ -56,7 +56,7 @@ jobs:
       # The live commit is read here and not by whoever starts the run: a
       # deployment this run waited for may have changed it. The lists are read
       # before the build: a quiz published meanwhile is a change to the next
-      # check, never missed.
+      # check.
       - name: Find what to publish
         id: source
         env:
@@ -92,6 +92,9 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile --network-concurrency 1
 
+      # A change of this file on main reaches production with the next rebuild,
+      # without a deployment by hand.
+      #
       # The variables that are not here are off in production on purpose; the
       # README says which and why.
       - name: Build
