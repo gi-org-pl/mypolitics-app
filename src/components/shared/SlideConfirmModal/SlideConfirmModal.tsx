@@ -19,7 +19,8 @@ import { SlideToConfirm } from "./SlideToConfirm/SlideToConfirm";
 // words about what goes with it or what stays, any field the step needs (a
 // reason), then the slide track. There is no confirm button: one stray
 // click does nothing. Cancelling is the outlined button, the close button or
-// Escape. On a phone the cancel button takes the card's width.
+// Escape, which does not reach a drawer the question is asked in. On a phone
+// the cancel button takes the card's width.
 export const SlideConfirmModal = ({
   isOpen,
   title,
@@ -40,6 +41,12 @@ export const SlideConfirmModal = ({
         closeLabel={t`Zamknij okno`}
         isOpen={isOpen}
         onClose={onCancel}
+        onKeyDown={(event) => {
+          if (event.key !== "Escape") return;
+
+          event.stopPropagation();
+          onCancel();
+        }}
         aria-describedby={description ? descriptionId : undefined}
         className={INFO_DIALOG_CLASS_NAME}
         title={<span className={INFO_DIALOG_TITLE_CLASS_NAME}>{title}</span>}
