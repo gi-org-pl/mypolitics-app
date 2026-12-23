@@ -39,9 +39,7 @@ const mockScreenshotApi = async (
   if (shot.target.startsWith("/results/")) {
     await mockResultsApi(
       page,
-      /[?&]short\b/.test(shot.target)
-        ? { sections: shortResultSections }
-        : {},
+      /[?&]short\b/.test(shot.target) ? { sections: shortResultSections } : {},
     );
   } else if (/[?&]funding\b/.test(shot.target)) {
     await mockSurveyApi(page, aboutQuizFixture, resultSectionsFixture);
