@@ -15,7 +15,8 @@ const LANDING_PATH = "/quizzes/qt-2025";
 const SURVEY_PATH = "/surveys/qt-2025";
 const LEGACY_SURVEY_PATH = "/surveys/mypolitics/5f2c0d8e1a2b3c4d5e6f7a8b";
 const UNKNOWN_LANDING_PATH = "/quizzes/nie-ma-takiego-quizu";
-const UNKNOWN_LEGACY_PATH = "/surveys/nie-ma-takiego-quizu/abc";
+const UNKNOWN_SURVEY_PATH = "/surveys/nie-ma-takiego-quizu";
+const UNKNOWN_LEGACY_PATH = `${UNKNOWN_SURVEY_PATH}/abc`;
 const NOT_FOUND_HEADING = /to jest błąd 404/i;
 
 test.describe("Feature: The landing page of a quiz", () => {
@@ -106,16 +107,19 @@ test.describe("Feature: The landing page of a quiz", () => {
   test("Scenario: A visitor opens the addresses of a quiz the app does not have", async ({
     page,
   }) => {
-    for (const path of [UNKNOWN_LANDING_PATH, UNKNOWN_LEGACY_PATH]) {
+    for (const [path, finalPath] of [
+      [UNKNOWN_LANDING_PATH, UNKNOWN_LANDING_PATH],
+      [UNKNOWN_LEGACY_PATH, UNKNOWN_SURVEY_PATH],
+    ] as const) {
       await test.step(`When they open ${path}`, async () => {
         await openPage(page, path);
       });
 
-      await test.step("Then they see the not-found page at that address", async () => {
+      await test.step(`Then they see the not-found page at ${finalPath}`, async () => {
         await expect(
           page.getByRole("heading", { level: 1, name: NOT_FOUND_HEADING }),
         ).toBeVisible();
-        await expect(page).toHaveURL(path);
+        await expect(page).toHaveURL(finalPath);
       });
     }
   });
