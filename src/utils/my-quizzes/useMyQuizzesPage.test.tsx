@@ -39,7 +39,8 @@ const render = (store = createMemoryDraftStore()) =>
 
 describe("useMyQuizzesPage()", () => {
   beforeEach(() => {
-    vi.mocked(listOwnedQuizzes).mockResolvedValue([OWNED_QUIZ]);
+    vi.mocked(SIGNED_IN.refresh).mockClear();
+    vi.mocked(listOwnedQuizzes).mockClear().mockResolvedValue([OWNED_QUIZ]);
   });
 
   describe("given a signed-in author", () => {
@@ -51,6 +52,20 @@ describe("useMyQuizzesPage()", () => {
       expect(result.current.state.quizzes.map(({ id }) => id)).toEqual([
         OWNED_QUIZ.id,
       ]);
+      expect(SIGNED_IN.refresh).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("given a session that has ended", () => {
+    it("reads the session again, once", async () => {
+      vi.mocked(listOwnedQuizzes).mockResolvedValue(null);
+      const { result } = render();
+
+      await waitFor(() =>
+        expect(result.current.state.account).toBe("signed-out"),
+      );
+      expect(SIGNED_IN.refresh).toHaveBeenCalledOnce();
+      expect(listOwnedQuizzes).toHaveBeenCalledOnce();
     });
   });
 

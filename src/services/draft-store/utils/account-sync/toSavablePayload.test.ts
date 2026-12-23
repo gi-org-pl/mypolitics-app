@@ -137,4 +137,45 @@ describe("toSavablePayload()", () => {
       ).toBe("c1");
     });
   });
+
+  describe("given an axis that repeats an orientation", () => {
+    it("keeps the orientation once", () => {
+      const axis: SurveyPayload["axes"][number] = {
+        id: "a1",
+        type: "compass_x_axis",
+        name: { pl: "{}" },
+        description: "{}",
+        isMain: false,
+        positiveOrientations: ["o1", "o2", "o1"],
+        negativeOrientations: ["o2", "o3", "o3"],
+      };
+
+      expect(toSavablePayload(payload({ axes: [axis] }))?.axes).toEqual([
+        {
+          ...axis,
+          positiveOrientations: ["o1", "o2"],
+          negativeOrientations: ["o3"],
+        },
+      ]);
+    });
+  });
+
+  describe("given more result modules than the API takes", () => {
+    it("keeps the first ones", () => {
+      const sections = Array.from({ length: 51 }, (_, position) => ({
+        moduleId: `m${position}`,
+        request: {
+          type: "traits",
+          position,
+          column: "main",
+          orientationIds: [],
+          axisIds: [],
+        },
+      }));
+
+      expect(toSavablePayload(payload({ sections }))?.sections).toEqual(
+        sections.slice(0, 50),
+      );
+    });
+  });
 });

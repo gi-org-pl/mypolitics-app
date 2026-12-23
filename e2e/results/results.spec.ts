@@ -3,6 +3,7 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
+import { openFullResult } from "../survey/openFullResult";
 import { SURVEY_ID } from "../survey/survey.fixture";
 import { mockResultRead, mockResultsApi } from "./mockResultsApi";
 import {
@@ -34,8 +35,6 @@ startWithDecidedConsent();
 const RESULT_PATH = `/results/${RESULT_ID}`;
 const QUIZ_PATH = "/surveys/mypolitics";
 const NARROW_VIEWPORT = { width: 360, height: 800 };
-// Longer than the stay of the loader, 6 seconds.
-const LEAVE_TIMEOUT_MS = 20_000;
 
 const getModule = (page: Page, name: string) =>
   page.getByRole("main").getByRole("region", { name, exact: true });
@@ -1325,12 +1324,14 @@ test.describe("Feature: Results", () => {
       await expect.poll(() => api.results).toHaveLength(1);
     });
 
+    await test.step("And they go on from the short card to the full result", async () => {
+      await openFullResult(page);
+    });
+
     await test.step("Then they are on the result's address in the app", async () => {
       const { sessionId } = api.results[0] as { sessionId: string };
 
-      await expect(page).toHaveURL(`/results/${sessionId}`, {
-        timeout: LEAVE_TIMEOUT_MS,
-      });
+      await expect(page).toHaveURL(`/results/${sessionId}`);
     });
 
     await test.step("And they see their result", async () => {

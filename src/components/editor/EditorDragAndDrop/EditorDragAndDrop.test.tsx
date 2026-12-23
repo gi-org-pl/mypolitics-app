@@ -1,9 +1,9 @@
 import { act, fireEvent, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import { PoolAndAnswers } from "./EditorDragAndDrop.fixtures";
+import { OpenQuestion, PoolAndAnswers } from "./EditorDragAndDrop.fixtures";
 
 describe("<EditorDragAndDrop />", () => {
   describe("given pills to drag and answers to drop on", () => {
@@ -59,6 +59,109 @@ describe("<EditorDragAndDrop />", () => {
       await press(document, "Space", " ");
       expect(onDrop).not.toHaveBeenCalled();
       expect(screen.getAllByText("Rowerzysta")).toHaveLength(1);
+    });
+  });
+
+  describe("given an open question among closed ones", () => {
+    // jsdom lays nothing out: the boxes are where a browser would put them.
+    // The overlay of the drag says its box in its style.
+    const BOXES: Record<string, [top: number, height: number]> = {
+      q1: [0, 100],
+      q2: [112, 480],
+      a1: [260, 100],
+      a2: [370, 100],
+      q3: [604, 100],
+    };
+
+    beforeEach(() => {
+      vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(
+        function (this: Element) {
+          const id = this.closest("[data-testid]")?.getAttribute("data-testid");
+          const { style } = this as HTMLElement;
+          const [top, height] = BOXES[id ?? ""] ?? [
+            Number.parseFloat(style.top) || 0,
+            Number.parseFloat(style.height) || 0,
+          ];
+
+          return {
+            x: 0,
+            y: top,
+            left: 0,
+            top,
+            right: 700,
+            bottom: top + height,
+            width: 700,
+            height,
+            toJSON: () => ({}),
+          };
+        },
+      );
+      Element.prototype.scrollIntoView = vi.fn();
+    });
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+
+    const settle = (fire: () => void) =>
+      act(async () => {
+        fire();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+
+    it.each([
+      ["q1", ["ArrowDown"], "q2"],
+      ["q1", ["ArrowDown", "ArrowDown"], "q3"],
+      ["q2", ["ArrowDown"], "q3"],
+      ["q3", ["ArrowUp"], "q2"],
+      ["q3", ["ArrowUp", "ArrowUp"], "q1"],
+      ["q1", ["ArrowDown", "ArrowDown", "ArrowDown"], "q3"],
+      ["a1", ["ArrowDown", "ArrowDown"], "a2"],
+      ["a2", ["ArrowUp", "ArrowUp"], "a1"],
+    ])(
+      "moves %s with %j to the place of %s",
+      async (activeId, codes, overId) => {
+        const onDrop = vi.fn();
+
+        renderWithI18n(<OpenQuestion onDrop={onDrop} />);
+        const grip = screen.getByRole("button", {
+          name: `Przeciągnij: ${activeId}`,
+        });
+
+        await settle(() => fireEvent.keyDown(grip, { code: "Space" }));
+        for (const code of [...codes, "Space"]) {
+          await settle(() => fireEvent.keyDown(document, { code }));
+        }
+
+        expect(onDrop).toHaveBeenCalledWith(
+          expect.objectContaining({ type: "reorder", activeId, overId }),
+        );
+      },
+    );
+
+    it("takes a question dropped with the mouse on its answers", async () => {
+      const onDrop = vi.fn();
+
+      renderWithI18n(<OpenQuestion onDrop={onDrop} />);
+      const grip = screen.getByRole("button", { name: "Przeciągnij: q3" });
+
+      await settle(() =>
+        fireEvent.mouseDown(grip, { clientX: 10, clientY: 650, button: 0 }),
+      );
+      await settle(() =>
+        fireEvent.mouseMove(document, { clientX: 10, clientY: 600 }),
+      );
+      await settle(() =>
+        fireEvent.mouseMove(document, { clientX: 10, clientY: 300 }),
+      );
+      await settle(() => fireEvent.mouseUp(document));
+
+      expect(onDrop).toHaveBeenCalledWith({
+        type: "reorder",
+        listId: "questions",
+        activeId: "q3",
+        overId: "q2",
+      });
     });
   });
 });

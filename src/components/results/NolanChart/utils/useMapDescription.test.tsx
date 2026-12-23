@@ -4,9 +4,11 @@ import { renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 
+import type { NolanPosition } from "@/types/results";
 import { getNolanPosition } from "@/utils/results/getNolanPosition";
+import { createOrientation } from "@/utils/vitest/createOrientation";
 
-import type { NolanQuadrants } from "../NolanChart.types";
+import type { NolanOther, NolanQuadrants } from "../NolanChart.types";
 import {
   type MapDescriptionInput,
   useMapDescription,
@@ -27,11 +29,19 @@ const POSITION = getNolanPosition(
 const OTHER_EXTREME = getNolanPosition(
   { start: 100, end: 0 },
   { start: 0, end: 100 },
-);
+) as NolanPosition;
 const OTHER_CENTRE = getNolanPosition(
   { start: 50, end: 50 },
   { start: 50, end: 50 },
-);
+) as NolanPosition;
+
+const createOther = (
+  name: string | undefined,
+  position: NolanPosition,
+): NolanOther => ({
+  orientation: createOrientation("friend", name, { type: "person" }),
+  position,
+});
 
 const describeMap = (input: Partial<MapDescriptionInput> = {}) =>
   renderHook(
@@ -41,7 +51,6 @@ const describeMap = (input: Partial<MapDescriptionInput> = {}) =>
         horizontalName: "Gospodarka",
         verticalName: "Światopogląd",
         position: POSITION,
-        otherPosition: null,
         quadrants,
         centreName: "Centrum",
         ...input,
@@ -75,7 +84,7 @@ describe("useMapDescription()", () => {
   describe("given the other side", () => {
     it("adds their quadrant name", () => {
       expect(
-        describeMap({ otherName: " Rafał ", otherPosition: OTHER_EXTREME }),
+        describeMap({ others: [createOther(" Rafał ", OTHER_EXTREME)] }),
       ).toBe(
         "Umiarkowana zielona. Gospodarka: -0.54, Światopogląd: -0.34. Rafał: Skrajna czerwona",
       );
@@ -83,30 +92,44 @@ describe("useMapDescription()", () => {
 
     it("names them by the centre name at the centre or in an unnamed quadrant", () => {
       expect(
-        describeMap({ otherName: "Rafał", otherPosition: OTHER_CENTRE }),
+        describeMap({ others: [createOther("Rafał", OTHER_CENTRE)] }),
       ).toContain("Rafał: Centrum");
       expect(
         describeMap({
-          otherName: "Rafał",
-          otherPosition: OTHER_EXTREME,
+          others: [createOther("Rafał", OTHER_EXTREME)],
           quadrants: {},
         }),
       ).toContain("Rafał: Centrum");
     });
 
-    it("leaves them out without a position, a name or a quadrant name", () => {
+    it("leaves them out without a name or a quadrant name", () => {
       const plain =
         "Umiarkowana zielona. Gospodarka: -0.54, Światopogląd: -0.34";
 
-      expect(describeMap({ otherName: "Rafał" })).toBe(plain);
-      expect(describeMap({ otherPosition: OTHER_EXTREME })).toBe(plain);
+      expect(
+        describeMap({ others: [createOther(undefined, OTHER_EXTREME)] }),
+      ).toBe(plain);
       expect(
         describeMap({
-          otherName: "Rafał",
-          otherPosition: OTHER_CENTRE,
+          others: [createOther("Rafał", OTHER_CENTRE)],
           centreName: undefined,
         }),
       ).toBe(plain);
+    });
+  });
+
+  describe("given a group", () => {
+    it("adds the quadrant name of each of them, in order", () => {
+      expect(
+        describeMap({
+          others: [
+            createOther("Rafał", OTHER_EXTREME),
+            createOther("Ola", OTHER_CENTRE),
+          ],
+        }),
+      ).toBe(
+        "Umiarkowana zielona. Gospodarka: -0.54, Światopogląd: -0.34. Rafał: Skrajna czerwona. Ola: Centrum",
+      );
     });
   });
 });

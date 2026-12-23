@@ -57,6 +57,19 @@ describe("<HomeHeroSampleExample />", () => {
     });
   });
 
+  describe("given an identity with a drawn avatar", () => {
+    it("draws it in place of the image", () => {
+      renderExample({
+        orientation: {
+          ...ORIENTATION,
+          avatar: { kind: "emoji", emoji: "🗽" },
+        },
+      });
+
+      expect(screen.getByTestId("avatar-renderer")).toHaveTextContent("🗽");
+    });
+  });
+
   describe("given a confidence outside 0-100", () => {
     it("keeps the bar within its track", () => {
       renderExample({ confidence: 120.4 });

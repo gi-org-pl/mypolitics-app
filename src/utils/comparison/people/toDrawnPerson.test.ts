@@ -10,11 +10,12 @@ const FRIEND_ID = "5218cde2-beac-4234-a0a7-c72f46e979a8";
 const liberal = createOrientation("liberal", "Liberał", {
   color: "#e2b93b",
   imageUrl: "https://example.org/liberal.svg",
+  avatar: { kind: "emoji", emoji: "🗽" },
 });
 
 describe("toDrawnPerson()", () => {
   describe("given a friend", () => {
-    it("draws them by the word they go by and their tint, without an image", () => {
+    it("draws them by the word they go by and their tint, without an image or an avatar", () => {
       expect(
         toDrawnPerson({
           mode: ComparisonMode.Friend,
@@ -22,6 +23,7 @@ describe("toDrawnPerson()", () => {
             type: "person",
             color: "#00d492",
             imageUrl: "https://example.org/person.svg",
+            avatar: { kind: "emoji", emoji: "🙂" },
           }),
           result: createSurveyResult(),
         }),
@@ -35,7 +37,7 @@ describe("toDrawnPerson()", () => {
   });
 
   describe("given an orientation", () => {
-    it("draws it by its name, colour and image", () => {
+    it("draws it by its name, colour, image and avatar", () => {
       expect(
         toDrawnPerson({
           mode: ComparisonMode.Orientation,
@@ -47,6 +49,7 @@ describe("toDrawnPerson()", () => {
         name: "Liberał",
         color: "#e2b93b",
         imageUrl: "https://example.org/liberal.svg",
+        avatar: { kind: "emoji", emoji: "🗽" },
       });
     });
 

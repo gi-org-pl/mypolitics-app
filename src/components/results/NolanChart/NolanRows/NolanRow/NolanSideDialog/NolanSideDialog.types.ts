@@ -1,5 +1,4 @@
-import type { NolanAxisDirection } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
-import type { NolanPoleSide } from "@/types/results";
+import type { NolanAxisDirection, NolanPoleSide } from "@/types/results";
 import type { NolanPole } from "../../../NolanChart.types";
 
 export interface NolanSideDialogProps {

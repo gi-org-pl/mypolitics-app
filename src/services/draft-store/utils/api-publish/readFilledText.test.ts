@@ -49,4 +49,29 @@ describe("readFilledText()", () => {
       ).toBe("");
     });
   });
+
+  describe("given a text of spaces only in the language asked for", () => {
+    const blank: Copy = { key: "name", lang: "uk", value: "  " };
+
+    it("gives the default language's text", () => {
+      expect(readFilledText([...copies, blank], "name", "uk", "pl")).toBe(
+        "Nazwa",
+      );
+    });
+
+    it("gives another language's when the default one has only spaces too", () => {
+      expect(
+        readFilledText(
+          [
+            { key: "name", lang: "pl", value: " " },
+            blank,
+            { key: "name", lang: "en", value: "Name" },
+          ],
+          "name",
+          "uk",
+          "pl",
+        ),
+      ).toBe("Name");
+    });
+  });
 });

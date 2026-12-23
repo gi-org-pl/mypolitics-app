@@ -18,6 +18,7 @@ import { SurveyQuestionnaireSession } from "./SurveyQuestionnaireSession/SurveyQ
 export const SurveyQuestionnaire = ({
   load,
   onRetry,
+  onFinish,
   onResultOpen,
 }: SurveyQuestionnaireProps) => (
   <div className="@container w-full">
@@ -32,6 +33,7 @@ export const SurveyQuestionnaire = ({
         <SurveyQuestionnaireSession
           key={load.survey.id}
           survey={load.survey}
+          onFinish={onFinish}
           onResultOpen={onResultOpen}
         />
       )}

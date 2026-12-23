@@ -33,6 +33,7 @@ export const HomeHeroSampleExample = ({
     >
       <OrientationAvatar
         imageUrl={orientation.imageUrl}
+        avatar={orientation.avatar}
         color={orientation.color}
         size="sample"
       />

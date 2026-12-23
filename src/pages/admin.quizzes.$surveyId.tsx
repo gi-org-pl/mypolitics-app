@@ -43,6 +43,13 @@ export const meta = ({ matches, params }: MetaArgs) =>
 // the panel.
 export default function AdminQuizRoute() {
   const { surveyId = "" } = useParams();
+
+  return <QuizReviewPage key={surveyId} surveyId={surveyId} />;
+}
+
+// Mounted per quiz: a notice, an open dialog, a save that waits or an answer
+// that comes late stays with the quiz it belongs to.
+function QuizReviewPage({ surveyId }: { surveyId: string }) {
   const { i18n } = useLingui();
   const canAssignOwner = canManageAccounts(
     useOutletContext<AdminOutletContext | undefined>()?.account,

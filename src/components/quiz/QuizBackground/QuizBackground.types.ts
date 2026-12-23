@@ -11,6 +11,7 @@ export interface QuizBackgroundProps {
   mode: QuizBackgroundMode; // dark under white text, light under dark text
   textRef?: RefObject<HTMLElement | null>; // the text of the band: the picture stays calm around it
   intensity?: number; // 0 to 1, 1 by default (the landing page): how strongly the shapes stand out from the base
+  frame?: QuizBackgroundFrame; // the size the picture is drawn for, where it is known; absent = the place is measured. Keep the object stable between renders
 }
 
 // The size of the band and the zone of its text, as measured.

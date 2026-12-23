@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { ComparisonMode } from "@/types/comparison";
+import { ComparisonMode, DifferenceFilter } from "@/types/comparison";
 import { type ResultLoadResult, ResultLoadStatus } from "@/types/survey";
 
 import {
@@ -17,6 +17,7 @@ import {
   ComparisonView,
   FriendRefusal,
 } from "../../ResultsComparison.types";
+import { openPair } from "../pair/openPair";
 import { receiveAnotherFriend } from "./receiveAnotherFriend";
 
 const READY: ResultLoadResult = {
@@ -43,6 +44,45 @@ describe("receiveAnotherFriend()", () => {
         ...groupComparison,
         view: ComparisonView.Questions,
       });
+    });
+  });
+
+  describe("given a filter chosen for the questions", () => {
+    it("keeps it", () => {
+      expect(
+        receive(READY, {
+          ...waiting,
+          questionFilter: DifferenceFilter.Difference,
+        }),
+      ).toMatchObject({ questionFilter: DifferenceFilter.Difference });
+    });
+  });
+
+  describe("given a pair opened while the result was read", () => {
+    it("adds the friend to the group under it, and keeps the pair shown", () => {
+      const thirdId = "7c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f";
+      const paired = openPair(
+        {
+          ...groupComparison,
+          entry: { friendId: thirdId, requestedId: thirdId },
+        },
+        1,
+        2,
+        moduleTaker,
+      ) as ComparingState;
+      const state = receive(
+        {
+          status: ResultLoadStatus.Ready,
+          result: { ...moduleSecondFriendResult, id: thirdId },
+        },
+        paired,
+        thirdId,
+      ) as ComparingState;
+
+      expect(paired.pair).toBeDefined();
+      expect(state.pair).toBe(paired.pair);
+      expect(state.friends).toHaveLength(3);
+      expect(state.entry).toBeUndefined();
     });
   });
 

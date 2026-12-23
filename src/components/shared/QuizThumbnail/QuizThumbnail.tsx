@@ -51,6 +51,7 @@ export const QuizThumbnail = ({
             >
               <OrientationAvatar
                 imageUrl={item.imageUrl}
+                avatar={item.avatar}
                 color={item.color}
                 size={AVATAR_SIZES[size]}
                 isLazy

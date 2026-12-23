@@ -2,14 +2,15 @@ import type { TextStorage } from "@/types/storage";
 import { getProjectId } from "@/utils/survey/getProjectId";
 
 import { getSessionStorageKey } from "./getSessionStorageKey";
+import { isSessionFinished } from "./isSessionFinished";
 import { parseStoredRecord } from "./parseStoredRecord";
 
 // Whether the taker has begun the quiz of this slug and not left it for its
 // result: the storage holds a record under the key of the quiz's project
 // (`getSurveyRecordKey`) that can be read, was changed within the last 30
 // days, and has an answer, a skipped question or the confirmed categories in
-// it. The record is removed when the taker is sent to the result, so a
-// finished quiz is not started.
+// it. A finished quiz is not started: its record is removed when the taker is
+// sent to the result, and one left at the short results does not count.
 //
 // Nothing here has the quiz at hand, so neither its survey nor its version is
 // compared: a record for an older survey of the project still counts until
@@ -32,7 +33,7 @@ export const hasStartedSurvey = (
     { now },
   )?.state;
 
-  if (!state) return false;
+  if (!state || isSessionFinished(state)) return false;
 
   return (
     state.areCategoriesConfirmed ||

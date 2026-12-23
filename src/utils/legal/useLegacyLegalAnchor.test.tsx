@@ -16,6 +16,13 @@ describe("toLegalAnchor()", () => {
     expect(toLegalAnchor("#%E0%A4%A")).toBeUndefined();
     expect(toLegalAnchor("")).toBeUndefined();
   });
+
+  it.each(["#constructor", "#toString", "#__proto__"])(
+    "names nothing for %s, which every object inherits",
+    (hash) => {
+      expect(toLegalAnchor(hash)).toBeUndefined();
+    },
+  );
 });
 
 describe("useLegacyLegalAnchor()", () => {

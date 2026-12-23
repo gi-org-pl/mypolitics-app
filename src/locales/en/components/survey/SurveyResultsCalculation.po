@@ -16,8 +16,8 @@ msgstr "We could not send the link to your e-mail. Your results are ready. Save 
 msgid "Zobacz wyniki"
 msgstr "See results"
 
-msgid "Pełne wyniki"
-msgstr "Full results"
+#~ msgid "Pełne wyniki"
+#~ msgstr "Full results"
 
 msgid "Liczenie wyników trwa dłużej niż zwykle. Twoje odpowiedzi są zapisane. Spróbuj ponownie za chwilę."
 msgstr "Calculating your results is taking longer than usual. Your answers are saved. Try again in a moment."
@@ -25,8 +25,8 @@ msgstr "Calculating your results is taking longer than usual. Your answers are s
 msgid "Nie udało się zapisać Twoich odpowiedzi. Sprawdź połączenie i spróbuj ponownie."
 msgstr "Your answers could not be saved. Check your connection and try again."
 
-msgid "Pobierz"
-msgstr "Download"
+#~ msgid "Pobierz"
+#~ msgstr "Download"
 
 msgid "Liczymy Twoje wyniki"
 msgstr "We are calculating your results"

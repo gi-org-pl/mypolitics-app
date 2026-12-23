@@ -2,6 +2,7 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
+import { openFullResult } from "../survey/openFullResult";
 import {
   expectWaitingForReview,
   isPhone,
@@ -165,6 +166,7 @@ for (const viewport of PATH_VIEWPORTS) {
         }
         // The identity card at the end is optional.
         await page.getByRole("button", { name: "Pomiń" }).click();
+        await openFullResult(page);
       });
 
       await test.step("Then the ranking puts the orientation those answers support first", async () => {

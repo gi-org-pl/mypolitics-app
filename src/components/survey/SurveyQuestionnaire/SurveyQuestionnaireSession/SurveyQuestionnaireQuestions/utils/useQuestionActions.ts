@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { use, useEffect, useMemo, useRef } from "react";
 
 import { SURVEY_SESSION_CONFIG } from "@/constants/survey";
 import type { CheckpointShownCard } from "@/types/checkpoint";
@@ -8,6 +8,7 @@ import { getSessionCheckpoint } from "@/utils/checkpoint/engine/getSessionCheckp
 import { getCurrentQuestion } from "@/utils/survey/questions/getCurrentQuestion";
 import { fitSession } from "@/utils/survey/session/fitSession";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
+import { LocalSessionContext } from "@/utils/survey/session/localSessionContext";
 
 import { CHECKPOINT_CARDS } from "../../../SurveyQuestionnaire.constants";
 import type { QuestionActions } from "../SurveyQuestionnaireQuestions.types";
@@ -37,6 +38,7 @@ export const useQuestionActions = (
   survey: Survey,
   { session, answer, skip, showCheckpoint }: SurveySessionApi,
 ): QuestionActions => {
+  const store = use(LocalSessionContext) ?? getSurveySessionStore(survey);
   const isOnScreen = useRef(false);
   const getSeconds = useQuestionTimer(
     survey,
@@ -54,7 +56,6 @@ export const useQuestionActions = (
   }, []);
 
   return useMemo(() => {
-    const store = getSurveySessionStore(survey);
     const finishQuestion = (record: () => void) => {
       const sessionBefore = store.getState();
 
@@ -84,5 +85,5 @@ export const useQuestionActions = (
       },
       skip: () => finishQuestion(() => skip(getSeconds())),
     };
-  }, [survey, answer, skip, showCheckpoint, getSeconds, getAggregates]);
+  }, [store, survey, answer, skip, showCheckpoint, getSeconds, getAggregates]);
 };

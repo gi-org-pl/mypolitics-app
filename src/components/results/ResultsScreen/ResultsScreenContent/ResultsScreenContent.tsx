@@ -1,11 +1,8 @@
-import { useState } from "react";
-
 import { RESULTS_SHEET_CLASS_NAME } from "@/constants/results";
 import { OrientationComparisonContext } from "@/utils/comparison/useOrientationComparison";
 
 import { ResultsColumns } from "../../ResultsColumns/ResultsColumns";
 import { ResultsHeader } from "../../ResultsHeader/ResultsHeader";
-import type { ResultsTab } from "../../ResultsHeader/ResultsHeader.types";
 import { ResultsComparison } from "./ResultsComparison/ResultsComparison";
 import { ResultsPanel } from "./ResultsPanel/ResultsPanel";
 import { ResultsQuizName } from "./ResultsQuizName/ResultsQuizName";
@@ -15,8 +12,6 @@ import { useOrientationComparisonRequest } from "./utils/useOrientationCompariso
 // A result as it is read: one sheet with the header and its two tabs on top,
 // the content of the active tab under them, and the name of the quiz at the
 // bottom. A quiz with no header record has no tabs, and shows its modules.
-//
-// A result opened with a comparison link opens on the comparison tab.
 //
 // The modules stay in the page while the other tab is shown, so a list that
 // was unfolded is still unfolded when the taker comes back to it. The same
@@ -35,16 +30,14 @@ export const ResultsScreenContent = ({
   resolved,
   linkPeople,
   onLinkUsed,
+  activeTab,
+  onTabChange,
 }: ResultsScreenContentProps) => {
   const hasTabs = resolved.header !== undefined;
-  const [activeTab, setActiveTab] = useState<ResultsTab>(
-    hasTabs && linkPeople ? "comparison" : "results",
-  );
-
   const { comparison, request } = useOrientationComparisonRequest(
     survey,
     hasTabs,
-    setActiveTab,
+    onTabChange,
   );
 
   return (
@@ -54,7 +47,7 @@ export const ResultsScreenContent = ({
           <ResultsHeader
             {...resolved.header}
             activeTab={activeTab}
-            onTabChange={setActiveTab}
+            onTabChange={onTabChange}
           />
         )}
         <ResultsPanel

@@ -20,6 +20,7 @@ export const SwitchChip = ({
   >
     <OrientationAvatar
       imageUrl={orientation.imageUrl}
+      avatar={orientation.avatar}
       color={orientation.color}
     />
     <span className="min-w-0 truncate">{toSingleLine(orientation.name)}</span>

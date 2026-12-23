@@ -6,8 +6,8 @@ import {
 } from "@/types/comparison";
 
 // The other side of a comparison as the summary draws it: a friend by the
-// word they go by and their tint, an orientation by its name, colour and
-// image.
+// word they go by and their tint, an orientation by its name, colour, image
+// and avatar.
 export const toDrawnPerson = ({ mode, orientation }: OtherSide): DrawnPerson =>
   mode === ComparisonMode.Friend
     ? {
@@ -22,4 +22,5 @@ export const toDrawnPerson = ({ mode, orientation }: OtherSide): DrawnPerson =>
         name: orientation.name ?? "",
         color: orientation.color,
         imageUrl: orientation.imageUrl,
+        avatar: orientation.avatar,
       };

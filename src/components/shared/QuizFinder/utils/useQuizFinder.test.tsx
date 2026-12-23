@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { renderToString } from "react-dom/server";
-import { MemoryRouter, useLocation } from "react-router";
+import { MemoryRouter, useLocation, useNavigate } from "react-router";
 import { describe, expect, it } from "vitest";
 
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
@@ -20,6 +20,7 @@ const render = (address = "/") =>
     () => ({
       ...useQuizFinder(QUIZ_CATALOGUE, QUIZ_FINDER_QUESTIONS),
       location: useLocation(),
+      navigate: useNavigate(),
     }),
     { wrapper: wrapper(address) },
   );
@@ -120,6 +121,78 @@ describe("useQuizFinder()", () => {
       expect(result.current.location.search).toBe(
         "?finder=entertainment.party.short",
       );
+    });
+  });
+
+  describe("when the person follows a link to the page without answers", () => {
+    it("forgets the answers and asks the first question, as a page just opened", () => {
+      const { result } = render("/");
+
+      act(() => result.current.answer("history"));
+      act(() => result.current.answer("party"));
+      act(() => result.current.answer("short"));
+      act(() => void result.current.navigate("/"));
+
+      expect(result.current.answers).toEqual([]);
+      expect(result.current.question?.id).toBe("topic");
+      expect(result.current.found).toBeUndefined();
+      expect(result.current.hasActed).toBe(false);
+    });
+
+    it("closes a question opened again", () => {
+      const { result } = render("/?finder=history.party.short");
+
+      act(() => result.current.edit(2));
+      act(() => void result.current.navigate("/"));
+
+      expect(result.current.index).toBe(0);
+      expect(result.current.question?.id).toBe("topic");
+    });
+
+    it("shows the answers again after back, and none after forward", () => {
+      const { result } = render("/");
+
+      act(() => result.current.answer("history"));
+      act(() => result.current.answer("party"));
+      act(() => result.current.answer("short"));
+      act(() => void result.current.navigate("/"));
+      act(() => void result.current.navigate(-1));
+
+      expect(result.current.answers).toEqual(["history", "party", "short"]);
+      expect(result.current.found?.[0]?.slug).toBe("polskie-lata-90");
+
+      act(() => void result.current.navigate(1));
+
+      expect(result.current.answers).toEqual([]);
+      expect(result.current.index).toBe(0);
+    });
+  });
+
+  describe("when the person follows a link with other answers", () => {
+    it("shows the answers of the link", () => {
+      const { result } = render("/");
+
+      act(() => result.current.answer("history"));
+      act(() => void result.current.navigate("/?finder=world.any.any"));
+
+      expect(result.current.answers).toEqual(["world", "any", "any"]);
+      expect(result.current.found).toBeDefined();
+    });
+  });
+
+  describe("when another parameter of the address changes", () => {
+    it("keeps the answers and the question opened again", () => {
+      const { result } = render("/?finder=history.party.short");
+
+      act(() => result.current.edit(1));
+      act(
+        () =>
+          void result.current.navigate("/?finder=history.party.short&q=quiz"),
+      );
+
+      expect(result.current.answers).toEqual(["history", "party", "short"]);
+      expect(result.current.index).toBe(1);
+      expect(result.current.hasActed).toBe(true);
     });
   });
 

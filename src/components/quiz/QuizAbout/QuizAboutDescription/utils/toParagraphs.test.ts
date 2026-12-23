@@ -18,4 +18,14 @@ describe("toParagraphs()", () => {
       ]);
     });
   });
+
+  describe("given Markdown written in the editor", () => {
+    it("keeps only its text", () => {
+      expect(
+        toParagraphs(
+          "Q&amp;A o *transporcie*:\n\n- 2 \\* 3 pytania\n- [opis](https://x.pl)\n\n&nbsp;\n\nPowodzenia",
+        ),
+      ).toEqual(["Q&A o transporcie:", "2 * 3 pytania", "opis", "Powodzenia"]);
+    });
+  });
 });

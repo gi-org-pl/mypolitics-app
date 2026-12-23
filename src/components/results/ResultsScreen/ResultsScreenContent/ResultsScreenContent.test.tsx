@@ -1,11 +1,10 @@
 import { fireEvent, screen, within } from "@testing-library/react";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 
-import { getResult } from "@/services/api/client/getResult";
-import { ResultLoadStatus } from "@/types/survey";
-
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-
+import type { ResultsTab } from "../../ResultsHeader/ResultsHeader.types";
+import type { ResultsScreenReadyProps } from "../ResultsScreenReady/ResultsScreenReady.types";
 import { ResultsScreenContent } from "./ResultsScreenContent";
 import {
   candidateResults,
@@ -16,14 +15,29 @@ import {
   noMatchResults,
   RESULT_ID,
 } from "./ResultsScreenContent.fixtures";
-import type { ResultsScreenContentProps } from "./ResultsScreenContent.types";
 
-const renderContent = (props: ResultsScreenContentProps = identityResults) =>
-  renderWithI18n(<ResultsScreenContent {...props} />);
+// The tab is kept by the page around the result.
+const TabbedContent = ({
+  initialTab,
+  ...props
+}: ResultsScreenReadyProps & { initialTab: ResultsTab }) => {
+  const [activeTab, setActiveTab] = useState(initialTab);
+
+  return (
+    <ResultsScreenContent
+      {...props}
+      activeTab={activeTab}
+      onTabChange={setActiveTab}
+    />
+  );
+};
+
+const renderContent = (
+  props: ResultsScreenReadyProps = identityResults,
+  initialTab: ResultsTab = "results",
+) => renderWithI18n(<TabbedContent {...props} initialTab={initialTab} />);
 
 vi.mock("@/services/api/client/getResult");
-
-const FRIEND_LINK_ID = "0b9f3c1e-5a7d-4e2b-9c41-7f6a2d8e1b35";
 
 const getTab = (name: string) => screen.getByRole("tab", { name });
 
@@ -115,18 +129,9 @@ describe("<ResultsScreenContent />", () => {
     });
   });
 
-  describe("given a comparison link", () => {
-    it("opens on the comparison tab", () => {
-      vi.mocked(getResult).mockResolvedValue({
-        status: ResultLoadStatus.NotFound,
-      });
-      renderContent({
-        ...identityResults,
-        linkPeople: [
-          { resultId: identityResults.result.id },
-          { resultId: FRIEND_LINK_ID },
-        ],
-      });
+  describe("given the comparison tab", () => {
+    it("shows the comparison in place of the results", () => {
+      renderContent(identityResults, "comparison");
 
       expect(getTab("Tryb porównania")).toHaveAttribute(
         "aria-selected",
@@ -299,7 +304,7 @@ describe("<ResultsScreenContent />", () => {
   });
 
   describe("given a quiz with no header record", () => {
-    const props: ResultsScreenContentProps = {
+    const props: ResultsScreenReadyProps = {
       ...identityResults,
       resolved: { ...identityResults.resolved, header: undefined },
     };

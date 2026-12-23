@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import type { SurveySession } from "@/types/survey";
 import { createSession } from "@/utils/survey/session/createSession";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
@@ -57,6 +58,22 @@ describe("applyHandedOverAnswer()", () => {
       const session = createStartedSession(survey, 2);
 
       expect(applyHandedOverAnswer(survey, session, "q1-agree")).toBe(session);
+    });
+  });
+
+  describe("given a finished session", () => {
+    it("starts a new one with the answer as its first entry", () => {
+      const finished: SurveySession = {
+        ...createStartedSession(survey, 3),
+        phase: "short-results",
+      };
+      const session = applyHandedOverAnswer(survey, finished, "q1-agree");
+
+      expect(session.id).not.toBe(finished.id);
+      expect(session.phase).toBe("questions");
+      expect(session.entries).toEqual([
+        { questionId: "q1", answerId: "q1-agree" },
+      ]);
     });
   });
 });

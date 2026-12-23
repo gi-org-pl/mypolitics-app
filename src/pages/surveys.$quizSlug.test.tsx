@@ -1,4 +1,4 @@
-import { act, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -15,6 +15,7 @@ import {
   SurveyLoadStatus,
 } from "@/types/survey";
 import { FRIEND_IDS } from "@/utils/comparison/people/people.fixtures";
+import { getSurveyRecordKey } from "@/utils/survey/session/getSurveyRecordKey";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createResultModule } from "@/utils/vitest/results/createResultModule";
@@ -69,6 +70,13 @@ const holdReading = () => {
   return (result: SurveyLoadResult) => act(async () => finish(result));
 };
 
+// The step from the short card of the result to the full result.
+const openFullResult = () => {
+  // The card slides in; it takes no press until it stands.
+  act(() => vi.advanceTimersByTime(1200));
+  fireEvent.click(screen.getByRole("button", { name: "Zobacz pełne wyniki" }));
+};
+
 const renderPage = (address: string) => {
   const router = createMemoryRouter(
     [
@@ -86,9 +94,11 @@ const renderPage = (address: string) => {
 describe("<SurveyPage />", () => {
   beforeEach(() => {
     getLatestSurveyMock.mockResolvedValue({ status: SurveyLoadStatus.Failed });
+    Element.prototype.scrollIntoView = vi.fn();
   });
 
   afterEach(() => {
+    delete (Element.prototype as Partial<Element>).scrollIntoView;
     vi.useRealTimers();
     vi.resetAllMocks();
     sessionStorage.clear();
@@ -312,13 +322,19 @@ describe("<SurveyPage />", () => {
     it("opens the address of that result inside the app, as an ordinary step of the history", async () => {
       const { router, id } = await finishLoader();
 
+      // The quiz is finished before the full result is asked for.
+      expect(router.state.location.pathname).toBe("/surveys/mypolitics");
+      expect(track).toHaveBeenCalledWith("survey_finish", {
+        quiz: "mypolitics",
+      });
+
+      openFullResult();
+
       expect(router.state.location.pathname).toBe(PATHS.result(id));
       expect(router.state.location.pathname).toBe(`/results/${id}`);
       expect(router.state.historyAction).toBe("PUSH");
       expect(screen.getByText(RESULT_PAGE)).toBeInTheDocument();
-      expect(track).toHaveBeenCalledWith("survey_finish", {
-        quiz: "mypolitics",
-      });
+      expect(track).toHaveBeenCalledTimes(1);
     });
 
     it.each([
@@ -332,6 +348,7 @@ describe("<SurveyPage />", () => {
 
         try {
           await finishLoader();
+          openFullResult();
 
           expect(screen.getByText(RESULT_PAGE)).toBeInTheDocument();
           expect(transitions.start).toHaveBeenCalledTimes(count);
@@ -341,6 +358,81 @@ describe("<SurveyPage />", () => {
         }
       },
     );
+  });
+
+  describe("given a taker who left the short results without opening the full result", () => {
+    const leaveShortResults = () => {
+      vi.mocked(getResult).mockResolvedValue(
+        createResultLoad({ isCalculated: true }),
+      );
+
+      const survey = createMigratedSurvey();
+      const store = getSurveySessionStore(survey);
+
+      store.setState(
+        {
+          ...createStartedSession(survey, survey.questions.length),
+          phase: "short-results",
+        },
+        true,
+      );
+      getLatestSurveyMock.mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey,
+      });
+
+      return { store, recordKey: getSurveyRecordKey(survey) };
+    };
+
+    it("starts a new attempt when they open the quiz from a link", async () => {
+      const { store, recordKey } = leaveShortResults();
+      const { id } = store.getState();
+      const router = renderPage("/results/1");
+
+      await act(() => router.navigate("/surveys/mypolitics"));
+
+      expect(
+        await screen.findByRole("group", { name: PROMPT }),
+      ).toBeInTheDocument();
+      expect(store.getState().id).not.toBe(id);
+      expect(store.getState().entries).toEqual([]);
+      expect(localStorage.getItem(recordKey)).toBeNull();
+    });
+
+    it("shows the short results again when they reload the page or go back to it", async () => {
+      const { store } = leaveShortResults();
+      const { id } = store.getState();
+
+      renderPage("/surveys/mypolitics");
+
+      expect(
+        await screen.findByRole("button", { name: "Zobacz pełne wyniki" }),
+      ).toBeInTheDocument();
+      expect(store.getState().id).toBe(id);
+    });
+  });
+
+  describe("given a taker partway through the quiz who opens it from a link", () => {
+    it("continues where they were", async () => {
+      const survey = createMigratedSurvey();
+      const store = getSurveySessionStore(survey);
+      const session = createStartedSession(survey, 1);
+
+      store.setState(session, true);
+      getLatestSurveyMock.mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey,
+      });
+
+      const router = renderPage("/results/1");
+
+      await act(() => router.navigate("/surveys/mypolitics"));
+
+      expect(
+        await screen.findByRole("group", { name: survey.questions[1].text }),
+      ).toBeInTheDocument();
+      expect(store.getState().id).toBe(session.id);
+    });
   });
 
   describe("when the result of a taker who joins a comparison is calculated", () => {
@@ -378,6 +470,8 @@ describe("<SurveyPage />", () => {
       for (let elapsed = 0; elapsed < LOADER_STAY_MS; elapsed += 1200) {
         await act(() => vi.advanceTimersByTimeAsync(1200));
       }
+
+      openFullResult();
 
       expect(router.state.location.pathname).toBe(PATHS.result(id));
       expect(router.state.location.search).toBe(
@@ -419,6 +513,8 @@ describe("<SurveyPage />", () => {
       for (let elapsed = 0; elapsed < LOADER_STAY_MS; elapsed += 1200) {
         await act(() => vi.advanceTimersByTimeAsync(1200));
       }
+
+      openFullResult();
 
       expect(router.state.location.pathname).toBe(PATHS.result(id));
       expect(router.state.location.search).toBe("");

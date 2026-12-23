@@ -115,12 +115,24 @@ describe("<HeaderNav />", () => {
   });
 
   describe("given the page one of the links leads to", () => {
-    it("marks only that link as the current page", () => {
-      renderNav({}, PATHS.quizzes);
+    // A folder of the host answers with a trailing slash.
+    it.each([PATHS.quizzes, `${PATHS.quizzes}/`])(
+      "marks only that link as the current page on %s",
+      (path) => {
+        renderNav({}, path);
 
-      expect(screen.getAllByRole("link", { current: "page" })).toEqual([
-        screen.getByRole("link", { name: "Quizy" }),
-      ]);
+        expect(screen.getAllByRole("link", { current: "page" })).toEqual([
+          screen.getByRole("link", { name: "Quizy" }),
+        ]);
+      },
+    );
+
+    it("marks no link on a page under it", () => {
+      renderNav({}, `${PATHS.quizzes}/mypolitics`);
+
+      expect(
+        screen.queryByRole("link", { current: "page" }),
+      ).not.toBeInTheDocument();
     });
   });
 

@@ -186,6 +186,7 @@ describe("createPublishingDraftStore()", () => {
       ["language", "unsupported-language"],
       ["signed-out", "signed-out"],
       ["in-use", "in-use"],
+      ["moved-on", "account-conflict"],
     ] as const)(
       "answers %s as %s and leaves the draft a draft",
       async (error, expected) => {
@@ -1186,6 +1187,7 @@ describe("createPublishingDraftStore()", () => {
       ["unreachable", "offline"],
       ["refused", "failed"],
       ["in-use", "failed"],
+      ["moved-on", "conflict"],
     ] as const)("names a write refused as %s %s", async (error, state) => {
       const { store, remote } = await setup();
       remote.save.mockResolvedValue(failure(error));
@@ -1205,13 +1207,10 @@ describe("createPublishingDraftStore()", () => {
 
     it("deletes the draft copy a new survey replaced", async () => {
       const { store, local, remote, map } = await setup();
-      const broken = link({
-        status: "draft",
-        sent: null,
-        surveyId: "s-old",
-      });
-      map.set(DRAFT_ID, broken);
+      const replaced = saved({ surveyId: "s-old" });
+      map.set(DRAFT_ID, replaced);
       await local.save(createTestDraft(), 0);
+      remote.inspect.mockResolvedValue({ status: "draft", fingerprint: "f1" });
       remote.save.mockResolvedValue({
         ok: true,
         value: saved({ surveyId: "s-new", orphanedSurveyIds: ["s-old"] }),
@@ -1219,11 +1218,55 @@ describe("createPublishingDraftStore()", () => {
 
       await store.syncToAccount?.(DRAFT_ID);
 
-      expect(remote.remove).toHaveBeenCalledWith(broken);
+      expect(remote.remove).toHaveBeenCalledWith(replaced);
       expect(map.get(DRAFT_ID)).toMatchObject({
         surveyId: "s-new",
         orphanedSurveyIds: [],
       });
+    });
+
+    it.each([
+      ["deletes", "is as this browser left it", "f1", "f1", 1, []],
+      ["keeps", "another device changed", "f1", "f9", 0, ["s-old"]],
+      ["keeps", "nothing is known of", undefined, "f1", 0, ["s-old"]],
+    ])(
+      "%s a replaced copy that was never whole and %s",
+      async (_, __, fingerprint, held, removals, orphanedSurveyIds) => {
+        const { store, remote, map } = await setup();
+        map.set(
+          DRAFT_ID,
+          saved({ surveyId: "s-old", sent: null, fingerprint }),
+        );
+        remote.inspect.mockResolvedValue({
+          status: "draft",
+          fingerprint: held,
+        });
+        remote.save.mockResolvedValue({
+          ok: true,
+          value: saved({ surveyId: "s-new", orphanedSurveyIds: ["s-old"] }),
+        });
+
+        await store.syncToAccount?.(DRAFT_ID);
+
+        expect(remote.remove).toHaveBeenCalledTimes(removals);
+        expect(map.get(DRAFT_ID)).toMatchObject({
+          surveyId: "s-new",
+          orphanedSurveyIds,
+        });
+      },
+    );
+
+    it("writes again after a write that broke off, though the draft has not changed", async () => {
+      const { store, remote, map } = await setup();
+      const broken = saved({ attempt: SENT, syncedRevision: 0 });
+      map.set(DRAFT_ID, broken);
+      remote.save.mockResolvedValue({ ok: true, value: saved() });
+
+      await expect(store.readAccountSync?.(DRAFT_ID)).resolves.toBe("pending");
+      await expect(store.syncToAccount?.(DRAFT_ID)).resolves.toBe("saved");
+      expect(remote.inspect).not.toHaveBeenCalled();
+      expect(remote.save).toHaveBeenCalledWith(expect.anything(), broken);
+      await expect(store.readAccountSync?.(DRAFT_ID)).resolves.toBe("saved");
     });
 
     it("keeps a copy the review closed", async () => {

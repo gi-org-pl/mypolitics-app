@@ -149,6 +149,7 @@ export type PasswordSignInOutcome =
   | { kind: "signed-in"; account: Account }
   | { kind: "mfa-required"; challenge: string }
   | { kind: "invalid-credentials" }
+  | { kind: "invalid-email" } // the API does not take it for an address
   | { kind: "email-not-verified" }
   | { kind: "suspended" }
   | AccountRequestFailure;
@@ -169,7 +170,10 @@ export type RegisterOutcome =
 
 // A request that sends an e-mail: the API accepts it whether or not an
 // account has the address.
-export type EmailRequestOutcome = { kind: "accepted" } | AccountRequestFailure;
+export type EmailRequestOutcome =
+  | { kind: "accepted" }
+  | { kind: "invalid-email" } // the API does not take it for an address
+  | AccountRequestFailure;
 
 export type EmailLinkOutcome =
   | { kind: "done" }
@@ -179,6 +183,7 @@ export type EmailLinkOutcome =
 export type AcceptTermsOutcome =
   | { kind: "done" }
   | { kind: "terms-outdated"; currentTermsVersion?: string }
+  | { kind: "signed-out" } // the session has ended
   | { kind: "failed" };
 
 // What the account page changes: the name, the language of the e-mails, or

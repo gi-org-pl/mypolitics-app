@@ -7,7 +7,7 @@ import { SingleAxisChart } from "@/components/results/SingleAxisChart/SingleAxis
 import { Traits } from "@/components/results/Traits/Traits";
 
 import type { DrawnModuleType } from "@/types/results";
-
+import { toNolanChartProps } from "@/utils/results/compass/toNolanChartProps";
 import type { ModuleDrawers } from "./ModuleDrawing.types";
 import { toArchetypeComparison } from "./utils/comparison/toArchetypeComparison";
 import { toDoubleAxisComparison } from "./utils/comparison/toDoubleAxisComparison";
@@ -20,7 +20,6 @@ import { toArchetypeProps } from "./utils/props/toArchetypeProps";
 import { toDoubleAxisProps } from "./utils/props/toDoubleAxisProps";
 import { toHorizontalBarProps } from "./utils/props/toHorizontalBarProps";
 import { toMultiAxisProps } from "./utils/props/toMultiAxisProps";
-import { toNolanChartProps } from "./utils/props/toNolanChartProps";
 import { toSingleAxisProps } from "./utils/props/toSingleAxisProps";
 import { toTraitsProps } from "./utils/props/toTraitsProps";
 

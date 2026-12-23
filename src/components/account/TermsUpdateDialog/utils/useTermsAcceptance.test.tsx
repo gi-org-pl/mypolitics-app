@@ -56,6 +56,22 @@ describe("useTermsAcceptance", () => {
     });
   });
 
+  describe("given a session that has ended", () => {
+    it("reads the session again, without an error", async () => {
+      const { result, value } = renderAcceptance({
+        client: createFakeAuthClient({
+          acceptTerms: vi.fn().mockResolvedValue({ kind: "signed-out" }),
+        }),
+      });
+
+      await act(() => result.current.accept());
+
+      expect(value.refresh).toHaveBeenCalledOnce();
+      expect(result.current.error).toBeUndefined();
+      expect(result.current.isBusy).toBe(false);
+    });
+  });
+
   describe("given a version the API no longer holds as current", () => {
     it("asks for a reload", async () => {
       const { result, value } = renderAcceptance({

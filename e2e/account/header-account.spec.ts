@@ -74,4 +74,37 @@ test.describe("Feature: The account in the header", () => {
       ).toBeVisible();
     });
   });
+
+  test("Scenario: An admin whose session ended opens the moderation panel and is asked to sign in", async ({
+    page,
+  }) => {
+    const header = page.getByRole("banner");
+
+    await test.step("Given an admin on the home page, whose session ended after it opened", async () => {
+      await mockAdminApi(page);
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openPage(page, "/");
+      await expect(header.getByRole("button", { name: "Ala" })).toBeVisible();
+      await mockAdminApi(page, null);
+    });
+
+    await test.step('When they open the account menu and choose "Moderacja"', async () => {
+      await header.getByRole("button", { name: "Ala" }).click();
+      await header.getByRole("link", { name: "Moderacja" }).click();
+    });
+
+    await test.step("Then the sign-in page asks them to sign in, to come back to the panel after", async () => {
+      await expect(
+        page.getByRole("heading", {
+          level: 1,
+          name: "Zaloguj się",
+          exact: true,
+        }),
+      ).toBeVisible();
+      await expect(page).toHaveURL(/\/sign-in\?next=%2Fadmin/);
+      await expect(
+        header.getByRole("link", { name: "Zaloguj się" }),
+      ).toBeVisible();
+    });
+  });
 });
