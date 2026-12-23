@@ -2,6 +2,8 @@ import { useLingui } from "@lingui/react/macro";
 
 import { EditorSortableList } from "@/components/editor/EditorSortableList/EditorSortableList";
 import { QuestionCard } from "@/components/editor/QuestionCard/QuestionCard";
+import { useRemovalFocus } from "@/utils/dom/useRemovalFocus";
+import { findEditorPlace } from "@/utils/editor/findEditorPlace";
 
 import { QUESTIONS_LIST_ID } from "../EditorQuestionsTab.constants";
 import { QuestionPanel } from "./QuestionPanel/QuestionPanel";
@@ -11,7 +13,8 @@ import { useQuestionActions } from "./utils/useQuestionActions";
 // The questions of Pytania the search and chip leave, each a card moved by
 // its grip, one open at a time. The open card shows its answers or their
 // matching in the sub-tab chosen; a quiz waiting for review is read here,
-// its cards open, nothing changes.
+// its cards open, nothing changes. A deleted question leaves the focus to
+// the card beside it, the last one to the tab.
 export const QuestionsList = ({
   questions,
   categories,
@@ -27,6 +30,7 @@ export const QuestionsList = ({
   const { t } = useLingui();
   const actions = useQuestionActions();
   const ids = questions.map(({ id }) => id);
+  const removal = useRemovalFocus(ids, findEditorPlace);
 
   return (
     <EditorSortableList
@@ -66,7 +70,10 @@ export const QuestionsList = ({
               actions.setCategory(id, categoryId)
             }
             onDuplicate={() => actions.duplicate(id)}
-            onDelete={() => actions.remove(id)}
+            onDelete={() => {
+              removal.expect(id);
+              actions.remove(id);
+            }}
           />
         ) : null;
       }}

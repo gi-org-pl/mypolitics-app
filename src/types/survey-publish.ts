@@ -155,8 +155,9 @@ export interface PublicationLink {
   ids: Record<string, string>; // draft category, orientation, axis id -> API id
   questionIds: Record<string, string>; // draft question id -> API question id
   sectionIds: Record<string, string>; // draft module id -> API section id
-  // The payload of a write that broke off: the copy then holds some of
-  // `sent` and some of this, and the next write reads it back first.
+  // The payload of a write that broke off, or of one still going on: the
+  // copy then holds some of `sent` and some of this, and the next write
+  // reads it back first.
   attempt?: SurveyPayload;
   // Whether `sent` leaves out something of the draft: a save holds back the
   // texts the API would refuse (`toSavablePayload`).
@@ -223,9 +224,14 @@ export interface RemoteStatus {
 // Everything the editor does on the API. The only implementation that calls
 // the API is `createSurveyApiRemote`.
 export interface DraftRemote {
+  // `onProgress` is told of the copy as soon as the API has it, with the
+  // payload being written to it, and of the whole copy before the review is
+  // asked for: a page left before the write ends then knows what to go on
+  // from.
   publish(
     draft: QuizDraft,
     link?: PublicationLink,
+    onProgress?: (link: PublicationLink) => void,
   ): Promise<RemoteResult<PublicationLink>>; // write or update the copy, then READY_FOR_REVIEW
   // Writes or updates the copy as `publish` does and leaves its status as it
   // is: the account keeps the draft as it is edited. A creator's session
@@ -233,6 +239,7 @@ export interface DraftRemote {
   save(
     draft: QuizDraft,
     link?: PublicationLink,
+    onProgress?: (link: PublicationLink) => void,
   ): Promise<RemoteResult<PublicationLink>>;
   // What the account holds of a copy now; nothing when it cannot be read.
   inspect(surveyId: string): Promise<CopyState | undefined>;

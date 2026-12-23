@@ -17,7 +17,7 @@ export const toMockedQuiz = (
   legacySurveyId: string,
   slug?: string,
 ): MockedQuiz => {
-  const { project, survey, axes, resultSections } =
+  const { project, survey, axes, resultSections, tags } =
     quizBundleSchema.parse(bundle);
   const surveyId = toMockId(legacySurveyId);
   const projectId = toMockId(legacySurveyId, MOCK_ID_SUFFIXES.project);
@@ -30,7 +30,7 @@ export const toMockedQuiz = (
   return {
     surveyId,
     projectId,
-    survey: surveyReply,
+    survey: { ...surveyReply, tags },
     sections: toMockSectionReplies(resultSections, surveyId, language),
     project: {
       id: projectId,

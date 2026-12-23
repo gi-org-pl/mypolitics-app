@@ -5,7 +5,9 @@ import type { QuizLearnRowKind } from "../QuizLearnSection.types";
 
 // The sentence of a row and its line of explanation. The identity's line
 // counts the results of the quiz's archetype; when those are not identities
-// (states, styles, parties) the row speaks of a result instead.
+// (states, styles, parties) the row speaks of a result instead. The map's line
+// names no axis: a compass has the axes its author chose, and their names are
+// not written to stand in a sentence.
 export const useLearnRowCopy = (
   kind: QuizLearnRowKind,
   archetypeCount: number,
@@ -17,7 +19,7 @@ export const useLearnRowCopy = (
     case "map":
       return {
         title: t`Zobaczysz, gdzie stoisz na mapie poglądów.`,
-        text: t`Dwie osie - gospodarka i światopogląd - i Twoje miejsce między nimi.`,
+        text: t`Dwie osie i Twoje miejsce między nimi.`,
       };
     case "identity":
       return areIdentities

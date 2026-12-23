@@ -81,8 +81,10 @@ const openFeaturedQuiz = (page: Page) =>
     .locator(`a[href='${FEATURED_ADDRESS}']`)
     .click();
 
-const startQuiz = (page: Page) =>
-  page.getByRole("link", { name: "Rozwiąż quiz" }).first().click();
+const getStart = (page: Page) =>
+  page.getByRole("link", { name: "Rozwiąż quiz" }).first();
+
+const startQuiz = (page: Page) => getStart(page).click();
 
 test.describe("Feature: Moving between the views of the path of a taker", () => {
   test.beforeEach(async ({ page }) => {
@@ -150,6 +152,8 @@ test.describe("Feature: Moving between the views of the path of a taker", () => 
 
       await test.step("Then the landing page comes back", async () => {
         await expect(page).toHaveURL(FEATURED_ADDRESS);
+        // The questionnaire has the same heading, and may be on screen still.
+        await expect(getStart(page)).toBeVisible();
         await expect(getLandingHeading(page)).toBeVisible();
         expect(await getTransitionMark(page)).toBe("back");
         await expectOneMoreTransition();

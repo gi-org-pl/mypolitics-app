@@ -1,4 +1,4 @@
-import { EDITOR_ENTITY_ATTRIBUTE } from "@/constants/editor";
+import { findEditorPlace } from "./findEditorPlace";
 
 const FIELD =
   'input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [contenteditable="true"]';
@@ -10,9 +10,7 @@ const FOCUSABLE = `${FIELD}, button:not([disabled]), a[href], [tabindex]:not([ta
 // first control, or on the place itself when it has none. True when the
 // place is in the page.
 export const focusEditorEntity = (target: string): boolean => {
-  const place = [
-    ...document.querySelectorAll<HTMLElement>(`[${EDITOR_ENTITY_ATTRIBUTE}]`),
-  ].find((element) => element.getAttribute(EDITOR_ENTITY_ATTRIBUTE) === target);
+  const place = findEditorPlace(target);
 
   if (!place) return false;
 

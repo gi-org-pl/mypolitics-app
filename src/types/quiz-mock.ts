@@ -201,7 +201,8 @@ export interface MockedQuiz {
   surveyId: string;
   projectId: string;
   project: MockProjectReply;
-  survey: MockSurveyReply;
+  // The API is sent the tags of a quiz once its survey is created.
+  survey: MockSurveyReply & { tags: string[] };
   sections: MockResultSectionReply[];
 }
 

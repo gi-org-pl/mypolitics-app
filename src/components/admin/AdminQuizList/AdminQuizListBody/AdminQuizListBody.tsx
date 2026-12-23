@@ -33,7 +33,7 @@ export const AdminQuizListBody = ({
         {Array.from({ length: SKELETON_ROW_COUNT }, (_, index) => (
           <li
             key={index}
-            className="h-14 animate-pulse rounded-2xl bg-gi-ash"
+            className="h-14 animate-pulse rounded-2xl bg-gi-ash motion-reduce:animate-none"
           />
         ))}
       </ul>

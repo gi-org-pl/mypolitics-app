@@ -1,9 +1,11 @@
 import { useLingui } from "@lingui/react/macro";
+import { useRef } from "react";
 
 import { EditorOrientationForm } from "@/components/editor/EditorOrientationForm/EditorOrientationForm";
 import { OrientationPool } from "@/components/editor/OrientationPool/OrientationPool";
 import { GlossaryTerm } from "@/components/shared/GlossaryTerm/GlossaryTerm";
 import { EDITOR_ENTITY_ATTRIBUTE } from "@/constants/editor";
+import { useRemovalFocus } from "@/utils/dom/useRemovalFocus";
 import { useOrientationFormState } from "@/utils/editor/useOrientationFormState";
 
 import type { EditorOrientationPoolProps } from "./EditorOrientationPool.types";
@@ -15,20 +17,29 @@ import type { EditorOrientationPoolProps } from "./EditorOrientationPool.types";
 // axis end is tapped instead. "Do
 // uzupełnienia" points here when the quiz has no orientation, or too many.
 // "+ Nowa" opens the orientation form for a new orientation, a pill for its
-// orientation.
+// orientation. An orientation deleted in its form leaves the focus to the
+// pool, since its pill is gone.
 export const EditorOrientationPool = ({
   groups,
   isPhone,
 }: EditorOrientationPoolProps) => {
   const { t } = useLingui();
   const form = useOrientationFormState();
+  const poolRef = useRef<HTMLDivElement>(null);
+  const removal = useRemovalFocus(
+    groups.flatMap(({ orientations }) => orientations.map(({ id }) => id)),
+    () => poolRef.current?.querySelector("section"),
+  );
 
   return (
     <div
       {...{ [EDITOR_ENTITY_ATTRIBUTE]: "limit.orientations" }}
       className="md:sticky md:top-4 md:max-h-[calc(100dvh-2rem)] md:overflow-y-auto md:rounded-2xl"
     >
-      <div {...{ [EDITOR_ENTITY_ATTRIBUTE]: "orientations.none" }}>
+      <div
+        ref={poolRef}
+        {...{ [EDITOR_ENTITY_ATTRIBUTE]: "orientations.none" }}
+      >
         <OrientationPool
           key={isPhone ? "phone" : "computer"}
           groups={groups}
@@ -48,6 +59,7 @@ export const EditorOrientationPool = ({
           key={form.opened.key}
           orientationId={form.opened.orientationId}
           isPhone={isPhone}
+          onDelete={removal.expect}
           onClose={form.close}
         />
       )}

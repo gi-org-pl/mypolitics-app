@@ -6,6 +6,7 @@ import { getContrastRatio } from "@/utils/color/getContrastRatio";
 import { getQuizBackground } from "@/utils/quiz-background/getQuizBackground";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
+import { QuizStartLink } from "../QuizStartLink/QuizStartLink";
 import { QuizClosingBand } from "./QuizClosingBand";
 
 const COLORS = ["#945BA4", "#4EB96F"];
@@ -17,7 +18,12 @@ describe("<QuizClosingBand />", () => {
         <QuizClosingBand
           slug="mypolitics"
           colors={COLORS}
-          start={{ type: "survey", slug: "mypolitics" }}
+          action={
+            <QuizStartLink
+              start={{ type: "survey", slug: "mypolitics" }}
+              appearance="light"
+            />
+          }
         />
       </MemoryRouter>,
     );
@@ -32,6 +38,18 @@ describe("<QuizClosingBand />", () => {
     expect(screen.getByRole("link", { name: "Rozwiąż quiz" })).toHaveClass(
       "bg-white",
     );
+    expect(container.querySelector("[data-style]")).not.toBeNull();
+  });
+
+  it("shows only its line over the background without an action", () => {
+    const { container } = renderWithI18n(
+      <QuizClosingBand slug="mypolitics" colors={COLORS} />,
+    );
+
+    expect(
+      screen.getByText("Poznaj lepiej siebie i innych"),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
     expect(container.querySelector("[data-style]")).not.toBeNull();
   });
 

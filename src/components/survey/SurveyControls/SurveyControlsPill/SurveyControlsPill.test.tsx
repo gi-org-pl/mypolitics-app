@@ -22,15 +22,30 @@ describe("<SurveyControlsPill />", () => {
   });
 
   describe("given a text longer than the pill", () => {
-    it("wraps a text of several words onto a second line, and cuts only what is longer than two lines", () => {
+    it("keeps the name of the quiz on one line, cut with an ellipsis, and shows it in full on hover", () => {
       renderWithI18n(<SurveyControlsPill quizName={LONG_TEXT} />);
 
-      expect(screen.getByText(LONG_TEXT)).toHaveClass(
-        "line-clamp-2",
-        "min-w-0",
-      );
-      expect(screen.getByText(LONG_TEXT)).not.toHaveClass("truncate");
+      const name = screen.getByText(LONG_TEXT);
+
+      expect(name).toHaveClass("truncate", "min-w-0");
+      expect(name).not.toHaveClass("line-clamp-2");
+      expect(name).toHaveAttribute("title", LONG_TEXT);
     });
+
+    it.each(["label", "categoryName"])(
+      "wraps a %s of several words onto a second line, and cuts only what is longer than two lines",
+      (prop) => {
+        renderWithI18n(
+          <SurveyControlsPill quizName="Q" {...{ [prop]: LONG_TEXT }} />,
+        );
+
+        const text = screen.getByText(LONG_TEXT);
+
+        expect(text).toHaveClass("line-clamp-2", "min-w-0");
+        expect(text).not.toHaveClass("truncate");
+        expect(text).not.toHaveAttribute("title");
+      },
+    );
 
     it("keeps a single word on one line, cut with an ellipsis", () => {
       renderWithI18n(

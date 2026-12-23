@@ -8,8 +8,11 @@ import { HomeHero } from "@/components/home/HomeHero/HomeHero";
 import { HomePress } from "@/components/home/HomePress/HomePress";
 import { HomeQuizzes } from "@/components/home/HomeQuizzes/HomeQuizzes";
 import { PartnersList } from "@/components/home/PartnersList/PartnersList";
+import { QuizClosingBand } from "@/components/quiz/QuizClosingBand/QuizClosingBand";
 import { QuizFinder } from "@/components/shared/QuizFinder/QuizFinder";
 import {
+  HOME_CLOSING_SLUG,
+  HOME_HERO_COLORS,
   HOME_HERO_FALLBACK,
   HOME_PARTNER_SECTIONS,
   HOME_PRESS,
@@ -52,33 +55,39 @@ export const shouldRevalidate = () => false;
 // The quiz finder comes before the list of quizzes: it is the shorter way to
 // a quiz (the owner's decision, #920). Creating a quiz has a section of its
 // own after the list, which leads to the editor's landing page.
+// The closing band is as wide as the window and touches the footer, as on the
+// page of a quiz.
 export default function HomePage({ loaderData }: QuizListPageProps) {
   const { status, quizzes, retry } = useQuizCatalogue(loaderData);
   const home = useMemo(() => pickHomeQuizzes(quizzes), [quizzes]);
   const isLoading = status === "loading";
 
   return (
-    <div className="mx-auto box-content flex max-w-300 flex-col gap-4 px-4 pt-4 pb-8 md:gap-8 md:pt-8 md:pb-24">
-      <HomeHero quiz={home.hero ?? HOME_HERO_FALLBACK} />
+    <>
+      <div className="mx-auto box-content flex max-w-300 flex-col gap-4 px-4 pt-4 pb-12 md:gap-8 md:pt-8 md:pb-24">
+        <HomeHero quiz={home.hero ?? HOME_HERO_FALLBACK} />
 
-      <HomeFeatured quizzes={home.highlighted} isLoading={isLoading} />
+        <HomeFeatured quizzes={home.highlighted} isLoading={isLoading} />
 
-      <QuizFinder catalogue={home.listing} isLoading={isLoading} />
+        <QuizFinder catalogue={home.listing} isLoading={isLoading} />
 
-      <HomeQuizzes
-        quizzes={home.others}
-        catalogue={home.listing}
-        status={status}
-        onRetry={retry}
-      />
+        <HomeQuizzes
+          quizzes={home.others}
+          catalogue={home.listing}
+          status={status}
+          onRetry={retry}
+        />
 
-      <HomeEditorPromo to={PATHS.editorLanding} />
+        <HomeEditorPromo to={PATHS.editorLanding} />
 
-      <HomePress entries={HOME_PRESS} />
+        <HomePress entries={HOME_PRESS} />
 
-      <PartnersList sections={HOME_PARTNER_SECTIONS} />
+        <PartnersList sections={HOME_PARTNER_SECTIONS} />
 
-      <HomeContact />
-    </div>
+        <HomeContact />
+      </div>
+
+      <QuizClosingBand slug={HOME_CLOSING_SLUG} colors={HOME_HERO_COLORS} />
+    </>
   );
 }

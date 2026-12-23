@@ -395,6 +395,10 @@ export const HOME_HERO_COLORS: readonly string[] = [
   "#4E8EAC",
 ];
 
+// The band that ends the home page has the pattern of the identity quiz in the
+// hero's blues, whichever quiz is in the hero.
+export const HOME_CLOSING_SLUG = "qt-2025";
+
 // How long the hero's example result takes to give way to the next one: the
 // old example slides out to the left while the new one slides in from the
 // right. The hero waits that long before it drops the old one, and the

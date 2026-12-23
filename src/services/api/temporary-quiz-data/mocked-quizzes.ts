@@ -1,5 +1,5 @@
 import type { MockedQuizSource } from "@/types/quiz-mock";
-import type { QuizTag } from "@/types/quiz-tags";
+import type { QuizFundingTag, QuizTag } from "@/types/quiz-tags";
 
 // TEMPORARY: the registry of the mocks of whole quizzes - the quizzes of the
 // old site that are not in the API yet, answered in the browser in the API's
@@ -124,23 +124,24 @@ export const TEMPORARY_MOCKED_QUIZZES: Record<string, MockedQuizSource> = {
 
 // The mocked quizzes whose source is a quiz draft - `draft-<slug>.json`, the
 // file the editor exports and imports - rather than the data of the old
-// site, each with the topics its bundle carries (no catalogue entry gives
-// them: the quizzes of the educational section are not in the catalogue).
+// site, each with the tags its bundle carries: its topics (no catalogue entry
+// gives them: the quizzes of the educational section are not in the
+// catalogue) and the grant whose marking it shows.
 // Their bundles are made by `toDraftQuizBundle`, the bodies the editor sends
 // when it publishes a draft.
 export const TEMPORARY_DRAFT_QUIZ_TAGS: Readonly<
-  Record<string, readonly QuizTag[]>
+  Record<string, readonly (QuizTag | QuizFundingTag)[]>
 > = {
-  europe: ["politics", "world"],
-  "local-government": ["politics"],
-  history: ["history"],
-  "civil-defence-in-a-crisis": ["politics"],
-  "witkacy-uncovered": ["history"],
-  "small-gesture-big-change": ["world"],
-  "world-leaders": ["world", "politics"],
-  "do-you-know-poland": ["history"],
-  "us-states": ["world"],
-  "youth-councillor-in-practice": ["politics"],
+  europe: ["politics", "world", "funding-fm"],
+  "local-government": ["politics", "funding-fm"],
+  history: ["history", "funding-fm"],
+  "civil-defence-in-a-crisis": ["politics", "funding-fm"],
+  "witkacy-uncovered": ["history", "funding-fm"],
+  "small-gesture-big-change": ["world", "funding-fm"],
+  "world-leaders": ["world", "politics", "funding-fm"],
+  "do-you-know-poland": ["history", "funding-fm"],
+  "us-states": ["world", "funding-fm"],
+  "youth-councillor-in-practice": ["politics", "funding-fm"],
 };
 
 export const TEMPORARY_DRAFT_QUIZZES: readonly string[] = Object.keys(

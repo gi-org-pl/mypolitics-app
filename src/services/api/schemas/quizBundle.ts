@@ -176,7 +176,8 @@ export const quizBundleSchema = z
     axes: z.array(bundleAxisSchema),
     resultSections: z.array(bundleResultSectionSchema),
     // The quiz's tags, as the API stores them (`PUT /v1/survey/{id}/tags`,
-    // sent after the survey is created): its topics, then its special tags.
+    // sent after the survey is created): its topics, then its special and
+    // funding tags.
     tags: z.array(z.string()),
   })
   .refine(({ survey, axes, resultSections }) => {

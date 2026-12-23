@@ -310,7 +310,10 @@ test.describe("Feature: Questionnaire", () => {
       await expect(getButton(page, "Pomiń")).toBeEnabled();
       await expect(getProgressBar(page)).toHaveAttribute("aria-valuenow", "0");
       await expect(
-        page.getByRole("main").getByText(QUIZ_NAME, { exact: true }),
+        page.getByRole("heading", { level: 1, name: QUIZ_NAME, exact: true }),
+      ).toBeAttached();
+      await expect(
+        page.getByRole("main").getByText(QUIZ_NAME, { exact: true }).last(),
       ).toBeVisible();
       // Read by the questionnaire alone: the hero starts it directly.
       expect(api.projectRequests).toHaveLength(1);
