@@ -124,6 +124,7 @@ describe("given the prepared list of quizzes", () => {
       expect(entries.find(({ slug }) => slug === quiz.slug)).toEqual({
         ...quiz,
         surveyId: expect.any(String),
+        projectId: expect.any(String),
         takers: quiz.takers ?? 0,
         name: readQuizText(quiz.name, i18n),
         ...(quiz.description
