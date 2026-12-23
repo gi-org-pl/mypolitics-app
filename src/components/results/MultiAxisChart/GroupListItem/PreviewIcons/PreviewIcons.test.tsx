@@ -72,6 +72,37 @@ describe("<PreviewIcons />", () => {
     });
   });
 
+  describe("given an orientation with an emoji avatar and no image", () => {
+    it("draws the avatar in its place", () => {
+      const [force, faith] = AXES;
+
+      render(
+        <PreviewIcons
+          axes={[
+            {
+              ...force,
+              start: {
+                ...force.start,
+                orientation: {
+                  ...force.start.orientation,
+                  imageUrl: undefined,
+                  avatar: { kind: "emoji", emoji: "🗽" },
+                },
+              },
+            },
+            faith,
+          ]}
+          side="start"
+        />,
+      );
+
+      const preview = screen.getByTestId("multi-axis-chart-preview-start");
+
+      expect(preview.children).toHaveLength(2);
+      expect(preview.children[0]).toHaveTextContent("🗽");
+    });
+  });
+
   describe("given an icon that fails to load", () => {
     it("leaves it out, as an orientation without an icon", () => {
       render(<PreviewIcons axes={AXES} side="start" />);

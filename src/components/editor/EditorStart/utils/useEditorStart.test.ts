@@ -142,7 +142,7 @@ describe("useEditorStart()", () => {
   });
 
   describe("when the store throws while creating", () => {
-    it("ends failed, ready to try again", async () => {
+    it("ends failed, ready to try again, until the draft to create changes", async () => {
       const store: QuizDraftStore = {
         ...createMemoryDraftStore(),
         create: async () => {
@@ -158,6 +158,12 @@ describe("useEditorStart()", () => {
       expect(result.current.isCreating).toBe(false);
       expect(result.current.canCreate).toBe(true);
       expect(onCreated).not.toHaveBeenCalled();
+
+      act(() => result.current.setQuery("miasto"));
+      expect(result.current.isFailed).toBe(true);
+
+      act(() => result.current.setTitle("Inny quiz"));
+      expect(result.current.isFailed).toBe(false);
     });
   });
 });

@@ -5,6 +5,7 @@ import { readCopy } from "@/utils/quiz-draft/keys/readCopy";
 import { setCopyValue } from "@/utils/quiz-draft/operations/setCopyValue";
 
 import { remapAssets } from "./remapAssets";
+import { toFittingCopyTitle } from "./toFittingCopyTitle";
 
 const LOCAL_PREFIX = "local:";
 
@@ -55,7 +56,13 @@ export const duplicateDraft = async (
     source: { kind: "copy", ref: source.id, importedAt: now().toISOString() },
   };
   const duplicate = title
-    ? setCopyValue(copy, { entity: "quiz" }, "title", lang, toCopyTitle(title))
+    ? setCopyValue(
+        copy,
+        { entity: "quiz" },
+        "title",
+        lang,
+        toFittingCopyTitle(title, toCopyTitle),
+      )
     : copy;
   const created = await store.create(duplicate);
 

@@ -18,6 +18,7 @@ const renderMenu = (props: Partial<CategoryMenuProps> = {}) => {
       categories={[
         { id: "transport", name: "Transport" },
         { id: "finance", name: "Finanse" },
+        { id: "new", name: "" },
       ]}
       categoryId="finance"
       onPick={onPick}
@@ -41,6 +42,7 @@ describe("<CategoryMenu />", () => {
       expect(choices.map((choice) => choice.textContent)).toEqual([
         "Transport",
         "Finanse",
+        "Kategoria bez nazwy",
         "Bez kategorii",
       ]);
       expect(choices[1].getAttribute("aria-checked")).toBe("true");
