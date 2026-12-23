@@ -9,6 +9,7 @@ import {
   SURVEY_SESSION_CONFIG,
 } from "@/constants/survey";
 import { createResult } from "@/services/api/client/createResult";
+import { findNewerSurveyId } from "@/services/api/client/findNewerSurveyId";
 import { getResult } from "@/services/api/client/getResult";
 import { requestResultLink } from "@/services/api/client/requestResultLink";
 import {
@@ -36,6 +37,7 @@ import { getLoaderLines } from "./getLoaderLines";
 import { useResultsCalculation } from "./useResultsCalculation";
 
 vi.mock("@/services/api/client/createResult");
+vi.mock("@/services/api/client/findNewerSurveyId");
 vi.mock("@/services/api/client/getResult");
 vi.mock("@/services/api/client/requestResultLink");
 
@@ -97,6 +99,7 @@ const renderCalculation = (email: SurveyEmail | null = null) => {
   const store = getSurveySessionStore(survey);
   const lock = vi.fn();
   const onFinish = vi.fn();
+  const onNewerVersionOpen = vi.fn();
   const leave = vi.fn();
 
   store.setState(session, true);
@@ -109,6 +112,7 @@ const renderCalculation = (email: SurveyEmail | null = null) => {
         lock,
         onFinish,
         onLeave: vi.fn(),
+        onNewerVersionOpen,
       }),
     { wrapper },
   );
@@ -118,6 +122,7 @@ const renderCalculation = (email: SurveyEmail | null = null) => {
     survey,
     session,
     onFinish,
+    onNewerVersionOpen,
     leave,
     getSession: store.getState,
   };
@@ -314,6 +319,40 @@ describe("useResultsCalculation()", () => {
       act(() => result.current.onSeeResults());
 
       expect(onFinish).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("given a quiz that was replaced by a newer version", () => {
+    beforeEach(() => {
+      createResultMock.mockResolvedValue(CreateResultOutcome.Refused);
+      vi.mocked(findNewerSurveyId).mockResolvedValue("v3");
+    });
+
+    it("says so, and a retry does nothing", async () => {
+      const { result, onFinish } = renderCalculation();
+
+      await pass(MIN_STAY_MS);
+
+      expect(result.current.state).toBe("quiz-updated");
+
+      act(() => result.current.onRetry());
+
+      expect(result.current.state).toBe("quiz-updated");
+      expect(createResultMock).toHaveBeenCalledTimes(1);
+      expect(onFinish).not.toHaveBeenCalled();
+    });
+
+    it("opens the newer version when the taker starts over, and keeps the session", async () => {
+      const { result, onNewerVersionOpen, session, getSession } =
+        renderCalculation();
+
+      await settle();
+      act(() => result.current.onStartOver());
+
+      expect(onNewerVersionOpen).toHaveBeenCalledTimes(1);
+      expect(onNewerVersionOpen).toHaveBeenCalledWith("v3");
+      expect(getSession().id).toBe(session.id);
+      expect(getSession().entries).toEqual(session.entries);
     });
   });
 

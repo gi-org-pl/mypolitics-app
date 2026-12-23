@@ -44,6 +44,7 @@ export interface MyQuiz {
   status: MyQuizStatus;
   reviewNote?: string;
   address?: string; // of the page of a published quiz of the account: its main slug, or its identifier while it has none
+  publishedId?: string; // of the account's published quiz a draft of this browser became, once the account's list has it
   changedAt: string; // ISO 8601
   questionCount?: number;
   orientationCount?: number;
@@ -158,7 +159,7 @@ export type QuizDeleteResult =
 // "more" menu offers each where the quiz's status and place allow it.
 export interface MyQuizHandlers {
   onCopy: (quizId: string) => void; // a quiz of the account into this browser
-  onNewVersion: (quiz: MyQuiz) => void; // a published quiz of the account, edited as a new version
+  onNewVersion: (quiz: MyQuiz) => void; // a published quiz of the account - listed as itself or as the draft it was made from - edited as a new version
   onDuplicate: (quizId: string) => void;
   onExport: (quizId: string) => void;
   onDelete: (quiz: MyQuiz) => void; // asks first

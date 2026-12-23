@@ -18,15 +18,22 @@ const toWords = (text: string) =>
     .split("-")
     .filter((word) => word.length >= MIN_WORD_LENGTH);
 
+// The words of each icon's Polish name and search words, term by term. Split
+// once: the terms never change, and the editor asks on every key press.
+const ICON_WORDS = ICON_IDS.map((id) => ({
+  id,
+  terms: ORIENTATION_ICON_TERMS[id].pl.map(toWords),
+}));
+
 const isSameWord = (first: string, second: string) => {
   const stem = Math.min(STEM_LENGTH, first.length, second.length);
 
   return first.slice(0, stem) === second.slice(0, stem);
 };
 
-const matchesWord = (terms: readonly string[], word: string) =>
-  terms.some((term) =>
-    toWords(term).some((termWord) => isSameWord(word, termWord)),
+const matchesWord = (terms: string[][], word: string) =>
+  terms.some((termWords) =>
+    termWords.some((termWord) => isSameWord(word, termWord)),
   );
 
 // The icons that fit an orientation's name, best first. An icon fits a word
@@ -44,16 +51,12 @@ export const suggestOrientationIcons = (name: string): OrientationIconId[] => {
   const named = new Set<OrientationIconId>();
 
   for (const [index, word] of toWords(name).entries()) {
-    const fitting = ICON_IDS.filter((id) =>
-      matchesWord(ORIENTATION_ICON_TERMS[id].pl, word),
-    );
+    const fitting = ICON_WORDS.filter(({ terms }) => matchesWord(terms, word));
 
-    for (const id of fitting) {
+    for (const { id, terms } of fitting) {
       scores.set(id, (scores.get(id) ?? 0) + 1 / fitting.length);
       lastWords.set(id, index);
-      if (matchesWord(ORIENTATION_ICON_TERMS[id].pl.slice(0, 1), word)) {
-        named.add(id);
-      }
+      if (matchesWord(terms.slice(0, 1), word)) named.add(id);
     }
   }
 

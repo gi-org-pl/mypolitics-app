@@ -1,9 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { ORIENTATION_ICON_SUGGESTIONS } from "@/constants/orientation-icon/orientationIconGroups";
+import { toSlug } from "@/utils/text/toSlug";
 
 import { isOrientationIconId } from "./isOrientationIconId";
 import { suggestOrientationIcons } from "./suggestOrientationIcons";
+
+vi.mock("@/utils/text/toSlug", { spy: true });
 
 describe("suggestOrientationIcons()", () => {
   describe("given a name an icon is called by", () => {
@@ -48,6 +51,19 @@ describe("suggestOrientationIcons()", () => {
   describe("given a name nothing fits", () => {
     it.each(["", "Xyz", "  "])("gives none for %j", (name) => {
       expect(suggestOrientationIcons(name)).toEqual([]);
+    });
+  });
+
+  describe("given a name after another", () => {
+    it("splits only the name into words, not the search terms again", () => {
+      suggestOrientationIcons("Miasto kierowców");
+      vi.mocked(toSlug).mockClear();
+
+      suggestOrientationIcons("Wolny rynek");
+
+      const texts = vi.mocked(toSlug).mock.calls.map(([text]) => text);
+
+      expect(new Set(texts)).toEqual(new Set(["Wolny rynek"]));
     });
   });
 });
