@@ -66,6 +66,32 @@ describe("<KeepOrientationModal />", () => {
     });
   });
 
+  describe("when Escape is pressed in a dialog opened from a drawer", () => {
+    it("cancels once and leaves the drawer alone", () => {
+      const onCancel = vi.fn();
+      const onDrawerKeyDown = vi.fn();
+
+      renderWithI18n(
+        <section onKeyDown={onDrawerKeyDown}>
+          <KeepOrientationModal
+            isOpen
+            kind="compass_y"
+            ends={ENDS}
+            onConfirm={vi.fn()}
+            onCancel={onCancel}
+          />
+        </section>,
+      );
+
+      fireEvent.keyDown(screen.getByRole("radio", { name: "Kierowca" }), {
+        key: "Escape",
+      });
+
+      expect(onCancel).toHaveBeenCalledTimes(1);
+      expect(onDrawerKeyDown).not.toHaveBeenCalled();
+    });
+  });
+
   describe("when the parent renders again with a new close callback", () => {
     it("leaves the focus where it was", () => {
       const { rerender } = renderWithInlineClose((close) => (
