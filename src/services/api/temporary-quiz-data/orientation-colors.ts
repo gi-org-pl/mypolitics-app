@@ -115,7 +115,7 @@ export const TEMPORARY_ORIENTATION_COLORS: Record<string, QuizBundleColors> = {
     IDEOLOGY: {
       Liberalizm: 17,
       Libertarianizm: 29,
-      "Konserwatyzmy liberalizm": 21,
+      "Konserwatywny liberalizm": 21,
       Konserwatyzm: 35,
       Nacjonalizm: 36,
       Socjalliberalizm: 26,

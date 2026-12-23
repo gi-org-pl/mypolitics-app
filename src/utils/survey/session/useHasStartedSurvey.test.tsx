@@ -24,6 +24,17 @@ describe("useHasStartedSurvey()", () => {
     });
   });
 
+  describe("given a quiz whose slug does not name its project", () => {
+    it("reads the record of the project it is given", () => {
+      storeSurveyRecord("project-of-the-api", { answers: 2 });
+
+      expect(
+        renderHook(() => useHasStartedSurvey("woda", "project-of-the-api"))
+          .result.current,
+      ).toBe(true);
+    });
+  });
+
   describe("given no record", () => {
     it("is false", () => {
       expect(

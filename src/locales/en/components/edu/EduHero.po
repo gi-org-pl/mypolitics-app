@@ -10,8 +10,11 @@ msgstr ""
 msgid "{scenarioCount, plural, one {# scenariusz lekcji} few {# scenariusze lekcji} many {# scenariuszy lekcji} other {# scenariusza lekcji}}"
 msgstr "{scenarioCount, plural, one {# lesson plan} other {# lesson plans}}"
 
-msgid "Quizy Edukacyjne"
-msgstr "Educational Quizzes"
+msgid "Quizy edukacyjne"
+msgstr "Educational quizzes"
+
+#~ msgid "Quizy Edukacyjne"
+#~ msgstr "Educational Quizzes"
 
 msgid "<0>Quizy obywatelskie, które uczą przez zabawę.</0> Na lekcję, do samorządu i dla siebie."
 msgstr "<0>Civic quizzes that teach through play.</0> For class, for the student council and for yourself."

@@ -76,7 +76,8 @@ const textOf = <Item>(
 //   (`toBundleImage`), images inside packed JSON included;
 // - an orientation given a file of the asset library gets its address as
 //   its image (`toBundleImages`), as in the bundles of the old site's quizzes;
-// - an axis is renamed where `overrides.axisNames` says so;
+// - an axis is renamed where `overrides.axisNames` says so, and an orientation
+//   where `overrides.orientationNames` does;
 // - the points of an answer go to another orientation where
 //   `overrides.answerPoints` says so (`moveAnswerPoints`).
 //
@@ -131,10 +132,14 @@ export const toApiQuizBundle = (
   const ownOrientations = survey.orientations.map(
     (orientation): BundleOrientation => {
       const translations = orientationTexts(orientation.id);
-      const generalName = required(
-        textOf(translations, ({ generalName }) => generalName),
-        `The orientation ${orientation.id}`,
-      );
+      const newName = overrides.orientationNames?.[orientation.id];
+      const generalName = {
+        ...required(
+          textOf(translations, ({ generalName }) => generalName),
+          `The orientation ${orientation.id}`,
+        ),
+        ...(newName === undefined ? {} : { pl: newName }),
+      };
 
       return {
         id: orientation.id,
@@ -151,6 +156,16 @@ export const toApiQuizBundle = (
     },
   );
   const orientations = toBundleImages(ownOrientations, images, tileColors);
+
+  const unknownOrientations = Object.keys(
+    overrides.orientationNames ?? {},
+  ).filter((id) => !orientations.some((orientation) => orientation.id === id));
+
+  if (unknownOrientations.length > 0) {
+    throw new Error(
+      `No orientation ${unknownOrientations.join(", ")} to rename`,
+    );
+  }
 
   const categories = survey.categories.map(
     (category): BundleCategory => ({
