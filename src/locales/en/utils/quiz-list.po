@@ -10,8 +10,8 @@ msgstr ""
 msgid "{count, plural, one {Pasuje # quiz} few {Pasują # quizy} many {Pasuje # quizów} other {Pasuje # quizu}}"
 msgstr "{count, plural, one {# quiz matches} other {# quizzes match}}"
 
-msgid "Rozwiąż quiz „{name}” na myPolitics i zobacz swój wynik."
-msgstr "Take the quiz “{name}” on myPolitics and see your result."
-
 msgid "Wczytywanie quizów…"
 msgstr "Loading quizzes…"
+
+msgid "Rozwiąż quiz „{name}” na myPolitics i zobacz swój wynik."
+msgstr "Take the quiz “{name}” on myPolitics and see your result."
