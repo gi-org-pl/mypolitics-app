@@ -272,7 +272,9 @@ A write that breaks off half way leaves the copy between two contents. Its link 
 fingerprint is still the known one, or its content is what the broken write was sending. Any other copy may hold
 another device's change: the author is asked, as with any conflict, and nothing is written or deleted. A new survey
 that was never whole and cannot be told to be this device's own is given up instead: the next write makes another, and
-the one left behind is deleted only while its fingerprint is the known one.
+the one left behind is deleted only while its fingerprint is the known one. A copy the read finds gone (`404`, which
+the API answers only for a survey that does not exist) has nothing to go on from either, so the next write makes a new
+survey; any other failure keeps the copy and what was being written.
 
 `PUT /v1/survey/{id}/status` to READY_FOR_REVIEW answers `422` with `context.problems: [{ code, path }]` when the
 survey is incomplete. The editor turns each path's API id back into the draft's id through the copy's link

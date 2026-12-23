@@ -2,6 +2,8 @@ import type { AxiosInstance } from "axios";
 
 import { EDITABLE_PUBLICATION_STATUSES } from "@/constants/draft-store";
 import type { getSurvey } from "@/services/api/client/getSurvey";
+import { isNotFound } from "@/services/api/utils/error/isNotFound";
+import { toApiFailure } from "@/services/api/utils/error/toApiFailure";
 import { readCopyState } from "@/services/draft-store/utils/account-sync/readCopyState";
 import { readSurveyFromApi } from "@/services/draft-store/utils/api-import/readSurveyFromApi";
 import { toLinkedPublication } from "@/services/draft-store/utils/publication/toLinkedPublication";
@@ -66,8 +68,9 @@ const toDraftKeys = (
 // the draft's ids; a part the link has no id of keeps the API's, so the next
 // write removes it and writes the draft's own. A copy that may have been
 // changed by another device since is "moved-on". A new survey that was never
-// whole is given up instead, also when it is not the sender's, and the next
-// write makes another. Rejects when the API cannot be asked.
+// whole is given up instead, also when it is not the sender's, and so is any
+// copy that is gone from the API: the next write makes another. Rejects when
+// the API cannot be asked.
 export const resumeSurveyCopy = async (
   http: AxiosInstance,
   { attempt, ...link }: PublicationLink & { attempt: SurveyPayload },
@@ -91,7 +94,17 @@ export const resumeSurveyCopy = async (
     throw error;
   }
 
-  const { fingerprint, status } = await readCopyState(http, link.surveyId);
+  const state = await readCopyState(http, link.surveyId).catch(
+    (error: unknown) => {
+      if (isNotFound(toApiFailure(error))) return undefined;
+
+      throw error;
+    },
+  );
+
+  if (!state) return { ok: true, value: { ...link, sent: null } };
+
+  const { fingerprint, status } = state;
 
   if (!EDITABLE_PUBLICATION_STATUSES.includes(status)) return refused;
 
