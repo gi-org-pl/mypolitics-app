@@ -9,6 +9,11 @@ import { resultSectionsFixture } from "../results/result.fixture";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
 import { axisSurveyFixture } from "../survey/survey-axis.fixture";
 
+// One module with one axis and no header: the least a result may show.
+const shortResultSections = resultSectionsFixture
+  .slice(1, 2)
+  .map((section) => ({ ...section, axisIds: section.axisIds?.slice(0, 1) }));
+
 // Prepares a page for the screenshots workflow (.github/workflows/screenshots.yml):
 // a route is answered by the API mocks of the e2e suite, so a picture only
 // ever shows its fixtures - the result of /results/<RESULT_ID> of
@@ -35,7 +40,7 @@ const mockScreenshotApi = async (
     await mockResultsApi(
       page,
       /[?&]short\b/.test(shot.target)
-        ? { sections: resultSectionsFixture.slice(0, 2) }
+        ? { sections: shortResultSections }
         : {},
     );
   } else if (/[?&]funding\b/.test(shot.target)) {
