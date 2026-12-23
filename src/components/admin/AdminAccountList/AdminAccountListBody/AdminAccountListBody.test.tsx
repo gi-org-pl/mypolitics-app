@@ -67,6 +67,14 @@ describe("<AdminAccountListBody />", () => {
         screen.getByRole("list", { name: "Wczytujemy konta" }),
       ).toHaveAttribute("aria-busy", "true");
     });
+
+    it("stands still under reduced motion", () => {
+      renderBody(undefined);
+
+      for (const bar of screen.getByLabelText("Wczytujemy konta").children) {
+        expect(bar).toHaveClass("animate-pulse", "motion-reduce:animate-none");
+      }
+    });
   });
 
   describe("given a failure", () => {

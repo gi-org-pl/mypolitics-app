@@ -271,7 +271,7 @@ test.describe("Feature: Home page", () => {
         // The API is answered by the quiz of the survey tests.
         await expect(page).toHaveURL(HERO_START_ADDRESS);
         await expect(
-          page.getByRole("main").getByText(QUIZ_NAME, { exact: true }),
+          page.getByRole("main").getByText(QUIZ_NAME, { exact: true }).last(),
         ).toBeVisible();
         await expect(
           page.getByRole("progressbar", { name: "Postęp quizu" }),

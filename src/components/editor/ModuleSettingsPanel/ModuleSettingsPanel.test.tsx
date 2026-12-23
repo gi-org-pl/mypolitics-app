@@ -1,8 +1,9 @@
 import { i18n } from "@lingui/core";
 import { fireEvent, screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ResultModuleType } from "@/types/results";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 import { ModuleSettingsPanel } from "./ModuleSettingsPanel";
 import { MODULE_SETTINGS_FIELDS } from "./ModuleSettingsPanel.constants";
 import {
@@ -131,6 +132,40 @@ describe("ModuleSettingsPanel", () => {
       );
       expect(screen.getByRole("button", { name: "Usuń moduł" })).toBeTruthy();
       expect(screen.queryByLabelText("Opis dla uczestnika")).toBeNull();
+    });
+  });
+
+  describe("given a phone", () => {
+    beforeEach(() => {
+      stubReducedMotion(true); // every media query matches, so a phone's too
+    });
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it("is a dialog that takes the focus and keeps it inside", () => {
+      renderPanel("header");
+      const sheet = screen.getByRole("dialog", { name: /^Ustawienia: / });
+
+      expect(sheet).toHaveAttribute("aria-modal", "true");
+      expect(sheet).toHaveFocus();
+
+      fireEvent.keyDown(sheet, { key: "Tab", shiftKey: true });
+
+      expect(screen.getByRole("button", { name: "Usuń moduł" })).toHaveFocus();
+    });
+
+    it("closes on Escape, but not while the delete confirmation is open", () => {
+      const { onClose } = renderPanel("header");
+      const sheet = screen.getByRole("dialog", { name: /^Ustawienia: / });
+
+      fireEvent.keyDown(sheet, { key: "Escape" });
+      expect(onClose).toHaveBeenCalledTimes(1);
+
+      fireEvent.click(screen.getByRole("button", { name: "Usuń moduł" }));
+      fireEvent.keyDown(sheet, { key: "Escape" });
+      expect(onClose).toHaveBeenCalledTimes(1);
     });
   });
 

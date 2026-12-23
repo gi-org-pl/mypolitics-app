@@ -58,6 +58,14 @@ describe("<AdminQuizReview />", () => {
         screen.getByLabelText("Wczytujemy quiz").getAttribute("aria-busy"),
       ).toBe("true");
     });
+
+    it("stands still under reduced motion", () => {
+      setup({ state: { kind: "loading" } });
+
+      for (const bar of screen.getByLabelText("Wczytujemy quiz").children) {
+        expect(bar).toHaveClass("animate-pulse", "motion-reduce:animate-none");
+      }
+    });
   });
 
   describe("given a quiz that could not be read", () => {

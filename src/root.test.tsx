@@ -125,6 +125,22 @@ describe("root App", () => {
     });
   });
 
+  describe("when the user follows a link to another page", () => {
+    it("moves the focus to main, which shows no outline", async () => {
+      renderRoot();
+      const link = within(screen.getByRole("contentinfo")).getByRole("link", {
+        name: "Regulamin",
+      });
+      link.focus();
+
+      fireEvent.click(link);
+
+      expect(await screen.findByText(NEXT_ROUTE_CONTENT)).toBeInTheDocument();
+      expect(screen.getByRole("main")).toHaveFocus();
+      expect(screen.getByRole("main")).toHaveClass("outline-none");
+    });
+  });
+
   describe("given the route on screen", () => {
     it("hands it to the header, which notes the visit of its view", () => {
       sessionStorage.clear();

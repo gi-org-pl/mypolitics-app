@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 import { SurveyAnswer } from "./SurveyAnswer";
 import { CLICK_ANIMATION_MS } from "./SurveyAnswer.constants";
 import type { SurveyAnswerType } from "./SurveyAnswer.types";
@@ -255,6 +256,7 @@ describe("<SurveyAnswer />", () => {
 
   describe("click animation of an answer with a ripple", () => {
     beforeEach(() => {
+      stubReducedMotion(false);
       vi.useFakeTimers({
         toFake: [
           "setTimeout",
@@ -267,6 +269,7 @@ describe("<SurveyAnswer />", () => {
 
     afterEach(() => {
       vi.useRealTimers();
+      vi.unstubAllGlobals();
     });
 
     describe("when the button is clicked", () => {
@@ -314,6 +317,39 @@ describe("<SurveyAnswer />", () => {
         advance(CLICK_ANIMATION_MS * 3);
 
         expect(onClick).toHaveBeenCalledTimes(1);
+      });
+    });
+
+    describe("given the visitor asked for less motion", () => {
+      beforeEach(() => {
+        stubReducedMotion(true);
+      });
+
+      it("passes the press on after the same delay, without the ripple", () => {
+        const onClick = vi.fn();
+        render(<SurveyAnswer title="Test" type="agree" onClick={onClick} />);
+
+        fireEvent.click(getButton());
+        advance(FRAME_MS);
+        expect(getRipple().style.transition).toBe("none");
+
+        advance(CLICK_ANIMATION_MS);
+        expect(onClick).toHaveBeenCalledTimes(1);
+      });
+
+      it("ignores a second press until the first is passed on", () => {
+        const onClick = vi.fn();
+        render(<SurveyAnswer title="Test" type="agree" onClick={onClick} />);
+
+        fireEvent.click(getButton());
+        advance(FRAME_MS);
+        fireEvent.click(getButton());
+        advance(CLICK_ANIMATION_MS);
+        expect(onClick).toHaveBeenCalledTimes(1);
+
+        fireEvent.click(getButton());
+        advance(CLICK_ANIMATION_MS);
+        expect(onClick).toHaveBeenCalledTimes(2);
       });
     });
 

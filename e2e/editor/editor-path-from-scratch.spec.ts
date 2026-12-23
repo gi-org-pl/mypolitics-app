@@ -7,6 +7,7 @@ import {
   expectWaitingForReview,
   isPhone,
   leftToDo,
+  moduleSettings,
   openTab,
   PATH_VIEWPORTS,
   savedOnAccount,
@@ -128,9 +129,7 @@ for (const viewport of PATH_VIEWPORTS) {
           await page.getByRole("button", { name: "Dodaj moduł" }).click();
         }
         await page.getByRole("button", { name: /^Ranking/ }).click();
-        const settings = page.getByRole("region", {
-          name: "Ustawienia: Ranking",
-        });
+        const settings = moduleSettings(page, "Ranking");
         await expect(settings).toBeVisible();
         await settings
           .getByRole("button", { name: "Orientacje", exact: true })

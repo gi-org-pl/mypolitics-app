@@ -4,7 +4,13 @@ import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import { DRAFT_ID, draftWithItems } from "./draft.fixture";
 import { dragTo } from "./dragTo";
-import { isPhone, openTab, PATH_VIEWPORTS, saved } from "./editorPath";
+import {
+  isPhone,
+  moduleSettings,
+  openTab,
+  PATH_VIEWPORTS,
+  saved,
+} from "./editorPath";
 import { seedDrafts } from "./seedDrafts";
 
 startWithDecidedConsent();
@@ -134,9 +140,7 @@ for (const viewport of PATH_VIEWPORTS) {
       });
 
       await test.step("And chooses its axes", async () => {
-        const settings = page.getByRole("region", {
-          name: "Ustawienia: Kompas",
-        });
+        const settings = moduleSettings(page, "Kompas");
         await settings.getByRole("button", { name: "Oś X (kompas X)" }).click();
         await page.getByRole("menuitemradio", { name: "Budżet" }).click();
         await settings.getByRole("button", { name: "Oś Y (kompas Y)" }).click();
@@ -167,9 +171,7 @@ for (const viewport of PATH_VIEWPORTS) {
         await page
           .getByRole("button", { name: /^Ustawienia modułu: Kompas/ })
           .click();
-        const settings = page.getByRole("region", {
-          name: "Ustawienia: Kompas",
-        });
+        const settings = moduleSettings(page, "Kompas");
         await expect(
           settings.getByRole("button", { name: "Oś X (kompas X)" }),
         ).toContainText("Budżet");

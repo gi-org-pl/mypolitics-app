@@ -89,6 +89,14 @@ describe("<AdminAccountView />", () => {
         screen.getByLabelText("Wczytujemy konto").getAttribute("aria-busy"),
       ).toBe("true");
     });
+
+    it("stands still under reduced motion", () => {
+      setup({ state: { kind: "loading" } });
+
+      for (const bar of screen.getByLabelText("Wczytujemy konto").children) {
+        expect(bar).toHaveClass("animate-pulse", "motion-reduce:animate-none");
+      }
+    });
   });
 
   describe("given an account that could not be read", () => {

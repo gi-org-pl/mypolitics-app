@@ -13,11 +13,18 @@ const FOCUSABLE =
 // card turns into the step). Escape closes it, unless closing is blocked.
 // When it closes, focus returns to the element that had it before, and the
 // page behind can scroll again.
+//
+// An element that is a dialog only at times (a sheet on a phone, a part of the
+// page on a computer) says with `isActive` when it is one; otherwise nothing
+// here touches the focus, the keys or the page.
 export const useDialogFocus = (
   dialogRef: RefObject<HTMLElement | null>,
   onEscape: () => void,
+  isActive = true,
 ) => {
   useEffect(() => {
+    if (!isActive) return;
+
     const opener =
       document.activeElement instanceof HTMLElement
         ? document.activeElement
@@ -40,9 +47,11 @@ export const useDialogFocus = (
       document.body.style.overflow = overflow;
       opener?.focus();
     };
-  }, [dialogRef]);
+  }, [dialogRef, isActive]);
 
   return (event: KeyboardEvent) => {
+    if (!isActive) return;
+
     if (event.key === "Escape") {
       event.stopPropagation();
       onEscape();

@@ -204,7 +204,12 @@ describe("<SurveyPage />", () => {
       expect(
         await screen.findByRole("group", { name: PROMPT }),
       ).toBeInTheDocument();
-      expect(screen.getByText("Quiz testowy")).toBeVisible();
+      expect(
+        screen.getByRole("heading", { level: 1, name: "Quiz testowy" }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByText("Quiz testowy", { selector: ":not(h1)" }),
+      ).toBeVisible();
       expect(
         screen.queryByRole("complementary", { name: DEBUG_PANEL }),
       ).not.toBeInTheDocument();

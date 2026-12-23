@@ -22,6 +22,13 @@ export const openTab = async (page: Page, name: RegExp) => {
   await expect(tab(page, name)).toHaveAttribute("aria-selected", "true");
 };
 
+// The settings of a result module: a part of the page on a computer, a sheet
+// on a phone.
+export const moduleSettings = (page: Page, type: string) =>
+  page.getByRole(isPhone(page) ? "dialog" : "region", {
+    name: `Ustawienia: ${type}`,
+  });
+
 // The save status, which names the draft's state: by default the state of a
 // draft with something left to do; the ready state is passed in.
 export const saved = (page: Page, state = "Szkic") =>
