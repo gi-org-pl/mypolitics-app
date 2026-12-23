@@ -25,7 +25,7 @@ export const HomeHeroSampleExample = ({
     <div
       data-testid="home-hero-sample-example"
       data-motion={motion}
-      className={`col-start-1 row-start-1 flex min-w-0 items-center gap-4 max-[360px]:gap-3 ${SAMPLE_MOTION_CLASS_NAMES[motion]}`}
+      className={`col-start-1 row-start-1 flex min-w-0 items-center gap-4 max-[360px]:gap-2 ${SAMPLE_MOTION_CLASS_NAMES[motion]}`}
       style={
         motion === "none"
           ? undefined

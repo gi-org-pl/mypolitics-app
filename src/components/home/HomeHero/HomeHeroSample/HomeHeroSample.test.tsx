@@ -72,7 +72,7 @@ describe("<HomeHeroSample />", () => {
       for (const id of ["home-hero-sample-example", "home-hero-sample-sizer"]) {
         expect(screen.getByTestId(id)).toHaveClass(
           "gap-4",
-          "max-[360px]:gap-3",
+          "max-[360px]:gap-2",
         );
       }
     });
