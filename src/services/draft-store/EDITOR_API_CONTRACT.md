@@ -59,7 +59,7 @@ for. Names and descriptions become plain translated texts again. Details in "Pro
 
 Four drafts: the editor's sample quiz (`createReadySampleQuiz`) with every orientation, category, axis, answer
 and module key filled at least once and an English translation of part of it, and three quiz bundles read the
-way the editor imports them (`mypolitics` - 58 orientations, compass axes and every module type;
+way the editor imports them (`qt-2025` - 58 orientations, compass axes and every module type;
 `prezydencki2025` - candidates with photos and for/against answers; `wyborczy-2023` - parties with logos and
 icons). For each draft:
 
@@ -80,7 +80,7 @@ icons). For each draft:
 | Draft           | Requests | Refused by the API | Fields     | Same       | Lost    | Bent    | Added on the way back |
 | --------------- | -------- | ------------------ | ---------- | ---------- | ------- | ------- | --------------------- |
 | sample (pl, en) | 65       | 5                  | 285        | 245        | 15      | 25      | 61                    |
-| mypolitics      | 253      | 117                | 4 816      | 4 742      | 74      | 0       | 37                    |
+| qt-2025         | 253      | 117                | 4 816      | 4 742      | 74      | 0       | 37                    |
 | prezydencki2025 | 141      | 47                 | 3 535      | 3 391      | 32      | 112     | 10                    |
 | wyborczy-2023   | 161      | 39                 | 2 050      | 2 030      | 20      | 0       | 0                     |
 | **total**       | **620**  | **208**            | **10 686** | **10 408** | **141** | **137** | **108**               |

@@ -12,7 +12,7 @@ import { QuizCard } from "./QuizCard";
 const quizOf = (slug: string): QuizCatalogueEntry =>
   QUIZ_CATALOGUE.find((quiz) => quiz.slug === slug) ?? QUIZ_CATALOGUE[0];
 
-const IDENTITY = quizOf("mypolitics");
+const IDENTITY = quizOf("qt-2025");
 const PRESIDENTIAL = quizOf("prezydencki2025");
 const NINETIES = quizOf("polskie-lata-90");
 const ELECTORAL_WITH_LOGO = quizOf("wyborczy-2023");

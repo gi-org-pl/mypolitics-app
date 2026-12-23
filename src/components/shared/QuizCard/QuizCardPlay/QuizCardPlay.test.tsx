@@ -16,7 +16,7 @@ describe("<QuizCardPlay />", () => {
   describe("on a tile", () => {
     it("is a white disc that gets a ring while the card is pointed at, hidden from assistive technology", () => {
       const { container } = renderWithI18n(
-        <QuizCardPlay layout="tile" slug="mypolitics" />,
+        <QuizCardPlay layout="tile" slug="qt-2025" />,
       );
       const mark = container.firstElementChild;
 
@@ -26,7 +26,7 @@ describe("<QuizCardPlay />", () => {
 
     it("holds the bars of the start button in the axis colours", () => {
       const { container } = renderWithI18n(
-        <QuizCardPlay layout="tile" slug="mypolitics" />,
+        <QuizCardPlay layout="tile" slug="qt-2025" />,
       );
 
       expect(
@@ -38,7 +38,7 @@ describe("<QuizCardPlay />", () => {
   describe("on a featured card", () => {
     it("is a disc of the tile's size in the brand's colour, with a ring while the card is pointed at", () => {
       const { container } = renderWithI18n(
-        <QuizCardPlay layout="featured" slug="mypolitics" />,
+        <QuizCardPlay layout="featured" slug="qt-2025" />,
       );
 
       expect(container.firstElementChild).toHaveClass(
@@ -52,7 +52,7 @@ describe("<QuizCardPlay />", () => {
   describe("on a phone row", () => {
     it("is a smaller disc in the brand's colour, with no ring", () => {
       const { container } = renderWithI18n(
-        <QuizCardPlay layout="row" slug="mypolitics" />,
+        <QuizCardPlay layout="row" slug="qt-2025" />,
       );
       const mark = container.firstElementChild;
 
@@ -67,9 +67,9 @@ describe("<QuizCardPlay />", () => {
 
   describe("given a quiz that was begun", () => {
     it("shows the continue icon and a tooltip that says to continue, still hidden from assistive technology", () => {
-      storeSurveyRecord("mypolitics", { answers: 4 });
+      storeSurveyRecord("qt-2025", { answers: 4 });
       const { container } = renderWithI18n(
-        <QuizCardPlay layout="tile" slug="mypolitics" />,
+        <QuizCardPlay layout="tile" slug="qt-2025" />,
       );
       const mark = container.firstElementChild;
 
@@ -89,7 +89,7 @@ describe("<QuizCardPlay />", () => {
   describe("given a quiz with no progress", () => {
     it("keeps the play triangle and has no tooltip", () => {
       const { container } = renderWithI18n(
-        <QuizCardPlay layout="tile" slug="mypolitics" />,
+        <QuizCardPlay layout="tile" slug="qt-2025" />,
       );
 
       expect(container.firstElementChild).not.toHaveAttribute("title");

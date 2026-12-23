@@ -13,7 +13,7 @@ describe("findQuizSlug()", () => {
     });
 
     it("finds it in any letter case", () => {
-      expect(findQuizSlug("MyPolitics")).toBe("mypolitics");
+      expect(findQuizSlug("QT-2025")).toBe("qt-2025");
       expect(findQuizSlug("PREZYDENCKI2025")).toBe("prezydencki2025");
     });
   });
@@ -29,9 +29,9 @@ describe("findQuizSlug()", () => {
 
   describe("given a map of fewer quizzes", () => {
     it("knows only the quizzes of that map", () => {
-      const projectIds = { mypolitics: "5ab50822-e95e-4c7c-a1d6-14aceb68f108" };
+      const projectIds = { "qt-2025": "5ab50822-e95e-4c7c-a1d6-14aceb68f108" };
 
-      expect(findQuizSlug("MyPolitics", projectIds)).toBe("mypolitics");
+      expect(findQuizSlug("QT-2025", projectIds)).toBe("qt-2025");
       expect(findQuizSlug("prezydencki2025", projectIds)).toBeUndefined();
     });
   });

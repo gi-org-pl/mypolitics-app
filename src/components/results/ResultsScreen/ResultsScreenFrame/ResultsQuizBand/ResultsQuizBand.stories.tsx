@@ -26,9 +26,9 @@ const meta = {
     viewport: { options: INITIAL_VIEWPORTS },
   },
   args: {
-    background: { slug: "mypolitics", colors: COLORS },
+    background: { slug: "qt-2025", colors: COLORS },
     name: "Quiz Tożsamościowy",
-    start: { type: "survey", slug: "mypolitics" },
+    start: { type: "survey", slug: "qt-2025" },
     shortResults: noCompassShortResults,
     fileName: "mypolitics.png",
   },

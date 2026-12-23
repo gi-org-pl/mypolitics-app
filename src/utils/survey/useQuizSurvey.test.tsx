@@ -33,7 +33,7 @@ describe("useQuizSurvey()", () => {
         survey,
       });
 
-      const { result } = renderHook(() => useQuizSurvey("mypolitics"), {
+      const { result } = renderHook(() => useQuizSurvey("qt-2025"), {
         wrapper,
       });
 
@@ -44,7 +44,7 @@ describe("useQuizSurvey()", () => {
         }),
       );
       expect(getLatestSurvey).toHaveBeenCalledWith(
-        QUIZ_PROJECT_IDS.mypolitics,
+        QUIZ_PROJECT_IDS["qt-2025"],
         "pl",
         expect.anything(),
       );

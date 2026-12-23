@@ -5,7 +5,7 @@ import { isAppQuizSlug } from "./isAppQuizSlug";
 describe("isAppQuizSlug()", () => {
   describe("given the slug of a quiz with a project in the app", () => {
     it("is one of the app's own, in any letter case", () => {
-      expect(isAppQuizSlug("mypolitics")).toBe(true);
+      expect(isAppQuizSlug("qt-2025")).toBe(true);
       expect(isAppQuizSlug("Prezydencki2025")).toBe(true);
     });
   });

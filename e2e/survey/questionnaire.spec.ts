@@ -53,7 +53,7 @@ import { singleCategorySurveyFixture } from "./survey-single-category.fixture";
 startWithDecidedConsent();
 
 const HOME_PATH = "/";
-const QUIZ_PATH = "/surveys/mypolitics";
+const QUIZ_PATH = "/surveys/qt-2025";
 const UNKNOWN_QUIZ_PATH = "/surveys/nie-ma-takiego-quizu";
 const RESULTS_PATH = "/results/";
 const HERO_QUIZ = "Quiz Tożsamościowy";

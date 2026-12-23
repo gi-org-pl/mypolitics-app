@@ -8,15 +8,12 @@ import { HomePress } from "@/components/home/HomePress/HomePress";
 import { HomeQuizzes } from "@/components/home/HomeQuizzes/HomeQuizzes";
 import { PartnersList } from "@/components/home/PartnersList/PartnersList";
 import { QuizFinder } from "@/components/shared/QuizFinder/QuizFinder";
-import {
-  HOME_FEATURED_QUIZ_SLUG,
-  HOME_PARTNER_SECTIONS,
-  HOME_PRESS,
-} from "@/constants/home";
+import { HOME_PARTNER_SECTIONS, HOME_PRESS } from "@/constants/home";
 import { HOME_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { getPageMeta } from "@/utils/document/getPageMeta";
+import { getHeroQuiz } from "@/utils/quiz-catalogue/getHeroQuiz";
 import { getQuizzesWithSpecialTag } from "@/utils/quiz-catalogue/getQuizzesWithSpecialTag";
 import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
 import { splitFeaturedQuiz } from "@/utils/quiz-catalogue/splitFeaturedQuiz";
@@ -38,12 +35,12 @@ export const meta = ({ matches }: MetaArgs) =>
     matches,
   );
 
-// The identity quiz is the hero and the quizzes tagged featured are under it,
-// in the order of the catalogue; the list holds the other quizzes of the catalogue, the most popular first, so that
-// each quiz is on the page once.
+// The quiz tagged hero is the hero and the quizzes tagged featured are under
+// it, in the order of the catalogue; the list holds the other quizzes of the
+// catalogue, the most popular first, so that each quiz is on the page once.
 const { featured, others: notInHero } = splitFeaturedQuiz(
   sortQuizzes(QUIZ_CATALOGUE, "popular"),
-  HOME_FEATURED_QUIZ_SLUG,
+  getHeroQuiz(QUIZ_CATALOGUE)?.slug,
 );
 const { highlighted, others } = splitHighlightedQuizzes(
   notInHero,

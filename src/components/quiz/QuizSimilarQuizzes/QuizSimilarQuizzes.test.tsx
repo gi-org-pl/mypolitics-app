@@ -9,7 +9,7 @@ import { QuizSimilarQuizzes } from "./QuizSimilarQuizzes";
 vi.mock("@/utils/survey/hasQuizLanding", () => ({
   hasQuizLanding: (slug: string) =>
     [
-      "mypolitics",
+      "qt-2025",
       "filozoficzny",
       "preferencje-muzyczne",
       "kraje-starozytne",
@@ -50,7 +50,7 @@ describe("<QuizSimilarQuizzes />", () => {
 
   describe("given the identity quiz", () => {
     it("offers three other quizzes the app may link to, none of them the identity quiz", () => {
-      renderSection("mypolitics");
+      renderSection("qt-2025");
 
       expect(
         screen.getByRole("heading", { level: 2, name: "Podobne quizy" }),
@@ -77,7 +77,7 @@ describe("<QuizSimilarQuizzes />", () => {
 
   describe("when a card's start is pressed", () => {
     it("opens the landing page of that quiz", () => {
-      const { router } = renderSection("mypolitics");
+      const { router } = renderSection("qt-2025");
 
       fireEvent.click(within(getCards()[0] as HTMLElement).getByRole("link"));
 
@@ -87,7 +87,7 @@ describe("<QuizSimilarQuizzes />", () => {
 
   describe("given the band of the section", () => {
     it("draws the light band", () => {
-      const { container } = renderSection("mypolitics");
+      const { container } = renderSection("qt-2025");
 
       expect(container.querySelector("section > [data-style]")).not.toBeNull();
     });

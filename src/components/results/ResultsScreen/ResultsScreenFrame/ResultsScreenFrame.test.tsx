@@ -50,7 +50,7 @@ describe("<ResultsScreenFrame />", () => {
       expect(screen.getByTestId("results-quiz-band")).toHaveTextContent(
         "Quiz testowy",
       );
-      expect(getStart()).toHaveAttribute("href", "/surveys/mypolitics");
+      expect(getStart()).toHaveAttribute("href", "/surveys/qt-2025");
     });
 
     it("stands the result on the light background of the quiz", () => {
