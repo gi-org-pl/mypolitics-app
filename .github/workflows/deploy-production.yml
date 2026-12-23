@@ -1,15 +1,16 @@
 name: deploy-production
 
 # Builds the app for https://mypolitics.pl and publishes it to the worker that
-# hosts it, started by hand from the Actions tab. The run cannot attach the
-# worker to mypolitics.pl: wrangler.jsonc names no route, and the token may only
-# edit workers. What has to be set up outside this file is in the README, under
+# hosts it: by hand from the Actions tab, and started by rebuild-production.yml
+# when the public quiz lists change. The run cannot attach the worker to
+# mypolitics.pl: wrangler.jsonc names no route, and the token may only edit
+# workers. What has to be set up outside this file is in the README, under
 # "Production".
 on:
   workflow_dispatch:
     inputs:
       ref:
-        description: "Branch, tag or commit to publish. Empty: the branch the run is started on"
+        description: "Branch, tag or commit to publish. live = the commit the site has now, built with today's quizzes. Empty: the branch the run is started on"
         type: string
         default: ""
 
@@ -19,6 +20,9 @@ permissions:
 concurrency:
   group: deploy-production
   cancel-in-progress: false
+
+env:
+  SITE_URL: https://mypolitics.pl
 
 jobs:
   deploy:
@@ -44,10 +48,35 @@ jobs:
           done
           exit "$missing"
 
-      - name: Checkout repository
+      - name: Checkout the scripts of the deployment
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      # The live commit is read here and not by whoever starts the run: a
+      # deployment this run waited for may have changed it. The lists are read
+      # before the build: a quiz published meanwhile is a change to the next
+      # check.
+      - name: Find what to publish
+        id: source
+        env:
+          REF: ${{ inputs.ref }}
+        run: |
+          if [ "$REF" = live ]; then
+            REF="$(bash scripts/deploy/read-site-file.sh "$SITE_URL/commit.txt")"
+            if ! [[ "$REF" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "::error::$SITE_URL publishes no commit, so there is nothing to rebuild"
+              exit 1
+            fi
+          fi
+          version="$(bash scripts/deploy/read-quiz-list-version.sh)"
+          echo "ref=$REF" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout what to publish
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.source.outputs.ref }}
           persist-credentials: false
 
       - name: Enable Corepack
@@ -63,12 +92,15 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile --network-concurrency 1
 
+      # A change of this file on main reaches production with the next rebuild,
+      # without a deployment by hand.
+      #
       # The variables that are not here are off in production on purpose; the
       # README says which and why.
       - name: Build
         run: yarn build
         env:
-          VITE_SITE_URL: https://mypolitics.pl
+          VITE_SITE_URL: ${{ env.SITE_URL }}
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
           # The build stops when the API lists fewer quizzes than this, so
           # that a failed reading never takes the pages of quizzes off the
@@ -90,6 +122,14 @@ jobs:
           grep -q 'rel="canonical" href="https://mypolitics.pl/"' index.html
           grep -q '<loc>https://mypolitics.pl/quizzes</loc>' sitemap.xml
           grep -qx 'Sitemap: https://mypolitics.pl/sitemap.xml' robots.txt
+
+      # What rebuild-production.yml compares, and what "live" is read from.
+      - name: Add the commit and the version of the quiz lists
+        env:
+          VERSION: ${{ steps.source.outputs.version }}
+        run: |
+          git rev-parse HEAD > build/client/commit.txt
+          echo "$VERSION" > build/client/quiz-list-version.txt
 
       - name: Publish
         run: npx --yes wrangler@4.151.3 deploy --message "$(git rev-parse HEAD)"
