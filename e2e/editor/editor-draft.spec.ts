@@ -16,10 +16,9 @@ startWithDecidedConsent();
 
 const PHONE_VIEWPORT = { width: 390, height: 844 };
 
-// Drafts live in the browser: the scenario puts them there from a page of the
-// app, then opens the draft's address.
+// Drafts live in the browser: the scenario puts them there, then opens the
+// draft's address.
 const openDraft = async (page: Page, draftId: string) => {
-  await openPage(page, "/editor/not-a-draft");
   await seedDrafts(page, [draftWithItems, readyDraft]);
   await openPage(page, `/editor/${draftId}`);
   await expect(titleField(page)).toHaveValue(DRAFT_TITLE);

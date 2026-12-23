@@ -26,7 +26,6 @@ const draft = {
 };
 
 const open = async (page: Page, search = "") => {
-  await openPage(page, "/editor/not-a-draft");
   await seedDrafts(page, [draft]);
   await openPage(page, `/editor/${DRAFT_ID}${search}`);
 };

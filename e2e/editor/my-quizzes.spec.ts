@@ -136,10 +136,9 @@ const mockDeletableQuizzes = async (
   return deleted;
 };
 
-// Drafts live in the browser: the scenario puts them there from a page of the
-// app, then opens the list.
+// Drafts live in the browser: the scenario puts them there, then opens the
+// list.
 const openListWithDrafts = async (page: Page) => {
-  await openPage(page, "/editor");
   await seedDrafts(page, [draftWithItems, readyDraft]);
   await openPage(page, "/editor");
 };
@@ -539,7 +538,6 @@ test.describe("Feature: The author's quizzes", () => {
 
     await test.step("Given a draft of this browser with its copy on the account, listed once", async () => {
       await page.setViewportSize({ width: 1280, height: 900 });
-      await openPage(page, "/editor");
       await seedDrafts(page, [draftWithItems]);
       await seedAccountCopy(page, {
         draftId: DRAFT_ID,

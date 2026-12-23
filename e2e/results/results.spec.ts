@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
+import { expectFocusInside } from "../layout/expectFocusInside";
 import { openPage } from "../layout/openPage";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
 import { openFullResult } from "../survey/openFullResult";
@@ -442,7 +443,7 @@ test.describe("Feature: Results", () => {
     await test.step("Then a dialog shows its name and its description", async () => {
       const dialog = page.getByRole("dialog", { name: "Interwencjonizm" });
 
-      await expect(dialog).toBeVisible();
+      await expectFocusInside(dialog);
       await expect(dialog.getByText(INTERVENTIONISM_DESCRIPTION)).toBeVisible();
     });
 
@@ -476,7 +477,7 @@ test.describe("Feature: Results", () => {
     await test.step("Then a dialog shows its name and its description", async () => {
       const dialog = page.getByRole("dialog", { name: "Interwencjonizm" });
 
-      await expect(dialog).toBeVisible();
+      await expectFocusInside(dialog);
       await expect(dialog.getByText(INTERVENTIONISM_DESCRIPTION)).toBeVisible();
     });
 
