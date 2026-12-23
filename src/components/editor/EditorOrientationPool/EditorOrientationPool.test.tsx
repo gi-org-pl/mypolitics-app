@@ -2,6 +2,7 @@ import { act, fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { useEditorDraft } from "@/utils/editor/useEditorDraft";
+import { removeListItem } from "@/utils/quiz-draft/operations/removeListItem";
 import {
   createTestDraft,
   ORIENTATION_A,
@@ -92,12 +93,14 @@ describe("<EditorOrientationPool />", () => {
     });
   });
 
-  describe("when an orientation is deleted in its form", () => {
-    it("moves the focus to the pool", () => {
-      const DraftPool = () => {
-        const { draft } = useEditorDraft();
+  describe("given a pool that follows the draft", () => {
+    // The button beside the pool takes the orientation out of the draft
+    // without its form.
+    const DraftPool = () => {
+      const { draft, apply } = useEditorDraft();
 
-        return (
+      return (
+        <>
           <EditorOrientationPool
             groups={groups.map((group) => ({
               ...group,
@@ -107,13 +110,29 @@ describe("<EditorOrientationPool />", () => {
             }))}
             isPhone
           />
-        );
-      };
+          <button
+            type="button"
+            onClick={() =>
+              apply((current) =>
+                removeListItem(current, "orientations", ORIENTATION_A),
+              )
+            }
+          >
+            Take out
+          </button>
+        </>
+      );
+    };
+
+    const setupDraftPool = () =>
       renderWithI18n(
         <EditorDraftScene draft={createTestDraft()}>
           <DraftPool />
         </EditorDraftScene>,
       );
+
+    it("moves the focus to the pool when an orientation is deleted in its form", () => {
+      setupDraftPool();
       const pill = screen.getByRole("button", {
         name: "Edytuj orientację: Wolny rynek",
       });
@@ -125,6 +144,19 @@ describe("<EditorOrientationPool />", () => {
 
       expect(screen.queryByText("Wolny rynek")).toBeNull();
       expect(screen.getByRole("region", { name: "Orientacje" })).toHaveFocus();
+    });
+
+    it("leaves the focus alone when the form was closed and the orientation goes later", () => {
+      setupDraftPool();
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Edytuj orientację: Wolny rynek" }),
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Anuluj" }));
+      fireEvent.click(screen.getByRole("button", { name: "Take out" }));
+
+      expect(screen.queryByText("Wolny rynek")).toBeNull();
+      expect(document.body).toHaveFocus();
     });
   });
 });

@@ -42,7 +42,12 @@ export const MyQuizzes = ({
   const view = useMyQuizzesView(actions.quizzes);
   const listRef = useRef<HTMLUListElement>(null);
   const keys = view.visible.map(getMyQuizKey);
-  const removal = useRemovalFocus(keys, (key) =>
+  // The quizzes the filter hides count as still there: a quiz that could not
+  // be deleted and is filtered out later was not removed.
+  const hiddenKeys = actions.quizzes
+    .map(getMyQuizKey)
+    .filter((key) => !keys.includes(key));
+  const removal = useRemovalFocus([...hiddenKeys, ...keys], (key) =>
     key === undefined
       ? listRef.current
       : listRef.current?.querySelectorAll<HTMLElement>("article")[

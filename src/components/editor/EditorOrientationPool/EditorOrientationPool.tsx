@@ -51,10 +51,7 @@ export const EditorOrientationPool = ({
           }
           isDraggable={!isPhone}
           onCreate={form.openNew}
-          onOpen={(id) => {
-            removal.expect(id);
-            form.open(id);
-          }}
+          onOpen={form.open}
         />
       </div>
       {form.opened && (
@@ -62,6 +59,7 @@ export const EditorOrientationPool = ({
           key={form.opened.key}
           orientationId={form.opened.orientationId}
           isPhone={isPhone}
+          onDelete={removal.expect}
           onClose={form.close}
         />
       )}

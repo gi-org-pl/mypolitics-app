@@ -256,6 +256,28 @@ describe("<MyQuizzes />", () => {
     });
   });
 
+  describe("when a quiz that could not be deleted is filtered out", () => {
+    it("leaves the focus alone", async () => {
+      render(
+        {},
+        undefined,
+        createOperations({ remove: vi.fn().mockResolvedValue(false) }),
+      );
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Więcej: Szkoła marzeń" }),
+      );
+      fireEvent.click(screen.getByRole("menuitem", { name: "Usuń" }));
+      fireEvent.keyDown(screen.getByRole("slider"), { key: "End" });
+      await screen.findByRole("alert");
+      act(() => (document.activeElement as HTMLElement).blur());
+      fireEvent.click(screen.getByRole("button", { name: /^Do poprawy/ }));
+
+      expect(titles()).toEqual(["Miasto"]);
+      expect(document.body).toHaveFocus();
+    });
+  });
+
   describe("when deleting is cancelled", () => {
     it("keeps the draft", () => {
       const operations = createOperations();

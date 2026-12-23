@@ -9,9 +9,10 @@ import { useEditorOrientationForm } from "./utils/useEditorOrientationForm";
 export const EditorOrientationForm = ({
   orientationId,
   isPhone,
+  onDelete,
   onClose,
 }: EditorOrientationFormProps) => {
-  const form = useEditorOrientationForm(orientationId, onClose);
+  const form = useEditorOrientationForm(orientationId, onClose, onDelete);
 
   return (
     <OrientationForm
