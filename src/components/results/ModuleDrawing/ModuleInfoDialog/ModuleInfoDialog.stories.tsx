@@ -21,12 +21,27 @@ import {
 } from "@/utils/module-scene/sceneModules.fixtures";
 import { ModuleInfoDialog } from "./ModuleInfoDialog";
 
-const SHORT = "Ranking wartości najbliższych Twoim odpowiedziom.";
-const LONG =
-  "Wynik quizu prezentowany jest na osi pomiędzy początkującym samorządowcem a ekspertem. Każde pytanie dotyczy jednej z ustaw samorządowych.\n\nPytania ułożyliśmy z osobami, które na co dzień pracują w urzędach gmin. Najpierw sprawdzamy podstawy, potem przepisy, z którymi mało kto styka się poza urzędem.\n\nJeśli wynik zaskakuje, przeczytaj wyjaśnienia przy pytaniach: przy każdym podaliśmy artykuł ustawy.";
-
-const TYPICAL =
-  "Oś pokazuje, czy Twoje poglądy są bliższe Federalizmowi, czy Eurosceptycyzmowi.";
+// What the authors of the quizzes write about their modules.
+const DESCRIPTIONS = {
+  compass:
+    "Kompas pokazuje, czy bliżej Ci do miasta dla pieszych, czy dla kierowców - i jak wysoko ma ono rosnąć.",
+  short: "Dwa pytania o miasto, jedna mapa.",
+  axis: "Oś pokazuje, czy Twoje poglądy są bliższe Federalizmowi, czy Eurosceptycyzmowi.",
+  characters:
+    "Każdy ma w sobie coś z obu postaci. Zobacz, która częściej odpowiada za Ciebie.",
+  archetype:
+    "Trzy postacie, które spotkasz w każdym mieście. Wybieramy tę, z którą masz najwięcej wspólnych odpowiedzi.",
+  ranking:
+    "Pięć grup, które codziennie mijają się w drodze do pracy. Na górze ta, z którą zgadzasz się najczęściej.",
+  singleAxis:
+    "Im dłuższy pasek, tym więcej miejsca dla drzew, parków i łąk w Twoim mieście.",
+  cyclist: "Sprawdzamy, ile spraw w mieście da się załatwić Twoim rowerem.",
+  traits:
+    "Cecha to wyróżnienie za konsekwencję. Najczęściej zdobywa się jedną albo dwie.",
+  multiAxis:
+    "Trzy sprawy, o które miasta spierają się najczęściej: transport, zieleń i zabudowa.",
+  long: "Pytania ułożyliśmy po spacerach z osobami z siedmiu dzielnic. Każde dotyczy sprawy, o której naprawdę rozmawia się na osiedlu: parkingu, drzew, nowego bloku za oknem.\n\nNie ma tu dobrych ani złych wyników. Dwie osoby z tej samej ulicy mogą dostać zupełnie inny wynik, bo inaczej poruszają się po mieście.\n\nJeśli wynik zaskakuje, zajrzyj do wyjaśnień przy pytaniach: przy każdym piszemy, skąd się wzięło.",
+};
 
 const describeModule = (
   module: ResolvedModule,
@@ -37,7 +52,7 @@ const meta = {
   title: "Results/ModuleInfoDialog",
   component: ModuleInfoDialog,
   args: {
-    module: describeModule(SCENE_COMPASS, TYPICAL),
+    module: describeModule(SCENE_COMPASS, DESCRIPTIONS.compass),
     isOpen: true,
     onClose: fn(),
   },
@@ -50,11 +65,11 @@ type Story = StoryObj<typeof meta>;
 export const Compass: Story = {};
 
 export const CompassShortDescription: Story = {
-  args: { module: describeModule(SCENE_COMPASS, SHORT) },
+  args: { module: describeModule(SCENE_COMPASS, DESCRIPTIONS.short) },
 };
 
 export const CompassLongDescription: Story = {
-  args: { module: describeModule(SCENE_COMPASS, LONG) },
+  args: { module: describeModule(SCENE_COMPASS, DESCRIPTIONS.long) },
 };
 
 // On the results of a quiz the words are its author's, under their name.
@@ -71,16 +86,16 @@ export const CompassWithoutDescription: Story = {
 };
 
 export const DoubleAxis: Story = {
-  args: { module: describeModule(SCENE_AXIS, TYPICAL) },
+  args: { module: describeModule(SCENE_AXIS, DESCRIPTIONS.axis) },
 };
 
 // The poles of an axis can be drawn avatars as well as icons.
 export const DoubleAxisAvatars: Story = {
-  args: { module: describeModule(SCENE_AVATAR_AXIS, SHORT) },
+  args: { module: describeModule(SCENE_AVATAR_AXIS, DESCRIPTIONS.characters) },
 };
 
 export const DoubleAxisLongDescription: Story = {
-  args: { module: describeModule(SCENE_AXIS, LONG) },
+  args: { module: describeModule(SCENE_AVATAR_AXIS, DESCRIPTIONS.long) },
 };
 
 export const DoubleAxisWithoutDescription: Story = {
@@ -88,11 +103,11 @@ export const DoubleAxisWithoutDescription: Story = {
 };
 
 export const Archetype: Story = {
-  args: { module: describeModule(SCENE_ARCHETYPE, TYPICAL) },
+  args: { module: describeModule(SCENE_ARCHETYPE, DESCRIPTIONS.archetype) },
 };
 
 export const ArchetypeAvatar: Story = {
-  args: { module: describeModule(SCENE_AVATAR_ARCHETYPE, LONG) },
+  args: { module: describeModule(SCENE_AVATAR_ARCHETYPE, DESCRIPTIONS.long) },
 };
 
 export const ArchetypeWithoutMatch: Story = {
@@ -100,11 +115,11 @@ export const ArchetypeWithoutMatch: Story = {
 };
 
 export const HorizontalBar: Story = {
-  args: { module: describeModule(SCENE_RANKING, SHORT) },
+  args: { module: describeModule(SCENE_RANKING, DESCRIPTIONS.ranking) },
 };
 
 export const HorizontalBarCategories: Story = {
-  args: { module: describeModule(SCENE_CATEGORY_RANKING, LONG) },
+  args: { module: describeModule(SCENE_CATEGORY_RANKING, DESCRIPTIONS.long) },
 };
 
 // A selection that left nobody to rank is played with sample results.
@@ -113,24 +128,31 @@ export const HorizontalBarEmpty: Story = {
 };
 
 export const SingleAxis: Story = {
-  args: { module: describeModule(SCENE_SINGLE_AXIS, SHORT) },
+  args: { module: describeModule(SCENE_SINGLE_AXIS, DESCRIPTIONS.singleAxis) },
 };
 
 export const SingleAxisAvatar: Story = {
-  args: { module: describeModule(SCENE_AVATAR_SINGLE_AXIS, TYPICAL) },
+  args: {
+    module: describeModule(SCENE_AVATAR_SINGLE_AXIS, DESCRIPTIONS.cyclist),
+  },
 };
 
 export const Traits: Story = {
-  args: { module: describeModule(SCENE_TRAITS, SHORT) },
+  args: { module: describeModule(SCENE_TRAITS, DESCRIPTIONS.traits) },
 };
 
 // With no trait of the person the scene is about the first of the quiz.
 export const TraitsNoneEarned: Story = {
-  args: { module: describeModule({ ...SCENE_TRAITS, earnedIds: [] }, LONG) },
+  args: {
+    module: describeModule(
+      { ...SCENE_TRAITS, earnedIds: [] },
+      DESCRIPTIONS.long,
+    ),
+  },
 };
 
 export const MultiAxis: Story = {
-  args: { module: describeModule(SCENE_MULTI_AXIS, SHORT) },
+  args: { module: describeModule(SCENE_MULTI_AXIS, DESCRIPTIONS.multiAxis) },
 };
 
 // The axes of a module with one group have no titles, only their sides.

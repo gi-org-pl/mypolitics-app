@@ -43,7 +43,12 @@ export const ArchetypeToy = ({
       >
         {isNamed ? name : t`Brak dopasowania`}
       </p>
-      <MatchBar name={name} value={value} />
+      <MatchBar
+        orientation={orientation}
+        name={name}
+        value={value}
+        isNamed={isNamed}
+      />
     </div>
   );
 };

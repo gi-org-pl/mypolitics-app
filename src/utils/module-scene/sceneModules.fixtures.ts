@@ -204,6 +204,7 @@ export const SCENE_SINGLE_AXIS: ResolvedModuleOf<"single_axis"> = {
 export const SCENE_AVATAR_SINGLE_AXIS: ResolvedModuleOf<"single_axis"> = {
   ...SCENE_SINGLE_AXIS,
   id: "scene-avatar-single-axis",
+  title: "Na dwóch kółkach",
   entry: SCENE_AVATAR_AXIS.axis.start,
 };
 
