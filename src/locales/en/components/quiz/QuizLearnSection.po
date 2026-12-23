@@ -31,14 +31,17 @@ msgstr "What you will learn about yourself"
 msgid "Zobaczysz, co jest Ci najbliższe, i jak daleko do reszty."
 msgstr "You will see what is closest to you, and how far the rest is."
 
+msgid "Jeden z {archetypeCount, plural, one {# wyniku} few {# wyników} many {# wyników} other {# wyniku}}, z opisem i dopasowaniem w procentach."
+msgstr "One of {archetypeCount, plural, one {# result} other {# results}}, with a description and a match in percent."
+
 msgid "Znajomy"
 msgstr "Friend"
 
 msgid "Poznasz wynik, który najlepiej Cię opisuje."
 msgstr "You will meet the result that describes you best."
 
-msgid "Jeden z {archetypeCount} wyników, z opisem i dopasowaniem w procentach."
-msgstr "One of {archetypeCount} results, with a description and a match in percent."
+#~ msgid "Jeden z {archetypeCount} wyników, z opisem i dopasowaniem w procentach."
+#~ msgstr "One of {archetypeCount} results, with a description and a match in percent."
 
 msgid "Jedna z {archetypeCount} tożsamości, z opisem i dopasowaniem w procentach."
 msgstr "One of {archetypeCount} identities, with a description and a match in percent."

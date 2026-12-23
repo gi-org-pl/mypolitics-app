@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 
 import { ComparisonMode } from "@/types/comparison";
@@ -40,7 +41,7 @@ export const SummaryScore = ({
       </p>
       {isOrientation && (
         <p className="text-sm leading-5 text-gi-light-primary">
-          {t`Odpowiedzi na ${answered} z ${total} pytań`}
+          {t`Odpowiedzi na ${answered} z ${plural(total, { one: "# pytania", few: "# pytań", many: "# pytań", other: "# pytania" })}`}
         </p>
       )}
     </>

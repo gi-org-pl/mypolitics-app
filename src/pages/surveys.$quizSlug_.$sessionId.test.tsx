@@ -2,9 +2,10 @@ import { screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
 
+import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import LegacySurveyPage from "./surveys.$quizSlug_.$sessionId";
+import LegacySurveyPage, { meta } from "./surveys.$quizSlug_.$sessionId";
 
 const NOT_FOUND_HEADING = /to jest błąd 404/i;
 const QUESTIONNAIRE = "Kwestionariusz";
@@ -66,6 +67,17 @@ describe("<LegacySurveyPage />", () => {
       expect(router.state.location.pathname).toBe(
         "/surveys/nie-ma-takiego-quizu/abc",
       );
+    });
+
+    it("has the title of the not-found page and is not indexed", () => {
+      const tags = meta({
+        matches: [{ meta: getSiteMeta() }, { meta: [] }],
+      } as unknown as Parameters<typeof meta>[0]);
+
+      expect(tags).toContainEqual({
+        title: "Nie znaleziono strony | myPolitics",
+      });
+      expect(tags).toContainEqual({ name: "robots", content: "noindex" });
     });
   });
 });

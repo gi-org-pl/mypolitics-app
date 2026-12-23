@@ -1,4 +1,5 @@
 import { act, fireEvent, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import type { NewVersionResult, VersionTarget } from "@/types/draft-store";
@@ -149,6 +150,25 @@ describe("<NewVersionDialog />", () => {
 
       expect(onClose).toHaveBeenCalledTimes(1);
       expect(onPublish).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("given a parent with an inline close callback", () => {
+    it("keeps the focus in the reason while it is typed", async () => {
+      const user = userEvent.setup();
+      renderWithI18n(
+        <NewVersionDialog
+          target={TARGET}
+          onPublish={vi.fn()}
+          onClose={() => undefined}
+        />,
+      );
+
+      await user.click(reasonField());
+      await user.keyboard("Nowe pytania");
+
+      expect(reasonField()).toHaveValue("Nowe pytania");
+      expect(reasonField()).toHaveFocus();
     });
   });
 });

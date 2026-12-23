@@ -18,6 +18,7 @@ import type {
 } from "@/types/quiz-mock";
 import type { OwnResultModule } from "@/types/results";
 
+import { moveAnswerPoints } from "./moveAnswerPoints";
 import { toBundleImage } from "./toBundleImage";
 import { toBundleImages } from "./toBundleImages";
 
@@ -75,7 +76,9 @@ const textOf = <Item>(
 //   (`toBundleImage`), images inside packed JSON included;
 // - an orientation given a file of the asset library gets its address as
 //   its image (`toBundleImages`), as in the bundles of the old site's quizzes;
-// - an axis is renamed where `overrides.axisNames` says so.
+// - an axis is renamed where `overrides.axisNames` says so;
+// - the points of an answer go to another orientation where
+//   `overrides.answerPoints` says so (`moveAnswerPoints`).
 //
 // The bundle's tags are the ones given, which the generators take from
 // `toQuizApiTags`, so that they come from the one dictionary.
@@ -160,7 +163,10 @@ export const toApiQuizBundle = (
     }),
   );
 
-  const questions = [...survey.questions]
+  const questions = moveAnswerPoints(
+    survey.questions,
+    overrides.answerPoints ?? [],
+  )
     .sort((first, second) => first.position - second.position)
     .map((question): BundleQuestion => {
       const translations = questionTexts(question.id);

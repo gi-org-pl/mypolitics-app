@@ -683,6 +683,19 @@ describe("<ResultsComparison />", () => {
       await waitFor(() => expect(container.firstElementChild).toHaveFocus());
     });
 
+    it("moves the focus to the comparison with another orientation, whose chip is gone from the switch", async () => {
+      const { container } = renderComparison();
+
+      pick("Liberał");
+      const chip = within(
+        screen.getByRole("navigation", { name: "Inne orientacje" }),
+      ).getByRole("button", { name: /^Socjalista/ });
+      chip.focus();
+      fireEvent.click(chip);
+
+      await waitFor(() => expect(container.firstElementChild).toHaveFocus());
+    });
+
     it("leaves the focus alone when the tab is first drawn", () => {
       const { container } = renderComparison();
 

@@ -51,6 +51,10 @@ export const meta = ({ params, matches }: MetaArgs) =>
 // The standing address of the quiz in the hero (`HERO_ADDRESS`) leads to the
 // questionnaire of that quiz.
 //
+// A quiz replaced by a newer version while it was taken starts anew in that
+// version, at its identifier: a slug may lead to the old version for some
+// minutes more.
+//
 // Opened from a link after a finished attempt, the quiz starts anew
 // (`useNewAttempt`).
 //
@@ -107,6 +111,9 @@ export default function SurveyPage() {
             { viewTransition: isTransitionAllowed },
           );
         }}
+        onNewerVersionOpen={(surveyId) =>
+          navigate(PATHS.survey(surveyId, searchParams), { replace: true })
+        }
       />
       {load.status === SurveyLoadStatus.Ready && (
         <SurveyDebug survey={load.survey} />

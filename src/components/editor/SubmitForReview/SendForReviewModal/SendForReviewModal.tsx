@@ -10,6 +10,7 @@ import {
   INFO_DIALOG_CLASS_NAME,
   INFO_DIALOG_TITLE_CLASS_NAME,
 } from "@/constants/dialog";
+import { useStableCallback } from "@/utils/function/useStableCallback";
 import { ReviewCheck } from "./ReviewCheck/ReviewCheck";
 import type { SendForReviewModalProps } from "./SendForReviewModal.types";
 
@@ -22,6 +23,7 @@ export const SendForReviewModal = ({
   onCancel,
 }: SendForReviewModalProps) => {
   const { t } = useLingui();
+  const close = useStableCallback(onCancel);
   const checks = [
     t`pytania są rzeczowe i nikogo nie obrażają`,
     t`wyniki da się uczciwie policzyć`,
@@ -33,7 +35,7 @@ export const SendForReviewModal = ({
       <Modal
         closeLabel={t`Zamknij okno`}
         isOpen={isOpen}
-        onClose={onCancel}
+        onClose={close}
         className={INFO_DIALOG_CLASS_NAME}
         title={
           <span className={INFO_DIALOG_TITLE_CLASS_NAME}>

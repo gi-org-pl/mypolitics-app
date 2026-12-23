@@ -11,6 +11,7 @@ import {
   INFO_DIALOG_TEXT_CLASS_NAME,
   INFO_DIALOG_TITLE_CLASS_NAME,
 } from "@/constants/dialog";
+import { useStableCallback } from "@/utils/function/useStableCallback";
 import type { WithdrawReviewModalProps } from "./WithdrawReviewModal.types";
 
 // "Wycofać quiz ze sprawdzania?": the quiz goes back to a draft that can be
@@ -22,13 +23,14 @@ export const WithdrawReviewModal = ({
   onCancel,
 }: WithdrawReviewModalProps) => {
   const { t } = useLingui();
+  const close = useStableCallback(onCancel);
 
   return (
     <DialogPortal>
       <Modal
         closeLabel={t`Zamknij okno`}
         isOpen={isOpen}
-        onClose={onCancel}
+        onClose={close}
         className={INFO_DIALOG_CLASS_NAME}
         title={
           <span className={INFO_DIALOG_TITLE_CLASS_NAME}>

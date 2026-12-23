@@ -24,7 +24,8 @@ import { useLogoPlayId } from "./utils/useLogoPlayId";
 // stays put while the content under it moves. The logo leads to the home
 // page on every page, the educational section's included.
 export const Header = ({ routeId }: HeaderProps) => {
-  const { menuId, isOpen, menuRef, buttonRef, toggle, close } = useHeaderMenu();
+  const { menuId, isOpen, menuRef, buttonRef, toggle, close, onKeyDown } =
+    useHeaderMenu();
   const isFirstVisit = useFirstViewVisit(routeId);
   const logo = useLogoPlayId(isFirstVisit ? routeId : undefined);
   const transitionStyle = usePageTransitionName(HEADER_TRANSITION_NAME);
@@ -34,6 +35,7 @@ export const Header = ({ routeId }: HeaderProps) => {
     <header
       className="relative w-full border-b border-[#d4e1e4] bg-white"
       style={transitionStyle}
+      onKeyDown={onKeyDown}
     >
       <div className="mx-auto box-content flex max-w-300 items-center justify-between px-8 py-6">
         <Link

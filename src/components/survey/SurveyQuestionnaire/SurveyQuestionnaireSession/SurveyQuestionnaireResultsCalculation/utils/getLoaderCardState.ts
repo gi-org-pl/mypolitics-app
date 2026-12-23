@@ -15,6 +15,8 @@ export const getLoaderCardState = (run: {
 }): SurveyResultsCalculationState => {
   if (run.handIn === HandInState.NotSaved) return "failed-not-saved";
 
+  if (run.handIn === HandInState.Replaced) return "quiz-updated";
+
   if (run.handIn === HandInState.NotReady) return "failed-not-ready";
 
   return run.isReadyToLeave && run.link === ResultLinkState.NotSent

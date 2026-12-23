@@ -53,8 +53,8 @@ describe("<AdminQuizSlugs />", () => {
   });
 
   describe("when another address is made the main one", () => {
-    it("saves it first, the others in their order", () => {
-      const { onChange } = renderSlugs();
+    it("saves it first, the others in their order, and focuses the section", () => {
+      const { onChange, section } = renderSlugs();
 
       fireEvent.click(
         screen.getByRole("button", {
@@ -63,18 +63,20 @@ describe("<AdminQuizSlugs />", () => {
       );
 
       expect(onChange).toHaveBeenCalledWith(["retencja", "woda", "deszczowka"]);
+      expect(section).toHaveFocus();
     });
   });
 
   describe("when an address is removed", () => {
-    it("saves the list without it", () => {
-      const { onChange } = renderSlugs();
+    it("saves the list without it and focuses the section", () => {
+      const { onChange, section } = renderSlugs();
 
       fireEvent.click(
         screen.getByRole("button", { name: "Usuń: /quizzes/woda" }),
       );
 
       expect(onChange).toHaveBeenCalledWith(["deszczowka", "retencja"]);
+      expect(section).toHaveFocus();
     });
   });
 

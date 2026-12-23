@@ -23,11 +23,13 @@ import { useResultLink } from "./useResultLink";
 //
 // A run that is ready goes on through `onFinish`, once; when the link could
 // not be sent, the notice stands in for that and the see-results button goes
-// on. The session is never cleared and nothing is opened here.
+// on. When the quiz was replaced, starting over opens its newer version. The
+// session is never cleared and nothing is opened here.
 export const useResultsCalculation = ({
   survey,
   session,
   onFinish,
+  onNewerVersionOpen,
 }: SurveyPhaseContentProps): SurveyResultsCalculationProps => {
   const { i18n } = useLingui();
   const { locale } = i18n;
@@ -45,7 +47,10 @@ export const useResultsCalculation = ({
       ),
     [i18n, locale, sessionId],
   );
-  const handIn = useResultHandIn({ survey, session }, run);
+  const { state: handIn, newerSurveyId } = useResultHandIn(
+    { survey, session },
+    run,
+  );
   const link = useResultLink(session, handIn);
   const { lines, hasStayedLongEnough } = useLoaderLines(order, run);
   const isReady = isReadyToLeave({ handIn, link, hasStayedLongEnough });
@@ -72,5 +77,17 @@ export const useResultsCalculation = ({
     }
   }, [hasFailed]);
 
-  return { state, lines, onRetry: retry, onSeeResults: finish };
+  const startOver = useCallback(() => {
+    if (newerSurveyId !== undefined) {
+      onNewerVersionOpen?.(newerSurveyId);
+    }
+  }, [newerSurveyId, onNewerVersionOpen]);
+
+  return {
+    state,
+    lines,
+    onRetry: retry,
+    onStartOver: startOver,
+    onSeeResults: finish,
+  };
 };

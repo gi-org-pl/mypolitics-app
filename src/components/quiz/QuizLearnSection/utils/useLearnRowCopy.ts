@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 
 import type { QuizLearnRowKind } from "../QuizLearnSection.types";
@@ -26,7 +27,7 @@ export const useLearnRowCopy = (
           }
         : {
             title: t`Poznasz wynik, który najlepiej Cię opisuje.`,
-            text: t`Jeden z ${archetypeCount} wyników, z opisem i dopasowaniem w procentach.`,
+            text: t`Jeden z ${plural(archetypeCount, { one: "# wyniku", few: "# wyników", many: "# wyników", other: "# wyniku" })}, z opisem i dopasowaniem w procentach.`,
           };
     case "ranking":
       return {
