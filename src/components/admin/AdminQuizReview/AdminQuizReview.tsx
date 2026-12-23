@@ -11,9 +11,10 @@ import type { AdminQuizReviewProps } from "./AdminQuizReview.types";
 import { AdminQuizReviewHeader } from "./AdminQuizReviewHeader/AdminQuizReviewHeader";
 import { AdminQuizSlugs } from "./AdminQuizSlugs/AdminQuizSlugs";
 import { AdminQuizTags } from "./AdminQuizTags/AdminQuizTags";
+import { AdminQuizType } from "./AdminQuizType/AdminQuizType";
 
 // The review of one quiz (/admin/quizzes/:id): its header with the moves
-// its status allows, what the last step did, its topics and special tags,
+// its status allows, what the last step did, for an admin its type, its topics and special tags,
 // set with a press,
 // its addresses, and the quiz as a taker would meet it, read-only. Grey blocks while it is read, a retry when it could
 // not be, a way back when there is no such quiz.
@@ -25,6 +26,7 @@ export const AdminQuizReview = ({
   tagsFailure,
   heroElsewhere,
   slugs,
+  type,
   onRetry,
   onOpen,
   onOpenInEditor,
@@ -76,6 +78,7 @@ export const AdminQuizReview = ({
         owner={owner}
       />
       {notice && <AdminQuizNotice notice={notice} />}
+      {type && <AdminQuizType {...type} />}
       <AdminQuizTags
         tags={tags}
         failure={tagsFailure}

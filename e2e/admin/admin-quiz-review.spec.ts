@@ -4,6 +4,7 @@ import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { ADMIN_SURVEYS, mockAdminApi } from "./mockAdminApi";
 import {
   mockAdminQuizApi,
+  mockAdminQuizEditApi,
   mockAdminQuizSlugsApi,
   mockAdminQuizTagsApi,
 } from "./mockAdminQuizApi";
@@ -158,6 +159,48 @@ test.describe("Feature: The review of a quiz", () => {
       await expect(toggle).toHaveAccessibleDescription(
         `Głównym quizem jest też ${hero?.title}. Strona główna pokaże tylko jeden.`,
       );
+    });
+  });
+
+  test("Scenario: An admin makes a quiz official before it is published", async ({
+    page,
+  }) => {
+    let moves: unknown[] = [];
+    let edits: unknown[] = [];
+
+    await test.step("Given a quiz of the community in review open in the panel", async () => {
+      await mockAdminApi(page);
+      moves = await mockAdminQuizApi(page, WAITING.id);
+      edits = await mockAdminQuizEditApi(page, WAITING.id);
+      await page.goto(`/admin/quizzes/${WAITING.id}`);
+      await expect(page.getByText("Czeka na sprawdzenie")).toBeVisible();
+    });
+
+    const type = page.getByRole("region", { name: "Rodzaj quizu" });
+
+    await test.step("When they choose that it is official", async () => {
+      await expect(
+        type.getByRole("radio", { name: "Społecznościowy" }),
+      ).toBeChecked();
+      await type.getByText("Oficjalny").click();
+    });
+
+    await test.step("Then the API keeps the type and the quiz still waits for its review", async () => {
+      await expect(
+        type.getByRole("radio", { name: "Oficjalny" }),
+      ).toBeEnabled();
+      await expect(
+        type.getByRole("radio", { name: "Oficjalny" }),
+      ).toBeChecked();
+      await expect(page.getByText("Czeka na sprawdzenie")).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "Opublikuj" }),
+      ).toBeVisible();
+      expect(edits).toEqual([{ type: "OFFICIAL" }]);
+      expect(moves).toEqual([
+        { status: "DRAFT" },
+        { status: "READY_FOR_REVIEW" },
+      ]);
     });
   });
 

@@ -159,6 +159,31 @@ describe("<AdminQuizReview />", () => {
     });
   });
 
+  describe("given the type of the quiz, and none for a reviewer", () => {
+    it("offers it and passes a change on", () => {
+      const onChange = vi.fn();
+
+      setup({
+        type: {
+          type: "COMMUNITY",
+          isLocked: false,
+          isSaving: false,
+          onChange,
+          onSendAgain: vi.fn(),
+        },
+      });
+      fireEvent.click(screen.getByRole("radio", { name: "Oficjalny" }));
+
+      expect(onChange).toHaveBeenCalledWith("OFFICIAL");
+    });
+
+    it("shows no type without one", () => {
+      setup();
+
+      expect(screen.queryByRole("region", { name: "Rodzaj quizu" })).toBeNull();
+    });
+  });
+
   describe("given an admin and a reviewer who is not one", () => {
     it.each([
       [true, 1],

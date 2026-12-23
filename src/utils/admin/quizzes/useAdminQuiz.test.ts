@@ -111,6 +111,23 @@ describe("useAdminQuiz()", () => {
     });
   });
 
+  describe("when its type was saved", () => {
+    it("changes the type in place", async () => {
+      const load = vi.fn(async () => READY);
+      const { result } = renderHook(() => useAdminQuiz("s1", "pl", load));
+
+      act(() => result.current.applyType("OFFICIAL"));
+
+      expect(result.current.state).toEqual({ kind: "loading" });
+
+      await waitFor(() => expect(result.current.state.kind).toBe("ready"));
+      act(() => result.current.applyType("OFFICIAL"));
+
+      expect(result.current.state).toMatchObject({ type: "OFFICIAL" });
+      expect(load).toHaveBeenCalledTimes(1);
+    });
+  });
+
   describe("when the view goes away", () => {
     it("cancels the reading", () => {
       let signal: AbortSignal | undefined;

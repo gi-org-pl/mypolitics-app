@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { getAdminHttpClient } from "@/services/admin/client/getAdminHttpClient";
-import type { AdminQuizState, SurveyStatusChange } from "@/types/admin";
+import type {
+  AdminQuizState,
+  SurveyStatusChange,
+  SurveyType,
+} from "@/types/admin";
 
 import { readAdminQuiz } from "./readAdminQuiz";
 
@@ -26,6 +30,7 @@ export const useAdminQuiz = (
   state: AdminQuizState;
   reload: () => void;
   applyChange: (change: SurveyStatusChange) => void;
+  applyType: (type: SurveyType) => void; // the type an admin saved
   applyOwner: (ownerAccountId: string | undefined) => void;
 } => {
   const [attempt, setAttempt] = useState(0);
@@ -60,6 +65,14 @@ export const useAdminQuiz = (
     );
   }, []);
 
+  const applyType = useCallback((type: SurveyType) => {
+    setRead((current) =>
+      current?.state.kind === "ready"
+        ? { ...current, state: { ...current.state, type } }
+        : current,
+    );
+  }, []);
+
   const applyOwner = useCallback((ownerAccountId: string | undefined) => {
     setRead((current) =>
       current?.state.kind === "ready"
@@ -72,6 +85,7 @@ export const useAdminQuiz = (
     state: read?.key === key ? read.state : { kind: "loading" },
     reload,
     applyChange,
+    applyType,
     applyOwner,
   };
 };

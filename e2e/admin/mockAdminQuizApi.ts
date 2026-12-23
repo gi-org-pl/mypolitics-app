@@ -30,7 +30,7 @@ const answer = (route: Route, status: number, body?: unknown) =>
     headers: {
       "access-control-allow-origin": route.request().headers().origin ?? "*",
       "access-control-allow-credentials": "true",
-      "access-control-allow-methods": "GET, PUT, OPTIONS",
+      "access-control-allow-methods": "GET, PUT, PATCH, OPTIONS",
       "access-control-allow-headers": "Content-Type",
     },
     contentType: "application/json",
@@ -68,6 +68,25 @@ export const mockAdminQuizApi = async (page: Page, surveyId: string) => {
   );
 
   return moves;
+};
+
+// The edits of the quiz itself (PATCH /v1/survey/:id), over the quiz of
+// `mockAdminQuizApi`, which goes on answering the reads. Returns their bodies.
+export const mockAdminQuizEditApi = async (page: Page, surveyId: string) => {
+  const edits: unknown[] = [];
+
+  await page.route(
+    (url) => url.pathname.endsWith(`/v1/survey/${surveyId}`),
+    (route) => {
+      if (route.request().method() !== "PATCH") return route.fallback();
+
+      edits.push(route.request().postDataJSON());
+
+      return answer(route, 200, { id: surveyId });
+    },
+  );
+
+  return edits;
 };
 
 // The tags of the quiz (PUT /v1/survey/:id/tags), which answer the tags

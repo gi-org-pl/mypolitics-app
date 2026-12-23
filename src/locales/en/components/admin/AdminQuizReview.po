@@ -55,6 +55,9 @@ msgstr "Untitled quiz"
 msgid "Adres może mieć tylko małe litery bez polskich znaków, cyfry i pojedyncze myślniki."
 msgstr "An address can only have lower-case letters a-z, digits and single hyphens."
 
+msgid "Społecznościowy"
+msgstr "Community"
+
 msgid "główny"
 msgstr "main"
 
@@ -63,6 +66,9 @@ msgstr "main"
 
 msgid "Wróć do listy quizów"
 msgstr "Back to the quiz list"
+
+msgid "Rodzaj quizu"
+msgstr "Quiz type"
 
 msgid "Nie udało się otworzyć quizu w edytorze. Spróbuj za chwilę."
 msgstr "The quiz could not be opened in the editor. Try again in a moment."
@@ -94,6 +100,9 @@ msgstr "The status of the quiz changed in the meantime. This is the current one.
 msgid "Ustaw autora"
 msgstr "Set the author"
 
+msgid "Quiz jest teraz szkicem. Wyślij go ponownie do sprawdzenia."
+msgstr "The quiz is a draft now. Send it for review again."
+
 msgid "Tematy"
 msgstr "Topics"
 
@@ -121,6 +130,9 @@ msgstr "Axes ({0})"
 
 msgid "Nie udało się zapisać tagów. Spróbuj ponownie."
 msgstr "The tags could not be saved. Try again."
+
+msgid "Wyślij do sprawdzenia"
+msgstr "Send for review"
 
 msgid "Usuń z publikacji"
 msgstr "Remove from publication"
@@ -155,6 +167,9 @@ msgstr "Quiz rejected. The author will see the reason."
 #. placeholder {0}: survey.questions.length
 msgid "Pytania ({0})"
 msgstr "Questions ({0})"
+
+msgid "Oficjalny"
+msgstr "Official"
 
 msgid "Adresy"
 msgstr "Addresses"

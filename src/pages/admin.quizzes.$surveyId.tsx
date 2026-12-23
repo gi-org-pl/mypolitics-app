@@ -4,12 +4,14 @@ import { type MetaArgs, useOutletContext, useParams } from "react-router";
 import { AdminOwnerDialog } from "@/components/admin/AdminOwnerDialog/AdminOwnerDialog";
 import { AdminQuizMoveDialog } from "@/components/admin/AdminQuizMoveDialog/AdminQuizMoveDialog";
 import { AdminQuizReview } from "@/components/admin/AdminQuizReview/AdminQuizReview";
+import { QUIZ_TYPE_STATUSES } from "@/constants/admin";
 import { ADMIN_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
 import type { AdminOutletContext } from "@/types/admin";
 import { canManageAccounts } from "@/utils/admin/access/canManageAccounts";
 import { toAdminRefusal } from "@/utils/admin/access/toAdminRefusal";
 import { useAdminRefusal } from "@/utils/admin/access/useAdminRefusal";
+import { useAdminQuizType } from "@/utils/admin/quizzes/quiz-type/useAdminQuizType";
 import { useAdminQuiz } from "@/utils/admin/quizzes/useAdminQuiz";
 import { useAdminQuizActions } from "@/utils/admin/quizzes/useAdminQuizActions";
 import { useAdminQuizSlugs } from "@/utils/admin/quizzes/useAdminQuizSlugs";
@@ -40,7 +42,8 @@ export const meta = ({ matches, params }: MetaArgs) =>
 // status in place; one refused because the quiz changed meanwhile reads the
 // quiz again. A reading or a save of the tags or the addresses the API
 // refuses (the session ended, the role was taken away) goes to the guard of
-// the panel.
+// the panel. An admin also sets the type of a quiz that is not published yet:
+// official, or of the community.
 export default function AdminQuizRoute() {
   const { surveyId = "" } = useParams();
 
@@ -70,6 +73,12 @@ function QuizReviewPage({ surveyId }: { surveyId: string }) {
     surveyId,
     quiz.state.kind === "ready" ? quiz.state.details.slugs : undefined,
   );
+  const type = useAdminQuizType({
+    surveyId,
+    status: quiz.state.kind === "ready" ? quiz.state.status : undefined,
+    onSaved: quiz.applyType,
+    onStatusChanged: quiz.applyChange,
+  });
   const editor = useOpenInEditor(surveyId);
   const owner = useQuizOwner(
     quiz.state.kind === "ready" && canAssignOwner
@@ -84,6 +93,7 @@ function QuizReviewPage({ surveyId }: { surveyId: string }) {
   );
   useAdminRefusal(tags.failure && toAdminRefusal(tags.failure.kind));
   useAdminRefusal(slugs.failure && toAdminRefusal(slugs.failure.kind));
+  useAdminRefusal(type.failure && toAdminRefusal(type.failure.kind));
 
   return (
     <>
@@ -100,6 +110,18 @@ function QuizReviewPage({ surveyId }: { surveyId: string }) {
           failure: slugs.failure,
           onChange: slugs.change,
         }}
+        type={
+          quiz.state.kind === "ready" && canAssignOwner
+            ? {
+                type: type.wanted ?? quiz.state.type,
+                isLocked: !QUIZ_TYPE_STATUSES.includes(quiz.state.status),
+                isSaving: type.isSaving,
+                failure: type.failure,
+                onChange: (next) => void type.change(next),
+                onSendAgain: () => void type.sendAgain(),
+              }
+            : undefined
+        }
         onRetry={quiz.reload}
         onOpen={actions.open}
         onOpenInEditor={canOpenInEditor ? () => void editor.open() : undefined}
