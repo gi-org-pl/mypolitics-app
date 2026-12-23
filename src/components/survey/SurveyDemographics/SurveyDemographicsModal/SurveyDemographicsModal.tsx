@@ -8,7 +8,6 @@ import {
   INFO_DIALOG_TEXT_CLASS_NAME,
   INFO_DIALOG_TITLE_CLASS_NAME,
 } from "@/constants/dialog";
-import { useStableCallback } from "@/utils/function/useStableCallback";
 
 import type { SurveyDemographicsModalProps } from "./SurveyDemographicsModal.types";
 
@@ -17,7 +16,6 @@ export const SurveyDemographicsModal = ({
   onClose,
 }: SurveyDemographicsModalProps) => {
   const { t } = useLingui();
-  const close = useStableCallback(onClose);
   const descriptionId = useId();
 
   return (
@@ -25,7 +23,7 @@ export const SurveyDemographicsModal = ({
       <Modal
         closeLabel={t`Zamknij okno`}
         isOpen={isOpen}
-        onClose={close}
+        onClose={onClose}
         aria-describedby={descriptionId}
         className={INFO_DIALOG_CLASS_NAME}
         title={

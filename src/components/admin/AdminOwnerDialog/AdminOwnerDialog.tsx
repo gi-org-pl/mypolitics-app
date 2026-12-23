@@ -13,7 +13,6 @@ import {
 } from "@/constants/dialog";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { toAdminFailureMessage } from "@/utils/admin/toAdminFailureMessage";
-import { useStableCallback } from "@/utils/function/useStableCallback";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import { AdminDialogFailure } from "../AdminDialogFailure/AdminDialogFailure";
@@ -37,7 +36,6 @@ export const AdminOwnerDialog = ({
   searchAccounts,
 }: AdminOwnerDialogProps) => {
   const { t, i18n } = useLingui();
-  const close = useStableCallback(onCancel);
   const form = useOwnerForm(searchAccounts);
   const owner = form.isNoneSelected ? null : form.selectedId;
   const canConfirm = owner !== undefined && Boolean(form.reason.trim());
@@ -47,7 +45,7 @@ export const AdminOwnerDialog = ({
       <Modal
         closeLabel={t`Zamknij okno`}
         isOpen
-        onClose={close}
+        onClose={onCancel}
         className={INFO_DIALOG_CLASS_NAME}
         title={
           <span className={INFO_DIALOG_TITLE_CLASS_NAME}>

@@ -11,7 +11,6 @@ import {
   INFO_DIALOG_TEXT_CLASS_NAME,
   INFO_DIALOG_TITLE_CLASS_NAME,
 } from "@/constants/dialog";
-import { useStableCallback } from "@/utils/function/useStableCallback";
 import type { EditorConflictModalProps } from "./EditorConflictModal.types";
 
 // Another tab saved the draft after this one opened it, or another device
@@ -29,7 +28,6 @@ export const EditorConflictModal = ({
   onExport,
 }: EditorConflictModalProps) => {
   const { t } = useLingui();
-  const close = useStableCallback(onReload);
 
   return (
     <DialogPortal>
@@ -38,7 +36,7 @@ export const EditorConflictModal = ({
         isOpen={isOpen}
         isClosable={false}
         isCloseOnOverlayClick={false}
-        onClose={close}
+        onClose={onReload}
         className={INFO_DIALOG_CLASS_NAME}
         title={
           <span className={INFO_DIALOG_TITLE_CLASS_NAME}>
