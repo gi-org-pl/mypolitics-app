@@ -21,6 +21,7 @@ export const QuizLearnComparisonTrack = ({
       >
         <OrientationAvatar
           imageUrl={person.imageUrl}
+          avatar={person.avatar}
           color={person.color}
           size="large"
         />

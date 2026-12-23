@@ -79,6 +79,16 @@ describe("<PersonAvatar />", () => {
       expect(image).toHaveAttribute("alt", "");
     });
 
+    it("draws its avatar in place of its image", () => {
+      renderAvatar({
+        person: { ...orientation, avatar: { kind: "emoji", emoji: "🗽" } },
+      });
+
+      expect(screen.getByRole("img", { name: "Liberał" })).toBe(getAvatar());
+      expect(screen.getByTestId("avatar-renderer")).toHaveTextContent("🗽");
+      expect(getAvatar().querySelector("img")).toBeNull();
+    });
+
     it("leaves the disc alone when the image fails to load", () => {
       renderAvatar({ person: orientation });
 

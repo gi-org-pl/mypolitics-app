@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   FRIEND_ID,
   friendComparison,
+  linkedComparison,
   SECOND_FRIEND_ID,
   TAKER_ID,
 } from "../../ResultsComparison.fixtures";
@@ -37,6 +38,17 @@ describe("enterAnotherFriendId()", () => {
       expect(enter(TAKER_ID)).toEqual({
         ...open,
         entry: { friendId: TAKER_ID, refusal: FriendRefusal.Own },
+      });
+    });
+  });
+
+  describe("given a comparison opened from a link by someone who is not in it", () => {
+    it("refuses the result of the page as one already in the comparison", () => {
+      const linked = { ...linkedComparison, entry: { friendId: "" } };
+
+      expect(enterAnotherFriendId(linked, TAKER_ID, TAKER_ID)).toEqual({
+        ...linked,
+        entry: { friendId: TAKER_ID, refusal: FriendRefusal.Added },
       });
     });
   });

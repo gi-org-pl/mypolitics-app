@@ -560,6 +560,36 @@ describe("<NolanChart />", () => {
     });
   });
 
+  describe("given a group", () => {
+    const ola: NolanComparison = {
+      ...friend,
+      orientation: { id: "ola", type: "person", name: "Ola" },
+      horizontal: { start: 90, end: 10 },
+      vertical: { start: 10, end: 90 },
+    };
+
+    it("includes everyone on the map in its description", () => {
+      renderChart(EXTREME, { comparison: friend, comparisons: [friend, ola] });
+
+      expect(getMapDescription()).toBe(
+        "Skrajna fioletowa. Gospodarka: 1.0, Światopogląd: -1.0. Rafał: Centrum. Ola: Skrajna czerwona",
+      );
+    });
+
+    it("includes the others when the first one has no position", () => {
+      const placeless = { ...friend, vertical: { start: 68 } };
+
+      renderChart(EXTREME, {
+        comparison: placeless,
+        comparisons: [placeless, ola],
+      });
+
+      expect(getMapDescription()).toBe(
+        "Skrajna fioletowa. Gospodarka: 1.0, Światopogląd: -1.0. Ola: Skrajna czerwona",
+      );
+    });
+  });
+
   describe("given missing names", () => {
     it("falls back to the quadrant other name, then to the centre name", () => {
       const { unmount } = renderChart(MODERATE, {

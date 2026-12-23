@@ -4,14 +4,9 @@ import type { DrawnPerson } from "@/types/comparison";
 // name in a list; name: 32 px beside the name of a side; small: 40 px, one of
 // a group in the summary; regular: 48 px, one of two in the summary.
 export type PersonAvatarSize =
-  | "tiny"
-  | "list"
-  | "marker"
-  | "name"
-  | "small"
-  | "regular";
+  "tiny" | "list" | "marker" | "name" | "small" | "regular";
 
 export interface PersonAvatarProps {
-  person: Pick<DrawnPerson, "kind" | "name" | "color" | "imageUrl">;
+  person: Pick<DrawnPerson, "kind" | "name" | "color" | "imageUrl" | "avatar">;
   size?: PersonAvatarSize;
 }

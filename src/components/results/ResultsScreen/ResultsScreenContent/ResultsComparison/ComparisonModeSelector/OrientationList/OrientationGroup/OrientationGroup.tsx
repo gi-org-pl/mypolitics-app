@@ -1,5 +1,4 @@
 import { useLingui } from "@lingui/react/macro";
-import { useState } from "react";
 
 import {
   ORIENTATION_GROUP_PREVIEW,
@@ -9,10 +8,11 @@ import { FOCUS_CLASS_NAME } from "@/constants/focus";
 
 import { OrientationListItem } from "../OrientationListItem/OrientationListItem";
 import type { OrientationGroupProps } from "./OrientationGroup.types";
+import { useShowAll } from "./utils/useShowAll";
 
 // The orientations of one type, under the quiz's own name of the group or
 // else the name of the type: the first few, and a button that shows the
-// rest. A search lists every match.
+// rest and moves the focus to the first of them. A search lists every match.
 export const OrientationGroup = ({
   type,
   label: ownLabel,
@@ -21,7 +21,7 @@ export const OrientationGroup = ({
   onPick,
 }: OrientationGroupProps) => {
   const { i18n, t } = useLingui();
-  const [isOpen, setIsOpen] = useState(false);
+  const { isOpen, listRef, showAll } = useShowAll();
   const isCut =
     !isSearching && !isOpen && entries.length > ORIENTATION_GROUP_PREVIEW;
   const shown = isCut ? entries.slice(0, ORIENTATION_GROUP_PREVIEW) : entries;
@@ -32,7 +32,7 @@ export const OrientationGroup = ({
       <h3 className="text-sm leading-4 font-bold text-gi-light-primary">
         {label}
       </h3>
-      <ul className="flex min-w-0 flex-col gap-2">
+      <ul ref={listRef} className="flex min-w-0 flex-col gap-2">
         {shown.map(({ orientation, score, coverage }) => (
           <li key={orientation.id} className="flex min-w-0">
             <OrientationListItem
@@ -48,7 +48,7 @@ export const OrientationGroup = ({
         <button
           type="button"
           className={`self-center cursor-pointer rounded-full text-base leading-5 font-bold text-gi-primary underline-offset-2 hover:underline ${FOCUS_CLASS_NAME}`}
-          onClick={() => setIsOpen(true)}
+          onClick={showAll}
         >
           {t`Pokaż wszystkie (${entries.length})`}
         </button>

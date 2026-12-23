@@ -59,6 +59,7 @@ export const QuizLearnIdentity = ({
           >
             <OrientationAvatar
               imageUrl={orientation.imageUrl}
+              avatar={orientation.avatar}
               color={orientation.color}
               size="hero"
             />
