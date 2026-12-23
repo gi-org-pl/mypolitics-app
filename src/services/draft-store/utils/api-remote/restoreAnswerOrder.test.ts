@@ -226,6 +226,29 @@ describe("restoreAnswerOrder()", () => {
     });
   });
 
+  describe("given texts with spaces around them and an answer without a type", () => {
+    it("still writes the question out of order over", async () => {
+      const link = linkOf({ q1: [answer("A "), answer("B")] });
+      const { http, createId, routes } = setup([
+        {
+          questions: [
+            { id: "other", possibleAnswers: [{ text: "X", type: null }] },
+            ...copyOf({ "api-q1": custom("B", "A") }).questions,
+          ],
+        },
+        copyOf({ "new-1": custom("A", "B") }),
+      ]);
+
+      await restoreAnswerOrder(http, link, createId);
+
+      expect(routes()).toEqual([
+        READ,
+        "PUT /v1/survey/s1/questions/api-q1",
+        READ,
+      ]);
+    });
+  });
+
   describe("given answers that are not the ones sent", () => {
     it("writes nothing over them", async () => {
       const link = linkOf({ q1: [answer("A"), answer("B")] });

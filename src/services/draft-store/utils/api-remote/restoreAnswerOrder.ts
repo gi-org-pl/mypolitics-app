@@ -65,7 +65,7 @@ export const restoreAnswerOrder = async (
       ...question,
       texts: question.request.possibleAnswers
         .filter(({ type }) => type === "CUSTOM")
-        .map(({ text }) => text[sent.fields.defaultLanguage] ?? ""),
+        .map(({ text }) => text[sent.fields.defaultLanguage]?.trim() ?? ""),
     }))
     .filter(({ texts }) => texts.length > 1);
 

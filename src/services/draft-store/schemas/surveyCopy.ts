@@ -15,7 +15,7 @@ export const surveyCopyAnswersSchema = z.object({
     z.object({
       id: z.string(),
       possibleAnswers: z.array(
-        z.object({ text: z.string(), type: z.string() }),
+        z.object({ text: z.string().trim(), type: z.string().nullish() }),
       ),
     }),
   ),
