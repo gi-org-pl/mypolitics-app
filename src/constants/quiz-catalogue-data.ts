@@ -1413,6 +1413,26 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
         color: "#CC6F96",
         imageUrl:
           "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-251.5%20-315.5%201142.9%201142.9%22%20width%3D%22160%22%20height%3D%22160%22%20color%3D%22%23fff%22%20fill%3D%22currentColor%22%3E%3Cpath%20d%3D%22M351.2%204.8c3.2-2%206.6-3.3%2010-4.1c4.7-1%209.6-.9%2014.1%20.1c7.7%201.8%2014.8%206.5%2019.4%2013.6L514.6%20194.2c8.8%2013.1%2013.4%2028.6%2013.4%2044.4l0%2073.5c0%206.9%204.4%2013%2010.9%2015.2l79.2%2026.4C631.2%20358%20640%20370.2%20640%20384l0%2096c0%209.9-4.6%2019.3-12.5%2025.4s-18.1%208.1-27.7%205.5L431%20465.9c-56-14.9-95-65.7-95-123.7L336%20224c0-17.7%2014.3-32%2032-32s32%2014.3%2032%2032l0%2080c0%208.8%207.2%2016%2016%2016s16-7.2%2016-16l0-84.9c0-7-1.8-13.8-5.3-19.8L340.3%2048.1c-1.7-3-2.9-6.1-3.6-9.3c-1-4.7-1-9.6%20.1-14.1c1.9-8%206.8-15.2%2014.3-19.9zm-62.4%200c7.5%204.6%2012.4%2011.9%2014.3%2019.9c1.1%204.6%201.2%209.4%20.1%2014.1c-.7%203.2-1.9%206.3-3.6%209.3L213.3%20199.3c-3.5%206-5.3%2012.9-5.3%2019.8l0%2084.9c0%208.8%207.2%2016%2016%2016s16-7.2%2016-16l0-80c0-17.7%2014.3-32%2032-32s32%2014.3%2032%2032l0%20118.2c0%2058-39%20108.7-95%20123.7l-168.7%2045c-9.6%202.6-19.9%20.5-27.7-5.5S0%20490%200%20480l0-96c0-13.8%208.8-26%2021.9-30.4l79.2-26.4c6.5-2.2%2010.9-8.3%2010.9-15.2l0-73.5c0-15.8%204.7-31.2%2013.4-44.4L245.2%2014.5c4.6-7.1%2011.7-11.8%2019.4-13.6c4.6-1.1%209.4-1.2%2014.1-.1c3.5%20.8%206.9%202.1%2010%204.1z%22%2F%3E%3C%2Fsvg%3E",
+        avatar: {
+          kind: "drawing",
+          config: {
+            style: "01",
+            symbol: "fa-heart",
+            preset: "m",
+            parts: {
+              face: "round",
+              mouth: "smile",
+              hair: "crop",
+              glasses: "round",
+              top: "sweater",
+            },
+            colors: {
+              skin: "skin1",
+              hair: "lightBrown",
+              clothing: "lightBlue",
+            },
+          },
+        },
       },
     ],
   },
@@ -1934,6 +1954,10 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
       {
         name: "Znajomość przywódców świata",
         color: "#2878B5",
+        avatar: {
+          kind: "emoji",
+          emoji: "🌍",
+        },
       },
     ],
   },
@@ -1946,6 +1970,10 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
       {
         name: "Wiedza o Polsce",
         color: "#D52B3F",
+        avatar: {
+          kind: "emoji",
+          emoji: "🇵🇱",
+        },
       },
     ],
   },
@@ -1958,6 +1986,10 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
       {
         name: "Wiedza o 50 stanach USA",
         color: "#3276B1",
+        avatar: {
+          kind: "emoji",
+          emoji: "🇺🇸",
+        },
       },
     ],
   },
@@ -1970,18 +2002,96 @@ export const QUIZ_CATALOGUE_DATA: Record<string, QuizCatalogueData> = {
       {
         name: "Początkujący samorządowiec",
         color: "#B24C4C",
+        avatar: {
+          kind: "drawing",
+          config: {
+            style: "01",
+            symbol: "fa-house",
+            preset: "m",
+            parts: {
+              face: "oval",
+              mouth: "smile",
+              hair: "crop",
+              top: "tee",
+            },
+            colors: {
+              skin: "skin2",
+              hair: "dark",
+              clothing: "greenTee",
+            },
+          },
+        },
       },
       {
         name: "Świadomy samorządowiec",
         color: "#CC6F6F",
+        avatar: {
+          kind: "drawing",
+          config: {
+            style: "01",
+            symbol: "fa-house",
+            preset: "m",
+            parts: {
+              face: "oval",
+              mouth: "smile",
+              hair: "crop",
+              top: "tee",
+            },
+            colors: {
+              skin: "skin2",
+              hair: "darkBlonde",
+              clothing: "greenTee",
+            },
+          },
+        },
       },
       {
         name: "Doświadczony samorządowiec",
         color: "#B29C4C",
+        avatar: {
+          kind: "drawing",
+          config: {
+            style: "01",
+            symbol: "fa-house",
+            preset: "m",
+            parts: {
+              face: "oval",
+              mouth: "smile",
+              hair: "crop",
+              facialHair: "stubble",
+              top: "tee",
+            },
+            colors: {
+              skin: "skin2",
+              hair: "darkBlonde",
+              clothing: "greenTee",
+            },
+          },
+        },
       },
       {
         name: "Samorządowy ekspert",
         color: "#4CB25C",
+        avatar: {
+          kind: "drawing",
+          config: {
+            style: "01",
+            symbol: "fa-user-gear",
+            preset: "m",
+            parts: {
+              face: "oval",
+              mouth: "smile",
+              hair: "crop",
+              facialHair: "beard",
+              top: "tee",
+            },
+            colors: {
+              skin: "skin2",
+              hair: "darkBlonde",
+              clothing: "greenTee",
+            },
+          },
+        },
       },
     ],
   },
