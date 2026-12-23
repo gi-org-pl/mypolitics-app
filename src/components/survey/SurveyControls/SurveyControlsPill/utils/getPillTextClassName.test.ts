@@ -11,6 +11,14 @@ describe("getPillTextClassName()", () => {
     });
   });
 
+  describe("given the name of the quiz", () => {
+    it("keeps several words on one line and cuts them with an ellipsis", () => {
+      expect(getPillTextClassName("Czy znasz Polskę?", true)).toBe(
+        "truncate leading-6",
+      );
+    });
+  });
+
   describe("given a single word", () => {
     it("keeps it on one line and cuts it with an ellipsis", () => {
       expect(getPillTextClassName("Światopogląd")).toBe("truncate leading-6");
