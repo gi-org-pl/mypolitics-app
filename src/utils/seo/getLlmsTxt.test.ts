@@ -1,5 +1,8 @@
+import { existsSync } from "node:fs";
+
 import { describe, expect, it } from "vitest";
 
+import { PATHS } from "@/constants/paths";
 import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
 
 import { getLlmsTxt } from "./getLlmsTxt";
@@ -35,6 +38,12 @@ describe("getLlmsTxt()", () => {
     expect(linkLines("Jak liczymy wyniki")).toEqual([
       expect.stringContaining("(https://mypolitics.pl/static/whitepaper.pdf)"),
     ]);
+  });
+
+  it("links a method document the app serves itself", () => {
+    expect(existsSync(`public${new URL(PATHS.whitepaperPDF).pathname}`)).toBe(
+      true,
+    );
   });
 
   it("links the legal documents as Markdown", () => {
