@@ -9,9 +9,8 @@ import type { Toss } from "./PointThrow.types";
 const TOSS: Toss = {
   id: 1,
   from: document.createElement("i"),
-  to: document.createElement("i"),
   count: 2,
-  color: "#2f9e44",
+  targets: [{ to: document.createElement("i"), color: "#2f9e44" }],
 };
 
 describe("<PointThrow />", () => {
@@ -40,7 +39,7 @@ describe("<PointThrow />", () => {
   });
 
   describe("given an answer that gave points", () => {
-    it("throws each of them in its colour, one after the other", () => {
+    it("throws each of them, one after the other", () => {
       stubReducedMotion(false);
       render(<PointThrow toss={TOSS} />);
 
@@ -48,20 +47,23 @@ describe("<PointThrow />", () => {
 
       expect(layer.children).toHaveLength(2);
       expect(layer).toHaveAttribute("aria-hidden", "true");
-      expect(layer.firstChild).toHaveStyle({ "--point-color": "#2f9e44" });
       expect(animate.mock.calls.map(([, options]) => options)).toEqual([
         expect.objectContaining({ duration: FLIGHT_MS, delay: 0 }),
         expect.objectContaining({ delay: FLIGHT_GAP_MS }),
       ]);
     });
+  });
 
-    it("throws them in grey without a colour", () => {
+  describe("given an answer that counts for several", () => {
+    it("throws its points to each of them", () => {
       stubReducedMotion(false);
-      render(<PointThrow toss={{ ...TOSS, color: undefined }} />);
-
-      expect(screen.getByTestId("point-throw").firstChild).toHaveClass(
-        "bg-gi-dark-gray",
+      render(
+        <PointThrow
+          toss={{ ...TOSS, targets: [...TOSS.targets, ...TOSS.targets] }}
+        />,
       );
+
+      expect(animate).toHaveBeenCalledTimes(4);
     });
   });
 

@@ -13,29 +13,29 @@ msgstr "Each side is counted on its own, so both can score high."
 msgid "Każda odpowiedź daje punkty jednej ze stron."
 msgstr "Every answer gives points to one of the sides."
 
-msgid "Bliżej mi do strony „{first}”."
-msgstr "I feel closer to “{first}”."
+#~ msgid "Bliżej mi do strony „{first}”."
+#~ msgstr "I feel closer to “{first}”."
 
-msgid "Częściej przekonuje mnie „{first}”."
-msgstr "“{first}” convinces me more often."
+#~ msgid "Częściej przekonuje mnie „{first}”."
+#~ msgstr "“{first}” convinces me more often."
 
-msgid "W tej sprawie rację ma „{first}”."
-msgstr "“{first}” is right on this one."
+#~ msgid "W tej sprawie rację ma „{first}”."
+#~ msgstr "“{first}” is right on this one."
 
-msgid "W tej sprawie rację ma „{second}”."
-msgstr "“{second}” is right on this one."
+#~ msgid "W tej sprawie rację ma „{second}”."
+#~ msgstr "“{second}” is right on this one."
 
 msgid "{points, plural, one {+# punkt} few {+# punkty} many {+# punktów} other {+# punktu}} dla strony „{name}”."
 msgstr "{points, plural, one {+# point} other {+# points}} for “{name}”."
 
-msgid "Częściej przekonuje mnie „{second}”."
-msgstr "“{second}” convinces me more often."
+#~ msgid "Częściej przekonuje mnie „{second}”."
+#~ msgstr "“{second}” convinces me more often."
 
 msgid "Tym razem bez punktów dla strony „{name}”."
 msgstr "No points for “{name}” this time."
 
-msgid "Bliżej mi do strony „{second}”."
-msgstr "I feel closer to “{second}”."
+#~ msgid "Bliżej mi do strony „{second}”."
+#~ msgstr "I feel closer to “{second}”."
 
 msgid "Prawa strona"
 msgstr "Right side"

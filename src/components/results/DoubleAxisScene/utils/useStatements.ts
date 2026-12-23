@@ -1,4 +1,4 @@
-import { useLingui } from "@lingui/react/macro";
+import { useSampleStatements } from "@/utils/module-scene/useSampleStatements";
 
 import type { PoleSide, PoleValues } from "../DoubleAxisScene.types";
 import { getAskedSide } from "./getAskedSide";
@@ -8,16 +8,9 @@ export const useStatements = (
   names: Record<PoleSide, string>,
   own: PoleValues,
 ): string[] => {
-  const { t } = useLingui();
-  const first = names[getAskedSide(0, own)];
-  const second = names[getAskedSide(1, own)];
+  const speakFor = useSampleStatements();
+  const first = speakFor(names[getAskedSide(0, own)]);
+  const second = speakFor(names[getAskedSide(1, own)]);
 
-  return [
-    t`Bliżej mi do strony „${first}”.`,
-    t`Bliżej mi do strony „${second}”.`,
-    t`W tej sprawie rację ma „${first}”.`,
-    t`W tej sprawie rację ma „${second}”.`,
-    t`Częściej przekonuje mnie „${first}”.`,
-    t`Częściej przekonuje mnie „${second}”.`,
-  ];
+  return first.flatMap((statement, index) => [statement, second[index]]);
 };

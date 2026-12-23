@@ -1,18 +1,12 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
-import { AnswerScale } from "@/components/results/AnswerScale/AnswerScale";
+import type { PressAnswer } from "@/components/results/AnswerScale/AnswerScale.types";
+import { AnswerStage } from "@/components/results/AnswerStage/AnswerStage";
 import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
-import { PointThrow } from "@/components/results/PointThrow/PointThrow";
-import type { Toss } from "@/components/results/PointThrow/PointThrow.types";
-import { SampleStatement } from "@/components/results/SampleStatement/SampleStatement";
-import { SceneStage } from "@/components/results/SceneStage/SceneStage";
-import { SAMPLE_ANSWERS, SAMPLE_VALUE } from "@/constants/module-scene";
-import { AMBIENT_PACE_CLASS_NAME } from "@/constants/motion";
+import { SAMPLE_VALUE } from "@/constants/module-scene";
 import { useArrival } from "@/utils/module-scene/useArrival";
-import { useSampleQuestion } from "@/utils/module-scene/useSampleQuestion";
-import { useSceneValue } from "@/utils/module-scene/useSceneValue";
+import { useSampleAnswers } from "@/utils/module-scene/useSampleAnswers";
 
-import { NO_ANSWERS, NOBODY } from "./DoubleAxisScene.constants";
 import { DoubleAxisToy } from "./DoubleAxisToy/DoubleAxisToy";
 import { answerValues } from "./utils/answerValues";
 import { getAskedSide } from "./utils/getAskedSide";
@@ -31,8 +25,7 @@ interface DoubleAxisSceneProps {
 export const DoubleAxisScene = ({
   module: { axis, marker },
 }: DoubleAxisSceneProps) => {
-  const [answers, setAnswers] = useSceneValue(NO_ANSWERS);
-  const [toss, setToss] = useState<Toss | null>(null);
+  const { answers, toss, addAnswer } = useSampleAnswers();
   const startRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const portraitRefs = { start: startRef, end: endRef };
@@ -43,55 +36,33 @@ export const DoubleAxisScene = ({
   };
   const names = usePoleNames(axis);
   const statements = useStatements(names, own);
-  const index = answers.length % statements.length;
-  const question = useSampleQuestion(statements[index]);
   const line = useAnswerLine(own, answers, names);
   const values = hasArrived
     ? answerValues(own, answers)
     : { start: SAMPLE_VALUE, end: SAMPLE_VALUE };
 
-  const handleAnswer = (answer: number, from: Element) => {
+  const handleAnswer: PressAnswer = (answer, from) => {
     const side = getAskedSide(answers.length, own);
-    const to = portraitRefs[side].current;
+    const { color } = axis[side].orientation;
 
-    setAnswers([...answers, answer]);
-
-    if (to) {
-      setToss({
-        id: answers.length,
-        from,
-        to,
-        count: SAMPLE_ANSWERS[answer].points,
-        color: axis[side].orientation.color,
-      });
-    }
+    addAnswer(answer, from, [{ to: portraitRefs[side].current, color }]);
   };
 
   return (
-    <div className={`relative ${AMBIENT_PACE_CLASS_NAME}`}>
-      <SceneStage
-        toy={
-          <DoubleAxisToy
-            axis={axis}
-            marker={marker}
-            values={values}
-            portraitRefs={portraitRefs}
-          />
-        }
-        controls={
-          <>
-            <SampleStatement texts={statements} index={index} />
-            <AnswerScale
-              question={question}
-              answers={NOBODY}
-              people={[]}
-              onAnswer={handleAnswer}
-            />
-          </>
-        }
-        line={line}
-      />
-      <PointThrow toss={toss} />
-    </div>
+    <AnswerStage
+      toy={
+        <DoubleAxisToy
+          axis={axis}
+          marker={marker}
+          values={values}
+          portraitRefs={portraitRefs}
+        />
+      }
+      statements={statements}
+      answered={answers.length}
+      line={line}
+      toss={toss}
+      onAnswer={handleAnswer}
+    />
   );
 };

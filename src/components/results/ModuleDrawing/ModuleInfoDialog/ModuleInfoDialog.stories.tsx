@@ -5,9 +5,12 @@ import { fn } from "storybook/test";
 import type { ResolvedModule } from "@/types/results";
 import { QuizVoiceContext } from "@/utils/module-scene/quizVoiceContext";
 import {
+  SCENE_ARCHETYPE,
+  SCENE_AVATAR_ARCHETYPE,
   SCENE_AVATAR_AXIS,
   SCENE_AXIS,
   SCENE_COMPASS,
+  SCENE_LOW_ARCHETYPE,
 } from "@/utils/module-scene/sceneModules.fixtures";
 import { findModule } from "@/utils/result-modules/resolvedModules.fixtures";
 import { ModuleInfoDialog } from "./ModuleInfoDialog";
@@ -76,6 +79,18 @@ export const DoubleAxisLongDescription: Story = {
 
 export const DoubleAxisWithoutDescription: Story = {
   args: { module: describeModule(SCENE_AXIS) },
+};
+
+export const Archetype: Story = {
+  args: { module: describeModule(SCENE_ARCHETYPE, TYPICAL) },
+};
+
+export const ArchetypeAvatar: Story = {
+  args: { module: describeModule(SCENE_AVATAR_ARCHETYPE, LONG) },
+};
+
+export const ArchetypeWithoutMatch: Story = {
+  args: { module: describeModule(SCENE_LOW_ARCHETYPE) },
 };
 
 // A module without a scene keeps its illustration and the texts.

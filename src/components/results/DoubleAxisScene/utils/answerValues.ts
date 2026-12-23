@@ -1,8 +1,5 @@
-import {
-  SAMPLE_ANSWER_MAX_POINTS,
-  SAMPLE_ANSWERS,
-} from "@/constants/module-scene";
 import { addAnswers } from "@/utils/module-scene/addAnswers";
+import { toShares } from "@/utils/module-scene/toShares";
 
 import type { PoleSide, PoleValues } from "../DoubleAxisScene.types";
 import { getAskedSide } from "./getAskedSide";
@@ -17,11 +14,7 @@ export const answerValues = (
   const count = (side: PoleSide) =>
     addAnswers(
       own[side],
-      answers
-        .filter((_, index) => getAskedSide(index, own) === side)
-        .map(
-          (answer) => SAMPLE_ANSWERS[answer].points / SAMPLE_ANSWER_MAX_POINTS,
-        ),
+      toShares(answers.filter((_, index) => getAskedSide(index, own) === side)),
     );
 
   return { start: count("start"), end: count("end") };

@@ -8,7 +8,7 @@ import { ModuleInfoDialog } from "./ModuleInfoDialog";
 
 describe("<ModuleInfoDialog />", () => {
   describe("given a module type that has a scene", () => {
-    it.each(["nolan_chart", "double_axis"] as const)(
+    it.each(["nolan_chart", "double_axis", "archetype"] as const)(
       "loads it, and puts the author's words beside it: %s",
       async (type) => {
         renderWithI18n(

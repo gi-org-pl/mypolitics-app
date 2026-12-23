@@ -17,4 +17,9 @@ export const MODULE_SCENES: ModuleScenes = {
       ({ DoubleAxisScene }) => ({ default: DoubleAxisScene }),
     ),
   ),
+  archetype: lazy(() =>
+    import("@/components/results/ArchetypeScene/ArchetypeScene").then(
+      ({ ArchetypeScene }) => ({ default: ArchetypeScene }),
+    ),
+  ),
 };

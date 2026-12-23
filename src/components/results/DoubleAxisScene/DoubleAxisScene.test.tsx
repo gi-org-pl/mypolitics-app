@@ -52,9 +52,7 @@ describe("<DoubleAxisScene />", () => {
         "+2 punkty dla strony „Eurosceptycyzm”.",
       );
       expect(
-        screen
-          .getByText("Bliżej mi do strony „Federalizm”.")
-          .closest(".invisible"),
+        screen.getByText("„Federalizm” to coś dla mnie.").closest(".invisible"),
       ).toBeNull();
       expect(screen.getByTestId("point-throw").children).toHaveLength(2);
     });
@@ -115,7 +113,7 @@ describe("<DoubleAxisScene />", () => {
 
       expect(getSize("start")).toBe(getSize("end"));
       expect(
-        screen.getByText("Bliżej mi do strony „Lewa strona”."),
+        screen.getByText("„Lewa strona” to coś dla mnie."),
       ).toBeInTheDocument();
     });
   });

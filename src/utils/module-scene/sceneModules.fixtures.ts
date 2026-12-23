@@ -120,3 +120,30 @@ export const SCENE_AVATAR_AXIS: ResolvedModuleOf<"double_axis"> = {
     },
   },
 };
+
+export const SCENE_ARCHETYPE: ResolvedModuleOf<"archetype"> = {
+  type: "archetype",
+  id: "scene-archetype",
+  position: 3,
+  column: "start",
+  title: "Kim jesteś w mieście",
+  lowMatch: "no_match",
+  entries: [
+    createEntry("Kierowca z zasady", 31, "#c0632b", "fa-gears"),
+    createEntry("Miejski ogrodnik", 68, "#2f9e44", "fa-feather"),
+    createEntry("Bywalec rynku", 54, "#2f80ed", "fa-crown"),
+  ],
+};
+
+export const SCENE_AVATAR_ARCHETYPE: ResolvedModuleOf<"archetype"> = {
+  ...SCENE_ARCHETYPE,
+  id: "scene-avatar-archetype",
+  entries: [SCENE_AVATAR_AXIS.axis.start],
+};
+
+// Nobody close enough to be named.
+export const SCENE_LOW_ARCHETYPE: ResolvedModuleOf<"archetype"> = {
+  ...SCENE_ARCHETYPE,
+  id: "scene-low-archetype",
+  entries: [createEntry("Miejski ogrodnik", 41, "#2f9e44", "fa-feather")],
+};
