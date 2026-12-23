@@ -54,6 +54,24 @@ test.describe("Feature: A draft in the editor", () => {
     await expect(titleField(page)).toHaveValue("Miasto dla ludzi");
   });
 
+  test("Scenario: An author types a new title, stays in the field and finds it after a reload", async ({
+    page,
+  }) => {
+    // Given a draft saved in this browser
+    await openDraft(page, DRAFT_ID);
+
+    // When the author types a new title and does not leave the field
+    await titleField(page).fill("Miasto dla ludzi");
+    await expect(titleField(page)).toBeFocused();
+    await expect(page.getByRole("status").first()).toHaveText(
+      "Szkic · zapisano",
+    );
+
+    // Then the title is kept after a reload
+    await page.reload();
+    await expect(titleField(page)).toHaveValue("Miasto dla ludzi");
+  });
+
   test("Scenario: An author goes from 'Do uzupełnienia' to the question left without text", async ({
     page,
   }) => {
