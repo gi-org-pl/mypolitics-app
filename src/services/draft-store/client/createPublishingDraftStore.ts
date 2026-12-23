@@ -43,13 +43,15 @@ const SEND_ERRORS: Partial<Record<RemoteError, DraftStoreError>> = {
 // Where a save to the account that did not go through leaves the copy. No
 // account to keep it on - no session, an admin's session, a language the
 // API does not have, a draft without a title - is "off"; no answer is
-// "offline"; any other refusal is "failed".
+// "offline"; a copy another device may have changed is a "conflict"; any
+// other refusal is "failed".
 const SYNC_STATES: Partial<Record<RemoteError, AccountSyncState>> = {
   "signed-out": "off",
   forbidden: "off",
   language: "off",
   untitled: "off",
   unreachable: "offline",
+  "moved-on": "conflict",
 };
 
 // The statuses of a copy another device may have moved it to while this
@@ -68,7 +70,9 @@ const hasMovedOn = (link: PublicationLink, copy: CopyState): boolean =>
 
 // Whether the account has every change of the stored draft.
 const isSynced = (draft: QuizDraft, link: PublicationLink): boolean =>
-  link.sent !== null && link.syncedRevision === draft.revision;
+  link.sent !== null &&
+  link.attempt === undefined &&
+  link.syncedRevision === draft.revision;
 
 // The draft store of the editor once it talks to the API: the browser's
 // store keeps every draft and its edits, and the account of a signed-in
@@ -136,10 +140,17 @@ export const createPublishingDraftStore = (
 
   const readLink = async (id: string) => links.get(id).catch(() => undefined);
 
+  // Whether the account still holds a copy as this browser last knew it.
+  const isAsLeft = async ({ surveyId, fingerprint }: PublicationLink) =>
+    fingerprint !== undefined &&
+    (await remote.inspect(surveyId))?.fingerprint === fingerprint;
+
   // Remembers a copy written for the draft at `revision`. A copy that
   // replaced one the account can still delete - a draft or one sent back,
   // left behind because it could not be brought up to date - deletes it, so
-  // the account does not keep a second draft of the quiz.
+  // the account does not keep a second draft of the quiz. A copy that was
+  // never whole goes only while it is as this browser left it: another
+  // device may have written to it since.
   const keepCopy = async (
     previous: PublicationLink | undefined,
     copy: PublicationLink,
@@ -148,7 +159,8 @@ export const createPublishingDraftStore = (
     const isReplaced =
       previous !== undefined &&
       previous.surveyId !== copy.surveyId &&
-      EDITABLE_PUBLICATION_STATUSES.includes(previous.status);
+      EDITABLE_PUBLICATION_STATUSES.includes(previous.status) &&
+      (previous.sent !== null || (await isAsLeft(previous)));
     const isRemoved =
       isReplaced &&
       (await remote.remove(previous).then(
@@ -519,7 +531,8 @@ export const createPublishingDraftStore = (
     // after that, with only what changed. A copy waiting for review or
     // published is left to the review. Before a copy is written over, the
     // account is asked whether another device changed it since: then this
-    // browser stops with a conflict rather than mixing the two.
+    // browser stops with a conflict rather than mixing the two. For a copy a
+    // write broke off on, the write itself asks.
     syncToAccount: (id) =>
       inTurn(id, async (): Promise<AccountSyncState> => {
         const loaded = await local.load(id);
@@ -533,7 +546,11 @@ export const createPublishingDraftStore = (
           return "off";
         if (link && isSynced(draft, link)) return "saved";
 
-        if (link?.sent && EDITABLE_PUBLICATION_STATUSES.includes(link.status)) {
+        if (
+          link?.sent &&
+          !link.attempt &&
+          EDITABLE_PUBLICATION_STATUSES.includes(link.status)
+        ) {
           const copy = await remote.inspect(link.surveyId);
 
           if (copy && hasMovedOn(link, copy)) return "conflict";
