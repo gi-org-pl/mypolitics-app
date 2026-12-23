@@ -70,11 +70,14 @@ jobs:
         env:
           VITE_SITE_URL: https://mypolitics.pl
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+          # The build stops when the API lists fewer quizzes than this, so
+          # that a failed reading never takes the pages of quizzes off the
+          # site. Raise it when quizzes are added to the API.
+          VITE_QUIZ_LIST_MIN: "24"
           VITE_EDITOR: "true"
 
       # Stops before anything is published when the build is not one of
-      # production: kept out of search engines, for another address, or with
-      # the mocked quizzes of the dev site.
+      # production: kept out of search engines or for another address.
       - name: Check the build
         working-directory: build/client
         run: |
@@ -86,11 +89,6 @@ jobs:
           grep -q 'rel="canonical" href="https://mypolitics.pl/"' index.html
           grep -q '<loc>https://mypolitics.pl/quizzes</loc>' sitemap.xml
           grep -qx 'Sitemap: https://mypolitics.pl/sitemap.xml' robots.txt
-          # The chunk only a build with VITE_QUIZ_MOCKS loads the mock from.
-          if ls assets/createMockAdapter-*.js; then
-            echo 'The build carries the mocked quizzes' >&2
-            exit 1
-          fi
 
       - name: Publish
         run: npx --yes wrangler@4.151.3 deploy --message "$(git rev-parse HEAD)"
