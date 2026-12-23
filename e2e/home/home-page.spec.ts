@@ -327,6 +327,7 @@ test.describe("Feature: Home page", () => {
     const main = page.getByRole("main");
 
     await test.step("Given a user opens the home page on a laptop", async () => {
+      await mockSurveyApi(page);
       await page.setViewportSize(LAPTOP_WINDOW.size);
       await openHomePage(page);
     });
@@ -376,6 +377,7 @@ test.describe("Feature: Home page", () => {
     page,
   }) => {
     await test.step("Given a user opens the home page on a phone", async () => {
+      await mockSurveyApi(page);
       await page.setViewportSize(PHONE_WINDOW.size);
       await openHomePage(page);
     });

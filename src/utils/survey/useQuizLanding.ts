@@ -19,11 +19,11 @@ import { useTemporarySurvey } from "./useTemporarySurvey";
 // landing page; whether it is migrated decides only where it is taken):
 //
 // - a quiz of the API, read by the slug or the identifier in the address
-//   (`getQuiz`), or from the mock, where the mocks are on: its address is its
-//   main slug, or its identifier while it has none; migrated, it starts in
-//   this app's questionnaire at that address, otherwise in the legacy app,
-//   when that has it. An address that can name no quiz (`isQuizAddress`) is
-//   not asked for;
+//   (`getQuiz`), or from the mock when the API has none at the slug and the
+//   mocks are on: its address is its main slug, or its identifier while it has
+//   none; migrated, it starts in this app's questionnaire at that address,
+//   otherwise in the legacy app, when that has it. An address that can name no
+//   quiz (`isQuizAddress`) is not asked for;
 // - otherwise, once the API says it has no such quiz, a quiz of the temporary
 //   quiz data (read at the same time, so it is there by then), started in the
 //   legacy app;
