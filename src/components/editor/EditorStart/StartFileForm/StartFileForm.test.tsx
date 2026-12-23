@@ -24,14 +24,8 @@ const renderForm = (props: Partial<StartFileFormProps> = {}) => {
 const pasteField = () =>
   screen.getByRole("textbox", { name: "albo wklej treść pliku" });
 
-// jsdom's File has no text(), so the file brings its own.
-const createFile = (name: string, text: string) => {
-  const file = new File([text], name, { type: "application/json" });
-
-  Object.defineProperty(file, "text", { value: async () => text });
-
-  return file;
-};
+const createFile = (name: string, content: BlobPart) =>
+  new File([content], name, { type: "application/json" });
 
 describe("<StartFileForm />", () => {
   describe("given nothing chosen yet", () => {
@@ -98,13 +92,8 @@ describe("<StartFileForm />", () => {
 
     it("says when the browser cannot read it, until text is pasted", async () => {
       const { fileInput, onChange } = renderForm({ error: "not-json" });
-      const file = new File(["x"], "zablokowany.json");
+      const file = createFile("zablokowany.json", new Uint8Array([0xb3]));
 
-      Object.defineProperty(file, "text", {
-        value: async () => {
-          throw new Error("NotReadableError");
-        },
-      });
       await userEvent.setup().upload(fileInput, file);
 
       expect(

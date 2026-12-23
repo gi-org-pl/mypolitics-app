@@ -1,13 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { readFileText } from "./readFileText";
 
-// jsdom's File has no text(), so the files here bring their own.
-const createFiles = (...files: { name: string; text: string }[]) =>
-  files.map(({ name, text }) => ({
-    name,
-    text: async () => text,
-  })) as unknown as FileList;
+const createFiles = (...files: { name: string; text: BlobPart }[]) =>
+  files.map(({ name, text }) => new File([text], name)) as unknown as FileList;
 
 describe("readFileText()", () => {
   describe("given no file list", () => {
@@ -43,19 +39,28 @@ describe("readFileText()", () => {
 
   describe("given a file the browser cannot read", () => {
     it("answers its name, marked unreadable", async () => {
-      const files = [
-        {
-          name: "zablokowany.json",
-          text: async () => {
-            throw new Error("NotReadableError");
-          },
+      vi.spyOn(FileReader.prototype, "readAsArrayBuffer").mockImplementation(
+        () => {
+          throw new Error("NotReadableError");
         },
-      ] as unknown as FileList;
+      );
 
-      expect(await readFileText(files)).toEqual({
-        name: "zablokowany.json",
-        isUnreadable: true,
-      });
+      expect(
+        await readFileText(createFiles({ name: "zablokowany.json", text: "" })),
+      ).toEqual({ name: "zablokowany.json", isUnreadable: true });
+      vi.restoreAllMocks();
+    });
+  });
+
+  describe("given a file saved in another encoding than UTF-8", () => {
+    it("marks it unreadable instead of losing its letters", async () => {
+      const windows1250 = new Uint8Array([0x7a, 0xb3, 0x6f, 0x74, 0x79]);
+
+      expect(
+        await readFileText(
+          createFiles({ name: "stary.json", text: windows1250 }),
+        ),
+      ).toEqual({ name: "stary.json", isUnreadable: true });
     });
   });
 });
