@@ -1,8 +1,10 @@
 import { AI_REPLY_MAX_LENGTH } from "@/constants/ai-authoring";
 
 // A fenced code block of Markdown, with or without a language after the
-// opening fence: what is between the fences.
-const FENCE_PATTERN = /```[^\n`]*\n([\s\S]*?)```/g;
+// opening fence: what is between the fences. Backticks with a quotation mark
+// after them on the same line are inside a text of the JSON, which always ends
+// on its line, and do not close the block.
+const FENCE_PATTERN = /```[^\n`]*\n([\s\S]*?)```(?![^\n"]*")/g;
 
 // The JSON object in a reply of an AI assistant, as text. Assistants put it
 // in a code block, often with words before and after it: the longest block

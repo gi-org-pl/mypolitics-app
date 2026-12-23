@@ -80,7 +80,21 @@ describe("<QuizThumbnail />", () => {
       expect(container).toHaveTextContent("F");
       expect(container.querySelector("img")).toBeNull();
     });
+
+    it("shows a whole emoji when the name starts with one", () => {
+      render(
+        <QuizThumbnail
+          slug="klimat"
+          name="🌳 Klimat"
+          colors={["#1E88E5"]}
+          orientations={[]}
+        />,
+      );
+
+      expect(screen.getByText("🌳")).toBeInTheDocument();
+    });
   });
+
   describe("given no shift", () => {
     it("rests on the first orientation", () => {
       const { container } = render(

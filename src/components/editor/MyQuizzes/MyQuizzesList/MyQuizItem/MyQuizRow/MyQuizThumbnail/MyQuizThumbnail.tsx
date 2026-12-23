@@ -34,7 +34,7 @@ export const MyQuizThumbnail = ({
             size="thumbnail"
           />
         ) : (
-          (title?.charAt(0) ?? "?")
+          Array.from(title ?? "?")[0]
         )}
       </span>
     </span>

@@ -29,7 +29,7 @@ export const toMyQuizFromDraft = (
 ): MyQuiz => ({
   id: summary.id,
   source: "device",
-  title: summary.title || undefined,
+  title: summary.title?.trim() || undefined,
   status: toStatus(summary),
   ...(summary.reviewNote ? { reviewNote: summary.reviewNote } : {}),
   changedAt: summary.updatedAt,
