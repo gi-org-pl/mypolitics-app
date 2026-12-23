@@ -147,3 +147,46 @@ export const SCENE_LOW_ARCHETYPE: ResolvedModuleOf<"archetype"> = {
   id: "scene-low-archetype",
   entries: [createEntry("Miejski ogrodnik", 41, "#2f9e44", "fa-feather")],
 };
+
+export const SCENE_RANKING: Extract<
+  ResolvedModuleOf<"horizontal_bar">,
+  { visibleRows: number; entries: unknown }
+> = {
+  type: "horizontal_bar",
+  id: "scene-ranking",
+  position: 4,
+  column: "start",
+  title: "Z kim Ci po drodze",
+  visibleRows: 5,
+  entries: [
+    createEntry("Kierowcy", 38, "#c0632b", "fa-gears"),
+    createEntry("Rowerzyści", 71, "#2f9e44", "fa-feather"),
+    createEntry("Pasażerowie", 52, "#2f80ed", "fa-crown"),
+    createEntry("Piesi", 64, "#8443e9", "fa-church"),
+    createEntry("Turyści", 22, "#b57459", "fa-check-to-slot"),
+  ].map((entry) => ({ ...entry, isOfficial: false })),
+};
+
+export const SCENE_CATEGORY_RANKING: Extract<
+  ResolvedModuleOf<"horizontal_bar">,
+  { categories: unknown }
+> = {
+  type: "horizontal_bar",
+  id: "scene-category-ranking",
+  position: 5,
+  column: "start",
+  title: "Twoje wyniki w kategoriach",
+  visibleRows: 5,
+  categories: [
+    {
+      id: "transport",
+      name: "Transport",
+      entries: SCENE_RANKING.entries.slice(0, 3),
+    },
+    {
+      id: "greenery",
+      name: "Zieleń",
+      entries: SCENE_RANKING.entries.slice(2),
+    },
+  ],
+};

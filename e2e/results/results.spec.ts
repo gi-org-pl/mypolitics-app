@@ -209,18 +209,29 @@ test.describe("Feature: Results", () => {
       await getButton(page, "Informacje: Partie").click();
     });
 
-    await test.step("Then a dialog shows the title, an illustration of how a ranking works, and the description of the module under it", async () => {
+    await test.step("Then a dialog shows the title, the ranking of the person, and the description of the module", async () => {
       const dialog = page.getByRole("dialog", { name: "Partie" });
-      const illustration = dialog.getByRole("list", {
-        name: "Ranking: paski od najbliższej do najdalszej orientacji.",
-      });
 
       await expect(dialog).toBeVisible();
-      await expect(illustration).toBeVisible();
       await expect(dialog.getByText(PARTIES_DESCRIPTION)).toBeVisible();
-      expect((await getBox(illustration)).y).toBeLessThan(
-        (await getBox(dialog.getByText(PARTIES_DESCRIPTION))).y,
+      await expect(dialog.getByRole("status")).toHaveText(
+        "Jedna odpowiedź może dać punkty kilku wynikom.",
       );
+    });
+
+    await test.step("And a sample answer moves the ranking in the dialog, until they go back to their result", async () => {
+      const dialog = page.getByRole("dialog", { name: "Partie" });
+      const rows = dialog.getByRole("listitem");
+      const ownRows = await rows.allTextContents();
+
+      await dialog.getByRole("button", { name: "Zdecydowanie za" }).click();
+      await expect
+        .poll(() => rows.allTextContents(), "the ranking has moved")
+        .not.toEqual(ownRows);
+      await dialog.getByRole("button", { name: "Wróć do wyniku" }).click();
+      await expect
+        .poll(() => rows.allTextContents(), "the ranking is the result again")
+        .toEqual(ownRows);
     });
 
     await test.step("When they close the dialog", async () => {
@@ -239,15 +250,13 @@ test.describe("Feature: Results", () => {
       await getButton(page, "Informacje: Tożsamość").click();
     });
 
-    await test.step("Then the dialog explains how an archetype works, in words that fit any quiz", async () => {
+    await test.step("Then the dialog shows how an archetype is found, in words that fit any quiz", async () => {
       const dialog = page.getByRole("dialog", { name: "Tożsamość" });
 
       await expect(dialog).toBeVisible();
-      await expect(
-        dialog.getByText(
-          /^Możliwy wynik quizu z najwyższym procentem dopasowania, pokazany jako postać z opisem\./,
-        ),
-      ).toBeVisible();
+      await expect(dialog.getByRole("status")).toHaveText(
+        "Im więcej wspólnych odpowiedzi, tym bliższe dopasowanie.",
+      );
 
       await dialog
         .getByRole("button", { name: "Zamknij", exact: true })

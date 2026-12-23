@@ -9,8 +9,10 @@ import {
   SCENE_AVATAR_ARCHETYPE,
   SCENE_AVATAR_AXIS,
   SCENE_AXIS,
+  SCENE_CATEGORY_RANKING,
   SCENE_COMPASS,
   SCENE_LOW_ARCHETYPE,
+  SCENE_RANKING,
 } from "@/utils/module-scene/sceneModules.fixtures";
 import { findModule } from "@/utils/result-modules/resolvedModules.fixtures";
 import { ModuleInfoDialog } from "./ModuleInfoDialog";
@@ -91,6 +93,19 @@ export const ArchetypeAvatar: Story = {
 
 export const ArchetypeWithoutMatch: Story = {
   args: { module: describeModule(SCENE_LOW_ARCHETYPE) },
+};
+
+export const HorizontalBar: Story = {
+  args: { module: describeModule(SCENE_RANKING, SHORT) },
+};
+
+export const HorizontalBarCategories: Story = {
+  args: { module: describeModule(SCENE_CATEGORY_RANKING, LONG) },
+};
+
+// A selection that left nobody to rank is played with sample results.
+export const HorizontalBarEmpty: Story = {
+  args: { module: describeModule({ ...SCENE_RANKING, entries: [] }) },
 };
 
 // A module without a scene keeps its illustration and the texts.

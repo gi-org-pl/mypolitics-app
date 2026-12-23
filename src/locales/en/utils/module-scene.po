@@ -7,6 +7,9 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+msgid "„{name}”"
+msgstr "“{name}”"
+
 msgid "Wynik"
 msgstr "Result"
 

@@ -1,26 +1,26 @@
-import { useLingui } from "@lingui/react/macro";
+import { useLingui } from "@lingui/react";
 import { describe, expect, it } from "vitest";
 
 import { renderHookWithI18n } from "./renderHookWithI18n";
 
-const useGreeting = ({ name }: { name: string }): string => {
-  const { t } = useLingui();
+const useNameWithLocale = ({ name }: { name: string }): string => {
+  const { i18n } = useLingui();
 
-  return t({ id: "greeting", message: `Cześć, ${name}` });
+  return `${name}: ${i18n.locale}`;
 };
 
 describe("renderHookWithI18n", () => {
   describe("given a hook that needs the language", () => {
     it("runs it with its props, and again with new ones", () => {
-      const { result, rerender } = renderHookWithI18n(useGreeting, {
+      const { result, rerender } = renderHookWithI18n(useNameWithLocale, {
         name: "Ala",
       });
 
-      expect(result.current).toBe("Cześć, Ala");
+      expect(result.current).toBe("Ala: pl");
 
       rerender({ name: "Ola" });
 
-      expect(result.current).toBe("Cześć, Ola");
+      expect(result.current).toBe("Ola: pl");
     });
   });
 });

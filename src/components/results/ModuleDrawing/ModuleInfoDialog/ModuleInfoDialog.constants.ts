@@ -22,4 +22,9 @@ export const MODULE_SCENES: ModuleScenes = {
       ({ ArchetypeScene }) => ({ default: ArchetypeScene }),
     ),
   ),
+  horizontal_bar: lazy(() =>
+    import("@/components/results/HorizontalBarScene/HorizontalBarScene").then(
+      ({ HorizontalBarScene }) => ({ default: HorizontalBarScene }),
+    ),
+  ),
 };

@@ -158,21 +158,24 @@ describe("<ModuleDrawing />", () => {
     it.each([
       ["none", undefined],
       ["only spaces", "   "],
-    ])("opens a dialog that explains the module type: %s", (_, description) => {
-      renderModule({ ...findModule("horizontal_bar"), description });
+    ])(
+      "opens a dialog that explains the module type: %s",
+      async (_, description) => {
+        renderModule({ ...findModule("horizontal_bar"), description });
 
-      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
-      fireEvent.click(
-        screen.getByRole("button", { name: "Informacje: Partie" }),
-      );
+        fireEvent.click(
+          screen.getByRole("button", { name: "Informacje: Partie" }),
+        );
 
-      expect(
-        within(screen.getByRole("dialog", { name: "Partie" })).getByText(
-          /^Lista możliwych wyników quizu od najlepiej do najsłabiej dopasowanego\./,
-        ),
-      ).toBeVisible();
-    });
+        expect(
+          await within(
+            screen.getByRole("dialog", { name: "Partie" }),
+          ).findByRole("status", {}, { timeout: 10_000 }),
+        ).toHaveTextContent("Jedna odpowiedź może dać punkty kilku wynikom.");
+      },
+    );
   });
 
   describe("given a record with a description", () => {
@@ -190,7 +193,7 @@ describe("<ModuleDrawing />", () => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
 
-    it("opens a dialog with the title and the description when the info action is used", () => {
+    it("opens a dialog with the title and the description when the info action is used", async () => {
       renderModule(module);
 
       fireEvent.click(
@@ -199,7 +202,9 @@ describe("<ModuleDrawing />", () => {
 
       const dialog = screen.getByRole("dialog", { name: "Partie" });
 
-      expect(within(dialog).getByText(DESCRIPTION)).toBeVisible();
+      expect(
+        await within(dialog).findByText(DESCRIPTION, {}, { timeout: 10_000 }),
+      ).toBeVisible();
     });
 
     it("hands the focus back to the info action when the dialog is closed", async () => {

@@ -1,0 +1,30 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Jedna odpowiedź może dać punkty kilku wynikom."
+msgstr "One answer can give points to several results."
+
+msgid "Punkty dla: {list}."
+msgstr "Points for: {list}."
+
+#. placeholder {0}: places.length
+msgid "{0, plural, one {W tej sprawie rację ma {list}.} few {W tej sprawie rację mają {list}.} many {W tej sprawie rację mają {list}.} other {W tej sprawie rację mają {list}.}}"
+msgstr "{0, plural, one {{list} is right on this one.} other {{list} are right on this one.}}"
+
+msgid "„{name}” wychodzi na prowadzenie."
+msgstr "“{name}” takes the lead."
+
+msgid "Wynik {letter}"
+msgstr "Result {letter}"
+
+msgid "Tym razem nikt nie dostaje punktów."
+msgstr "Nobody gets points this time."
+
+msgid "Tu liczą się tylko pytania z kategorii „{category}”."
+msgstr "Only the questions of the category “{category}” count here."

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { RankedEntry } from "../../../RankedRow/RankedRow.types";
+import type { RankedEntry } from "@/components/results/RankedRow/RankedRow.types";
 import { getEntryId } from "./getEntryId";
 
 describe("getEntryId()", () => {

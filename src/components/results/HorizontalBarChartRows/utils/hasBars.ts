@@ -1,9 +1,8 @@
+import type { RankedEntry } from "@/components/results/RankedRow/RankedRow.types";
 import type { RankedComparison } from "@/types/results";
 import { isNumber } from "@/utils/number/isNumber";
 import { getComparisonEntry } from "@/utils/results/getComparisonEntry";
 import { getGroupEntries } from "@/utils/results/getGroupEntries";
-
-import type { RankedEntry } from "../../../RankedRow/RankedRow.types";
 
 // Whether the rows of a ranking draw bars: as soon as one of its entries, or
 // the other side of a comparison - or anyone of a group - on one of them, has

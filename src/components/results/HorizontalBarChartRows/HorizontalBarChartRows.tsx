@@ -1,3 +1,5 @@
+import { RankedRow } from "@/components/results/RankedRow/RankedRow";
+import type { RankedEntry } from "@/components/results/RankedRow/RankedRow.types";
 import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import type { RankedComparison } from "@/types/results";
 import { type KeyedItem, withKeys } from "@/utils/array/withKeys";
@@ -6,8 +8,6 @@ import { getGroupEntries } from "@/utils/results/getGroupEntries";
 import { animateExit } from "@/utils/transition/animateExit";
 import { usePresentItems } from "@/utils/transition/usePresentItems";
 import { useSlideOnReorder } from "@/utils/transition/useSlideOnReorder";
-import { RankedRow } from "../../RankedRow/RankedRow";
-import type { RankedEntry } from "../../RankedRow/RankedRow.types";
 import { getEntryId } from "./utils/getEntryId";
 import { hasBars } from "./utils/hasBars";
 

@@ -2,10 +2,10 @@ import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { RankedEntry } from "@/components/results/RankedRow/RankedRow.types";
 import { FADE_IN_CLASS_NAME } from "@/constants/motion";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-import type { RankedEntry } from "../../RankedRow/RankedRow.types";
 import { HorizontalBarChartRows } from "./HorizontalBarChartRows";
 
 const entry = (name: string, value?: number): RankedEntry => ({

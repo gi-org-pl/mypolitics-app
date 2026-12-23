@@ -1,9 +1,7 @@
 import { describe, expect, it } from "vitest";
-
+import type { RankedEntry } from "@/components/results/RankedRow/RankedRow.types";
 import type { RankedComparison } from "@/types/results";
 import { createOrientation } from "@/utils/vitest/createOrientation";
-
-import type { RankedEntry } from "../../../RankedRow/RankedRow.types";
 import { hasBars } from "./hasBars";
 
 const entry = (id: string, value?: number): RankedEntry => ({
