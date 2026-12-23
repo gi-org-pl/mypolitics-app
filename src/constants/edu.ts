@@ -238,7 +238,7 @@ export const EDU_GUIDE_CHAPTERS: EduCardItem[] = [
     id: "educational-quizzes",
     icon: "rules",
     heading: msg`Czym są quizy edukacyjne`,
-    text: msg`Quiz, który uczy: każde pytanie ma wyjaśnienie tematu.`,
+    text: msg`Quiz, który uczy: wiele pytań ma wyjaśnienie tematu.`,
   },
   {
     id: "in-class",

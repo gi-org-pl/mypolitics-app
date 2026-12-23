@@ -47,6 +47,23 @@ describe("<OpenGroup />", () => {
       ).toEqual(["Światopogląd — Progresywizm"]);
     });
 
+    it("says in the heading that the sides of the headline axis are equal", () => {
+      renderGroup(
+        {},
+        {
+          ...worldview,
+          axes: [
+            createAxisPair("a", "Progresywizm", "Tradycjonalizm", 50, 50),
+            ...worldview.axes.slice(1),
+          ],
+        },
+      );
+
+      expect(screen.getByRole("heading", { level: 3 }).textContent).toBe(
+        "Światopogląd — Remis",
+      );
+    });
+
     it("renders the headline bar, then every other axis as a labelled bar, in the given order", () => {
       renderGroup();
 
@@ -130,7 +147,7 @@ describe("<OpenGroup />", () => {
         {},
         {
           axes: [
-            createAxisPair("a", "", "", 50, 50),
+            createAxisPair("a", "", "", 60, 40),
             createAxisPair("b", "Pacyfizm", "Militaryzm", 5, 95),
           ],
         },

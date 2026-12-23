@@ -8,8 +8,8 @@ import type { AxisComparison, AxisGroup } from "../MultiAxisChart.types";
 import { getAxisComparison } from "../utils/getAxisComparison";
 import { getAxisGroup } from "../utils/getAxisGroup";
 import { getGroupMotionId } from "../utils/getGroupMotionId";
-import { getLeadName } from "../utils/getLeadName";
 import { useGroupName } from "../utils/useGroupName";
+import { useLeadTitle } from "../utils/useLeadTitle";
 import { PreviewIcons } from "./PreviewIcons/PreviewIcons";
 
 interface GroupListItemProps {
@@ -33,6 +33,7 @@ export const GroupListItem = ({
   const name = useGroupName(group);
 
   const [headline] = group.axes;
+  const leadTitle = useLeadTitle(headline);
 
   return (
     <li data-testid="multi-axis-chart-group">
@@ -40,7 +41,7 @@ export const GroupListItem = ({
         <div data-motion-id={getGroupMotionId(headline.id)}>
           <AxisRow
             name={group.name}
-            leadName={getLeadName(headline)}
+            leadName={leadTitle}
             start={headline.start}
             end={headline.end}
             marker={marker}
