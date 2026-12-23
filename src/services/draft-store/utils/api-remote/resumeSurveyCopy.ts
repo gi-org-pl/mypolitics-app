@@ -13,6 +13,7 @@ import type {
   SurveyPayload,
 } from "@/types/survey-publish";
 import { isDeepEqual } from "@/utils/object/isDeepEqual";
+import { toStableJson } from "@/utils/object/toStableJson";
 
 import { assertSenderDraft, type Sender } from "./assertSenderDraft";
 import { OwnershipError } from "./OwnershipError";
@@ -23,11 +24,17 @@ interface ResumeOptions {
   sender: Sender;
 }
 
-// A payload without the ids of its questions and sections: a write that
-// broke off did not tell all of them.
+// A payload to compare a copy by. It is without the ids of its questions and
+// sections: a write that broke off did not tell all of them. The answers of a
+// question are in one fixed order, each as many times as it occurs: the API
+// can return them in another order than they were sent in, and only the end of
+// a whole send brings it back (`restoreAnswerOrder`).
 const toContent = ({ questions, sections, ...rest }: SurveyPayload) => ({
   ...rest,
-  questions: questions.map(({ request }) => request),
+  questions: questions.map(({ request }) => ({
+    ...request,
+    possibleAnswers: request.possibleAnswers.map(toStableJson).sort(),
+  })),
   sections: sections.map(({ request }) => request),
 });
 

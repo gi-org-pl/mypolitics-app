@@ -7,17 +7,22 @@ import { MOCK_DEFAULT_COLOR } from "@/constants/quiz-mocks";
 import { quizBundleSchema } from "@/services/api/schemas/quizBundle";
 import { toQuizBundle } from "@/services/api/utils/quiz-bundle/toQuizBundle";
 import type { LegacyQuizFiles } from "@/types/quiz-mock";
+import { getContrastRatio } from "@/utils/color/getContrastRatio";
 import { toOrientationColor } from "@/utils/orientation/toOrientationColor";
 import { isOrientationIconId } from "@/utils/orientation-icon/isOrientationIconId";
 
 import { TEMPORARY_RESULT_MODULE_LISTS } from "./index";
-import { TEMPORARY_MOCKED_QUIZZES } from "./mocked-quizzes";
+import {
+  TEMPORARY_DRAFT_QUIZZES,
+  TEMPORARY_MOCKED_QUIZZES,
+} from "./mocked-quizzes";
 import { TEMPORARY_ORIENTATION_AVATARS } from "./orientation-avatars";
 import { TEMPORARY_ORIENTATION_COLORS } from "./orientation-colors";
 import { TEMPORARY_ORIENTATION_NAMES } from "./orientation-names";
 
 // The colours the old quizzes get in place of the old site's (#550, #775),
-// as the committed bundles carry them.
+// and a quiz made as a draft in place of none, as the committed bundles carry
+// them.
 
 const readJson = (file: string): unknown =>
   JSON.parse(
@@ -109,6 +114,9 @@ describe("TEMPORARY_ORIENTATION_COLORS", () => {
         }
       });
 
+      // A quiz made as a draft has no data of the old site.
+      if (TEMPORARY_DRAFT_QUIZZES.includes(slug)) return;
+
       it("keeps the colour of an orientation drawn by its own image", () => {
         // Built with the corrected names, which the colours are given by.
         const { survey } = toQuizBundle(
@@ -140,4 +148,47 @@ describe("TEMPORARY_ORIENTATION_COLORS", () => {
       });
     },
   );
+
+  describe("given the bundle of local-government", () => {
+    const WHITE_TEXT_CONTRAST = 4.5;
+    const { survey, axes } = quizBundleSchema.parse(
+      readJson("quiz-bundle-local-government.json"),
+    );
+    const colorOf = (id: string) =>
+      toOrientationColor(
+        survey.orientations.find((orientation) => orientation.id === id)?.color,
+      );
+
+    it("gives every orientation a colour white text reads on", () => {
+      for (const { id, generalName } of survey.orientations) {
+        const contrast = getContrastRatio(colorOf(id), "#ffffff") ?? 0;
+
+        expect([generalName.pl, contrast >= WHITE_TEXT_CONTRAST]).toEqual([
+          generalName.pl,
+          true,
+        ]);
+      }
+    });
+
+    it.each(["IDENTITY", "VALUE"])("gives each %s its own colour", (type) => {
+      const colors = survey.orientations
+        .filter((orientation) => orientation.type === type)
+        .map(({ id }) => colorOf(id));
+
+      expect(colors.length).toBeGreaterThan(1);
+      expect(new Set(colors).size).toBe(colors.length);
+    });
+
+    it("gives the two sides of every axis different colours", () => {
+      expect(axes.length).toBeGreaterThan(0);
+
+      for (const { negativeOrientations, positiveOrientations } of axes) {
+        const negative = negativeOrientations.map(colorOf);
+
+        for (const id of positiveOrientations) {
+          expect(negative).not.toContain(colorOf(id));
+        }
+      }
+    });
+  });
 });

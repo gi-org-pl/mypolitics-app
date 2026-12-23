@@ -55,6 +55,7 @@ export const SignInFlowSignUp = ({
       onProviderSelect={onProviderSelect}
       onSubmit={registration.register}
       onCaptchaUnavailable={registration.markCaptchaUnavailable}
+      onCaptchaReady={registration.markCaptchaReady}
     />
   );
 };

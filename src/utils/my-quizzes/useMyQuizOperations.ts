@@ -58,7 +58,12 @@ export const useMyQuizOperations = (
           .withdraw(quizId, loaded.draft.revision)
           .catch(() => undefined);
 
-        return withdrawn?.ok === true;
+        // The list may show an older status: a quiz that already came back
+        // to its author became a draft again when it was read above.
+        return (
+          withdrawn !== undefined &&
+          (withdrawn.ok || withdrawn.error === "not-in-review")
+        );
       },
       changeStatus: (quizId, status) =>
         changeQuizStatus(getOwnerQuizzesHttp(), quizId, status),

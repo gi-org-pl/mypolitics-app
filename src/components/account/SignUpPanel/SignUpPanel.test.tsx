@@ -13,6 +13,7 @@ const renderPanel = (props: Partial<SignUpPanelProps> = {}) => {
     onProviderSelect: vi.fn(),
     onSubmit: vi.fn(),
     onCaptchaUnavailable: vi.fn(),
+    onCaptchaReady: vi.fn(),
   };
   renderWithI18n(
     <MemoryRouter>
