@@ -66,7 +66,14 @@ export const QuizList = ({ quizzes, intro }: QuizListProps) => {
           onChange={list.changeFilters}
           onClear={list.clearOptions}
         />
-        <div role="tabpanel" id={panel.id} aria-labelledby={panel.labelledBy}>
+        <div
+          ref={list.panelRef}
+          role="tabpanel"
+          id={panel.id}
+          aria-labelledby={panel.labelledBy}
+          tabIndex={-1}
+          className="outline-none"
+        >
           {list.shown.length > 0 ? (
             <QuizGrid quizzes={list.shown} headingLevel={2} />
           ) : (
