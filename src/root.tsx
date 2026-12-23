@@ -28,6 +28,7 @@ import { PAGE_FRAME_CLASS_NAME } from "./constants/layout";
 import { messages as plMessages } from "./locales/pl/messages";
 import { getSiteMeta } from "./utils/document/getSiteMeta";
 import { usePageTransitionMark } from "./utils/page-transition/usePageTransitionMark";
+import { HISTORY_INDEX_SCRIPT } from "./utils/router/historyIndexScript";
 import { listenForStaleChunks } from "./utils/router/listenForStaleChunks";
 import { useOnNavigation } from "./utils/router/useOnNavigation";
 import { releaseScrollRoom } from "./utils/scroll/reserveScrollRoom";
@@ -91,6 +92,8 @@ export function Layout({ children }: { children: ReactNode }) {
       <body>
         {children}
         <ScrollRestoration />
+        {/* After the scroll restoration, which may replace the whole state. */}
+        <script dangerouslySetInnerHTML={{ __html: HISTORY_INDEX_SCRIPT }} />
         <Scripts />
       </body>
     </html>

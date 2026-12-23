@@ -19,6 +19,7 @@ import App, {
   meta,
 } from "./root";
 import { withParentMeta } from "./utils/document/withParentMeta";
+import { HISTORY_INDEX_SCRIPT } from "./utils/router/historyIndexScript";
 import { reserveScrollRoom } from "./utils/scroll/reserveScrollRoom";
 import { stubReducedMotion } from "./utils/vitest/stubReducedMotion";
 
@@ -221,6 +222,18 @@ describe("root Layout", () => {
       expect(
         document.head.querySelector('meta[property="og:title"]'),
       ).toHaveAttribute("content", SHELL_TITLE);
+    });
+
+    it("numbers the entry of the page after the scroll restoration has written its key", () => {
+      renderRoot();
+
+      const scripts = [...document.body.querySelectorAll("script")].map(
+        (script) => script.innerHTML,
+      );
+      const index = scripts.indexOf(HISTORY_INDEX_SCRIPT);
+
+      expect(index).toBeGreaterThan(0);
+      expect(scripts[index - 1]).toContain("history.replaceState({ key }");
     });
 
     it("links the favicon as an SVG and as an icon file with three sizes", () => {
