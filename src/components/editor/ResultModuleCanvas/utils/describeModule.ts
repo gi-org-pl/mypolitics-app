@@ -25,9 +25,9 @@ export const describeModule = (
   return {
     typeName,
     name: module.copies.title?.trim() || typeName,
-    hasTitleField: (
-      (RESULT_MODULE_KEYS[module.type] as readonly string[] | undefined) ?? []
-    ).includes("title"),
+    hasTitleField:
+      Object.hasOwn(RESULT_MODULE_KEYS, module.type) &&
+      (RESULT_MODULE_KEYS[module.type] as readonly string[]).includes("title"),
     notice: i18n._(texts.notice),
     emptyText: i18n._(texts.empty),
   };

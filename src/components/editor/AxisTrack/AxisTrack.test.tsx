@@ -71,12 +71,15 @@ describe("<AxisTrack />", () => {
   });
 
   describe("given a type the table does not know", () => {
-    it("names the ends by their sides", () => {
-      setup("radar");
+    it.each(["radar", "constructor"])(
+      "names the ends of %s by their sides",
+      (kind) => {
+        setup(kind);
 
-      expect(screen.getByText("start")).toBeTruthy();
-      expect(ends[0]).toMatchObject({ isSingle: false });
-    });
+        expect(screen.getByText("start")).toBeTruthy();
+        expect(ends[0]).toMatchObject({ isSingle: false });
+      },
+    );
   });
 
   describe("given the outline axis", () => {
