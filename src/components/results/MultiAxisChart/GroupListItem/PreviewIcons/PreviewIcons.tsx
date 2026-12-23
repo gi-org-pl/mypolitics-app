@@ -12,8 +12,13 @@ export const PreviewIcons = ({ axes, side }: PreviewIconsProps) => (
     data-testid={`multi-axis-chart-preview-${side}`}
     className={`flex h-4 min-w-0 flex-wrap overflow-hidden pl-1 ${side === "start" ? "justify-start" : "justify-end"}`}
   >
-    {getPreviewIcons(axes, side).map((imageUrl, index) => (
-      <PreviewIcon key={index} imageUrl={imageUrl} />
+    {getPreviewIcons(axes, side).map(({ imageUrl, avatar, color }, index) => (
+      <PreviewIcon
+        key={index}
+        imageUrl={imageUrl}
+        avatar={avatar}
+        color={color}
+      />
     ))}
   </span>
 );

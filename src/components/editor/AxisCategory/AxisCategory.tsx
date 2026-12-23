@@ -4,6 +4,7 @@ import chevronIcon from "@/assets/icons/chevron-down.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { TINT_CLASS_NAME, TURN_CLASS_NAME } from "@/constants/motion";
+import { useCategoryName } from "@/utils/editor/useCategoryName";
 import { useMenuPopover } from "@/utils/menu/useMenuPopover";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import type { AxisCategoryProps } from "./AxisCategory.types";
@@ -20,9 +21,10 @@ export const AxisCategory = ({
   onChange,
 }: AxisCategoryProps) => {
   const { t } = useLingui();
+  const toName = useCategoryName();
   const menu = useMenuPopover();
   const category = categories.find(({ id }) => id === value.categoryId);
-  const name = category?.name ?? t`Bez kategorii`;
+  const name = toName(category);
 
   return (
     <div className="relative inline-flex max-w-full" onKeyDown={menu.onKeyDown}>
