@@ -20,6 +20,7 @@ export const SurveyQuestionnaire = ({
   onRetry,
   onFinish,
   onResultOpen,
+  onNewerVersionOpen,
 }: SurveyQuestionnaireProps) => (
   <div className="@container w-full">
     <div className="w-full overflow-x-clip rounded-4xl bg-gi-ash p-3 @xs:p-4 @sm:p-6">
@@ -35,6 +36,7 @@ export const SurveyQuestionnaire = ({
           survey={load.survey}
           onFinish={onFinish}
           onResultOpen={onResultOpen}
+          onNewerVersionOpen={onNewerVersionOpen}
         />
       )}
     </div>
