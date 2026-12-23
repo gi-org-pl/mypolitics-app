@@ -12,6 +12,7 @@ import { QuizOrientationList } from "./QuizOrientationList/QuizOrientationList";
 import {
   MIN_ORIENTATION_COUNT,
   ORIENTATION_PREVIEW_COUNT,
+  TABS_CLASS_NAME,
 } from "./QuizOrientations.constants";
 import type { QuizOrientationsProps } from "./QuizOrientations.types";
 import { getOrientationGroups } from "./utils/getOrientationGroups";
@@ -66,7 +67,7 @@ export const QuizOrientations = ({
           {isMixed ? <Trans>Możliwe wyniki</Trans> : active.label}
         </h2>
         {hasTabs && (
-          <div className="w-full max-w-2xl">
+          <div className={TABS_CLASS_NAME}>
             <PillTabs
               label={t`Możliwe wyniki`}
               tabs={tabs.map(({ value, label }) => ({ value, label }))}

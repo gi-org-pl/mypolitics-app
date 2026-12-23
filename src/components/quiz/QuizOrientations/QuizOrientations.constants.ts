@@ -13,6 +13,12 @@ export const ORIENTATION_PREVIEW_COUNT = 12;
 // that uncovers a single row would take the place of that row.
 export const ORIENTATION_PREVIEW_SLACK = 4;
 
+// The tabs stand on the band's pattern, so the ones not chosen are filled as
+// the cards are. Each is 44 px high, and two fit in a row of the narrowest
+// phone.
+export const TABS_CLASS_NAME =
+  "w-full max-w-2xl [&_[role=tab]]:min-h-11 [&_[role=tablist]>[role=tab]]:basis-32 [&_[role=tab][aria-selected=false]]:bg-white";
+
 // The modules whose title can name a group they list, the plainest title
 // first: a ranking is titled with what it ranks.
 export const NAMING_MODULE_TYPES: readonly ResultModuleType[] = [

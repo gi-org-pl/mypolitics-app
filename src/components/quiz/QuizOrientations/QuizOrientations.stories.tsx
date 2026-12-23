@@ -9,9 +9,6 @@ import {
   createQuizOfGroups,
 } from "./QuizOrientations.fixtures";
 
-const identities = identityQuiz.orientations.filter(
-  ({ type }) => type === "identity",
-);
 const ideologies = createOrientations("ideology", [
   "Progresywizm",
   "Tradycjonalizm",
@@ -32,6 +29,13 @@ const ideologies = createOrientations("ideology", [
   "Laickość",
   "Klerykalizm",
 ]);
+const identities = identityQuiz.orientations
+  .filter(({ type }) => type === "identity")
+  .map((identity, index) => ({
+    ...identity,
+    color: ideologies[index % ideologies.length].color,
+    description: "Opis tego, co oznacza ten wynik.",
+  }));
 const parties = createOrientations("party", [
   "Koalicja Obywatelska",
   "Nowa Lewica",
