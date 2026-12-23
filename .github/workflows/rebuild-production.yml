@@ -1,0 +1,56 @@
+name: rebuild-production
+
+# Once an hour, compares the public quiz lists with the version
+# https://mypolitics.pl was built from. When they differ, the commit that is
+# live is built and published again, so that a new quiz gets its own page.
+# While the site publishes no commit - before the app is on mypolitics.pl, and
+# after a return to the old site - it does nothing. When the API or the site
+# cannot be read, it fails and starts nothing.
+# To switch it off: Actions, rebuild-production, "Disable workflow".
+# Deployments by hand keep working.
+on:
+  schedule:
+    # Not on the hour, when GitHub delays runs, and not together with deploy-dev.
+    - cron: "53 * * * *"
+
+permissions:
+  contents: read
+  actions: write # to start the deployment
+
+env:
+  SITE_URL: https://mypolitics.pl
+
+jobs:
+  check:
+    name: Compare the quiz lists
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Starts nothing while a deployment runs or waits: a new run would take
+      # the place of the waiting one. The next check looks again.
+      - name: Start a deployment if the lists changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          commit="$(bash scripts/deploy/read-site-file.sh "$SITE_URL/commit.txt")"
+          if ! [[ "$commit" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "The site publishes no commit, so there is nothing to rebuild."
+            exit 0
+          fi
+          version="$(bash scripts/deploy/read-quiz-list-version.sh)"
+          published="$(bash scripts/deploy/read-site-file.sh "$SITE_URL/quiz-list-version.txt")"
+          if [ "$published" = "$version" ]; then
+            echo "The quiz lists have not changed."
+            exit 0
+          fi
+          unfinished="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy-production.yml --json status --jq 'map(select(.status != "completed")) | length')"
+          if [ "$unfinished" != 0 ]; then
+            echo "A deployment is running or waiting."
+            exit 0
+          fi
+          gh workflow run deploy-production.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f ref=live

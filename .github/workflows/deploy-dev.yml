@@ -34,56 +34,42 @@ env:
   VERSION_FILE: quiz-list-version.txt
 
 jobs:
-  # The version of the quiz lists: a hash of what the API answers for the tags
-  # that put a quiz on a list of the app (QUIZ_SPECIAL_TAGS), without what
-  # changes with every solved quiz. A scheduled run compares it with the
-  # version the site was published with, and starts a deployment when they
-  # differ. When the API or the site cannot be read, it fails and starts
-  # nothing; any other run goes on without a version.
+  # The version of the quiz lists. A scheduled run compares it with the version
+  # the site was published with, and starts a deployment when they differ. When
+  # the API or the site cannot be read, it fails and starts nothing; any other
+  # run goes on without a version.
   quizzes:
     name: Read the quiz lists
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
+      contents: read
       actions: write # to start the deployment
     outputs:
       version: ${{ steps.lists.outputs.version }}
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
       - name: Read the version of the lists
         id: lists
         continue-on-error: ${{ github.event_name != 'schedule' }}
-        shell: bash # stops at a failure anywhere in a pipe
         env:
-          API_URL: ${{ vars.DEV_API_URL || 'https://api.mypolitics.pl/api' }}
-          TAGS: featured,hero,listing,edu-programme,edu-partner
+          API_URL: ${{ vars.DEV_API_URL }}
         run: |
-          version="$(
-            curl -fsS --retry 3 --max-time 30 "$API_URL/v1/survey?tags=$TAGS&lang=pl" |
-              jq -ceS '
-                if type == "array" then . else error("not a list") end
-                | map({
-                    id, title, description, imageUrl,
-                    slugs: (.slugs // [] | sort),
-                    tags: (.tags // [] | sort)
-                  })
-                | sort_by(.id)' |
-              sha256sum | cut -d ' ' -f 1
-          )"
+          version="$(bash scripts/deploy/read-quiz-list-version.sh "$API_URL")"
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
+      # A site published without a version has no such file: a difference too.
       - name: Start a deployment if the lists changed
         if: github.event_name == 'schedule'
-        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.lists.outputs.version }}
         run: |
-          status="$(curl -sS --retry 3 --max-time 30 -o published.txt -w '%{http_code}' "$SITE_URL/$VERSION_FILE")"
-          case "$status" in
-            200) published="$(cat published.txt)" ;;
-            404) published="" ;; # a site published without a version
-            *) echo "$SITE_URL/$VERSION_FILE answered $status" >&2; exit 1 ;;
-          esac
+          published="$(bash scripts/deploy/read-site-file.sh "$SITE_URL/$VERSION_FILE")"
           if [ "$published" = "$VERSION" ]; then
             echo "The quiz lists have not changed."
           else
