@@ -1,3 +1,4 @@
+import { QUIZ_EXTRAS_TIMEOUT_MS } from "@/constants/api";
 import type { ApiRequestOptions } from "@/types/api";
 import { type SurveyLoadResult, SurveyLoadStatus } from "@/types/survey";
 
@@ -7,7 +8,7 @@ import { getQuiz } from "./getQuiz";
 // The quiz at an address of the app (`getQuiz`) with the number of times it
 // was solved, which the API keeps with the project of the quiz: it is asked
 // for unless the quiz came through its project. A count that cannot be read
-// is left out.
+// in time is left out.
 export const getQuizWithSolves = async (
   address: string,
   language: string,
@@ -23,7 +24,10 @@ export const getQuizWithSolves = async (
     return quiz;
   }
 
-  const project = await getProject(quiz.survey.projectId, options);
+  const project = await getProject(quiz.survey.projectId, {
+    ...options,
+    timeoutMs: QUIZ_EXTRAS_TIMEOUT_MS,
+  });
 
   return project.status === SurveyLoadStatus.Ready
     ? {
