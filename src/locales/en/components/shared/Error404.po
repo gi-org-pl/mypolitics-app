@@ -16,5 +16,8 @@ msgstr "With this error we open the eyes of the doubters! We say: this is our er
 msgid "Strona główna"
 msgstr "Home page"
 
-msgid "Ilustracja misia — błąd 404"
-msgstr "Teddy bear illustration — 404 error"
+#~ msgid "Ilustracja misia — błąd 404"
+#~ msgstr "Teddy bear illustration — 404 error"
+
+msgid "Ilustracja misia - błąd 404"
+msgstr "Teddy bear illustration - 404 error"

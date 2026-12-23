@@ -354,6 +354,28 @@ describe("toApiQuizBundle", () => {
     });
   });
 
+  describe("given a new name for an orientation", () => {
+    it("writes it in Polish and keeps the name in the other languages", () => {
+      const nameWith = (orientationNames: Record<string, string>) =>
+        toApiQuizBundle(exportFile, [], {
+          orientationNames,
+        }).survey.orientations.find(({ id }) => id === IDS.right)?.generalName;
+
+      expect(nameWith({ [IDS.right]: "Nowa nazwa" })).toEqual({
+        ...nameWith({}),
+        pl: "Nowa nazwa",
+      });
+    });
+
+    it("throws for an orientation the quiz does not have", () => {
+      expect(() =>
+        toApiQuizBundle(exportFile, [], {
+          orientationNames: { [IDS.compassX]: "Nowa nazwa" },
+        }),
+      ).toThrow(/to rename/);
+    });
+  });
+
   describe("given a file of the asset library for an orientation", () => {
     const tile =
       "https://assets.mypolitics.pl/assets/library/party-razem.0123abcd.webp";

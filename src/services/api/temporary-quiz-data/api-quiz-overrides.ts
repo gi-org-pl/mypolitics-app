@@ -14,5 +14,17 @@ export const TEMPORARY_API_QUIZ_OVERRIDES: Record<
       "8bd5f826-1aed-409b-8a6e-da4a76189c03": "Gospodarka", // compass_x_axis
       "092ea01d-2d31-4ee2-ae30-deffa1c7c096": "Światopogląd", // compass_y_axis
     },
+    // The feminine form, misspelled in the API.
+    orientationNames: {
+      "8625fa1f-e39e-4183-8a37-5d78fa6c3c85": JSON.stringify(
+        {
+          m: "Konserwatywny wolnościowiec",
+          f: "Konserwatywna wolnościowczyni",
+          slogan: "Wolność, własność, brak kontroli!",
+        },
+        null,
+        2,
+      ),
+    },
   },
 };

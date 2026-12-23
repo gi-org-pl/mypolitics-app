@@ -19,8 +19,8 @@ msgstr "Education"
 msgid "Odwiedź nasz profil na Instagramie"
 msgstr "Visit our Instagram profile"
 
-msgid "Odwiedź nasz profil na GitHub"
-msgstr "Visit our GitHub profile"
+#~ msgid "Odwiedź nasz profil na GitHub"
+#~ msgstr "Visit our GitHub profile"
 
 msgid "Prywatność"
 msgstr "Privacy"
@@ -42,6 +42,9 @@ msgstr "Visit our X profile"
 
 msgid "Generacja Innowacja"
 msgstr "Generacja Innowacja"
+
+msgid "Odwiedź nasz profil na GitHubie"
+msgstr "Visit our GitHub profile"
 
 msgid "Odwiedź nasz profil na Telegramie"
 msgstr "Visit our Telegram profile"

@@ -97,6 +97,9 @@ msgstr "See my result in the myPolitics quiz and find out what political views y
 msgid "Nowe hasło"
 msgstr "New password"
 
+msgid "Quiz Prezydencki 2025"
+msgstr "Presidential Quiz 2025"
+
 msgid "Poradnik dla nauczyciela WOS i organizacji"
 msgstr "Guide for civics teachers and organisations"
 
@@ -118,8 +121,8 @@ msgstr "All quizzes"
 msgid "Quiz dla rady młodzieżowej"
 msgstr "A quiz for youth councils"
 
-msgid "Quiz prezydencki 2025"
-msgstr "Presidential quiz 2025"
+#~ msgid "Quiz prezydencki 2025"
+#~ msgstr "Presidential quiz 2025"
 
 msgid "Zaloguj się do myPolitics lub załóż konto, w którym tworzysz własne quizy. Quizy rozwiążesz bez logowania."
 msgstr "Sign in to myPolitics or create the account you make your own quizzes in. You can take quizzes without signing in."
