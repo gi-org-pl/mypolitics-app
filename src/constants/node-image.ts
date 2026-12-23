@@ -8,3 +8,8 @@ export const NODE_IMAGE_WIDTH = 1080;
 // something that never settles.
 export const NODE_IMAGE_DRAW_PAUSE_MS = 50;
 export const NODE_IMAGE_DRAWS_MAX = 8;
+
+// How long one file of a picture - an image or a font - is waited for. The
+// page has shown it already, so it is mostly in the browser's cache; a
+// connection that stalls would otherwise be waited for without an end.
+export const NODE_IMAGE_READ_TIMEOUT_MS = 10_000;
