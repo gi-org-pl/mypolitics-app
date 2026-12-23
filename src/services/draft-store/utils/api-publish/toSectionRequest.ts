@@ -4,9 +4,11 @@ import type {
   ApiSectionRequest,
   TranslatableText,
 } from "@/types/survey-publish";
+import { isBlank } from "@/utils/text/isBlank";
 
 import { isSectionColor } from "./isSectionColor";
 import { isSectionCopy } from "./isSectionCopy";
+import { readFilledText } from "./readFilledText";
 import { toApiColor } from "./toApiColor";
 import { toTranslatableText } from "./toTranslatableText";
 
@@ -34,16 +36,20 @@ export const toSectionRequest = (
     } else if (
       !(module.type === HEADER_MODULE_TYPE && key === HEADER_REFUSED_KEY)
     ) {
-      const text = toTranslatableText(languages.supported, (lang) =>
+      const texts =
         typeof value === "object"
-          ? value[lang] ||
-            value[languages.default] ||
-            Object.values(value).find(Boolean) ||
-            ""
-          : String(value),
+          ? Object.entries(value).map(([lang, text]) => ({
+              key,
+              lang,
+              value: text,
+            }))
+          : [{ key, lang: languages.default, value: String(value) }];
+      const text = toTranslatableText(languages.supported, (lang) =>
+        readFilledText(texts, key, lang, languages.default),
       );
 
-      if (Object.values(text).some(Boolean)) copies.push({ key, value: text });
+      if (!Object.values(text).every(isBlank))
+        copies.push({ key, value: text });
     }
   }
 

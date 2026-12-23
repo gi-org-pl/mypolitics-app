@@ -235,7 +235,8 @@ export const STEP_ANSWER_KINDS: Record<string, SurveyAnswerKind> = {
 export const MIN_QUESTIONS_TO_SEND = 3;
 export const MIN_ANSWERS_PER_QUESTION = 2;
 
-// Soft limits: over one, "Do uzupełnienia" warns, and sending is not blocked.
+// Over one of these the to-do list warns. Only the limit of result modules
+// blocks sending, as the API refuses more of them.
 export const QUIZ_DRAFT_LIMITS = {
   questions: 500,
   answersPerQuestion: 12,
@@ -244,6 +245,9 @@ export const QUIZ_DRAFT_LIMITS = {
   categories: 30,
   resultModules: 50,
 } as const;
+
+// The longest text of a result module, in one language, that the API takes.
+export const MODULE_TEXT_MAX_LENGTH = 5000;
 
 // What each result module type needs before the quiz can be sent: how many
 // orientations and how many axes it must point at, and the axis kinds that

@@ -110,4 +110,26 @@ describe("toSectionRequest()", () => {
       ]);
     });
   });
+
+  describe("given texts of spaces only", () => {
+    it("fills them from another language, and leaves out one blank in every language", () => {
+      const request = toSectionRequest(
+        module({
+          values: [
+            { key: "description", value: { pl: "Opis", en: " " } },
+            { key: "label.link", value: { pl: " ", en: "Program" } },
+            { key: "label.empty", value: { pl: " ", en: "" } },
+            { key: "title", value: "  " },
+          ],
+        }),
+        0,
+        { default: "pl", supported: ["pl", "en"] },
+      );
+
+      expect(request.copies).toEqual([
+        { key: "description", value: { pl: "Opis", en: "Opis" } },
+        { key: "label.link", value: { pl: "Program", en: "Program" } },
+      ]);
+    });
+  });
 });

@@ -55,4 +55,28 @@ describe("readAiModuleValues()", () => {
       });
     });
   });
+
+  describe("given a text longer than the API takes", () => {
+    it.each([
+      ["a plain one", "a".repeat(5001)],
+      ["one of a language", { pl: "Opis", en: "a".repeat(5001) }],
+    ])("reports %s", (_, value) => {
+      const context = createTestContext();
+
+      expect(
+        readAiModuleValues([{ key: "description", value }], PLACE, context),
+      ).toEqual([]);
+      expect(context.problems).toEqual([
+        { code: "too-large", place: PLACE, field: "values.description" },
+      ]);
+    });
+
+    it("keeps the longest one it takes", () => {
+      const values = [{ key: "description", value: "a".repeat(5000) }];
+
+      expect(readAiModuleValues(values, PLACE, createTestContext())).toEqual(
+        values,
+      );
+    });
+  });
 });
