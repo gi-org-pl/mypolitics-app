@@ -52,11 +52,11 @@ export const meta = ({
 // and what a taker gets from it. Every quiz of the home page has one (the
 // owner's decision of 2026-12-05, #538); its start opens the questionnaire of
 // a migrated quiz at /surveys/:quizSlug, and the quiz in the legacy app
-// otherwise (`useQuizLanding`). A quiz of the community has one at each of
-// its slugs and at its identifier (#837): the page moves, in place, to its
-// address - the main slug, or the identifier while it has none - so a link
-// with an older slug or the identifier leads to the one address, and it
-// gives the head the `meta` cannot know. A slug of no quiz ends on the
+// otherwise (`useQuizLanding`). A quiz of the API has one at each of its slugs
+// and at its identifier (#837): the page moves, in place, to its address -
+// the main slug, or the identifier while it has none - so a link with an
+// older slug or the identifier leads to the one address, and it gives the
+// head the `meta` cannot know. A slug of no quiz ends on the
 // not-found page. The address of a quiz of the legacy app (#885) leads to
 // the landing page of the quiz here, and the standing address of the quiz in
 // the hero (`HERO_ADDRESS`) to the landing page of that quiz.
@@ -81,16 +81,14 @@ export default function QuizLandingPage({
   const isElsewhere = address !== undefined && address !== quizSlug;
   const hasBuiltHead = Boolean(loaderData);
 
-  // A quiz of the temporary data that only the list of all quizzes shows has
-  // no head in `meta` when the page is opened inside the app: the page gives
-  // it its title once it is read.
+  // A quiz without a head in `meta` gets one here once it is read: a quiz of
+  // the API its title and canonical address, one of the temporary data that
+  // only the list of all quizzes shows its title.
+  const isNamedHere = isReady && !hasBuiltHead && !hasQuizPageHead(quizSlug);
+  const name = (isReady ? load.survey.name : undefined) ?? quizSlug;
+
   useDocumentTitle(
-    isReady &&
-      address === undefined &&
-      !hasBuiltHead &&
-      !hasQuizPageHead(quizSlug)
-      ? `${load.survey.name ?? quizSlug} | ${SITE_NAME}`
-      : undefined,
+    isNamedHere && address === undefined ? `${name} | ${SITE_NAME}` : undefined,
   );
 
   useEffect(() => {
@@ -125,14 +123,9 @@ export default function QuizLandingPage({
 
   return (
     <>
-      {!hasBuiltHead &&
-        address !== undefined &&
-        load.status === SurveyLoadStatus.Ready && (
-          <QuizClientHead
-            title={load.survey.name ?? quizSlug}
-            path={PATHS.quiz(address)}
-          />
-        )}
+      {isNamedHere && address !== undefined && (
+        <QuizClientHead title={name} path={PATHS.quiz(address)} />
+      )}
       <QuizLanding load={load} slug={quizSlug} start={start} onRetry={retry} />
     </>
   );

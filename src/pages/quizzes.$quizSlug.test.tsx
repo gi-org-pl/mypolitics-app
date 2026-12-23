@@ -1,11 +1,12 @@
 import { screen, waitFor } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { DEFAULT_LANGUAGE } from "@/constants/common";
 import { QUIZ_PROJECT_IDS } from "@/constants/survey";
 import { getHeroQuizSlug } from "@/services/api/client/getHeroQuizSlug";
 import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
+import { getProject } from "@/services/api/client/getProject";
 import { getSurvey } from "@/services/api/client/getSurvey";
 import type { QuizPageText } from "@/types/quiz-catalogue";
 import { SurveyLoadStatus } from "@/types/survey";
@@ -23,6 +24,7 @@ import QuizLandingPage, {
 
 vi.mock("@/services/api/client/getHeroQuizSlug");
 vi.mock("@/services/api/client/getLatestSurvey");
+vi.mock("@/services/api/client/getProject");
 vi.mock("@/services/api/client/getSurvey");
 
 const { track } = vi.hoisted(() => ({ track: vi.fn() }));
@@ -72,6 +74,15 @@ const findNotFound = () =>
   screen.findByRole("heading", { level: 1, name: NOT_FOUND_HEADING });
 
 describe("<QuizLandingPage />", () => {
+  beforeEach(() => {
+    vi.mocked(getSurvey).mockResolvedValue({
+      status: SurveyLoadStatus.NotFound,
+    });
+    vi.mocked(getProject).mockResolvedValue({
+      status: SurveyLoadStatus.Failed,
+    });
+  });
+
   afterEach(() => {
     vi.resetAllMocks();
   });
@@ -106,8 +117,20 @@ describe("<QuizLandingPage />", () => {
             hash: "#top",
           }),
         );
+        // The page of the new address reads its quiz after the move.
+        await waitFor(() =>
+          expect(getSurvey).toHaveBeenCalledWith(
+            "qt-2025",
+            expect.anything(),
+            expect.anything(),
+          ),
+        );
         expect(router.state.historyAction).toBe("REPLACE");
-        expect(getSurvey).not.toHaveBeenCalled();
+        expect(getSurvey).not.toHaveBeenCalledWith(
+          slug,
+          expect.anything(),
+          expect.anything(),
+        );
       },
     );
 
@@ -123,10 +146,6 @@ describe("<QuizLandingPage />", () => {
 
   describe("given a slug of no quiz", () => {
     it("asks the API for a quiz of the community, then shows the not-found page, not to be indexed", async () => {
-      vi.mocked(getSurvey).mockResolvedValue({
-        status: SurveyLoadStatus.NotFound,
-      });
-
       renderPage("/quizzes/nie-ma-takiego-quizu");
 
       expect(await findNotFound()).toBeInTheDocument();
@@ -217,6 +236,30 @@ describe("<QuizLandingPage />", () => {
         expect(router.state.historyAction).toBe("REPLACE");
       },
     );
+  });
+
+  describe("given a quiz of myPolitics at its main slug", () => {
+    it("keeps the title the prerendered page has", async () => {
+      vi.mocked(getSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: createSurvey({
+          name: QUIZ_NAME,
+          slugs: ["qt-2025"],
+          resultModules: [createResultModule("header", "header")],
+        }),
+      });
+      document.title = "Tytuł z meta";
+
+      renderPage("/quizzes/qt-2025");
+
+      expect(
+        await screen.findByRole("heading", { level: 1, name: QUIZ_NAME }),
+      ).toBeInTheDocument();
+      expect(document.title).toBe("Tytuł z meta");
+      expect(
+        document.head.querySelector('link[rel="canonical"]'),
+      ).not.toBeInTheDocument();
+    });
   });
 
   describe("given a migrated quiz", () => {
