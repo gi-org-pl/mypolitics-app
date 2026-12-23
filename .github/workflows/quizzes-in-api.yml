@@ -1,0 +1,37 @@
+name: quizzes-in-api
+
+# Whether the API has every quiz the app has no data of its own for
+# (scripts/check-quizzes-in-api.mjs). Runs on a pull request that changes the
+# check, and by hand from the Actions tab. It only reads public addresses.
+on:
+  pull_request:
+    paths:
+      - scripts/check-quizzes-in-api.mjs
+      - .github/workflows/quizzes-in-api.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quizzes-in-api-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Every quiz is in the API
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.x
+
+      - name: Read each quiz from the API
+        run: node scripts/check-quizzes-in-api.mjs
