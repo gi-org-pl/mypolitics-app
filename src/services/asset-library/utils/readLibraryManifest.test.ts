@@ -56,6 +56,27 @@ describe("readLibraryManifest()", () => {
     });
   });
 
+  describe("given a manifest with no asset it can read", () => {
+    it("gives nothing, so that it counts as a failed read", () => {
+      const [ko] = PARTY_MANIFEST.assets;
+
+      expect(
+        readLibraryManifest(
+          { kind: "party", assets: [{ ...ko, name: "" }] },
+          "party",
+        ),
+      ).toBeUndefined();
+    });
+  });
+
+  describe("given an empty manifest of the kind", () => {
+    it("gives no assets", () => {
+      expect(
+        readLibraryManifest({ kind: "party", assets: [] }, "party"),
+      ).toEqual([]);
+    });
+  });
+
   describe("given a manifest of photos of people", () => {
     it("gives each photo as an asset of that kind", () => {
       expect(

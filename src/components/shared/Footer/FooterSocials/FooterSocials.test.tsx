@@ -19,7 +19,7 @@ const SOCIAL_PROFILES = [
     "https://www.linkedin.com/company/mypolitics",
   ],
   ["Odwiedź nasz profil na Telegramie", "https://t.me/mypoliticsofficial"],
-  ["Odwiedź nasz profil na GitHub", "https://github.com/mypolitics"],
+  ["Odwiedź nasz profil na GitHubie", "https://github.com/mypolitics"],
   ["Odwiedź nasz kanał na YouTube", "https://www.youtube.com/myPolitics"],
 ];
 

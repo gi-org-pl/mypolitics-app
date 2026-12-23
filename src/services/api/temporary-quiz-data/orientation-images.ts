@@ -106,7 +106,7 @@ export const TEMPORARY_ORIENTATION_IMAGES: Record<string, QuizBundleImages> = {
         "https://assets.mypolitics.pl/assets/library/party-sld.f63c37e1.webp",
       "Konfederacja Polski Niepodległej":
         "https://assets.mypolitics.pl/assets/library/party-kpn.613eaaa8.svg",
-      "Samoobrona Rzeczpospolitej Polskiej":
+      "Samoobrona Rzeczypospolitej Polskiej":
         "https://assets.mypolitics.pl/assets/library/party-samoobrona.81ed1a08.svg",
       'Partia "X" Stana Tymińskiego':
         "https://assets.mypolitics.pl/assets/library/party-partia-x.a53d28ca.webp",
@@ -114,7 +114,7 @@ export const TEMPORARY_ORIENTATION_IMAGES: Record<string, QuizBundleImages> = {
         "https://assets.mypolitics.pl/assets/library/party-pzpr.3a080720.svg",
       'Akcja Wyborcza "Solidarność"':
         "https://assets.mypolitics.pl/assets/library/party-aws.7967c240.webp",
-      "Porozumienie Centtum":
+      "Porozumienie Centrum":
         "https://assets.mypolitics.pl/assets/library/party-pc.5b3229db.svg",
       "Kongres Liberalno-Demokratyczny":
         "https://assets.mypolitics.pl/assets/library/party-kld.a3098671.webp",

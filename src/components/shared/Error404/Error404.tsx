@@ -14,7 +14,7 @@ export const Error404 = () => {
     >
       <img
         src={bear404}
-        alt={t`Ilustracja misia — błąd 404`}
+        alt={t`Ilustracja misia - błąd 404`}
         className="size-24 shrink-0 md:size-48"
       />
 

@@ -42,7 +42,7 @@ describe("<Error404 />", () => {
       renderError();
 
       expect(
-        screen.getByRole("img", { name: "Ilustracja misia — błąd 404" }),
+        screen.getByRole("img", { name: "Ilustracja misia - błąd 404" }),
       ).toHaveAttribute("src");
     });
 
