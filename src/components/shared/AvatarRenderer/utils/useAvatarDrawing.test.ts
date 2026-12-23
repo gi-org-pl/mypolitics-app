@@ -28,6 +28,21 @@ describe("useAvatarDrawing()", () => {
     });
   });
 
+  describe("given a drawing that is ready, on a page opened inside the app", () => {
+    it("gives it in the first render, never the disc alone", async () => {
+      await loader.loadAvatarDrawing(EMBLEM, "#945BA4");
+
+      const sources: (string | undefined)[] = [];
+
+      renderHook(() => {
+        sources.push(useAvatarDrawing(EMBLEM, "#945BA4").source);
+      });
+
+      expect(sources.length).toBeGreaterThan(0);
+      expect(sources).not.toContain(undefined);
+    });
+  });
+
   describe("given no colour", () => {
     it("gives the palette's dark grey", () => {
       const { result } = renderHook(() => useAvatarDrawing(EMBLEM));
