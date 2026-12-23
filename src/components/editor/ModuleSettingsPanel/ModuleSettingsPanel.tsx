@@ -82,7 +82,10 @@ export const ModuleSettingsPanel = ({
             />
           </button>
         </header>
-        {(MODULE_SETTINGS_FIELDS[type] ?? []).map((field) => (
+        {(Object.hasOwn(MODULE_SETTINGS_FIELDS, type)
+          ? MODULE_SETTINGS_FIELDS[type]
+          : []
+        ).map((field) => (
           <ModuleField
             key={field}
             field={field}

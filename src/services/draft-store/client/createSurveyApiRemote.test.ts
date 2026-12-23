@@ -612,13 +612,15 @@ describe("createSurveyApiRemote()", () => {
       });
     });
 
-    it("only asks for the review again when nothing changed", async () => {
+    it("writes nothing and asks for the review again when nothing changed", async () => {
       const { remote, routesCalled } = setup(routes);
 
       await remote.publish(createTestDraft(), sentLink());
 
       expect(routesCalled()).toEqual([
         "GET /v1/account/me",
+        "GET /v1/survey/api-old",
+        "GET /v1/survey/api-old/result-sections",
         "PUT /v1/survey/api-old/status",
       ]);
     });
@@ -641,6 +643,92 @@ describe("createSurveyApiRemote()", () => {
       expect(result).toMatchObject({
         ok: true,
         value: { surveyId: "api-old", status: "in_review" },
+      });
+    });
+  });
+
+  describe("publish() given an API that returns the answers in another order", () => {
+    const custom = (text: string) => ({
+      text: { pl: text },
+      type: "CUSTOM" as const,
+      weight: 1,
+      orientationIds: ["o1"],
+    });
+    const TWO_ANSWERS: SurveyPayload = {
+      ...PAYLOAD,
+      questions: [
+        {
+          ...PAYLOAD.questions[0],
+          request: {
+            ...PAYLOAD.questions[0].request,
+            possibleAnswers: [custom("Tak"), custom("Nie")],
+          },
+        },
+      ],
+    };
+    const REORDERED = {
+      "GET /v1/survey/api-old": createApiReply(200, {
+        status: "DRAFT",
+        questions: [
+          {
+            id: "old-q1",
+            possibleAnswers: ["Nie", "Tak"].map((text) => ({
+              id: text,
+              text,
+              type: "CUSTOM",
+            })),
+          },
+        ],
+      }),
+      "GET /v1/survey/api-old/result-sections": createApiReply(200, []),
+      "PUT /v1/survey/api-old/status": createApiReply(200, READY_FOR_REVIEW),
+    };
+
+    beforeEach(() => {
+      vi.mocked(toSurveyPayload).mockReturnValue({
+        ok: true,
+        payload: TWO_ANSWERS,
+      });
+    });
+
+    it("writes the question of an unchanged copy over before the review", async () => {
+      const { remote, routesCalled } = setup({
+        ...REORDERED,
+        "PUT /v1/survey/api-old/questions/old-q1": createApiReply(200, {}),
+      });
+
+      const result = await remote.publish(
+        createTestDraft(),
+        sentLink({ sent: TWO_ANSWERS }),
+      );
+
+      expect(routesCalled().filter((route) => route.startsWith("PUT"))).toEqual(
+        [
+          "PUT /v1/survey/api-old/questions/old-q1",
+          "PUT /v1/survey/api-old/status",
+        ],
+      );
+      expect(result).toMatchObject({
+        ok: true,
+        value: { status: "in_review", questionIds: { q1: "new-1" } },
+      });
+    });
+
+    it("does not ask for the review when that write is refused", async () => {
+      const { remote, routesCalled } = setup({
+        ...REORDERED,
+        "PUT /v1/survey/api-old/questions/old-q1": createApiReply(500),
+      });
+
+      const result = await remote.publish(
+        createTestDraft(),
+        sentLink({ sent: TWO_ANSWERS }),
+      );
+
+      expect(routesCalled()).not.toContain("PUT /v1/survey/api-old/status");
+      expect(result).toMatchObject({
+        ok: false,
+        link: { surveyId: "api-old", attempt: TWO_ANSWERS },
       });
     });
   });

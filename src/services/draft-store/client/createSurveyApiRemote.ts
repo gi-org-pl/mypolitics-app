@@ -13,6 +13,7 @@ import { toSurveyPayload } from "@/services/draft-store/utils/api-publish/toSurv
 import { withoutImages } from "@/services/draft-store/utils/api-publish/withoutImages";
 import { needsNewSurvey } from "@/services/draft-store/utils/api-remote/needsNewSurvey";
 import { OwnershipError } from "@/services/draft-store/utils/api-remote/OwnershipError";
+import { restoreAnswerOrder } from "@/services/draft-store/utils/api-remote/restoreAnswerOrder";
 import { resumeSurveyCopy } from "@/services/draft-store/utils/api-remote/resumeSurveyCopy";
 import { toBrokenOffLink } from "@/services/draft-store/utils/api-remote/toBrokenOffLink";
 import { toRemoteError } from "@/services/draft-store/utils/api-remote/toRemoteError";
@@ -80,7 +81,8 @@ export const createSurveyApiRemote = (
   // that write's payload, and the next write goes on from what the API holds
   // of it: it stops when another device may have changed the copy since. A
   // new survey the sender may not keep writing is given back without its
-  // payload, so the next write makes another.
+  // payload, so the next write makes another. A send also brings back the
+  // order of the answers, a copy a save wrote included.
   const write = async (
     draft: QuizDraft,
     known: PublicationLink | undefined,
@@ -136,15 +138,15 @@ export const createSurveyApiRemote = (
 
     const isPartial = !isDeepEqual(payload, full);
 
-    // Nothing to write: the account has the copy as this browser knows it.
-    if (canUpdate && link?.sent && isDeepEqual(link.sent, payload))
+    // Nothing to save: the account has the copy as this browser knows it.
+    if (isSave && canUpdate && link?.sent && isDeepEqual(link.sent, payload))
       return { ok: true, value: { ...link, accountId, isPartial } };
 
     // The copy being written: none until a new survey exists.
     let progress = canUpdate ? link : undefined;
 
     try {
-      const copy =
+      const written =
         link?.sent && canUpdate
           ? await updateSurveyCopy(
               http,
@@ -156,12 +158,18 @@ export const createSurveyApiRemote = (
           : await writeSurveyCopy(http, draft.id, payload, {
               createId,
               previous: link,
-              onProgress: (written) => {
-                progress = { ...written, accountId };
+              onProgress: (started) => {
+                progress = { ...started, accountId };
                 onStart?.({ ...progress, attempt: payload });
               },
               sender: { accountId: account.id, isAdmin },
             });
+
+      progress = { ...written, accountId };
+
+      const copy = isSave
+        ? written
+        : await restoreAnswerOrder(http, written, createId);
       const state = await readCopyState(http, copy.surveyId).catch(
         () => undefined,
       );

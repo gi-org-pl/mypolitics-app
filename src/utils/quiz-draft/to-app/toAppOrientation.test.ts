@@ -106,6 +106,7 @@ describe("toAppOrientation()", () => {
           "place",
           "other",
           "planet",
+          "constructor",
         ].map(
           (kind) => toAppOrientation({ ...orientation, kind }, "pl", "pl").type,
         ),
@@ -118,6 +119,7 @@ describe("toAppOrientation()", () => {
         "character",
         "style",
         "place",
+        "other",
         "other",
         "other",
       ]);

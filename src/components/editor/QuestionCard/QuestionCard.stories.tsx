@@ -130,6 +130,16 @@ export const LongText: Story = {
   },
 };
 
+// A link wider than the card breaks inside it.
+export const LongLink: Story = {
+  args: {
+    question: {
+      ...QUESTIONS[0],
+      text: "Zobacz https://www.sejm.gov.pl/sejm10.nsf/PrzebiegProc.xsp?nr=1234 i oceń projekt.",
+    },
+  },
+};
+
 // Several cards: pressing "Pytanie n" or typing into a text opens that card
 // and closes the open one.
 export const List: Story = {

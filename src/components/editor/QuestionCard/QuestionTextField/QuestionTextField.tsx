@@ -20,7 +20,7 @@ export const QuestionTextField = ({
     <label className="flex cursor-text px-4 py-3.5">
       <span
         data-value={text || placeholder}
-        className="grid w-full min-w-0 text-base leading-5.25 font-bold wrap-break-word text-gi-primary after:invisible after:whitespace-pre-wrap after:content-[attr(data-value)] after:[grid-area:1/1]"
+        className="grid w-full min-w-0 text-base leading-5.25 font-bold wrap-anywhere text-gi-primary after:invisible after:whitespace-pre-wrap after:content-[attr(data-value)] after:[grid-area:1/1]"
       >
         <textarea
           rows={1}

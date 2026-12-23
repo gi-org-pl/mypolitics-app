@@ -83,5 +83,13 @@ describe("toDraftAxis()", () => {
         [],
       ]);
     });
+
+    it("keeps a type named like a property of every object", () => {
+      const byLanguage = { pl: { ...axis, type: "constructor" } };
+
+      expect(toDraftAxis(byLanguage, "pl", categories, 0).kind).toBe(
+        "constructor",
+      );
+    });
   });
 });
