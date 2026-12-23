@@ -21,6 +21,8 @@ const HERO_START_PATH = "/surveys/qt-2025";
 // by number (418: the HTML does not match, 423 and 425: rendered again).
 const HYDRATION_ERROR =
   /hydrat|did not match|server rendered HTML|Text content does not match|Minified React error #(418|423|425)/i;
+// A prerendered page that shows drawn avatars.
+const EDU_PATH = "/edu";
 // An address of a prerendered page with a search the HTML was not built
 // with, and the one quiz it finds.
 const SEARCH_PATH = "/?q=lata";
@@ -104,6 +106,23 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
 
     await test.step("Then the quiz opens inside the app", async () => {
       await expect(page).toHaveURL(FEATURED_QUIZ_PATH);
+    });
+  });
+
+  test("Scenario: A visitor opens a prerendered page with drawn avatars", async ({
+    page,
+  }) => {
+    const errors = collectConsoleErrors(page);
+
+    await test.step("Given a visitor opens the educational section", async () => {
+      await openPage(page, EDU_PATH);
+    });
+
+    await test.step("Then its avatars are drawn and no hydration error was reported", async () => {
+      await expect(
+        page.getByTestId("avatar-renderer").locator("img").first(),
+      ).toBeAttached();
+      expect(errors.filter((error) => HYDRATION_ERROR.test(error))).toEqual([]);
     });
   });
 
