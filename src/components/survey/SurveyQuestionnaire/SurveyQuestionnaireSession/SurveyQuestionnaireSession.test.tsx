@@ -528,6 +528,23 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(getContent(SECOND_STATEMENT)).toHaveFocus();
     });
 
+    it("moves the focus to every new question, also when it was on the one before", () => {
+      renderScreen(onQuestion(0));
+
+      fireEvent.click(getSkipButton());
+
+      const second = getContent(SECOND_STATEMENT);
+
+      expect(second).toHaveFocus();
+
+      finishChange();
+      fireEvent.click(getSkipButton());
+
+      expect(second).not.toHaveFocus();
+      expect(document.activeElement).not.toBe(document.body);
+      expect(document.activeElement).toHaveAttribute("data-phase-focus");
+    });
+
     it("returns the view to the top of the screen", () => {
       renderScreen(onQuestion(0));
 
@@ -1017,8 +1034,10 @@ describe("<SurveyQuestionnaireSession />", () => {
   });
 
   describe("when onLeave is called", () => {
-    it("removes the stored session, then opens the result of that session", async () => {
-      const { survey, getSession } = renderScreen(onQuestion(ALL_DONE));
+    it("opens the result of that session, and removes the stored session once the screen is gone", async () => {
+      const { survey, getSession, unmount } = renderScreen(
+        onQuestion(ALL_DONE),
+      );
       const storageKey = getSessionStorageKey(survey.id);
       const stored: (string | null)[] = [];
 
@@ -1040,7 +1059,11 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(createResult).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledWith(getSession().id);
-      expect(stored).toEqual([null]);
+      expect(stored).toEqual([localStorage.getItem(storageKey)]);
+      expect(stored[0]).not.toBeNull();
+
+      unmount();
+
       expect(localStorage.getItem(storageKey)).toBeNull();
     });
 

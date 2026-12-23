@@ -1,5 +1,6 @@
 import { AnimatedHeight } from "@/components/shared/AnimatedHeight/AnimatedHeight";
 import { SurveyQuestion } from "@/components/survey/SurveyQuestion/SurveyQuestion";
+import { PHASE_FOCUS_ATTRIBUTE } from "@/constants/focus";
 
 import {
   ARRIVING_CLASS_NAME,
@@ -9,6 +10,8 @@ import {
 } from "./SurveyQuestionSlide.constants";
 import type { SurveyQuestionSlideProps } from "./SurveyQuestionSlide.types";
 import { useQuestionSlide } from "./utils/useQuestionSlide";
+
+const FOCUS_TARGET_PROPS = { [PHASE_FOCUS_ATTRIBUTE]: true };
 
 // The bubble of the current question, and the change from one question to
 // the next: the bubble of the question before leaves to the side the taker
@@ -24,6 +27,11 @@ import { useQuestionSlide } from "./utils/useQuestionSlide";
 // leaves is out of reach of the pointer, the keyboard and a screen reader.
 // The new bubble moves in from its starting style; under reduced motion the
 // question is replaced at once.
+//
+// The bubble of the current question is what the screen puts the focus on
+// when the question changes. It is a new element for every question, so it
+// takes the focus even when the focus was on the question before, and a
+// screen reader reads each question, after a shortcut key as well.
 export const SurveyQuestionSlide = ({
   question,
   position,
@@ -55,9 +63,11 @@ export const SurveyQuestionSlide = ({
         )}
         <div
           key={current.id}
+          tabIndex={-1}
           data-arriving={direction}
+          {...FOCUS_TARGET_PROPS}
           style={style}
-          className={`${BUBBLE_CLASS_NAME} ${
+          className={`${BUBBLE_CLASS_NAME} outline-none ${
             direction ? ARRIVING_CLASS_NAME[direction] : ""
           }`}
         >

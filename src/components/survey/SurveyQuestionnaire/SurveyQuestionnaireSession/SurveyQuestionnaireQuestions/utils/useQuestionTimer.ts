@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef } from "react";
+import { use, useCallback, useEffect, useRef } from "react";
 
 import type { Survey } from "@/types/survey";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
+import { LocalSessionContext } from "@/utils/survey/session/localSessionContext";
 
 const MS_PER_SECOND = 1000;
 
@@ -20,7 +21,7 @@ export const useQuestionTimer = (
   survey: Survey,
   questionId?: string,
 ): (() => number | undefined) => {
-  const store = getSurveySessionStore(survey);
+  const store = use(LocalSessionContext) ?? getSurveySessionStore(survey);
   const shownAt = useRef<number | undefined>(undefined);
 
   useEffect(() => {

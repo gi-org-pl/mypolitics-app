@@ -2,15 +2,16 @@ import { useCallback, useEffect, useRef } from "react";
 
 import type { SurveySessionApi } from "@/types/survey";
 
-// `onLeave` of the screen: the stored session is removed and the result of
-// that session is opened: its identifier is the identifier of the session.
-// Called again, it does nothing: the result is opened once. The session in
-// memory is not touched, so the screen keeps showing what it showed for as
-// long as it is there.
+// `onLeave` of the screen: the result of the session is opened: its
+// identifier is the identifier of the session. Called again, it does nothing:
+// the result is opened once. The session in memory is not touched, so the
+// screen keeps showing what it showed for as long as it is there.
 //
-// The session that was handed in is over once the screen is gone: a taker who
-// comes back to the quiz finds a new one, and nothing of it is stored until
-// they do something.
+// The stored session stays until the screen is gone: the result may fail to
+// load, and the page then reloads onto the stored session and its result card.
+// The session that was handed in is over once the screen is gone: it is
+// removed then, and a taker who comes back to the quiz finds a new one, and
+// nothing of it is stored until they do something.
 export const useLeave = (
   { session, leave, startOver }: SurveySessionApi,
   onResultOpen: (resultId: string) => void,
@@ -33,8 +34,6 @@ export const useLeave = (
     if (hasLeft.current) return;
 
     hasLeft.current = true;
-    leave();
-
     onResultOpen(sessionId);
-  }, [leave, onResultOpen, sessionId]);
+  }, [onResultOpen, sessionId]);
 };
