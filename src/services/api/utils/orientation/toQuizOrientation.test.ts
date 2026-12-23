@@ -65,6 +65,12 @@ describe("toQuizOrientation()", () => {
         }).description,
       ).toBeUndefined();
       expect(
+        read({
+          generalName: JSON.stringify({ m: "Zielony", f: "Zielona" }),
+          description: "Zielony",
+        }).description,
+      ).toBeUndefined();
+      expect(
         read({ generalName: "Liberalizm", description: "Wolność jednostki." })
           .description,
       ).toBe("Wolność jednostki.");

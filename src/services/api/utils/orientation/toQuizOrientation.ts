@@ -63,14 +63,14 @@ const toImageUrl = (address?: string, color?: string): string | undefined =>
   toOrientationIconUrl(toLegacyIconId(address) ?? address, color) ??
   toOwnImageUrl(toWebAddress(address));
 
-// A description that only repeats the name says nothing: the API needs a
-// description, so a quiz moved from the old site carries the name of every
-// orientation that had none.
+// A description that only repeats the name, or a form of it, says nothing: the
+// API needs a description, so a quiz moved from the old site and one the editor
+// sends carry the name of every orientation that had none.
 const toOwnDescription = (
   description: string | undefined,
-  name: string | undefined,
+  names: readonly (string | undefined)[],
 ): string | undefined =>
-  description !== undefined && description.trim() === name?.trim()
+  names.some((name) => name?.trim() === description?.trim())
     ? undefined
     : description;
 
@@ -132,7 +132,7 @@ export const toQuizOrientation = (
       plainDescription ??
         packedDescription?.short ??
         packedDescription?.shortDescription,
-      plainName ?? packedName?.name,
+      [plainName, packedName?.name, packedName?.m, packedName?.f],
     ),
     fullDescription:
       response.longDescription ??
