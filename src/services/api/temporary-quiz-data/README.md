@@ -97,6 +97,9 @@ survey and project identifiers from (`legacySurveyId`) is the first 24 digits of
 `MOCKED_QUIZ_PROJECT_IDS`, an empty `quiz-bundle-<slug>.json`, then the commands above. Once the API takes drafts, a
 draft file is imported in the editor and sent for review like any other.
 
+`TEMPORARY_DRAFT_QUIZ_TAGS` also holds the tag of the programme that paid for a quiz, which closes the quiz's page with
+its marking. A quiz of the educational section needs one (`funding-fm`), or `mocked-quizzes.test.ts` fails.
+
 ### A quiz of the API
 
 The app still reads `qt-2025` and `prezydencki2025` from the API; their bundles are what the migration uploads. To
