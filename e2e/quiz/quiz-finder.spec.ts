@@ -129,4 +129,54 @@ test.describe("Feature: Finding a quiz with the quiz finder", () => {
       );
     });
   });
+
+  test("Scenario: The finder follows the address to a link, back and forward", async ({
+    page,
+  }) => {
+    const pills = getSection(page)
+      .getByRole("list", { name: "Twoje odpowiedzi" })
+      .getByRole("button");
+    const firstQuestion = getSection(page).getByRole("radiogroup", {
+      name: "Co Cię interesuje?",
+    });
+
+    await test.step("Given a user opens a link with two answers and gives the third", async () => {
+      await openPage(page, `${LIST_PATH}?finder=history.party`);
+      await answer(page, "Ile masz czasu?", "do 10 min");
+      await expect(pills).toHaveText(ANSWERS);
+      await expect(page).toHaveURL(`${LIST_PATH}?finder=history.party.short`);
+    });
+
+    await test.step("When they press the header's link to the list", async () => {
+      await page
+        .getByRole("banner")
+        .getByRole("link", { name: "Quizy", exact: true })
+        .click();
+    });
+
+    await test.step("Then the address has no answers and the finder asks its first question", async () => {
+      await expect(page).toHaveURL(LIST_PATH);
+      await expect(firstQuestion).toBeVisible();
+      await expect(pills).toHaveCount(0);
+    });
+
+    await test.step("When they go back", async () => {
+      await page.goBack();
+    });
+
+    await test.step("Then their answers are pills again", async () => {
+      await expect(page).toHaveURL(`${LIST_PATH}?finder=history.party.short`);
+      await expect(pills).toHaveText(ANSWERS);
+    });
+
+    await test.step("When they go forward", async () => {
+      await page.goForward();
+    });
+
+    await test.step("Then the finder asks its first question again", async () => {
+      await expect(page).toHaveURL(LIST_PATH);
+      await expect(firstQuestion).toBeVisible();
+      await expect(pills).toHaveCount(0);
+    });
+  });
 });

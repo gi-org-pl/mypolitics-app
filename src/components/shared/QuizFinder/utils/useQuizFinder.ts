@@ -17,9 +17,12 @@ import { useIsHydrated } from "@/utils/router/useIsHydrated";
 // answered, the quizzes found. The answers are kept in the address in place
 // of its current entry, without scrolling, so a reload or a link keeps them;
 // other parameters stay as they are. The prerendered page has no answers, so
-// those of the address follow once the page has hydrated. From the first
-// answer on the answers of the person win over the address, which follows
-// them a moment later.
+// those of the address follow once the page has hydrated.
+//
+// The router writes the address a moment after an answer, so until it has
+// caught up the answers last written are shown. A value of the address that
+// none of the writes gave (a link, back, forward) wins: the finder then shows
+// its answers as on a page just opened.
 //
 // The question on screen is the first one not answered, unless the person
 // went back or opened an answer of the summary again; answering it goes on
@@ -34,19 +37,36 @@ export const useQuizFinder = (
   );
   const [searchParams, setSearchParams] = useSearchParams();
   const isHydrated = useIsHydrated();
-  const [chosen, setChosen] = useState<string[]>();
+  const param = searchParams.get(QUIZ_FINDER_PARAM) ?? "";
+  const [seenParam, setSeenParam] = useState(param);
+  const [pending, setPending] = useState<string[][]>([]);
   const [openIndex, setOpenIndex] = useState<number>();
+  const [hasActed, setHasActed] = useState(false);
+
+  if (param !== seenParam) {
+    const written = pending.findIndex(
+      (each) => each.join(QUIZ_FINDER_SEPARATOR) === param,
+    );
+
+    setSeenParam(param);
+    setPending(written === -1 ? [] : pending.slice(written + 1));
+
+    if (written === -1) {
+      setOpenIndex(undefined);
+      setHasActed(false);
+    }
+  }
+
   const answers =
-    chosen ??
-    (isHydrated
-      ? readQuizFinderAnswers(searchParams.get(QUIZ_FINDER_PARAM), questions)
-      : []);
+    pending.at(-1) ??
+    (isHydrated ? readQuizFinderAnswers(param, questions) : []);
   const index = Math.min(openIndex ?? answers.length, questions.length);
   const isDone = index === questions.length;
 
   const write = useCallback(
     (next: string[]) => {
-      setChosen(next);
+      setPending((previous) => [...previous, next]);
+      setHasActed(true);
       setSearchParams(
         (params) => {
           if (next.length > 0)
@@ -61,6 +81,11 @@ export const useQuizFinder = (
     [setSearchParams],
   );
 
+  const open = (questionIndex: number) => {
+    setHasActed(true);
+    setOpenIndex(questionIndex);
+  };
+
   return {
     questions,
     answers,
@@ -68,8 +93,8 @@ export const useQuizFinder = (
     question: isDone ? undefined : questions[index],
     found: isDone ? findQuizzes(catalogue, questions, answers) : undefined,
     // Whether the person has done anything yet: what appears after that takes
-    // the focus, what the page opens with does not.
-    hasActed: chosen !== undefined || openIndex !== undefined,
+    // the focus, what the address opens with does not.
+    hasActed,
     answer: (answerId: string) => {
       const next = [...answers];
 
@@ -77,8 +102,8 @@ export const useQuizFinder = (
       write(next);
       setOpenIndex(undefined);
     },
-    back: () => setOpenIndex(Math.max(0, index - 1)),
-    edit: (questionIndex: number) => setOpenIndex(questionIndex),
+    back: () => open(Math.max(0, index - 1)),
+    edit: open,
     restart: () => {
       write([]);
       setOpenIndex(undefined);
