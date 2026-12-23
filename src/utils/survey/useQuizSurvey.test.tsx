@@ -4,7 +4,7 @@ import { renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { QUIZ_PROJECT_IDS } from "@/constants/survey";
+import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
 import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
 import { getSurvey } from "@/services/api/client/getSurvey";
 import { SurveyLoadStatus } from "@/types/survey";

@@ -3,6 +3,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import { HAPPY_PATH_WINDOWS } from "../layout/windows";
+import { mockQuizBySlug } from "../survey/mockQuizBySlug";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
 
 startWithDecidedConsent();
@@ -29,6 +30,10 @@ test.describe("Feature: Finding a quiz with the quiz finder", () => {
     }) => {
       await test.step(`Given a user is on the home page on a ${window.name}`, async () => {
         await mockSurveyApi(page);
+        await mockQuizBySlug(page, {
+          slug: "polskie-lata-90",
+          name: "Polskie Lata 90.",
+        });
         await page.setViewportSize(window.size);
         await openPage(page, HOME_PATH);
         await getSection(page).scrollIntoViewIfNeeded();
@@ -61,7 +66,9 @@ test.describe("Feature: Finding a quiz with the quiz finder", () => {
       await test.step("Then the quiz's page opens", async () => {
         await expect(page).toHaveURL("/quizzes/polskie-lata-90");
         await expect(
-          page.getByRole("main").getByRole("heading", { level: 1 }),
+          page
+            .getByRole("main")
+            .getByRole("heading", { level: 1, name: "Polskie Lata 90." }),
         ).toBeVisible();
       });
     });

@@ -23,7 +23,7 @@ const meta = {
   args: {
     slug: "qt-2025",
     colors: ["#945BA4", "#4EB96F", "#0092B8"],
-    start: { type: "survey", slug: "qt-2025" },
+    start: { slug: "qt-2025" },
   },
 } satisfies Meta<typeof QuizClosingBand>;
 

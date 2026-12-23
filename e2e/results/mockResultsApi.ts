@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 
+import { blockApi } from "../api/blockApi";
 import { CORS_HEADERS, mockResultSections } from "../survey/mockSurveyApi";
 import {
   createFriendResultResponse,
@@ -14,7 +15,6 @@ import {
   SECOND_FRIEND_RESULT_ID,
 } from "./result.fixture";
 
-const API_ADDRESS = "https://api.mypolitics.pl/**";
 const SURVEY_ADDRESS = "**/v1/survey/**";
 const RESULT_READ_ADDRESS = "**/v1/result/**";
 
@@ -86,7 +86,7 @@ export const mockResultsApi = async (
 ): Promise<ResultsApiMock> => {
   const mock: ResultsApiMock = { requests: [], sectionsRequests: [] };
 
-  await page.route(API_ADDRESS, (route) => route.abort());
+  await blockApi(page);
 
   await page.route(SURVEY_ADDRESS, (route) => {
     const request = route.request();

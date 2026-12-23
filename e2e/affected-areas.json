@@ -1,6 +1,9 @@
 {
   "rules": [
-    { "match": [".github/workflows/e2e.yml"], "run": "all" },
+    {
+      "match": [".github/workflows/e2e.yml", "src/utils/vitest/quiz-list.json"],
+      "run": "all"
+    },
     {
       "match": [
         "**/*.test.ts",

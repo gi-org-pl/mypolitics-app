@@ -9,8 +9,6 @@ import { AuthDialogProvider } from "@/components/shared/AuthDialogProvider/AuthD
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
 import { apiClient } from "@/services/api/client/apiClient";
 import { getQuizCatalogue } from "@/services/api/client/getQuizCatalogue";
-import quizList from "@/services/api/temporary-quiz-data/quiz-list.json";
-import { withMockQuizList } from "@/services/api/utils/mock/withMockQuizList";
 import { identityQuizProject } from "@/services/api/utils/project/readProject.fixtures";
 import type { QuizListPageProps } from "@/types/quiz-catalogue";
 import type { QuizCatalogueStore } from "@/utils/quiz-list/createQuizCatalogueStore";
@@ -96,17 +94,9 @@ describe("a quiz published and tagged after the site was built", () => {
     apiClient.defaults.adapter = realAdapter;
   });
 
-  // A build without the mocks has the API's list alone, the development site
-  // adds the prepared quizzes to it.
-  describe.each<[string, (adapter: AxiosAdapter) => AxiosAdapter]>([
-    ["without the mocks", (adapter) => adapter],
-    [
-      "with the mocks",
-      (adapter) => withMockQuizList(adapter, quizList, { isOffline: false }),
-    ],
-  ])("given a build %s", (_, toAdapter) => {
+  describe("given the tag of a list", () => {
     const answer = (tags: string[], slug?: string) => {
-      apiClient.defaults.adapter = toAdapter(answerWith(tags, slug));
+      apiClient.defaults.adapter = answerWith(tags, slug);
     };
 
     it("joins the quizzes of the home page", async () => {
@@ -150,7 +140,7 @@ describe("a quiz published and tagged after the site was built", () => {
       ).toHaveAttribute("href", "/quizzes/brand-new");
     });
 
-    it("takes the place of the built-in quiz with the same address", async () => {
+    it("takes the place of the quiz the build knew at the same address", async () => {
       answer(["listing"], "filozoficzny");
       openPage(QuizListPage);
 

@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { getCatalogueQuiz } from "@/utils/quiz-catalogue/getCatalogueQuiz";
+import { QUIZ_CATALOGUE } from "@/utils/vitest/quizCatalogue.fixtures";
 
 import { QuizThumbnail } from "./QuizThumbnail";
 
-const quiz = getCatalogueQuiz("filozoficzny");
+const quiz = QUIZ_CATALOGUE.find(({ slug }) => slug === "filozoficzny");
 
 const meta = {
   title: "Shared/QuizThumbnail",

@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { HOME_QUIZZES } from "@/constants/home";
 import {
   QUIZ_BACKGROUND_DARK_BASE,
   QUIZ_BACKGROUND_LIMITS,
@@ -14,6 +13,7 @@ import type {
 } from "@/types/quiz-background";
 import { getContrastRatio } from "@/utils/color/getContrastRatio";
 import { isShapeOverRect } from "@/utils/vitest/quiz-background/isShapeOverRect";
+import { QUIZ_CATALOGUE } from "@/utils/vitest/quizCatalogue.fixtures";
 
 import { getQuizBackground } from "./getQuizBackground";
 import { getQuizBackgroundStyle } from "./getQuizBackgroundStyle";
@@ -120,10 +120,10 @@ describe("getQuizBackground()", () => {
 
   describe("given the quizzes of the home page", () => {
     it("keeps white text at 4.5:1 on the base of each of them", () => {
-      for (const quiz of [{ id: "mypolitics" }, ...HOME_QUIZZES]) {
+      for (const { slug } of QUIZ_CATALOGUE) {
         for (const colors of [[], COLORS, ["#FFEB3B"], ["#8BC34A"]]) {
           const { base } = getQuizBackground({
-            slug: quiz.id,
+            slug,
             colors,
             width: 375,
             height: 380,

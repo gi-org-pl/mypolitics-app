@@ -24,10 +24,9 @@ export const meta = ({ params, matches }: MetaArgs) =>
   getQuizPageMeta(params.quizSlug, matches);
 
 // The landing page of a quiz: /quizzes/:quizSlug. It shows what the quiz is
-// and what a taker gets from it. Every quiz of the home page has one (the
-// owner's decision of 2026-12-05, #538); its start opens the questionnaire of
-// a migrated quiz at /surveys/:quizSlug, and the quiz in the legacy app
-// otherwise (`useQuizLanding`). A quiz of the API has one at each of its slugs
+// and what a taker gets from it; its start opens the questionnaire at
+// /surveys/:quizSlug, and a quiz without a result page has no start
+// (`useQuizLanding`). A quiz of the API has one at each of its slugs
 // and at its identifier (#837): the page moves, in place, to its address -
 // the main slug, or the identifier while it has none - so a link with an
 // older slug or the identifier leads to the one address, and it gives the
@@ -54,9 +53,8 @@ export default function QuizLandingPage() {
   const isReady = load.status === SurveyLoadStatus.Ready;
   const isElsewhere = address !== undefined && address !== quizSlug;
 
-  // A quiz without a head in `meta` gets one here once it is read: a quiz of
-  // the API its title and canonical address, one of the temporary data that
-  // only the list of all quizzes shows its title.
+  // A quiz without a head in `meta` gets one here once it is read: its title
+  // and canonical address.
   const isNamedHere = isReady && !hasQuizPageHead(quizSlug);
   const name = (isReady ? load.survey.name : undefined) ?? quizSlug;
 

@@ -7,7 +7,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
 import { getProject } from "@/services/api/client/getProject";
 import { getSurvey } from "@/services/api/client/getSurvey";
-import { getTemporaryQuizSurvey } from "@/services/api/client/getTemporaryQuizSurvey";
 import { SurveyLoadStatus } from "@/types/survey";
 import { createResultModule } from "@/utils/vitest/results/createResultModule";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
@@ -17,7 +16,6 @@ import { useQuizLanding } from "./useQuizLanding";
 vi.mock("@/services/api/client/getLatestSurvey");
 vi.mock("@/services/api/client/getProject");
 vi.mock("@/services/api/client/getSurvey");
-vi.mock("@/services/api/client/getTemporaryQuizSurvey");
 
 const wrapper = ({ children }: { children: ReactNode }) => (
   <I18nProvider i18n={i18n}>{children}</I18nProvider>
@@ -28,13 +26,9 @@ const migrated = createSurvey({
 });
 
 describe("useQuizLanding()", () => {
-  // The API has no quiz by any slug, and the app holds no data, until a test
-  // says otherwise.
+  // The API has no quiz by any slug until a test says otherwise.
   beforeEach(() => {
     vi.mocked(getSurvey).mockResolvedValue({
-      status: SurveyLoadStatus.NotFound,
-    });
-    vi.mocked(getTemporaryQuizSurvey).mockResolvedValue({
       status: SurveyLoadStatus.NotFound,
     });
     vi.mocked(getProject).mockResolvedValue({
@@ -48,7 +42,7 @@ describe("useQuizLanding()", () => {
 
   describe("given a quiz of myPolitics the API has at the slug", () => {
     it.each(["wyborczy-2023", "qt-2025"])(
-      "reads it from there, not from what the app holds, and starts it in this app: %s",
+      "reads it from there with its solves, and starts it: %s",
       async (slug) => {
         vi.mocked(getSurvey).mockResolvedValue({
           status: SurveyLoadStatus.Ready,
@@ -63,10 +57,6 @@ describe("useQuizLanding()", () => {
           status: SurveyLoadStatus.Ready,
           project: { id: "project", totalSolvedSurveys: 12_345 },
         });
-        vi.mocked(getTemporaryQuizSurvey).mockResolvedValue({
-          status: SurveyLoadStatus.Ready,
-          survey: createSurvey({ name: "Dane tymczasowe" }),
-        });
 
         const { result } = renderHook(() => useQuizLanding(slug), { wrapper });
 
@@ -78,7 +68,7 @@ describe("useQuizLanding()", () => {
         );
         expect(getLatestSurvey).not.toHaveBeenCalled();
         expect(result.current.address).toBe(slug);
-        expect(result.current.start).toEqual({ type: "survey", slug });
+        expect(result.current.start).toEqual({ slug });
       },
     );
   });
@@ -94,21 +84,15 @@ describe("useQuizLanding()", () => {
 
       const { result } = renderHook(() => useQuizLanding(id), { wrapper });
 
-      await waitFor(() =>
-        expect(result.current.start).toEqual({ type: "survey", slug: id }),
-      );
+      await waitFor(() => expect(result.current.start).toEqual({ slug: id }));
       expect(result.current.address).toBeUndefined();
     });
   });
 
   describe("given an API that does not answer", () => {
-    it("failed, whatever the app holds for the slug", async () => {
+    it("failed", async () => {
       vi.mocked(getSurvey).mockResolvedValue({
         status: SurveyLoadStatus.Failed,
-      });
-      vi.mocked(getTemporaryQuizSurvey).mockResolvedValue({
-        status: SurveyLoadStatus.Ready,
-        survey: migrated,
       });
 
       const { result } = renderHook(() => useQuizLanding("wyborczy-2023"), {
@@ -138,15 +122,13 @@ describe("useQuizLanding()", () => {
         expect(result.current.load.status).toBe(SurveyLoadStatus.Ready),
       );
       expect(result.current.start).toEqual({
-        type: "survey",
         slug: "qt-2025",
       });
-      expect(getTemporaryQuizSurvey).not.toHaveBeenCalled();
     });
   });
 
   describe("given a quiz of the API that is not migrated", () => {
-    it("still shows it, and starts it in the legacy app", async () => {
+    it("still shows it, without a start", async () => {
       vi.mocked(getLatestSurvey).mockResolvedValue({
         status: SurveyLoadStatus.Ready,
         survey: createSurvey({ resultModules: [] }),
@@ -159,51 +141,7 @@ describe("useQuizLanding()", () => {
       await waitFor(() =>
         expect(result.current.load.status).toBe(SurveyLoadStatus.Ready),
       );
-      expect(result.current.start).toEqual({
-        type: "legacy",
-        url: "https://mypolitics.pl/quizzes/prezydencki2025",
-      });
-    });
-  });
-
-  describe("given a quiz of the temporary data", () => {
-    it("reads it from there and starts it in the legacy app", async () => {
-      vi.mocked(getTemporaryQuizSurvey).mockResolvedValue({
-        status: SurveyLoadStatus.Ready,
-        survey: migrated,
-      });
-
-      const { result } = renderHook(() => useQuizLanding("wyborczy-2023"), {
-        wrapper,
-      });
-
-      await waitFor(() =>
-        expect(result.current.load.status).toBe(SurveyLoadStatus.Ready),
-      );
-      expect(getTemporaryQuizSurvey).toHaveBeenCalledWith(
-        "wyborczy-2023",
-        "pl",
-      );
-      expect(result.current.start).toEqual({
-        type: "legacy",
-        url: "https://mypolitics.pl/quizzes/wyborczy2023",
-      });
-    });
-  });
-
-  describe("given a quiz of the home page without any data", () => {
-    it("shows its name alone and starts it in the legacy app", async () => {
-      const { result } = renderHook(() => useQuizLanding("filozoficzny"), {
-        wrapper,
-      });
-
-      await waitFor(() =>
-        expect(result.current.load.status).toBe(SurveyLoadStatus.Ready),
-      );
-      expect(result.current.load).toMatchObject({
-        survey: { name: "Filozoficzny", questions: [] },
-      });
-      expect(result.current.start?.type).toBe("legacy");
+      expect(result.current.start).toBeUndefined();
     });
   });
 
@@ -234,7 +172,7 @@ describe("useQuizLanding()", () => {
       });
       expect(getLatestSurvey).not.toHaveBeenCalled();
       expect(result.current.address).toBe("woda");
-      expect(result.current.start).toEqual({ type: "survey", slug: "woda" });
+      expect(result.current.start).toEqual({ slug: "woda" });
     });
 
     it("is found at its identifier while it has no slug", async () => {
@@ -247,7 +185,6 @@ describe("useQuizLanding()", () => {
 
       await waitFor(() => expect(result.current.address).toBe(community.id));
       expect(result.current.start).toEqual({
-        type: "survey",
         slug: community.id,
       });
     });

@@ -31,9 +31,7 @@ export interface QuizCatalogueFact {
   accessibleLabel: string; // "102 pytania", "398 tys. rozwiązań", "ok. 15 min"
 }
 
-// What a quiz's own data says about it, read from the quiz once and kept
-// with the app (src/constants/quiz-catalogue-data.ts) so that a list of
-// quizzes needs none of them loaded.
+// What a quiz's own data says about it.
 export interface QuizCatalogueData {
   questionCount: number;
   minutes?: number; // the average time of the whole quiz

@@ -3,7 +3,7 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { DEFAULT_LANGUAGE } from "@/constants/common";
-import { QUIZ_PROJECT_IDS } from "@/constants/survey";
+import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
 import { getHeroQuizSlug } from "@/services/api/client/getHeroQuizSlug";
 import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
 import { getProject } from "@/services/api/client/getProject";
@@ -252,7 +252,7 @@ describe("<QuizLandingPage />", () => {
   });
 
   describe("given a quiz that has no result modules", () => {
-    it("still shows its landing page, and starts it in the legacy app", async () => {
+    it("still shows its landing page, without a start", async () => {
       getLatestSurveyMock.mockResolvedValue({
         status: SurveyLoadStatus.Ready,
         survey: createSurvey({ name: QUIZ_NAME, resultModules: [] }),
@@ -263,46 +263,9 @@ describe("<QuizLandingPage />", () => {
       expect(
         await screen.findByRole("heading", { level: 1, name: QUIZ_NAME }),
       ).toBeInTheDocument();
-      for (const link of screen.getAllByRole("link", {
-        name: "Rozwiąż quiz",
-      })) {
-        expect(link).toHaveAttribute(
-          "href",
-          "https://mypolitics.pl/quizzes/mypolitics",
-        );
-      }
-    });
-  });
-
-  describe("given a quiz of the home page the API does not have yet", () => {
-    it("shows its landing page from what the app holds, and starts it in the legacy app", async () => {
-      renderPage("/quizzes/orientacja-seksualna");
-
       expect(
-        await screen.findByRole("heading", {
-          level: 1,
-          name: "Test na orientację seksualną",
-        }),
-      ).toBeInTheDocument();
-      for (const link of screen.getAllByRole("link", {
-        name: "Rozwiąż quiz",
-      })) {
-        expect(link).toHaveAttribute(
-          "href",
-          "https://mypolitics.pl/quizzes/EYAL5MGNw8",
-        );
-      }
-      expect(getLatestSurveyMock).not.toHaveBeenCalled();
-    });
-  });
-
-  describe("given a quiz of the temporary data only the list of all quizzes shows", () => {
-    it("names the document after the quiz once it is read", async () => {
-      renderPage("/quizzes/test-meskosci");
-
-      await waitFor(() =>
-        expect(document.title).toMatch(/^.*Test męskości.* \| myPolitics$/),
-      );
+        screen.queryByRole("link", { name: "Rozwiąż quiz" }),
+      ).not.toBeInTheDocument();
     });
   });
 

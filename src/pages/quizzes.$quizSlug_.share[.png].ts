@@ -1,6 +1,5 @@
 import type { LoaderFunctionArgs } from "react-router";
 
-import { QUIZ_PROJECT_IDS as QUIZ_PAGE_PROJECT_IDS } from "@/constants/quiz";
 import { SHARE_IMAGE_TYPE } from "@/constants/share";
 import { renderQuizShareImage } from "@/utils/share/renderQuizShareImage";
 import { findQuizSlug } from "@/utils/survey/findQuizSlug";
@@ -10,7 +9,7 @@ import { findQuizSlug } from "@/utils/survey/findQuizSlug";
 // list) and served as a file; no browser ever runs this. A quiz the app does
 // not know, or a slug in another letter case, has no image.
 export const loader = async ({ params }: LoaderFunctionArgs) => {
-  const slug = findQuizSlug(params.quizSlug, QUIZ_PAGE_PROJECT_IDS);
+  const slug = findQuizSlug(params.quizSlug);
 
   if (slug === undefined || slug !== params.quizSlug) {
     throw new Response(null, { status: 404 });

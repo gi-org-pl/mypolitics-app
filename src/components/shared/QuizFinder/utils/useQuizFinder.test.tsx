@@ -3,9 +3,8 @@ import type { ReactNode } from "react";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter, useLocation, useNavigate } from "react-router";
 import { describe, expect, it } from "vitest";
-
-import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { QUIZ_FINDER_QUESTIONS } from "@/constants/quiz-finder";
+import { QUIZ_CATALOGUE } from "@/utils/vitest/quizCatalogue.fixtures";
 
 import { useQuizFinder } from "./useQuizFinder";
 

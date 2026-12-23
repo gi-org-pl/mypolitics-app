@@ -10,15 +10,10 @@ describe("isAppQuizSlug()", () => {
     });
   });
 
-  describe("given the slug of a quiz of the temporary quiz data", () => {
-    it("is one of the app's own", () => {
+  describe("given the slug a quiz of the legacy app has here", () => {
+    it("is one of the app's own, in any letter case", () => {
       expect(isAppQuizSlug("test-meskosci")).toBe(true);
-    });
-  });
-
-  describe("given the slug of a quiz of the home page", () => {
-    it("is one of the app's own", () => {
-      expect(isAppQuizSlug("orientacja-seksualna")).toBe(true);
+      expect(isAppQuizSlug("2137Values")).toBe(true);
     });
   });
 

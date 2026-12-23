@@ -1,28 +1,19 @@
 import { readFile } from "node:fs/promises";
 import { type Download, expect, type Page, test } from "@playwright/test";
-import { mockAuthApi } from "../account/mockAuthApi";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
-import {
-  ANSWER_COUNTS_ADDRESS,
-  mockMissingQuiz,
-  RESULT_LINK_ADDRESS,
-} from "./mockSurveyApi";
+import { mockEuropeanElectionApi } from "./mockEuropeanElectionApi";
 import { expectShortResults } from "./openFullResult";
+import { EUROPEAN_ELECTION_SLUG } from "./survey-european-election.fixture";
 
 startWithDecidedConsent();
 
-// The short card on a quiz of the old site that the API does not have: the
-// build the tests run against has VITE_QUIZ_MOCKS=true
-// (`playwright.config.ts`), so the app answers the quiz and scores its result
-// in the browser. The debug panel fills it as one of its committees, so what
-// the card says is known.
-const QUIZ_SLUG = "eurowyborczy-2024";
+// The debug panel fills the quiz as one of its committees, so what the card
+// says is known.
 const QUIZ_NAME = "#EuroWyborczy2024";
 const FILE_NAME =
   "mypolitics-eurowyborczy2024-test-pogladow-na-wybory-europarlamentarne.png";
 const COMMITTEE = "Trzecia Droga";
-const API_ADDRESS = "https://api.mypolitics.pl/**";
 const RESULT_ADDRESS = /\/results\/[0-9a-f-]{36}$/;
 const RESULTS_SCRIPT_ADDRESS = /\/assets\/results\._resultId-[^/]*\.js$/;
 const PNG_SIGNATURE = "89504e470d0a1a0a";
@@ -40,12 +31,8 @@ const getStartLink = (page: Page) =>
 
 // A finished quiz with the loader over: the short card is on screen.
 const finishQuiz = async (page: Page) => {
-  await page.route(API_ADDRESS, (route) => route.abort());
-  await mockMissingQuiz(page, QUIZ_SLUG);
-  await page.route(`${ANSWER_COUNTS_ADDRESS}**`, (route) => route.abort());
-  await page.route(RESULT_LINK_ADDRESS, (route) => route.abort());
-  await mockAuthApi(page);
-  await openPage(page, `/surveys/${QUIZ_SLUG}?debug`);
+  await mockEuropeanElectionApi(page);
+  await openPage(page, `/surveys/${EUROPEAN_ELECTION_SLUG}?debug`);
 
   const panel = page.getByRole("complementary", { name: "Panel debugowania" });
 
@@ -188,10 +175,10 @@ test.describe("Feature: The short results card", () => {
       await expect(page).toHaveURL("/quizzes");
       await page
         .getByRole("main")
-        .locator(`a[href="/quizzes/${QUIZ_SLUG}"]`)
+        .locator(`a[href="/quizzes/${EUROPEAN_ELECTION_SLUG}"]`)
         .first()
         .click();
-      await expect(page).toHaveURL(`/quizzes/${QUIZ_SLUG}`);
+      await expect(page).toHaveURL(`/quizzes/${EUROPEAN_ELECTION_SLUG}`);
     });
 
     await test.step("Then the quiz is not offered to be continued", async () => {
@@ -203,7 +190,7 @@ test.describe("Feature: The short results card", () => {
 
     await test.step("When they start it, then a new attempt begins, without the card", async () => {
       await getStartLink(page).click();
-      await expect(page).toHaveURL(`/surveys/${QUIZ_SLUG}`);
+      await expect(page).toHaveURL(`/surveys/${EUROPEAN_ELECTION_SLUG}`);
       await expect(
         page.getByRole("progressbar", { name: "Postęp quizu" }),
       ).toBeVisible();
@@ -266,7 +253,7 @@ test.describe("Feature: The short results card", () => {
     await test.step("Then the page reloads on the quiz, and they see the same card again", async () => {
       await expectShortResults(page);
       expect(failedLoads).toBe(1);
-      await expect(page).toHaveURL(`/surveys/${QUIZ_SLUG}?debug`);
+      await expect(page).toHaveURL(`/surveys/${EUROPEAN_ELECTION_SLUG}?debug`);
       await expect(
         getCard(page).getByTestId("short-results-identity"),
       ).toContainText(COMMITTEE);

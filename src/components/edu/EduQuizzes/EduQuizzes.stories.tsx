@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
 
-import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
+import { QUIZ_CATALOGUE } from "@/utils/vitest/quizCatalogue.fixtures";
 
 import { EduQuizzes } from "./EduQuizzes";
 

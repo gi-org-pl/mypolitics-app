@@ -1,63 +1,23 @@
-import { i18n } from "@lingui/core";
 import { describe, expect, it } from "vitest";
 
-import { readQuizText } from "@/utils/quiz-catalogue/readQuizText";
+import { getPreparedQuizEntries } from "@/utils/vitest/getPreparedQuizEntries.fixtures";
 
 import {
   EDU_DOWNLOADS,
   EDU_FILES_URL,
   EDU_GUIDE_FILE_ID,
-  EDU_QUIZZES,
   EDU_SCENARIOS,
   EDU_SURVEY,
 } from "./edu";
-import { QUIZ_PROJECT_IDS } from "./quiz";
-import { QUIZ_CATALOGUE } from "./quiz-catalogue";
-import { MOCKED_QUIZ_PROJECT_IDS } from "./survey";
 
-const EDU_SLUGS = [...EDU_QUIZZES.programme, ...EDU_QUIZZES.partners].map(
-  (quiz) => quiz.slug,
-);
+const EDU_SLUGS = getPreparedQuizEntries()
+  .filter(({ specialTags = [] }) =>
+    specialTags.some((tag) => tag === "edu-programme" || tag === "edu-partner"),
+  )
+  .map((quiz) => quiz.slug);
 const FILE_IDS = EDU_DOWNLOADS.map((file) => file.id);
 
 describe("the educational section's content", () => {
-  describe("given its quizzes", () => {
-    it("names only quizzes the app has a page for", () => {
-      const known = [
-        ...Object.keys(QUIZ_PROJECT_IDS),
-        ...Object.keys(MOCKED_QUIZ_PROJECT_IDS),
-      ];
-
-      expect(EDU_SLUGS.filter((slug) => !known.includes(slug))).toEqual([]);
-    });
-
-    it("keeps them out of the main catalogue", () => {
-      const catalogue = QUIZ_CATALOGUE.map((quiz) => quiz.slug);
-
-      expect(EDU_SLUGS.filter((slug) => catalogue.includes(slug))).toEqual([]);
-    });
-
-    it("lists each quiz once", () => {
-      expect(new Set(EDU_SLUGS).size).toBe(EDU_SLUGS.length);
-    });
-
-    it("closes every Polish quotation mark with the Polish one", () => {
-      const names = Object.values(EDU_QUIZZES)
-        .flat()
-        .map((quiz) => readQuizText(quiz.name, i18n));
-
-      expect(names.filter((name) => /„[^”]*(“|$)/.test(name))).toEqual([]);
-    });
-
-    it("ends every description with a full stop", () => {
-      const descriptions = EDU_QUIZZES.programme.map((quiz) =>
-        quiz.description ? readQuizText(quiz.description, i18n) : "",
-      );
-
-      expect(descriptions.filter((text) => !text.endsWith("."))).toEqual([]);
-    });
-  });
-
   describe("given its files", () => {
     it("gives each its own identifier", () => {
       expect(new Set(FILE_IDS).size).toBe(FILE_IDS.length);

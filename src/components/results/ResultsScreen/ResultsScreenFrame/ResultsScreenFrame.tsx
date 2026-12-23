@@ -64,9 +64,7 @@ export const ResultsScreenFrame = ({
         background={background}
         name={survey.name}
         logo={logo}
-        start={
-          address === undefined ? undefined : { type: "survey", slug: address }
-        }
+        start={address === undefined ? undefined : { slug: address }}
         shortResults={shortResults}
         fileName={getCardFileName(survey)}
       />

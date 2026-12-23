@@ -3,11 +3,10 @@ import { I18nProvider } from "@lingui/react";
 import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
-
-import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { getSiteMeta } from "@/utils/document/getSiteMeta";
 import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
 import { getPreparedQuizEntries } from "@/utils/vitest/getPreparedQuizEntries.fixtures";
+import { QUIZ_CATALOGUE } from "@/utils/vitest/quizCatalogue.fixtures";
 
 import QuizListPage, { meta } from "./quizzes._index";
 

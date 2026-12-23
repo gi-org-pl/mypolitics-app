@@ -1,16 +1,5 @@
 import { msg } from "@lingui/core/macro";
 
-import myPoliticsLogo from "@/assets/icons/mypolitics-primary-colour-on-light.svg";
-import eurowyborczyLogo from "@/assets/icons/quiz-logo-eurowyborczy-2024.svg";
-import radarLogo from "@/assets/icons/quiz-logo-warszawski-radar-wyborczy.svg";
-import wyborczyLogo from "@/assets/icons/quiz-logo-wyborczy-2023.svg";
-import pytaniaBackground from "@/assets/images/home/quiz-card-600-pytan.webp";
-import filozoficznyBackground from "@/assets/images/home/quiz-card-filozoficzny.webp";
-import krajeBackground from "@/assets/images/home/quiz-card-kraje-starozytne.webp";
-import lata90Background from "@/assets/images/home/quiz-card-lata-90.webp";
-import myPoliticsBackground from "@/assets/images/home/quiz-card-mypolitics.webp";
-import orientacjaBackground from "@/assets/images/home/quiz-card-orientacja-seksualna.webp";
-import muzykaBackground from "@/assets/images/home/quiz-card-preferencje-muzyczne.webp";
 import adPersonamLogo from "@/assets/images/partners/ad-personam.svg?no-inline";
 import androidLogo from "@/assets/images/partners/android-com-pl.svg?no-inline";
 import antywebLogo from "@/assets/images/partners/antyweb.svg?no-inline";
@@ -45,7 +34,7 @@ import wprostLogo from "@/assets/images/partners/wprost.svg?no-inline";
 import youngThinkLogo from "@/assets/images/partners/young-think.png?no-inline";
 import zgrzytLogo from "@/assets/images/partners/zgrzyt.png?no-inline";
 import type { PartnerSection } from "@/components/home/PartnersList/PartnersList.types";
-import type { HomePressEntry, HomeQuiz } from "@/types/home";
+import type { HomePressEntry } from "@/types/home";
 import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
 
 import { HERO_ADDRESS_FORMER_QUIZ } from "./redirects";
@@ -400,96 +389,3 @@ export const HOME_HERO_COLORS: readonly string[] = [
 // right. The hero waits that long before it drops the old one, and the
 // example moves for that long.
 export const HOME_HERO_SAMPLE_SLIDE_MS = 450;
-
-// The quizzes of the home page before the catalogue (#615): the landing pages
-// of the quizzes the catalogue does not hold yet still read them.
-export const FEATURED_QUIZ: HomeQuiz = {
-  id: "qt-2025",
-  name: msg`myPolitics`,
-  categories: [],
-  logoUrl: myPoliticsLogo,
-  backgroundUrl: myPoliticsBackground,
-  description: msg`<0>Najbardziej zaawansowany test poglądów politycznych.</0> Poznaj swoją tożsamość, najbliższą ideologię, partię i porównaj ze znajomymi!`,
-  tags: [msg`+1.5M osób`, msg`15 min`],
-};
-
-export const HOME_QUIZZES: HomeQuiz[] = [
-  {
-    id: "wyborczy-2023",
-    name: msg`Wyborczy 2023`,
-    categories: ["electoral"],
-    logoUrl: wyborczyLogo,
-    description: msg`<0>Poznaj najbliższe sobie komitety wyborcze!</0> Dowiesz się także, który z nich jest Tobie najbliższy w określonych tematach.`,
-    tags: [msg`+40K osób`, msg`9 min`],
-  },
-  {
-    id: "eurowyborczy-2024",
-    name: msg`Eurowyborczy 2024`,
-    categories: ["electoral"],
-    logoUrl: eurowyborczyLogo,
-    description: msg`<0>Poznaj najbliższe sobie europejskie frakcje!</0> Dowiesz się także, która z nich jest Tobie najbliższa w określonych tematach.`,
-    tags: [msg`+40K osób`, msg`9 min`],
-  },
-  {
-    id: "warszawski-radar-wyborczy",
-    name: msg`Warszawski Radar Wyborczy`,
-    categories: ["electoral"],
-    logoUrl: radarLogo,
-    description: msg`<0>Poznaj najbliższych sobie warszawskich polityków!</0> Dowiesz się także, który z nich jest Tobie najbliższy w określonych tematach.`,
-    tags: [msg`+40K osób`, msg`9 min`],
-  },
-  {
-    id: "polskie-lata-90",
-    name: msg`Polskie Lata 90.`,
-    categories: ["social"],
-    backgroundUrl: lata90Background,
-    badge: msg`Kiedyś to było... no właśnie, jak?`,
-    description: msg`<0>Wróć do czasów transformacji!</0> Sprawdź, do której partii lat 90. byłoby Ci najbliżej.`,
-    tags: [msg`+25K osób`, msg`8 min`],
-  },
-  {
-    id: "600-pytan",
-    name: msg`600+ pytań`,
-    categories: ["social"],
-    backgroundUrl: pytaniaBackground,
-    badge: msg`Najdłuższy quiz na myPolitics!`,
-    description: msg`<0>Quiz dla wytrwałych.</0> Ponad 600 pytań, które prześwietlą Twoje poglądy w każdym szczególe.`,
-    tags: [msg`+10K osób`, msg`90 min`],
-  },
-  {
-    id: "preferencje-muzyczne",
-    name: msg`Preferencje muzyczne`,
-    categories: ["social"],
-    backgroundUrl: muzykaBackground,
-    badge: msg`Zamiast o politykę, pokłóćmy się o muzykę!`,
-    description: msg`<0>Powiedz, czego słuchasz.</0> Dowiedz się, jakim typem słuchacza jesteś i z kim dzielisz gust.`,
-    tags: [msg`+15K osób`, msg`6 min`],
-  },
-  {
-    id: "filozoficzny",
-    name: msg`Filozoficzny`,
-    categories: ["social"],
-    backgroundUrl: filozoficznyBackground,
-    badge: msg`Jaka filozofia Cię reprezentuje?`,
-    description: msg`<0>Stoik, hedonista czy pragmatyk?</0> Odkryj nurt filozoficzny, który najlepiej opisuje Twoje podejście do życia.`,
-    tags: [msg`+30K osób`, msg`10 min`],
-  },
-  {
-    id: "kraje-starozytne",
-    name: msg`Kraje starożytne`,
-    categories: ["social"],
-    backgroundUrl: krajeBackground,
-    badge: msg`Jakie miałbyś poglądy tysiące lat temu?`,
-    description: msg`<0>Ateny, Sparta czy Kartagina?</0> Zobacz, w którym starożytnym państwie Twoje poglądy miałyby najwięcej zwolenników.`,
-    tags: [msg`+20K osób`, msg`7 min`],
-  },
-  {
-    id: "orientacja-seksualna",
-    name: msg`Orientacja seksualna`,
-    categories: ["social"],
-    backgroundUrl: orientacjaBackground,
-    badge: msg`Poznaj co wpływa na Twoją orientację`,
-    description: msg`<0>Quiz edukacyjny o tożsamości.</0> Poznaj czynniki, które według badań kształtują orientację.`,
-    tags: [msg`+12K osób`, msg`5 min`],
-  },
-];

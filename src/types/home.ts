@@ -1,20 +1,4 @@
-import type { MessageDescriptor } from "@lingui/core";
-
 export type QuizCategory = "electoral" | "social";
-
-// A quiz as the home page lists it. Its texts are message descriptors: the
-// component that shows them translates them. The description may mark its
-// lead with the tag <0>…</0>, which is rendered bold.
-export interface HomeQuiz {
-  id: string;
-  name: MessageDescriptor;
-  categories: QuizCategory[];
-  logoUrl?: string;
-  backgroundUrl?: string;
-  badge?: MessageDescriptor;
-  description?: MessageDescriptor;
-  tags: MessageDescriptor[];
-}
 
 // What a publication about myPolitics is: a written article or a video.
 export type HomePressKind = "article" | "video";

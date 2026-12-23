@@ -17,7 +17,7 @@ describe("<QuizClosingBand />", () => {
         <QuizClosingBand
           slug="mypolitics"
           colors={COLORS}
-          start={{ type: "survey", slug: "mypolitics" }}
+          start={{ slug: "mypolitics" }}
         />
       </MemoryRouter>,
     );

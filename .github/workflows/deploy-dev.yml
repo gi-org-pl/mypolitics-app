@@ -67,9 +67,6 @@ jobs:
           # The public site key of the registration's captcha (Cloudflare
           # Turnstile); empty = no captcha widget.
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
-          # The quizzes of the old site that are not in the API yet are
-          # answered by a mock in the browser; never in a production build.
-          VITE_QUIZ_MOCKS: "true"
           # The quiz editor, still being built, is on only here.
           VITE_EDITOR: "true"
 
