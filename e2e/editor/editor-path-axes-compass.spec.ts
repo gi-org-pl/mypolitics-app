@@ -1,8 +1,9 @@
-import { expect, type Locator, type Page, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import { DRAFT_ID, draftWithItems } from "./draft.fixture";
+import { dragTo } from "./dragTo";
 import { isPhone, openTab, PATH_VIEWPORTS, saved } from "./editorPath";
 import { seedDrafts } from "./seedDrafts";
 
@@ -44,40 +45,6 @@ const chooseKind = async (page: Page, axisName: string, kind: string) => {
   const radio = axis(page, axisName).getByRole("radio", { name: kind });
   await radio.locator("xpath=..").click();
   await expect(radio).toBeChecked();
-};
-
-// Drags with the mouse in small steps, as a hand does: the drag starts only
-// after the pointer has moved a few pixels.
-const dragTo = async (page: Page, source: Locator, target: Locator) => {
-  // Away from the edges of the window, where the page would scroll by itself
-  // under the dragged pill.
-  await target.evaluate((element) =>
-    element.scrollIntoView({ block: "center" }),
-  );
-  const from = await source.boundingBox();
-  const to = await target.boundingBox();
-
-  if (!from || !to) throw new Error("Nothing to drag or nowhere to drop");
-
-  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(
-    from.x + from.width / 2 + 12,
-    from.y + from.height / 2,
-    {
-      steps: 4,
-    },
-  );
-  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, {
-    steps: 12,
-  });
-  // The pill is held over the end until the end shows where it lands.
-  await expect(source).toHaveAttribute("aria-pressed", "true");
-  await page.mouse.move(to.x + to.width / 2 + 2, to.y + to.height / 2, {
-    steps: 2,
-  });
-  await page.mouse.up();
-  await expect(source).not.toHaveAttribute("aria-pressed", "true");
 };
 
 // Puts an orientation on an end of a compass axis: on a computer it is
