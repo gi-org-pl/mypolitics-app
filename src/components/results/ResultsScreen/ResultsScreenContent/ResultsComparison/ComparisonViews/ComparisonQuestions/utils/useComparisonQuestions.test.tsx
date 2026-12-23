@@ -1,29 +1,35 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { DifferenceFilter, type OtherSide } from "@/types/comparison";
+import {
+  DifferenceFilter,
+  type FriendSide,
+  type OtherSide,
+} from "@/types/comparison";
 
 import {
   exampleAnswers,
   exampleFriendSide,
   exampleOrientationSide,
   exampleQuiz,
+  exampleSecondFriendSide,
 } from "../ComparisonQuestions.fixtures";
 import type { ComparisonQuestionsControls } from "../ComparisonQuestions.types";
 import { useComparisonQuestions } from "./useComparisonQuestions";
 
-const NO_FRIENDS = [] as const;
+const NO_FRIENDS: FriendSide[] = [];
 
 const renderView = (
   other: OtherSide = exampleOrientationSide,
   filter: DifferenceFilter = DifferenceFilter.All,
+  friends: FriendSide[] = NO_FRIENDS,
 ) =>
   renderHook(
     ({ side, chosen }) =>
       useComparisonQuestions(
         exampleQuiz,
         exampleAnswers,
-        { other: side, friends: [...NO_FRIENDS] },
+        { other: side, friends },
         chosen,
       ),
     { initialProps: { side: other, chosen: filter } },
@@ -71,6 +77,27 @@ describe("useComparisonQuestions()", () => {
       );
 
       expect(getIds(result.current)).toEqual(["future", "housing", "prices"]);
+    });
+  });
+
+  describe("given a group", () => {
+    it("counts and lists as differences the questions not everyone answers the same", () => {
+      const { result } = renderView(
+        exampleFriendSide,
+        DifferenceFilter.Difference,
+        [exampleFriendSide, exampleSecondFriendSide],
+      );
+
+      expect(getIds(result.current)).toEqual([
+        "breadwinner",
+        "democracy",
+        "future",
+        "housing",
+        "prices",
+        "vaccines",
+      ]);
+      expect(result.current.counts[DifferenceFilter.Difference]).toBe(6);
+      expect(result.current.counts[DifferenceFilter.Agreement]).toBe(0);
     });
   });
 

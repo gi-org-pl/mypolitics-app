@@ -1,4 +1,5 @@
 import { removeComparedPerson } from "@/utils/comparison/people/removeComparedPerson";
+import { readResultId } from "@/utils/results/readResultId";
 
 import {
   type ComparisonContext,
@@ -9,8 +10,11 @@ import {
 import { toFriendsState } from "./toFriendsState";
 
 // A friend leaves the comparison. The others keep their names and tints, and
-// the view shown and an open entry stay. The last friend is not removed this
-// way: ending the comparison does that.
+// the view shown with its filter, the note of the missing and an open entry
+// stay. An entry that refused the friend who leaves is emptied: the refusal
+// is no longer true, and nothing would ask for the identifier kept without
+// it. The last friend is not removed this way: ending the comparison does
+// that.
 export const removeFriend = (
   state: ComparisonState,
   resultId: string,
@@ -32,6 +36,9 @@ export const removeFriend = (
 
   if (results.length === state.friends.length) return state;
 
+  const { entry } = state;
+  const isRefusedInEntry = entry && readResultId(entry.friendId) === id;
+
   return {
     ...toFriendsState(
       results,
@@ -40,6 +47,8 @@ export const removeFriend = (
       nameFriend,
     ),
     view: state.view,
-    entry: state.entry,
+    questionFilter: state.questionFilter,
+    missing: state.missing,
+    entry: isRefusedInEntry ? { friendId: "" } : entry,
   };
 };
