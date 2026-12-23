@@ -13,7 +13,8 @@ import {
 // field; Escape puts back the title from before the typing, and goes on to
 // what is around the field only when there was nothing to put back. A title
 // changed from outside (a reload) shows up as long as the author is not
-// typing.
+// typing; the focus alone is no typing, for a dialog that closes gives it back
+// to the field in the same moment as the title changes.
 type TitleElement = HTMLInputElement | HTMLTextAreaElement;
 
 export const useTitleField = (
@@ -35,9 +36,6 @@ export const useTitleField = (
 
   return {
     value,
-    onFocus: () => {
-      titleBeforeRef.current = title;
-    },
     onChange: (event: ChangeEvent<TitleElement>) => {
       titleBeforeRef.current ??= title;
       setValue(event.target.value);
