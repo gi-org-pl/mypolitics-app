@@ -34,5 +34,12 @@ export const quizListDetailsSchema = quizListItemSchema.pick({
   createdAt: true,
 });
 
+// A quiz itself, read for the lists when the API's list does not have it. It
+// holds its questions in place of their number, and its project by the
+// identifier alone. Its tags and its slugs are not read.
+export const listedSurveySchema = quizListItemSchema
+  .omit({ questionCount: true, tags: true, slugs: true, project: true })
+  .extend({ projectId: trimmedTextSchema, questions: list });
+
 export type QuizListItem = z.infer<typeof quizListItemSchema>;
 export type QuizListDetails = z.infer<typeof quizListDetailsSchema>;

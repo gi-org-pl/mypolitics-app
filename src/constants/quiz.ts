@@ -13,3 +13,17 @@ export const QUIZ_PROJECT_IDS: Record<string, string> = {
   mypolitics: "5ab50822-e95e-4c7c-a1d6-14aceb68f108",
   prezydencki2025: "69ef6c38-7292-4096-a9ef-a58e682dbfde",
 };
+
+// The tags of those quizzes, by the project, for as long as the API has no
+// tagged version of them: the lists show each with these tags until one is
+// published and tagged, and from then on the API's own (`getQuizCatalogue`).
+// A tag is an id of `QUIZ_TAGS` or `QUIZ_SPECIAL_TAGS`.
+export const QUIZ_PROJECT_TAGS: Record<string, readonly string[]> = {
+  "5ab50822-e95e-4c7c-a1d6-14aceb68f108": ["hero", "listing", "politics"],
+  "69ef6c38-7292-4096-a9ef-a58e682dbfde": [
+    "featured",
+    "listing",
+    "elections",
+    "politics",
+  ],
+};

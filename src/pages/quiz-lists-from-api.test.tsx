@@ -10,6 +10,7 @@ import { apiClient } from "@/services/api/client/apiClient";
 import { getQuizCatalogue } from "@/services/api/client/getQuizCatalogue";
 import quizList from "@/services/api/temporary-quiz-data/quiz-list.json";
 import { withMockQuizList } from "@/services/api/utils/mock/withMockQuizList";
+import { identityQuizProject } from "@/services/api/utils/project/readProject.fixtures";
 import type { QuizListPageProps } from "@/types/quiz-catalogue";
 import type { QuizCatalogueStore } from "@/utils/quiz-list/createQuizCatalogueStore";
 import { createQuizCatalogueStore } from "@/utils/quiz-list/createQuizCatalogueStore";
@@ -170,6 +171,31 @@ describe("a quiz published and tagged after the site was built", () => {
       expect(
         await screen.findByRole("heading", { level: 1, name: TITLE }),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe("given an identity quiz without a tag in the API", () => {
+    it("opens the home page with that quiz and its facts", async () => {
+      apiClient.defaults.adapter = routeRequests({
+        "GET /v1/survey": createApiReply(200, []),
+        [`GET /v1/project/${identityQuizProject.id}`]: createApiReply(200, {
+          ...identityQuizProject,
+          latestSurveyId: "newest",
+        }),
+        "GET /v1/survey/newest": createApiReply(200, {
+          id: "newest",
+          projectId: identityQuizProject.id,
+          title: TITLE,
+          questions: [{}, {}, {}],
+          ...DETAILS,
+        }),
+      });
+      openPage(HomePage);
+
+      expect(
+        await screen.findByRole("heading", { level: 1, name: TITLE }),
+      ).toBeInTheDocument();
+      expect(screen.getAllByText("3 pytania")).not.toHaveLength(0);
     });
   });
 });

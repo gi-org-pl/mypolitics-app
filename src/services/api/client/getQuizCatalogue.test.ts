@@ -1,6 +1,11 @@
 import { type AxiosAdapter, AxiosError } from "axios";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
+import {
+  identityQuizProject,
+  presidentialQuizProject,
+} from "@/services/api/utils/project/readProject.fixtures";
 import type { QuizListEntry } from "@/types/quiz-catalogue";
 import { createApiError } from "@/utils/vitest/api/createApiError";
 import { createApiReply } from "@/utils/vitest/api/createApiReply";
@@ -28,13 +33,88 @@ const DETAILS = {
     { id: "a", type: "PARTY", generalName: "A", color: "#112233" },
   ],
 };
-const [KNOWN] = getPreparedQuizEntries();
+const PREPARED = getPreparedQuizEntries();
+const KNOWN = PREPARED[0];
+
+// The quizzes the app has a project of, as the API sends each of them: none
+// has a tag or a slug there.
+const toSurvey = (id: string, projectId: string, title: string) => ({
+  id,
+  projectId,
+  title,
+  description: `O quizie: ${title}`,
+  tags: [],
+  slugs: [],
+  questions: [{ id: "q1" }, { id: "q2" }],
+  ...DETAILS,
+});
+const IDENTITY = toSurvey(
+  identityQuizProject.latestSurveyId,
+  identityQuizProject.id,
+  "Tożsamościowy",
+);
+const PRESIDENTIAL = toSurvey(
+  presidentialQuizProject.latestSurveyId,
+  presidentialQuizProject.id,
+  "Prezydencki",
+);
+const IDENTITY_URLS = [
+  `/v1/project/${IDENTITY.projectId}`,
+  `/v1/survey/${IDENTITY.id}`,
+];
+const PRESIDENTIAL_URLS = [
+  `/v1/project/${PRESIDENTIAL.projectId}`,
+  `/v1/survey/${PRESIDENTIAL.id}`,
+];
+const PROJECT_ROUTES = {
+  [`GET ${IDENTITY_URLS[0]}`]: createApiReply(200, {
+    ...identityQuizProject,
+    totalSolvedSurveys: 400,
+  }),
+  [`GET ${IDENTITY_URLS[1]}`]: createApiReply(200, IDENTITY),
+  [`GET ${PRESIDENTIAL_URLS[0]}`]: createApiReply(200, {
+    ...presidentialQuizProject,
+    totalSolvedSurveys: 500,
+  }),
+  [`GET ${PRESIDENTIAL_URLS[1]}`]: createApiReply(200, PRESIDENTIAL),
+};
+
+// The same quizzes once a version of each is published and tagged.
+const toTagged = (projectId: string, tags: string[]) => ({
+  ...LISTED,
+  ...DETAILS,
+  id: `tagged-${projectId}`,
+  tags,
+  slugs: [],
+  project: { id: projectId, totalSolvedSurveys: 9 },
+});
+const TAGGED = [
+  toTagged(IDENTITY.projectId, ["listing", "hero"]),
+  toTagged(PRESIDENTIAL.projectId, ["listing", "featured"]),
+];
 
 const realAdapter = apiClient.defaults.adapter;
 const adapter = vi.fn<AxiosAdapter>();
 const loadKnown = vi.fn<() => Promise<QuizListEntry[] | undefined>>();
 
 const getUrls = () => adapter.mock.calls.map(([{ url }]) => url);
+const getSlug = (projectId: string) =>
+  Object.entries(QUIZ_PROJECT_IDS).find(([, id]) => id === projectId)?.[0];
+
+// The API with a list and the two projects of the app; `routes` win over
+// theirs.
+const answerWith = (
+  list: unknown[],
+  routes: Record<string, AxiosAdapter> = {},
+) => {
+  adapter.mockImplementation(
+    routeRequests({
+      "GET /v1/survey": createApiReply(200, list),
+      ...PROJECT_ROUTES,
+      ...routes,
+    }),
+  );
+};
 
 describe("getQuizCatalogue()", () => {
   beforeEach(() => {
@@ -97,6 +177,7 @@ describe("getQuizCatalogue()", () => {
       adapter.mockImplementation(
         createApiReply(200, [
           { ...LISTED, id: KNOWN.surveyId, tags: ["listing", "hero"] },
+          ...TAGGED,
         ]),
       );
       loadKnown.mockResolvedValue([KNOWN]);
@@ -117,11 +198,13 @@ describe("getQuizCatalogue()", () => {
   describe("given a list that holds everything", () => {
     it("asks for nothing more", async () => {
       adapter.mockImplementation(
-        createApiReply(200, [{ ...LISTED, ...DETAILS }]),
+        createApiReply(200, [{ ...LISTED, ...DETAILS }, ...TAGGED]),
       );
 
       await expect(getQuizCatalogue("pl", loadKnown)).resolves.toMatchObject([
         { slug: "new-quiz", minutes: 4 },
+        { surveyId: TAGGED[0].id, specialTags: ["listing", "hero"] },
+        { surveyId: TAGGED[1].id, specialTags: ["listing", "featured"] },
       ]);
       expect(getUrls()).toEqual(["/v1/survey"]);
       expect(loadKnown).not.toHaveBeenCalled();
@@ -143,6 +226,133 @@ describe("getQuizCatalogue()", () => {
       adapter.mockImplementation(createApiReply(200, []));
 
       await expect(getQuizCatalogue("pl", loadKnown)).resolves.toEqual([]);
+    });
+  });
+
+  describe("given the app's projects without a tagged quiz", () => {
+    it("adds the latest quiz of each after the quizzes of the API, with the app's address and tags", async () => {
+      answerWith([{ ...LISTED, ...DETAILS }]);
+
+      const [listed, identity, presidential, ...rest] = await getQuizCatalogue(
+        "pl",
+        loadKnown,
+      );
+
+      expect(rest).toEqual([]);
+      expect(listed.slug).toBe("new-quiz");
+      expect(identity).toEqual({
+        surveyId: IDENTITY.id,
+        hasDetails: true,
+        slug: getSlug(IDENTITY.projectId),
+        name: "Tożsamościowy",
+        description: "O quizie: Tożsamościowy",
+        category: "social",
+        tags: ["politics"],
+        specialTags: ["hero", "listing"],
+        questionCount: 2,
+        minutes: 4,
+        takers: 400,
+        publishedAt: "2026-12-21T10:00:00.000Z",
+        colors: ["#112233"],
+        resultKinds: ["party"],
+        orientations: [{ name: "A", color: "#112233" }],
+      });
+      expect(presidential).toMatchObject({
+        surveyId: PRESIDENTIAL.id,
+        slug: getSlug(PRESIDENTIAL.projectId),
+        category: "electoral",
+        tags: ["elections", "politics"],
+        specialTags: ["featured", "listing"],
+        takers: 500,
+      });
+    });
+
+    it("reads only the project whose quiz is not tagged", async () => {
+      answerWith([TAGGED[0]]);
+
+      await expect(getQuizCatalogue("pl", loadKnown)).resolves.toMatchObject([
+        { surveyId: TAGGED[0].id, takers: 9 },
+        { surveyId: PRESIDENTIAL.id },
+      ]);
+      expect(getUrls()).toEqual(["/v1/survey", ...PRESIDENTIAL_URLS]);
+    });
+
+    it("reads no quiz the caller knows already, and gives it the count of now", async () => {
+      const identitySlug = getSlug(IDENTITY.projectId);
+      const prepared = PREPARED.filter(({ slug }) => slug === identitySlug);
+      const [before] = prepared.map((entry) => ({
+        ...entry,
+        surveyId: IDENTITY.id,
+        takers: 1,
+      }));
+
+      answerWith([TAGGED[1]]);
+      loadKnown.mockResolvedValue([before]);
+
+      await expect(getQuizCatalogue("pl", loadKnown)).resolves.toEqual([
+        expect.objectContaining({ surveyId: TAGGED[1].id }),
+        { ...before, takers: 400 },
+      ]);
+      expect(getUrls()).toEqual(["/v1/survey", IDENTITY_URLS[0]]);
+    });
+
+    it("leaves the hero to the quiz the API has for it", async () => {
+      answerWith([{ ...LISTED, ...DETAILS, tags: ["listing", "hero"] }]);
+
+      const quizzes = await getQuizCatalogue("pl", loadKnown);
+
+      expect(quizzes.map(({ specialTags }) => specialTags)).toEqual([
+        ["listing", "hero"],
+        ["listing"],
+        ["featured", "listing"],
+      ]);
+    });
+
+    it.each([
+      ["the project", IDENTITY_URLS[0], createApiReply(500)],
+      ["the quiz", IDENTITY_URLS[1], createApiError(AxiosError.ERR_NETWORK)],
+      [
+        "a project without a quiz to take",
+        IDENTITY_URLS[0],
+        createApiReply(200, { ...identityQuizProject, latestSurveyId: null }),
+      ],
+    ])(
+      "shows the others when one cannot be read (%s)",
+      async (_, url, reply) => {
+        answerWith([{ ...LISTED, ...DETAILS }], { [`GET ${url}`]: reply });
+
+        await expect(getQuizCatalogue("pl", loadKnown)).resolves.toMatchObject([
+          { slug: "new-quiz" },
+          { surveyId: PRESIDENTIAL.id },
+        ]);
+      },
+    );
+  });
+
+  describe("given a copy of such a quiz in another project", () => {
+    it("never takes the copy for the quiz", async () => {
+      answerWith([{ ...LISTED, ...DETAILS, title: IDENTITY.title, slugs: [] }]);
+
+      const quizzes = await getQuizCatalogue("pl", loadKnown);
+
+      expect(quizzes.map(({ surveyId }) => surveyId)).toEqual([
+        "new",
+        IDENTITY.id,
+        PRESIDENTIAL.id,
+      ]);
+    });
+
+    it("refuses a survey that says it is of another project", async () => {
+      answerWith([], {
+        [`GET ${IDENTITY_URLS[1]}`]: createApiReply(200, {
+          ...IDENTITY,
+          projectId: "another-project",
+        }),
+      });
+
+      await expect(getQuizCatalogue("pl", loadKnown)).resolves.toMatchObject([
+        { surveyId: PRESIDENTIAL.id },
+      ]);
     });
   });
 
