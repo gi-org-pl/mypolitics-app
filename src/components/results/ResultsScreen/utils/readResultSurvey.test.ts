@@ -94,7 +94,7 @@ describe("readResultSurvey()", () => {
           }),
         );
 
-        expect(survey).toEqual({ ...replaced, slugs: [address] });
+        expect(survey).toEqual({ ...replaced, address });
         expect(survey && getQuizAddress(survey)).toBe(address);
         expect(getLatestSurveyMock).toHaveBeenCalledWith("project", "pl", {
           signal,

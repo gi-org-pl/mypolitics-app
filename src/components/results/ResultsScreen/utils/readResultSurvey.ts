@@ -35,7 +35,7 @@ const withCurrentAddress = async (
       ? getQuizAddress(load.survey)
       : undefined;
 
-  return address === undefined ? survey : { ...survey, slugs: [address] };
+  return address === undefined ? survey : { ...survey, address };
 };
 
 // The quiz a result belongs to: exactly the survey the result names, never

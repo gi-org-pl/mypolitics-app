@@ -19,8 +19,7 @@ startWithDecidedConsent();
 // the card says is known.
 const QUIZ_SLUG = "eurowyborczy-2024";
 const QUIZ_NAME = "#EuroWyborczy2024";
-const FILE_NAME =
-  "mypolitics-eurowyborczy2024-test-pogladow-na-wybory-europarlamentarne.png";
+const FILE_NAME = "mypolitics-eurowyborczy-2024.png";
 const COMMITTEE = "Trzecia Droga";
 const API_ADDRESS = "https://api.mypolitics.pl/**";
 const RESULT_ADDRESS = /\/results\/[0-9a-f-]{36}$/;
