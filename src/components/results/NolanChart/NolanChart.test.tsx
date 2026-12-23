@@ -2,8 +2,8 @@ import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { AXIS_OTHER_SIDE_COLOR } from "@/constants/axis";
 import { HATCH_CLASS_NAME } from "@/constants/hatch";
+import { RESULT_CONTRIBUTIONS } from "@/utils/compass/contributions/resolvedContributions.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-import { RESULT_CONTRIBUTIONS } from "./ContributionsDialog/ContributionsDialog.fixtures";
 import { NolanChart } from "./NolanChart";
 import type {
   NolanAxis,
@@ -847,7 +847,7 @@ describe("<NolanChart />", () => {
 
   describe("given how the answers built the position", () => {
     const getHowAction = () =>
-      screen.queryByRole("button", { name: /^Jak doszedłeś do wyniku/ });
+      screen.queryByRole("button", { name: /^Droga do wyniku/ });
 
     it("offers it as the first action of the header", () => {
       renderChart(MODERATE, { contributions: RESULT_CONTRIBUTIONS });
@@ -861,7 +861,7 @@ describe("<NolanChart />", () => {
       fireEvent.click(getHowAction() as HTMLElement);
 
       expect(
-        screen.getByRole("dialog", { name: "Jak doszedłeś do wyniku" }),
+        screen.getByRole("dialog", { name: "Droga do wyniku" }),
       ).toBeInTheDocument();
     });
 

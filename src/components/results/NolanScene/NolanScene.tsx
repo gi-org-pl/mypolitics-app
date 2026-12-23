@@ -2,19 +2,19 @@ import { useLingui } from "@lingui/react";
 
 import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
 import { NolanMap } from "@/components/results/NolanMap/NolanMap";
+import { NolanSceneTitle } from "@/components/results/NolanSceneTitle/NolanSceneTitle";
+import { OwnPlace } from "@/components/results/OwnPlace/OwnPlace";
 import { SceneStage } from "@/components/results/SceneStage/SceneStage";
 import { getAxisValues } from "@/utils/results/compass/getAxisValues";
+import { getMapPoint } from "@/utils/results/compass/getMapPoint";
 import { getQuadrantColor } from "@/utils/results/compass/getQuadrantColor";
 import { toNolanChartProps } from "@/utils/results/compass/toNolanChartProps";
 import { useMapDescription } from "@/utils/results/compass-title/useMapDescription";
 import { useNolanTitle } from "@/utils/results/compass-title/useNolanTitle";
 import { getNolanPosition } from "@/utils/results/getNolanPosition";
 import { toSingleLine } from "@/utils/text/toSingleLine";
-
 import { LEVEL_LINES, REST_LINE } from "./NolanScene.constants";
 import { NolanSceneRow } from "./NolanSceneRow/NolanSceneRow";
-import { NolanSceneTitle } from "./NolanSceneTitle/NolanSceneTitle";
-import { OwnPlace } from "./OwnPlace/OwnPlace";
 import { PointHandle } from "./PointHandle/PointHandle";
 import { moveAxis } from "./utils/moveAxis";
 import { stepPoint } from "./utils/stepPoint";
@@ -74,7 +74,7 @@ export const NolanScene = ({ module }: NolanSceneProps) => {
               region={isAtOwn ? chart.region : undefined}
               otherPosition={null}
             >
-              {isMoved && own && <OwnPlace point={own} />}
+              {isMoved && own && <OwnPlace place={getMapPoint(own)} />}
               <PointHandle
                 point={point}
                 description={description}

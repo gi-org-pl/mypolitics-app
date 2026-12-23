@@ -1,7 +1,7 @@
 import type { NolanAxis } from "@/components/results/NolanChart/NolanChart.types";
 import { getAxisValues } from "@/utils/results/compass/getAxisValues";
 
-import { moveValues } from "./moveValues";
+import { moveValues } from "@/utils/results/compass/moveValues";
 
 // The axis of the person's module with its point moved to `coordinate`.
 export const moveAxis = (axis: NolanAxis, coordinate: number): NolanAxis => {
