@@ -1,0 +1,22 @@
+// The production host of the site: the files of the build behind the worker of
+// `src/worker.ts` (README, "Production"). It names no route on purpose: a
+// deployment is published at its own workers.dev address only, and
+// mypolitics.pl is attached to it in the cloudflare-iac repository.
+{
+  "name": "mypolitics-app",
+  "main": "src/worker.ts",
+  "tsconfig": "tsconfig.app.json",
+  "compatibility_date": "2026-09-28",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "build/client",
+    "binding": "ASSETS",
+    // The worker decides what an address without a file is answered with. The
+    // hashed files of the build are served without it.
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": ["/*", "!/assets/*"]
+  },
+  "observability": { "enabled": true }
+}
