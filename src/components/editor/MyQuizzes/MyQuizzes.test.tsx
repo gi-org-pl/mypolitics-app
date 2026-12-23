@@ -1,8 +1,13 @@
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import { useState } from "react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { MyQuizOperations, MyQuizzesState } from "@/types/my-quizzes";
+import type {
+  MyQuiz,
+  MyQuizOperations,
+  MyQuizzesState,
+} from "@/types/my-quizzes";
 import { createMyQuiz } from "@/utils/my-quizzes/myQuizzes.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -190,6 +195,64 @@ describe("<MyQuizzes />", () => {
       fireEvent.keyDown(screen.getByRole("slider"), { key: "End" });
 
       await waitFor(() => expect(operations.remove).toHaveBeenCalledWith("d1"));
+    });
+  });
+
+  describe("when the deleted quiz is gone", () => {
+    const Scene = ({ initialQuizzes }: { initialQuizzes: MyQuiz[] }) => {
+      const [quizzes, setQuizzes] = useState(initialQuizzes);
+
+      return (
+        <MemoryRouter>
+          <MyQuizzes
+            state={{
+              isLoading: false,
+              quizzes,
+              account: "ready",
+              retry: vi.fn(),
+            }}
+            loadPreview={vi.fn().mockResolvedValue(undefined)}
+            copyToDevice={vi.fn().mockResolvedValue(undefined)}
+            startNewVersion={vi.fn().mockResolvedValue(undefined)}
+            operations={createOperations({
+              remove: async (id) => {
+                setQuizzes(quizzes.filter((quiz) => quiz.id !== id));
+                return true;
+              },
+            })}
+          />
+        </MemoryRouter>
+      );
+    };
+
+    const deleteQuiz = (title: string) => {
+      const more = screen.getByRole("button", { name: `Więcej: ${title}` });
+
+      act(() => more.focus());
+      fireEvent.click(more);
+      fireEvent.click(screen.getByRole("menuitem", { name: "Usuń" }));
+      fireEvent.keyDown(screen.getByRole("slider"), { key: "End" });
+    };
+
+    it("moves the focus to the quiz that took its place", async () => {
+      renderWithI18n(<Scene initialQuizzes={QUIZZES} />);
+
+      deleteQuiz("Szkoła marzeń");
+
+      await waitFor(() =>
+        expect(screen.getByRole("article", { name: "Klimat" })).toHaveFocus(),
+      );
+      expect(titles()).toEqual(["Miasto", "Klimat", "Samorząd"]);
+    });
+
+    it("moves the focus to the list when none is left", async () => {
+      renderWithI18n(<Scene initialQuizzes={QUIZZES.slice(0, 1)} />);
+
+      deleteQuiz("Szkoła marzeń");
+
+      await waitFor(() =>
+        expect(screen.getByRole("list", { name: "Moje quizy" })).toHaveFocus(),
+      );
     });
   });
 

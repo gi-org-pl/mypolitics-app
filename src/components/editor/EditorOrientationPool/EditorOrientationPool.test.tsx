@@ -1,6 +1,7 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { act, fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { useEditorDraft } from "@/utils/editor/useEditorDraft";
 import {
   createTestDraft,
   ORIENTATION_A,
@@ -88,6 +89,42 @@ describe("<EditorOrientationPool />", () => {
       fireEvent.click(screen.getByRole("button", { name: "Anuluj" }));
 
       expect(screen.queryByRole("dialog")).toBeNull();
+    });
+  });
+
+  describe("when an orientation is deleted in its form", () => {
+    it("moves the focus to the pool", () => {
+      const DraftPool = () => {
+        const { draft } = useEditorDraft();
+
+        return (
+          <EditorOrientationPool
+            groups={groups.map((group) => ({
+              ...group,
+              orientations: group.orientations.filter(({ id }) =>
+                draft.orientations.some((each) => each.id === id),
+              ),
+            }))}
+            isPhone
+          />
+        );
+      };
+      renderWithI18n(
+        <EditorDraftScene draft={createTestDraft()}>
+          <DraftPool />
+        </EditorDraftScene>,
+      );
+      const pill = screen.getByRole("button", {
+        name: "Edytuj orientację: Wolny rynek",
+      });
+
+      act(() => pill.focus());
+      fireEvent.click(pill);
+      fireEvent.click(screen.getByRole("button", { name: "Usuń" }));
+      fireEvent.keyDown(screen.getByRole("slider"), { key: "End" });
+
+      expect(screen.queryByText("Wolny rynek")).toBeNull();
+      expect(screen.getByRole("region", { name: "Orientacje" })).toHaveFocus();
     });
   });
 });

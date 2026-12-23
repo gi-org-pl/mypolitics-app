@@ -1,9 +1,12 @@
 import { useLingui } from "@lingui/react/macro";
+import { useRef } from "react";
 
 import { MyQuizAlert } from "@/components/editor/MyQuizAlert/MyQuizAlert";
 import { PHONE_MEDIA_QUERY } from "@/constants/layout";
 import { MY_QUIZZES_IMPORT_MESSAGES } from "@/constants/my-quizzes";
 import { useMediaQuery } from "@/utils/dom/useMediaQuery";
+import { useRemovalFocus } from "@/utils/dom/useRemovalFocus";
+import { getMyQuizKey } from "@/utils/my-quizzes/getMyQuizKey";
 
 import { MyQuizDeleteModal } from "./MyQuizDeleteModal/MyQuizDeleteModal";
 import type { MyQuizzesProps } from "./MyQuizzes.types";
@@ -18,7 +21,8 @@ import { useMyQuizzesView } from "./utils/useMyQuizzesView";
 // of this browser and the quizzes of the account - each as the quiz card it
 // will become, with its status and its "more" menu. What needs the author
 // comes first. On a phone the cards are rows. A quiz file read from the
-// title row joins the list as a draft of this browser.
+// title row joins the list as a draft of this browser. A deleted quiz leaves
+// the focus to the quiz beside it, the last one to the list.
 export const MyQuizzes = ({
   state,
   loadPreview,
@@ -36,6 +40,15 @@ export const MyQuizzes = ({
     onStale: state.retry,
   });
   const view = useMyQuizzesView(actions.quizzes);
+  const listRef = useRef<HTMLUListElement>(null);
+  const keys = view.visible.map(getMyQuizKey);
+  const removal = useRemovalFocus(keys, (key) =>
+    key === undefined
+      ? listRef.current
+      : listRef.current?.querySelectorAll<HTMLElement>("article")[
+          keys.indexOf(key)
+        ],
+  );
   const fileImport = useDraftImport(operations.importFile);
 
   return (
@@ -62,6 +75,7 @@ export const MyQuizzes = ({
         />
       )}
       <MyQuizzesList
+        listRef={listRef}
         quizzes={view.visible}
         isLoading={state.isLoading}
         isEmpty={
@@ -80,7 +94,10 @@ export const MyQuizzes = ({
       />
       <MyQuizDeleteModal
         quiz={actions.deleting}
-        onConfirm={actions.confirmDelete}
+        onConfirm={() => {
+          if (actions.deleting) removal.expect(getMyQuizKey(actions.deleting));
+          actions.confirmDelete();
+        }}
         onCancel={actions.cancelDelete}
       />
     </div>

@@ -11,6 +11,7 @@ import { useModuleSettings } from "./utils/useModuleSettings";
 export const ResultsModuleSettings = ({
   module,
   onEditAxes,
+  onDelete,
   onClose,
 }: ResultsModuleSettingsProps) => {
   const settings = useModuleSettings(module.id);
@@ -39,6 +40,7 @@ export const ResultsModuleSettings = ({
       onAxesChange={settings.setAxes}
       onEditAxes={onEditAxes}
       onDelete={() => {
+        onDelete();
         settings.remove();
         onClose();
       }}

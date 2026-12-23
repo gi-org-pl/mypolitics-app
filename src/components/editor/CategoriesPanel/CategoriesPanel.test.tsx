@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from "@testing-library/react";
+import { act, fireEvent, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -45,7 +45,9 @@ const StatefulPanel = () => {
       onRename={vi.fn()}
       onHiddenChange={vi.fn()}
       onImportanceChange={vi.fn()}
-      onDelete={vi.fn()}
+      onDelete={(id) =>
+        setCategories((current) => current.filter((each) => each.id !== id))
+      }
       onAdd={() =>
         setCategories((current) => [
           ...current,
@@ -235,6 +237,26 @@ describe("<CategoriesPanel />", () => {
       fireEvent.keyDown(screen.getByRole("region"), { key: "Escape" });
 
       expect(onClose).toHaveBeenCalledTimes(2);
+    });
+  });
+
+  describe("when a category is deleted", () => {
+    it("takes the focus back, so that Escape still closes it", () => {
+      renderWithI18n(
+        <GlossaryContext value={vi.fn()}>
+          <StatefulPanel />
+        </GlossaryContext>,
+      );
+      const button = screen.getByRole("button", {
+        name: "Usuń kategorię: Transport",
+      });
+
+      act(() => button.focus());
+      fireEvent.click(button);
+      fireEvent.keyDown(screen.getByRole("slider"), { key: "End" });
+
+      expect(screen.getAllByRole("listitem")).toHaveLength(2);
+      expect(screen.getByRole("region", { name: "Kategorie" })).toHaveFocus();
     });
   });
 });

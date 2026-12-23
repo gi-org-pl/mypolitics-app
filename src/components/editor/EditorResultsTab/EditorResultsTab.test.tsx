@@ -6,6 +6,8 @@ import type { AxisDrawerProps } from "@/components/editor/AxisDrawer/AxisDrawer.
 import type { EditorDragAndDropProps } from "@/components/editor/EditorDragAndDrop/EditorDragAndDrop.types";
 import type { ResultModuleCanvasProps } from "@/components/editor/ResultModuleCanvas/ResultModuleCanvas.types";
 import type { QuizDraft } from "@/types/quiz-draft";
+import { useEditorDraft } from "@/utils/editor/useEditorDraft";
+import { removeListItem } from "@/utils/quiz-draft/operations/removeListItem";
 import {
   createReadySampleQuiz,
   SAMPLE_MODULE_IDS,
@@ -48,6 +50,9 @@ vi.mock("@/components/editor/ResultModuleCanvas/ResultModuleCanvas", () => ({
         <button type="button" onClick={props.onAdd}>
           Dodaj moduł
         </button>
+        {props.survey.resultModules.map(({ id }) => (
+          <p key={id} data-testid={id} data-editor-entity={id} />
+        ))}
       </div>
     );
   },
@@ -60,6 +65,8 @@ vi.mock("@/components/editor/AddModuleMenu/AddModuleMenu", () => ({
 }));
 vi.mock("./ResultsModuleSettings/ResultsModuleSettings", () => ({
   ResultsModuleSettings: (props: ResultsModuleSettingsProps) => {
+    const { apply } = useEditorDraft();
+
     captured.settings = props;
     return (
       <aside data-testid="settings">
@@ -68,6 +75,18 @@ vi.mock("./ResultsModuleSettings/ResultsModuleSettings", () => ({
         </button>
         <button type="button" onClick={props.onClose}>
           Zamknij
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            props.onDelete();
+            apply((draft) =>
+              removeListItem(draft, "resultModules", props.module.id),
+            );
+            props.onClose();
+          }}
+        >
+          Usuń
         </button>
       </aside>
     );
@@ -232,6 +251,18 @@ describe("<EditorResultsTab />", () => {
       expect(frame?.hasAttribute("inert")).toBe(true);
       expect(screen.queryByTestId("add-panel")).toBeNull();
       expect(screen.queryByTestId("settings")).toBeNull();
+    });
+  });
+
+  describe("when the open module is deleted", () => {
+    it("moves the focus to the module that took its place", () => {
+      setup();
+
+      press("Ustawienia kompasu");
+      press("Usuń");
+
+      expect(screen.queryByTestId("settings")).toBeNull();
+      expect(screen.getByTestId(SAMPLE_MODULE_IDS[6])).toHaveFocus();
     });
   });
 });
