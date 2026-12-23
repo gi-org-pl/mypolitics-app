@@ -7,10 +7,9 @@ import { seedDrafts } from "./seedDrafts";
 
 startWithDecidedConsent();
 
-// The draft lives in the browser: the scenario puts it there from a page of
-// the app, then opens it on Podstawy, where the orientation pool is.
+// The draft lives in the browser: the scenario puts it there, then opens it on
+// Podstawy, where the orientation pool is.
 const openBasics = async (page: Page) => {
-  await openPage(page, "/editor/not-a-draft");
   await seedDrafts(page, [draftWithItems]);
   await openPage(page, `/editor/${DRAFT_ID}`);
   await expect(

@@ -41,9 +41,6 @@ const foldSelector = (title: string) =>
 const getModule = (page: Page, title: string) =>
   page.getByRole("main").getByRole("region", { name: title, exact: true });
 
-// The input events an action of a test may dispatch.
-const INPUT_EVENTS = ["pointerdown", "pointerup", "click", "keydown", "keyup"];
-
 // One frame as it was painted: the time of the frame (the time its
 // animations were sampled at) and the tops of the tracked elements.
 interface TrackedFrame {
@@ -53,15 +50,14 @@ interface TrackedFrame {
 
 // The tops in the window of the first live element (not in content that is
 // leaving) of each selector, as the frames are painted, for `ms`: one row per
-// frame, read after the frame has been painted. The first row is read before
-// `act` runs.
+// frame. The first row is read before `act` runs.
 //
-// A read that comes after an input event of the same frame is left out: the
-// page has changed since the frame was painted, and what the read lays out
-// has not been seen yet - the app settles it (a ResizeObserver that holds a
-// box at its old height) in the next frame, before it is painted. Chromium
-// and Firefox hand input to the page just before a frame, after the read;
-// WebKit may hand it over between a paint and the read that follows it.
+// The browser itself measures the frames: what an IntersectionObserver
+// reports is taken after the page has settled the layout of the frame (a
+// ResizeObserver that holds a box at its old height, or scrolls the page
+// after it) and right before the frame is painted. A read of our own would
+// come after the paint, where WebKit already gives a later moment of an
+// animation, or a change that no frame has shown yet.
 const trackFrames = async (
   page: Page,
   selectors: string[],
@@ -69,40 +65,51 @@ const trackFrames = async (
   ms = MOTION_MS,
 ): Promise<TrackedFrame[]> => {
   await page.evaluate(
-    ([list, duration, inputEvents]) => {
-      const read = () =>
-        list.map((selector) => {
-          const element = Array.from(document.querySelectorAll(selector)).find(
+    ([list, duration]) => {
+      const find = () =>
+        list.map((selector) =>
+          Array.from(document.querySelectorAll(selector)).find(
             (candidate) => !candidate.closest("[inert]"),
-          );
-
-          return element ? element.getBoundingClientRect().top : null;
-        });
-      const frames = [{ time: performance.now(), tops: read() }];
+          ),
+        );
+      const getTops = (elements: (Element | undefined)[]) =>
+        elements.map((element) => element?.getBoundingClientRect().top ?? null);
       const start = performance.now();
-      let hasInputSincePaint = false;
-      const onInput = () => {
-        hasInputSincePaint = true;
-      };
-
-      for (const type of inputEvents) {
-        window.addEventListener(type, onInput, true);
-      }
+      const frames = [{ time: start, tops: getTops(find()) }];
 
       const done = new Promise<TrackedFrame[]>((resolve) => {
         const tick = (time: number) => {
-          hasInputSincePaint = false;
-          setTimeout(() => {
-            if (!hasInputSincePaint) frames.push({ time, tops: read() });
+          const elements = find();
+          const observer = new IntersectionObserver((entries) => {
+            observer.disconnect();
+
+            // An element that went away before the paint has no place in it.
+            if (elements.every((element) => element?.isConnected ?? true)) {
+              frames.push({
+                time,
+                tops: elements.map(
+                  (element) =>
+                    entries.find(({ target }) => target === element)
+                      ?.boundingClientRect.top ?? null,
+                ),
+              });
+            }
+
             if (performance.now() - start < duration) {
               requestAnimationFrame(tick);
             } else {
-              for (const type of inputEvents) {
-                window.removeEventListener(type, onInput, true);
-              }
               resolve(frames);
             }
-          }, 0);
+          });
+
+          // Firefox brings an animation that runs outside the main thread up
+          // to date only when it is asked for a place.
+          getTops(elements);
+
+          // The root is always there, so every frame is reported.
+          for (const target of [document.documentElement, ...elements]) {
+            if (target) observer.observe(target);
+          }
         };
 
         requestAnimationFrame(tick);
@@ -110,7 +117,7 @@ const trackFrames = async (
 
       Object.assign(window, { trackedFrames: done });
     },
-    [selectors, ms, INPUT_EVENTS] as const,
+    [selectors, ms] as const,
   );
   await act();
 

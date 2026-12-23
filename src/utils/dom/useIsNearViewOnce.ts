@@ -27,8 +27,9 @@ export const useIsNearViewOnce = <Element extends HTMLElement>(): [
     }
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
+      (entries) => {
+        // A busy page gets several reports at once, oldest first.
+        if (entries.some(({ isIntersecting }) => isIntersecting)) {
           setIsNear(true);
           observer.disconnect();
         }

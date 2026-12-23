@@ -71,6 +71,37 @@ describe("toSectionRequest()", () => {
     });
   });
 
+  describe("given a module that repeats a key and what it points at", () => {
+    it("sends each once, with the first value of the key", () => {
+      expect(
+        toSectionRequest(
+          module({
+            orientationIds: ["o1", "o2", "o1"],
+            axisIds: ["x", "x"],
+            values: [
+              { key: "marker", value: 40 },
+              { key: "description", value: "Opis" },
+              { key: "marker", value: 60 },
+              { key: "description", value: "Inny opis" },
+            ],
+          }),
+          0,
+          languages,
+        ),
+      ).toMatchObject({
+        orientationIds: ["o1", "o2"],
+        axisIds: ["x"],
+        config: [{ key: "marker", value: 40 }],
+        copies: [
+          {
+            key: "description",
+            value: { pl: "Opis", en: "Opis", ua: "Opis" },
+          },
+        ],
+      });
+    });
+  });
+
   describe("given a header with the name of the comparison", () => {
     it("leaves that name out", () => {
       const request = toSectionRequest(
