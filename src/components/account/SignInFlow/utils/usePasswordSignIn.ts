@@ -25,7 +25,7 @@ const FORM: PasswordSignInState = {
 const toSignInError = (
   outcome: Exclude<
     PasswordSignInOutcome,
-    { kind: "signed-in" } | { kind: "mfa-required" }
+    { kind: "signed-in" } | { kind: "mfa-required" } | { kind: "invalid-email" }
   >,
   email: string,
 ): SignInError => {
@@ -46,9 +46,10 @@ const toSignInError = (
 // an account with two-step sign-in. A sign-in that works hands the account
 // to the session (setSignedIn): the page or the dialog goes on from there;
 // it is reported once (with analytics allowed, without who).
-// One that does not says why on the card; an address not confirmed yet can
-// ask for a new link from there. A code that came too late, or the last of
-// the wrong ones, gives the card back with the reason.
+// One that does not says why on the card, or under the field for an address
+// the API refused; an address not confirmed yet can ask for a new link from
+// there. A code that came too late, or the last of the wrong ones, gives the
+// card back with the reason.
 export const usePasswordSignIn = () => {
   const { client, setSignedIn } = useAuthSession();
   const track = useTrackEvent();
@@ -88,6 +89,8 @@ export const usePasswordSignIn = () => {
         isSubmitting: false,
         wrongCodes: 0,
       });
+    } else if (outcome.kind === "invalid-email") {
+      setState({ ...FORM, hasTried: true, emailIssue: "email-malformed" });
     } else {
       setState({
         ...FORM,

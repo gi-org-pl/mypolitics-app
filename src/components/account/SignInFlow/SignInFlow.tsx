@@ -93,6 +93,7 @@ export const SignInFlow = ({
         waitingFor,
         isSigningIn: form.isSubmitting,
         error: waitingFor ? undefined : shownError,
+        emailIssue: form.emailIssue,
         isResending: form.isResending,
         sentTo: waitingFor ? undefined : form.sentTo,
       }}

@@ -29,5 +29,12 @@ describe("getPasswordIssue", () => {
     it("refuses more than 128 characters", () => {
       expect(getPasswordIssue("a".repeat(129), true)).toBe("password-too-long");
     });
+
+    it("counts an emoji as one character, as the API does", () => {
+      expect(getPasswordIssue("\u{1F600}".repeat(6), true)).toBe(
+        "password-too-short",
+      );
+      expect(getPasswordIssue("\u{1F600}".repeat(65), true)).toBeUndefined();
+    });
   });
 });
