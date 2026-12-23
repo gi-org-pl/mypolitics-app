@@ -117,6 +117,14 @@ describe("<QuizLandingPage />", () => {
             hash: "#top",
           }),
         );
+        // The page of the new address reads its quiz after the move.
+        await waitFor(() =>
+          expect(getSurvey).toHaveBeenCalledWith(
+            "qt-2025",
+            expect.anything(),
+            expect.anything(),
+          ),
+        );
         expect(router.state.historyAction).toBe("REPLACE");
         expect(getSurvey).not.toHaveBeenCalledWith(
           slug,

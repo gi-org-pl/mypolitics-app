@@ -142,10 +142,13 @@ describe("<SurveyPage />", () => {
           }),
         );
         expect(router.state.historyAction).toBe("REPLACE");
-        expect(getLatestSurveyMock).toHaveBeenCalledWith(
-          QUIZ_PROJECT_IDS["qt-2025"],
-          DEFAULT_LANGUAGE,
-          { signal: expect.any(AbortSignal) },
+        // The page of the new address reads its quiz after the move.
+        await waitFor(() =>
+          expect(getLatestSurveyMock).toHaveBeenCalledWith(
+            QUIZ_PROJECT_IDS["qt-2025"],
+            DEFAULT_LANGUAGE,
+            { signal: expect.any(AbortSignal) },
+          ),
         );
         expect(getSurvey).not.toHaveBeenCalledWith(
           slug,
