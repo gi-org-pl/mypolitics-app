@@ -17,7 +17,8 @@ import { useGlossaryDrawer } from "./utils/useGlossaryDrawer";
 
 // The words of the editor and what they mean: a drawer at the right edge on
 // a computer, over the dimmed editor; the full page on a phone. Opened from
-// a term it starts on that entry; from "Słowniczek" on the full list. The
+// a term it starts on that entry, which also describes the dialog, so a
+// screen reader reads it at once; from "Słowniczek" on the full list. The
 // search narrows the list by the words and by what they mean.
 //
 // It is not Athena's Modal, which cannot sit at the edge or fill a phone;
@@ -44,6 +45,7 @@ export const GlossaryDrawer = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby={drawer.headingId}
+        aria-describedby={entryId && drawer.openedId}
         tabIndex={-1}
         onKeyDown={drawer.onKeyDown}
         className="flex h-dvh w-full flex-col gap-4 overflow-y-auto bg-white p-4 outline-none md:w-110 md:border-l md:border-gi-light-gray-dark md:p-6"
@@ -77,6 +79,7 @@ export const GlossaryDrawer = ({
             {drawer.entries.map((entry) => (
               <GlossaryEntry
                 key={entry.id}
+                id={entry.id === entryId ? drawer.openedId : undefined}
                 term={i18n._(entry.term)}
                 text={i18n._(entry.text)}
                 isOpened={entry.id === entryId}

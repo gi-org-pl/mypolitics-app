@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 // After "Dodaj kategorię" the focus moves to the new category's name, so
 // that it can be typed at once. `expect` is called just before the category
@@ -8,7 +8,7 @@ export const useNewCategoryFocus = (categoryIds: readonly string[]) => {
   const listRef = useRef<HTMLUListElement | null>(null);
   const knownRef = useRef<readonly string[] | null>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const known = knownRef.current;
 
     if (!known) return;

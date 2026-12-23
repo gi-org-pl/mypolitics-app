@@ -1,11 +1,18 @@
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import {
+  type KeyboardEvent,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 
 import { useOnNavigation } from "@/utils/router/useOnNavigation";
 
-// The open state of the phone menu: it closes on a press outside it and when
-// the app moves to another page - the header stays on screen, so a link
-// followed from the keyboard would leave it open.
-
+// The open state of the phone menu: it closes on a press outside it, on
+// Escape, which gives focus back to the button that opened it, and when the
+// app moves to another page - the header stays on screen, so a link followed
+// from the keyboard would leave it open.
 export const useHeaderMenu = () => {
   const menuId = useId();
   const [isOpen, setIsOpen] = useState(false);
@@ -45,5 +52,11 @@ export const useHeaderMenu = () => {
     buttonRef,
     toggle: () => setIsOpen((open) => !open),
     close,
+    onKeyDown: (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || !isOpen) return;
+
+      setIsOpen(false);
+      buttonRef.current?.focus();
+    },
   };
 };

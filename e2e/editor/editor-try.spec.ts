@@ -2,6 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
+import { openFullResult } from "../survey/openFullResult";
 import {
   DRAFT_ID,
   DRAFT_TITLE,
@@ -81,10 +82,12 @@ test.describe("Feature: Trying a draft", () => {
     await answer(page);
     await page.getByRole("button", { name: "Pomiń" }).click();
 
-    // Then the result is calculated in the browser and nothing was sent
+    // Then the short card comes first and leads to the result, both calculated
+    // in the browser, and nothing was sent
+    await openFullResult(page);
     await expect(
       page.getByRole("heading", { level: 2, name: "Miasto pieszych" }),
-    ).toBeVisible({ timeout: 15_000 });
+    ).toBeVisible();
     expect(requests).toEqual([]);
   });
 

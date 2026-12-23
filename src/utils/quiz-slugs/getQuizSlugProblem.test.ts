@@ -43,6 +43,7 @@ describe("getQuizSlugProblem()", () => {
     it("is reserved", () => {
       expect(getQuizSlugProblem("all", [])).toBe("reserved");
       expect(getQuizSlugProblem("review-queue", [])).toBe("reserved");
+      expect(getQuizSlugProblem("mypolitics", [])).toBe("reserved");
       expect(
         getQuizSlugProblem("4f1e2d3c-5b6a-4798-8a9b-0c1d2e3f4a5b", []),
       ).toBe("reserved");
@@ -51,7 +52,7 @@ describe("getQuizSlugProblem()", () => {
 
   describe("given the address of one of the app's own quizzes", () => {
     it("finds nothing, so that the quiz can move to the API", () => {
-      expect(getQuizSlugProblem("mypolitics", [])).toBeUndefined();
+      expect(getQuizSlugProblem("qt-2025", [])).toBeUndefined();
       expect(getQuizSlugProblem("wyborczy-2023", [])).toBeUndefined();
     });
   });

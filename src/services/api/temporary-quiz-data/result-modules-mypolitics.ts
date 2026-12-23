@@ -1,6 +1,6 @@
 import type { OwnResultModule } from "@/types/results";
 
-// The result modules of the identity quiz (slug `mypolitics`), as the result
+// The result modules of the identity quiz (slug `qt-2025`), as the result
 // page of the old site showed them: the header names the closest identity
 // even below a partial match, with a notice; then the axes of its ideologies
 // by category, its identity card, its compass and the parties linked to the

@@ -79,6 +79,33 @@ describe("<QuizLandingPage />", () => {
     });
   });
 
+  describe("given the standing address of the quiz in the hero", () => {
+    it.each(["mypolitics", "MyPolitics"])(
+      "moves from /quizzes/%s to the landing page of that quiz, replacing the visit",
+      async (slug) => {
+        getLatestSurveyMock.mockResolvedValue({
+          status: SurveyLoadStatus.Failed,
+        });
+
+        const router = renderPage(`/quizzes/${slug}?utm_source=x#top`);
+
+        await waitFor(() =>
+          expect(router.state.location).toMatchObject({
+            pathname: "/quizzes/qt-2025",
+            search: "?utm_source=x",
+            hash: "#top",
+          }),
+        );
+        expect(router.state.historyAction).toBe("REPLACE");
+        expect(getSurvey).not.toHaveBeenCalledWith(
+          slug,
+          expect.anything(),
+          expect.anything(),
+        );
+      },
+    );
+  });
+
   describe("given a slug of no quiz", () => {
     it("asks the API for a quiz of the community, then shows the not-found page, not to be indexed", async () => {
       renderPage("/quizzes/nie-ma-takiego-quizu");
@@ -153,13 +180,13 @@ describe("<QuizLandingPage />", () => {
         status: SurveyLoadStatus.Ready,
         survey: createSurvey({
           name: QUIZ_NAME,
-          slugs: ["mypolitics"],
+          slugs: ["qt-2025"],
           resultModules: [createResultModule("header", "header")],
         }),
       });
       document.title = "Tytuł z meta";
 
-      renderPage("/quizzes/mypolitics");
+      renderPage("/quizzes/qt-2025");
 
       expect(
         await screen.findByRole("heading", { level: 1, name: QUIZ_NAME }),
@@ -181,7 +208,7 @@ describe("<QuizLandingPage />", () => {
         }),
       });
 
-      renderPage("/quizzes/mypolitics");
+      renderPage("/quizzes/qt-2025");
 
       expect(
         await screen.findByRole("heading", { level: 1, name: QUIZ_NAME }),
@@ -189,16 +216,16 @@ describe("<QuizLandingPage />", () => {
       for (const link of screen.getAllByRole("link", {
         name: "Rozwiąż quiz",
       })) {
-        expect(link).toHaveAttribute("href", "/surveys/mypolitics");
+        expect(link).toHaveAttribute("href", "/surveys/qt-2025");
       }
       expect(getLatestSurveyMock).toHaveBeenCalledWith(
-        QUIZ_PROJECT_IDS.mypolitics,
+        QUIZ_PROJECT_IDS["qt-2025"],
         DEFAULT_LANGUAGE,
         { signal: expect.any(AbortSignal) },
       );
       await vi.waitFor(() =>
         expect(track).toHaveBeenCalledWith("quiz_view", {
-          quiz: "mypolitics",
+          quiz: "qt-2025",
         }),
       );
     });
@@ -211,7 +238,7 @@ describe("<QuizLandingPage />", () => {
         survey: createSurvey({ name: QUIZ_NAME, resultModules: [] }),
       });
 
-      renderPage("/quizzes/mypolitics");
+      renderPage("/quizzes/qt-2025");
 
       expect(
         await screen.findByRole("heading", { level: 1, name: QUIZ_NAME }),
@@ -265,7 +292,7 @@ describe("<QuizLandingPage />", () => {
         status: SurveyLoadStatus.NotFound,
       });
 
-      renderPage("/quizzes/mypolitics");
+      renderPage("/quizzes/qt-2025");
 
       expect(await findNotFound()).toBeInTheDocument();
     });
@@ -277,7 +304,7 @@ describe("<QuizLandingPage />", () => {
         status: SurveyLoadStatus.Failed,
       });
 
-      renderPage("/quizzes/mypolitics");
+      renderPage("/quizzes/qt-2025");
 
       const retryButton = await screen.findByRole("button", {
         name: "Spróbuj ponownie",
@@ -295,7 +322,7 @@ describe("<QuizLandingPage />", () => {
     it("shows the loading state", () => {
       getLatestSurveyMock.mockReturnValue(new Promise(() => undefined));
 
-      renderPage("/quizzes/mypolitics");
+      renderPage("/quizzes/qt-2025");
 
       expect(screen.getByRole("status")).toHaveTextContent("Wczytywanie quizu");
     });
@@ -308,9 +335,9 @@ describe("meta of the landing page of a quiz", () => {
 
     expect(
       meta({
-        params: { quizSlug: "mypolitics" },
+        params: { quizSlug: "qt-2025" },
         matches,
       } as unknown as Parameters<typeof meta>[0]),
-    ).toEqual(getQuizPageMeta("mypolitics", matches));
+    ).toEqual(getQuizPageMeta("qt-2025", matches));
   });
 });

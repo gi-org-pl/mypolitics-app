@@ -113,6 +113,7 @@
       "match": ["src/components/results/**"],
       "run": [
         "e2e/results/",
+        "e2e/survey/",
         "e2e/quiz/",
         "e2e/editor/",
         "e2e/home/",

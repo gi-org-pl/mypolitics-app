@@ -26,4 +26,25 @@ describe("renameLegacyParams()", () => {
       renameLegacyParams(new URLSearchParams("q=a&topic=x")),
     ).toBeUndefined();
   });
+
+  describe("given a key every object inherits", () => {
+    const keys = ["constructor", "toString", "__proto__"];
+
+    it.each(keys)("returns nothing for %s alone", (key) => {
+      expect(
+        renameLegacyParams(new URLSearchParams([[key, "1"]])),
+      ).toBeUndefined();
+    });
+
+    it.each(keys)("keeps %s beside an old key", (key) => {
+      expect(
+        renameLegacyParams(
+          new URLSearchParams([
+            [key, "1"],
+            ["temat", "history"],
+          ]),
+        )?.toString(),
+      ).toBe(`${key}=1&topic=history`);
+    });
+  });
 });

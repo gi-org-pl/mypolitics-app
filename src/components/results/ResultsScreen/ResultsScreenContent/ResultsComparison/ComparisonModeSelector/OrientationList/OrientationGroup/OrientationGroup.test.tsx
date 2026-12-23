@@ -36,6 +36,29 @@ describe("<OrientationGroup />", () => {
       expect(
         screen.queryByRole("button", { name: /Pokaż wszystkie/ }),
       ).not.toBeInTheDocument();
+      expect(
+        screen.getAllByTestId("orientation-name")[4].closest("button"),
+      ).toHaveFocus();
+    });
+  });
+
+  describe("given the quiz's own name of the group", () => {
+    it("names the group by it, not by its type", () => {
+      renderWithI18n(
+        <OrientationGroup
+          type="party"
+          label="Kandydaci"
+          entries={entries}
+          isSearching={false}
+          onPick={vi.fn()}
+        />,
+      );
+
+      expect(screen.getByRole("region", { name: "Kandydaci" })).toBeVisible();
+      expect(
+        screen.getByRole("heading", { level: 3, name: "Kandydaci" }),
+      ).toBeVisible();
+      expect(screen.queryByText("Partie")).not.toBeInTheDocument();
     });
   });
 

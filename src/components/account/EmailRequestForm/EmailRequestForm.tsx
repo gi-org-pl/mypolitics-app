@@ -16,12 +16,17 @@ import { useEmailRequestForm } from "./utils/useEmailRequestForm";
 export const EmailRequestForm = ({
   submitLabel,
   isSubmitting,
+  emailIssue,
   backHref,
   onSubmit,
 }: EmailRequestFormProps) => {
   const { t } = useLingui();
   const issueText = useFieldIssueText();
-  const form = useEmailRequestForm({ isLocked: isSubmitting, onSubmit });
+  const form = useEmailRequestForm({
+    isLocked: isSubmitting,
+    emailIssue,
+    onSubmit,
+  });
 
   return (
     <form noValidate className="flex flex-col gap-4" onSubmit={form.submit}>

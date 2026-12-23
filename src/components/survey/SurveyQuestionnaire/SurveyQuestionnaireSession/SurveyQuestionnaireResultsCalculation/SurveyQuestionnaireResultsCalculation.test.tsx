@@ -44,7 +44,7 @@ const POOL = [
   "Rozpoczynamy trzecie czytanie",
   "Przeliczamy jeszcze raz",
   "Liczymy, ale się cieszymy",
-  "Sprawdzamy czy przekraczasz próg",
+  "Sprawdzamy, czy przekraczasz próg",
   "Dzielimy przez zero",
   "Rozdajemy 100 milionów",
   "Zaglądamy do teczek",
@@ -137,7 +137,7 @@ describe("<SurveyQuestionnaireResultsCalculation />", () => {
       );
       expect(screen.getByRole("button", { name: "Pobierz" })).toBeDisabled();
       expect(
-        screen.getByRole("button", { name: "Pełne wyniki" }),
+        screen.getByRole("button", { name: "Zobacz pełne wyniki" }),
       ).toBeDisabled();
 
       await passLines(2);
@@ -224,16 +224,16 @@ describe("<SurveyQuestionnaireResultsCalculation />", () => {
   });
 
   describe("when the result is calculated and the stay is over", () => {
-    it("leaves through onLeave, once, and keeps the session stored", async () => {
-      const { onLeave, getSession } = renderPhase();
+    it("goes on through onFinish, once, and keeps the session stored", async () => {
+      const { onFinish, getSession } = renderPhase();
 
       await passLines(MIN_LINES - 1);
 
-      expect(onLeave).not.toHaveBeenCalled();
+      expect(onFinish).not.toHaveBeenCalled();
 
       await passLines(1);
 
-      expect(onLeave).toHaveBeenCalledTimes(1);
+      expect(onFinish).toHaveBeenCalledTimes(1);
       expect(getSession().phase).toBe("results-calculation");
       expect(getSession().resultState).toBe(SurveyResultState.Calculated);
     });
@@ -243,7 +243,7 @@ describe("<SurveyQuestionnaireResultsCalculation />", () => {
     it("shows the failure in place of the lines, and starts a new run on retry", async () => {
       createResultMock.mockResolvedValueOnce(CreateResultOutcome.Refused);
 
-      const { order, onLeave, getSession } = renderPhase();
+      const { order, onFinish, getSession } = renderPhase();
 
       await settle();
 
@@ -262,12 +262,12 @@ describe("<SurveyQuestionnaireResultsCalculation />", () => {
 
       await settle();
 
-      expect(onLeave).toHaveBeenCalledTimes(1);
+      expect(onFinish).toHaveBeenCalledTimes(1);
     });
   });
 
   describe("when the link could not be sent", () => {
-    it('shows the notice, and leaves when "Zobacz wyniki" is pressed', async () => {
+    it('shows the notice, and goes on when "Zobacz wyniki" is pressed', async () => {
       vi.spyOn(
         SURVEY_SESSION_CONFIG,
         "isEmailSendingSetUp",
@@ -275,7 +275,7 @@ describe("<SurveyQuestionnaireResultsCalculation />", () => {
       ).mockReturnValue(true);
       requestResultLinkMock.mockResolvedValue(ResultLinkOutcome.Unavailable);
 
-      const { onLeave, getSession } = renderPhase({
+      const { onFinish, getSession } = renderPhase({
         email: { address: "biuro@mypolitics.pl", hasConsent: true },
       });
 
@@ -283,7 +283,7 @@ describe("<SurveyQuestionnaireResultsCalculation />", () => {
 
       expect(screen.getByRole("alert")).toHaveTextContent(NOT_SENT);
       expect(getLines()).toEqual([]);
-      expect(onLeave).not.toHaveBeenCalled();
+      expect(onFinish).not.toHaveBeenCalled();
       expect(getSession().email).toBeNull();
       expect(
         screen.getByRole("button", { name: "Zobacz wyniki" }),
@@ -292,7 +292,7 @@ describe("<SurveyQuestionnaireResultsCalculation />", () => {
       fireEvent.click(screen.getByRole("button", { name: "Zobacz wyniki" }));
       fireEvent.click(screen.getByRole("button", { name: "Zobacz wyniki" }));
 
-      expect(onLeave).toHaveBeenCalledTimes(1);
+      expect(onFinish).toHaveBeenCalledTimes(1);
       expect(requestResultLinkMock).toHaveBeenCalledTimes(1);
     });
   });

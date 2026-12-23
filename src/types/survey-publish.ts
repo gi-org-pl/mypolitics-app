@@ -139,11 +139,15 @@ export type PublicationStatus =
 // the payload that copy was built from, so the next send changes only what
 // differs. Every copy gets ids of its own - the API's ids are unique across
 // surveys, and a draft copied from an API quiz carries that quiz's ids.
-// `sent` is null when a send broke off half way: the copy is then not
-// trusted, and the next send makes a new survey.
+// `sent` is null while a new survey is not whole; without an `attempt` to go
+// on from, the next write then makes a new survey.
 export interface PublicationLink {
   draftId: string;
   surveyId: string;
+  // The creator's account that wrote the copy: no other creator writes it.
+  // Absent on a copy only an admin's session wrote, and on a link from before
+  // the account was kept.
+  accountId?: string;
   status: PublicationStatus;
   isPublic: boolean;
   reviewNote?: string;
@@ -151,14 +155,22 @@ export interface PublicationLink {
   ids: Record<string, string>; // draft category, orientation, axis id -> API id
   questionIds: Record<string, string>; // draft question id -> API question id
   sectionIds: Record<string, string>; // draft module id -> API section id
+  // The payload of a write that broke off: the copy then holds some of
+  // `sent` and some of this, and the next write reads it back first.
+  attempt?: SurveyPayload;
+  // Whether `sent` leaves out something of the draft: a save holds back the
+  // texts the API would refuse (`toSavablePayload`).
+  isPartial?: boolean;
   orphanedSurveyIds: string[]; // earlier copies that could not be updated
   // The revision of the draft the copy was last brought to: while the draft
   // has another, the account lacks some of its changes. Absent on a link
   // from before the account kept drafts as they are edited.
   syncedRevision?: number;
   // What the account held of the copy right after this browser last wrote
-  // it (`CopyState`): another fingerprint there now means that another
-  // device changed the copy since. Absent when it could not be read.
+  // it, or broke off writing it (`CopyState`): another fingerprint there now
+  // means that another device changed the copy since. Absent when it could
+  // not be read; after a write that broke off it is then the one from before
+  // that write.
   fingerprint?: string;
 }
 
@@ -179,12 +191,13 @@ export interface PublicationLinks {
 
 export type RemoteError =
   | "signed-out" // no session, or the account could not be read
-  | "forbidden" // the API refuses this account (403)
+  | "forbidden" // the API refuses this account, or another wrote the copy
   | "language" // the quiz has a language the API does not have
   | "not-draft" // the API copy is not in the status the change starts from
   | "in-use" // an orientation or a category to remove is still used on the API
   | "source-changed" // the quiz to replace is no longer published, or has another owner
   | "languages-changed" // the draft's languages are not those of the quiz it replaces
+  | "moved-on" // another device may have changed the copy since a write of this browser broke off
   | "not-ready" // the API found the quiz incomplete for review (`problems`)
   | "untitled" // a draft without a title: the account can keep nothing of it yet
   | "refused" // the API rejected a request (validation, policy)

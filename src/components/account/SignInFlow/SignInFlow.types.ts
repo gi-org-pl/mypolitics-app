@@ -3,7 +3,12 @@ import type {
   MfaCodeError,
   MfaMethod,
 } from "@/components/account/MfaCodeForm/MfaCodeForm.types";
-import type { AccountSetup, IdentityProvider, SignInError } from "@/types/auth";
+import type {
+  AccountSetup,
+  FieldIssue,
+  IdentityProvider,
+  SignInError,
+} from "@/types/auth";
 
 export interface SignInFlowProps {
   heading: string; // the page's or the dialog's
@@ -49,6 +54,7 @@ export type PasswordSignInState =
       isResending: boolean;
       hasTried: boolean; // the card shows this error, not the page's
       error?: SignInError;
+      emailIssue?: FieldIssue; // the API refused the address
       sentTo?: string; // a new confirmation link went to this address
     }
   | {

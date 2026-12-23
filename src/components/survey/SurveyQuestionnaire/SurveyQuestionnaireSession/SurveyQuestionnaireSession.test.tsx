@@ -16,6 +16,7 @@ import { createSession } from "@/utils/survey/session/createSession";
 import { getSessionStorageKey } from "@/utils/survey/session/getSessionStorageKey";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { createResultModule } from "@/utils/vitest/results/createResultModule";
 import { createResultLoad } from "@/utils/vitest/survey/createResultLoad";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
@@ -66,6 +67,9 @@ const onResultOpen = vi.fn<(resultId: string) => void>();
 const createQuiz = (overrides: Partial<Survey> = {}): Survey =>
   createSurvey({ id: crypto.randomUUID(), ...overrides });
 
+// A quiz that shows something of its result: the card has a leading match.
+const HEADER = createResultModule("header", "header");
+
 const renderScreen = (
   toSession: (survey: Survey) => SurveySession = createSession,
   survey = createQuiz(),
@@ -105,6 +109,9 @@ const getSkipButton = () => screen.getByRole("button", { name: "Pomiń" });
 
 const getResultsButton = () =>
   screen.getByRole("button", { name: "Zobacz wyniki" });
+
+const getFullResultsButton = () =>
+  screen.getByRole("button", { name: "Zobacz pełne wyniki" });
 
 const getEmailField = () =>
   screen.getByRole("textbox", { name: "Adres e-mail" });
@@ -519,6 +526,24 @@ describe("<SurveyQuestionnaireSession />", () => {
       fireEvent.click(getSkipButton());
 
       expect(getContent(SECOND_STATEMENT)).toHaveFocus();
+    });
+
+    it("moves the focus again to the content when the next question changes it", () => {
+      renderScreen(onQuestion(0));
+
+      fireEvent.click(getSkipButton());
+
+      const content = getContent(SECOND_STATEMENT);
+      const onFocus = vi.fn();
+
+      expect(content).toHaveFocus();
+
+      content.addEventListener("focus", onFocus);
+      finishChange();
+      fireEvent.click(getSkipButton());
+
+      expect(content).toHaveFocus();
+      expect(onFocus).toHaveBeenCalledTimes(1);
     });
 
     it("returns the view to the top of the screen", () => {
@@ -1010,8 +1035,10 @@ describe("<SurveyQuestionnaireSession />", () => {
   });
 
   describe("when onLeave is called", () => {
-    it("removes the stored session, then opens the result of that session", async () => {
-      const { survey, getSession } = renderScreen(onQuestion(ALL_DONE));
+    it("opens the result of that session, and removes the stored session once the screen is gone", async () => {
+      const { survey, getSession, unmount } = renderScreen(
+        onQuestion(ALL_DONE),
+      );
       const storageKey = getSessionStorageKey(survey.id);
       const stored: (string | null)[] = [];
 
@@ -1033,22 +1060,75 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(createResult).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledWith(getSession().id);
-      expect(stored).toEqual([null]);
+      expect(stored).toEqual([localStorage.getItem(storageKey)]);
+      expect(stored[0]).not.toBeNull();
+
+      unmount();
+
       expect(localStorage.getItem(storageKey)).toBeNull();
     });
 
     it("keeps showing what it showed", async () => {
-      const { getSession } = renderScreen(onQuestion(ALL_DONE));
+      const { getSession } = renderScreen(
+        onQuestion(ALL_DONE),
+        createQuiz({ resultModules: [HEADER] }),
+      );
 
       fireEvent.click(getSkipButton());
       await finishLoader();
+      await finishRequests();
+      finishChange();
+
+      expect(onResultOpen).not.toHaveBeenCalled();
+
+      fireEvent.click(getFullResultsButton());
 
       expect(onResultOpen).toHaveBeenCalledTimes(1);
-      expect(screen.getByText(WAITING)).toBeVisible();
-      expect(getSession().phase).toBe("results-calculation");
+      expect(screen.getByTestId("short-results-card")).toBeInTheDocument();
+      expect(getSession().phase).toBe("short-results");
       expect(getSession().resultState).toBe(SurveyResultState.Calculated);
       expect(getBackButton()).toBeDisabled();
       expect(getResetButton()).toBeDisabled();
+    });
+  });
+
+  describe("given a session on the short results", () => {
+    it('shows the card with no bar, "Skrócone wyniki", back off and reset off, and keeps the session stored', async () => {
+      const { survey } = renderScreen(
+        onQuestion(ALL_DONE, {
+          phase: "short-results",
+          resultState: SurveyResultState.Calculated,
+        }),
+        createQuiz({ resultModules: [HEADER] }),
+      );
+
+      await finishRequests();
+
+      expect(screen.getByTestId("short-results-card")).toBeInTheDocument();
+      expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
+      expect(screen.getAllByText("Skrócone wyniki")[0]).toBeVisible();
+      expect(getBackButton()).toBeDisabled();
+      expect(getResetButton()).toBeDisabled();
+      expect(getFullResultsButton()).toBeEnabled();
+      expect(createResult).not.toHaveBeenCalled();
+      expect(onResultOpen).not.toHaveBeenCalled();
+      expect(
+        localStorage.getItem(getSessionStorageKey(survey.id)),
+      ).not.toBeNull();
+    });
+
+    it("opens the full result straight away for a quiz with nothing to put on the card", async () => {
+      const { getSession } = renderScreen(
+        onQuestion(ALL_DONE, {
+          phase: "short-results",
+          resultState: SurveyResultState.Calculated,
+        }),
+      );
+
+      await finishRequests();
+
+      expect(onResultOpen).toHaveBeenCalledTimes(1);
+      expect(onResultOpen).toHaveBeenCalledWith(getSession().id);
     });
   });
 
@@ -1071,7 +1151,7 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(screen.getAllByRole("listitem")).toHaveLength(1);
       expect(screen.getByRole("button", { name: "Pobierz" })).toBeDisabled();
       expect(
-        screen.getByRole("button", { name: "Pełne wyniki" }),
+        screen.getByRole("button", { name: "Zobacz pełne wyniki" }),
       ).toBeDisabled();
       expect(onResultOpen).not.toHaveBeenCalled();
     });
@@ -1112,7 +1192,7 @@ describe("<SurveyQuestionnaireSession />", () => {
         ResultLinkOutcome.Unavailable,
       );
 
-      const { survey, getSession } = renderScreen(
+      const { survey, getSession, unmount } = renderScreen(
         inCalculation({
           email: { address: "biuro@mypolitics.pl", hasConsent: true },
         }),
@@ -1131,10 +1211,14 @@ describe("<SurveyQuestionnaireSession />", () => {
       ).not.toBeNull();
 
       fireEvent.click(getResultsButton());
+      await finishRequests();
 
       expect(requestResultLink).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledWith(getSession().id);
+
+      unmount();
+
       expect(localStorage.getItem(getSessionStorageKey(survey.id))).toBeNull();
     });
   });

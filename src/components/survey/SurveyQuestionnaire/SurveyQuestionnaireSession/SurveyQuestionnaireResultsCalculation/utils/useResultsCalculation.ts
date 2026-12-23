@@ -21,20 +21,21 @@ import { useResultLink } from "./useResultLink";
 // for its result start over, while the link request - made once per session -
 // keeps what it ended with.
 //
-// A run that is ready leaves through `onLeave`, once; when the link could not
-// be sent, the notice stands in for leaving and the see-results button
-// leaves. The session is never cleared and nothing is opened here: that is
-// `onLeave`'s.
+// A run that is ready goes on through `onFinish`, once; when the link could
+// not be sent, the notice stands in for that and the see-results button goes
+// on. When the quiz was replaced, starting over opens its newer version. The
+// session is never cleared and nothing is opened here.
 export const useResultsCalculation = ({
   survey,
   session,
-  onLeave,
+  onFinish,
+  onNewerVersionOpen,
 }: SurveyPhaseContentProps): SurveyResultsCalculationProps => {
   const { i18n } = useLingui();
   const { locale } = i18n;
   const sessionId = session.session.id;
   const [run, setRun] = useState(0);
-  const hasLeft = useRef(false);
+  const hasFinished = useRef(false);
 
   // `i18n` stays the same object when the language changes, so the language
   // itself is what the order depends on.
@@ -46,25 +47,28 @@ export const useResultsCalculation = ({
       ),
     [i18n, locale, sessionId],
   );
-  const handIn = useResultHandIn({ survey, session }, run);
+  const { state: handIn, newerSurveyId } = useResultHandIn(
+    { survey, session },
+    run,
+  );
   const link = useResultLink(session, handIn);
   const { lines, hasStayedLongEnough } = useLoaderLines(order, run);
   const isReady = isReadyToLeave({ handIn, link, hasStayedLongEnough });
   const state = getLoaderCardState({ handIn, link, isReadyToLeave: isReady });
   const hasFailed = isOneOf(FAILED_HAND_IN_STATES, handIn);
 
-  const leave = useCallback(() => {
-    if (hasLeft.current) return;
+  const finish = useCallback(() => {
+    if (hasFinished.current) return;
 
-    hasLeft.current = true;
-    onLeave();
-  }, [onLeave]);
+    hasFinished.current = true;
+    onFinish();
+  }, [onFinish]);
 
   useEffect(() => {
     if (isReady && state === "running") {
-      leave();
+      finish();
     }
-  }, [isReady, state, leave]);
+  }, [isReady, state, finish]);
 
   // A retry is for a run that failed: a second press finds a run under way.
   const retry = useCallback(() => {
@@ -73,5 +77,17 @@ export const useResultsCalculation = ({
     }
   }, [hasFailed]);
 
-  return { state, lines, onRetry: retry, onSeeResults: leave };
+  const startOver = useCallback(() => {
+    if (newerSurveyId !== undefined) {
+      onNewerVersionOpen?.(newerSurveyId);
+    }
+  }, [newerSurveyId, onNewerVersionOpen]);
+
+  return {
+    state,
+    lines,
+    onRetry: retry,
+    onStartOver: startOver,
+    onSeeResults: finish,
+  };
 };

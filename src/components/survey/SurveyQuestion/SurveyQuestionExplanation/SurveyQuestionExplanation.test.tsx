@@ -121,6 +121,19 @@ describe("<SurveyQuestionExplanation />", () => {
       expect(screen.getByRole("paragraph")).not.toHaveClass("mask-bottom");
     });
 
+    it("shows the text only after the preview has faded out", async () => {
+      const user = renderExplanation();
+      const panel = screen.getByRole("paragraph", {
+        hidden: true,
+      }).parentElement;
+
+      expect(panel).not.toHaveClass("delay-100");
+
+      await user.click(screen.getByRole("button", { name: PREVIEW }));
+
+      expect(panel).toHaveClass("delay-100");
+    });
+
     it("turns every transition off for reduced motion", () => {
       renderExplanation();
 

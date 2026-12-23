@@ -18,14 +18,14 @@ describe("getQuizAddress()", () => {
   describe("given a quiz of myPolitics with slugs", () => {
     it("is the main one, whatever slug the app keeps for its project", () => {
       expect(
-        getQuizAddress({ ...IDENTITY, slugs: ["tozsamosc", "mypolitics"] }),
+        getQuizAddress({ ...IDENTITY, slugs: ["tozsamosc", "qt-2025"] }),
       ).toBe("tozsamosc");
     });
   });
 
   describe("given a quiz of myPolitics without slugs the app keeps one for", () => {
     it("is that slug", () => {
-      expect(getQuizAddress(IDENTITY)).toBe("mypolitics");
+      expect(getQuizAddress(IDENTITY)).toBe("qt-2025");
     });
   });
 

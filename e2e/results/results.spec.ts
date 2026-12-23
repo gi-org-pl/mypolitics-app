@@ -3,6 +3,7 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
+import { openFullResult } from "../survey/openFullResult";
 import { SURVEY_ID } from "../survey/survey.fixture";
 import { mockResultRead, mockResultsApi } from "./mockResultsApi";
 import {
@@ -32,16 +33,19 @@ import {
 startWithDecidedConsent();
 
 const RESULT_PATH = `/results/${RESULT_ID}`;
-const QUIZ_PATH = "/surveys/mypolitics";
+const QUIZ_PATH = "/surveys/qt-2025";
 const NARROW_VIEWPORT = { width: 360, height: 800 };
-// Longer than the stay of the loader, 6 seconds.
-const LEAVE_TIMEOUT_MS = 20_000;
 
 const getModule = (page: Page, name: string) =>
   page.getByRole("main").getByRole("region", { name, exact: true });
 
 const getButton = (page: Page, name: string) =>
   page.getByRole("main").getByRole("button", { name, exact: true });
+
+// The taker of RESULT_ID has 2 points of 10 for the national conservative:
+// the ranking of the result says 20%, and a comparison with that identity
+// says the same number, counted the same way.
+const CONSERVATIVE_MATCH = "20%";
 
 const getAgreementBar = (page: Page) =>
   page.getByRole("main").getByRole("region", { name: "Zgodność", exact: true });
@@ -166,7 +170,7 @@ test.describe("Feature: Results", () => {
         page
           .getByTestId("results-quiz-band")
           .getByRole("link", { name: "Rozpocznij" }),
-      ).toHaveAttribute("href", "/surveys/mypolitics");
+      ).toHaveAttribute("href", "/surveys/qt-2025");
     });
 
     await test.step("And the page may be indexed, under its own address", async () => {
@@ -493,6 +497,11 @@ test.describe("Feature: Results", () => {
       await openPage(page, RESULT_PATH);
       await expectResult(page);
       await identity.getByRole("button", { name: "Ranking" }).click();
+      await expect(
+        identity.getByRole("img", {
+          name: `Narodowy konserwatysta: ${CONSERVATIVE_MATCH}`,
+        }),
+      ).toBeVisible();
     });
 
     await test.step('When they reach the mark of "Narodowy konserwatysta" with the keyboard and open it', async () => {
@@ -534,7 +543,9 @@ test.describe("Feature: Results", () => {
         "Ty i Narodowy konserwatysta",
       );
       await expect(
-        getAgreementBar(page).getByText("Zgadzasz się w 0%", { exact: true }),
+        getAgreementBar(page).getByText(`Dopasowanie ${CONSERVATIVE_MATCH}`, {
+          exact: true,
+        }),
       ).toBeVisible();
       await expect(getButton(page, "Cofnij porównanie")).toBeVisible();
     });
@@ -1112,11 +1123,12 @@ test.describe("Feature: Results", () => {
     await test.step("Then they see the summary with the orientation and the score, and nothing was asked of the API", async () => {
       const bar = getAgreementBar(page);
 
-      // Both questions have answers that list the orientation, and the taker
-      // chose another answer in each.
+      // The number is the one the ranking of the result gives the identity,
+      // not the share of matching answers, which is 0% here: the taker chose
+      // another answer in both questions.
       await expect(bar).toContainText("Ty i Narodowy konserwatysta");
       await expect(
-        bar.getByText("Zgadzasz się w 0%", { exact: true }),
+        bar.getByText(`Dopasowanie ${CONSERVATIVE_MATCH}`, { exact: true }),
       ).toBeVisible();
       await expect(getButton(page, "Cofnij porównanie")).toBeVisible();
       expect(api.requests).toHaveLength(2);
@@ -1312,12 +1324,14 @@ test.describe("Feature: Results", () => {
       await expect.poll(() => api.results).toHaveLength(1);
     });
 
+    await test.step("And they go on from the short card to the full result", async () => {
+      await openFullResult(page);
+    });
+
     await test.step("Then they are on the result's address in the app", async () => {
       const { sessionId } = api.results[0] as { sessionId: string };
 
-      await expect(page).toHaveURL(`/results/${sessionId}`, {
-        timeout: LEAVE_TIMEOUT_MS,
-      });
+      await expect(page).toHaveURL(`/results/${sessionId}`);
     });
 
     await test.step("And they see their result", async () => {

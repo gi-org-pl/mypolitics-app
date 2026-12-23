@@ -2,6 +2,7 @@ import { type AxiosInstance, HttpStatusCode } from "axios";
 
 import { ACCOUNT_ENDPOINTS } from "@/constants/auth";
 import { mfaRequiredResponseSchema } from "@/services/auth/schemas/account";
+import { isEmailRefused } from "@/services/auth/utils/error/isEmailRefused";
 import { readAccountFailure } from "@/services/auth/utils/error/readAccountFailure";
 import { toRequestFailure } from "@/services/auth/utils/error/toRequestFailure";
 import type { PasswordCredentials, PasswordSignInOutcome } from "@/types/auth";
@@ -45,6 +46,8 @@ export const signInWithPassword = async (
         return FORBIDDEN_OUTCOMES[failure.reason ?? ""] ?? { kind: "failed" };
     }
 
-    return toRequestFailure(failure);
+    return isEmailRefused(failure)
+      ? { kind: "invalid-email" }
+      : toRequestFailure(failure);
   }
 };

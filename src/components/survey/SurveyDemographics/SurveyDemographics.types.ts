@@ -20,4 +20,5 @@ export interface SurveyDemographicsProps {
   values: DemographicsValues;
   onChange: (values: DemographicsValues) => void;
   isDisabled?: boolean;
+  hasIdentityCard?: boolean;
 }

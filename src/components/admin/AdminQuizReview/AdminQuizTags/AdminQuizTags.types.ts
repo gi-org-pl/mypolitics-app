@@ -2,7 +2,7 @@ import type { MessageDescriptor } from "@lingui/core";
 
 import type { QuizIconOption } from "@/constants/quiz-filters";
 import type { AdminFailure, AdminSurvey } from "@/types/admin";
-import type { QuizSpecialTag } from "@/types/quiz-tags";
+import type { QuizFundingTag, QuizSpecialTag } from "@/types/quiz-tags";
 
 export interface AdminQuizTagsProps {
   tags: string[]; // the tags of the quiz, as shown while they are saved
@@ -20,8 +20,11 @@ export interface AdminTagChip {
   isDisabled: boolean;
 }
 
-// One special tag the review offers, with its name and picture, on or off.
-export type AdminSpecialTag = QuizIconOption<QuizSpecialTag> & {
+// One special tag or funding tag the review offers, with its name and
+// picture, on or off.
+export type AdminSpecialTag = QuizIconOption<
+  QuizSpecialTag | QuizFundingTag
+> & {
   isOn: boolean;
   isDisabled: boolean;
 };

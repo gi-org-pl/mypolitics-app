@@ -288,8 +288,8 @@ describe("createMockAdapter", () => {
   });
 
   describe("given no storage", () => {
-    it("keeps the results in the tab's storage", async () => {
-      sessionStorage.clear();
+    it("keeps the results in the storage the browser's tabs share", async () => {
+      localStorage.clear();
 
       const mocked = createClient(
         createMockAdapter(realAdapter, { testowy: mockedQuizSource }),
@@ -298,13 +298,13 @@ describe("createMockAdapter", () => {
       await mocked.post("/v1/result", resultInput);
 
       expect(
-        sessionStorage.getItem(MOCK_RESULT_STORAGE_KEY_PREFIX + SESSION_ID),
+        localStorage.getItem(MOCK_RESULT_STORAGE_KEY_PREFIX + SESSION_ID),
       ).not.toBeNull();
-      sessionStorage.clear();
+      localStorage.clear();
     });
 
-    it("keeps them in memory when the browser refuses the tab's storage", async () => {
-      vi.spyOn(window, "sessionStorage", "get").mockImplementation(() => {
+    it("keeps them in memory when the browser refuses its storage", async () => {
+      vi.spyOn(window, "localStorage", "get").mockImplementation(() => {
         throw new Error("Access denied");
       });
 
@@ -317,7 +317,7 @@ describe("createMockAdapter", () => {
       expect(realAdapter).not.toHaveBeenCalled();
     });
 
-    it("keeps them in memory when a write to the tab's storage fails", async () => {
+    it("keeps them in memory when a write to the browser's storage fails", async () => {
       vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
         throw new Error("Quota exceeded");
       });

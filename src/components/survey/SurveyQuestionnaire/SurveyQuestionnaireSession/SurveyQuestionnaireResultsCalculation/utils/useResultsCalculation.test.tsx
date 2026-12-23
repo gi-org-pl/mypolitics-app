@@ -9,6 +9,7 @@ import {
   SURVEY_SESSION_CONFIG,
 } from "@/constants/survey";
 import { createResult } from "@/services/api/client/createResult";
+import { findNewerSurveyId } from "@/services/api/client/findNewerSurveyId";
 import { getResult } from "@/services/api/client/getResult";
 import { requestResultLink } from "@/services/api/client/requestResultLink";
 import {
@@ -36,6 +37,7 @@ import { getLoaderLines } from "./getLoaderLines";
 import { useResultsCalculation } from "./useResultsCalculation";
 
 vi.mock("@/services/api/client/createResult");
+vi.mock("@/services/api/client/findNewerSurveyId");
 vi.mock("@/services/api/client/getResult");
 vi.mock("@/services/api/client/requestResultLink");
 
@@ -96,7 +98,8 @@ const renderCalculation = (email: SurveyEmail | null = null) => {
   };
   const store = getSurveySessionStore(survey);
   const lock = vi.fn();
-  const onLeave = vi.fn();
+  const onFinish = vi.fn();
+  const onNewerVersionOpen = vi.fn();
   const leave = vi.fn();
 
   store.setState(session, true);
@@ -107,7 +110,9 @@ const renderCalculation = (email: SurveyEmail | null = null) => {
         survey,
         session: { ...useSurveySession(survey), leave },
         lock,
-        onLeave,
+        onFinish,
+        onLeave: vi.fn(),
+        onNewerVersionOpen,
       }),
     { wrapper },
   );
@@ -116,7 +121,8 @@ const renderCalculation = (email: SurveyEmail | null = null) => {
     ...view,
     survey,
     session,
-    onLeave,
+    onFinish,
+    onNewerVersionOpen,
     leave,
     getSession: store.getState,
   };
@@ -166,65 +172,65 @@ describe("useResultsCalculation()", () => {
     it("holds the eighth line until the result is there", async () => {
       getResultMock.mockResolvedValue(toResult(false));
 
-      const { result, onLeave } = renderCalculation();
+      const { result, onFinish } = renderCalculation();
 
       await pass(LINE_INTERVAL_MS * (MAX_LINES + 4));
 
       expect(result.current.state).toBe("running");
       expect(result.current.lines).toHaveLength(MAX_LINES);
-      expect(onLeave).not.toHaveBeenCalled();
+      expect(onFinish).not.toHaveBeenCalled();
 
       getResultMock.mockResolvedValue(toResult(true));
       await pass(RESULT_READ_INTERVAL_MS);
 
-      expect(onLeave).toHaveBeenCalledTimes(1);
+      expect(onFinish).toHaveBeenCalledTimes(1);
     });
   });
 
   describe("when the run is ready", () => {
-    it("leaves once when the run is ready and no notice is due", async () => {
-      const { result, onLeave, getSession } = renderCalculation();
+    it("finishes once when the run is ready and no notice is due", async () => {
+      const { result, onFinish, getSession } = renderCalculation();
 
       await pass(MIN_STAY_MS);
 
-      expect(onLeave).toHaveBeenCalledTimes(1);
+      expect(onFinish).toHaveBeenCalledTimes(1);
       expect(result.current.state).toBe("running");
       expect(getSession().resultState).toBe(SurveyResultState.Calculated);
 
       await pass(RESULT_WAIT_MS);
 
-      expect(onLeave).toHaveBeenCalledTimes(1);
+      expect(onFinish).toHaveBeenCalledTimes(1);
       expect(requestResultLinkMock).not.toHaveBeenCalled();
     });
 
-    it("does not leave before the minimum stay, however fast the result is", async () => {
-      const { result, onLeave, getSession } = renderCalculation();
+    it("does not finish before the minimum stay, however fast the result is", async () => {
+      const { result, onFinish, getSession } = renderCalculation();
 
       await pass(MIN_STAY_MS - 1);
 
       expect(getSession().resultState).toBe(SurveyResultState.Calculated);
       expect(result.current.state).toBe("running");
       expect(result.current.lines).toHaveLength(MIN_LINES);
-      expect(onLeave).not.toHaveBeenCalled();
+      expect(onFinish).not.toHaveBeenCalled();
 
       await pass(1);
 
-      expect(onLeave).toHaveBeenCalledTimes(1);
+      expect(onFinish).toHaveBeenCalledTimes(1);
     });
 
     it("leaves the moment the result is there when the stay is already over", async () => {
       getResultMock.mockResolvedValue(toResult(false));
 
-      const { onLeave } = renderCalculation();
+      const { onFinish } = renderCalculation();
 
       await pass(MIN_STAY_MS + LINE_INTERVAL_MS);
 
-      expect(onLeave).not.toHaveBeenCalled();
+      expect(onFinish).not.toHaveBeenCalled();
 
       getResultMock.mockResolvedValue(toResult(true));
       await pass(RESULT_READ_INTERVAL_MS);
 
-      expect(onLeave).toHaveBeenCalledTimes(1);
+      expect(onFinish).toHaveBeenCalledTimes(1);
     });
   });
 
@@ -264,23 +270,23 @@ describe("useResultsCalculation()", () => {
 
     it("waits for a pending link request before leaving", async () => {
       const answer = holdLinkRequest();
-      const { result, onLeave } = renderCalculation(EMAIL);
+      const { result, onFinish } = renderCalculation(EMAIL);
 
       await pass(MIN_STAY_MS + LINE_INTERVAL_MS);
 
       expect(result.current.state).toBe("running");
-      expect(onLeave).not.toHaveBeenCalled();
+      expect(onFinish).not.toHaveBeenCalled();
 
       await answer(ResultLinkOutcome.Accepted);
 
-      expect(onLeave).toHaveBeenCalledTimes(1);
+      expect(onFinish).toHaveBeenCalledTimes(1);
       expect(result.current.state).toBe("running");
     });
 
     it("shows the notice instead of leaving when the link was not sent", async () => {
       requestResultLinkMock.mockResolvedValue(ResultLinkOutcome.Unavailable);
 
-      const { result, onLeave, getSession } = renderCalculation(EMAIL);
+      const { result, onFinish, getSession } = renderCalculation(EMAIL);
 
       await pass(MIN_STAY_MS - 1);
 
@@ -290,7 +296,7 @@ describe("useResultsCalculation()", () => {
       await pass(1);
 
       expect(result.current.state).toBe("link-not-sent");
-      expect(onLeave).not.toHaveBeenCalled();
+      expect(onFinish).not.toHaveBeenCalled();
       // The notice turns reset on for nobody: nothing failed.
       expect(getSession().resultState).toBe(SurveyResultState.Calculated);
 
@@ -298,21 +304,55 @@ describe("useResultsCalculation()", () => {
       await pass(RESULT_WAIT_MS * 2);
 
       expect(result.current.state).toBe("link-not-sent");
-      expect(onLeave).not.toHaveBeenCalled();
+      expect(onFinish).not.toHaveBeenCalled();
       expect(requestResultLinkMock).toHaveBeenCalledTimes(1);
     });
 
     it('leaves when "Zobacz wyniki" is pressed, once when pressed twice', async () => {
       requestResultLinkMock.mockResolvedValue(ResultLinkOutcome.Limited);
 
-      const { result, onLeave } = renderCalculation(EMAIL);
+      const { result, onFinish } = renderCalculation(EMAIL);
 
       await pass(MIN_STAY_MS);
 
       act(() => result.current.onSeeResults());
       act(() => result.current.onSeeResults());
 
-      expect(onLeave).toHaveBeenCalledTimes(1);
+      expect(onFinish).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("given a quiz that was replaced by a newer version", () => {
+    beforeEach(() => {
+      createResultMock.mockResolvedValue(CreateResultOutcome.Refused);
+      vi.mocked(findNewerSurveyId).mockResolvedValue("v3");
+    });
+
+    it("says so, and a retry does nothing", async () => {
+      const { result, onFinish } = renderCalculation();
+
+      await pass(MIN_STAY_MS);
+
+      expect(result.current.state).toBe("quiz-updated");
+
+      act(() => result.current.onRetry());
+
+      expect(result.current.state).toBe("quiz-updated");
+      expect(createResultMock).toHaveBeenCalledTimes(1);
+      expect(onFinish).not.toHaveBeenCalled();
+    });
+
+    it("opens the newer version when the taker starts over, and keeps the session", async () => {
+      const { result, onNewerVersionOpen, session, getSession } =
+        renderCalculation();
+
+      await settle();
+      act(() => result.current.onStartOver());
+
+      expect(onNewerVersionOpen).toHaveBeenCalledTimes(1);
+      expect(onNewerVersionOpen).toHaveBeenCalledWith("v3");
+      expect(getSession().id).toBe(session.id);
+      expect(getSession().entries).toEqual(session.entries);
     });
   });
 
@@ -320,7 +360,7 @@ describe("useResultsCalculation()", () => {
     it("shows the failure and does not leave", async () => {
       createResultMock.mockResolvedValue(CreateResultOutcome.Refused);
 
-      const { result, onLeave, getSession } = renderCalculation();
+      const { result, onFinish, getSession } = renderCalculation();
 
       await settle();
 
@@ -330,18 +370,18 @@ describe("useResultsCalculation()", () => {
       await pass(RESULT_WAIT_MS);
 
       expect(result.current.state).toBe("failed-not-saved");
-      expect(onLeave).not.toHaveBeenCalled();
+      expect(onFinish).not.toHaveBeenCalled();
     });
 
     it("shows that the result is not ready in time", async () => {
       getResultMock.mockResolvedValue(toResult(false));
 
-      const { result, onLeave } = renderCalculation();
+      const { result, onFinish } = renderCalculation();
 
       await pass(RESULT_WAIT_MS);
 
       expect(result.current.state).toBe("failed-not-ready");
-      expect(onLeave).not.toHaveBeenCalled();
+      expect(onFinish).not.toHaveBeenCalled();
     });
 
     it("starts one new run when retry is pressed twice", async () => {
@@ -387,7 +427,7 @@ describe("useResultsCalculation()", () => {
     it("leaves as soon as the result is calculated on a run that follows a failure", async () => {
       createResultMock.mockResolvedValueOnce(CreateResultOutcome.Refused);
 
-      const { result, onLeave } = renderCalculation();
+      const { result, onFinish } = renderCalculation();
 
       await settle();
 
@@ -397,14 +437,14 @@ describe("useResultsCalculation()", () => {
       await settle();
 
       // No minimum stay is owed: the first line is all the run shows.
-      expect(onLeave).toHaveBeenCalledTimes(1);
+      expect(onFinish).toHaveBeenCalledTimes(1);
       expect(result.current.lines).toHaveLength(1);
     });
 
     it("fails again the same way, with no limit on retries", async () => {
       createResultMock.mockResolvedValue(CreateResultOutcome.Refused);
 
-      const { result, onLeave } = renderCalculation();
+      const { result, onFinish } = renderCalculation();
 
       await settle();
 
@@ -419,14 +459,14 @@ describe("useResultsCalculation()", () => {
         expect(createResultMock).toHaveBeenCalledTimes(retry + 1);
       }
 
-      expect(onLeave).not.toHaveBeenCalled();
+      expect(onFinish).not.toHaveBeenCalled();
     });
 
     it("shows the notice after a failed run and a retry, when the link was not sent", async () => {
       requestResultLinkMock.mockResolvedValue(ResultLinkOutcome.Unavailable);
       getResultMock.mockResolvedValue(toResult(false));
 
-      const { result, onLeave } = renderCalculation(EMAIL);
+      const { result, onFinish } = renderCalculation(EMAIL);
 
       await pass(RESULT_WAIT_MS);
 
@@ -439,19 +479,19 @@ describe("useResultsCalculation()", () => {
       await settle();
 
       expect(result.current.state).toBe("link-not-sent");
-      expect(onLeave).not.toHaveBeenCalled();
+      expect(onFinish).not.toHaveBeenCalled();
       // One session asks for one link at most.
       expect(requestResultLinkMock).toHaveBeenCalledTimes(1);
 
       act(() => result.current.onSeeResults());
 
-      expect(onLeave).toHaveBeenCalledTimes(1);
+      expect(onFinish).toHaveBeenCalledTimes(1);
     });
 
     it("keeps the e-mail for the run that stores the result", async () => {
       createResultMock.mockResolvedValueOnce(CreateResultOutcome.Refused);
 
-      const { result, onLeave, getSession } = renderCalculation(EMAIL);
+      const { result, onFinish, getSession } = renderCalculation(EMAIL);
 
       await settle();
 
@@ -463,7 +503,7 @@ describe("useResultsCalculation()", () => {
 
       expect(requestResultLinkMock).toHaveBeenCalledTimes(1);
       expect(getSession().email).toBeNull();
-      expect(onLeave).toHaveBeenCalledTimes(1);
+      expect(onFinish).toHaveBeenCalledTimes(1);
     });
   });
 
@@ -471,16 +511,16 @@ describe("useResultsCalculation()", () => {
     it("never calls leave of the session itself", async () => {
       createResultMock.mockResolvedValueOnce(CreateResultOutcome.Refused);
 
-      const { result, survey, leave, onLeave } = renderCalculation();
+      const { result, survey, leave, onFinish } = renderCalculation();
       const storageKey = getSessionStorageKey(survey.id);
 
       await settle();
       act(() => result.current.onRetry());
       await pass(MIN_STAY_MS);
 
-      expect(onLeave).toHaveBeenCalledTimes(1);
+      expect(onFinish).toHaveBeenCalledTimes(1);
       expect(leave).not.toHaveBeenCalled();
-      // The stored session is still there: removing it is `onLeave`'s.
+      // The stored session is still there: removing it is `onFinish`'s.
       expect(localStorage.getItem(storageKey)).not.toBeNull();
     });
   });
@@ -489,7 +529,7 @@ describe("useResultsCalculation()", () => {
     it("leaves no timer running and does not leave", async () => {
       getResultMock.mockResolvedValue(toResult(false));
 
-      const { unmount, onLeave } = renderCalculation();
+      const { unmount, onFinish } = renderCalculation();
 
       await pass(LINE_INTERVAL_MS);
       unmount();
@@ -498,7 +538,7 @@ describe("useResultsCalculation()", () => {
 
       await pass(RESULT_WAIT_MS);
 
-      expect(onLeave).not.toHaveBeenCalled();
+      expect(onFinish).not.toHaveBeenCalled();
     });
   });
 });

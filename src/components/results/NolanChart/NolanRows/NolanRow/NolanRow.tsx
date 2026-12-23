@@ -1,15 +1,17 @@
-import type { NolanAxisDirection } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
+import { SIDE_ARROW_ICONS } from "@/constants/compass";
 import type { Orientation } from "@/types/orientation";
-import type { NolanAxisValues, NolanPoleSide } from "@/types/results";
+import type {
+  NolanAxisDirection,
+  NolanAxisValues,
+  NolanPoleSide,
+} from "@/types/results";
+import { getPoleName } from "@/utils/results/compass/getPoleName";
+import { getRowEntry } from "@/utils/results/compass/getRowEntry";
+import { getRowSideColor } from "@/utils/results/compass/getRowSideColor";
 import { toSingleLine } from "@/utils/text/toSingleLine";
-
 import { AxisRow } from "../../../AxisRow/AxisRow";
-import { SIDE_ARROW_ICONS } from "../../NolanChart.constants";
 import type { NolanAxis } from "../../NolanChart.types";
-import { getPoleName } from "../../utils/getPoleName";
 import { getRowComparison } from "../../utils/getRowComparison";
-import { getRowEntry } from "../../utils/getRowEntry";
-import { getRowSideColor } from "../../utils/getRowSideColor";
 import { NolanSideDialog } from "./NolanSideDialog/NolanSideDialog";
 import { useSideDialog } from "./utils/useSideDialog";
 

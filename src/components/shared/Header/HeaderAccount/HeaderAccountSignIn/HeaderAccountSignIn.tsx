@@ -1,6 +1,6 @@
 import { Button } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
-import { Link, useLocation } from "react-router";
+import { Link, matchPath, useLocation } from "react-router";
 
 import {
   HEADER_PILL_ACTIVE_CLASS_NAME,
@@ -21,7 +21,7 @@ export const HeaderAccountSignIn = ({
 }: HeaderAccountSignInProps) => {
   const { t } = useLingui();
   const { pathname, search, hash } = useLocation();
-  const isActive = pathname === PATHS.signIn();
+  const isActive = matchPath(PATHS.signIn(), pathname) !== null;
   const here = `${pathname}${search}${hash}`;
 
   return (

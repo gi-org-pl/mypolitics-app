@@ -85,7 +85,12 @@ export const useRegistration = () => {
       step: "sent",
       email: state.email,
       isResending: false,
-      resend: outcome.kind === "accepted" ? "sent" : outcome.kind,
+      resend:
+        outcome.kind === "accepted"
+          ? "sent"
+          : outcome.kind === "rate-limited"
+            ? "rate-limited"
+            : "failed",
       retryAfterSeconds:
         outcome.kind === "rate-limited" ? outcome.retryAfterSeconds : undefined,
     });

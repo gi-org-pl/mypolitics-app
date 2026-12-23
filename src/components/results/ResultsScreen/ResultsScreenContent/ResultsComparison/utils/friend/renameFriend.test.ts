@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { DifferenceFilter } from "@/types/comparison";
+
 import {
   FRIEND_ID,
   groupComparison,
@@ -35,6 +37,25 @@ describe("renameFriend()", () => {
       );
       expect(state.view).toBe(ComparisonView.Questions);
       expect(state.stored?.people[1].name).toBe("Ola");
+    });
+  });
+
+  describe("given a chosen filter and a note of the missing", () => {
+    it("keeps both", () => {
+      expect(
+        rename(
+          {
+            ...groupComparison,
+            questionFilter: DifferenceFilter.Difference,
+            missing: ["Znajomy C"],
+          },
+          FRIEND_ID,
+          "Ola",
+        ),
+      ).toMatchObject({
+        questionFilter: DifferenceFilter.Difference,
+        missing: ["Znajomy C"],
+      });
     });
   });
 

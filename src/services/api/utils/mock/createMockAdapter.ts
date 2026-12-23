@@ -9,7 +9,7 @@ import type { MockedQuiz, MockedQuizSource } from "@/types/quiz-mock";
 import type { TextStorage } from "@/types/storage";
 import { safely } from "@/utils/function/safely";
 import { createMemoryStorage } from "@/utils/storage/createMemoryStorage";
-import { getSafeSessionStorage } from "@/utils/storage/getSafeSessionStorage";
+import { getSafeLocalStorage } from "@/utils/storage/getSafeLocalStorage";
 import { toJsonStorage } from "@/utils/storage/toJsonStorage";
 import { withMemory } from "@/utils/storage/withMemory";
 
@@ -32,12 +32,15 @@ const UNREADABLE_QUIZ_REPLY = {
 // to the real adapter. A quiz's bundle is loaded on the first request about
 // it. A result
 // is calculated when it is handed in, never reaches the API, and is kept in
-// the tab's storage (or in memory, when the browser refuses it), so that a
-// reload of the result page still finds it.
+// the storage of the browser shared by its tabs (or in memory, when the
+// browser refuses it), so that a reload of the result page still finds it,
+// and so does another tab of the same browser - the friend comparison of two
+// results taken in two tabs. Another browser or device cannot: the result is
+// not in the API.
 export const createMockAdapter = (
   realAdapter: AxiosAdapter,
   quizzes: Readonly<Record<string, MockedQuizSource>>,
-  storage: TextStorage = getSafeSessionStorage() ?? createMemoryStorage(),
+  storage: TextStorage = getSafeLocalStorage() ?? createMemoryStorage(),
 ): AxiosAdapter => {
   const sources = Object.entries(quizzes).map(([slug, source]) => ({
     ...source,

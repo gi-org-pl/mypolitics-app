@@ -58,8 +58,11 @@ msgstr "Raising a point of order"
 msgid "Jesteśmy za, a nawet przeciw"
 msgstr "We are for, and even against"
 
-msgid "Sprawdzamy czy przekraczasz próg"
+msgid "Sprawdzamy, czy przekraczasz próg"
 msgstr "Checking whether you pass the threshold"
+
+#~ msgid "Sprawdzamy czy przekraczasz próg"
+#~ msgstr "Checking whether you pass the threshold"
 
 msgid "Idziemy dalej"
 msgstr "Let's go"
@@ -108,6 +111,9 @@ msgstr "Deliberating at the round table"
 
 msgid "Zasadnicze zawodowe"
 msgstr "Basic vocational"
+
+msgid "Skrócone wyniki"
+msgstr "Short results"
 
 msgid "Kolorujemy wykresy"
 msgstr "Colouring the charts"

@@ -26,6 +26,23 @@ describe("<QuizIdentityGalleryFigure />", () => {
     });
   });
 
+  describe("given an identity with a drawn avatar", () => {
+    it("draws it in place of the image", () => {
+      render(
+        <ul>
+          <QuizIdentityGalleryFigure
+            orientation={createOrientation("cd", "Centrowy demokrata", {
+              imageUrl: "/cd.svg",
+              avatar: { kind: "emoji", emoji: "🗽" },
+            })}
+          />
+        </ul>,
+      );
+
+      expect(screen.getByTestId("avatar-renderer")).toHaveTextContent("🗽");
+    });
+  });
+
   describe("given an identity without an avatar", () => {
     it("shows the disc in its colour", () => {
       render(

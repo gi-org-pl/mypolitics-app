@@ -1,7 +1,9 @@
 import type { AxiosAdapter } from "axios";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { readSurvey } from "@/services/api/utils/survey/readSurvey";
 import { toSurveyPayload } from "@/services/draft-store/utils/api-publish/toSurveyPayload";
+import { remapIds } from "@/services/draft-store/utils/api-remote/remapIds";
 import { SurveyLoadStatus } from "@/types/survey";
 import type { PublicationLink, SurveyPayload } from "@/types/survey-publish";
 import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
@@ -123,7 +125,10 @@ const happyRoutes = (): Record<string, AxiosAdapter> => ({
   "PUT /v1/survey/api-1/status": createApiReply(200, READY_FOR_REVIEW),
 });
 
-const setup = (replaced: Record<string, AxiosAdapter> = {}) => {
+const setup = (
+  replaced: Record<string, AxiosAdapter> = {},
+  read?: Parameters<typeof createSurveyApiRemote>[2],
+) => {
   const requests: { route: string; body: unknown }[] = [];
   const routes = { ...happyRoutes(), ...replaced };
   const adapter = routeRequests(routes);
@@ -136,7 +141,11 @@ const setup = (replaced: Record<string, AxiosAdapter> = {}) => {
     return adapter(config);
   });
   let counter = 0;
-  const remote = createSurveyApiRemote(http, () => `new-${(counter += 1)}`);
+  const remote = createSurveyApiRemote(
+    http,
+    () => `new-${(counter += 1)}`,
+    read,
+  );
 
   return {
     remote,
@@ -158,6 +167,12 @@ const sentLink = (
   sectionIds: { m1: "old-m1" },
   orphanedSurveyIds: [],
   ...overrides,
+});
+
+// What the API answers of the copy of `sentLink`, with this title.
+const oldCopyRoutes = (title: string): Record<string, AxiosAdapter> => ({
+  "GET /v1/survey/api-old": createApiReply(200, { status: "DRAFT", title }),
+  "GET /v1/survey/api-old/result-sections": createApiReply(200, []),
 });
 
 describe("createSurveyApiRemote()", () => {
@@ -670,7 +685,7 @@ describe("createSurveyApiRemote()", () => {
   });
 
   describe("publish() given a removed orientation the API still uses", () => {
-    it("is in-use, and the copy is no longer trusted", async () => {
+    it("is in-use, and the copy is read back before the next write", async () => {
       const next: SurveyPayload = { ...PAYLOAD, orientations: [] };
       vi.mocked(toSurveyPayload).mockReturnValue({ ok: true, payload: next });
       const { remote } = setup({
@@ -679,6 +694,7 @@ describe("createSurveyApiRemote()", () => {
           message: "Orientation is still used by questions or axes.",
           context: { questionIds: ["old-q1"], axisIds: [] },
         }),
+        ...oldCopyRoutes("Tytuł"),
       });
 
       await expect(
@@ -686,7 +702,12 @@ describe("createSurveyApiRemote()", () => {
       ).resolves.toMatchObject({
         ok: false,
         error: "in-use",
-        link: { surveyId: "api-old", sent: null },
+        link: {
+          surveyId: "api-old",
+          sent: PAYLOAD,
+          attempt: next,
+          fingerprint: expect.any(String),
+        },
       });
     });
   });
@@ -1156,8 +1177,54 @@ describe("createSurveyApiRemote()", () => {
 
       await expect(remote.save(createTestDraft(), link)).resolves.toEqual({
         ok: true,
-        value: link,
+        value: { ...link, accountId: "account-1", isPartial: false },
       });
+      expect(routesCalled()).toEqual(["GET /v1/account/me"]);
+    });
+
+    it("remembers that the copy leaves out a question without a text, until a write has it whole", async () => {
+      const unfinished: SurveyPayload = {
+        ...PAYLOAD,
+        questions: [
+          ...PAYLOAD.questions,
+          {
+            draftId: "q2",
+            request: { ...PAYLOAD.questions[0].request, text: { pl: "" } },
+          },
+        ],
+      };
+      vi.mocked(toSurveyPayload).mockReturnValue({
+        ok: true,
+        payload: unfinished,
+      });
+      const { remote } = setup();
+
+      const partial = await remote.save(createTestDraft(), sentLink());
+
+      expect(partial).toMatchObject({
+        ok: true,
+        value: { sent: PAYLOAD, isPartial: true },
+      });
+
+      vi.mocked(toSurveyPayload).mockReturnValue({
+        ok: true,
+        payload: PAYLOAD,
+      });
+
+      await expect(
+        remote.save(createTestDraft(), partial.ok ? partial.value : undefined),
+      ).resolves.toMatchObject({ ok: true, value: { isPartial: false } });
+    });
+
+    it("writes nothing of a copy another account wrote", async () => {
+      const { remote, routesCalled } = setup();
+
+      await expect(
+        remote.save(
+          createTestDraft(),
+          sentLink({ accountId: "account-2", sent: null }),
+        ),
+      ).resolves.toEqual({ ok: false, error: "forbidden", link: undefined });
       expect(routesCalled()).toEqual(["GET /v1/account/me"]);
     });
 
@@ -1222,6 +1289,21 @@ describe("createSurveyApiRemote()", () => {
       expect(routesCalled()).toEqual(["GET /v1/account/me"]);
     });
 
+    it.each([
+      ["cannot be reached", createApiError("ERR_NETWORK")],
+      ["breaks", createApiReply(500)],
+    ])(
+      "is unreachable, not signed-out, while the session's API %s",
+      async (_, reply) => {
+        const { remote } = setup({ "GET /v1/account/me": reply });
+
+        await expect(remote.save(createTestDraft())).resolves.toMatchObject({
+          ok: false,
+          error: "unreachable",
+        });
+      },
+    );
+
     it("is signed-out without a session", async () => {
       const { remote } = setup({ "GET /v1/account/me": createApiReply(401) });
 
@@ -1239,8 +1321,156 @@ describe("createSurveyApiRemote()", () => {
       await expect(remote.save(createTestDraft())).resolves.toMatchObject({
         ok: false,
         error: "unreachable",
-        link: { surveyId: "api-1", sent: null },
+        link: { surveyId: "api-1", sent: null, accountId: "account-1" },
       });
+    });
+  });
+
+  describe("publish() given a copy with an account", () => {
+    it("writes nothing when another creator's account wrote it", async () => {
+      const { remote, routesCalled } = setup();
+
+      await expect(
+        remote.publish(createTestDraft(), sentLink({ accountId: "account-2" })),
+      ).resolves.toEqual({ ok: false, error: "forbidden", link: undefined });
+      expect(routesCalled()).toEqual(["GET /v1/account/me"]);
+    });
+
+    it("sends it from an admin's session and keeps it the creator's", async () => {
+      const { remote } = setup({
+        "GET /v1/account/me": createApiReply(200, {
+          ...ACCOUNT,
+          roles: ["CREATOR", "ADMIN"],
+        }),
+        "PUT /v1/survey/api-old/status": createApiReply(200, READY_FOR_REVIEW),
+      });
+
+      await expect(
+        remote.publish(createTestDraft(), sentLink({ accountId: "account-2" })),
+      ).resolves.toMatchObject({
+        ok: true,
+        value: { surveyId: "api-old", accountId: "account-2" },
+      });
+    });
+  });
+
+  describe("save() given an update that broke off", () => {
+    const next: SurveyPayload = {
+      ...PAYLOAD,
+      fields: { ...PAYLOAD.fields, title: { pl: "Nowy tytuł" } },
+    };
+    // The payload the link was sent with, under the API's ids, and the copy
+    // that holds it.
+    const HELD = remapIds(PAYLOAD, {
+      ...sentLink().ids,
+      ...sentLink().questionIds,
+      ...sentLink().sectionIds,
+    });
+    const read = vi.fn(async () =>
+      readSurvey(
+        {
+          title: "Tytuł",
+          type: "COMMUNITY",
+          averageFinishTime: 3,
+          supportedLanguages: ["pl"],
+          defaultLanguage: "pl",
+          categories: [{ id: "old-c1", name: "Kategoria", weight: 1 }],
+          orientations: [
+            { id: "old-o1", type: "IDEOLOGY", generalName: "Jeden" },
+          ],
+          axis: [
+            {
+              id: "old-a1",
+              name: "Oś",
+              positiveOrientations: ["old-o1"],
+              negativeOrientations: [],
+            },
+          ],
+          questions: [
+            {
+              id: "old-q1",
+              categoryId: "old-c1",
+              text: "Pytanie",
+              status: "LIVE",
+              possibleAnswers: [
+                {
+                  id: "old-answer",
+                  text: "Tak",
+                  weight: 1,
+                  orientationIds: ["old-o1"],
+                },
+              ],
+            },
+          ],
+        },
+        [{ id: "old-m1", type: "header", position: 0, axisIds: ["old-a1"] }],
+        "api-old",
+        "pl",
+        { isDraft: true },
+      ),
+    );
+
+    const breakOff = async () => {
+      vi.mocked(toSurveyPayload).mockReturnValue({ ok: true, payload: next });
+      const { remote } = setup({
+        "PATCH /v1/survey/api-old": createApiReply(500),
+        ...oldCopyRoutes("Tytuł"),
+      });
+      const broken = await remote.save(createTestDraft(), sentLink());
+
+      if (broken.ok) throw new Error("The write went through");
+
+      return broken;
+    };
+
+    it("keeps the copy, with what was being written", async () => {
+      await expect(breakOff()).resolves.toMatchObject({
+        error: "unreachable",
+        link: { surveyId: "api-old", sent: PAYLOAD, attempt: next },
+      });
+    });
+
+    it("brings the same survey up to date with the next write", async () => {
+      const { link } = await breakOff();
+      const { remote, routesCalled } = setup(
+        {
+          "PATCH /v1/survey/api-old": createApiReply(200, {}),
+          ...oldCopyRoutes("Tytuł"),
+        },
+        read,
+      );
+      vi.mocked(toSurveyPayload)
+        .mockReturnValueOnce({ ok: true, payload: next })
+        .mockReturnValueOnce({ ok: true, payload: HELD });
+
+      const saved = await remote.save(createTestDraft(), link);
+
+      expect(saved).toMatchObject({
+        ok: true,
+        value: { ...sentLink(), sent: next },
+      });
+      expect(saved.ok && saved.value.attempt).toBeUndefined();
+      expect(
+        routesCalled().filter((route) => !route.startsWith("GET ")),
+      ).toEqual(["PATCH /v1/survey/api-old"]);
+    });
+
+    it("writes nothing over a copy another device changed since", async () => {
+      const { link } = await breakOff();
+      const { remote, routesCalled } = setup(
+        oldCopyRoutes("Z innego urządzenia"),
+        read,
+      );
+      vi.mocked(toSurveyPayload)
+        .mockReturnValueOnce({ ok: true, payload: next })
+        .mockReturnValueOnce({ ok: true, payload: HELD });
+
+      await expect(remote.save(createTestDraft(), link)).resolves.toMatchObject(
+        { ok: false, error: "moved-on" },
+      );
+      expect(routesCalled().every((route) => route.startsWith("GET "))).toBe(
+        true,
+      );
     });
   });
 

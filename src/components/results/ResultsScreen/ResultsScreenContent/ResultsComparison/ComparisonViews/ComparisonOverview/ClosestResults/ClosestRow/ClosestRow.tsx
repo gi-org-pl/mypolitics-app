@@ -19,6 +19,7 @@ export const ClosestRow = ({ group }: ClosestRowProps) => {
     <li className="flex min-w-0 items-center gap-3">
       <OrientationAvatar
         imageUrl={orientation?.imageUrl}
+        avatar={orientation?.avatar}
         color={orientation?.color}
         size="large"
       />

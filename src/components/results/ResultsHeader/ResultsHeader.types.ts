@@ -1,4 +1,3 @@
-import type { AvatarValue } from "@/types/avatar";
 import type { Orientation } from "@/types/orientation";
 import type { ResultModuleLowMatch } from "@/types/results";
 import type { MatchBand } from "@/utils/results/getMatchBand";
@@ -28,15 +27,6 @@ export interface ResultsHeaderProps {
 // The band of a result the header names. It is "none" only for an orientation
 // named below a partial match.
 export type ResultsHeaderBand = MatchBand;
-
-export interface ResultsHeaderResult {
-  name: string;
-  imageUrl?: string;
-  avatar?: AvatarValue;
-  color?: string;
-  confidence: number;
-  band: ResultsHeaderBand;
-}
 
 export interface ResultsHeaderSafeLink {
   href: string;

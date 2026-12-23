@@ -2,14 +2,18 @@ import { type MetaArgs, useNavigate } from "react-router";
 
 import { EditorStart } from "@/components/editor/EditorStart/EditorStart";
 import { Error404 } from "@/components/shared/Error404/Error404";
+import { EDITOR_NEW_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
 import { getDraftStore } from "@/services/draft-store/client/getDraftStore";
-import { withParentMeta } from "@/utils/document/withParentMeta";
+import { getPageMeta } from "@/utils/document/getPageMeta";
 import { isEditorEnabled } from "@/utils/editor/isEditorEnabled";
 
 // Nothing of the editor is to be indexed.
 export const meta = ({ matches }: MetaArgs) =>
-  withParentMeta(matches, [{ name: "robots", content: "noindex" }]);
+  getPageMeta(
+    { head: EDITOR_NEW_HEAD, path: PATHS.editorNew, noIndex: true },
+    matches,
+  );
 
 // A new quiz: /editor/new. Only in a build with the editor (VITE_EDITOR=
 // true). The new draft goes to the app's one draft store and opens on

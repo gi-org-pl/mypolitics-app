@@ -5,6 +5,7 @@ import { CategoryMenu } from "@/components/editor/CategoryMenu/CategoryMenu";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { TINT_CLASS_NAME, TURN_CLASS_NAME } from "@/constants/motion";
+import { useCategoryName } from "@/utils/editor/useCategoryName";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { QuestionCategoryProps } from "./QuestionCategory.types";
@@ -22,8 +23,9 @@ export const QuestionCategory = ({
   onPick,
 }: QuestionCategoryProps) => {
   const { t } = useLingui();
+  const toName = useCategoryName();
   const category = categories.find(({ id }) => id === categoryId);
-  const name = category?.name ?? t`Bez kategorii`;
+  const name = toName(category);
 
   return (
     <div

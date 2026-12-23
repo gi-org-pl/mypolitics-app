@@ -47,7 +47,7 @@ describe("useQuizLanding()", () => {
   });
 
   describe("given a quiz of myPolitics the API has at the slug", () => {
-    it.each(["wyborczy-2023", "mypolitics"])(
+    it.each(["wyborczy-2023", "qt-2025"])(
       "reads it from there, not from what the app holds, and starts it in this app: %s",
       async (slug) => {
         vi.mocked(getSurvey).mockResolvedValue({
@@ -130,7 +130,7 @@ describe("useQuizLanding()", () => {
         survey: migrated,
       });
 
-      const { result } = renderHook(() => useQuizLanding("mypolitics"), {
+      const { result } = renderHook(() => useQuizLanding("qt-2025"), {
         wrapper,
       });
 
@@ -139,7 +139,7 @@ describe("useQuizLanding()", () => {
       );
       expect(result.current.start).toEqual({
         type: "survey",
-        slug: "mypolitics",
+        slug: "qt-2025",
       });
       expect(getTemporaryQuizSurvey).not.toHaveBeenCalled();
     });

@@ -6,7 +6,8 @@ import type { EmailLinkOutcome, EmailLinkSubmission } from "@/types/auth";
 
 // Sends the token of an e-mail link with the password set with it - the
 // address confirmation or the password reset. A token that is wrong, used or
-// expired answers 400. Neither signs the person in.
+// expired answers 400, and so does a refused password, which leaves the link
+// good. Neither signs the person in.
 export const submitEmailLink = async (
   http: AxiosInstance,
   endpoint: string,
@@ -21,7 +22,8 @@ export const submitEmailLink = async (
 
     if (
       failure.kind === "reply" &&
-      failure.status === HttpStatusCode.BadRequest
+      failure.status === HttpStatusCode.BadRequest &&
+      !failure.invalidFields.includes("password")
     )
       return { kind: "invalid-token" };
 

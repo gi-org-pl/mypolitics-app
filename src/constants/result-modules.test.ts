@@ -5,7 +5,7 @@ import { QUIZ_COMPARE_LABELS } from "./result-modules";
 describe("QUIZ_COMPARE_LABELS", () => {
   it("names the comparison of every quiz whose list has a header, in Polish and in English", () => {
     expect(QUIZ_COMPARE_LABELS).toEqual({
-      mypolitics: { pl: "Z tożsamością", en: "With an identity" },
+      "qt-2025": { pl: "Z tożsamością", en: "With an identity" },
       prezydencki2025: { pl: "Z kandydatem", en: "With a candidate" },
       "wyborczy-2023": { pl: "Z komitetem", en: "With a committee" },
       "warszawski-radar-wyborczy": {

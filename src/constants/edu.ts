@@ -30,8 +30,8 @@ export const EDU_QUIZZES: Record<EduQuizGroup, EduQuizOwn[]> = {
     },
     {
       slug: "history",
-      name: msg`Quiz historyczny „Dylematy przeszłości“`,
-      description: msg`Spróbuj spojrzeć na historię oczami ludzi, którzy musieli podejmować trudne decyzje, nie znając ich przyszłych konsekwencji. Sprawdź, jak oceniasz historyczne wybory i czy w obliczu dylematów bliżej Ci do kompromisu czy walki o ideały`,
+      name: msg`Quiz historyczny „Dylematy przeszłości”`,
+      description: msg`Spróbuj spojrzeć na historię oczami ludzi, którzy musieli podejmować trudne decyzje, nie znając ich przyszłych konsekwencji. Sprawdź, jak oceniasz historyczne wybory i czy w obliczu dylematów bliżej Ci do kompromisu czy walki o ideały.`,
     },
   ],
   partners: [

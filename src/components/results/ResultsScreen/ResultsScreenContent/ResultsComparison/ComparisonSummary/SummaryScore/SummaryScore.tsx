@@ -1,11 +1,13 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 
 import { ComparisonMode } from "@/types/comparison";
 
 import type { SummaryScoreProps } from "./SummaryScore.types";
 
-// The overall agreement as one sentence, in the plural form for people and
-// in the singular form, said to the taker alone, for an orientation. When the
+// The overall agreement as one sentence, in the plural form for people. For
+// an orientation it is the taker's match with it, the number the result's
+// ranking gives it, in a short label rather than a sentence. When the
 // viewer is not one of the people - a link opened by someone who is not in
 // it - the sentence speaks of them instead of to them. An
 // orientation also says how many questions it has an answer to, since it is
@@ -24,7 +26,7 @@ export const SummaryScore = ({
 
   if (score !== undefined) {
     if (isOrientation) {
-      sentence = t`Zgadzasz się w ${score}%`;
+      sentence = t`Dopasowanie ${score}%`;
     } else {
       sentence = isViewerIn
         ? t`Zgadzacie się w ${score}%`
@@ -39,7 +41,7 @@ export const SummaryScore = ({
       </p>
       {isOrientation && (
         <p className="text-sm leading-5 text-gi-light-primary">
-          {t`Odpowiedzi na ${answered} z ${total} pytań`}
+          {t`Odpowiedzi na ${answered} z ${plural(total, { one: "# pytania", few: "# pytań", many: "# pytań", other: "# pytania" })}`}
         </p>
       )}
     </>

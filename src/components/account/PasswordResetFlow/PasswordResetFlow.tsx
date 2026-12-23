@@ -103,6 +103,7 @@ export const PasswordResetFlow = ({ token }: PasswordResetFlowProps) => {
       <EmailRequestForm
         submitLabel={state.isExpired ? t`Wyślij nowy link` : t`Wyślij link`}
         isSubmitting={state.isSubmitting}
+        emailIssue={state.emailIssue}
         backHref={state.isExpired ? undefined : PATHS.signIn()}
         onSubmit={requestLink}
       />

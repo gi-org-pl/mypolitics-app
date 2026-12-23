@@ -8,7 +8,7 @@
 export const PRESIDENTIAL_SURVEY_ID = "270f6c12-6551-4661-bfcf-52635a703928";
 
 // The slugs the lists are kept by, and the projects of the two quizzes.
-export const IDENTITY_SLUG = "mypolitics";
+export const IDENTITY_SLUG = "qt-2025";
 export const PRESIDENTIAL_SLUG = "prezydencki2025";
 export const IDENTITY_PROJECT_ID = "5ab50822-e95e-4c7c-a1d6-14aceb68f108";
 export const PRESIDENTIAL_PROJECT_ID = "69ef6c38-7292-4096-a9ef-a58e682dbfde";

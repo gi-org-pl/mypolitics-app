@@ -35,6 +35,7 @@ export const MOCK_LANGUAGE = "pl";
 export const MOCK_ALGORITHM = "default";
 export const MOCK_DEFAULT_SURVEY_TYPE = "COMMUNITY";
 
-// The results of mock quizzes, one key per result, kept in the tab's storage
-// so that a reload of the result page still finds them.
+// The results of mock quizzes, one key per result, kept in the storage the
+// tabs of the browser share, so that a reload of the result page - or the
+// page in another tab - still finds them.
 export const MOCK_RESULT_STORAGE_KEY_PREFIX = "mypolitics:quiz-mock-result:";

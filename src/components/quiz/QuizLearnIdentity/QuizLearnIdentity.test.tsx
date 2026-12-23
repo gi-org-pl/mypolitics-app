@@ -12,10 +12,10 @@ const IDENTITY = createOrientation("cd", "Centrowy demokrata", {
   imageUrl: "/cd.svg",
 });
 
-const renderIdentity = (isPlaying?: boolean) =>
+const renderIdentity = (isPlaying?: boolean, orientation = IDENTITY) =>
   renderWithI18n(
     <QuizLearnIdentity
-      orientation={IDENTITY}
+      orientation={orientation}
       palette={["#945BA4", "#4EB96F", "#0092B8"]}
       isPlaying={isPlaying}
     />,
@@ -51,6 +51,18 @@ describe("<QuizLearnIdentity />", () => {
       expect(
         screen.getByRole("img", { name: /awatar tożsamości/ }),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe("given an identity with a drawn avatar", () => {
+    it("draws it in place of the image, in the picture and in the row", () => {
+      const { container } = renderIdentity(false, {
+        ...IDENTITY,
+        avatar: { kind: "emoji", emoji: "🗽" },
+      });
+
+      expect(screen.getAllByTestId("avatar-renderer")).toHaveLength(2);
+      expect(container.querySelector("img")).toBeNull();
     });
   });
 

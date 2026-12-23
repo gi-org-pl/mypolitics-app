@@ -69,7 +69,7 @@ const meta = {
     layout: "fullscreen",
     viewport: { options: INITIAL_VIEWPORTS },
   },
-  args: { slug: "mypolitics", colors: IDENTITY_COLORS, mode: "dark" },
+  args: { slug: "qt-2025", colors: IDENTITY_COLORS, mode: "dark" },
   render: (args) => <Band {...args} title="Quiz Tożsamościowy" />,
 } satisfies Meta<typeof QuizBackground>;
 

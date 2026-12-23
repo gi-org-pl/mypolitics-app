@@ -39,7 +39,7 @@ describe("useQuizSurvey()", () => {
         survey,
       });
 
-      const { result } = renderHook(() => useQuizSurvey("mypolitics"), {
+      const { result } = renderHook(() => useQuizSurvey("qt-2025"), {
         wrapper,
       });
 
@@ -50,7 +50,7 @@ describe("useQuizSurvey()", () => {
         }),
       );
       expect(getLatestSurvey).toHaveBeenCalledWith(
-        QUIZ_PROJECT_IDS.mypolitics,
+        QUIZ_PROJECT_IDS["qt-2025"],
         "pl",
         expect.anything(),
       );
@@ -58,7 +58,7 @@ describe("useQuizSurvey()", () => {
   });
 
   describe("given an address the API finds a quiz by", () => {
-    it.each(["woda", "mypolitics", "wyborczy-2023"])(
+    it.each(["woda", "qt-2025", "wyborczy-2023"])(
       "reads that quiz by %s",
       async (address) => {
         vi.mocked(getSurvey).mockResolvedValue({

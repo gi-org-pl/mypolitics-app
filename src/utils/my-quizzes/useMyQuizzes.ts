@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import type { AuthSession } from "@/types/auth";
-import type { QuizDraftStore } from "@/types/draft-store";
+import type { DraftSummary, QuizDraftStore } from "@/types/draft-store";
 import type {
   MyQuiz,
   MyQuizzesAccountState,
@@ -29,10 +29,7 @@ export const useMyQuizzes = (
   session: AuthSession,
   loadOwned: () => Promise<OwnedQuiz[] | null>,
 ): MyQuizzesState => {
-  const [drafts, setDrafts] = useState<MyQuiz[] | undefined>(undefined);
-  // The account's copies of the drafts listed here: each is listed once, as
-  // its draft.
-  const [copyIds, setCopyIds] = useState<ReadonlySet<string>>(new Set());
+  const [drafts, setDrafts] = useState<DraftSummary[] | undefined>(undefined);
   const [account, setAccount] = useState<AccountPart>(LOADING);
   const [attempt, setAttempt] = useState(0);
   // The latest loader, read when the account is asked: a loader written
@@ -46,15 +43,7 @@ export const useMyQuizzes = (
     const read = () =>
       store.list().then(
         (summaries) => {
-          if (!isCurrent) return;
-          setDrafts(summaries.map(toMyQuizFromDraft));
-          setCopyIds(
-            new Set(
-              summaries.flatMap(({ publication }) =>
-                publication ? [publication.surveyId] : [],
-              ),
-            ),
-          );
+          if (isCurrent) setDrafts(summaries);
         },
         // A store the browser refuses (private mode, a blocked database)
         // holds nothing this page could show.
@@ -111,13 +100,23 @@ export const useMyQuizzes = (
   }, [isKnown, isSignedIn, attempt]);
 
   const retry = useCallback(() => setAttempt((count) => count + 1), []);
-  const quizzes = useMemo(
-    () => [
-      ...(drafts ?? []),
+  // The account's copy of a draft listed here is listed once, as its draft.
+  const quizzes = useMemo(() => {
+    const copies = new Map(account.quizzes.map((quiz) => [quiz.id, quiz]));
+    const copyIds = new Set(
+      (drafts ?? []).map(({ publication }) => publication?.surveyId),
+    );
+
+    return [
+      ...(drafts ?? []).map((summary) =>
+        toMyQuizFromDraft(
+          summary,
+          copies.get(summary.publication?.surveyId ?? ""),
+        ),
+      ),
       ...account.quizzes.filter(({ id }) => !copyIds.has(id)),
-    ],
-    [drafts, account.quizzes, copyIds],
-  );
+    ];
+  }, [drafts, account.quizzes]);
 
   return {
     isLoading: drafts === undefined,

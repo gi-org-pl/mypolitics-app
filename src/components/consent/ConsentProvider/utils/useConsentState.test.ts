@@ -99,6 +99,39 @@ describe("useConsentState()", () => {
     });
   });
 
+  describe("when another tab changes the stored choice", () => {
+    const changeElsewhere = (key: string | null) =>
+      act(() => {
+        window.dispatchEvent(new StorageEvent("storage", { key }));
+      });
+
+    it("follows a withdrawn consent", () => {
+      const storage = storedChoice(true);
+      const { result } = renderHook(() => useConsentState(storage));
+
+      storage.setItem(
+        CONSENT_STORAGE_KEY,
+        storedChoice(false).getItem(CONSENT_STORAGE_KEY) ?? "",
+      );
+      changeElsewhere("other");
+      expect(result.current.hasConsent("ga4")).toBe(true);
+
+      changeElsewhere(CONSENT_STORAGE_KEY);
+      expect(result.current.state.status).toBe("decided");
+      expect(result.current.hasConsent("ga4")).toBe(false);
+    });
+
+    it("asks again after the whole storage was cleared", () => {
+      const storage = storedChoice(true);
+      const { result } = renderHook(() => useConsentState(storage));
+
+      storage.removeItem(CONSENT_STORAGE_KEY);
+      changeElsewhere(null);
+
+      expect(result.current.state).toEqual({ status: "undecided" });
+    });
+  });
+
   describe("when the settings are opened and a choice is saved", () => {
     it("closes them again", () => {
       const storage = createMemoryStorage();

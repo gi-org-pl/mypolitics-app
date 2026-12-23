@@ -53,9 +53,9 @@ describe("useStartSources()", () => {
         Object.keys(QUIZ_PROJECT_IDS).map((slug) => `quiz:${slug}`),
       );
       expect(rest[0]).toEqual({
-        key: "quiz:mypolitics",
+        key: "quiz:qt-2025",
         kind: "quiz",
-        ref: QUIZ_PROJECT_IDS.mypolitics,
+        ref: QUIZ_PROJECT_IDS["qt-2025"],
         title: "Test poglądów politycznych",
       });
     });

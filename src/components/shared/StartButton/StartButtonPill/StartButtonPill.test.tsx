@@ -64,9 +64,13 @@ describe("<StartButtonPill />", () => {
       [false, "/surveys/mypolitics"],
       [true, "https://mypolitics.pl/quizzes/wyborczy2023"],
     ])("puts them on the link (outside the app: %s)", (isExternal, to) => {
-      renderPill({ to, isExternal, dataAttributes: { "data-quiz-start": "" } });
+      renderPill({
+        to,
+        isExternal,
+        dataAttributes: { "data-sticky-start-yield": "" },
+      });
 
-      expect(getLink()).toHaveAttribute("data-quiz-start", "");
+      expect(getLink()).toHaveAttribute("data-sticky-start-yield", "");
     });
   });
 

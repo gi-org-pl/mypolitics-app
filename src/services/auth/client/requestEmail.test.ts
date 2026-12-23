@@ -37,6 +37,12 @@ describe("requestEmail()", () => {
   });
 
   describe("given a refusal", () => {
+    it("reads an address the API does not take", async () => {
+      await expect(
+        request(createApiReply(400, { violations: { email: ["invalid"] } })),
+      ).resolves.toEqual({ kind: "invalid-email" });
+    });
+
     it("reads too many requests", async () => {
       await expect(
         request(createApiReply(429, {}, { "retry-after": "60" })),

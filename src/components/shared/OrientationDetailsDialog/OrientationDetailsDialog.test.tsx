@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { renderWithInlineClose } from "@/utils/vitest/renderWithInlineClose";
 
 import { OrientationDetailsDialog } from "./OrientationDetailsDialog";
 import type { OrientationDetailsDialogProps } from "./OrientationDetailsDialog.types";
@@ -114,6 +115,26 @@ describe("<OrientationDetailsDialog />", () => {
       fireEvent.keyDown(document, { key: "Escape" });
 
       expect(onClose).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("when the parent renders again with a new close callback", () => {
+    it("leaves the focus where it was", () => {
+      const { rerender } = renderWithInlineClose((close) => (
+        <OrientationDetailsDialog
+          orientation={ORIENTATION}
+          details={{ name: "Liberał" }}
+          isOpen
+          onClose={close}
+          onCompare={vi.fn()}
+        />
+      ));
+      const control = screen.getByRole("button", { name: "Porównaj" });
+
+      control.focus();
+      rerender();
+
+      expect(control).toHaveFocus();
     });
   });
 });

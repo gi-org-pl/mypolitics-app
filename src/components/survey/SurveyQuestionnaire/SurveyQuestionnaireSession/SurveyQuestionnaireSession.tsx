@@ -11,6 +11,7 @@ import { getPhaseContent } from "./utils/getPhaseContent";
 import { getPhaseKey } from "./utils/getPhaseKey";
 import { getSurveyFrame } from "./utils/getSurveyFrame";
 import { useContentChange } from "./utils/useContentChange";
+import { useFinish } from "./utils/useFinish";
 import { useLeave } from "./utils/useLeave";
 import { usePhaseFocus } from "./utils/usePhaseFocus";
 import { useScreenLock } from "./utils/useScreenLock";
@@ -28,12 +29,15 @@ import { useUndrawnPhase } from "./utils/useUndrawnPhase";
 // that holds for every phase registered now or later.
 export const SurveyQuestionnaireSession = ({
   survey,
+  onFinish,
   onResultOpen,
+  onNewerVersionOpen,
 }: SurveyQuestionnaireSessionProps) => {
   const session = useSurveySession(survey);
   const { contentKey, direction } = useContentChange(session.session);
   const { isLocked, lock } = useScreenLock(contentKey);
   const { topRef, contentRef } = usePhaseFocus(contentKey);
+  const finish = useFinish(session, onFinish);
   const leave = useLeave(session, onResultOpen);
   const Content = getPhaseContent(
     session.session.phase,
@@ -63,7 +67,9 @@ export const SurveyQuestionnaireSession = ({
               survey={survey}
               session={session}
               lock={lock}
+              onFinish={finish}
               onLeave={leave}
+              onNewerVersionOpen={onNewerVersionOpen}
             />
           )}
         </SurveyQuestionnaireTransition>

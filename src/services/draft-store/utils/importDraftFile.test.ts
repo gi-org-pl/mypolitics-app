@@ -100,6 +100,28 @@ describe("importDraftFile()", () => {
     });
   });
 
+  describe("given a file of a quiz returned from a review", () => {
+    it("leaves the review out of the new draft", async () => {
+      const store = createMemoryDraftStore();
+      const result = await importDraftFile(
+        JSON.stringify({
+          ...createTestDraft(),
+          review: {
+            note: "Pytanie 4.",
+            submittedAt: "2026-12-05T09:00:00.000Z",
+          },
+        }),
+        store,
+        {},
+        () => NEW_ID,
+      );
+      const stored = await store.load(NEW_ID);
+
+      expect(result.ok && result.draft).not.toHaveProperty("review");
+      expect(stored.ok && stored.draft).not.toHaveProperty("review");
+    });
+  });
+
   describe("given a file and a draft to replace", () => {
     it("keeps that draft's id and continues its revision", async () => {
       const store = createMemoryDraftStore();

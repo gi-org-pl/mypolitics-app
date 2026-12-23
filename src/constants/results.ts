@@ -27,6 +27,9 @@ export const MATCH_BAND_CLASS_NAMES: Record<MatchBand, string> = {
 export const PARTIAL_MATCH_FROM = 50;
 export const MATCH_FROM = 80;
 
+export const MIN_CONFIDENCE = 0;
+export const MAX_CONFIDENCE = 100;
+
 // Literal values of the Athena palette tokens named beside them: a bar's
 // colour check accepts no CSS variables, so the tokens cannot be referenced.
 export const MATCH_BAND_COLORS: Record<MatchBand, string> = {

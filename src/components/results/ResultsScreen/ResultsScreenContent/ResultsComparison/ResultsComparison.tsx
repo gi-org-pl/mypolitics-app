@@ -56,6 +56,7 @@ export const ResultsComparison = ({
     link,
     join,
     orientationChoices,
+    orientationGroupLabels,
     chooseMode,
     enterFriendId,
     pickOrientation,
@@ -89,6 +90,7 @@ export const ResultsComparison = ({
   );
   const { summaryRef, entryRef } = useEntryFocus(
     state.status === ComparisonStatus.Comparing && Boolean(state.entry),
+    state.status === ComparisonStatus.Comparing ? state.friends.length : 0,
   );
 
   return (
@@ -163,6 +165,7 @@ export const ResultsComparison = ({
             resultId={result.id}
             orientations={orientations}
             choices={orientationChoices}
+            groupLabels={orientationGroupLabels}
             orientationLabel={resolved.header?.compareLabel}
             onModeChange={chooseMode}
             onFriendIdChange={enterFriendId}

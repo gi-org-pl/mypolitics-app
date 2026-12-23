@@ -32,7 +32,7 @@ describe("getQuiz()", () => {
   });
 
   describe("given an address the API finds a quiz by", () => {
-    it.each(["mypolitics", "woda"])("is that quiz for %s", async (address) => {
+    it.each(["qt-2025", "woda"])("is that quiz for %s", async (address) => {
       vi.mocked(getSurvey).mockResolvedValue(bySlug);
 
       await expect(getQuiz(address, "pl", options)).resolves.toBe(bySlug);
@@ -45,11 +45,9 @@ describe("getQuiz()", () => {
     it("is the latest quiz of that project", async () => {
       vi.mocked(getSurvey).mockResolvedValue(NOT_FOUND);
 
-      await expect(getQuiz("MyPolitics", "pl", options)).resolves.toBe(
-        byProject,
-      );
+      await expect(getQuiz("QT-2025", "pl", options)).resolves.toBe(byProject);
       expect(getLatestSurvey).toHaveBeenCalledWith(
-        QUIZ_PROJECT_IDS.mypolitics,
+        QUIZ_PROJECT_IDS["qt-2025"],
         "pl",
         options,
       );
@@ -65,7 +63,7 @@ describe("getQuiz()", () => {
     it("is the latest quiz of the project the app knows by the slug", async () => {
       vi.mocked(getSurvey).mockResolvedValue(draft);
 
-      await expect(getQuiz("mypolitics", "pl")).resolves.toBe(byProject);
+      await expect(getQuiz("qt-2025", "pl")).resolves.toBe(byProject);
     });
 
     it("is not found when the app knows no project by it", async () => {
@@ -90,7 +88,7 @@ describe("getQuiz()", () => {
         status: SurveyLoadStatus.Failed,
       });
 
-      await expect(getQuiz("mypolitics", "pl")).resolves.toEqual({
+      await expect(getQuiz("qt-2025", "pl")).resolves.toEqual({
         status: SurveyLoadStatus.Failed,
       });
       expect(getLatestSurvey).not.toHaveBeenCalled();

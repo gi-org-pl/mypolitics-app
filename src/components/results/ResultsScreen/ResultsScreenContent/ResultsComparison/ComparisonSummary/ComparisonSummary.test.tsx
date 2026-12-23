@@ -161,7 +161,7 @@ describe("<ComparisonSummary />", () => {
       });
 
       expect(getSummary().getByText("Liberał")).toBeVisible();
-      expect(getSummary().getByText("Zgadzasz się w 51%")).toBeVisible();
+      expect(getSummary().getByText("Dopasowanie 51%")).toBeVisible();
       expect(
         getSummary().getByText("Odpowiedzi na 90 z 102 pytań"),
       ).toBeVisible();

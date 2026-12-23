@@ -8,6 +8,7 @@ import { SurveyQuestionnaireDemographics } from "./SurveyQuestionnaireDemographi
 import { SurveyQuestionnaireEmailCapture } from "./SurveyQuestionnaireEmailCapture/SurveyQuestionnaireEmailCapture";
 import { SurveyQuestionnaireQuestions } from "./SurveyQuestionnaireQuestions/SurveyQuestionnaireQuestions";
 import { SurveyQuestionnaireResultsCalculation } from "./SurveyQuestionnaireResultsCalculation/SurveyQuestionnaireResultsCalculation";
+import { SurveyQuestionnaireShortResults } from "./SurveyQuestionnaireShortResults/SurveyQuestionnaireShortResults";
 
 // What is drawn in each phase. A later phase is a component that takes
 // `SurveyPhaseContentProps`, added here under its phase: the bar, the pill,
@@ -22,6 +23,7 @@ export const SURVEY_PHASE_CONTENT: Partial<
   demographics: SurveyQuestionnaireDemographics,
   "email-capture": SurveyQuestionnaireEmailCapture,
   "results-calculation": SurveyQuestionnaireResultsCalculation,
+  "short-results": SurveyQuestionnaireShortResults,
 };
 
 // How long the movement between two contents lasts - the slide from one
@@ -36,6 +38,7 @@ export const SCREEN_LOCK_LIMIT_MS = 1000;
 
 export const ALMOST_DONE_LABEL = msg`Prawie koniec!`;
 export const ALMOST_READY_LABEL = msg`Prawie gotowe`;
+export const SHORT_RESULTS_LABEL = msg`Skrócone wyniki`;
 export const GO_BACK_LABEL = msg`Wróć`;
 
 // The phases a local run (`LocalSessionContext`) does not draw, so the

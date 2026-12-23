@@ -7,7 +7,7 @@ import { getProjectId } from "./getProjectId";
 describe("getProjectId()", () => {
   describe("given a slug of the map", () => {
     it("returns the identifier of a known slug", () => {
-      expect(getProjectId("mypolitics")).toBe(
+      expect(getProjectId("qt-2025")).toBe(
         "5ab50822-e95e-4c7c-a1d6-14aceb68f108",
       );
       expect(getProjectId("prezydencki2025")).toBe(
@@ -22,8 +22,8 @@ describe("getProjectId()", () => {
     });
 
     it("matches a slug whatever its letter case", () => {
-      expect(getProjectId("MyPolitics")).toBe(QUIZ_PROJECT_IDS.mypolitics);
-      expect(getProjectId("MYPOLITICS")).toBe(QUIZ_PROJECT_IDS.mypolitics);
+      expect(getProjectId("QT-2025")).toBe(QUIZ_PROJECT_IDS["qt-2025"]);
+      expect(getProjectId("Qt-2025")).toBe(QUIZ_PROJECT_IDS["qt-2025"]);
       expect(getProjectId("Prezydencki2025")).toBe(
         QUIZ_PROJECT_IDS.prezydencki2025,
       );

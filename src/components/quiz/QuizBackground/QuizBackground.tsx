@@ -12,15 +12,24 @@ import { useQuizBackgroundFrame } from "./utils/useQuizBackgroundFrame";
 // top, centred, and the band cuts off what it does not show, so a band that
 // changes height shows more or less of the same picture and nothing in it
 // moves or scales (#859). Decoration only - hidden from assistive technology
-// and from the pointer.
+// and from the pointer. The picture comes in once the band is measured: the
+// default frame of the prerender is another picture (its shapes depend on the
+// size), so showing it first would swap it for the real one a moment later.
+//
+// A place of a known size - the short card, which is saved as an image - gives
+// the frame itself: nothing is measured, the picture is there from the first
+// render, and it covers the place from its middle.
 export const QuizBackground = ({
   slug,
   colors,
   mode,
   textRef,
   intensity,
+  frame: fixedFrame,
 }: QuizBackgroundProps) => {
-  const { frameRef, frame, isMeasured } = useQuizBackgroundFrame(textRef);
+  const measured = useQuizBackgroundFrame(textRef);
+  const frame = fixedFrame ?? measured.frame;
+  const isMeasured = !fixedFrame && measured.isMeasured;
   const background = useMemo(
     () => getQuizBackground({ slug, colors, mode, intensity, ...frame }),
     [slug, colors, mode, intensity, frame],
@@ -28,7 +37,7 @@ export const QuizBackground = ({
 
   return (
     <div
-      ref={frameRef}
+      ref={fixedFrame ? undefined : measured.frameRef}
       aria-hidden="true"
       data-style={background.style}
       className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -48,11 +57,11 @@ export const QuizBackground = ({
               // scales the picture.
               preserveAspectRatio: "xMidYMin slice",
               className:
-                "absolute top-0 left-1/2 block min-w-full -translate-x-1/2",
+                "absolute top-0 left-1/2 block min-w-full -translate-x-1/2 opacity-100 transition-opacity duration-300 motion-reduce:transition-none",
             }
           : {
               preserveAspectRatio: "xMidYMid slice",
-              className: "block size-full",
+              className: `block size-full ${fixedFrame ? "" : "opacity-0"}`,
             })}
       >
         {background.shapes.map((shape, index) =>

@@ -9,6 +9,7 @@ import {
   INFO_DIALOG_TEXT_CLASS_NAME,
   INFO_DIALOG_TITLE_CLASS_NAME,
 } from "@/constants/dialog";
+import { useStableCallback } from "@/utils/function/useStableCallback";
 import type { SlideConfirmModalProps } from "./SlideConfirmModal.types";
 import { SlideToConfirm } from "./SlideToConfirm/SlideToConfirm";
 
@@ -32,6 +33,7 @@ export const SlideConfirmModal = ({
   onCancel,
 }: SlideConfirmModalProps) => {
   const { t } = useLingui();
+  const close = useStableCallback(onCancel);
   const descriptionId = useId();
 
   return (
@@ -39,7 +41,7 @@ export const SlideConfirmModal = ({
       <Modal
         closeLabel={t`Zamknij okno`}
         isOpen={isOpen}
-        onClose={onCancel}
+        onClose={close}
         aria-describedby={description ? descriptionId : undefined}
         className={INFO_DIALOG_CLASS_NAME}
         title={<span className={INFO_DIALOG_TITLE_CLASS_NAME}>{title}</span>}

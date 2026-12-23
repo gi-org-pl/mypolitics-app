@@ -34,9 +34,5 @@ describe("getPhaseContent()", () => {
         SURVEY_PHASE_CONTENT.questions,
       );
     });
-
-    it("draws nothing in a phase that has no content either", () => {
-      expect(getPhaseContent("short-results", true)).toBeUndefined();
-    });
   });
 });

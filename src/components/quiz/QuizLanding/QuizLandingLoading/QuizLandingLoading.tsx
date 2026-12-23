@@ -10,7 +10,7 @@ export const QuizLandingLoading = () => (
     </span>
     <div
       aria-hidden="true"
-      className="min-h-80 w-full bg-mp-dark-teal md:min-h-100"
+      className="min-h-84 w-full bg-mp-dark-teal md:min-h-90"
     />
   </div>
 );
