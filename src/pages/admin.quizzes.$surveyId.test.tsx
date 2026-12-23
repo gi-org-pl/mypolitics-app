@@ -1,4 +1,4 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { createMemoryRouter, Outlet, RouterProvider } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -8,7 +8,10 @@ import type { Account } from "@/types/auth";
 import { useAdminQuiz } from "@/utils/admin/quizzes/useAdminQuiz";
 import { useAdminQuizActions } from "@/utils/admin/quizzes/useAdminQuizActions";
 import { useAdminQuizSlugs } from "@/utils/admin/quizzes/useAdminQuizSlugs";
-import { useAdminQuizTags } from "@/utils/admin/quizzes/useAdminQuizTags";
+import {
+  type SaveSurveyTags,
+  useAdminQuizTags,
+} from "@/utils/admin/quizzes/useAdminQuizTags";
 import { useHeroElsewhere } from "@/utils/admin/quizzes/useHeroElsewhere";
 import { useQuizOwner } from "@/utils/admin/quizzes/useQuizOwner";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -267,6 +270,71 @@ describe("the /admin/quizzes/:surveyId page", () => {
       fireEvent.click(screen.getByText("Ustaw", { selector: "button" }));
 
       expect(current.assignOwner).toHaveBeenCalledWith(null, "Zwrot autorowi.");
+    });
+  });
+
+  describe("given another quiz opened from the review", () => {
+    const openOther = async (link: HTMLElement) => {
+      fireEvent.click(link);
+      await waitFor(() => expect(link).not.toBeInTheDocument());
+    };
+
+    beforeEach(() => {
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+      vi.mocked(useHeroElsewhere).mockImplementation((surveyId) =>
+        surveyId === "s1"
+          ? [{ id: "s2", title: "Quiz Tożsamościowy", status: "PUBLISHED" }]
+          : [],
+      );
+    });
+
+    it("saves the tags of each quiz onto that quiz, also while a save runs", async () => {
+      const actual = await vi.importActual<
+        typeof import("@/utils/admin/quizzes/useAdminQuizTags")
+      >("@/utils/admin/quizzes/useAdminQuizTags");
+      const answers: (() => void)[] = [];
+      const save = vi.fn<SaveSurveyTags>(
+        (_, sent) =>
+          new Promise((resolve) => {
+            answers.push(() => resolve({ kind: "saved", tags: [...sent] }));
+          }),
+      );
+
+      vi.mocked(useAdminQuizTags).mockImplementation((surveyId, saved) =>
+        actual.useAdminQuizTags(surveyId, saved, save),
+      );
+      renderAt("/admin/quizzes/s1", REVIEWER);
+      fireEvent.click(screen.getByRole("button", { name: "Rozrywka" }));
+      await openOther(screen.getByRole("link", { name: "Quiz Tożsamościowy" }));
+      fireEvent.click(screen.getByRole("button", { name: "Rozrywka" }));
+      await act(async () => answers[0]());
+
+      expect(save.mock.calls).toEqual([
+        ["s1", ["history", "entertainment"]],
+        ["s2", ["history", "entertainment"]],
+      ]);
+    });
+
+    it("leaves the open dialog behind", async () => {
+      const actual = await vi.importActual<
+        typeof import("@/utils/admin/quizzes/useAdminQuizActions")
+      >("@/utils/admin/quizzes/useAdminQuizActions");
+      const publishButtons = () =>
+        screen.getAllByText("Opublikuj", { selector: "button" });
+
+      vi.mocked(useAdminQuizActions).mockImplementation(
+        actual.useAdminQuizActions,
+      );
+      renderAt("/admin/quizzes/s1");
+
+      const link = screen.getByRole("link", { name: "Quiz Tożsamościowy" });
+
+      fireEvent.click(publishButtons()[0]);
+      expect(publishButtons()).toHaveLength(2);
+
+      await openOther(link);
+
+      expect(publishButtons()).toHaveLength(1);
     });
   });
 
