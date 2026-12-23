@@ -15,6 +15,7 @@ import { QuizHowItWorks } from "../../QuizHowItWorks/QuizHowItWorks";
 import { QuizIdentityGallery } from "../../QuizIdentityGallery/QuizIdentityGallery";
 import { QuizLearnSection } from "../../QuizLearnSection/QuizLearnSection";
 import { QuizSimilarQuizzes } from "../../QuizSimilarQuizzes/QuizSimilarQuizzes";
+import { QuizStartLink } from "../../QuizStartLink/QuizStartLink";
 import { QuizStickyStart } from "../../QuizStickyStart/QuizStickyStart";
 import type { QuizLandingContentProps } from "./QuizLandingContent.types";
 import { hasQuizResults } from "./utils/hasQuizResults";
@@ -65,7 +66,11 @@ export const QuizLandingContent = ({
       <QuizSimilarQuizzes slug={slug} colors={colors} />
       {start && (
         <>
-          <QuizClosingBand slug={slug} colors={colors} start={start} />
+          <QuizClosingBand
+            slug={slug}
+            colors={colors}
+            action={<QuizStartLink start={start} appearance="light" />}
+          />
           <QuizStickyStart start={start} />
         </>
       )}

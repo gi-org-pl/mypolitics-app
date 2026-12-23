@@ -1,7 +1,7 @@
-import type { QuizStart } from "@/types/quiz-landing";
+import type { ReactNode } from "react";
 
 export interface QuizClosingBandProps {
-  start: QuizStart; // where its action leads
-  slug: string; // seeds the background and names the questionnaire
-  colors: readonly (string | undefined)[]; // the colours of the quiz's orientations, stable between renders
+  slug: string; // seeds the background
+  colors: readonly (string | undefined)[]; // the colours of the background, stable between renders
+  action?: ReactNode; // under the line, made for a dark background
 }
