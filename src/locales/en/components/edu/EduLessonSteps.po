@@ -7,9 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Uczniowie odpowiadają sami, we własnym tempie. Wiele pytań ma wyjaśnienie tematu."
-msgstr "Students answer on their own, at their own pace. Many questions explain their topic."
-
 msgid "Wybierasz cel lekcji i quiz, rozwiązujesz go sam, sprawdzasz, czy uczniowie mają telefony lub komputery."
 msgstr "You choose the aim of the lesson and the quiz, take the quiz yourself and check that students have phones or computers."
 
@@ -24,6 +21,9 @@ msgstr "The quiz - about 10 minutes"
 
 msgid "Wprowadzenie"
 msgstr "Introduction"
+
+msgid "Uczniowie odpowiadają sami, we własnym tempie. Wiele pytań ma wyjaśnienie tematu."
+msgstr "Students answer on their own, at their own pace. Many questions explain their topic."
 
 msgid "Omówienie wyników"
 msgstr "Discussing the results"

@@ -13,9 +13,6 @@ msgstr "Cicha Noc Foundation"
 msgid "Jak dobrze znasz 50 stanów USA?"
 msgstr "How well do you know the 50 US states?"
 
-msgid "Quiz, który uczy: wiele pytań ma wyjaśnienie tematu."
-msgstr "A quiz that teaches: many questions explain their topic."
-
 msgid "Czy rozpoznasz przywódców państw świata?"
 msgstr "Can you recognise the world's leaders?"
 
@@ -168,6 +165,9 @@ msgstr "Educational poster"
 
 msgid "Scenariusz: Quiz „Samorząd” przed konsultacjami"
 msgstr "Lesson plan: The \"Samorząd\" quiz before a consultation"
+
+msgid "Quiz, który uczy: wiele pytań ma wyjaśnienie tematu."
+msgstr "A quiz that teaches: many questions explain their topic."
 
 msgid "Klasa VIII szkoły podstawowej"
 msgstr "Primary school, year 8"
