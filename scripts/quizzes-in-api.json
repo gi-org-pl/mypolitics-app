@@ -22,7 +22,8 @@
       "specialTags": ["hero", "listing"],
       "topics": ["politics"],
       "images": ["logoUrl", "imageUrl"],
-      "projectId": "5ab50822-e95e-4c7c-a1d6-14aceb68f108"
+      "projectId": "5ab50822-e95e-4c7c-a1d6-14aceb68f108",
+      "oldVersion": "60beb898-a4e4-4160-88c4-07a9931ab499"
     },
     {
       "slug": "prezydencki2025",
@@ -32,7 +33,8 @@
       "specialTags": ["featured", "listing"],
       "topics": ["elections", "politics"],
       "images": ["logoUrl", "imageUrl"],
-      "projectId": "69ef6c38-7292-4096-a9ef-a58e682dbfde"
+      "projectId": "69ef6c38-7292-4096-a9ef-a58e682dbfde",
+      "oldVersion": "270f6c12-6551-4661-bfcf-52635a703928"
     },
     {
       "slug": "polskie-lata-90",
@@ -298,6 +300,7 @@
       "specialTags": ["edu-partner"],
       "topics": ["history"],
       "images": [],
+      "namesLowMatch": true,
       "counts": {
         "questions": 29,
         "orientations": 1,
@@ -330,6 +333,7 @@
       "specialTags": ["edu-partner"],
       "topics": ["world"],
       "images": [],
+      "namesLowMatch": true,
       "counts": {
         "questions": 20,
         "orientations": 1,

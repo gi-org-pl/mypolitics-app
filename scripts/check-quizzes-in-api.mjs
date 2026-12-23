@@ -198,6 +198,14 @@ const findWithoutAddress = async (quiz, publicList) => {
   return undefined;
 };
 
+// Without the setting the header shows "?" instead of a result under 50%.
+const namesLowMatch = (sections) =>
+  sections
+    .filter(({ type }) => type === "header")
+    .every(({ config }) =>
+      config?.some(({ key, value }) => key === "lowMatch" && value === "named"),
+    );
+
 const checkQuiz = async (quiz, { publicList, taggedIds }) => {
   const atAddress = await readSurvey(quiz.slug);
   const isRightQuiz = atAddress !== undefined && isSameQuiz(quiz, atAddress);
@@ -264,9 +272,21 @@ const checkQuiz = async (quiz, { publicList, taggedIds }) => {
       );
     }
 
+    if (quiz.namesLowMatch && !namesLowMatch(sections ?? [])) {
+      problems.push(
+        `people under 50% see "?" instead of their result: import ${quiz.file} again, check that "Wyniki" > the header module > "Słaby wynik" is "Pokaż lidera", and press "Opublikuj nową wersję"`,
+      );
+    }
+
     if (survey.title !== quiz.title) {
       notes.push(`its title is "${survey.title}", not "${quiz.title}"`);
     }
+  }
+
+  if (survey.id === quiz.oldVersion) {
+    notes.push(
+      "still the old version, part 4 of the checklist is left. The new one is published on the day of the switch",
+    );
   }
 
   return {
