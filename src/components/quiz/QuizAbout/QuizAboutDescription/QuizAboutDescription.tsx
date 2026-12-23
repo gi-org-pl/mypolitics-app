@@ -1,7 +1,7 @@
+import { toParagraphs } from "@/utils/rich-text/toParagraphs";
 import { bindShortWords } from "@/utils/text/bindShortWords";
 
 import type { QuizAboutDescriptionProps } from "./QuizAboutDescription.types";
-import { toParagraphs } from "./utils/toParagraphs";
 
 // What the quiz is, whole, as its author wrote it: running text in one size.
 export const QuizAboutDescription = ({ text }: QuizAboutDescriptionProps) => (

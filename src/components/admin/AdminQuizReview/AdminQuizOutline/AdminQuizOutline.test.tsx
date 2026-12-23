@@ -31,6 +31,21 @@ describe("<AdminQuizOutline />", () => {
     });
   });
 
+  describe("given a description with Markdown", () => {
+    it("shows its paragraphs as plain text, as the page of the quiz does", () => {
+      renderWithI18n(
+        <AdminQuizOutline
+          survey={createSurvey()}
+          description={"**Zasady** Q&amp;A\n\n- 2 \\* 3"}
+        />,
+      );
+
+      expect(screen.getByText(/Zasady/).textContent).toBe(
+        "Zasady Q&A\n\n2 * 3",
+      );
+    });
+  });
+
   describe("given no description and no axes", () => {
     it("shows the questions only", () => {
       renderWithI18n(<AdminQuizOutline survey={createSurvey()} />);
