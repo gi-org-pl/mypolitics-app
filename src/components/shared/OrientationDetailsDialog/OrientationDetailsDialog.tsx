@@ -4,7 +4,6 @@ import { useId } from "react";
 
 import { DialogPortal } from "@/components/shared/DialogPortal/DialogPortal";
 import { INFO_DIALOG_CLASS_NAME } from "@/constants/dialog";
-import { useStableCallback } from "@/utils/function/useStableCallback";
 
 import type { OrientationDetailsDialogProps } from "./OrientationDetailsDialog.types";
 import { OrientationDetailsDialogActions } from "./OrientationDetailsDialogActions/OrientationDetailsDialogActions";
@@ -27,7 +26,6 @@ export const OrientationDetailsDialog = ({
   onCompare,
 }: OrientationDetailsDialogProps) => {
   const { t } = useLingui();
-  const close = useStableCallback(onClose);
   const descriptionId = useId();
 
   return (
@@ -35,7 +33,7 @@ export const OrientationDetailsDialog = ({
       <Modal
         closeLabel={t`Zamknij okno`}
         isOpen={isOpen}
-        onClose={close}
+        onClose={onClose}
         aria-describedby={details.shortText ? descriptionId : undefined}
         className={INFO_DIALOG_CLASS_NAME}
         title={

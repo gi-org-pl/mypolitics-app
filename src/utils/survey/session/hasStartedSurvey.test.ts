@@ -182,6 +182,25 @@ describe("hasStartedSurvey()", () => {
     });
   });
 
+  describe("given a quiz of the API whose slug names no project", () => {
+    const API_PROJECT_ID = "project-of-the-api";
+
+    it("is started by the record of the project the caller gives", () => {
+      storeSurveyRecord(API_PROJECT_ID, { answers: 2 });
+
+      expect(hasStartedSurvey("woda", localStorage, API_PROJECT_ID)).toBe(true);
+      expect(hasStartedSurvey("woda", localStorage)).toBe(false);
+    });
+
+    it("is not started by the record of another project", () => {
+      storeSurveyRecord(SLUG, { answers: 2 });
+
+      expect(hasStartedSurvey("woda", localStorage, API_PROJECT_ID)).toBe(
+        false,
+      );
+    });
+  });
+
   describe("given no storage", () => {
     it("is not started", () => {
       storeSurveyRecord(SLUG, { answers: 2 });

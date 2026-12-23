@@ -101,5 +101,25 @@ export const draftWithItems = createDraft(DRAFT_ID, [
   QUESTION_TEXTS[2] as string,
 ]);
 
+// A title close to its limit, and a question and an axis with one long word:
+// for how the editor fits them.
+const LONG_WORD = "Transport".repeat(8);
+
+const baseOfLongTexts = createDraft(DRAFT_ID, [`Zobacz ${LONG_WORD}`]);
+
+export const draftWithLongTexts = {
+  ...baseOfLongTexts,
+  copies: [
+    copy(
+      "title",
+      "Czy Twoje poglądy na politykę miejską są bliższe pieszym czy kierowcom, a może rowerzystom i pasażerom komunikacji?",
+    ),
+  ],
+  axes: baseOfLongTexts.axes.map((axis) => ({
+    ...axis,
+    copies: [copy("name", LONG_WORD)],
+  })),
+};
+
 // Nothing blocks sending.
 export const readyDraft = createDraft(READY_DRAFT_ID, QUESTION_TEXTS);

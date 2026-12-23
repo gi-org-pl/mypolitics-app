@@ -24,4 +24,17 @@ export const TEMPORARY_ORIENTATION_NAMES: Record<string, QuizBundleNames> = {
       aseksualizm: "Aseksualizm",
     },
   },
+  // Misspelled on the old site.
+  "polskie-lata-90": {
+    PARTY: {
+      "Samoobrona Rzeczpospolitej Polskiej":
+        "Samoobrona Rzeczypospolitej Polskiej",
+      "Porozumienie Centtum": "Porozumienie Centrum",
+    },
+  },
+  "wyborczy-2023": {
+    IDEOLOGY: {
+      "Konserwatyzmy liberalizm": "Konserwatywny liberalizm",
+    },
+  },
 };

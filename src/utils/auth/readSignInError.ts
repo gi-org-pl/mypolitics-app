@@ -31,5 +31,7 @@ export const readSignInError = (hash: string): SignInError | undefined => {
 
   if (!code || code === TERMS_REQUIRED_CODE) return undefined;
 
-  return GOOGLE_ERRORS[code] ?? { kind: "provider-failed", provider: "google" };
+  return Object.hasOwn(GOOGLE_ERRORS, code)
+    ? GOOGLE_ERRORS[code]
+    : { kind: "provider-failed", provider: "google" };
 };

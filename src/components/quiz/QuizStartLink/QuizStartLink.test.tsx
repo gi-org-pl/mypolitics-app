@@ -44,6 +44,21 @@ describe("<QuizStartLink />", () => {
       ).not.toBeInTheDocument();
     });
 
+    it("says to continue a quiz known only by the project the API gave it", () => {
+      storeSurveyRecord("project-of-the-api", { answers: 5 });
+      renderLink({
+        start: {
+          type: "survey",
+          slug: "woda",
+          projectId: "project-of-the-api",
+        },
+      });
+
+      expect(
+        screen.getByRole("link", { name: "Kontynuuj quiz" }),
+      ).toHaveAttribute("href", "/surveys/woda");
+    });
+
     it("stays the plain start for a quiz of the legacy app", () => {
       storeSurveyRecord("qt-2025", { answers: 5 });
       renderLink({

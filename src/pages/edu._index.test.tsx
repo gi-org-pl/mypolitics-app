@@ -30,7 +30,7 @@ describe("<EduPage />", () => {
 
       expect(
         screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent),
-      ).toEqual(["Quizy Edukacyjne"]);
+      ).toEqual(["Quizy edukacyjne"]);
     });
 
     it("has the uses, the guide, the survey and contact", () => {

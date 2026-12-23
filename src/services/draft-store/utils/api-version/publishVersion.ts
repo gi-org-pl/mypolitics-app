@@ -8,6 +8,7 @@ import type { getSurvey } from "@/services/api/client/getSurvey";
 import { readSurveyFromApi } from "@/services/draft-store/utils/api-import/readSurveyFromApi";
 import { toSurveyPayload } from "@/services/draft-store/utils/api-publish/toSurveyPayload";
 import { needsNewSurvey } from "@/services/draft-store/utils/api-remote/needsNewSurvey";
+import { restoreAnswerOrder } from "@/services/draft-store/utils/api-remote/restoreAnswerOrder";
 import { toRemoteError } from "@/services/draft-store/utils/api-remote/toRemoteError";
 import { updateSurveyCopy } from "@/services/draft-store/utils/api-remote/updateSurveyCopy";
 import { changeQuizStatus } from "@/services/owner-quizzes/client/changeQuizStatus";
@@ -168,6 +169,7 @@ const toVersion = async (
       built.payload,
       createId,
     );
+    updated = await restoreAnswerOrder(http, updated, createId);
   } catch (error) {
     return fail(toRemoteError(error));
   }

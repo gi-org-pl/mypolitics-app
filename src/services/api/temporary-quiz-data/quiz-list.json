@@ -1002,7 +1002,7 @@
       {
         "id": "604d2907-4e81-4ee0-8006-4fdeac000000",
         "type": "PARTY",
-        "generalName": "Samoobrona Rzeczpospolitej Polskiej",
+        "generalName": "Samoobrona Rzeczypospolitej Polskiej",
         "logoUrl": "https://assets.mypolitics.pl/assets/library/party-samoobrona.81ed1a08.svg",
         "color": "#1F5DA8",
         "avatar": null,
@@ -1038,7 +1038,7 @@
       {
         "id": "6064a577-23ca-44f0-8006-063c86000000",
         "type": "PARTY",
-        "generalName": "Porozumienie Centtum",
+        "generalName": "Porozumienie Centrum",
         "logoUrl": "https://assets.mypolitics.pl/assets/library/party-pc.5b3229db.svg",
         "color": "#111111",
         "avatar": null,
@@ -1338,7 +1338,7 @@
       {
         "id": "64ff9f2d-2a4d-4d20-8007-7766e7000000",
         "type": "IDEOLOGY",
-        "generalName": "Konserwatyzmy liberalizm",
+        "generalName": "Konserwatywny liberalizm",
         "logoUrl": "fa-scale-balanced",
         "color": "21",
         "avatar": null,

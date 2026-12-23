@@ -39,6 +39,18 @@ describe("toAppQuestion()", () => {
     });
   });
 
+  describe("given an answer with a step the table does not know", () => {
+    it.each(["neutral", "constructor"])("has no step for %s", (step) => {
+      const question = createTestDraft().questions[0];
+
+      question.answers[0].config = [{ key: "step", value: step }];
+
+      expect(
+        toAppQuestion(question, "pl", "pl").possibleAnswers[0].step,
+      ).toBeUndefined();
+    });
+  });
+
   describe("given an answer without text", () => {
     it("gives it empty text", () => {
       const question = createTestDraft().questions[0];

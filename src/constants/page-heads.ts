@@ -133,7 +133,7 @@ export const QUIZ_HEADS: Record<string, PageHead> = {
     description: msg`Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi.`,
   },
   prezydencki2025: {
-    title: msg`Quiz prezydencki 2025`,
+    title: msg`Quiz Prezydencki 2025`,
     description: msg`Sprawdź, który kandydat w wyborach prezydenckich 2025 ma poglądy najbliższe Twoim, i porównaj z nimi swoje odpowiedzi.`,
   },
 };

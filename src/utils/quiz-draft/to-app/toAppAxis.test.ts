@@ -47,5 +47,12 @@ describe("toAppAxis()", () => {
         axis.isMain,
       ]).toEqual(["spiral", undefined, undefined, true]);
     });
+
+    it("keeps a kind named like a property of every object", () => {
+      const { axes, categories } = createTestDraft();
+      const axis = { ...axes[0], kind: "constructor" };
+
+      expect(toAppAxis(axis, categories, "pl", "pl").type).toBe("constructor");
+    });
   });
 });

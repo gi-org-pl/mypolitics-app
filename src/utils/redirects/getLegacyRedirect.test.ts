@@ -79,6 +79,14 @@ describe("getLegacyRedirect()", () => {
     ["/surveys/652131947ccfd00008ea8dc7/new", "/quizzes"],
     ["/pl/surveys/6880db5678b07f00079e63a1/gql", "/quizzes"],
     ["/pl/quiz/identity-quiz", "/quizzes/qt-2025"],
+    ["/auth", "/sign-in"],
+    ["/auth/signup", "/sign-up"],
+    ["/pl/auth/reset/", "/password-reset"],
+    ["/user", "/account"],
+    ["/pl/analysis/polls", "https://polls.mypolitics.pl"],
+    ["/articles/sitemap.xml", "/sitemap.xml"],
+    ["/blitz/sitemap.xml", "/sitemap.xml"],
+    ["/talks/sitemap.xml", "/sitemap.xml"],
     ["/blitz/62b31dfa3ced12001b5fbc3f", "https://gi.org.pl/articles"],
     ["/pl/blitz/624809c424d045001d584783", "https://gi.org.pl/articles"],
     ["/articles/category/News", "https://gi.org.pl/articles"],
@@ -112,9 +120,11 @@ describe("getLegacyRedirect()", () => {
   });
 
   describe("given the table of groups", () => {
-    it("leads each group to a page of the app or of the foundation", () => {
+    it("leads each group to the app, the polls or the foundation", () => {
       for (const { to } of LEGACY_PATH_REDIRECTS) {
-        expect(to).toMatch(/^(?:\/|https:\/\/gi\.org\.pl\/)/);
+        expect(to).toMatch(
+          /^(?:\/|https:\/\/gi\.org\.pl\/|https:\/\/polls\.mypolitics\.pl$)/,
+        );
       }
     });
 

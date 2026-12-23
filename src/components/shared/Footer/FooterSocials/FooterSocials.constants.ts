@@ -44,7 +44,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
     platform: "github",
     href: SOCIAL_PROFILE_URLS.github,
     icon: githubLogo,
-    ariaLabel: msg`Odwiedź nasz profil na GitHub`,
+    ariaLabel: msg`Odwiedź nasz profil na GitHubie`,
   },
   {
     platform: "youtube",
