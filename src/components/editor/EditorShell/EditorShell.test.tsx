@@ -195,6 +195,38 @@ describe("<EditorShell />", () => {
     });
   });
 
+  describe("when the title is typed and the field not left", () => {
+    it("shows the draft as not saved yet and guards leaving the page", () => {
+      renderShell(createTestDraft());
+      const title = screen.getByRole("textbox", { name: "Tytuł quizu" });
+
+      title.focus();
+      fireEvent.change(title, { target: { value: "Nowy tytuł" } });
+
+      expect(screen.getByRole("status")).toHaveTextContent("Zapisywanie…");
+      expect(
+        globalThis.dispatchEvent(
+          new Event("beforeunload", { cancelable: true }),
+        ),
+      ).toBe(false);
+    });
+
+    it("has it in the page's heading, with the focus kept and nothing announced", () => {
+      renderShell(createTestDraft());
+      const title = screen.getByRole("textbox", { name: "Tytuł quizu" });
+
+      title.focus();
+      fireEvent.change(title, { target: { value: "Nowy tytuł" } });
+
+      expect(
+        screen
+          .getByRole("heading", { level: 1, name: "Nowy tytuł" })
+          .closest("[aria-live], [role=status], [role=alert]"),
+      ).toBeNull();
+      expect(title).toHaveFocus();
+    });
+  });
+
   describe("when the title is renamed", () => {
     it("changes the draft, which then saves", async () => {
       renderShell(createTestDraft());

@@ -83,6 +83,16 @@ export const LEGACY_QUIZ_REDIRECTS: LegacyQuizRedirect[] = [
   },
 ];
 
+// The address that is no quiz of its own: `/surveys/mypolitics` and
+// `/quizzes/mypolitics` lead to the quiz in the hero of the home page at that
+// moment. Its target changes with the hero, so it is never one of the
+// permanent redirects above: a host may only answer it with a temporary one.
+export const HERO_ADDRESS = "mypolitics";
+
+// The quiz that had this address before. An old link that names this very
+// quiz, not the one in the hero, still leads to it (`getHeroAddressQuiz`).
+export const HERO_ADDRESS_FORMER_QUIZ = "qt-2025";
+
 // The language prefixes the legacy app served its addresses under.
 export const LEGACY_LANGUAGE_PREFIXES: readonly string[] = [
   "pl",
@@ -156,7 +166,10 @@ export const LEGACY_PATH_REDIRECTS: LegacyPathRedirect[] = [
     to: `${PATHS.generacjaInnowacja}/articles`,
   },
   // The identity quiz, at its old English address.
-  { pattern: /^\/quiz\/identity-quiz\/?$/i, to: PATHS.quiz("mypolitics") },
+  {
+    pattern: /^\/quiz\/identity-quiz\/?$/i,
+    to: PATHS.quiz(HERO_ADDRESS_FORMER_QUIZ),
+  },
   // The talks of the legacy app: the films of the foundation.
   {
     pattern: /^\/talks(?:\/.*)?$/i,

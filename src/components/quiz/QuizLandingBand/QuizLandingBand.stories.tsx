@@ -36,8 +36,8 @@ const meta = {
     viewport: { options: INITIAL_VIEWPORTS },
   },
   args: {
-    slug: "mypolitics",
-    start: { type: "survey", slug: "mypolitics" },
+    slug: "qt-2025",
+    start: { type: "survey", slug: "qt-2025" },
     survey: createSurvey({
       name: "Quiz Tożsamościowy",
       questions,

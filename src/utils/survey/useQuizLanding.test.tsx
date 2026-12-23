@@ -37,7 +37,7 @@ describe("useQuizLanding()", () => {
         survey: migrated,
       });
 
-      const { result } = renderHook(() => useQuizLanding("mypolitics"), {
+      const { result } = renderHook(() => useQuizLanding("qt-2025"), {
         wrapper,
       });
 
@@ -46,7 +46,7 @@ describe("useQuizLanding()", () => {
       );
       expect(result.current.start).toEqual({
         type: "survey",
-        slug: "mypolitics",
+        slug: "qt-2025",
       });
       expect(getTemporaryQuizSurvey).not.toHaveBeenCalled();
     });

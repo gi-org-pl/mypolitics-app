@@ -8,8 +8,8 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import type { ModuleTitleFieldProps } from "./ModuleTitleField.types";
 
 // A module's title typed in place, in the title box of the result card with
-// a pencil after it. Enter or leaving the field saves it, Escape puts the
-// saved one back; with no title the type's name stands in it, dimmed.
+// a pencil after it. It is saved while typed, Escape puts the one from
+// before back; with no title the type's name stands in it, dimmed.
 export const ModuleTitleField = ({
   title,
   placeholder,

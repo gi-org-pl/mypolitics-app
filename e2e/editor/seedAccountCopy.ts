@@ -6,7 +6,7 @@ import type { Page } from "@playwright/test";
 const DATABASE = { name: "mypolitics-quiz-publications", version: 1 };
 
 // Links a draft of this browser to a draft the account keeps of it, as saving
-// it to the account does. The page has to be on the app first.
+// it to the account does. Comes after `seedDrafts`, on the page it leaves.
 export const seedAccountCopy = (
   page: Page,
   { draftId, surveyId }: { draftId: string; surveyId: string },

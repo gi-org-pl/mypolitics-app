@@ -4,7 +4,7 @@ import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
 // in the order of the list, so that no quiz is shown twice.
 export const splitFeaturedQuiz = (
   quizzes: readonly QuizCatalogueEntry[],
-  slug: string,
+  slug?: string,
 ): { featured?: QuizCatalogueEntry; others: QuizCatalogueEntry[] } => ({
   featured: quizzes.find((quiz) => quiz.slug === slug),
   others: quizzes.filter((quiz) => quiz.slug !== slug),

@@ -5,6 +5,7 @@ import {
   useSearchParams,
 } from "react-router";
 
+import { HeroAddressRedirect } from "@/components/quiz/HeroAddressRedirect/HeroAddressRedirect";
 import { Error404 } from "@/components/shared/Error404/Error404";
 import { SurveyDebug } from "@/components/survey/SurveyDebug/SurveyDebug";
 import { SurveyQuestionnaire } from "@/components/survey/SurveyQuestionnaire/SurveyQuestionnaire";
@@ -17,6 +18,7 @@ import { toJoinedLink } from "@/utils/comparison/link/toJoinedLink";
 import { getSurveyPageMeta } from "@/utils/document/getSurveyPageMeta";
 import { useDocumentTitle } from "@/utils/dom/useDocumentTitle";
 import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTransitionAllowed";
+import { isHeroAddress } from "@/utils/redirects/isHeroAddress";
 import { legacyAddressLoader } from "@/utils/redirects/legacyAddressLoader";
 import { isQuizMigrated } from "@/utils/survey/isQuizMigrated";
 import { useNewAttempt } from "@/utils/survey/session/useNewAttempt";
@@ -45,6 +47,9 @@ export const meta = ({ params, matches }: MetaArgs) =>
 // taken to their result compared with the people of that link. That address
 // is built from the result identifiers and the names alone, each one
 // encoded, so nothing else the address carries can send the taker anywhere.
+//
+// The standing address of the quiz in the hero (`HERO_ADDRESS`) leads to the
+// questionnaire of that quiz.
 //
 // A quiz replaced by a newer version while it was taken starts anew in that
 // version, at its identifier: a slug may lead to the old version for some
@@ -82,6 +87,10 @@ export default function SurveyPage() {
       ? `${load.survey.name ?? quizSlug} | ${SITE_NAME}`
       : undefined,
   );
+
+  if (isHeroAddress(quizSlug)) {
+    return <HeroAddressRedirect toPath={PATHS.survey} />;
+  }
 
   if (
     load.status === SurveyLoadStatus.NotFound ||

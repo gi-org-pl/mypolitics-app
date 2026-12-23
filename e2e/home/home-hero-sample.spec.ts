@@ -15,6 +15,8 @@ startWithDecidedConsent();
 const SAMPLE_RESULT = "Przykładowy wynik";
 const FIRST_IDENTITY = "Zielony postępowiec";
 const FIRST_CONFIDENCE = "87%";
+// The height of a line of a name, in px.
+const NAME_LINE_HEIGHT = 26;
 // How long an example stays, and how long the old one takes to slide away.
 const STEP_MS = 4000;
 const SLIDE_MS = 450;
@@ -161,6 +163,39 @@ test.describe("Feature: The example result in the hero of the home page", () => 
       });
     });
   }
+
+  test.describe("on the narrowest phone", () => {
+    // Beside a scrollbar that takes room the page is narrower than the window;
+    // a phone gives it the whole width. Firefox has no mobile emulation.
+    test.skip(
+      ({ browserName }) => browserName !== "chromium",
+      "the width of a phone needs mobile emulation",
+    );
+    test.use({ hasTouch: true, isMobile: true });
+
+    test("Scenario: The example fits its card", async ({ page }) => {
+      await test.step("Given a user opens the home page on a phone 320 px wide", async () => {
+        await page.setViewportSize({ width: 320, height: 740 });
+        await openWithClock(page);
+      });
+
+      await test.step(`Then "${FIRST_IDENTITY}" breaks between its words and ${FIRST_CONFIDENCE} is within the card`, async () => {
+        const sample = getSample(page);
+        const card = await sample.boundingBox();
+        const confidence = await sample
+          .getByText(FIRST_CONFIDENCE, { exact: true })
+          .boundingBox();
+
+        expect((await readSample(page)).nameHeight).toBeLessThanOrEqual(
+          NAME_LINE_HEIGHT * 2 + 1,
+        );
+        expect(
+          (confidence?.x ?? Number.POSITIVE_INFINITY) +
+            (confidence?.width ?? 0),
+        ).toBeLessThanOrEqual((card?.x ?? 0) + (card?.width ?? 0));
+      });
+    });
+  });
 
   test("Scenario: A visitor who prefers reduced motion sees one example, still", async ({
     page,

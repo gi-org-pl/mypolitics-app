@@ -4,7 +4,7 @@ import { readBlobBytes } from "./readBlobBytes";
 // could not read it (removed, locked) or it is not text in UTF-8, which
 // would come out with some letters lost; nothing when no file was chosen.
 export const readFileText = async (
-  files: FileList | null,
+  files: ArrayLike<File> | null,
 ): Promise<
   | { text: string; name: string }
   | { name: string; isUnreadable: true }

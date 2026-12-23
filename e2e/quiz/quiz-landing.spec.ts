@@ -11,8 +11,8 @@ import { QUIZ_NAME, surveyFixture } from "../survey/survey.fixture";
 
 startWithDecidedConsent();
 
-const LANDING_PATH = "/quizzes/mypolitics";
-const SURVEY_PATH = "/surveys/mypolitics";
+const LANDING_PATH = "/quizzes/qt-2025";
+const SURVEY_PATH = "/surveys/qt-2025";
 const LEGACY_SURVEY_PATH = "/surveys/mypolitics/5f2c0d8e1a2b3c4d5e6f7a8b";
 const UNKNOWN_LANDING_PATH = "/quizzes/nie-ma-takiego-quizu";
 const UNKNOWN_LEGACY_PATH = "/surveys/nie-ma-takiego-quizu/abc";
@@ -293,7 +293,7 @@ test.describe("Feature: The landing page of a quiz", () => {
     const robots = page.locator('meta[name="robots"]');
 
     await test.step("When the landing page of the identity quiz is opened", async () => {
-      await openPage(page, "/quizzes/MyPolitics");
+      await openPage(page, "/quizzes/QT-2025");
     });
 
     await test.step("Then it has its own title and description, and one canonical address equal to og:url", async () => {
@@ -305,11 +305,11 @@ test.describe("Feature: The landing page of a quiz", () => {
       await expect(canonical).toHaveCount(1);
       await expect(canonical).toHaveAttribute(
         "href",
-        "https://mypolitics.pl/quizzes/mypolitics",
+        "https://mypolitics.pl/quizzes/qt-2025",
       );
       await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
         "content",
-        "https://mypolitics.pl/quizzes/mypolitics",
+        "https://mypolitics.pl/quizzes/qt-2025",
       );
       await expect(robots).toHaveAttribute("content", "index, follow");
     });
@@ -322,7 +322,7 @@ test.describe("Feature: The landing page of a quiz", () => {
       await expect(robots).toHaveAttribute("content", "noindex, follow");
       await expect(canonical).toHaveAttribute(
         "href",
-        "https://mypolitics.pl/quizzes/mypolitics",
+        "https://mypolitics.pl/quizzes/qt-2025",
       );
     });
   });

@@ -59,7 +59,7 @@ for. Names and descriptions become plain translated texts again. Details in "Pro
 
 Four drafts: the editor's sample quiz (`createReadySampleQuiz`) with every orientation, category, axis, answer
 and module key filled at least once and an English translation of part of it, and three quiz bundles read the
-way the editor imports them (`mypolitics` - 58 orientations, compass axes and every module type;
+way the editor imports them (`qt-2025` - 58 orientations, compass axes and every module type;
 `prezydencki2025` - candidates with photos and for/against answers; `wyborczy-2023` - parties with logos and
 icons). For each draft:
 
@@ -80,7 +80,7 @@ icons). For each draft:
 | Draft           | Requests | Refused by the API | Fields     | Same       | Lost    | Bent    | Added on the way back |
 | --------------- | -------- | ------------------ | ---------- | ---------- | ------- | ------- | --------------------- |
 | sample (pl, en) | 65       | 5                  | 285        | 245        | 15      | 25      | 61                    |
-| mypolitics      | 253      | 117                | 4 816      | 4 742      | 74      | 0       | 37                    |
+| qt-2025         | 253      | 117                | 4 816      | 4 742      | 74      | 0       | 37                    |
 | prezydencki2025 | 141      | 47                 | 3 535      | 3 391      | 32      | 112     | 10                    |
 | wyborczy-2023   | 161      | 39                 | 2 050      | 2 030      | 20      | 0       | 0                     |
 | **total**       | **620**  | **208**            | **10 686** | **10 408** | **141** | **137** | **108**               |
@@ -272,7 +272,9 @@ A write that breaks off half way leaves the copy between two contents. Its link 
 fingerprint is still the known one, or its content is what the broken write was sending. Any other copy may hold
 another device's change: the author is asked, as with any conflict, and nothing is written or deleted. A new survey
 that was never whole and cannot be told to be this device's own is given up instead: the next write makes another, and
-the one left behind is deleted only while its fingerprint is the known one.
+the one left behind is deleted only while its fingerprint is the known one. A copy the read finds gone (`404`, which
+the API answers only for a survey that does not exist) has nothing to go on from either, so the next write makes a new
+survey; any other failure keeps the copy and what was being written.
 
 `PUT /v1/survey/{id}/status` to READY_FOR_REVIEW answers `422` with `context.problems: [{ code, path }]` when the
 survey is incomplete. The editor turns each path's API id back into the draft's id through the copy's link

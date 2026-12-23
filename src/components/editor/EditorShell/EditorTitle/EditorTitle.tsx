@@ -9,11 +9,12 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import type { EditorTitleProps } from "./EditorTitle.types";
 
 // The quiz's title, typed in place: it looks like the heading of the editor
-// with a pencil, and is a field. Enter or leaving it saves, Escape puts the
-// saved title back. With no title it shows "Bez tytułu". A draft that takes
+// with a pencil, and is a field. It saves while typed in, Escape puts the
+// title from before back. With no title it shows "Bez tytułu". A draft that takes
 // no edits shows the title alone, without the field's outline and pencil. A
 // field is no heading, so the heading of the page stands beside it, for screen
-// readers alone.
+// readers alone; it follows the typing and is no live region, so that no
+// letter is announced.
 export const EditorTitle = ({
   title,
   isReadOnly = false,

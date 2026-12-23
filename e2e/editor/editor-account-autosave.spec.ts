@@ -16,10 +16,8 @@ startWithDecidedConsent();
 
 const NEW_TITLE = "Miasto dla ludzi";
 
-// The draft lives in the browser: the scenario puts it there from a page of
-// the app, then opens it.
+// The draft lives in the browser: the scenario puts it there, then opens it.
 const openReadyDraft = async (page: Page) => {
-  await openPage(page, "/editor/not-a-draft");
   await seedDrafts(page, [readyDraft]);
   await openPage(page, `/editor/${READY_DRAFT_ID}`);
   await expect(titleField(page)).toHaveValue(DRAFT_TITLE);

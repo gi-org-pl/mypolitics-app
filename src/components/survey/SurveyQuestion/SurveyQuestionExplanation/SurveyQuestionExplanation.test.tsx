@@ -70,6 +70,16 @@ describe("<SurveyQuestionExplanation />", () => {
     });
   });
 
+  describe("given an explanation of several paragraphs", () => {
+    it("keeps its line breaks", () => {
+      renderExplanation("Federacja - wspólny rząd.\n\nWspólnota - sam rynek.");
+
+      expect(screen.getByRole("paragraph", { hidden: true })).toHaveClass(
+        "whitespace-pre-line",
+      );
+    });
+  });
+
   describe("while collapsed", () => {
     it("reports itself as collapsed", () => {
       renderExplanation();

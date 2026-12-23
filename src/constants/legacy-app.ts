@@ -11,7 +11,7 @@ export const LEGACY_APP_URL =
 // quiz without one (Warszawski Radar Wyborczy, hidden in the legacy app) has
 // no start until it is migrated.
 export const LEGACY_QUIZ_SLUGS: Record<string, string> = {
-  mypolitics: "mypolitics",
+  "qt-2025": "mypolitics",
   prezydencki2025: "prezydencki2025",
   "wyborczy-2023": "wyborczy2023",
   "eurowyborczy-2024": "eurowyborczy2024",
