@@ -38,6 +38,7 @@ const SEND_ERRORS: Partial<Record<RemoteError, DraftStoreError>> = {
   "languages-changed": "languages-changed", // a version keeps the quiz's languages
   "in-use": "in-use", // the API copy still uses what the draft removed
   "not-ready": "not-ready", // the API lists what the quiz lacks
+  "moved-on": "account-conflict", // the author picks the version to keep
 };
 
 // Where a save to the account that did not go through leaves the copy. No

@@ -247,7 +247,9 @@ export const useDraftAutosave = (
           changeStatus(statusRef.current, result.error);
         else
           changeStatus(
-            result.error === "conflict" ? "conflict" : "failed",
+            result.error === "conflict" || result.error === "account-conflict"
+              ? "conflict"
+              : "failed",
             result.error,
           );
 

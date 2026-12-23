@@ -528,6 +528,33 @@ describe("useDraftAutosave()", () => {
       expect(hook.result.current.draft.status).toBe("draft");
     });
 
+    it("is a conflict when another device changed the account's copy", async () => {
+      const store = createMemoryDraftStore();
+
+      await store.create(createTestDraft());
+      const refusing = {
+        ...store,
+        requestReview: () =>
+          Promise.resolve({
+            ok: false as const,
+            error: "account-conflict" as const,
+          }),
+      };
+      const hook = renderHook(() =>
+        useDraftAutosave(refusing, createTestDraft()),
+      );
+
+      await act(async () => {
+        await hook.result.current.requestReview();
+      });
+
+      expect([hook.result.current.status, hook.result.current.error]).toEqual([
+        "conflict",
+        "account-conflict",
+      ]);
+      expect(hook.result.current.draft.status).toBe("draft");
+    });
+
     it("has failed when the store refuses the change", async () => {
       const store = createMemoryDraftStore();
 
