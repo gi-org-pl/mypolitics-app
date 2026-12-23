@@ -1,3 +1,5 @@
+import { matchPath } from "react-router";
+
 import { PATHS } from "@/constants/paths";
 
 // Where the sign-in page sends a person once they are in: the next address
@@ -15,7 +17,10 @@ export const toSafeNextPath = (next: string | null): string => {
 
   const url = new URL(next, "https://app.invalid");
 
-  if (url.origin !== "https://app.invalid" || url.pathname === PATHS.signIn()) {
+  if (
+    url.origin !== "https://app.invalid" ||
+    matchPath(PATHS.signIn(), url.pathname) !== null
+  ) {
     return PATHS.home;
   }
 

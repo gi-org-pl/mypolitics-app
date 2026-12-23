@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 
+import { ErrorBoundary } from "@/components/shared/ErrorBoundary/ErrorBoundary";
 import { useDebugMode } from "@/utils/debug/useDebugMode";
 
 import {
@@ -19,9 +20,11 @@ export const SurveyDebug = ({ survey }: SurveyDebugProps) => {
 
   return (
     <div data-testid="debug-panel-place" className={PANEL_PLACE_CLASS_NAME}>
-      <Suspense fallback={null}>
-        <LazySurveyDebugPanel survey={survey} />
-      </Suspense>
+      <ErrorBoundary>
+        <Suspense fallback={null}>
+          <LazySurveyDebugPanel survey={survey} />
+        </Suspense>
+      </ErrorBoundary>
     </div>
   );
 };
