@@ -8,8 +8,10 @@ import { QUIZ_PROJECT_IDS } from "./quiz";
 // The pages search engines may index, as addresses inside the site: home,
 // the list of all quizzes, the educational section, the landing pages of the
 // editor, the page of every quiz the app knows and the legal documents. The sitemap
-// lists exactly these, and each of them is prerendered, so the list of the
-// sitemap and the list of prerendered pages cannot drift apart. A quiz added
+// lists these, and each of them is prerendered, so the list of the sitemap
+// and the list of prerendered pages cannot drift apart. The config of React
+// Router adds the quizzes of the API's list to both
+// (`loadListedQuizSlugs`). A quiz added
 // to `QUIZ_PROJECT_IDS` is added here without a change of this file; it also
 // needs its title and description in `QUIZ_HEADS` (`page-heads.ts`), which
 // its head, its share image and llms.txt read - a unit test of
@@ -66,8 +68,8 @@ export const AI_CRAWLER_DISALLOWED_PATHS: readonly string[] = [
   PATHS.verifyEmail,
 ];
 
-// The link preview image of every quiz the app has a page for, drawn when the
-// app is built.
+// The link preview image of every quiz the app has a page for by itself,
+// drawn when the app is built.
 export const SHARE_IMAGE_PATHS: readonly string[] = Object.keys(
   QUIZ_PROJECT_IDS,
 ).map((slug) => PATHS.quizShareImage(slug));

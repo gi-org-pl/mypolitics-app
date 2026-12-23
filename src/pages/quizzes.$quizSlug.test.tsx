@@ -7,6 +7,7 @@ import { QUIZ_PROJECT_IDS } from "@/constants/survey";
 import { getHeroQuizSlug } from "@/services/api/client/getHeroQuizSlug";
 import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
 import { getSurvey } from "@/services/api/client/getSurvey";
+import type { QuizPageText } from "@/types/quiz-catalogue";
 import { SurveyLoadStatus } from "@/types/survey";
 import { getQuizPageMeta } from "@/utils/document/getQuizPageMeta";
 import { getSiteMeta } from "@/utils/document/getSiteMeta";
@@ -14,7 +15,11 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createResultModule } from "@/utils/vitest/results/createResultModule";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
-import QuizLandingPage, { meta } from "./quizzes.$quizSlug";
+import QuizLandingPage, {
+  clientLoader,
+  meta,
+  shouldRevalidate,
+} from "./quizzes.$quizSlug";
 
 vi.mock("@/services/api/client/getHeroQuizSlug");
 vi.mock("@/services/api/client/getLatestSurvey");
@@ -47,9 +52,14 @@ const COMMUNITY_QUIZ = createSurvey({
 
 const getLatestSurveyMock = vi.mocked(getLatestSurvey);
 
-const renderPage = (address: string) => {
+const renderPage = (address: string, loaderData?: QuizPageText) => {
   const router = createMemoryRouter(
-    [{ path: "/quizzes/:quizSlug", element: <QuizLandingPage /> }],
+    [
+      {
+        path: "/quizzes/:quizSlug",
+        element: <QuizLandingPage loaderData={loaderData} />,
+      },
+    ],
     { initialEntries: [address] },
   );
 
@@ -161,6 +171,32 @@ describe("<QuizLandingPage />", () => {
         ).toHaveAttribute("href", "https://mypolitics.pl/quizzes/woda");
         expect(track).toHaveBeenCalledWith("quiz_view", { quiz: "woda" });
       });
+    });
+  });
+
+  describe("given a quiz whose page was built with its head", () => {
+    it("shows its landing page and adds nothing to the head", async () => {
+      vi.mocked(getSurvey).mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: COMMUNITY_QUIZ,
+      });
+      document.title = "Head of the build";
+
+      renderPage("/quizzes/woda", {
+        slug: "woda",
+        name: "Woda w mieście",
+        description: "Quiz o wodzie.",
+      });
+
+      expect(
+        await screen.findByRole("heading", {
+          level: 1,
+          name: "Woda w mieście",
+        }),
+      ).toBeInTheDocument();
+      expect(document.title).toBe("Head of the build");
+      expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();
+      expect(document.head.querySelector('meta[name="robots"]')).toBeNull();
     });
   });
 
@@ -324,5 +360,39 @@ describe("meta of the landing page of a quiz", () => {
         matches,
       } as unknown as Parameters<typeof meta>[0]),
     ).toEqual(getQuizPageMeta("qt-2025", matches));
+  });
+
+  it("gives those of a quiz of the API's list from what the build read", () => {
+    const matches = [{ meta: getSiteMeta() }, { meta: [] }];
+    const loaderData = {
+      slug: "woda",
+      name: "Woda w mieście",
+      description: "Quiz o wodzie.",
+    };
+
+    expect(
+      meta({
+        params: { quizSlug: "woda" },
+        matches,
+        loaderData,
+      } as unknown as Parameters<typeof meta>[0]),
+    ).toEqual(getQuizPageMeta("woda", matches, loaderData));
+  });
+});
+
+describe("loader data of the landing page of a quiz", () => {
+  it("is not known to a page opened inside the app", () => {
+    expect(clientLoader()).toBeNull();
+  });
+
+  it("is kept until another quiz is opened", () => {
+    const isReadAgain = (current: string, next: string) =>
+      shouldRevalidate({
+        currentParams: { quizSlug: current },
+        nextParams: { quizSlug: next },
+      } as unknown as Parameters<typeof shouldRevalidate>[0]);
+
+    expect(isReadAgain("woda", "woda")).toBe(false);
+    expect(isReadAgain("woda", "qt-2025")).toBe(true);
   });
 });
