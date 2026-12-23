@@ -16,5 +16,8 @@ msgstr "Short results"
 msgid "Brak dopasowania"
 msgstr "No match"
 
+msgid "Remis"
+msgstr "Tie"
+
 msgid "{confidence}% pewności"
 msgstr "{confidence}% confidence"

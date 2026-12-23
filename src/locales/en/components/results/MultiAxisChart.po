@@ -21,3 +21,6 @@ msgstr "Back to groups, close group: {name}"
 
 msgid "Pokaż grupę"
 msgstr "Show group"
+
+msgid "Remis"
+msgstr "Tie"

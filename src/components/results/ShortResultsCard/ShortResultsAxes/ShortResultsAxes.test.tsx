@@ -53,7 +53,7 @@ describe("<ShortResultsAxes />", () => {
         />,
       );
 
-      expect(getAxes()[0]).toHaveTextContent("Oś 0— Brak dopasowania");
+      expect(getAxes()[0]).toHaveTextContent("Oś 0— Remis");
     });
   });
 
