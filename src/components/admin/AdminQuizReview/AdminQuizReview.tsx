@@ -41,8 +41,8 @@ export const AdminQuizReview = ({
         aria-label={t`Wczytujemy quiz`}
         className="flex flex-col gap-4"
       >
-        <div className="h-24 animate-pulse rounded-2xl bg-gi-ash" />
-        <div className="h-64 animate-pulse rounded-2xl bg-gi-ash" />
+        <div className="h-24 animate-pulse rounded-2xl bg-gi-ash motion-reduce:animate-none" />
+        <div className="h-64 animate-pulse rounded-2xl bg-gi-ash motion-reduce:animate-none" />
       </div>
     );
 

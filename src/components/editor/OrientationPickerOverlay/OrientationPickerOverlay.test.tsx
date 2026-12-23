@@ -1,4 +1,4 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -92,6 +92,24 @@ describe("<OrientationPickerOverlay />", () => {
   });
 
   describe("on a phone", () => {
+    it("is a dialog named after the place, with the focus kept inside", () => {
+      const { onClose } = setup({ isPhone: true });
+      const sheet = screen.getByRole("dialog", {
+        name: "Wybierz dla Kto decyduje? · Prawa strona",
+      });
+
+      expect(sheet).toHaveAttribute("aria-modal", "true");
+      expect(sheet).toHaveFocus();
+
+      fireEvent.keyDown(sheet, { key: "Tab", shiftKey: true });
+      expect(
+        within(sheet).getByRole("button", { name: "Usuń orientację" }),
+      ).toHaveFocus();
+
+      fireEvent.keyDown(sheet, { key: "Escape" });
+      expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
     it("is a sheet over a dimmed page that closes when pressed", () => {
       const { onClose } = setup({ isPhone: true });
 

@@ -30,6 +30,7 @@ import { getSiteMeta } from "./utils/document/getSiteMeta";
 import { usePageTransitionMark } from "./utils/page-transition/usePageTransitionMark";
 import { listenForStaleChunks } from "./utils/router/listenForStaleChunks";
 import { useOnNavigation } from "./utils/router/useOnNavigation";
+import { usePageFocus } from "./utils/router/usePageFocus";
 import { releaseScrollRoom } from "./utils/scroll/reserveScrollRoom";
 
 import "./index.css";
@@ -137,6 +138,9 @@ export default function App() {
   // until the visitor scrolls.
   useOnNavigation(releaseScrollRoom);
 
+  // Another page takes the focus, so a screen reader says that it came.
+  const mainRef = usePageFocus();
+
   return (
     <I18nProvider i18n={i18n}>
       <ConsentProvider>
@@ -146,7 +150,10 @@ export default function App() {
             <GlossaryProvider>
               <div className={PAGE_FRAME_CLASS_NAME}>
                 <Header routeId={routeId} />
-                <main className="flex-1 has-[>[data-fills-main]]:flex has-[>[data-fills-main]]:flex-col">
+                <main
+                  ref={mainRef}
+                  className="flex-1 outline-none has-[>[data-fills-main]]:flex has-[>[data-fills-main]]:flex-col"
+                >
                   <Outlet />
                 </main>
                 <Footer />

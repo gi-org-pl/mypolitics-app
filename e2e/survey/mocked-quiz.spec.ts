@@ -133,7 +133,10 @@ test.describe("Feature: A mocked quiz of the old site", () => {
 
     await test.step("Then they see the quiz and its categories to pick", async () => {
       await expect(
-        page.getByRole("main").getByText(QUIZ_NAME, { exact: true }),
+        page.getByRole("heading", { level: 1, name: QUIZ_NAME, exact: true }),
+      ).toBeAttached();
+      await expect(
+        page.getByRole("main").getByText(QUIZ_NAME, { exact: true }).last(),
       ).toBeVisible();
 
       for (const category of CATEGORIES) {

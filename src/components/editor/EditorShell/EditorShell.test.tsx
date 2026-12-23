@@ -216,6 +216,21 @@ describe("<EditorShell />", () => {
         ),
       ).toBe(false);
     });
+
+    it("has it in the page's heading, with the focus kept and nothing announced", () => {
+      renderShell(createTestDraft());
+      const title = screen.getByRole("textbox", { name: "Tytuł quizu" });
+
+      title.focus();
+      fireEvent.change(title, { target: { value: "Nowy tytuł" } });
+
+      expect(
+        screen
+          .getByRole("heading", { level: 1, name: "Nowy tytuł" })
+          .closest("[aria-live], [role=status], [role=alert]"),
+      ).toBeNull();
+      expect(title).toHaveFocus();
+    });
   });
 
   describe("when the title is renamed", () => {

@@ -15,6 +15,14 @@ describe("<EditorTitle />", () => {
       );
     });
 
+    it("has it as the heading of the page", () => {
+      renderWithI18n(<EditorTitle title="Jakie miasto?" onRename={vi.fn()} />);
+
+      expect(
+        screen.getByRole("heading", { level: 1, name: "Jakie miasto?" }),
+      ).toBeInTheDocument();
+    });
+
     it("is the place the list of what is left jumps to for the title", () => {
       const { container } = renderWithI18n(
         <EditorTitle title="" onRename={vi.fn()} />,
@@ -31,6 +39,9 @@ describe("<EditorTitle />", () => {
       renderWithI18n(<EditorTitle title="" onRename={vi.fn()} />);
 
       expect(screen.getByPlaceholderText("Bez tytułu")).toHaveValue("");
+      expect(
+        screen.getByRole("heading", { level: 1, name: "Bez tytułu" }),
+      ).toBeInTheDocument();
     });
   });
 
