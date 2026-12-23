@@ -14,6 +14,7 @@ import {
   INFO_DIALOG_TEXT_CLASS_NAME,
   INFO_DIALOG_TITLE_CLASS_NAME,
 } from "@/constants/dialog";
+import { useStableCallback } from "@/utils/function/useStableCallback";
 
 import { COMPASS_CORNERS, COMPASS_POLES } from "../CompassSettings.constants";
 import { CompassNameField } from "./CompassNameField/CompassNameField";
@@ -46,6 +47,7 @@ export const CompassNamesDialog = ({
   onClose,
 }: CompassNamesDialogProps) => {
   const { t, i18n } = useLingui();
+  const close = useStableCallback(onClose);
   const levelLabelId = useId();
   const editing = useCompassNames(module, lang);
   const { names, level } = editing;
@@ -58,7 +60,7 @@ export const CompassNamesDialog = ({
     <DialogPortal>
       <Modal
         isOpen
-        onClose={onClose}
+        onClose={close}
         closeLabel={t`Zamknij`}
         onKeyDown={(event) => {
           if (event.key !== "Escape") return;
