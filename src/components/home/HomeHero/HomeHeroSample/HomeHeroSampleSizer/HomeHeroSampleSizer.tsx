@@ -22,7 +22,7 @@ export const HomeHeroSampleSizer = ({
 }: HomeHeroSampleSizerProps) => (
   <div
     data-testid="home-hero-sample-sizer"
-    className="invisible col-start-1 row-start-1 flex min-w-0 items-center gap-4"
+    className="invisible col-start-1 row-start-1 flex min-w-0 items-center gap-4 max-[360px]:gap-3"
   >
     <OrientationAvatar size="sample" />
     <div ref={ref} className="relative flex min-w-0 grow flex-col gap-2">

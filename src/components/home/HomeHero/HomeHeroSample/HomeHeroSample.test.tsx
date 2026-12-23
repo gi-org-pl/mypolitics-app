@@ -65,6 +65,18 @@ describe("<HomeHeroSample />", () => {
       expect(screen.getByRole("figure")).toHaveClass("overflow-hidden");
     });
 
+    it("gives the names more room on the narrowest phones, the measured ones as much as the drawn one", () => {
+      renderSample();
+
+      expect(screen.getByRole("figure")).toHaveClass("p-5", "max-[360px]:p-4");
+      for (const id of ["home-hero-sample-example", "home-hero-sample-sizer"]) {
+        expect(screen.getByTestId(id)).toHaveClass(
+          "gap-4",
+          "max-[360px]:gap-3",
+        );
+      }
+    });
+
     it("keeps the height of the example assistive technology hears, laying out every name to measure", () => {
       const sizerRef = createRef<HTMLDivElement>();
 
