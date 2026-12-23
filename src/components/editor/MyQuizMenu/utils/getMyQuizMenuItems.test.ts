@@ -63,7 +63,7 @@ describe("getMyQuizMenuItems()", () => {
     ],
     [
       "an older version kept in this browser",
-      { ...DEVICE_PUBLISHED, status: "replaced" },
+      createMyQuiz({ ...DEVICE_PUBLISHED, status: "replaced" }),
       ["Wypróbuj", "Duplikuj", "Eksportuj do pliku", "Usuń"],
     ],
     [
