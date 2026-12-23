@@ -27,6 +27,7 @@ import { useQuestionSlide } from "./utils/useQuestionSlide";
 export const SurveyQuestionSlide = ({
   question,
   position,
+  isExplanationOpen,
 }: SurveyQuestionSlideProps) => {
   const { current, direction, leaving } = useQuestionSlide(
     question,
@@ -64,6 +65,7 @@ export const SurveyQuestionSlide = ({
           <SurveyQuestion
             question={current.text}
             explanation={current.explanation}
+            isExplanationOpen={isExplanationOpen}
           />
         </div>
       </div>

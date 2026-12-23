@@ -13,21 +13,27 @@ import { SurveyQuestionnaireAnswers } from "./SurveyQuestionnaireAnswers";
 const ACKNOWLEDGEMENT_MS = 300;
 const [scaleQuestion, customQuestion] = createSurvey().questions;
 
-const renderAnswers = (question: SurveyQuestion = scaleQuestion) => {
+const renderAnswers = (
+  question: SurveyQuestion = scaleQuestion,
+  givenAnswerId?: string,
+) => {
   const onPress = vi.fn();
   const onAnswer = vi.fn();
   const onSkip = vi.fn();
+  const onContinue = vi.fn();
 
   renderWithI18n(
     <SurveyQuestionnaireAnswers
       question={question}
+      givenAnswerId={givenAnswerId}
       onPress={onPress}
       onAnswer={onAnswer}
       onSkip={onSkip}
+      onContinue={onContinue}
     />,
   );
 
-  return { onPress, onAnswer, onSkip };
+  return { onPress, onAnswer, onSkip, onContinue };
 };
 
 const getGroup = (question: SurveyQuestion = scaleQuestion) =>
@@ -45,6 +51,53 @@ describe("<SurveyQuestionnaireAnswers />", () => {
 
   afterEach(() => {
     vi.useRealTimers();
+  });
+
+  describe("given a question that stays on screen answered", () => {
+    const GIVEN_ID = customQuestion.possibleAnswers[1].id;
+
+    it("marks the given answer, and puts the others out of reach", () => {
+      renderAnswers(customQuestion, GIVEN_ID);
+
+      expect(screen.getByRole("button", { pressed: true })).toHaveTextContent(
+        "Z atomu",
+      );
+      expect(
+        within(getGroup(customQuestion))
+          .getAllByRole("button")
+          .map((answer) => (answer as HTMLButtonElement).disabled),
+      ).toEqual([true, false, true]);
+    });
+
+    it("takes no other answer: neither a press nor a key gives one", () => {
+      const { onPress, onAnswer } = renderAnswers(customQuestion, GIVEN_ID);
+
+      fireEvent.click(screen.getByRole("button", { name: "Z atomu" }));
+      fireEvent.click(screen.getByRole("button", { name: "Z węgla" }));
+      fireEvent.keyDown(document.body, { key: "1", code: "Digit1" });
+      fireEvent.keyDown(document.body, { key: "2", code: "Digit2" });
+      finishAcknowledgement();
+
+      expect(onPress).not.toHaveBeenCalled();
+      expect(onAnswer).not.toHaveBeenCalled();
+    });
+
+    it("goes on with the given answer, by the button in place of the skip button and by its key", () => {
+      const { onSkip, onContinue } = renderAnswers(customQuestion, GIVEN_ID);
+
+      expect(
+        screen.queryByRole("button", { name: "Pomiń" }),
+      ).not.toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("button", { name: "Dalej" }));
+      fireEvent.keyDown(document.body, {
+        key: "ArrowRight",
+        code: "ArrowRight",
+      });
+
+      expect(onContinue.mock.calls).toEqual([[GIVEN_ID], [GIVEN_ID]]);
+      expect(onSkip).not.toHaveBeenCalled();
+    });
   });
 
   describe("given a scale question", () => {
