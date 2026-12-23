@@ -52,6 +52,9 @@ const read = async (id: string) => ({
   survey: (id === LIVE ? identityQuiz : withNewIds(identityQuiz)) as Survey,
 });
 
+const readSections = async (id: string) =>
+  (await read(id)).survey.resultModules;
+
 const statusReply: AxiosAdapter = (config) =>
   createApiReply(200, {
     surveyId: VERSION_ID,
@@ -91,6 +94,7 @@ const run = (
   publishVersion(http, account, draft, LIVE, "Nowy tytuł quizu", {
     createId: () => "new-id",
     read,
+    readSections,
   });
 
 describe("publishVersion()", () => {
@@ -125,6 +129,46 @@ describe("publishVersion()", () => {
         { status: "READY_FOR_REVIEW" },
         { status: "PUBLISHED", reason: "Nowy tytuł quizu" },
       ]);
+    });
+  });
+
+  describe("given a quiz whose sections the API never had", () => {
+    it("adds them all to the version, and removes none", async () => {
+      const { http, routes } = setup({
+        [`POST /v1/survey/${VERSION_ID}/result-sections`]: createApiReply(201, {
+          id: "new-section",
+        }),
+      });
+
+      await expect(
+        publishVersion(http, ADMIN, edited(), LIVE, "Powód", {
+          createId: () => "new-id",
+          read,
+          readSections: async () => [],
+        }),
+      ).resolves.toMatchObject({ ok: true });
+      expect(
+        routes().filter((route) => route.includes("result-sections")),
+      ).toEqual(
+        identityQuiz.resultModules.map(
+          () => `POST /v1/survey/${VERSION_ID}/result-sections`,
+        ),
+      );
+    });
+  });
+
+  describe("given sections of the version that cannot be read", () => {
+    it("is unreachable, and writes nothing to the version", async () => {
+      const { http, routes } = setup();
+
+      await expect(
+        publishVersion(http, ADMIN, edited(), LIVE, "Powód", {
+          createId: () => "new-id",
+          read,
+          readSections: async () => undefined,
+        }),
+      ).resolves.toMatchObject({ ok: false, error: "unreachable" });
+      expect(routes().at(-1)).toBe(`POST /v1/survey/${LIVE}/edit`);
     });
   });
 
@@ -189,6 +233,7 @@ describe("publishVersion()", () => {
       await expect(
         publishVersion(http, ADMIN, edited(), LIVE, "Powód", {
           createId: () => "new-id",
+          readSections,
           read: async (id: string): Promise<SurveyLoadResult> =>
             id === LIVE ? read(id) : { status: SurveyLoadStatus.Failed },
         }),

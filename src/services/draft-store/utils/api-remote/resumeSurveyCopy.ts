@@ -32,8 +32,9 @@ const toContent = ({ questions, sections, ...rest }: SurveyPayload) => ({
 });
 
 // Whether a copy holds just what a write of `attempt` leaves: all of it, or,
-// for a new survey (`isStart`), its first part - the survey goes in one
-// request, its axes and then its result sections one after another.
+// for a new survey (`isStart`), its first part - the survey goes with as many
+// questions as one request takes, then the other questions, its axes and its
+// result sections one after another.
 const isLeftBy = (
   attempt: SurveyPayload,
   copy: SurveyPayload,
@@ -47,6 +48,7 @@ const isLeftBy = (
     isStart
       ? {
           ...whole,
+          questions: whole.questions.slice(0, written.questions.length),
           axes: whole.axes.slice(0, written.axes.length),
           sections: whole.sections.slice(0, written.sections.length),
         }

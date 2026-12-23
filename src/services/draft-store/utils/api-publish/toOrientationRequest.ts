@@ -1,7 +1,3 @@
-import {
-  ORIENTATION_COLOR_ORDER,
-  ORIENTATION_PALETTE,
-} from "@/constants/color";
 import { API_ORIENTATION_TYPES, EMPTY_API_TEXT } from "@/constants/draft-store";
 import type { OrientationDraft, QuizDraft } from "@/types/quiz-draft";
 import type {
@@ -24,9 +20,9 @@ import { toTranslatableText } from "./toTranslatableText";
 
 const FALLBACK_TYPE: ApiOrientationType = "OTHER";
 
-// The colour a new orientation starts with, for one that has none: the API
-// requires a colour.
-const FALLBACK_COLOR = ORIENTATION_PALETTE[ORIENTATION_COLOR_ORDER[0] - 1];
+// White, for an orientation with no colour: the API requires one, and the app
+// reads white back as none (`toOrientationColor`).
+const NO_COLOR = "#FFFFFF";
 
 const GENDERED_NAME_KEYS = ["name.m", "name.f"];
 
@@ -124,7 +120,7 @@ export const toOrientationRequest = (
     ),
     color:
       toApiColor(readConfig("orientation", orientation.config, "color")) ??
-      FALLBACK_COLOR,
+      NO_COLOR,
     ...(explanation ? { explanation } : {}),
     ...(longDescription ? { longDescription } : {}),
     ...(slogan ? { slogan } : {}),

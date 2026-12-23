@@ -282,6 +282,20 @@ describe("resumeSurveyCopy()", () => {
       });
     });
 
+    it("goes on from a survey whose questions were still being written", async () => {
+      const held = { ...start, questions: [], axes: [] };
+
+      await expect(resume(link, held)).resolves.toMatchObject({
+        ok: true,
+        value: {
+          surveyId: link.surveyId,
+          sent: held,
+          questionIds: {},
+          fingerprint: toFingerprint(held),
+        },
+      });
+    });
+
     it.each([
       ["was changed since", { ...start, fields: SENT.fields }, {}],
       ["is not the sender's", start, { owned: [] }],

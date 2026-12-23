@@ -1,11 +1,15 @@
 import type { AxiosInstance } from "axios";
 
-import { SURVEY_WRITE_ENDPOINTS } from "@/constants/draft-store";
+import {
+  MAX_SURVEY_REQUEST_BYTES,
+  SURVEY_WRITE_ENDPOINTS,
+} from "@/constants/draft-store";
 import { createdEntitySchema } from "@/services/draft-store/schemas/createdEntity";
 import type { PublicationLink, SurveyPayload } from "@/types/survey-publish";
 
 import { assertSenderDraft, type Sender } from "./assertSenderDraft";
 import { remapIds } from "./remapIds";
+import { splitQuestionsBySize } from "./splitQuestionsBySize";
 
 interface WriteOptions {
   createId: () => string;
@@ -15,8 +19,9 @@ interface WriteOptions {
 }
 
 // Makes a new survey on the API from the payload, in the API's order of
-// writes: the survey with its categories, orientations and questions, then
-// its axes, then its result sections. Every part gets an id of its own. The
+// writes: the survey with its categories, orientations and questions - as many
+// as one request takes, the others then one by one - then its axes, then its
+// result sections. Every part gets an id of its own. The
 // survey is checked to be the person's draft before anything else is
 // written - the creator's own draft, or an admin session's draft with no
 // owner. Rejects with the failing request's error; `onProgress` has been
@@ -39,14 +44,23 @@ export const writeSurveyCopy = async (
     ]),
   );
 
-  const { data } = await http.post<unknown>(SURVEY_WRITE_ENDPOINTS.surveys, {
+  const survey = {
     ...payload.fields,
     categories: remapIds(payload.categories, ids),
     orientations: remapIds(payload.orientations, ids),
-    questions: payload.questions.map(({ draftId: questionId, request }) => ({
+  };
+  const { together, after } = splitQuestionsBySize(
+    survey,
+    payload.questions.map(({ draftId: questionId, request }) => ({
       id: questionIds[questionId],
       ...remapIds(request, ids),
     })),
+    MAX_SURVEY_REQUEST_BYTES,
+  );
+
+  const { data } = await http.post<unknown>(SURVEY_WRITE_ENDPOINTS.surveys, {
+    ...survey,
+    questions: together,
   });
   const surveyId = createdEntitySchema.parse(data).id;
   const link: PublicationLink = {
@@ -70,6 +84,9 @@ export const writeSurveyCopy = async (
     payload.fields.defaultLanguage,
     sender,
   );
+
+  for (const question of after)
+    await http.post(SURVEY_WRITE_ENDPOINTS.questions(surveyId), question);
 
   for (const axis of payload.axes)
     await http.post(SURVEY_WRITE_ENDPOINTS.axes(surveyId), remapIds(axis, ids));
