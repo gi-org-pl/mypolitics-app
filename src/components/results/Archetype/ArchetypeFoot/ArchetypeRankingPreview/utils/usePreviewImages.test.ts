@@ -14,12 +14,15 @@ const ranking = ["a", "b", "c", "d", "e"].map((id) =>
   archetype(id, `${id}.png`),
 );
 
+const getUrls = ({ images }: ReturnType<typeof usePreviewImages>) =>
+  images.map(({ imageUrl }) => imageUrl);
+
 describe("usePreviewImages()", () => {
   describe("given a ranking", () => {
     it("returns the images of the preview", () => {
       const { result } = renderHook(() => usePreviewImages(ranking));
 
-      expect(result.current.images).toEqual(["a.png", "b.png", "c.png"]);
+      expect(getUrls(result.current)).toEqual(["a.png", "b.png", "c.png"]);
     });
 
     it("skips archetypes without an image", () => {
@@ -27,7 +30,7 @@ describe("usePreviewImages()", () => {
         usePreviewImages([archetype("x"), ...ranking]),
       );
 
-      expect(result.current.images).toEqual(["a.png", "b.png", "c.png"]);
+      expect(getUrls(result.current)).toEqual(["a.png", "b.png", "c.png"]);
     });
   });
 
@@ -37,7 +40,7 @@ describe("usePreviewImages()", () => {
 
       act(() => result.current.markFailed("b.png"));
 
-      expect(result.current.images).toEqual(["a.png", "c.png", "d.png"]);
+      expect(getUrls(result.current)).toEqual(["a.png", "c.png", "d.png"]);
     });
 
     it("remembers every failure", () => {
@@ -47,7 +50,7 @@ describe("usePreviewImages()", () => {
       act(() => result.current.markFailed("d.png"));
       act(() => result.current.markFailed("a.png"));
 
-      expect(result.current.images).toEqual(["c.png", "e.png"]);
+      expect(getUrls(result.current)).toEqual(["c.png", "e.png"]);
     });
 
     it("counts two failures reported at once", () => {
@@ -58,7 +61,7 @@ describe("usePreviewImages()", () => {
         result.current.markFailed("b.png");
       });
 
-      expect(result.current.images).toEqual(["c.png", "d.png", "e.png"]);
+      expect(getUrls(result.current)).toEqual(["c.png", "d.png", "e.png"]);
     });
   });
 
@@ -72,7 +75,7 @@ describe("usePreviewImages()", () => {
       act(() => result.current.markFailed("b.png"));
       rerender({ entries: ranking.slice(1) });
 
-      expect(result.current.images).toEqual(["c.png", "d.png", "e.png"]);
+      expect(getUrls(result.current)).toEqual(["c.png", "d.png", "e.png"]);
     });
   });
 });
