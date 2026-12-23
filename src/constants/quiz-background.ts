@@ -10,6 +10,13 @@ import type {
 // quizzes (src/index.css). The light base is the tonal band of the landing
 // design (Figma 7263:2), a step lighter than `gi-ash`.
 
+// The seeds of the quizzes whose address has changed, by slug: the background
+// and the example results are drawn from it (`getQuizSeed`), so a quiz looks
+// the same at its new address.
+export const QUIZ_SEEDS: Readonly<Record<string, string>> = {
+  "qt-2025": "mypolitics",
+};
+
 export const QUIZ_BACKGROUND_STYLES: readonly QuizBackgroundStyle[] = [
   "converge",
   "branches",

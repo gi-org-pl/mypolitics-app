@@ -72,6 +72,31 @@ describe("<ArchetypeRankingPreview />", () => {
     });
   });
 
+  describe("given an archetype with an emoji avatar and no image", () => {
+    it("draws the avatar in its place", () => {
+      render(
+        <ArchetypeRankingPreview
+          ranking={[
+            {
+              orientation: createOrientation("statue", "Wolność", {
+                avatar: { kind: "emoji", emoji: "🗽" },
+              }),
+            },
+            archetype("b", "b.png"),
+          ]}
+        />,
+      );
+
+      expect(
+        screen.getAllByTestId("archetype-ranking-preview-image")[0],
+      ).toHaveTextContent("🗽");
+      expect(getSources()).toEqual([undefined, "b.png"]);
+      expect(
+        screen.queryByTestId("archetype-ranking-preview-more"),
+      ).not.toBeInTheDocument();
+    });
+  });
+
   describe("given two archetypes with the same image", () => {
     it("renders both", () => {
       const errors = vi.spyOn(console, "error").mockImplementation(() => {});

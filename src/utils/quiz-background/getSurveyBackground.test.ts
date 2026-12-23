@@ -23,11 +23,11 @@ describe("getSurveyBackground", () => {
   it("is seeded by the slug the app keeps for the project, whatever the type of the quiz", () => {
     const survey = createSurvey({
       isOfficial: false,
-      projectId: QUIZ_PROJECT_IDS.mypolitics,
+      projectId: QUIZ_PROJECT_IDS["qt-2025"],
       slugs: [],
     });
 
-    expect(getSurveyBackground(survey).slug).toBe("mypolitics");
+    expect(getSurveyBackground(survey).slug).toBe("qt-2025");
   });
 
   it("is seeded by the identifier of a quiz with no address", () => {

@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import { startNewVersion } from "@/services/owner-quizzes/client/startNewVersion";
 import { SurveyLoadStatus } from "@/types/survey";
+import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
 import { identityQuiz } from "@/utils/running-state/identityQuiz.fixtures";
 
 import { importNewVersion } from "./importNewVersion";
@@ -45,6 +46,25 @@ describe("importNewVersion()", () => {
       expect(createLinked).toHaveBeenCalledWith(
         expect.objectContaining({ id: VERSION_ID }),
         VERSION_ID,
+      );
+    });
+
+    it("leaves the draft the published quiz was made from as it is", async () => {
+      const store = createMemoryDraftStore();
+      const original = createTestDraft();
+      await store.create(original);
+      const before = await store.load(original.id);
+
+      await importNewVersion(
+        "published",
+        { ...store, createLinked: store.create },
+        http,
+        read,
+      );
+
+      expect(await store.load(original.id)).toEqual(before);
+      expect((await store.list()).map(({ id }) => id).sort()).toEqual(
+        [original.id, VERSION_ID].sort(),
       );
     });
 

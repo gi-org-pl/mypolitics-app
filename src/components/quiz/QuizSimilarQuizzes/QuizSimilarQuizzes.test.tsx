@@ -55,7 +55,7 @@ describe("<QuizSimilarQuizzes />", () => {
 
   describe("given the identity quiz", () => {
     it("offers the three most popular other quizzes of its category", () => {
-      renderKnown("mypolitics");
+      renderKnown("qt-2025");
 
       expect(
         screen.getByRole("heading", { level: 2, name: "Podobne quizy" }),
@@ -85,7 +85,7 @@ describe("<QuizSimilarQuizzes />", () => {
       vi.mocked(quizCatalogueStore.read).mockResolvedValueOnce(
         getPreparedQuizEntries(),
       );
-      const { container } = renderSection("mypolitics");
+      const { container } = renderSection("qt-2025");
 
       expect(container.querySelector("section")).toHaveAttribute(
         "aria-busy",
@@ -102,7 +102,7 @@ describe("<QuizSimilarQuizzes />", () => {
       vi.mocked(quizCatalogueStore.read).mockRejectedValueOnce(
         new Error("no API"),
       );
-      const { container } = renderSection("mypolitics");
+      const { container } = renderSection("qt-2025");
 
       await waitFor(() =>
         expect(container.querySelector("section")).toBeNull(),
@@ -112,7 +112,7 @@ describe("<QuizSimilarQuizzes />", () => {
 
   describe("when a card's start is pressed", () => {
     it("opens the landing page of that quiz", () => {
-      const { router } = renderKnown("mypolitics");
+      const { router } = renderKnown("qt-2025");
 
       fireEvent.click(within(getCards()[0] as HTMLElement).getByRole("link"));
 
@@ -122,7 +122,7 @@ describe("<QuizSimilarQuizzes />", () => {
 
   describe("given the band of the section", () => {
     it("draws the light band", () => {
-      const { container } = renderKnown("mypolitics");
+      const { container } = renderKnown("qt-2025");
 
       expect(container.querySelector("section > [data-style]")).not.toBeNull();
     });

@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 
 import { DialogPortal } from "@/components/shared/DialogPortal/DialogPortal";
 import { SlideConfirmModal } from "@/components/shared/SlideConfirmModal/SlideConfirmModal";
+import { useStableCallback } from "@/utils/function/useStableCallback";
 import { OrientationDeleteDescription } from "./OrientationDeleteDescription/OrientationDeleteDescription";
 import {
   ORIENTATION_FORM_CLASS_NAME,
@@ -40,6 +41,7 @@ export const OrientationForm = ({
   onClose,
 }: OrientationFormProps) => {
   const { t } = useLingui();
+  const close = useStableCallback(onClose);
   const idPrefix = useId();
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
   const form = useOrientationForm(
@@ -59,7 +61,7 @@ export const OrientationForm = ({
       <DialogPortal>
         <Modal
           isOpen={isOpen && !isConfirmingDelete}
-          onClose={onClose}
+          onClose={close}
           closeLabel={t`Zamknij`}
           initialFocusRef={nameRef}
           className={ORIENTATION_FORM_CLASS_NAME}

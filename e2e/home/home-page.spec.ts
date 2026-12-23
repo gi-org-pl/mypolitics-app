@@ -35,7 +35,7 @@ const HOME_PATH = "/";
 const LIST_PATH = "/quizzes";
 const HERO_QUIZ = "Quiz Tożsamościowy";
 const HERO_START = "Rozpocznij quiz";
-const HERO_START_ADDRESS = "/surveys/mypolitics";
+const HERO_START_ADDRESS = "/surveys/qt-2025";
 const HERO_FACTS = ["102 pytania", "ok. 15 min"];
 const SAMPLE_RESULT = "Przykładowy wynik";
 // The two quizzes featured under the hero.

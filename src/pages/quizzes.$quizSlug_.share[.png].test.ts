@@ -10,7 +10,7 @@ const load = (quizSlug: string) =>
 describe("the share image route", () => {
   describe("given the slug of a quiz the app has a page for", () => {
     it("answers with a PNG", async () => {
-      const response = await load("mypolitics");
+      const response = await load("qt-2025");
       const png = new Uint8Array(await response.arrayBuffer());
 
       expect(response.status).toBe(200);
@@ -20,7 +20,7 @@ describe("the share image route", () => {
   });
 
   describe("given a slug the app does not know, or in another letter case", () => {
-    it.each(["wyborczy-2023", "MyPolitics"])(
+    it.each(["wyborczy-2023", "QT-2025"])(
       "answers 404 for %j",
       async (slug) => {
         await expect(load(slug)).rejects.toMatchObject({ status: 404 });

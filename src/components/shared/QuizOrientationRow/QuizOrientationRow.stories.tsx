@@ -6,8 +6,7 @@ import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { QuizOrientationRow } from "./QuizOrientationRow";
 
 const IDENTITY =
-  QUIZ_CATALOGUE.find((quiz) => quiz.slug === "mypolitics") ??
-  QUIZ_CATALOGUE[0];
+  QUIZ_CATALOGUE.find((quiz) => quiz.slug === "qt-2025") ?? QUIZ_CATALOGUE[0];
 
 const meta = {
   title: "Shared/QuizOrientationRow",

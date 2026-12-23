@@ -15,7 +15,7 @@ const meta = {
   ],
   args: {
     ownPath: "/results/own?compare=own.a.b",
-    quizPath: "/surveys/mypolitics?compare=a.b",
+    quizPath: "/surveys/qt-2025?compare=a.b",
   },
 } satisfies Meta<typeof ComparisonJoin>;
 

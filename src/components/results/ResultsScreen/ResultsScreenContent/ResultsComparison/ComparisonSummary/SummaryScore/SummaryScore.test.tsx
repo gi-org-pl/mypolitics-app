@@ -39,6 +39,20 @@ describe("<SummaryScore />", () => {
     });
   });
 
+  describe("given an orientation of a quiz with one question", () => {
+    it("counts the questions in the singular", () => {
+      renderWithI18n(
+        <SummaryScore
+          mode={ComparisonMode.Orientation}
+          score={100}
+          counts={{ answered: 1, total: 1 }}
+        />,
+      );
+
+      expect(screen.getByText("Odpowiedzi na 1 z 1 pytania")).toBeVisible();
+    });
+  });
+
   describe("given no score", () => {
     it("says that nothing can be compared", () => {
       renderWithI18n(

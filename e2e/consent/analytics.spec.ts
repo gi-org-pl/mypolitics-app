@@ -18,8 +18,8 @@ test.use({ storageState: { cookies: [], origins: [] } });
 
 // The landing page of a quiz, which reports the quiz seen, and its
 // questionnaire, which reports the quiz finished.
-const QUIZ_PATH = "/quizzes/mypolitics";
-const SURVEY_PATH = "/surveys/mypolitics";
+const QUIZ_PATH = "/quizzes/qt-2025";
+const SURVEY_PATH = "/surveys/qt-2025";
 
 test.describe("Feature: Analytics behind cookie consent", () => {
   test("Scenario: Nothing is measured before and after refusing", async ({

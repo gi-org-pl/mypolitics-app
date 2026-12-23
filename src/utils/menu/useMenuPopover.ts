@@ -11,7 +11,8 @@ import { moveMenuFocus } from "./moveMenuFocus";
 
 // The open state of a menu that a pill opens over the page - or that
 // another control opens for the pill: it closes on a press outside it and
-// on Escape, which gives the focus back to the pill.
+// on Escape, which gives the focus back to the pill and does not reach what
+// is around the menu.
 // While it is open, the arrow keys, Home and End move the focus between its
 // items.
 export const useMenuPopover = () => {
@@ -55,6 +56,7 @@ export const useMenuPopover = () => {
       if (!isOpen) return;
 
       if (event.key === "Escape") {
+        event.stopPropagation();
         setIsOpen(false);
         buttonRef.current?.focus();
         return;

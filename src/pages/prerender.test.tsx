@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { LLMS_PATHS, PRERENDER_PATHS } from "@/constants/seo";
-import App from "@/root";
+import App, { ErrorBoundary } from "@/root";
 import type { QuizListPageProps } from "@/types/quiz-catalogue";
 import { getPreparedQuizEntries } from "@/utils/vitest/getPreparedQuizEntries.fixtures";
 
@@ -42,11 +42,21 @@ const withQuizzes =
 // window, no document and no storage. A component that reaches for one of
 // them while rendering breaks the build, so each page is rendered here the
 // same way: to a string, in an environment without a DOM.
-const renderPage = (path: string, quizzes: typeof QUIZZES | null = QUIZZES) => {
+const renderPage = (
+  path: string,
+  {
+    quizzes = QUIZZES,
+    RootErrorBoundary,
+  }: {
+    quizzes?: typeof QUIZZES | null;
+    RootErrorBoundary?: ComponentType;
+  } = {},
+) => {
   const Stub = createRoutesStub([
     {
       path: "/",
       Component: App,
+      ErrorBoundary: RootErrorBoundary,
       children: [
         { index: true, Component: withQuizzes(HomePage, quizzes) },
         { path: "quizzes", Component: withQuizzes(QuizListPage, quizzes) },
@@ -96,13 +106,19 @@ describe("prerendered pages", () => {
       expect(html).toContain("<main");
       expect(html).toContain("<footer");
     });
+
+    it("is the same HTML with the error screen of the app in place", () => {
+      expect(renderPage(path, { RootErrorBoundary: ErrorBoundary })).toBe(
+        renderPage(path),
+      );
+    });
   });
 
   describe("given an API that did not answer the build", () => {
     it.each([PATHS.home, PATHS.quizzes, PATHS.edu, PATHS.eduGuide])(
       "renders %s without its quizzes",
       (path) => {
-        const html = renderPage(path, null);
+        const html = renderPage(path, { quizzes: null });
 
         expect(html).toContain("<h1");
         expect(html).not.toContain('href="/quizzes/filozoficzny"');
@@ -112,7 +128,7 @@ describe("prerendered pages", () => {
 
   describe("given the page of a quiz", () => {
     it("renders the loading state of the quiz, which hydration starts from", () => {
-      expect(renderPage("/quizzes/mypolitics")).toContain('role="status"');
+      expect(renderPage("/quizzes/qt-2025")).toContain('role="status"');
     });
   });
 

@@ -79,7 +79,7 @@ describe("toQuizListEntry()", () => {
     it("takes the app's own slug", () => {
       expect(
         read({ project: { id: "5ab50822-e95e-4c7c-a1d6-14aceb68f108" } }).slug,
-      ).toBe("mypolitics");
+      ).toBe("qt-2025");
     });
   });
 

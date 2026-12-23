@@ -15,8 +15,8 @@ startWithDecidedConsent();
 // the one its slug names (its project).
 
 const HOME_PATH = "/";
-const LANDING_PATH = "/quizzes/mypolitics";
-const QUIZ_PATH = "/surveys/mypolitics";
+const LANDING_PATH = "/quizzes/qt-2025";
+const QUIZ_PATH = "/surveys/qt-2025";
 const CATEGORIES_PROMPT = "Wybierz 1 najważniejszy dla Ciebie temat.";
 const CONTINUE = "Kontynuuj quiz";
 const [FIRST_QUESTION, SECOND_QUESTION, THIRD_QUESTION] = QUESTIONS;

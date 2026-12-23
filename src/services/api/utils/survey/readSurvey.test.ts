@@ -97,6 +97,13 @@ describe("readSurvey()", () => {
       expect(read({ status: 7 }).status).toBeUndefined();
     });
 
+    it("reads when this version of the quiz was made", () => {
+      const createdAt = "2026-01-01T10:00:00.000Z";
+
+      expect(read({ createdAt }).createdAt).toBe(createdAt);
+      expect(read({ createdAt: 7 }).createdAt).toBeUndefined();
+    });
+
     it("reads the slugs in their order, and has none when there are none or they are not a list", () => {
       expect(read({ slugs: ["woda", " deszcz ", 7, ""] }).slugs).toEqual([
         "woda",
@@ -271,6 +278,7 @@ describe("readSurvey()", () => {
         "averageFinishTime",
         "axes",
         "categories",
+        "createdAt",
         "defaultLanguage",
         "description",
         "id",

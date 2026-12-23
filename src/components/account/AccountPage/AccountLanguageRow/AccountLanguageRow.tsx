@@ -41,7 +41,7 @@ export const AccountLanguageRow = ({ language }: AccountLanguageRowProps) => {
               label: <LanguageCode code={option.code} name={t(option.name)} />,
             }))}
             value={choice.value}
-            isDisabled={choice.isSaving}
+            isBusy={choice.isSaving}
             onChange={(id) => void choice.choose(id as AccountLanguage)}
           />
         </div>

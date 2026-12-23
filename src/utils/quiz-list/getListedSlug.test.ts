@@ -9,9 +9,20 @@ describe("getListedSlug()", () => {
     });
   });
 
-  describe("given none that can be read", () => {
-    it.each([undefined, [], [" "], [5]])("gives nothing (%o)", (slugs) => {
-      expect(getListedSlug({ slugs })).toBeUndefined();
+  describe("given a first slug the app opens no quiz at", () => {
+    it("takes the next one", () => {
+      expect(getListedSlug({ slugs: ["mypolitics", "qt-2025"] })).toBe(
+        "qt-2025",
+      );
     });
+  });
+
+  describe("given none that can be read", () => {
+    it.each([undefined, [], [" "], [5], ["mypolitics"]])(
+      "gives nothing (%o)",
+      (slugs) => {
+        expect(getListedSlug({ slugs })).toBeUndefined();
+      },
+    );
   });
 });

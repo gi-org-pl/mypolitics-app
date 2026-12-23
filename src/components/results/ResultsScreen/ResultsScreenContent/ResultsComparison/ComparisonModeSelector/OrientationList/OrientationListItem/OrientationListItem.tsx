@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 import chevronDownIcon from "@/assets/icons/chevron-down.svg";
@@ -56,7 +57,7 @@ export const OrientationListItem = ({
             id={coverageId}
             className="text-sm leading-5 text-gi-light-primary"
           >
-            {t`Odpowiedzi na ${coverage.answered} z ${coverage.total} pytań`}
+            {t`Odpowiedzi na ${coverage.answered} z ${plural(coverage.total, { one: "# pytania", few: "# pytań", many: "# pytań", other: "# pytania" })}`}
           </span>
         )}
       </span>

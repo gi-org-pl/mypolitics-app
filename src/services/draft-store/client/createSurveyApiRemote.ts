@@ -59,8 +59,9 @@ const fail = (
 // (the session cookie). A copy its owner can still edit (a draft, or one
 // sent back for fixes) is updated in place; any other - published, rejected
 // or removed - is left alone, and a new survey is written. A write is
-// refused before anything is sent for a person without a session and for a
-// quiz in a language the API does not have. An admin session sends like a
+// refused before anything is sent for a person without a session, for a
+// creator whose draft another account keeps, and for a quiz in a language
+// the API does not have. An admin session sends like a
 // creator, except that the API gives its new survey no owner: the survey is
 // then read by its id, not from the account's list, and the moderation panel
 // is where it is found. The logo and the banner go to the API only from an
@@ -85,12 +86,20 @@ export const createSurveyApiRemote = (
     known: PublicationLink | undefined,
     isSave: boolean,
   ): Promise<RemoteResult<PublicationLink>> => {
-    const account = await getCurrentAccount(http).catch(() => null);
+    // A save made while the session cannot be read is tried again later.
+    const account = await getCurrentAccount(http).catch(() =>
+      isSave ? undefined : null,
+    );
 
+    if (account === undefined) return fail("unreachable");
     if (!account) return fail("signed-out");
     const isAdmin = hasAdminSession(account);
 
     if (isSave && isAdmin) return fail("forbidden");
+    if (!isAdmin && known?.accountId && known.accountId !== account.id)
+      return fail("forbidden");
+
+    const accountId = isAdmin ? known?.accountId : account.id;
 
     const built = toSurveyPayload(draft);
 
@@ -124,9 +133,11 @@ export const createSurveyApiRemote = (
 
     if (!payload) return fail("untitled");
 
+    const isPartial = !isDeepEqual(payload, full);
+
     // Nothing to write: the account has the copy as this browser knows it.
     if (canUpdate && link?.sent && isDeepEqual(link.sent, payload))
-      return { ok: true, value: link };
+      return { ok: true, value: { ...link, accountId, isPartial } };
 
     // The copy being written: none until a new survey exists.
     let progress = canUpdate ? link : undefined;
@@ -145,7 +156,7 @@ export const createSurveyApiRemote = (
               createId,
               previous: link,
               onProgress: (written) => {
-                progress = written;
+                progress = { ...written, accountId };
               },
               sender: { accountId: account.id, isAdmin },
             });
@@ -157,6 +168,8 @@ export const createSurveyApiRemote = (
         ok: true,
         value: {
           ...copy,
+          accountId,
+          isPartial,
           status: state?.status ?? copy.status,
           fingerprint: state?.fingerprint,
         },

@@ -58,11 +58,8 @@ describe("pickHomeQuizzes()", () => {
   describe("given no quiz tagged for the hero", () => {
     it("takes the identity quiz when it is among them", () => {
       expect(
-        pickSlugs([
-          quiz("other", 2, "listing"),
-          quiz("mypolitics", 1, "listing"),
-        ]),
-      ).toMatchObject({ hero: "mypolitics", others: ["other"] });
+        pickSlugs([quiz("other", 2, "listing"), quiz("qt-2025", 1, "listing")]),
+      ).toMatchObject({ hero: "qt-2025", others: ["other"] });
     });
 
     it("leaves the hero without a quiz otherwise", () => {

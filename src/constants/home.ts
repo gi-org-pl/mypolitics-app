@@ -48,6 +48,8 @@ import type { PartnerSection } from "@/components/home/PartnersList/PartnersList
 import type { HomePressEntry, HomeQuiz } from "@/types/home";
 import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
 
+import { HERO_ADDRESS_FORMER_QUIZ } from "./redirects";
+
 // The content of the home page is static until the API that serves it exists.
 
 // The wall of partners and media of the home page (the owner's split of
@@ -367,13 +369,10 @@ export const HOME_PRESS: readonly HomePressEntry[] = [
   },
 ];
 
-// The quiz the home page features above the others, in its hero.
-export const HOME_FEATURED_QUIZ_SLUG = "mypolitics";
-
 // What the hero says of the identity quiz while the list of quizzes is not
 // there: its name and its address, without its facts and its identities.
 export const HOME_HERO_FALLBACK: QuizCatalogueEntry = {
-  slug: HOME_FEATURED_QUIZ_SLUG,
+  slug: HERO_ADDRESS_FORMER_QUIZ,
   name: msg`Quiz Tożsamościowy`,
   category: "social",
   tags: [],
@@ -405,7 +404,7 @@ export const HOME_HERO_SAMPLE_SLIDE_MS = 450;
 // The quizzes of the home page before the catalogue (#615): the landing pages
 // of the quizzes the catalogue does not hold yet still read them.
 export const FEATURED_QUIZ: HomeQuiz = {
-  id: "mypolitics",
+  id: "qt-2025",
   name: msg`myPolitics`,
   categories: [],
   logoUrl: myPoliticsLogo,

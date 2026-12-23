@@ -70,7 +70,14 @@ export const QuizList = ({
           onChange={list.changeFilters}
           onClear={list.clearOptions}
         />
-        <div role="tabpanel" id={panel.id} aria-labelledby={panel.labelledBy}>
+        <div
+          ref={list.panelRef}
+          role="tabpanel"
+          id={panel.id}
+          aria-labelledby={panel.labelledBy}
+          tabIndex={-1}
+          className="outline-none"
+        >
           {status !== "ready" && (
             <QuizListPlaceholder
               status={status}

@@ -82,7 +82,7 @@ describe("<EduPage />", () => {
         "/quizzes/history",
       ]);
       expect(readHrefs("Quizy partnerów")).toHaveLength(7);
-      expect(readHrefs("Quizy partnerów")).not.toContain("/quizzes/mypolitics");
+      expect(readHrefs("Quizy partnerów")).not.toContain("/quizzes/qt-2025");
     });
   });
 

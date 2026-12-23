@@ -10,7 +10,7 @@
 // and its head in `QUIZ_HEADS` (`page-heads.ts`); a test checks both name the
 // same quizzes.
 export const QUIZ_PROJECT_IDS: Record<string, string> = {
-  mypolitics: "5ab50822-e95e-4c7c-a1d6-14aceb68f108",
+  "qt-2025": "5ab50822-e95e-4c7c-a1d6-14aceb68f108",
   prezydencki2025: "69ef6c38-7292-4096-a9ef-a58e682dbfde",
 };
 

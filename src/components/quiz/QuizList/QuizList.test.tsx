@@ -135,6 +135,7 @@ describe("<QuizList />", () => {
       expect(
         screen.queryByRole("list", { name: "Wybrane filtry" }),
       ).not.toBeInTheDocument();
+      expect(screen.getByRole("tabpanel")).toHaveFocus();
     });
   });
 
@@ -149,6 +150,7 @@ describe("<QuizList />", () => {
         "/quizzes/mypolitics",
         "/quizzes/prezydencki2025",
       ]);
+      expect(screen.getByRole("tabpanel")).toHaveFocus();
     });
   });
 
@@ -216,6 +218,7 @@ describe("<QuizList />", () => {
 
       expect(screen.getByRole("searchbox")).toHaveValue("");
       expect(quizHrefs()).toHaveLength(3);
+      expect(screen.getByRole("tabpanel")).toHaveFocus();
     });
   });
 });

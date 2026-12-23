@@ -4,6 +4,7 @@ import type { ComponentType } from "react";
 import { MemoryRouter } from "react-router";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
+import identityLogo from "@/assets/icons/quiz-logo-tozsamosc-colour-on-dark.svg";
 import { AuthDialogProvider } from "@/components/shared/AuthDialogProvider/AuthDialogProvider";
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
 import { apiClient } from "@/services/api/client/apiClient";
@@ -175,7 +176,7 @@ describe("a quiz published and tagged after the site was built", () => {
   });
 
   describe("given an identity quiz without a tag in the API", () => {
-    it("opens the home page with that quiz and its facts", async () => {
+    it("opens the home page with that quiz, its logo, its copy and its facts", async () => {
       apiClient.defaults.adapter = routeRequests({
         "GET /v1/survey": createApiReply(200, []),
         [`GET /v1/project/${identityQuizProject.id}`]: createApiReply(200, {
@@ -193,8 +194,18 @@ describe("a quiz published and tagged after the site was built", () => {
       openPage(HomePage);
 
       expect(
-        await screen.findByRole("heading", { level: 1, name: TITLE }),
+        within(
+          await screen.findByRole("heading", { level: 1, name: TITLE }),
+        ).getByRole("img"),
+      ).toHaveAttribute("src", identityLogo);
+      expect(
+        screen.getByText(
+          "Najbardziej zaawansowany test poglądów politycznych.",
+        ),
       ).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: "Rozpocznij quiz" }),
+      ).toHaveAttribute("href", "/surveys/qt-2025");
       expect(screen.getAllByText("3 pytania")).not.toHaveLength(0);
     });
   });

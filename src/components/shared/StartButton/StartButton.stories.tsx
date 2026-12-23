@@ -31,7 +31,7 @@ const meta: Meta<typeof StartButton> = {
     shape: "pill",
     tone: "primary",
     label: "Rozpocznij quiz",
-    to: "/surveys/mypolitics",
+    to: "/surveys/qt-2025",
   },
 };
 

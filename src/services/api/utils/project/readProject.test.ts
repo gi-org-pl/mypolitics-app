@@ -106,6 +106,21 @@ describe("readProject()", () => {
       },
     );
 
+    it("carries the published versions of its quiz, in the order of the reply", () => {
+      const surveys = [
+        { id: "v1", createdAt: "2025-04-28T19:12:01.889Z" },
+        { id: "v2", createdAt: "2025-05-10T08:00:00.000Z" },
+      ];
+
+      expect(
+        read({
+          id: PROJECT_ID,
+          latestSurveyId: SURVEY_ID,
+          surveys: surveys.map((survey) => ({ ...survey, title: "Quiz" })),
+        }).publishedSurveys,
+      ).toEqual(surveys);
+    });
+
     it("carries nothing else of the reply", () => {
       expect(
         Object.keys(
@@ -115,12 +130,23 @@ describe("readProject()", () => {
             latestSurveyId: SURVEY_ID,
             createdAt: "2025-04-28T19:12:01.889Z",
             totalSolvedSurveys: 375_639,
-            surveys: [{ id: SURVEY_ID, version: "mp-qt-1" }],
+            surveys: [
+              {
+                id: SURVEY_ID,
+                version: "mp-qt-1",
+                createdAt: "2025-04-28T19:12:01.889Z",
+              },
+            ],
             defaultLanguage: "pl",
             supportedLanguages: ["pl"],
           }),
         ).sort(),
-      ).toEqual(["id", "latestSurveyId", "totalSolvedSurveys"]);
+      ).toEqual([
+        "id",
+        "latestSurveyId",
+        "publishedSurveys",
+        "totalSolvedSurveys",
+      ]);
     });
   });
 
@@ -144,7 +170,7 @@ describe("readProject()", () => {
   describe("given the live shapes", () => {
     it("reads the project of the identity quiz", () => {
       expect(
-        readProject(identityQuizProject, QUIZ_PROJECT_IDS.mypolitics),
+        readProject(identityQuizProject, QUIZ_PROJECT_IDS["qt-2025"]),
       ).toEqual({
         status: SurveyLoadStatus.Ready,
         project: {

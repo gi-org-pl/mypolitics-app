@@ -154,6 +154,7 @@ describe("<HomeQuizzes />", () => {
 
       expect(screen.getByRole("searchbox")).toHaveValue("");
       expect(tile()).toHaveAttribute("href", "/quizzes");
+      expect(screen.getByRole("tabpanel")).toHaveFocus();
     });
   });
 

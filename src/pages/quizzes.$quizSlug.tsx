@@ -2,8 +2,10 @@ import { useLingui } from "@lingui/react";
 import { useEffect } from "react";
 import { type MetaArgs, Navigate, useLocation, useParams } from "react-router";
 
+import { HeroAddressRedirect } from "@/components/quiz/HeroAddressRedirect/HeroAddressRedirect";
 import { QuizClientHead } from "@/components/quiz/QuizClientHead/QuizClientHead";
 import { QuizLanding } from "@/components/quiz/QuizLanding/QuizLanding";
+import { QuizLandingLoading } from "@/components/quiz/QuizLanding/QuizLandingLoading/QuizLandingLoading";
 import { Error404 } from "@/components/shared/Error404/Error404";
 import { SITE_NAME } from "@/constants/document";
 import { NOT_FOUND_HEAD } from "@/constants/page-heads";
@@ -14,6 +16,7 @@ import { getQuizPageMeta } from "@/utils/document/getQuizPageMeta";
 import { hasQuizPageHead } from "@/utils/document/hasQuizPageHead";
 import { useDocumentTitle } from "@/utils/dom/useDocumentTitle";
 import { getLegacyRedirect } from "@/utils/redirects/getLegacyRedirect";
+import { isHeroAddress } from "@/utils/redirects/isHeroAddress";
 import { useQuizLanding } from "@/utils/survey/useQuizLanding";
 
 // The quiz's title and description, and its one canonical address.
@@ -30,9 +33,11 @@ export const meta = ({ params, matches }: MetaArgs) =>
 // with an older slug or the identifier leads to the one address, and it
 // gives the head the `meta` cannot know. A slug of no quiz ends on the
 // not-found page. The address of a quiz of the legacy app (#885) leads to
-// the landing page of the quiz here; this is decided in the page, not in a
-// client loader, because a route with a loader is prerendered as an empty
-// shell and the pages of the quizzes must be prerendered with their text.
+// the landing page of the quiz here, and the standing address of the quiz in
+// the hero (`HERO_ADDRESS`) to the landing page of that quiz; this is decided
+// in the page, not in a client loader, because a route with a loader is
+// prerendered as an empty shell and the pages of the quizzes must be
+// prerendered with their text.
 //
 // With analytics allowed, the page reports the quiz seen, by its slug alone,
 // once it is read; the questionnaire reports the quiz finished.
@@ -41,8 +46,9 @@ export default function QuizLandingPage() {
   const { pathname } = useLocation();
   const { i18n } = useLingui();
   const legacyTarget = getLegacyRedirect(pathname);
+  const isHero = isHeroAddress(quizSlug);
   const { load, retry, start, address } = useQuizLanding(
-    legacyTarget === undefined ? quizSlug : "",
+    legacyTarget === undefined && !isHero ? quizSlug : "",
   );
   const track = useTrackEvent();
   const isReady = load.status === SurveyLoadStatus.Ready;
@@ -62,6 +68,15 @@ export default function QuizLandingPage() {
 
   if (legacyTarget !== undefined) {
     return <Navigate replace to={legacyTarget} />;
+  }
+
+  if (isHero) {
+    return (
+      <HeroAddressRedirect
+        toPath={PATHS.quiz}
+        fallback={<QuizLandingLoading />}
+      />
+    );
   }
 
   if (load.status === SurveyLoadStatus.NotFound) {

@@ -57,7 +57,14 @@ export const HomeQuizzes = ({
         <p role="status" className="sr-only">
           {countMessage}
         </p>
-        <div role="tabpanel" id={panel.id} aria-labelledby={panel.labelledBy}>
+        <div
+          ref={home.panelRef}
+          role="tabpanel"
+          id={panel.id}
+          aria-labelledby={panel.labelledBy}
+          tabIndex={-1}
+          className="outline-none"
+        >
           {status !== "ready" && (
             <QuizListPlaceholder
               status={status}

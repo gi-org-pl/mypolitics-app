@@ -32,14 +32,8 @@ const renderReply = (props: Partial<StartAiReplyProps> = {}) => {
 
 const box = () => screen.getByRole("textbox", { name: "Wklej odpowiedź AI" });
 
-// jsdom's File has no text(), so the file brings its own.
-const createFile = (name: string, text: string) => {
-  const file = new File([text], name, { type: "text/markdown" });
-
-  Object.defineProperty(file, "text", { value: async () => text });
-
-  return file;
-};
+const createFile = (name: string, content: BlobPart) =>
+  new File([content], name, { type: "text/markdown" });
 
 describe("<StartAiReply />", () => {
   describe("given nothing pasted yet", () => {
@@ -126,13 +120,8 @@ describe("<StartAiReply />", () => {
 
     it("says when the browser cannot read it, until a reply is pasted", async () => {
       const { fileInput, onChange } = renderReply();
-      const file = new File(["x"], "zablokowany.md");
+      const file = createFile("zablokowany.md", new Uint8Array([0xb3]));
 
-      Object.defineProperty(file, "text", {
-        value: async () => {
-          throw new Error("NotReadableError");
-        },
-      });
       await userEvent.setup().upload(fileInput, file);
 
       expect(await screen.findByRole("alert")).toHaveTextContent(

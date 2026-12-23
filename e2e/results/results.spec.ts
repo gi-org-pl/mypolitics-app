@@ -33,7 +33,7 @@ import {
 startWithDecidedConsent();
 
 const RESULT_PATH = `/results/${RESULT_ID}`;
-const QUIZ_PATH = "/surveys/mypolitics";
+const QUIZ_PATH = "/surveys/qt-2025";
 const NARROW_VIEWPORT = { width: 360, height: 800 };
 
 const getModule = (page: Page, name: string) =>
@@ -170,7 +170,7 @@ test.describe("Feature: Results", () => {
         page
           .getByTestId("results-quiz-band")
           .getByRole("link", { name: "Rozpocznij" }),
-      ).toHaveAttribute("href", "/surveys/mypolitics");
+      ).toHaveAttribute("href", "/surveys/qt-2025");
     });
 
     await test.step("And the page may be indexed, under its own address", async () => {

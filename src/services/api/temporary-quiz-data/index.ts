@@ -1,6 +1,8 @@
+import type { QuizOrientation } from "@/types/orientation";
 import type { MockedQuizSource } from "@/types/quiz-mock";
 import type { MockQuizListItem } from "@/types/quiz-mock-list";
 import type { OwnResultModule } from "@/types/results";
+import { TEMPORARY_PREZYDENCKI2025_RESULT_MODULE_ORIENTATIONS } from "./result-module-orientations-prezydencki2025";
 import { TEMPORARY_600_PYTAN_RESULT_MODULES } from "./result-modules-600-pytan";
 import { TEMPORARY_2137VALUES_RESULT_MODULES } from "./result-modules-2137values";
 import { TEMPORARY_EUROWYBORCZY_2024_RESULT_MODULES } from "./result-modules-eurowyborczy-2024";
@@ -25,7 +27,8 @@ import { TEMPORARY_WYBORCZY_2023_RESULT_MODULES } from "./result-modules-wyborcz
 // (`QUIZ_PROJECT_IDS`), one file per quiz. A survey finds its list through
 // its project, so every version of a quiz - and an older version a result
 // names - is read with it; an identifier a version does not have is dropped
-// when the list is read. A list from the API wins over the one here.
+// when the list is read, unless the types and names of the orientations are
+// kept below. A list from the API wins over the one here.
 //
 // A record is written as the body the API takes to create it
 // (`POST /v1/survey/{id}/result-sections`), with its identifier: its settings
@@ -34,7 +37,7 @@ import { TEMPORARY_WYBORCZY_2023_RESULT_MODULES } from "./result-modules-wyborcz
 // API as it is.
 export const TEMPORARY_RESULT_MODULE_LISTS: Record<string, OwnResultModule[]> =
   {
-    mypolitics: TEMPORARY_MYPOLITICS_RESULT_MODULES,
+    "qt-2025": TEMPORARY_MYPOLITICS_RESULT_MODULES,
     prezydencki2025: TEMPORARY_PREZYDENCKI2025_RESULT_MODULES,
     "wyborczy-2023": TEMPORARY_WYBORCZY_2023_RESULT_MODULES,
     "warszawski-radar-wyborczy":
@@ -50,6 +53,17 @@ export const TEMPORARY_RESULT_MODULE_LISTS: Record<string, OwnResultModule[]> =
     filozoficzny: TEMPORARY_FILOZOFICZNY_RESULT_MODULES,
     "orientacja-seksualna": TEMPORARY_ORIENTACJA_SEKSUALNA_RESULT_MODULES,
   };
+
+// The type and the name of each orientation a list points at, by the slug of
+// the quiz and the identifier in the list. Kept for a quiz whose earlier
+// versions have the same orientations under other identifiers: the list is
+// put onto such a version by them, so that its results have their modules.
+export const TEMPORARY_RESULT_MODULE_ORIENTATIONS: Record<
+  string,
+  Record<string, Pick<QuizOrientation, "type" | "name">>
+> = {
+  prezydencki2025: TEMPORARY_PREZYDENCKI2025_RESULT_MODULE_ORIENTATIONS,
+};
 
 // The quizzes the mock of whole quizzes serves (`TEMPORARY_MOCKED_QUIZZES`),
 // loaded on demand: only the API client calls this, in a build with

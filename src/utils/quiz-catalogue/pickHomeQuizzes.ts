@@ -1,6 +1,7 @@
-import { HOME_FEATURED_QUIZ_SLUG } from "@/constants/home";
+import { HERO_ADDRESS_FORMER_QUIZ } from "@/constants/redirects";
 import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
 
+import { getHeroQuiz } from "./getHeroQuiz";
 import { getQuizzesWithSpecialTag } from "./getQuizzesWithSpecialTag";
 import { sortQuizzes } from "./sortQuizzes";
 import { splitFeaturedQuiz } from "./splitFeaturedQuiz";
@@ -20,9 +21,7 @@ export const pickHomeQuizzes = (
   listing: QuizCatalogueEntry[];
 } => {
   const popular = sortQuizzes(quizzes, "popular");
-  const heroSlug =
-    getQuizzesWithSpecialTag(popular, "hero")[0]?.slug ??
-    HOME_FEATURED_QUIZ_SLUG;
+  const heroSlug = getHeroQuiz(popular)?.slug ?? HERO_ADDRESS_FORMER_QUIZ;
   const { featured: hero, others: notInHero } = splitFeaturedQuiz(
     popular,
     heroSlug,

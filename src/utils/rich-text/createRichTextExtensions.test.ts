@@ -70,6 +70,9 @@ describe("createRichTextExtensions()", () => {
       [["+ 5 punktów", "- - -"]],
       [["```", "kod", "```"]],
       [["| a | b |", "| - | - |", "| 1 | 2 |"]],
+      [["Wstęp", "> cytat", "> - punkt"]],
+      [["~~stare~~ nowe", "~5 i ~6"]],
+      [["![opis](https://x.pl/a.png)", "![](http://x.pl)", "![a][b]"]],
       [["[x]: https://x.pl", "https://x.pl/a_b", "a_b@x.pl"]],
     ])("shows %j again when the text is reopened", (lines) => {
       const stored = type(lines).getMarkdown();
@@ -88,6 +91,20 @@ describe("createRichTextExtensions()", () => {
       opened.commands.insertContentAt(opened.state.doc.content.size - 1, "X");
 
       expect(opened.getMarkdown()).toBe(`${markdown}X`);
+    });
+
+    it.each([
+      "> cytat ze strony",
+      "~~stare~~ nowe",
+      "Zobacz ![opis](https://x.pl/a.png) dalej",
+      "![](http://x.pl/a.png)",
+    ])("shows all of %j, also after a save", (markdown) => {
+      const opened = open(markdown);
+      const lines = getLines(opened);
+      const stored = opened.getMarkdown();
+
+      expect(lines).toEqual([markdown]);
+      expect(getLines(open(stored))).toEqual([markdown]);
     });
 
     it("keeps code as its characters", () => {

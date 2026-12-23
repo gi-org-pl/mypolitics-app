@@ -6,11 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import { AuthDialogProvider } from "@/components/shared/AuthDialogProvider/AuthDialogProvider";
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
 
-import {
-  HOME_FEATURED_QUIZ_SLUG,
-  HOME_PARTNER_SECTIONS,
-  HOME_PRESS,
-} from "@/constants/home";
+import { HOME_PARTNER_SECTIONS, HOME_PRESS } from "@/constants/home";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { quizCatalogueStore } from "@/services/api/quizCatalogueStore";
@@ -50,7 +46,8 @@ const HIGHLIGHTED_SLUGS = getQuizzesWithSpecialTag(
   QUIZ_CATALOGUE,
   "featured",
 ).map((quiz) => quiz.slug);
-const ON_TOP = [HOME_FEATURED_QUIZ_SLUG, ...HIGHLIGHTED_SLUGS];
+const HERO_SLUG = "qt-2025";
+const ON_TOP = [HERO_SLUG, ...HIGHLIGHTED_SLUGS];
 const GRID_LENGTH = 5;
 const titlesOf = (quizzes: typeof QUIZ_CATALOGUE) =>
   sortQuizzes(quizzes, "popular")
@@ -314,9 +311,7 @@ describe("<HomePage />", () => {
 
       fireEvent.click(getHeroStart());
 
-      expect(router.state.location.pathname).toBe(
-        PATHS.survey(HOME_FEATURED_QUIZ_SLUG),
-      );
+      expect(router.state.location.pathname).toBe(PATHS.survey(HERO_SLUG));
       expect(screen.getByText("Ankieta quizu")).toBeInTheDocument();
     });
   });
@@ -332,7 +327,7 @@ describe("<HomePage />", () => {
 
       // Each quiz once: the featured ones and the five of the list; the hero
       // starts its quiz's questionnaire instead.
-      expect(quizLinks).not.toContain("/quizzes/mypolitics");
+      expect(quizLinks).not.toContain(PATHS.quiz(HERO_SLUG));
       expect(quizLinks).toContain("/quizzes/filozoficzny");
       expect(quizLinks).toContain("/quizzes/prezydencki2025");
       expect(new Set(quizLinks).size).toBe(quizLinks.length);

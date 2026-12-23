@@ -3,8 +3,8 @@ import { Trans } from "@lingui/react/macro";
 import identityLogo from "@/assets/icons/quiz-logo-tozsamosc-colour-on-dark.svg";
 import { QuizFactChip } from "@/components/shared/QuizFactChip/QuizFactChip";
 import { StartButton } from "@/components/shared/StartButton/StartButton";
-import { HOME_FEATURED_QUIZ_SLUG } from "@/constants/home";
 import { PATHS } from "@/constants/paths";
+import { HERO_ADDRESS_FORMER_QUIZ } from "@/constants/redirects";
 import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTransitionAllowed";
 import { useHasStartedSurvey } from "@/utils/survey/session/useHasStartedSurvey";
 
@@ -25,7 +25,7 @@ export const HomeHeroIntro = ({
   logoUrl,
   facts,
 }: HomeHeroIntroProps) => {
-  const isIdentityQuiz = slug === HOME_FEATURED_QUIZ_SLUG;
+  const isIdentityQuiz = slug === HERO_ADDRESS_FORMER_QUIZ;
   const heading = isIdentityQuiz ? identityLogo : logoUrl;
   const isTransitionAllowed = useIsPageTransitionAllowed();
   const isContinue = useHasStartedSurvey(slug);

@@ -71,23 +71,19 @@ describe("getCatalogueOrientations()", () => {
     });
   });
 
-  describe("given an orientation drawn by an avatar", () => {
-    const avatar: AvatarValue = { kind: "emoji", emoji: "🦉" };
+  describe("given orientations with an avatar", () => {
+    it("keeps the avatar, with or without an image beside it", () => {
+      const avatar: AvatarValue = { kind: "emoji", emoji: "🌍" };
 
-    it("gives the avatar when it has no image", () => {
       expect(
         getCatalogueOrientations([
-          { id: "k", type: "identity", name: "k", avatar },
+          { id: "a", type: "other", name: "a", avatar },
+          { id: "b", type: "other", name: "b", avatar, imageUrl: "/b.png" },
         ]),
-      ).toEqual([{ name: "k", avatar }]);
-    });
-
-    it("gives the image alone when it has one", () => {
-      expect(
-        getCatalogueOrientations([
-          { id: "k", type: "identity", name: "k", avatar, imageUrl: "/k.png" },
-        ]),
-      ).toEqual([{ name: "k", imageUrl: "/k.png" }]);
+      ).toEqual([
+        { name: "a", avatar },
+        { name: "b", avatar, imageUrl: "/b.png" },
+      ]);
     });
   });
 

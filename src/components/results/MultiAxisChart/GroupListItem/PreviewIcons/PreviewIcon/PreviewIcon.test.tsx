@@ -59,6 +59,22 @@ describe("<PreviewIcon />", () => {
     });
   });
 
+  describe("given an avatar", () => {
+    it("draws the avatar on a small disc, in place of the image", () => {
+      const { container } = render(
+        <PreviewIcon
+          avatar={{ kind: "emoji", emoji: "🗽" }}
+          imageUrl={ICON_URL}
+          color="#9b59b6"
+        />,
+      );
+
+      expect(container.firstElementChild).toHaveTextContent("🗽");
+      expect(container.firstElementChild).toHaveClass("size-4");
+      expect(container.querySelector("img")).toBeNull();
+    });
+  });
+
   describe("when the icon fails to load", () => {
     it("renders nothing, not even the disc", () => {
       const { container } = render(<PreviewIcon imageUrl={ICON_URL} />);

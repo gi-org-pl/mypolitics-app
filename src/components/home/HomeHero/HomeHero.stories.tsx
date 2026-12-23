@@ -8,8 +8,7 @@ import { HomeHero } from "./HomeHero";
 import { SAMPLE_IDENTITY_NAME } from "./HomeHero.constants";
 
 const IDENTITY =
-  QUIZ_CATALOGUE.find((quiz) => quiz.slug === "mypolitics") ??
-  QUIZ_CATALOGUE[0];
+  QUIZ_CATALOGUE.find((quiz) => quiz.slug === "qt-2025") ?? QUIZ_CATALOGUE[0];
 
 const meta = {
   title: "Home/HomeHero",

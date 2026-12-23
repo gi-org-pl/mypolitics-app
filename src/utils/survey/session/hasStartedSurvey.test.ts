@@ -9,7 +9,7 @@ import {
   storeSurveyRecord,
 } from "./hasStartedSurvey.fixtures";
 
-const SLUG = "mypolitics";
+const SLUG = "qt-2025";
 const PROJECT_ID = "5ab50822-e95e-4c7c-a1d6-14aceb68f108";
 
 const started = (slug: string | undefined = SLUG) =>
@@ -26,6 +26,14 @@ describe("hasStartedSurvey()", () => {
       storeSurveyRecord(SLUG, { answers: 3 });
 
       expect(started()).toBe(true);
+    });
+
+    it("is kept under the project of the quiz, so a new address does not lose it", () => {
+      storeSurveyRecord(SLUG, { answers: 3 });
+
+      expect(Object.keys(localStorage)).toEqual([
+        `mypolitics:survey-session:${PROJECT_ID}`,
+      ]);
     });
 
     it("is started for a record of the project's survey, which is not the project", () => {
@@ -47,7 +55,7 @@ describe("hasStartedSurvey()", () => {
     it("is started for the slug in any letter case", () => {
       storeSurveyRecord(SLUG, { answers: 1 });
 
-      expect(started("MyPolitics")).toBe(true);
+      expect(started("QT-2025")).toBe(true);
     });
   });
 

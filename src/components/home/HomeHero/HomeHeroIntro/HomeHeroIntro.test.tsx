@@ -29,11 +29,7 @@ const FACTS: QuizCatalogueFact[] = [
 const renderIntro = (facts: readonly QuizCatalogueFact[] = FACTS) =>
   renderWithI18n(
     <MemoryRouter>
-      <HomeHeroIntro
-        name="Quiz Tożsamościowy"
-        slug="mypolitics"
-        facts={facts}
-      />
+      <HomeHeroIntro name="Quiz Tożsamościowy" slug="qt-2025" facts={facts} />
     </MemoryRouter>,
   );
 
@@ -42,12 +38,12 @@ describe("<HomeHeroIntro />", () => {
     afterEach(() => sessionStorage.clear());
 
     it("offers to continue it, to the same questionnaire", () => {
-      storeSurveyRecord("mypolitics", { answers: 3 });
+      storeSurveyRecord("qt-2025", { answers: 3 });
       renderIntro();
 
       expect(
         screen.getByRole("link", { name: "Kontynuuj quiz" }),
-      ).toHaveAttribute("href", "/surveys/mypolitics");
+      ).toHaveAttribute("href", "/surveys/qt-2025");
       expect(
         screen.queryByRole("link", { name: "Rozpocznij quiz" }),
       ).not.toBeInTheDocument();
@@ -97,7 +93,7 @@ describe("<HomeHeroIntro />", () => {
 
       expect(
         screen.getByRole("link", { name: "Rozpocznij quiz" }),
-      ).toHaveAttribute("href", "/surveys/mypolitics");
+      ).toHaveAttribute("href", "/surveys/qt-2025");
     });
 
     it("starts it with the white 52 px pill of the start button, outlined in white on focus", () => {
@@ -185,7 +181,7 @@ describe("<HomeHeroIntro />", () => {
         renderInRoutes(
           <HomeHeroIntro
             name="Quiz Tożsamościowy"
-            slug="mypolitics"
+            slug="qt-2025"
             facts={FACTS}
           />,
           ["/surveys/:quizSlug"],
@@ -193,7 +189,7 @@ describe("<HomeHeroIntro />", () => {
         fireEvent.click(screen.getByRole("link", { name: "Rozpocznij quiz" }));
 
         expect(
-          await screen.findByText("Arrived at /surveys/mypolitics"),
+          await screen.findByText("Arrived at /surveys/qt-2025"),
         ).toBeInTheDocument();
         expect(transitions.start).toHaveBeenCalledTimes(count);
       },
