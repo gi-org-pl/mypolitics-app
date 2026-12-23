@@ -48,7 +48,7 @@ export function SurveyAnswer({
 
   const handleClick = () => {
     if (isDisabled || animationPhase || isPassingOnRef.current) return;
-    if (rippleColor) {
+    if (rippleColor && !isSelected) {
       isPassingOnRef.current = true;
       if (!isMotionReduced()) triggerAnimation();
       setTimeout(() => {
@@ -67,7 +67,9 @@ export function SurveyAnswer({
       disabled={isDisabled}
       aria-keyshortcuts={shortcut === undefined ? undefined : String(shortcut)}
       aria-pressed={
-        type === "custom-selectable" && !radio ? isSelected : undefined
+        (type === "custom-selectable" || isSelected) && !radio
+          ? isSelected
+          : undefined
       }
       role={radio ? "radio" : undefined}
       aria-checked={radio?.isChecked}

@@ -77,6 +77,20 @@ describe("<SurveyQuestion />", () => {
   });
 
   describe("given an explanation", () => {
+    it("renders the bar open when told to, and a press folds it", async () => {
+      renderWithI18n(
+        <SurveyQuestion
+          question={QUESTION}
+          explanation={EXPLANATION}
+          isExplanationOpen
+        />,
+      );
+
+      await userEvent.click(screen.getByRole("button", { expanded: true }));
+
+      expect(screen.getByRole("button", { expanded: false })).toBeVisible();
+    });
+
     it("renders the bar collapsed", () => {
       renderWithI18n(
         <SurveyQuestion question={QUESTION} explanation={EXPLANATION} />,

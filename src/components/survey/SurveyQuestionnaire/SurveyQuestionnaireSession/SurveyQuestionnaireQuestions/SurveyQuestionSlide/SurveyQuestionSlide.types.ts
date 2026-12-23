@@ -3,6 +3,7 @@ import type { SurveyQuestion } from "@/types/survey";
 export interface SurveyQuestionSlideProps {
   question: SurveyQuestion; // the question that is asked now
   position: number; // how many questions are done: where the question stands in the session
+  isExplanationOpen?: boolean; // an explanation is unfolded when it appears. Absent = folded
 }
 
 // Which way the taker moved between two questions: on to the next one, or

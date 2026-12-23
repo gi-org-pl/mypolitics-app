@@ -4,12 +4,16 @@ import { getCurrentQuestion } from "@/utils/survey/questions/getCurrentQuestion"
 
 import { SurveyQuestionnaireAnswers } from "./SurveyQuestionnaireAnswers/SurveyQuestionnaireAnswers";
 import { SurveyQuestionSlide } from "./SurveyQuestionSlide/SurveyQuestionSlide";
+import { useHeldExplanation } from "./utils/useHeldExplanation";
 import { useQuestionActions } from "./utils/useQuestionActions";
 
 // The second phase: the current question and its answers. The screen is
 // locked at the press of an answer, because the answer itself is recorded
 // only when its acknowledgement has played. A done question is timed, and may
-// be followed by a checkpoint card: both are the actions' to see to.
+// be followed by a checkpoint card: both are the actions' to see to. In a quiz
+// that checks knowledge a question with an explanation stays on screen when it
+// is answered: the explanation unfolds, and the taker goes on
+// (`useHeldExplanation`).
 export const SurveyQuestionnaireQuestions = ({
   survey,
   session,
@@ -17,8 +21,15 @@ export const SurveyQuestionnaireQuestions = ({
 }: SurveyPhaseContentProps) => {
   const { answer, skip } = useQuestionActions(survey, session);
   const question = getCurrentQuestion(survey, session.session);
+  const { isHeld, givenAnswerId, give } = useHeldExplanation(
+    survey,
+    session.session,
+    question,
+  );
 
   if (!question) return null;
+
+  const isGiven = givenAnswerId !== undefined;
 
   // The phase stays mounted from one question to the next: the bubble of
   // the question slides, and the answers change in place, with the height of
@@ -26,15 +37,28 @@ export const SurveyQuestionnaireQuestions = ({
   return (
     <>
       <SurveyQuestionSlide
-        question={question}
+        question={
+          isHeld && !isGiven
+            ? { ...question, explanation: undefined }
+            : question
+        }
         position={session.session.entries.length}
+        isExplanationOpen={isHeld}
       />
+      {/* Unfolding is silent: a screen reader is read the explanation here. */}
+      {isHeld && (
+        <p role="status" className="sr-only">
+          {isGiven && question.explanation}
+        </p>
+      )}
       <AnimatedHeight>
         <SurveyQuestionnaireAnswers
           question={question}
           onPress={lock}
-          onAnswer={answer}
+          givenAnswerId={givenAnswerId}
+          onAnswer={isHeld ? give : answer}
           onSkip={skip}
+          onContinue={answer}
         />
       </AnimatedHeight>
     </>
