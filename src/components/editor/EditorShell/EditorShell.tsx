@@ -38,7 +38,7 @@ export const EditorShell = ({ panels }: EditorShellProps) => {
         className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto] items-center gap-2 px-4 py-3 md:flex md:flex-wrap md:gap-4 md:px-6 md:py-5"
       >
         <div className="contents md:flex md:min-w-0 md:flex-1 md:basis-72 md:flex-col md:items-start md:gap-1">
-          <div className="col-span-2 col-start-1 row-start-1 min-w-0">
+          <div className="col-span-2 col-start-1 row-start-1 max-w-full min-w-0">
             <EditorTitle
               title={shell.title}
               isReadOnly={shell.isReadOnly}

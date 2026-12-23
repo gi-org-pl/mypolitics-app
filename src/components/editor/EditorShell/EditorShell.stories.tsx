@@ -7,6 +7,7 @@ import { createOfflineAuthClient } from "@/services/auth/client/createOfflineAut
 import type { DraftStoreError } from "@/types/draft-store";
 import type { DraftSaveStatus } from "@/types/editor";
 import type { QuizDraft, QuizDraftTab } from "@/types/quiz-draft";
+import { setCopyValue } from "@/utils/quiz-draft/operations/setCopyValue";
 import {
   createEmptyQuiz,
   createReadySampleQuiz,
@@ -55,6 +56,21 @@ export const EmptyQuiz: Story = { decorators: [withDraft(createEmptyQuiz())] };
 
 export const WithItems: Story = {
   decorators: [withDraft(createSampleQuiz(), "saved", "questions")],
+};
+
+// A title close to its limit is cut at the end and leaves the actions free.
+export const LongTitle: Story = {
+  decorators: [
+    withDraft(
+      setCopyValue(
+        createSampleQuiz(),
+        { entity: "quiz" },
+        "title",
+        "pl",
+        "Czy Twoje poglądy na politykę miejską są bliższe pieszym czy kierowcom, a może rowerzystom i pasażerom komunikacji?",
+      ),
+    ),
+  ],
 };
 
 export const WithItemsOpen: Story = {
