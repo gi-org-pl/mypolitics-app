@@ -1,0 +1,390 @@
+{
+  "specialTags": {
+    "listing": "Na liście",
+    "hero": "Główny quiz",
+    "featured": "Wyróżnione",
+    "edu-programme": "Quiz edukacyjny",
+    "edu-partner": "Quiz partnera"
+  },
+  "topics": {
+    "elections": "Wybory",
+    "politics": "Polityka",
+    "history": "Historia",
+    "world": "Świat",
+    "entertainment": "Rozrywka"
+  },
+  "quizzes": [
+    {
+      "slug": "qt-2025",
+      "file": "mypolitics.json",
+      "title": "myPolitics Quiz Tożsamościowy",
+      "type": "OFFICIAL",
+      "specialTags": ["hero", "listing"],
+      "topics": ["politics"],
+      "images": ["logoUrl", "imageUrl"],
+      "projectId": "5ab50822-e95e-4c7c-a1d6-14aceb68f108"
+    },
+    {
+      "slug": "prezydencki2025",
+      "file": "prezydencki2025.json",
+      "title": "Barometr Prezydencki 2025",
+      "type": "OFFICIAL",
+      "specialTags": ["featured", "listing"],
+      "topics": ["elections", "politics"],
+      "images": ["logoUrl", "imageUrl"],
+      "projectId": "69ef6c38-7292-4096-a9ef-a58e682dbfde"
+    },
+    {
+      "slug": "polskie-lata-90",
+      "file": "polskie-lata-90.json",
+      "title": "Test polityczny lat 90",
+      "type": "OFFICIAL",
+      "specialTags": ["featured", "listing"],
+      "topics": ["history", "politics"],
+      "images": [],
+      "counts": {
+        "questions": 75,
+        "orientations": 31,
+        "categories": 0,
+        "axis": 7,
+        "resultModules": 4
+      }
+    },
+    {
+      "slug": "2137values",
+      "file": "2137values.json",
+      "title": "2137values",
+      "type": "COMMUNITY",
+      "specialTags": ["listing"],
+      "topics": ["politics", "entertainment"],
+      "images": [],
+      "counts": {
+        "questions": 250,
+        "orientations": 42,
+        "categories": 0,
+        "axis": 21,
+        "resultModules": 2
+      }
+    },
+    {
+      "slug": "600-pytan",
+      "file": "600-pytan.json",
+      "title": "600+ pytań",
+      "type": "OFFICIAL",
+      "specialTags": ["listing"],
+      "topics": ["politics"],
+      "images": [],
+      "counts": {
+        "questions": 625,
+        "orientations": 209,
+        "categories": 0,
+        "axis": 19,
+        "resultModules": 5
+      }
+    },
+    {
+      "slug": "eurowyborczy-2024",
+      "file": "eurowyborczy-2024.json",
+      "title": "#EuroWyborczy2024. Test poglądów na wybory europarlamentarne",
+      "type": "OFFICIAL",
+      "specialTags": ["listing"],
+      "topics": ["elections", "politics"],
+      "images": ["logoUrl"],
+      "counts": {
+        "questions": 30,
+        "orientations": 12,
+        "categories": 5,
+        "axis": 2,
+        "resultModules": 5
+      }
+    },
+    {
+      "slug": "filozoficzny",
+      "file": "filozoficzny.json",
+      "title": "Test filozoficzny",
+      "type": "OFFICIAL",
+      "specialTags": ["listing"],
+      "topics": ["politics"],
+      "images": [],
+      "counts": {
+        "questions": 74,
+        "orientations": 14,
+        "categories": 0,
+        "axis": 7,
+        "resultModules": 3
+      }
+    },
+    {
+      "slug": "kraje-starozytne",
+      "file": "kraje-starozytne.json",
+      "title": "Test na kraje starożytne",
+      "type": "OFFICIAL",
+      "specialTags": ["listing"],
+      "topics": ["history", "entertainment"],
+      "images": [],
+      "counts": {
+        "questions": 30,
+        "orientations": 8,
+        "categories": 0,
+        "axis": 4,
+        "resultModules": 4
+      }
+    },
+    {
+      "slug": "orientacja-seksualna",
+      "file": "orientacja-seksualna.json",
+      "title": "Test na orientację seksualną",
+      "type": "OFFICIAL",
+      "specialTags": ["listing"],
+      "topics": ["entertainment"],
+      "images": [],
+      "counts": {
+        "questions": 18,
+        "orientations": 9,
+        "categories": 0,
+        "axis": 2,
+        "resultModules": 4
+      }
+    },
+    {
+      "slug": "polityka-usa",
+      "file": "polityka-usa.json",
+      "title": "Test na politykę w USA",
+      "type": "COMMUNITY",
+      "specialTags": ["listing"],
+      "topics": ["world", "politics"],
+      "images": [],
+      "counts": {
+        "questions": 32,
+        "orientations": 11,
+        "categories": 0,
+        "axis": 3,
+        "resultModules": 4
+      }
+    },
+    {
+      "slug": "preferencje-muzyczne",
+      "file": "preferencje-muzyczne.json",
+      "title": "Test preferencji muzycznych",
+      "type": "OFFICIAL",
+      "specialTags": ["listing"],
+      "topics": ["entertainment"],
+      "images": [],
+      "counts": {
+        "questions": 61,
+        "orientations": 17,
+        "categories": 0,
+        "axis": 6,
+        "resultModules": 4
+      }
+    },
+    {
+      "slug": "test-meskosci",
+      "file": "test-meskosci.json",
+      "title": "♂Test męskości♂",
+      "type": "COMMUNITY",
+      "specialTags": ["listing"],
+      "topics": ["entertainment"],
+      "images": [],
+      "counts": {
+        "questions": 50,
+        "orientations": 21,
+        "categories": 0,
+        "axis": 4,
+        "resultModules": 4
+      }
+    },
+    {
+      "slug": "warszawski-radar-wyborczy",
+      "file": "warszawski-radar-wyborczy.json",
+      "title": "Warszawski Radar Wyborczy",
+      "type": "OFFICIAL",
+      "specialTags": ["listing"],
+      "topics": ["elections", "politics"],
+      "images": ["logoUrl"],
+      "counts": {
+        "questions": 26,
+        "orientations": 12,
+        "categories": 6,
+        "axis": 0,
+        "resultModules": 3
+      }
+    },
+    {
+      "slug": "wyborczy-2023",
+      "file": "wyborczy-2023.json",
+      "title": "Wyborczy 2023",
+      "type": "OFFICIAL",
+      "specialTags": ["listing"],
+      "topics": ["elections", "politics"],
+      "images": ["logoUrl"],
+      "counts": {
+        "questions": 102,
+        "orientations": 19,
+        "categories": 5,
+        "axis": 3,
+        "resultModules": 6
+      }
+    },
+    {
+      "slug": "europe",
+      "file": "europe.json",
+      "title": "myPolitics Europa 3.0 – Jakiej Europy chcesz?",
+      "type": "COMMUNITY",
+      "specialTags": ["edu-programme"],
+      "topics": ["politics", "world"],
+      "images": [],
+      "counts": {
+        "questions": 52,
+        "orientations": 40,
+        "categories": 13,
+        "axis": 8,
+        "resultModules": 5
+      }
+    },
+    {
+      "slug": "history",
+      "file": "history.json",
+      "title": "Quiz historyczny „Dylematy przeszłości”",
+      "type": "COMMUNITY",
+      "specialTags": ["edu-programme"],
+      "topics": ["history"],
+      "images": [],
+      "counts": {
+        "questions": 30,
+        "orientations": 31,
+        "categories": 10,
+        "axis": 5,
+        "resultModules": 6
+      }
+    },
+    {
+      "slug": "local-government",
+      "file": "local-government.json",
+      "title": "Samorząd: Jak urządziłbyś swoją Małą Ojczyznę?",
+      "type": "COMMUNITY",
+      "specialTags": ["edu-programme"],
+      "topics": ["politics"],
+      "images": [],
+      "counts": {
+        "questions": 50,
+        "orientations": 28,
+        "categories": 12,
+        "axis": 11,
+        "resultModules": 7
+      }
+    },
+    {
+      "slug": "civil-defence-in-a-crisis",
+      "file": "civil-defence-in-a-crisis.json",
+      "title": "Nie ucz się tego w kryzysie - obrona cywilna",
+      "type": "COMMUNITY",
+      "specialTags": ["edu-partner"],
+      "topics": ["politics"],
+      "images": [],
+      "counts": {
+        "questions": 30,
+        "orientations": 2,
+        "categories": 0,
+        "axis": 1,
+        "resultModules": 1
+      }
+    },
+    {
+      "slug": "do-you-know-poland",
+      "file": "do-you-know-poland.json",
+      "title": "Czy naprawdę znasz Polskę?",
+      "type": "COMMUNITY",
+      "specialTags": ["edu-partner"],
+      "topics": ["history"],
+      "images": [],
+      "counts": {
+        "questions": 29,
+        "orientations": 1,
+        "categories": 6,
+        "axis": 0,
+        "resultModules": 2
+      }
+    },
+    {
+      "slug": "small-gesture-big-change",
+      "file": "small-gesture-big-change.json",
+      "title": "Mały gest, wielka zmiana - jak możesz pomagać?",
+      "type": "COMMUNITY",
+      "specialTags": ["edu-partner"],
+      "topics": ["world"],
+      "images": [],
+      "counts": {
+        "questions": 10,
+        "orientations": 2,
+        "categories": 2,
+        "axis": 1,
+        "resultModules": 1
+      }
+    },
+    {
+      "slug": "us-states",
+      "file": "us-states.json",
+      "title": "Jak dobrze znasz 50 stanów USA?",
+      "type": "COMMUNITY",
+      "specialTags": ["edu-partner"],
+      "topics": ["world"],
+      "images": [],
+      "counts": {
+        "questions": 20,
+        "orientations": 1,
+        "categories": 4,
+        "axis": 0,
+        "resultModules": 2
+      }
+    },
+    {
+      "slug": "witkacy-uncovered",
+      "file": "witkacy-uncovered.json",
+      "title": "Witkacy bez tajemnic",
+      "type": "COMMUNITY",
+      "specialTags": ["edu-partner"],
+      "topics": ["history"],
+      "images": [],
+      "counts": {
+        "questions": 15,
+        "orientations": 2,
+        "categories": 2,
+        "axis": 1,
+        "resultModules": 1
+      }
+    },
+    {
+      "slug": "world-leaders",
+      "file": "world-leaders.json",
+      "title": "Czy rozpoznasz przywódców państw świata?",
+      "type": "COMMUNITY",
+      "specialTags": ["edu-partner"],
+      "topics": ["world", "politics"],
+      "images": [],
+      "counts": {
+        "questions": 20,
+        "orientations": 1,
+        "categories": 3,
+        "axis": 0,
+        "resultModules": 1
+      }
+    },
+    {
+      "slug": "youth-councillor-in-practice",
+      "file": "youth-councillor-in-practice.json",
+      "title": "Młodzieżowy radny w praktyce - prawa i możliwości",
+      "type": "COMMUNITY",
+      "specialTags": ["edu-partner"],
+      "topics": ["politics"],
+      "images": [],
+      "counts": {
+        "questions": 29,
+        "orientations": 4,
+        "categories": 0,
+        "axis": 1,
+        "resultModules": 1
+      }
+    }
+  ]
+}
