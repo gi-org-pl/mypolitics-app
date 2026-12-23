@@ -2,12 +2,11 @@ import { useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 import { LazyScene } from "@/components/results/LazyScene/LazyScene";
 import { SceneDialog } from "@/components/results/SceneDialog/SceneDialog";
-import { RESULT_MODULE_GLOSSARY_ENTRY } from "@/constants/glossary";
-import { findGlossaryEntry } from "@/utils/glossary/findGlossaryEntry";
 import { useOpeningCount } from "@/utils/module-scene/useOpeningCount";
 import { toTrimmedText } from "@/utils/text/toTrimmedText";
 import { ModuleExplanation } from "./ModuleExplanation/ModuleExplanation";
 import type { ModuleInfoDialogProps } from "./ModuleInfoDialog.types";
+import { getModuleExplanation } from "./utils/getModuleExplanation";
 import { useModuleScene } from "./utils/useModuleScene";
 
 // The explanation of a module: a scene in which the person's own module can
@@ -27,8 +26,8 @@ export const ModuleInfoDialog = ({
   const descriptionId = useId();
   const openingCount = useOpeningCount(isOpen);
   const { Scene, markFailed } = useModuleScene(module);
-  const entry = findGlossaryEntry(RESULT_MODULE_GLOSSARY_ENTRY[module.type]);
-  const explanation = entry && i18n._(entry.text);
+  const text = getModuleExplanation(module);
+  const explanation = text && i18n._(text);
   const description = toTrimmedText(module.description);
 
   return (

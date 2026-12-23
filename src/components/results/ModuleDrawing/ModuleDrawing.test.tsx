@@ -169,7 +169,7 @@ describe("<ModuleDrawing />", () => {
 
       expect(
         within(screen.getByRole("dialog", { name: "Partie" })).getByText(
-          /^Lista możliwych wyników quizu od najlepiej do najsłabiej dopasowanego\./,
+          "Lista możliwych wyników quizu. Kolejność nie mówi, który pasuje najlepiej.",
         ),
       ).toBeVisible();
     });

@@ -8,6 +8,8 @@ import { getOwnValue } from "@/utils/module-scene/getOwnValue";
 import { getRace } from "@/utils/module-scene/getRace";
 import { useSampleAnswers } from "@/utils/module-scene/samples/useSampleAnswers";
 import { useArrival } from "@/utils/module-scene/useArrival";
+import { useSceneName } from "@/utils/module-scene/useSceneName";
+import { toSingleLine } from "@/utils/text/toSingleLine";
 
 import { RaceToy } from "./RaceToy/RaceToy";
 import { getAward } from "./utils/getAward";
@@ -29,9 +31,16 @@ export const HorizontalBarScene = ({ module }: HorizontalBarSceneProps) => {
   const { answers, toss, addAnswer } = useSampleAnswers();
   const listRef = useRef<HTMLOListElement>(null);
   const hasArrived = useArrival();
-  const { racers, category } = getRace(module) ?? NOBODY;
-  const own = racers.map(getOwnValue);
-  const names = racers.map(({ orientation }) => orientation.name ?? "");
+  const nameless = useSceneName({});
+  const { racers: entries, category } = getRace(module) ?? NOBODY;
+  const own = entries.map(getOwnValue);
+  const names = entries.map(
+    ({ orientation }) => toSingleLine(orientation.name) || nameless,
+  );
+  const racers = entries.map((entry, place) => ({
+    ...entry,
+    orientation: { ...entry.orientation, name: names[place] },
+  }));
   const statements = useRaceStatements(names);
   const line = useRaceLine({ own, names, answers, category });
   const ranking = rankRacers(
