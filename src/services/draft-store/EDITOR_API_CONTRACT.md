@@ -276,6 +276,9 @@ the one left behind is deleted only while its fingerprint is the known one. A co
 the API answers only for a survey that does not exist) has nothing to go on from either, so the next write makes a new
 survey; any other failure keeps the copy and what was being written.
 
+A page that is closed or reloaded cannot store that link any more, so the link of a new survey is stored as soon as the
+API has made it, with its `attempt` and no fingerprint. The next write goes on from the part that was written.
+
 `PUT /v1/survey/{id}/status` to READY_FOR_REVIEW answers `422` with `context.problems: [{ code, path }]` when the
 survey is incomplete. The editor turns each path's API id back into the draft's id through the copy's link
 (`toDraftReviewProblems`) and lists the problems in the editor's to-do list.

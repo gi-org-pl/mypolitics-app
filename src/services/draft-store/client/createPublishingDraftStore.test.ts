@@ -141,6 +141,7 @@ describe("createPublishingDraftStore()", () => {
       expect(remote.publish).toHaveBeenCalledWith(
         expect.objectContaining({ id: DRAFT_ID }),
         undefined,
+        expect.any(Function),
       );
       expect(map.get(DRAFT_ID)).toEqual({ ...copy, syncedRevision: 0 });
       expect(await loadStatus(local)).toBe("in_review");
@@ -161,6 +162,7 @@ describe("createPublishingDraftStore()", () => {
       expect(remote.publish).toHaveBeenCalledWith(
         expect.anything(),
         expect.objectContaining({ surveyId: "s1", reviewNote: "Note" }),
+        expect.any(Function),
       );
     });
 
@@ -173,7 +175,11 @@ describe("createPublishingDraftStore()", () => {
         ok: true,
         revision: 1,
       });
-      expect(remote.publish).toHaveBeenCalledWith(expect.anything(), undefined);
+      expect(remote.publish).toHaveBeenCalledWith(
+        expect.anything(),
+        undefined,
+        expect.any(Function),
+      );
     });
   });
 
@@ -215,6 +221,29 @@ describe("createPublishingDraftStore()", () => {
         ok: false,
         error: "remote",
       });
+    });
+  });
+
+  describe("requestReview() given a page left in the middle of the send", () => {
+    it("remembers the new survey, also when the browser refuses to store it", async () => {
+      const { store, remote, links, map } = await setup();
+      const started = link({ status: "draft", sent: null, attempt: SENT });
+      const copy = link({ surveyId: started.surveyId, sent: SENT });
+      remote.publish.mockImplementation(async (_draft, _link, onStart) => {
+        onStart?.(started);
+
+        return { ok: true, value: copy };
+      });
+      links.put.mockRejectedValueOnce(new Error("quota"));
+
+      await expect(store.requestReview(DRAFT_ID, 0)).resolves.toMatchObject({
+        ok: true,
+      });
+      expect(links.put).toHaveBeenNthCalledWith(1, {
+        ...started,
+        syncedRevision: 0,
+      });
+      expect(map.get(DRAFT_ID)).toEqual({ ...copy, syncedRevision: 0 });
     });
   });
 
@@ -274,6 +303,7 @@ describe("createPublishingDraftStore()", () => {
       expect(remote.publish).toHaveBeenCalledWith(
         expect.objectContaining({ id: DRAFT_ID }),
         back,
+        expect.any(Function),
       );
       expect(map.get(DRAFT_ID)).toEqual({ ...sent, syncedRevision: 0 });
       expect(await loadStatus(local)).toBe("in_review");
@@ -1311,6 +1341,7 @@ describe("createPublishingDraftStore()", () => {
       expect(remote.save).toHaveBeenCalledWith(
         expect.objectContaining({ id: DRAFT_ID }),
         undefined,
+        expect.any(Function),
       );
       expect(map.get(DRAFT_ID)).toEqual({ ...saved(), syncedRevision: 0 });
     });
@@ -1336,7 +1367,11 @@ describe("createPublishingDraftStore()", () => {
       });
 
       await expect(store.syncToAccount?.(DRAFT_ID)).resolves.toBe("saved");
-      expect(remote.save).toHaveBeenCalledWith(expect.anything(), known);
+      expect(remote.save).toHaveBeenCalledWith(
+        expect.anything(),
+        known,
+        expect.any(Function),
+      );
       expect(map.get(DRAFT_ID)).toMatchObject({
         fingerprint: "f2",
         syncedRevision: 1,
@@ -1407,6 +1442,33 @@ describe("createPublishingDraftStore()", () => {
       expect(map.get(DRAFT_ID)).toBe(left);
     });
 
+    it("goes on with a new survey the page was left in the middle of writing", async () => {
+      const { store, local, remote, links, map } = await setup();
+      const started = link({ status: "draft", sent: null, attempt: SENT });
+      remote.save.mockImplementationOnce((_draft, _link, onStart) => {
+        onStart?.(started);
+
+        return new Promise(() => undefined);
+      });
+
+      void store.syncToAccount?.(DRAFT_ID);
+      await vi.waitFor(() => expect(map.get(DRAFT_ID)).toBeDefined());
+
+      const reopened = createPublishingDraftStore(local, remote, links);
+      remote.save.mockResolvedValue({ ok: true, value: saved() });
+
+      await expect(reopened.readAccountSync?.(DRAFT_ID)).resolves.toBe(
+        "pending",
+      );
+      await expect(reopened.syncToAccount?.(DRAFT_ID)).resolves.toBe("saved");
+      expect(remote.save).toHaveBeenLastCalledWith(
+        expect.anything(),
+        { ...started, syncedRevision: 0 },
+        expect.any(Function),
+      );
+      expect(remote.remove).not.toHaveBeenCalled();
+    });
+
     it("deletes the draft copy a new survey replaced", async () => {
       const { store, local, remote, map } = await setup();
       const replaced = saved({ surveyId: "s-old" });
@@ -1467,7 +1529,11 @@ describe("createPublishingDraftStore()", () => {
       await expect(store.readAccountSync?.(DRAFT_ID)).resolves.toBe("pending");
       await expect(store.syncToAccount?.(DRAFT_ID)).resolves.toBe("saved");
       expect(remote.inspect).not.toHaveBeenCalled();
-      expect(remote.save).toHaveBeenCalledWith(expect.anything(), broken);
+      expect(remote.save).toHaveBeenCalledWith(
+        expect.anything(),
+        broken,
+        expect.any(Function),
+      );
       await expect(store.readAccountSync?.(DRAFT_ID)).resolves.toBe("saved");
     });
 
@@ -1534,6 +1600,7 @@ describe("createPublishingDraftStore()", () => {
       expect(remote.publish).toHaveBeenCalledWith(
         expect.anything(),
         expect.objectContaining({ surveyId: "s1", syncedRevision: 0 }),
+        expect.any(Function),
       );
     });
   });

@@ -1354,6 +1354,97 @@ describe("createSurveyApiRemote()", () => {
     });
   });
 
+  describe("publish() given a page left in the middle of a first send", () => {
+    it("tells of the new survey at once, and the next send goes on with it", async () => {
+      vi.mocked(toSurveyPayload).mockReturnValue({
+        ok: true,
+        payload: PAYLOAD,
+      });
+      const left = setup({
+        "POST /v1/survey/api-1/axis": () => new Promise(() => undefined),
+      });
+      const onStart = vi.fn<(link: PublicationLink) => void>();
+
+      void left.remote.publish(createTestDraft(), undefined, onStart);
+      await vi.waitFor(() =>
+        expect(left.routesCalled()).toContain("POST /v1/survey/api-1/axis"),
+      );
+
+      const [link] = onStart.mock.calls[0];
+
+      expect(link).toMatchObject({
+        surveyId: "api-1",
+        accountId: "account-1",
+        sent: null,
+        attempt: PAYLOAD,
+      });
+
+      // The copy read back holds the survey without its axis and section.
+      const held = remapIds(
+        { ...PAYLOAD, axes: [], sections: [] },
+        { ...link.ids, ...link.questionIds },
+      );
+      const { remote, routesCalled } = setup(
+        {
+          "GET /v1/survey/api-1": createApiReply(200, { status: "DRAFT" }),
+          "GET /v1/survey/api-1/result-sections": createApiReply(200, []),
+        },
+        async () =>
+          readSurvey(
+            {
+              title: "Tytuł",
+              type: "COMMUNITY",
+              averageFinishTime: 3,
+              supportedLanguages: ["pl"],
+              defaultLanguage: "pl",
+              categories: [{ id: link.ids.c1, name: "Kategoria", weight: 1 }],
+              orientations: [
+                { id: link.ids.o1, type: "IDEOLOGY", generalName: "Jeden" },
+              ],
+              axis: [],
+              questions: [
+                {
+                  id: link.questionIds.q1,
+                  categoryId: link.ids.c1,
+                  text: "Pytanie",
+                  status: "LIVE",
+                  possibleAnswers: [
+                    {
+                      id: "answer-1",
+                      text: "Tak",
+                      weight: 1,
+                      orientationIds: [link.ids.o1],
+                    },
+                  ],
+                },
+              ],
+            },
+            [],
+            "api-1",
+            "pl",
+            { isDraft: true },
+          ),
+      );
+      vi.mocked(toSurveyPayload)
+        .mockReturnValueOnce({ ok: true, payload: PAYLOAD })
+        .mockReturnValueOnce({ ok: true, payload: held });
+
+      await expect(
+        remote.publish(createTestDraft(), link),
+      ).resolves.toMatchObject({
+        ok: true,
+        value: { surveyId: "api-1", sent: PAYLOAD, orphanedSurveyIds: [] },
+      });
+      expect(
+        routesCalled().filter((route) => !route.startsWith("GET ")),
+      ).toEqual([
+        "POST /v1/survey/api-1/axis",
+        "POST /v1/survey/api-1/result-sections",
+        "PUT /v1/survey/api-1/status",
+      ]);
+    });
+  });
+
   describe("save() given an update that broke off", () => {
     const next: SurveyPayload = {
       ...PAYLOAD,
