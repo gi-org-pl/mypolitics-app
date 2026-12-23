@@ -44,7 +44,7 @@ export const QuizFinderPrompt = ({
             style={getIconMaskStyle(arrowLeftIcon)}
           />
         </Button>
-        <p className="min-w-0 grow text-sm leading-5 whitespace-nowrap text-gi-primary">
+        <p className="shrink-0 grow text-sm leading-5 whitespace-nowrap text-gi-primary">
           <Trans>
             pytanie {position} z {count}
           </Trans>

@@ -128,7 +128,7 @@ export const RESULT_HEAD: PageHead = {
 
 // One entry per quiz that has a page: per slug of `QUIZ_PROJECT_IDS`.
 export const QUIZ_HEADS: Record<string, PageHead> = {
-  mypolitics: {
+  "qt-2025": {
     title: msg`Test poglądów politycznych`,
     description: msg`Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi.`,
   },

@@ -13,8 +13,8 @@ startWithDecidedConsent();
 // of them still leads where it led.
 
 const HOME_PATH = "/";
-const LANDING_PATH = "/quizzes/mypolitics";
-const SURVEY_PATH = "/surveys/mypolitics";
+const LANDING_PATH = "/quizzes/qt-2025";
+const SURVEY_PATH = "/surveys/qt-2025";
 const LAPTOP_WINDOW = { width: 1280, height: 900 };
 const PHONE_WINDOW = { width: 390, height: 844 };
 // The top bar of the sign is 6 px long once grown, and nothing at rest.

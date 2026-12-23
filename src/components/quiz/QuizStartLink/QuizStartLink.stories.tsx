@@ -14,7 +14,7 @@ const meta = {
       </MemoryRouter>
     ),
   ],
-  args: { start: { type: "survey", slug: "mypolitics" } },
+  args: { start: { type: "survey", slug: "qt-2025" } },
 } satisfies Meta<typeof QuizStartLink>;
 
 export default meta;

@@ -25,7 +25,7 @@ const meta = {
   },
   args: {
     load: { status: SurveyLoadStatus.Loading },
-    slug: "mypolitics",
+    slug: "qt-2025",
     onRetry: fn(),
   },
 } satisfies Meta<typeof QuizLanding>;

@@ -67,6 +67,20 @@ export const toOrientationRequest = (
     readConfig("orientation", orientation.config, key) === true;
   const name = (lang: string) =>
     text("name", lang) ?? text("name.m", lang) ?? text("name.f", lang);
+  // A form hides the plain name when it is read, so beside a plain name only
+  // the forms of this language and of the default one go, as the editor draws
+  // it: a new name in one language leaves the forms of the others.
+  const form = (key: string, lang: string) =>
+    readFilledText(
+      text("name", lang) === undefined
+        ? orientation.copies
+        : orientation.copies.filter((copy) =>
+            [lang, languages.default].includes(copy.lang),
+          ),
+      key,
+      lang,
+      languages.default,
+    ) || undefined;
 
   const icon = getDraftOrientationIcon(
     orientation.config,
@@ -98,8 +112,8 @@ export const toOrientationRequest = (
       hasForms
         ? JSON.stringify({
             name: text("name", lang),
-            m: text("name.m", lang),
-            f: text("name.f", lang),
+            m: form("name.m", lang),
+            f: form("name.f", lang),
             imageF,
           })
         : (name(lang) ?? EMPTY_API_TEXT),

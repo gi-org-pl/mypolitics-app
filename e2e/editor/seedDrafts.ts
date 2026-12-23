@@ -5,13 +5,19 @@ import type { Page } from "@playwright/test";
 // src/services/draft-store/client/createLocalDraftStore.ts).
 const DATABASE = { name: "mypolitics-quiz-drafts", version: 1 };
 
+// A page of the app's origin with nothing on it. A page of the app would still
+// be fetching when the caller goes on to the draft, and the browser may abort
+// that visit then.
+const BLANK_PATH = "/blank-page-for-drafts";
+
 // Puts drafts into the browser's store of the app's origin, as if the author
-// had made them in this browser. The page has to be on the app first.
+// had made them in this browser. The page is left blank: the caller opens the
+// app next.
 export const seedDrafts = async (page: Page, drafts: readonly object[]) => {
-  // The caller navigates next. WebKit aborts a goto made while the page it
-  // leaves is still fetching ("interrupted by another navigation"): let the
-  // page settle first.
-  await page.waitForLoadState("networkidle");
+  await page.route(`**${BLANK_PATH}`, (route) =>
+    route.fulfill({ contentType: "text/html", body: "<!doctype html>" }),
+  );
+  await page.goto(BLANK_PATH);
   await page.evaluate(
     async ({ database, documents }) => {
       const db = await new Promise<IDBDatabase>((resolve, reject) => {

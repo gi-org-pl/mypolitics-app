@@ -121,6 +121,35 @@ describe("readProject()", () => {
       ).toEqual(surveys);
     });
 
+    it("names the newest published version when the latest survey was replaced", () => {
+      expect(
+        read({
+          id: PROJECT_ID,
+          latestSurveyId: SURVEY_ID,
+          surveys: [
+            { id: "older", createdAt: "2025-04-23T18:58:32.407Z" },
+            { id: "newer", createdAt: "2026-12-23T08:00:00.000Z" },
+          ],
+        }).latestSurveyId,
+      ).toBe("newer");
+    });
+
+    it.each([
+      [
+        "is published, whatever else is",
+        [
+          { id: SURVEY_ID, createdAt: "2025-04-23T18:58:32.407Z" },
+          { id: "newer", createdAt: "2026-12-23T08:00:00.000Z" },
+        ],
+      ],
+      ["is not, and no other is either", []],
+    ])("keeps the latest survey of the reply when it %s", (_, surveys) => {
+      expect(
+        read({ id: PROJECT_ID, latestSurveyId: SURVEY_ID, surveys })
+          .latestSurveyId,
+      ).toBe(SURVEY_ID);
+    });
+
     it("carries nothing else of the reply", () => {
       expect(
         Object.keys(
@@ -170,7 +199,7 @@ describe("readProject()", () => {
   describe("given the live shapes", () => {
     it("reads the project of the identity quiz", () => {
       expect(
-        readProject(identityQuizProject, QUIZ_PROJECT_IDS.mypolitics),
+        readProject(identityQuizProject, QUIZ_PROJECT_IDS["qt-2025"]),
       ).toEqual({
         status: SurveyLoadStatus.Ready,
         project: {

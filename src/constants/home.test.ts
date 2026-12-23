@@ -6,7 +6,7 @@ import { FEATURED_QUIZ, HOME_QUIZZES } from "./home";
 
 describe("FEATURED_QUIZ", () => {
   it("is a quiz the app has a page for, so the first card of home leads to one", () => {
-    expect(findQuizSlug(FEATURED_QUIZ.id)).toBe("mypolitics");
+    expect(findQuizSlug(FEATURED_QUIZ.id)).toBe("qt-2025");
   });
 });
 

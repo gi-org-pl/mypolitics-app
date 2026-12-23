@@ -36,7 +36,7 @@ import { TEMPORARY_WYBORCZY_2023_RESULT_MODULES } from "./result-modules-wyborcz
 // API as it is.
 export const TEMPORARY_RESULT_MODULE_LISTS: Record<string, OwnResultModule[]> =
   {
-    mypolitics: TEMPORARY_MYPOLITICS_RESULT_MODULES,
+    "qt-2025": TEMPORARY_MYPOLITICS_RESULT_MODULES,
     prezydencki2025: TEMPORARY_PREZYDENCKI2025_RESULT_MODULES,
     "wyborczy-2023": TEMPORARY_WYBORCZY_2023_RESULT_MODULES,
     "warszawski-radar-wyborczy":

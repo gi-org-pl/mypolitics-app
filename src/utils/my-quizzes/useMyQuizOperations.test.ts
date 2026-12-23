@@ -47,9 +47,7 @@ const wrapper = ({ children }: { children: ReactNode }) =>
 const render = (store: ReturnType<typeof createMemoryDraftStore>) =>
   renderHook(() => useMyQuizOperations(store), { wrapper }).result.current;
 
-// A picked file as the browser gives it: its name and its text.
-const pickedFile = (read: () => Promise<string>) =>
-  ({ name: "quiz.json", text: read }) as unknown as File;
+const pickedFile = (content: BlobPart) => new File([content], "quiz.json");
 
 describe("useMyQuizOperations()", () => {
   beforeEach(() => vi.mocked(downloadTextFile).mockClear());
@@ -198,7 +196,7 @@ describe("useMyQuizOperations()", () => {
   describe("when a quiz file is read", () => {
     it("stores it as a new draft", async () => {
       const store = createMemoryDraftStore();
-      const file = pickedFile(async () => JSON.stringify(createTestDraft()));
+      const file = pickedFile(JSON.stringify(createTestDraft()));
 
       const imported = await render(store).importFile(file);
 
@@ -207,19 +205,39 @@ describe("useMyQuizOperations()", () => {
     });
 
     it("refuses a file that cannot be read", async () => {
-      const file = pickedFile(() => Promise.reject(new Error("gone")));
+      const reading = vi
+        .spyOn(FileReader.prototype, "readAsArrayBuffer")
+        .mockImplementation(() => {
+          throw new Error("gone");
+        });
 
-      expect(await render(createMemoryDraftStore()).importFile(file)).toEqual({
+      expect(
+        await render(createMemoryDraftStore()).importFile(pickedFile("{}")),
+      ).toEqual({ ok: false, error: "not-json" });
+      reading.mockRestore();
+    });
+
+    it("refuses a file saved in another encoding than UTF-8 instead of losing its letters", async () => {
+      const store = createMemoryDraftStore();
+      const file = pickedFile(
+        Uint8Array.from(
+          JSON.stringify(createTestDraft()).replace("Jakie", "Ja³ie"),
+          (character) => character.charCodeAt(0),
+        ),
+      );
+
+      expect(await render(store).importFile(file)).toEqual({
         ok: false,
         error: "not-json",
       });
+      expect(await store.list()).toEqual([]);
     });
 
     it("says the browser did not store it when the store throws", async () => {
       const store = createMemoryDraftStore();
       vi.spyOn(store, "putAsset").mockRejectedValue(new Error("quota"));
       vi.spyOn(store, "create").mockRejectedValue(new Error("quota"));
-      const file = pickedFile(async () => JSON.stringify(createTestDraft()));
+      const file = pickedFile(JSON.stringify(createTestDraft()));
 
       expect(await render(store).importFile(file)).toEqual({
         ok: false,

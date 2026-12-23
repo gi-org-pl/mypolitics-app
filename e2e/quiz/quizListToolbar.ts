@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
+import { expectFocusInside } from "../layout/expectFocusInside";
 import type { TestWindow } from "../layout/windows";
 
 export const SEARCH_LABEL = "Szukaj";
@@ -137,6 +138,7 @@ export const expectChosenSort = async (
       .getByRole("group", { name: "Sortuj" })
       .getByRole("button", { name: new RegExp(`^${name}`) }),
   ).toHaveAttribute("aria-pressed", "true");
+  await expectFocusInside(sheet);
   await page.keyboard.press("Escape");
   await expect(sheet).toHaveCount(0);
 };

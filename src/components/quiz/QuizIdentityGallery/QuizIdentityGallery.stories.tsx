@@ -18,7 +18,7 @@ const meta = {
     layout: "fullscreen",
     viewport: { options: INITIAL_VIEWPORTS },
   },
-  args: { survey: identityQuiz, slug: "mypolitics", colors: COLORS },
+  args: { survey: identityQuiz, slug: "qt-2025", colors: COLORS },
 } satisfies Meta<typeof QuizIdentityGallery>;
 
 export default meta;

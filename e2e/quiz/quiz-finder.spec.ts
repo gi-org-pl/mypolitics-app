@@ -67,6 +67,33 @@ test.describe("Feature: Finding a quiz with the quiz finder", () => {
     });
   }
 
+  test("Scenario: A visitor on a 320 px screen reads which question they are at", async ({
+    page,
+  }) => {
+    const place = getSection(page).getByText("pytanie 1 z 3");
+
+    await test.step("Given a user opens the list of all quizzes on a 320 px wide screen", async () => {
+      await page.setViewportSize({ width: 320, height: 740 });
+      await openPage(page, LIST_PATH);
+    });
+
+    await test.step("Then the place of the question is whole, with the pictures of the answers beside it", async () => {
+      await expect(place).toBeVisible();
+      expect(
+        await place.evaluate((text) => {
+          const pictures = text.nextElementSibling;
+
+          return {
+            cutOff: text.scrollWidth - text.clientWidth,
+            covered:
+              text.getBoundingClientRect().right >
+              (pictures?.getBoundingClientRect().left ?? 0),
+          };
+        }),
+      ).toEqual({ cutOff: 0, covered: false });
+    });
+  });
+
   test("Scenario: The finder leads the list of all quizzes and leaves its filters alone", async ({
     page,
   }) => {

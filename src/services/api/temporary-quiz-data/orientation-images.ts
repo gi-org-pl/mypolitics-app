@@ -150,7 +150,7 @@ export const TEMPORARY_ORIENTATION_IMAGES: Record<string, QuizBundleImages> = {
         "https://assets.mypolitics.pl/assets/library/party-bezpartyjni-samorzadowcy.d515a2a1.webp",
     },
   },
-  mypolitics: {
+  "qt-2025": {
     PARTY: {
       ".Nowoczesna":
         "https://assets.mypolitics.pl/assets/library/party-nowoczesna.5f1f29a7.svg",

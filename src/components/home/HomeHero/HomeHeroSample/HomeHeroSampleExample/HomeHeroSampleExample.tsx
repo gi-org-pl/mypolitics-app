@@ -13,6 +13,7 @@ import type { HomeHeroSampleExampleProps } from "./HomeHeroSampleExample.types";
 // with its percentage. It takes the whole card, on top of the example it
 // replaces, and sits in the middle of the height the card keeps
 // (HomeHeroSampleSizer), so nothing around it moves when the name changes.
+// Where the card is narrow the bar gets shorter, never the percentage.
 export const HomeHeroSampleExample = ({
   orientation,
   confidence,
@@ -24,7 +25,7 @@ export const HomeHeroSampleExample = ({
     <div
       data-testid="home-hero-sample-example"
       data-motion={motion}
-      className={`col-start-1 row-start-1 flex min-w-0 items-center gap-4 ${SAMPLE_MOTION_CLASS_NAMES[motion]}`}
+      className={`col-start-1 row-start-1 flex min-w-0 items-center gap-4 max-[360px]:gap-2 ${SAMPLE_MOTION_CLASS_NAMES[motion]}`}
       style={
         motion === "none"
           ? undefined
@@ -47,7 +48,7 @@ export const HomeHeroSampleExample = ({
         <p
           className={`flex items-center gap-2.5 ${SAMPLE_BAR_LINE_CLASS_NAME}`}
         >
-          <span className="h-2 w-30 shrink-0 overflow-hidden rounded-full bg-white/20 md:w-37.5 forced-colors:border forced-colors:border-[color:CanvasText]">
+          <span className="h-2 w-30 min-w-0 overflow-hidden rounded-full bg-white/20 md:w-37.5 forced-colors:border forced-colors:border-[color:CanvasText]">
             <span
               data-testid="home-hero-sample-bar"
               className="block h-full rounded-full bg-white forced-colors:bg-[color:CanvasText]"
