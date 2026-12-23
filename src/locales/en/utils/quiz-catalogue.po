@@ -16,5 +16,8 @@ msgstr "{time} min"
 msgid "ok. {time} min"
 msgstr "about {time} min"
 
+msgid "{takers, plural, one {# rozwiązanie} few {# rozwiązania} many {# rozwiązań} other {# rozwiązania}}"
+msgstr "{takers, plural, one {# completion} other {# completions}}"
+
 msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}"
 msgstr "{questionCount, plural, one {# question} other {# questions}}"
