@@ -52,3 +52,6 @@ storybook-static
 # LLMs
 .claude
 .design
+
+# Wrangler (local state of the production host)
+.wrangler

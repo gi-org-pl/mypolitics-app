@@ -1,0 +1,7 @@
+# Read by the production host (Cloudflare Workers) for the files it serves
+# without src/worker.ts. The name of a file in /assets/ changes with its
+# content, so a browser never has to ask for it again.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff

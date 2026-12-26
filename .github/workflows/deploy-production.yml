@@ -1,0 +1,99 @@
+name: deploy-production
+
+# Builds the app for https://mypolitics.pl and publishes it to the worker that
+# hosts it, started by hand from the Actions tab. The run cannot attach the
+# worker to mypolitics.pl: wrangler.jsonc names no route, and the token may only
+# edit workers. What has to be set up outside this file is in the README, under
+# "Production".
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch, tag or commit to publish. Empty: the branch the run is started on"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and publish production
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    steps:
+      # The app reads a missing variable as "off", so a build without the key of
+      # the captcha would only fail for the people who register.
+      - name: Check the configuration
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+        run: |
+          missing=0
+          for name in CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN VITE_TURNSTILE_SITE_KEY; do
+            if [ -z "${!name}" ]; then
+              echo "::error::$name is not set for the environment production"
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.x
+          cache: yarn
+          cache-dependency-path: yarn.lock
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile --network-concurrency 1
+
+      # The variables that are not here are off in production on purpose; the
+      # README says which and why.
+      - name: Build
+        run: yarn build
+        env:
+          VITE_SITE_URL: https://mypolitics.pl
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+          # The build stops when the API lists fewer quizzes than this, so
+          # that a failed reading never takes the pages of quizzes off the
+          # site. Raise the variable when quizzes are added to the API, and
+          # lower it before a quiz is taken off the lists.
+          VITE_QUIZ_LIST_MIN: ${{ vars.QUIZ_LIST_MIN || '24' }}
+          VITE_EDITOR: "true"
+
+      # Stops before anything is published when the build is not one of
+      # production: kept out of search engines or for another address.
+      - name: Check the build
+        working-directory: build/client
+        run: |
+          test -f __spa-fallback.html
+          test -f _headers
+          test -f quizzes/qt-2025/index.html
+          test -f quizzes/prezydencki2025/index.html
+          grep -q 'name="robots" content="index, follow"' index.html
+          grep -q 'rel="canonical" href="https://mypolitics.pl/"' index.html
+          grep -q '<loc>https://mypolitics.pl/quizzes</loc>' sitemap.xml
+          grep -qx 'Sitemap: https://mypolitics.pl/sitemap.xml' robots.txt
+
+      - name: Publish
+        run: npx --yes wrangler@4.151.3 deploy --message "$(git rev-parse HEAD)"
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: "false"
