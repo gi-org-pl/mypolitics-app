@@ -8,21 +8,28 @@ const COMMUNITY = {
   projectId: "0c1d2e3f-5b6a-4798-8a9b-4f1e2d3c4a5b",
 };
 
+const IDENTITY = {
+  id: "s1",
+  isOfficial: true,
+  projectId: "5ab50822-e95e-4c7c-a1d6-14aceb68f108",
+};
+
 describe("getQuizAddress()", () => {
-  describe("given a quiz of myPolitics the app keeps a slug for", () => {
-    it("is that slug, whatever slugs the quiz has", () => {
+  describe("given a quiz of myPolitics with slugs", () => {
+    it("is the main one, whatever slug the app keeps for its project", () => {
       expect(
-        getQuizAddress({
-          id: "s1",
-          isOfficial: true,
-          projectId: "5ab50822-e95e-4c7c-a1d6-14aceb68f108",
-          slugs: ["inny-adres"],
-        }),
-      ).toBe("qt-2025");
+        getQuizAddress({ ...IDENTITY, slugs: ["tozsamosc", "qt-2025"] }),
+      ).toBe("tozsamosc");
     });
   });
 
-  describe("given a quiz of myPolitics the app keeps no slug for", () => {
+  describe("given a quiz of myPolitics without slugs the app keeps one for", () => {
+    it("is that slug", () => {
+      expect(getQuizAddress(IDENTITY)).toBe("qt-2025");
+    });
+  });
+
+  describe("given a quiz of myPolitics without slugs the app keeps none for", () => {
     it("is nothing", () => {
       expect(
         getQuizAddress({ id: "s1", isOfficial: true, projectId: "unknown" }),
@@ -35,6 +42,12 @@ describe("getQuizAddress()", () => {
       expect(
         getQuizAddress({ ...COMMUNITY, slugs: ["woda", "stary-adres"] }),
       ).toBe("woda");
+    });
+  });
+
+  describe("given a version a newer one replaced", () => {
+    it("is the address of the newer one", () => {
+      expect(getQuizAddress({ ...COMMUNITY, address: "woda" })).toBe("woda");
     });
   });
 

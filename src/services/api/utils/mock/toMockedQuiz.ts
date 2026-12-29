@@ -10,10 +10,12 @@ import { toMockSurveyReply } from "./toMockSurveyReply";
 // once the bundle is created: the survey and its result sections, and the
 // project, which names the survey as its latest and only one. The survey and
 // the project are given the identifiers made from the Mongo identifier of the
-// quiz on the old site. A bundle that does not fit its schema throws.
+// quiz on the old site; the survey has the slug, when one is given. A bundle
+// that does not fit its schema throws.
 export const toMockedQuiz = (
   bundle: unknown,
   legacySurveyId: string,
+  slug?: string,
 ): MockedQuiz => {
   const { project, survey, axes, resultSections, tags } =
     quizBundleSchema.parse(bundle);
@@ -21,7 +23,7 @@ export const toMockedQuiz = (
   const projectId = toMockId(legacySurveyId, MOCK_ID_SUFFIXES.project);
   const surveyReply = toMockSurveyReply(
     { survey, axes },
-    { surveyId, projectId },
+    { surveyId, projectId, slug },
   );
   const language = project.defaultLanguage;
 

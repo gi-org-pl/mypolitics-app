@@ -24,6 +24,7 @@ describe("toMockSurveyReply", () => {
     it("is the survey as the API sends it, in its language, under the identifiers it is given", () => {
       expect(reply).toMatchObject({
         id: MOCK_IDS.survey,
+        slugs: [],
         title: "Test na kraje testowe",
         description: "Sprawdź swoje poglądy!",
         createdAt: null,
@@ -68,6 +69,12 @@ describe("toMockSurveyReply", () => {
           isMain: false,
         })),
       );
+    });
+
+    it("has the slug the mock serves it at, when it is given one", () => {
+      expect(
+        toMockSurveyReply(quizBundle, { ...ids, slug: "testowy" }).slugs,
+      ).toEqual(["testowy"]);
     });
 
     it("gives each answer an identifier made from its question's, by its place", () => {

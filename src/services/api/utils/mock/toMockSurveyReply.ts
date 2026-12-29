@@ -6,14 +6,14 @@ import { toMockId } from "./toMockId";
 
 // The survey of an upload bundle as the API sends it once created
 // (`GET /v1/survey/{id}`), in the bundle's default language, under the
-// identifiers the mock gives the survey and its project. The API gives the
-// answers their identifiers; the mock makes them from their question's, by
-// their place (`MOCK_ID_SUFFIXES.answer`). What the bundle does not hold -
+// identifiers the mock gives the survey and its project, with the slug it
+// serves the quiz at. The API gives the answers their identifiers; the mock
+// makes them from their question's, by their place (`MOCK_ID_SUFFIXES.answer`). What the bundle does not hold -
 // when the survey was made, its version - is null, as for a survey the API
 // has just created.
 export const toMockSurveyReply = (
   { survey, axes }: Pick<QuizBundle, "survey" | "axes">,
-  ids: { surveyId: string; projectId: string },
+  ids: { surveyId: string; projectId: string; slug?: string },
 ): MockSurveyReply => {
   const language = survey.defaultLanguage;
   const read = (text: BundleText): string | null => text[language] ?? null;
@@ -22,6 +22,7 @@ export const toMockSurveyReply = (
 
   return {
     id: ids.surveyId,
+    slugs: ids.slug === undefined ? [] : [ids.slug],
     title: read(survey.title),
     description: read(survey.description),
     createdAt: null,

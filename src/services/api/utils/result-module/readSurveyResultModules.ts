@@ -10,7 +10,7 @@ import { readResultModules } from "./readResultModules";
 // The result modules of a quiz: the list the API sends, or the app's own list
 // for the quiz while the API's holds no record that can be placed. Both are
 // read with `readResultModules`, so one set of rules serves them. The quiz is
-// known by its slug, when the app has one for its project; the header gets
+// known by its slug - the app's for its project, or its own; the header gets
 // the app's name of the comparison of that quiz, in the language asked for.
 // The `orientations` are those of the version that is read.
 export const readSurveyResultModules = (

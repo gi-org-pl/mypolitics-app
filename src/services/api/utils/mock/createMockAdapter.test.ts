@@ -1,5 +1,6 @@
 import axios, {
   type AxiosAdapter,
+  AxiosError,
   AxiosHeaders,
   type AxiosInstance,
 } from "axios";
@@ -9,6 +10,7 @@ import { MOCK_RESULT_STORAGE_KEY_PREFIX } from "@/constants/quiz-mocks";
 import { apiClient } from "@/services/api/client/apiClient";
 import { createResult } from "@/services/api/client/createResult";
 import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
+import { getQuiz } from "@/services/api/client/getQuiz";
 import { getResult } from "@/services/api/client/getResult";
 import { readProject } from "@/services/api/utils/project/readProject";
 import { MOCK_IDS } from "@/services/api/utils/quiz-bundle/legacyQuiz.fixtures";
@@ -32,6 +34,7 @@ import {
 
 const SESSION_ID = "3f0c2a52-0c43-4a3b-9a55-1f6c2f1f0b7e";
 const OTHER_SURVEY_ID = "60beb898-a4e4-4160-88c4-07a9931ab499";
+const OTHER_PROJECT_ID = "0b0f6b1c-5a0e-4f0a-9f5e-2f6f0f1d7c11";
 const resultInput = {
   surveyId: MOCK_IDS.survey,
   sessionId: SESSION_ID,
@@ -118,6 +121,86 @@ describe("createMockAdapter", () => {
     });
   });
 
+  describe("given a request for the survey at the slug of a mock quiz", () => {
+    const API_SURVEY = { id: OTHER_SURVEY_ID, slugs: ["testowy"] };
+
+    it("answers with the quiz of the API when it has one, and loads no bundle", async () => {
+      const load = vi.fn(mockedQuizSource.load);
+
+      realAdapter.mockImplementation(createApiReply(200, API_SURVEY));
+
+      const mocked = createClient(
+        createMockAdapter(
+          realAdapter,
+          { testowy: { ...mockedQuizSource, load } },
+          storage,
+        ),
+      );
+
+      expect((await mocked.get("/v1/survey/Testowy")).data).toEqual(API_SURVEY);
+      expect(load).not.toHaveBeenCalled();
+    });
+
+    it("answers with the mock, with that slug on the survey, when the API has no quiz there", async () => {
+      realAdapter.mockImplementation(createApiReply(404));
+
+      const { status, data } = await client.get("/v1/survey/Testowy");
+
+      expect(status).toBe(200);
+      expect(data).toMatchObject({ id: MOCK_IDS.survey, slugs: ["testowy"] });
+      expect(realAdapter).toHaveBeenCalledOnce();
+    });
+
+    it("asks the API about a slug it does not have once, whatever the language", async () => {
+      realAdapter.mockImplementation(createApiReply(404));
+
+      expect(
+        (await client.get("/v1/survey/testowy", { params: { lang: "en" } }))
+          .status,
+      ).toBe(400);
+      expect((await client.get("/v1/survey/testowy")).status).toBe(200);
+      expect((await client.get("/v1/survey/TESTOWY")).status).toBe(200);
+      expect(realAdapter).toHaveBeenCalledOnce();
+    });
+
+    it("finds a quiz published since, once the page is loaded again", async () => {
+      realAdapter.mockImplementation(createApiReply(404));
+      await client.get("/v1/survey/testowy");
+      realAdapter.mockImplementation(createApiReply(200, API_SURVEY));
+
+      const reloaded = createClient(
+        createMockAdapter(realAdapter, { testowy: mockedQuizSource }, storage),
+      );
+
+      expect((await reloaded.get("/v1/survey/testowy")).data).toEqual(
+        API_SURVEY,
+      );
+    });
+
+    it.each([400, 429, 500, 503])(
+      "passes a reply of the API with %s on, and asks it again the next time",
+      async (apiStatus) => {
+        realAdapter.mockImplementation(createApiReply(apiStatus));
+
+        expect((await client.get("/v1/survey/testowy")).status).toBe(apiStatus);
+
+        realAdapter.mockImplementation(createApiReply(200, API_SURVEY));
+
+        expect((await client.get("/v1/survey/testowy")).data).toEqual(
+          API_SURVEY,
+        );
+      },
+    );
+
+    it("passes a request that got no reply on as failed", async () => {
+      const failure = new AxiosError("Network Error", AxiosError.ERR_NETWORK);
+
+      realAdapter.mockRejectedValue(failure);
+
+      await expect(client.get("/v1/survey/testowy")).rejects.toBe(failure);
+    });
+  });
+
   describe("given a request for the result sections of a mock quiz", () => {
     it("answers with the sections of its bundle, in Polish", async () => {
       const { status, data } = await client.get(
@@ -188,6 +271,8 @@ describe("createMockAdapter", () => {
       const requests = [
         client.get(`/v1/project/${OTHER_SURVEY_ID}`),
         client.get(`/v1/survey/${OTHER_SURVEY_ID}`),
+        client.get("/v1/survey/inny-quiz"),
+        client.get("/v1/project/testowy"),
         client.get(`/v1/survey/${OTHER_SURVEY_ID}/result-sections`),
         client.get(`/v1/result/${SESSION_ID}`),
         client.post("/v1/result", {
@@ -346,6 +431,65 @@ describe("createMockAdapter", () => {
         result.status === SurveyLoadStatus.Ready && result.survey.questions,
       ).toHaveLength(2);
       expect(realAdapter).not.toHaveBeenCalled();
+    });
+
+    it.each(["pl", "en"])(
+      "reads the mock at a slug the API says it does not have, in %s after one request to it",
+      async (language) => {
+        realAdapter.mockImplementation(createApiReply(404));
+
+        expect(await getQuiz("testowy", language)).toMatchObject({
+          status: SurveyLoadStatus.Ready,
+          survey: { id: MOCK_IDS.survey, projectId: MOCK_IDS.project },
+        });
+        expect(realAdapter).toHaveBeenCalledOnce();
+      },
+    );
+
+    it("reads the quiz of the API at a slug it has, with the API's project and result modules", async () => {
+      const { data: mocked } = await client.get(
+        `/v1/survey/${MOCK_IDS.survey}`,
+      );
+      const { data: sections } = await client.get(
+        `/v1/survey/${MOCK_IDS.survey}/result-sections`,
+      );
+      const apiSections = sections.slice(0, 1);
+
+      realAdapter.mockImplementation((config) =>
+        createApiReply(
+          200,
+          config.url?.endsWith("/result-sections")
+            ? apiSections
+            : {
+                ...mocked,
+                id: OTHER_SURVEY_ID,
+                projectId: OTHER_PROJECT_ID,
+                status: "PUBLISHED",
+              },
+        )(config),
+      );
+
+      const result = await getQuiz("testowy", "pl");
+
+      expect(result).toMatchObject({
+        status: SurveyLoadStatus.Ready,
+        survey: { id: OTHER_SURVEY_ID, projectId: OTHER_PROJECT_ID },
+      });
+      expect(
+        result.status === SurveyLoadStatus.Ready && result.survey.resultModules,
+      ).toHaveLength(apiSections.length);
+      expect(realAdapter.mock.calls.map(([{ url }]) => url)).toEqual([
+        "/v1/survey/testowy",
+        `/v1/survey/${OTHER_SURVEY_ID}/result-sections`,
+      ]);
+    });
+
+    it("says the reading failed when the API fails at the slug, not the mock", async () => {
+      realAdapter.mockImplementation(createApiReply(500));
+
+      expect(await getQuiz("testowy", "pl")).toEqual({
+        status: SurveyLoadStatus.Failed,
+      });
     });
 
     it("hands the answers in and reads the calculated result", async () => {

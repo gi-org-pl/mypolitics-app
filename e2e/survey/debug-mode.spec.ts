@@ -2,7 +2,11 @@ import { expect, type Page, test } from "@playwright/test";
 import { mockAuthApi } from "../account/mockAuthApi";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
-import { ANSWER_COUNTS_ADDRESS, RESULT_LINK_ADDRESS } from "./mockSurveyApi";
+import {
+  ANSWER_COUNTS_ADDRESS,
+  mockMissingQuiz,
+  RESULT_LINK_ADDRESS,
+} from "./mockSurveyApi";
 import { openFullResult } from "./openFullResult";
 
 startWithDecidedConsent();
@@ -10,9 +14,11 @@ startWithDecidedConsent();
 // The debug mode on a quiz of the old site that the API does not have: the
 // build the tests run against has VITE_QUIZ_MOCKS=true (`playwright.config.ts`),
 // so the app answers the quiz and scores its result in the browser, and
-// nothing about it may reach the API. The panel fills the quiz as one of its
-// committees, and the normal end of the quiz hands the answers in.
-const QUIZ_PATH = "/surveys/eurowyborczy-2024?debug";
+// nothing about it but its slug may be asked of the API. The panel fills the
+// quiz as one of its committees, and the normal end of the quiz hands the
+// answers in.
+const QUIZ_SLUG = "eurowyborczy-2024";
+const QUIZ_PATH = `/surveys/${QUIZ_SLUG}?debug`;
 const COMMITTEE = "Trzecia Droga";
 const API_ADDRESS = "https://api.mypolitics.pl/**";
 const RESULT_ADDRESS = /\/results\/[0-9a-f-]{36}$/;
@@ -26,8 +32,9 @@ const getPanel = (page: Page) =>
 const getBadgeButton = (page: Page) =>
   page.getByRole("button", { name: "Wyłącz tryb debugowania" });
 
-// Every request to the API, which is never answered, and no answer counts or
-// result link either: the e-mail is skipped and the counts are optional.
+// Every request to the API but the one for the quiz's slug, which finds
+// nothing there, is never answered, and no answer counts or result link
+// either: the e-mail is skipped and the counts are optional.
 const blockApi = async (page: Page): Promise<string[]> => {
   const requests: string[] = [];
 
@@ -38,6 +45,7 @@ const blockApi = async (page: Page): Promise<string[]> => {
   });
   await page.route(`${ANSWER_COUNTS_ADDRESS}**`, (route) => route.abort());
   await page.route(RESULT_LINK_ADDRESS, (route) => route.abort());
+  await mockMissingQuiz(page, QUIZ_SLUG);
   // The session is read on every page; the account mock answers it, signed
   // out, and it is not one of the requests the quiz makes.
   await mockAuthApi(page);
@@ -53,7 +61,7 @@ test.describe("Feature: The debug mode of a quiz", () => {
   }) => {
     let apiRequests: string[] = [];
 
-    await test.step("Given the API does not answer", async () => {
+    await test.step("Given the API has no quiz at this address and answers nothing else", async () => {
       apiRequests = await blockApi(page);
     });
 
@@ -118,7 +126,7 @@ test.describe("Feature: The debug mode of a quiz", () => {
       await expect(getBadgeButton(page)).toHaveCount(0);
     });
 
-    await test.step("And nothing was asked of the API", async () => {
+    await test.step("And nothing else was asked of the API", async () => {
       expect(apiRequests).toEqual([]);
     });
   });

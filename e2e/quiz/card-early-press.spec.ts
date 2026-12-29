@@ -1,11 +1,13 @@
 import { expect, type Page, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
+import { mockMissingQuiz } from "../survey/mockSurveyApi";
 
 startWithDecidedConsent();
 
 const EDU_PATH = "/edu";
-const QUIZ_PATH = "/quizzes/europe";
+const QUIZ_SLUG = "europe";
+const QUIZ_PATH = `/quizzes/${QUIZ_SLUG}`;
 const QUIZ = "myPolitics Europa 3.0 – Jakiej Europy chcesz?";
 
 // Keeps the scripts of the app back until they are let through.
@@ -30,6 +32,7 @@ test.describe("Feature: The card of a quiz on a page that is still starting", ()
     const startApp = await holdScripts(page);
 
     await test.step("Given a page whose scripts have not arrived yet", async () => {
+      await mockMissingQuiz(page, QUIZ_SLUG);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(EDU_PATH, { waitUntil: "commit" });
       await expect(page.locator("[data-prehydration]").first()).toBeAttached();

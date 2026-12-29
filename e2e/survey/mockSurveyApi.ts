@@ -41,6 +41,12 @@ export const CORS_HEADERS = {
   "access-control-allow-headers": "*",
 };
 
+// What the API sends for a slug no published quiz has.
+const MISSING_SLUG_REPLY = {
+  statusCode: 404,
+  message: "Survey with given slug not found.",
+};
+
 export type SurveyApiCall = "result" | "link";
 
 export interface SurveyApiMock {
@@ -84,6 +90,25 @@ export const mockResultSections = async (
       ? route.fulfill({ json: sections, headers: CORS_HEADERS })
       : route.abort();
   });
+};
+
+// Stands in for the API that has no published quiz at a slug, which a mocked
+// quiz needs: the app asks the API for the slug first and answers with the
+// mock only after its 404. Registered after a route that blocks the API, so
+// that it is asked first.
+export const mockMissingQuiz = async (
+  page: Page,
+  slug: string,
+): Promise<void> => {
+  await page.route(`**/v1/survey/${slug}**`, (route) =>
+    route.request().method() === "OPTIONS"
+      ? allowRequest(route)
+      : route.fulfill({
+          status: 404,
+          json: MISSING_SLUG_REPLY,
+          headers: CORS_HEADERS,
+        }),
+  );
 };
 
 const getSessionId = (result: unknown): string =>
@@ -170,7 +195,7 @@ export const mockSurveyApi = async (
     if (!ID_SHAPE.test(address) && !hasSlug(survey, address)) {
       return route.fulfill({
         status: 404,
-        json: { statusCode: 404, message: "Survey with given slug not found." },
+        json: MISSING_SLUG_REPLY,
         headers: CORS_HEADERS,
       });
     }

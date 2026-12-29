@@ -550,6 +550,18 @@ describe("readSurvey()", () => {
         });
       },
     );
+
+    it("names the comparison on a header by the quiz's own slug, for a project the app does not know", () => {
+      const [header] = read({
+        projectId: "0b7e3f3e-2a55-4d0e-9a55-3f1d1c5b7a10",
+        slugs: ["wyborczy-2023"],
+        resultModules: [{ id: "api-header", type: "header", position: 0 }],
+      }).resultModules;
+
+      expect(header.copies["label.compare"]).toBe(
+        QUIZ_COMPARE_LABELS["wyborczy-2023"].pl,
+      );
+    });
   });
 
   describe("categories", () => {

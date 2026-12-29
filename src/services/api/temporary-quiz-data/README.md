@@ -52,6 +52,9 @@ compares the parsed JSON, so that is enough.
   (`src/services/api/utils/mock/`) and the bundle generator (`src/services/api/utils/quiz-bundle/`).
 - A list from the API wins over the list here (`readSurveyResultModules`), so a quiz whose sections are uploaded stops
   using its list at once, before the list is deleted.
+- A published quiz of the API wins over the mocked quiz at the same slug (`createMockAdapter`), so a quiz that is
+  imported and has its slug stops using its bundle at once, before the bundle is deleted. A result taken on the mock
+  keeps the mock's identifiers and stays readable in the browser it was taken in.
 
 ## Regenerating a bundle
 

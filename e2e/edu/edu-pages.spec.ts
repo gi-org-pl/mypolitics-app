@@ -2,6 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
+import { mockSurveyApi } from "../survey/mockSurveyApi";
 
 startWithDecidedConsent();
 
@@ -29,6 +30,7 @@ test.describe("Feature: The educational section", () => {
     const main = page.getByRole("main");
 
     await test.step("Given a user is on the section's landing", async () => {
+      await mockSurveyApi(page);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await openPage(page, EDU_PATH);
     });
