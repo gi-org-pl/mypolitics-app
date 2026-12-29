@@ -27,7 +27,12 @@
       "kind": "idea",
       "position": 0,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -56,7 +61,12 @@
       "kind": "idea",
       "position": 1,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -85,7 +95,12 @@
       "kind": "idea",
       "position": 2,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -114,7 +129,12 @@
       "kind": "idea",
       "position": 3,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -143,7 +163,12 @@
       "kind": "idea",
       "position": 4,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -172,7 +197,12 @@
       "kind": "idea",
       "position": 5,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -201,7 +231,12 @@
       "kind": "idea",
       "position": 6,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -230,7 +265,12 @@
       "kind": "idea",
       "position": 7,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -259,7 +299,12 @@
       "kind": "idea",
       "position": 8,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -288,7 +333,12 @@
       "kind": "idea",
       "position": 9,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -317,7 +367,12 @@
       "kind": "idea",
       "position": 10,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -346,7 +401,12 @@
       "kind": "idea",
       "position": 11,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -375,7 +435,12 @@
       "kind": "idea",
       "position": 12,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -404,7 +469,12 @@
       "kind": "idea",
       "position": 13,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -433,7 +503,12 @@
       "kind": "idea",
       "position": 14,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -462,7 +537,12 @@
       "kind": "idea",
       "position": 15,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -491,7 +571,12 @@
       "kind": "idea",
       "position": 16,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -520,7 +605,12 @@
       "kind": "idea",
       "position": 17,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -549,7 +639,12 @@
       "kind": "identity",
       "position": 18,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -578,7 +673,12 @@
       "kind": "identity",
       "position": 19,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -607,7 +707,12 @@
       "kind": "identity",
       "position": 20,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -636,7 +741,12 @@
       "kind": "identity",
       "position": 21,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -665,7 +775,12 @@
       "kind": "identity",
       "position": 22,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -694,7 +809,12 @@
       "kind": "identity",
       "position": 23,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -723,7 +843,12 @@
       "kind": "value",
       "position": 24,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -752,7 +877,12 @@
       "kind": "value",
       "position": 25,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -781,7 +911,12 @@
       "kind": "value",
       "position": 26,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",
@@ -810,7 +945,12 @@
       "kind": "value",
       "position": 27,
       "linkedOrientationIds": [],
-      "config": [],
+      "config": [
+        {
+          "key": "color",
+          "value": "#B24C4C"
+        }
+      ],
       "copies": [
         {
           "key": "name",

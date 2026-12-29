@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  ORIENTATION_COLOR_ORDER,
-  ORIENTATION_PALETTE,
-} from "@/constants/color";
+import { ORIENTATION_PALETTE } from "@/constants/color";
 import { orientationResponseSchema } from "@/services/api/schemas/orientation";
 import { toQuizOrientation } from "@/services/api/utils/orientation/toQuizOrientation";
 import type { OrientationDraft } from "@/types/quiz-draft";
@@ -126,13 +123,13 @@ describe("toOrientationRequest()", () => {
   describe("given an orientation with only its name", () => {
     const request = toOrientationRequest(orientation(), languages);
 
-    it("sends the plain name, the name as the description, the first colour of a new orientation, unset marks, and the icon that fits its name as the avatar", () => {
+    it("sends the plain name, the name as the description, white for no colour, unset marks, and the icon that fits its name as the avatar", () => {
       expect(request).toEqual({
         id: ID,
         type: "PARTY",
         generalName: { pl: "Partia", en: "Partia" },
         description: { pl: "Partia", en: "Partia" },
-        color: ORIENTATION_PALETTE[ORIENTATION_COLOR_ORDER[0] - 1],
+        color: "#FFFFFF",
         avatar: toIconAvatarString(getNameIcon("Partia")),
         isHidden: false,
         isOfficial: false,
