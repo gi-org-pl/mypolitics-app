@@ -39,6 +39,8 @@ const getTypeButton = (name: string) => screen.getByRole("button", { name });
 
 const getSection = () => screen.getByRole("region", { name: "Dodaj moduł" });
 
+const getSheet = () => screen.getByRole("dialog", { name: "Dodaj moduł" });
+
 const getScrim = () =>
   document.querySelector<HTMLElement>(".bg-gi-dark-primary\\/40");
 
@@ -138,8 +140,17 @@ describe("<AddModuleMenu />", () => {
     it("shows it and takes the focus", () => {
       renderMenu({ isSheetOpen: true });
 
-      expect(getSection()).not.toHaveClass("hidden");
-      expect(getSection()).toHaveFocus();
+      expect(getSheet()).not.toHaveClass("hidden");
+      expect(getSheet()).toHaveFocus();
+    });
+
+    it("is a dialog that keeps the focus inside", () => {
+      renderMenu({ isSheetOpen: true });
+
+      fireEvent.keyDown(getSheet(), { key: "Tab", shiftKey: true });
+
+      expect(getSheet()).toHaveAttribute("aria-modal", "true");
+      expect(getTypeButton(NAMES[NAMES.length - 1])).toHaveFocus();
     });
 
     it("closes with the cross", () => {
@@ -155,7 +166,7 @@ describe("<AddModuleMenu />", () => {
     it("closes with Escape", () => {
       const { onClose } = renderMenu({ isSheetOpen: true });
 
-      fireEvent.keyDown(getSection(), { key: "Escape" });
+      fireEvent.keyDown(getSheet(), { key: "Escape" });
 
       expect(onClose).toHaveBeenCalledTimes(1);
     });
@@ -171,7 +182,7 @@ describe("<AddModuleMenu />", () => {
     it("does not close on other keys", () => {
       const { onClose } = renderMenu({ isSheetOpen: true });
 
-      fireEvent.keyDown(getSection(), { key: "Enter" });
+      fireEvent.keyDown(getSheet(), { key: "Enter" });
 
       expect(onClose).not.toHaveBeenCalled();
     });

@@ -1,10 +1,9 @@
 import { ModuleWrapper } from "@/components/shared/ModuleWrapper/ModuleWrapper";
 import { MotionSwap } from "@/components/shared/MotionSwap/MotionSwap";
-
+import { getDrawnGroups } from "@/utils/results/multi-axis/getDrawnGroups";
 import { GroupListItem } from "./GroupListItem/GroupListItem";
 import type { MultiAxisChartProps } from "./MultiAxisChart.types";
 import { OpenGroup } from "./OpenGroup/OpenGroup";
-import { getDrawnGroups } from "./utils/getDrawnGroups";
 import { getGroupMotionId } from "./utils/getGroupMotionId";
 import { useOpenGroup } from "./utils/useOpenGroup";
 

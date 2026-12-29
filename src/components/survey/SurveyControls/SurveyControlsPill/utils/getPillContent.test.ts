@@ -77,7 +77,7 @@ describe("getPillContent()", () => {
           label: "   ",
           categoryName: "",
         }),
-      ).toEqual({ text: "Quiz Name" });
+      ).toEqual({ text: "Quiz Name", isQuizName: true });
     });
 
     it("falls from a blank label to the category", () => {
@@ -96,14 +96,21 @@ describe("getPillContent()", () => {
     it("returns the quiz name", () => {
       expect(getPillContent({ quizName: "Quiz Name" })).toEqual({
         text: "Quiz Name",
+        isQuizName: true,
       });
     });
   });
 
   describe("given an empty quiz name and nothing else", () => {
     it("returns nothing to show", () => {
-      expect(getPillContent({ quizName: "" })).toEqual({ text: undefined });
-      expect(getPillContent({ quizName: "   " })).toEqual({ text: undefined });
+      expect(getPillContent({ quizName: "" })).toEqual({
+        text: undefined,
+        isQuizName: true,
+      });
+      expect(getPillContent({ quizName: "   " })).toEqual({
+        text: undefined,
+        isQuizName: true,
+      });
     });
   });
 });

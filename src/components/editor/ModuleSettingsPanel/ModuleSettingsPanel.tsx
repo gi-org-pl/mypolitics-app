@@ -1,6 +1,6 @@
 import { Button } from "@gi-org-pl/athena";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useId } from "react";
+import { useCallback, useId, useRef } from "react";
 
 import closeIcon from "@/assets/icons/close.svg";
 import trashIcon from "@/assets/icons/trash.svg";
@@ -11,6 +11,7 @@ import { PHONE_MEDIA_QUERY } from "@/constants/layout";
 import { SLIDE_UP_CLASS_NAME, TINT_CLASS_NAME } from "@/constants/motion";
 import type { ResultModuleType } from "@/types/results";
 import { focusElement } from "@/utils/dom/focusElement";
+import { useDialogFocus } from "@/utils/dom/useDialogFocus";
 import { useMediaQuery } from "@/utils/dom/useMediaQuery";
 import { useDeleteConfirmation } from "@/utils/editor/useDeleteConfirmation";
 import { getModuleTypeName } from "@/utils/result-modules/getModuleTypeName";
@@ -25,9 +26,10 @@ import { getModuleSettingsName } from "./utils/getModuleSettingsName";
 // heading that names the module type, with a cross, then the fields its type
 // has, in the order of the frames, and the delete button, which asks first with
 // the shared slider. On a computer a white panel beside the canvas; on a phone
-// a sheet from the bottom over the dimmed editor. It takes the focus when it
-// opens; the cross and Escape close it, and on a phone a press on the dimmed
-// editor. A value the key table refuses is said in its field and not written.
+// a sheet from the bottom over the dimmed editor: a dialog, which keeps the
+// focus inside. It takes the focus when it opens; the cross and Escape close
+// it, and on a phone a press on the dimmed editor. A value the key table
+// refuses is said in its field and not written.
 export const ModuleSettingsPanel = ({
   onDelete,
   onClose,
@@ -41,6 +43,18 @@ export const ModuleSettingsPanel = ({
   const type = module.type as ResultModuleType;
   const typeName = getModuleTypeName(type, i18n);
   const name = getModuleSettingsName(module, lang, i18n);
+  const panelRef = useRef<HTMLElement>(null);
+  const closeOnEscape = () => {
+    if (deletion.pending === null) onClose();
+  };
+  const handleSheetKeyDown = useDialogFocus(panelRef, closeOnEscape, isPhone);
+  const setPanel = useCallback(
+    (element: HTMLElement | null) => {
+      panelRef.current = element;
+      if (!isPhone) focusElement(element);
+    },
+    [isPhone],
+  );
 
   return (
     <>
@@ -50,11 +64,14 @@ export const ModuleSettingsPanel = ({
         className="fixed inset-0 z-40 bg-gi-dark-primary/40 md:hidden"
       />
       <section
-        ref={focusElement}
+        ref={setPanel}
+        role={isPhone ? "dialog" : undefined}
+        aria-modal={isPhone || undefined}
         tabIndex={-1}
         aria-labelledby={headingId}
         onKeyDown={(event) => {
-          if (event.key === "Escape" && deletion.pending === null) onClose();
+          if (isPhone) handleSheetKeyDown(event);
+          else if (event.key === "Escape") closeOnEscape();
         }}
         className={`fixed inset-x-0 bottom-0 z-50 flex max-h-[90dvh] w-full flex-col gap-4 overflow-y-auto rounded-t-3xl border-t border-gi-dark-ash bg-white px-4 pt-3 pb-6 outline-none ${SLIDE_UP_CLASS_NAME} md:static md:z-auto md:max-h-none md:overflow-visible md:rounded-2xl md:border-0 md:p-4 md:starting:translate-y-0`}
       >

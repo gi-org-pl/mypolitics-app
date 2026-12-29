@@ -2,13 +2,12 @@ import { useLingui } from "@lingui/react/macro";
 
 import chevronDownIcon from "@/assets/icons/chevron-down.svg";
 import { AxisRow } from "@/components/results/AxisRow/AxisRow";
-
+import { useLeadTitle } from "@/utils/results/multi-axis/useLeadTitle";
 import { GROUP_CONTROL_CLASS_NAME } from "../MultiAxisChart.constants";
 import type { AxisComparison, AxisGroup } from "../MultiAxisChart.types";
 import { getAxisComparison } from "../utils/getAxisComparison";
 import { getAxisGroup } from "../utils/getAxisGroup";
 import { getGroupMotionId } from "../utils/getGroupMotionId";
-import { getLeadName } from "../utils/getLeadName";
 import { useGroupName } from "../utils/useGroupName";
 import { GroupMarker } from "./GroupMarker/GroupMarker";
 
@@ -33,6 +32,7 @@ export const OpenGroup = ({
   const name = useGroupName(group);
 
   const [headline, ...otherAxes] = group.axes;
+  const leadTitle = useLeadTitle(headline);
 
   return (
     <>
@@ -43,7 +43,7 @@ export const OpenGroup = ({
         <div data-motion-id={getGroupMotionId(headline.id)}>
           <AxisRow
             name={group.name}
-            leadName={getLeadName(headline)}
+            leadName={leadTitle}
             start={headline.start}
             end={headline.end}
             marker={false}

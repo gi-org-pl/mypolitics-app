@@ -51,7 +51,7 @@ test.describe("Feature: The standing address of the quiz in the hero", () => {
     await test.step("Then the questionnaire the hero starts opens, with the rest of the address", async () => {
       await expect(page).toHaveURL(`${start}${REST}`);
       await expect(
-        page.getByRole("main").getByText(QUIZ_NAME, { exact: true }),
+        page.getByRole("main").getByText(QUIZ_NAME, { exact: true }).last(),
       ).toBeVisible();
     });
 
@@ -86,7 +86,7 @@ test.describe("Feature: The standing address of the quiz in the hero", () => {
     await test.step("Then the questionnaire of the compared quiz opens, with the people of the link", async () => {
       await expect(page).toHaveURL(`${FORMER_SURVEY_PATH}${COMPARISON}`);
       await expect(
-        page.getByRole("main").getByText(QUIZ_NAME, { exact: true }),
+        page.getByRole("main").getByText(QUIZ_NAME, { exact: true }).last(),
       ).toBeVisible();
     });
   });

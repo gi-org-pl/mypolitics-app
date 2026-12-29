@@ -39,6 +39,15 @@ describe("getQuizSlugProblem()", () => {
     });
   });
 
+  describe("given an address of the old site, which redirects", () => {
+    it.each(["wyborczy2023", "warszawski2024", "initialize"])(
+      "is reserved: %s",
+      (slug) => {
+        expect(getQuizSlugProblem(slug, [])).toBe("reserved");
+      },
+    );
+  });
+
   describe("given a word of the API's own addresses or an identifier", () => {
     it("is reserved", () => {
       expect(getQuizSlugProblem("all", [])).toBe("reserved");

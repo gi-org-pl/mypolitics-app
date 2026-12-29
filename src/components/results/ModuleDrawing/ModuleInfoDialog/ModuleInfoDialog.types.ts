@@ -1,9 +1,17 @@
-import type { DrawnModuleType } from "@/types/results";
+import type { ComponentType } from "react";
+
+import type { DrawnModuleType, ResolvedModule } from "@/types/results";
+
+import type { ResolvedModuleOf } from "../ModuleDrawing.types";
 
 export interface ModuleInfoDialogProps {
-  type: DrawnModuleType; // chooses the illustration of how the module works
-  title?: string; // the title of the module. Absent = the dialog is named "Informacje"
-  description?: string; // the explanation written by the quiz author
+  module: ResolvedModule; // the person's own module: its scene is played with it
   isOpen: boolean;
   onClose: () => void;
 }
+
+// The scene of each module type that has one: a component that takes the
+// module and nothing else.
+export type ModuleScenes = {
+  [Type in DrawnModuleType]?: ComponentType<{ module: ResolvedModuleOf<Type> }>;
+};

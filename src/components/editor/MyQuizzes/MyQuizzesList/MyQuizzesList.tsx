@@ -18,6 +18,7 @@ import { MyQuizzesSkeleton } from "./MyQuizzesSkeleton/MyQuizzesSkeleton";
 // account's quizzes on their way, or the row that says why they were not
 // read.
 export const MyQuizzesList = ({
+  listRef,
   quizzes,
   isLoading,
   isEmpty,
@@ -34,6 +35,7 @@ export const MyQuizzesList = ({
 
   return (
     <ul
+      ref={listRef}
       aria-label={t`Moje quizy`}
       aria-busy={isLoading || account === "loading"}
       className={MY_QUIZZES_LIST_CLASS_NAMES[layout]}

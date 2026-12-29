@@ -169,7 +169,7 @@ describe("<ModuleDrawing />", () => {
 
       expect(
         within(screen.getByRole("dialog", { name: "Partie" })).getByText(
-          /^Lista możliwych wyników quizu od najlepiej do najsłabiej dopasowanego\./,
+          "Lista możliwych wyników quizu. Kolejność nie mówi, który pasuje najlepiej.",
         ),
       ).toBeVisible();
     });
@@ -235,15 +235,15 @@ describe("<ModuleDrawing />", () => {
   });
 
   describe("given a module with a description and no title", () => {
-    it('names the dialog "Informacje"', () => {
+    it('names the dialog "Informacje"', async () => {
       renderModule(findModule("double_axis"));
 
       fireEvent.click(screen.getByRole("button", { name: /^Informacje/ }));
 
       expect(
-        within(screen.getByRole("dialog", { name: "Informacje" })).getByText(
-          "Jak blisko ci do każdej ze stron osi.",
-        ),
+        await within(
+          screen.getByRole("dialog", { name: "Informacje" }),
+        ).findByText("Jak blisko ci do każdej ze stron osi."),
       ).toBeVisible();
     });
   });

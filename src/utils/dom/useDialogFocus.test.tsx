@@ -7,13 +7,15 @@ import { useDialogFocus } from "./useDialogFocus";
 const Dialog = ({
   onEscape,
   withControls = true,
+  isActive,
 }: {
   onEscape: () => void;
   withControls?: boolean;
+  isActive?: boolean;
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [isLong, setIsLong] = useState(false);
-  const onKeyDown = useDialogFocus(ref, onEscape);
+  const onKeyDown = useDialogFocus(ref, onEscape, isActive);
 
   return (
     <div ref={ref} tabIndex={-1} aria-label="dialog" onKeyDown={onKeyDown}>
@@ -141,6 +143,69 @@ describe("useDialogFocus()", () => {
       );
 
       expect(isNotPrevented).toBe(false);
+    });
+  });
+
+  describe("given another dialog takes its place", () => {
+    it("moves the focus to the new one, which gives it back to the first opener", () => {
+      const renderStep = (step?: string) => (
+        <>
+          <button type="button">opener</button>
+          {step && <Dialog key={step} onEscape={vi.fn()} />}
+        </>
+      );
+      const { rerender } = render(renderStep());
+      screen.getByText("opener").focus();
+      rerender(renderStep("types"));
+
+      rerender(renderStep("settings"));
+      expect(screen.getByLabelText("dialog")).toHaveFocus();
+
+      rerender(renderStep());
+      expect(screen.getByText("opener")).toHaveFocus();
+    });
+  });
+
+  describe("given it is not a dialog now", () => {
+    it("leaves the focus, the page and the keys alone", () => {
+      const onEscape = vi.fn();
+      render(<Dialog onEscape={onEscape} isActive={false} />);
+      const last = screen.getByText("grow");
+
+      expect(document.body).toHaveFocus();
+      expect(document.body.style.overflow).toBe("");
+
+      last.focus();
+      fireEvent.keyDown(last, { key: "Escape" });
+
+      expect(onEscape).not.toHaveBeenCalled();
+      expect(fireEvent.keyDown(last, { key: "Tab" })).toBe(true);
+    });
+
+    it("takes the focus once it becomes one, and gives it back after", () => {
+      const { rerender } = render(
+        <>
+          <button type="button">opener</button>
+          <Dialog onEscape={vi.fn()} isActive={false} />
+        </>,
+      );
+      screen.getByText("opener").focus();
+
+      rerender(
+        <>
+          <button type="button">opener</button>
+          <Dialog onEscape={vi.fn()} isActive />
+        </>,
+      );
+      expect(screen.getByLabelText("dialog")).toHaveFocus();
+
+      rerender(
+        <>
+          <button type="button">opener</button>
+          <Dialog onEscape={vi.fn()} isActive={false} />
+        </>,
+      );
+      expect(screen.getByText("opener")).toHaveFocus();
     });
   });
 

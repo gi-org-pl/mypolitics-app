@@ -38,6 +38,6 @@ export const EDU_USES: InfoCardsItem[] = [
     id: "for-yourself",
     icon: "data",
     heading: msg`Dla siebie`,
-    text: msg`Każde pytanie ma wyjaśnienie: uczysz się tematu i od razu wyrabiasz sobie zdanie.`,
+    text: msg`Wiele pytań ma wyjaśnienie: uczysz się tematu i od razu wyrabiasz sobie zdanie.`,
   },
 ];

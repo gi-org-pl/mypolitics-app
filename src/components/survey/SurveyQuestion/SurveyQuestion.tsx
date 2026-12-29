@@ -7,6 +7,7 @@ import { SurveyQuestionStatement } from "./SurveyQuestionStatement/SurveyQuestio
 export const SurveyQuestion = ({
   question,
   explanation,
+  isExplanationOpen,
 }: SurveyQuestionProps) => {
   const statement = toTrimmedText(question);
   const explanationText = toTrimmedText(explanation);
@@ -20,6 +21,7 @@ export const SurveyQuestion = ({
         <SurveyQuestionExplanation
           key={JSON.stringify([statement, explanationText])}
           explanation={explanationText}
+          isInitiallyOpen={isExplanationOpen}
         />
       )}
     </div>

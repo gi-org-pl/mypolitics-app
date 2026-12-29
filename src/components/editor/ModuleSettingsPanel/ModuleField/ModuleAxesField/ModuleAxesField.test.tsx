@@ -1,4 +1,5 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { act, fireEvent, screen } from "@testing-library/react";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -106,6 +107,35 @@ describe("<ModuleAxesField />", () => {
       expect(screen.getAllByRole("listitem")[2].textContent).toContain(
         "Oś bez nazwy",
       );
+    });
+  });
+
+  describe("when an axis is taken out", () => {
+    const Field = () => {
+      const [ids, setIds] = useState(["b", "t"]);
+
+      return <ModuleAxesField axes={AXES} ids={ids} onChange={setIds} />;
+    };
+
+    const takeOut = (name: string) => {
+      const button = screen.getByRole("button", {
+        name: `Usuń oś z modułu: ${name}`,
+      });
+
+      act(() => button.focus());
+      fireEvent.click(button);
+    };
+
+    it("moves the focus to the cross beside it, and to the add row after the last one", () => {
+      renderWithI18n(<Field />);
+
+      takeOut("Budżet");
+      expect(
+        screen.getByRole("button", { name: "Usuń oś z modułu: Transport" }),
+      ).toHaveFocus();
+
+      takeOut("Transport");
+      expect(screen.getByRole("button", { name: "Dodaj oś" })).toHaveFocus();
     });
   });
 });

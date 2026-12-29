@@ -45,6 +45,12 @@ describe("getQuizAddress()", () => {
     });
   });
 
+  describe("given a version a newer one replaced", () => {
+    it("is the address of the newer one", () => {
+      expect(getQuizAddress({ ...COMMUNITY, address: "woda" })).toBe("woda");
+    });
+  });
+
   describe("given a quiz of the community without slugs", () => {
     it("is its identifier", () => {
       expect(getQuizAddress(COMMUNITY)).toBe(COMMUNITY.id);

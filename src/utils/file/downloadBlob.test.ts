@@ -9,7 +9,7 @@ describe("downloadBlob()", () => {
     vi.useRealTimers();
   });
 
-  it("presses a link in the page to the file, then lets the address go", () => {
+  it("presses a link in the page to the file, and lets the address go only much later", () => {
     vi.useFakeTimers();
 
     const blob = new Blob(["x"], { type: "image/png" });
@@ -29,9 +29,12 @@ describe("downloadBlob()", () => {
     expect(createObjectURL).toHaveBeenCalledWith(blob);
     expect(pressed).toEqual([[true, "card.png", "blob:file"]]);
     expect(document.querySelector("a")).toBeNull();
+
+    vi.advanceTimersByTime(39_999);
+
     expect(revokeObjectURL).not.toHaveBeenCalled();
 
-    vi.runAllTimers();
+    vi.advanceTimersByTime(1);
 
     expect(revokeObjectURL).toHaveBeenCalledWith("blob:file");
   });

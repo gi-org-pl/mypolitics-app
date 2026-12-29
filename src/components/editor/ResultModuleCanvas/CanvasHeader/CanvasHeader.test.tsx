@@ -33,9 +33,9 @@ describe("<CanvasHeader />", () => {
 
       expect(screen.getByRole("heading", { level: 1 })).toBeTruthy();
       expect(screen.queryByRole("tablist")).toBeNull();
-      expect(
-        container.querySelector(`[${EDITOR_ENTITY_ATTRIBUTE}="h1"]`),
-      ).toBeTruthy();
+      expect(container.querySelector(`[${EDITOR_ENTITY_ATTRIBUTE}="h1"]`)).toBe(
+        screen.getByRole("group", { name: "Nagłówek" }),
+      );
 
       fireEvent.click(
         screen.getByRole("button", { name: "Ustawienia modułu: Nagłówek" }),

@@ -1,11 +1,12 @@
 import { ActionList, Select } from "@gi-org-pl/athena";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useId } from "react";
+import { useId, useRef } from "react";
 
 import plusIcon from "@/assets/icons/plus.svg";
 import { SettingsField } from "@/components/editor/SettingsField/SettingsField";
 import { EDITOR_SELECT_LIST_CLASS_NAME } from "@/constants/editor";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { useRemovalFocus } from "@/utils/dom/useRemovalFocus";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import { isBlank } from "@/utils/text/isBlank";
 import { AxisChoiceRow } from "./AxisChoiceRow/AxisChoiceRow";
@@ -14,7 +15,8 @@ import type { ModuleAxesFieldProps } from "./ModuleAxesField.types";
 // The axes of a set of axes: a row per axis the module shows, each with a
 // cross that takes it out, and the add button under them - a dashed row that
 // opens the list of the quiz's other axes. It is gone once the module shows
-// every axis.
+// every axis. An axis taken out leaves the focus to the cross of the axis
+// beside it, the last one to the add button.
 export const ModuleAxesField = ({
   axes,
   ids,
@@ -24,11 +26,21 @@ export const ModuleAxesField = ({
   const labelId = useId();
   const toName = (name: string) => (isBlank(name) ? t`Oś bez nazwy` : name);
   const shown = ids.flatMap((id) => axes.find((axis) => axis.id === id) ?? []);
+  const groupRef = useRef<HTMLDivElement>(null);
+  const shownIds = shown.map(({ id }) => id);
+  const removal = useRemovalFocus(
+    shownIds,
+    (id) =>
+      groupRef.current?.querySelectorAll<HTMLElement>("button, [role=button]")[
+        id === undefined ? 0 : shownIds.indexOf(id)
+      ],
+  );
   const others = axes.filter((axis) => !ids.includes(axis.id));
 
   return (
     <SettingsField label={t`Osie`} labelId={labelId}>
       <div
+        ref={groupRef}
         role="group"
         aria-labelledby={labelId}
         className="flex flex-col gap-2"
@@ -39,7 +51,10 @@ export const ModuleAxesField = ({
               <AxisChoiceRow
                 key={axis.id}
                 name={toName(axis.name)}
-                onRemove={() => onChange(ids.filter((id) => id !== axis.id))}
+                onRemove={() => {
+                  removal.expect(axis.id);
+                  onChange(ids.filter((id) => id !== axis.id));
+                }}
               />
             ))}
           </ul>

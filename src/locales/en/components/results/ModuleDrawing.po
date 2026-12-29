@@ -7,8 +7,8 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Zamknij okno"
-msgstr "Close dialog"
+#~ msgid "Zamknij okno"
+#~ msgstr "Close dialog"
 
 msgid "Zweryfikowany"
 msgstr "Verified"
@@ -16,5 +16,5 @@ msgstr "Verified"
 msgid "Informacje"
 msgstr "Information"
 
-msgid "Zamknij"
-msgstr "Close"
+#~ msgid "Zamknij"
+#~ msgstr "Close"

@@ -46,6 +46,7 @@ const setup = (moduleId: string) => {
   const module = draft.resultModules.find(({ id }) => id === moduleId);
   const onChange = vi.fn<(draft: QuizDraft) => void>();
   const onEditAxes = vi.fn();
+  const onDelete = vi.fn();
   const onClose = vi.fn();
 
   captured.compass = undefined;
@@ -55,6 +56,7 @@ const setup = (moduleId: string) => {
         <ResultsModuleSettings
           module={module}
           onEditAxes={onEditAxes}
+          onDelete={onDelete}
           onClose={onClose}
         />
       )}
@@ -67,7 +69,15 @@ const setup = (moduleId: string) => {
       .at(-1)?.[0]
       .resultModules.find(({ id }) => id === moduleId);
 
-  return { module, onChange, onEditAxes, onClose, panel, lastModule };
+  return {
+    module,
+    onChange,
+    onEditAxes,
+    onDelete,
+    onClose,
+    panel,
+    lastModule,
+  };
 };
 
 describe("<ResultsModuleSettings />", () => {
@@ -112,14 +122,18 @@ describe("<ResultsModuleSettings />", () => {
   });
 
   describe("when the module is deleted", () => {
-    it("removes it from the draft and closes its settings", () => {
-      const { onChange, onClose } = setup(BAR_ID);
+    it("says so, removes it from the draft and closes its settings", () => {
+      const { onChange, onDelete, onClose } = setup(BAR_ID);
 
       screen.getByRole("button", { name: "Usuń" }).click();
 
       expect(
         onChange.mock.calls[0][0].resultModules.some(({ id }) => id === BAR_ID),
       ).toBe(false);
+      expect(onDelete).toHaveBeenCalledTimes(1);
+      expect(onDelete.mock.invocationCallOrder[0]).toBeLessThan(
+        onChange.mock.invocationCallOrder[0],
+      );
       expect(onClose).toHaveBeenCalledTimes(1);
     });
   });

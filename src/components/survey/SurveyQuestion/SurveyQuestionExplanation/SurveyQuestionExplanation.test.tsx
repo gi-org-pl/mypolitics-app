@@ -62,6 +62,14 @@ describe("<SurveyQuestionExplanation />", () => {
     });
   });
 
+  describe("given an explanation that opens with a question", () => {
+    it("shows the fallback text", () => {
+      renderExplanation("Co to znaczy? Euro to wspólna waluta.");
+
+      expect(screen.getByRole("button", { name: FALLBACK })).toBeVisible();
+    });
+  });
+
   describe("given a trigger phrase only inside a longer word", () => {
     it("shows the fallback text", () => {
       renderExplanation("Autonomia regionów, które stoją osobno.");

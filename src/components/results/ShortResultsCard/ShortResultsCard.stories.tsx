@@ -13,6 +13,7 @@ import {
   noCompassShortResults,
   noMatchesShortResults,
   shortResultsBackground,
+  tiedShortResults,
   unmatchedShortResults,
 } from "@/utils/short-results/shortResults.fixtures";
 
@@ -79,6 +80,11 @@ export const LongNames: Story = {
     quizName:
       "Wielki test poglądów na wybory samorządowe w miastach i gminach 2024",
   },
+};
+
+// Nobody leads the first axis.
+export const Tie: Story = {
+  args: { results: tiedShortResults },
 };
 
 // Above six axes: two columns.

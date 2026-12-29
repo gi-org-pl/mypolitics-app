@@ -17,6 +17,8 @@ export const CanvasHeader = ({
   onSelect,
 }: CanvasHeaderProps) => (
   <div
+    role="group"
+    aria-label={name}
     {...{ [EDITOR_ENTITY_ATTRIBUTE]: moduleId }}
     className={`flex w-full min-w-0 flex-col overflow-hidden rounded-2xl bg-gi-ash ring-inset ${isSelected ? "ring-2 ring-gi-primary" : ""}`}
   >

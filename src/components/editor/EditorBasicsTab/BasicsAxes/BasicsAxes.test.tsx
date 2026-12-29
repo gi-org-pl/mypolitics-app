@@ -22,7 +22,11 @@ const ghosts = vi.hoisted(() => [] as (GhostAxisProps & { key?: string })[]);
 vi.mock("@/components/editor/AxisRow/AxisRow", () => ({
   AxisRow: (props: AxisRowProps) => {
     rows.set(props.axis.id, props);
-    return <span>{props.axis.name || "untitled"}</span>;
+    return (
+      <span data-editor-entity={props.axis.id}>
+        {props.axis.name || "untitled"}
+      </span>
+    );
   },
 }));
 
@@ -148,6 +152,19 @@ describe("<BasicsAxes />", () => {
       act(() => rows.get(AXIS_ID)?.controls?.moveDown?.());
 
       expect(last().axes.map(({ id }) => id)).toEqual([SECOND, AXIS_ID]);
+    });
+  });
+
+  describe("when an axis is deleted", () => {
+    it("moves the focus to the axis beside it, and to the section after the last one", () => {
+      setup();
+
+      act(() => rows.get(AXIS_ID)?.onDelete());
+      expect(screen.getByText("untitled")).toHaveFocus();
+
+      act(() => screen.getByText("untitled").blur());
+      act(() => rows.get(SECOND)?.onDelete());
+      expect(screen.getByRole("region", { name: "Osie" })).toHaveFocus();
     });
   });
 });

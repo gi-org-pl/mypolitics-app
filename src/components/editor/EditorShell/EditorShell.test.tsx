@@ -1,4 +1,10 @@
-import { act, fireEvent, screen, within } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { type ReactNode, use } from "react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -210,6 +216,21 @@ describe("<EditorShell />", () => {
         ),
       ).toBe(false);
     });
+
+    it("has it in the page's heading, with the focus kept and nothing announced", () => {
+      renderShell(createTestDraft());
+      const title = screen.getByRole("textbox", { name: "Tytuł quizu" });
+
+      title.focus();
+      fireEvent.change(title, { target: { value: "Nowy tytuł" } });
+
+      expect(
+        screen
+          .getByRole("heading", { level: 1, name: "Nowy tytuł" })
+          .closest("[aria-live], [role=status], [role=alert]"),
+      ).toBeNull();
+      expect(title).toHaveFocus();
+    });
   });
 
   describe("when the title is renamed", () => {
@@ -319,6 +340,33 @@ describe("<EditorShell />", () => {
       );
 
       expect(reload).toHaveBeenCalledTimes(1);
+    });
+
+    it("shows the loaded title, and leaving its field keeps it", async () => {
+      const draft = createTestDraft();
+      const store = createMemoryDraftStore();
+      await store.create(draft);
+      renderShell(draft, { store });
+      const field = screen.getByRole("textbox", { name: "Tytuł quizu" });
+
+      act(() => field.focus());
+      fireEvent.change(field, { target: { value: "Tytuł z tej karty" } });
+      await act(async () => {
+        await store.save(
+          {
+            ...draft,
+            copies: [{ key: "title", lang: "pl", value: "Tytuł z innej" }],
+          },
+          0,
+        );
+      });
+      fireEvent.click(
+        screen.getByRole("button", { name: "Wczytaj zapisany szkic" }),
+      );
+      await waitFor(() => expect(field).toHaveFocus());
+      act(() => field.blur());
+
+      expect(field).toHaveValue("Tytuł z innej");
     });
   });
 

@@ -26,6 +26,7 @@ export const SignUpForm = ({
   privacyHref,
   onSubmit,
   onCaptchaUnavailable,
+  onCaptchaReady,
 }: SignUpFormProps) => {
   const { t, i18n } = useLingui();
   const issueText = useFieldIssueText();
@@ -96,7 +97,10 @@ export const SignUpForm = ({
           siteKey={captchaSiteKey}
           language={i18n.locale}
           resetKey={captchaResetKey}
-          onTokenChange={form.setCaptchaToken}
+          onTokenChange={(token) => {
+            form.setCaptchaToken(token);
+            if (token) onCaptchaReady();
+          }}
           onUnavailable={onCaptchaUnavailable}
         />
       )}

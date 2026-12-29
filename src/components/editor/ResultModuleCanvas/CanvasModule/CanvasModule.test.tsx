@@ -49,7 +49,7 @@ describe("<CanvasModule />", () => {
         container.querySelector(
           `[${EDITOR_ENTITY_ATTRIBUTE}="${drawn.module.id}"]`,
         ),
-      ).toBeTruthy();
+      ).toBe(screen.getByRole("group", { name: "Ranking" }));
       expect(
         screen.getByRole("button", { name: "Przenieś moduł: Ranking" }),
       ).toBeTruthy();

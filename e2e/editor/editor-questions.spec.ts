@@ -18,6 +18,24 @@ const openQuestions = async (page: Page) => {
 const saved = (page: Page) =>
   expect(page.getByRole("status").first()).toHaveText("Szkic · zapisano");
 
+// The dialog moves the focus to its close button once it has opened. A key
+// sent to the slider before that would land on the close button.
+const deleteQuestion = async (page: Page, number: number) => {
+  await page
+    .getByRole("button", { name: `Więcej: pytanie ${number}` })
+    .press("Enter");
+  await page.getByRole("menuitem", { name: "Usuń pytanie" }).press("Enter");
+  const dialog = page.getByRole("dialog", {
+    name: `Usunąć pytanie ${number}?`,
+  });
+  await expect(
+    dialog.getByRole("button", { name: "Zamknij okno" }),
+  ).toBeFocused();
+  await dialog
+    .getByRole("slider", { name: "Przesuń, aby usunąć" })
+    .press("End");
+};
+
 test.describe("Feature: Pytania of a quiz", () => {
   test("Scenario: An author writes a new question, gives it the scale and matches an answer", async ({
     page,
@@ -124,5 +142,32 @@ test.describe("Feature: Pytania of a quiz", () => {
     await expect(form).toBeHidden();
     await expect(pool.getByText("Rowerzysta")).toBeVisible();
     await saved(page);
+  });
+
+  test("Scenario: An author deletes questions with the keyboard and stays in the list", async ({
+    page,
+  }) => {
+    // Given a draft with three questions
+    await openQuestions(page);
+    const questions = page.getByRole("group", { name: /^Pytanie \d$/ });
+    await expect(questions).toHaveCount(3);
+
+    // When the author deletes the middle one
+    await deleteQuestion(page, 2);
+
+    // Then the focus is on the question that took its place
+    await expect(questions).toHaveCount(2);
+    const second = page.getByRole("group", { name: "Pytanie 2" });
+    await expect(
+      second.getByRole("textbox", { name: "Treść pytania" }),
+    ).toHaveValue("Połowę inwestycji powinni wybierać mieszkańcy.");
+    await expect(second).toBeFocused();
+
+    // When the author deletes that one too, now the last
+    await deleteQuestion(page, 2);
+
+    // Then the focus is on the question before it
+    await expect(questions).toHaveCount(1);
+    await expect(page.getByRole("group", { name: "Pytanie 1" })).toBeFocused();
   });
 });

@@ -118,7 +118,7 @@ Values encoded in text rather than JSON:
 | orientation `type`   | a kind the API has no type for (`value`, `style`, `character`, `place`, `other`) goes as `IDEOLOGY`, the real kind packed in `generalName.kind`; the reader ignores that key, so the kind is lost   | `config`: `kind` (or new `OrientationType` values, see section 2)                                           |
 | survey `description` | an empty description is sent as the title; the import drops a description equal to the title                                                                                                        | the API accepts an empty description, or the app keeps the rule (low value, no data lost)                   |
 | axis `description`   | an empty description is sent as the name, and comes back as a description                                                                                                                           | the API accepts an empty description                                                                        |
-| orientation `color`  | an orientation without a colour gets the first colour of the palette, which then comes back as its colour                                                                                           | the API accepts no colour (the model already types `color` as string or null, but marks it `@IsNotEmpty()`) |
+| orientation `color`  | an orientation without a colour is sent white, which the app reads back as no colour                                                                                                                | the API accepts no colour (the model already types `color` as string or null, but marks it `@IsNotEmpty()`) |
 
 ## 2. Enums
 
@@ -172,7 +172,7 @@ match, what publish does today, what the import does, and the fix (app = this re
 | `fullDescription`                                                                                   | none                               | -                                                 | packed `{long}` in `description`                                        | unpacked                                                             | API: `copies`                                                                                |
 | `slogan`                                                                                            | none                               | -                                                 | packed in `generalName`                                                 | unpacked                                                             | API: `copies`                                                                                |
 | `explanation`                                                                                       | `explanation` translated           | match                                             | sent                                                                    | read (`useLanguage`: no fallback, but every language is sent filled) | -                                                                                            |
-| `color`                                                                                             | `color` string, required           | match after `toApiColor`                          | palette id -> hex; none -> the palette's first colour                   | read; a fallback colour becomes the orientation's                    | API: allow none                                                                              |
+| `color`                                                                                             | `color` string, required           | match after `toApiColor`                          | palette id -> hex; none -> white                                        | read; white is no colour                                             | API: allow none                                                                              |
 | `website`                                                                                           | none                               | -                                                 | packed in `generalName` (in every language)                             | unpacked                                                             | API: `config`                                                                                |
 | `avatar.style`, `avatar.symbol`, `avatar.emoji`, `avatar.preset`, `avatar.part.*`, `avatar.color.*` | `avatar` string <= 255             | the app's avatar string (`readAvatarString`) fits | **not sent** ("the avatar stays local")                                 | read when present                                                    | app: send the avatar string (app pull request)                                               |
 | `image`                                                                                             | `logoUrl` string                   | **mismatch**: sent as translated object           | refused (400)                                                           | an icon id or address in `logoUrl` is read as icon or image          | app: plain string, real images only                                                          |
@@ -252,6 +252,13 @@ The editor's publish writes a new survey (`writeSurveyCopy`) or brings a draft c
 started on the API (`POST /v1/survey/{id}/edit`, a server-side copy) and then brought to the draft with the same
 writes, so the same `logoUrl` refusal stops it at the first changed orientation with an image.
 
+The API takes at most 1 MB in one request. A new survey with more questions than fit (`splitQuestionsBySize`) is
+created with the ones that do, and the others follow one by one, in order (`POST /v1/survey/{id}/questions`).
+
+A published quiz the API holds no result sections of is read with the app's own list of them. A new version of it gets
+all its sections as new ones: only the ids the API itself lists for the version are written over or removed
+(`withStoredSections`), because the API answers 404 to any other.
+
 ### Drafts kept on the account (API #559)
 
 Since the API takes an incomplete draft (API #562), a creator's draft is written to the account as it is edited
@@ -279,6 +286,11 @@ that was never whole and cannot be told to be this device's own is given up inst
 the one left behind is deleted only while its fingerprint is the known one. A copy the read finds gone (`404`, which
 the API answers only for a survey that does not exist) has nothing to go on from either, so the next write makes a new
 survey; any other failure keeps the copy and what was being written.
+
+A page that is closed or reloaded cannot store that link any more, so the link of a new survey is stored as soon as the
+API has made it, with its `attempt` and no fingerprint. The next write goes on from the part that was written. The link
+of a copy that is updated is stored with the `attempt` before the first request, so a copy that turns out to hold all
+of it is not taken for another device's change; one left with only some of it is, and the author is asked.
 
 `PUT /v1/survey/{id}/status` to READY_FOR_REVIEW answers `422` with `context.problems: [{ code, path }]` when the
 survey is incomplete. The editor turns each path's API id back into the draft's id through the copy's link

@@ -49,7 +49,7 @@
     "@tiptap/starter-kit": "^3.35.2",
     "axios": "^1.22.0",
     "idb": "^8.0.4",
-    "isbot": "^5.2.5",
+    "isbot": "^5.2.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^7.18.4",
@@ -59,7 +59,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.7",
+    "@babel/core": "^8.1.8",
     "@biomejs/biome": "2.6.11",
     "@chromatic-com/storybook": "5.6.1",
     "@lingui/babel-plugin-lingui-macro": "^6.10.0",
@@ -91,10 +91,10 @@
     "marked": "^18.4.2",
     "playwright": "^1.64.1",
     "react-test-renderer": "^19.3.1",
-    "satori": "^0.65.0",
+    "satori": "^0.66.0",
     "storybook": "10.6.3",
     "typescript": "5.9.3",
-    "vite": "^8.4.3",
+    "vite": "^8.4.4",
     "vitest": "^4.1.12",
     "vitest-browser-react": "^2.3.0"
   },

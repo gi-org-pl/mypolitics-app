@@ -29,10 +29,7 @@ export type NolanPoleSide = "start" | "end";
 export type NolanAxisDirection = "horizontal" | "vertical";
 
 export type NolanQuadrantKey =
-  | "topLeft"
-  | "topRight"
-  | "bottomLeft"
-  | "bottomRight";
+  "topLeft" | "topRight" | "bottomLeft" | "bottomRight";
 
 export interface NolanAxisValues {
   start?: number;
@@ -115,6 +112,7 @@ export interface ResolvedCategoryArrow extends CategoryArrow {
 // An answer that moved the taker along an axis, as the dialog lists it.
 export interface ResolvedContributionAnswer {
   questionNumber: number;
+  categoryId?: string; // the question's category; absent for a question without one
   thesis: string; // the question's text
   answer: string; // the text of the taker's answer
   move: number; // signed: below 0 towards the axis's start pole

@@ -11,7 +11,11 @@ import type { SignUpFormProps } from "./SignUpForm.types";
 vi.mock("@/utils/account/loadTurnstile", () => ({ loadTurnstile: vi.fn() }));
 
 const renderForm = (props: Partial<SignUpFormProps> = {}) => {
-  const handlers = { onSubmit: vi.fn(), onCaptchaUnavailable: vi.fn() };
+  const handlers = {
+    onSubmit: vi.fn(),
+    onCaptchaUnavailable: vi.fn(),
+    onCaptchaReady: vi.fn(),
+  };
   renderWithI18n(
     <SignUpForm
       isSubmitting={false}

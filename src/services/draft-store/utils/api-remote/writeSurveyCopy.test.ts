@@ -214,6 +214,40 @@ describe("writeSurveyCopy()", () => {
     });
   });
 
+  describe("given more questions than one request takes", () => {
+    it("adds the ones that do not fit one by one, before the axes", async () => {
+      const { http, requests, createId } = setup();
+      const [question] = PAYLOAD.questions;
+      const questions = ["q1", "q2", "q3"].map((draftId) => ({
+        draftId,
+        request: { ...question.request, text: { pl: "a".repeat(400_000) } },
+      }));
+
+      const link = await writeSurveyCopy(
+        http,
+        "d1",
+        { ...PAYLOAD, questions },
+        { createId, sender: CREATOR, onProgress: vi.fn() },
+      );
+
+      expect(requests.map(({ route }) => route)).toEqual([
+        "POST /v1/survey",
+        "GET /v1/account/me/surveys",
+        "POST /v1/survey/api-survey/questions",
+        "POST /v1/survey/api-survey/axis",
+        "POST /v1/survey/api-survey/result-sections",
+      ]);
+      expect(requests[0].body).toMatchObject({
+        questions: [{ id: link.questionIds.q1 }, { id: link.questionIds.q2 }],
+      });
+      expect(requests[2].body).toMatchObject({
+        id: link.questionIds.q3,
+        categoryId: link.ids.c1,
+        possibleAnswers: [{ orientationIds: [link.ids.o1] }],
+      });
+    });
+  });
+
   describe("given an admin session", () => {
     it("checks the new survey by its id, as it has no owner, and goes on", async () => {
       const { http, requests, createId } = setup({ ownedList: [] });

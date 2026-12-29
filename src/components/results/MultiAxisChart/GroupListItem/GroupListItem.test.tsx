@@ -127,7 +127,7 @@ describe("<GroupListItem />", () => {
         screen.queryByTestId("multi-axis-chart-preview-start"),
       ).not.toBeInTheDocument();
       expect(screen.getByRole("heading", { level: 3 }).textContent).toBe(
-        "Polityka zagraniczna",
+        "Polityka zagraniczna — Remis",
       );
     });
   });
@@ -136,7 +136,7 @@ describe("<GroupListItem />", () => {
     it("names the control without a group", () => {
       renderItem({
         axes: [
-          createAxisPair("a", "", "", 50, 50),
+          createAxisPair("a", "", "", 60, 40),
           createAxisPair("b", "Pacyfizm", "Militaryzm", 5, 95),
         ],
       });

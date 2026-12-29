@@ -39,6 +39,7 @@ export const EditorResultsTab = () => {
             key={tab.selected.id}
             module={tab.selected}
             onEditAxes={tab.openDrawer}
+            onDelete={tab.expectRemoval}
             onClose={tab.closeSettings}
           />
         ) : (

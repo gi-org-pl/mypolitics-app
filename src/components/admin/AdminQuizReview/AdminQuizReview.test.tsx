@@ -58,6 +58,14 @@ describe("<AdminQuizReview />", () => {
         screen.getByLabelText("Wczytujemy quiz").getAttribute("aria-busy"),
       ).toBe("true");
     });
+
+    it("stands still under reduced motion", () => {
+      setup({ state: { kind: "loading" } });
+
+      for (const bar of screen.getByLabelText("Wczytujemy quiz").children) {
+        expect(bar).toHaveClass("animate-pulse", "motion-reduce:animate-none");
+      }
+    });
   });
 
   describe("given a quiz that could not be read", () => {
@@ -148,6 +156,31 @@ describe("<AdminQuizReview />", () => {
       );
 
       expect(onSlugsChange).toHaveBeenCalledWith(["deszczowka", "woda"]);
+    });
+  });
+
+  describe("given the type of the quiz, and none for a reviewer", () => {
+    it("offers it and passes a change on", () => {
+      const onChange = vi.fn();
+
+      setup({
+        type: {
+          type: "COMMUNITY",
+          isLocked: false,
+          isSaving: false,
+          onChange,
+          onSendAgain: vi.fn(),
+        },
+      });
+      fireEvent.click(screen.getByRole("radio", { name: "Oficjalny" }));
+
+      expect(onChange).toHaveBeenCalledWith("OFFICIAL");
+    });
+
+    it("shows no type without one", () => {
+      setup();
+
+      expect(screen.queryByRole("region", { name: "Rodzaj quizu" })).toBeNull();
     });
   });
 

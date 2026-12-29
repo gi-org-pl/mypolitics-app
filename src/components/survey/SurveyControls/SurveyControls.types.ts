@@ -18,6 +18,7 @@ export type SurveyControlsPillProps = Pick<
 export interface SurveyControlsPillContent {
   text?: string;
   count?: number;
+  isQuizName?: boolean; // the text is the name of the quiz: one line, whatever its length
 }
 
 export interface SurveyControlsCountProps {

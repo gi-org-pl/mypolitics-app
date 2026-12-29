@@ -110,9 +110,17 @@ test.describe("Feature: A whole quiz", () => {
 
     await test.step("Then they see the quiz and its categories to pick", async () => {
       await expect(
+        page.getByRole("heading", {
+          level: 1,
+          name: EUROPEAN_ELECTION_NAME,
+          exact: true,
+        }),
+      ).toBeAttached();
+      await expect(
         page
           .getByRole("main")
-          .getByText(EUROPEAN_ELECTION_NAME, { exact: true }),
+          .getByText(EUROPEAN_ELECTION_NAME, { exact: true })
+          .last(),
       ).toBeVisible();
 
       for (const category of CATEGORIES) {

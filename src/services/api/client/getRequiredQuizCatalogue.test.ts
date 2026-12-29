@@ -1,6 +1,10 @@
 import { type AxiosAdapter, AxiosError } from "axios";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import {
+  identityQuizProject,
+  presidentialQuizProject,
+} from "@/services/api/utils/project/readProject.fixtures";
 import { createApiError } from "@/utils/vitest/api/createApiError";
 import { createApiReply } from "@/utils/vitest/api/createApiReply";
 import { routeRequests } from "@/utils/vitest/api/routeRequests";
@@ -69,18 +73,74 @@ describe("getRequiredQuizCatalogue()", () => {
     });
   });
 
-  describe("given an API that does not give a list", () => {
-    it.each([
-      ["no reply", createApiError(AxiosError.ERR_NETWORK)],
-      ["something else", createApiReply(200, "<!doctype html>")],
-    ])("rejects (%s)", async (_, reply) => {
-      answerWith(reply);
+  describe("given an API with no tagged quiz", () => {
+    const toRoutes = ({ id, latestSurveyId }: typeof identityQuizProject) => ({
+      [`GET /v1/project/${id}`]: createApiReply(200, { id, latestSurveyId }),
+      [`GET /v1/survey/${latestSurveyId}`]: createApiReply(200, {
+        ...FIRST,
+        id: latestSurveyId,
+        projectId: id,
+      }),
+    });
+    const NO_TAGGED = { "GET /v1/survey": createApiReply(200, []) };
 
-      await expect(readSlugs(1)).rejects.toBeDefined();
+    it("counts the quizzes of the app's projects", async () => {
+      answerWith(
+        routeRequests({
+          ...NO_TAGGED,
+          ...toRoutes(identityQuizProject),
+          ...toRoutes(presidentialQuizProject),
+        }),
+      );
+
+      await expect(readSlugs(1)).resolves.toEqual([
+        "qt-2025",
+        "prezydencki2025",
+      ]);
+    });
+
+    it("needs only one of them to answer", async () => {
+      answerWith(
+        routeRequests({ ...NO_TAGGED, ...toRoutes(identityQuizProject) }),
+      );
+
+      await expect(readSlugs(1)).resolves.toEqual(["qt-2025"]);
+    });
+
+    it("rejects when neither does", async () => {
+      answerWith(routeRequests(NO_TAGGED));
+
+      await expect(readSlugs(1)).rejects.toThrow("lists 0 quizzes");
     });
   });
 
+  describe("given an API that does not give a list", () => {
+    it.each([
+      ["no reply", createApiError(AxiosError.ERR_NETWORK), "network"],
+      ["a failure", createApiReply(503, {}), "status 503"],
+      ["something else", createApiReply(200, "<!doctype html>"), "is no list"],
+    ])(
+      "rejects with the address and the reason (%s)",
+      async (_, reply, reason) => {
+        answerWith(reply);
+
+        const reading = readSlugs(1);
+
+        await expect(reading).rejects.toThrow(
+          `${apiClient.defaults.baseURL}/v1/survey: `,
+        );
+        await expect(reading).rejects.toThrow(reason);
+      },
+    );
+  });
+
   describe("given an API that fails between the two readings", () => {
+    it("rejects with the address and the reason", async () => {
+      answerWith(listOf(FIRST), createApiReply(503, {}));
+
+      await expect(readSlugs(1)).rejects.toThrow("/v1/survey: status 503");
+    });
+
     it("rejects and names the quiz that is lost", async () => {
       answerWith(listOf(FIRST, SECOND), listOf(FIRST));
 
@@ -95,6 +155,19 @@ describe("getRequiredQuizCatalogue()", () => {
       await expect(readSlugs(2)).resolves.toEqual(["first", "second"]);
       expect(warn).toHaveBeenCalledExactlyOnceWith(
         expect.stringMatching(/: second$/),
+      );
+    });
+  });
+
+  describe("given a quiz with no address yet", () => {
+    it("keeps it in the list and names it", async () => {
+      const unaddressed = { ...SECOND, title: "Second quiz", slugs: [] };
+
+      answerWith(listOf(FIRST, unaddressed));
+
+      await expect(readSlugs(2)).resolves.toEqual(["first", SECOND.id]);
+      expect(warn).toHaveBeenCalledExactlyOnceWith(
+        expect.stringMatching(/: Second quiz \(id-second\)$/),
       );
     });
   });

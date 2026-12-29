@@ -34,6 +34,7 @@ const meta = {
     onProviderSelect: fn(),
     onSubmit: fn(),
     onCaptchaUnavailable: fn(),
+    onCaptchaReady: fn(),
   },
 } satisfies Meta<typeof SignUpPanel>;
 

@@ -75,6 +75,29 @@ describe("<SlideConfirmModal />", () => {
     });
   });
 
+  describe("when Escape is pressed in a dialog opened from a drawer", () => {
+    it("cancels once and leaves the drawer alone", () => {
+      const onCancel = vi.fn();
+      const onDrawerKeyDown = vi.fn();
+
+      renderWithI18n(
+        <section onKeyDown={onDrawerKeyDown}>
+          <SlideConfirmModal
+            isOpen
+            title="Usunąć oś „Transport”?"
+            onConfirm={vi.fn()}
+            onCancel={onCancel}
+          />
+        </section>,
+      );
+
+      fireEvent.keyDown(screen.getByRole("slider"), { key: "Escape" });
+
+      expect(onCancel).toHaveBeenCalledTimes(1);
+      expect(onDrawerKeyDown).not.toHaveBeenCalled();
+    });
+  });
+
   describe("given a field, its own words for the track and a disabled slide", () => {
     it("shows the field above the track, names the slider with the words and holds the knob", () => {
       const onConfirm = vi.fn();

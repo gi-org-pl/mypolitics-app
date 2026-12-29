@@ -3,6 +3,8 @@ import { useMemo, useState } from "react";
 import { PHONE_MEDIA_QUERY } from "@/constants/layout";
 import type { ResultModuleType } from "@/types/results";
 import { useMediaQuery } from "@/utils/dom/useMediaQuery";
+import { useRemovalFocus } from "@/utils/dom/useRemovalFocus";
+import { findEditorPlace } from "@/utils/editor/findEditorPlace";
 import { useEditorDraft } from "@/utils/editor/useEditorDraft";
 import { findModuleValue } from "@/utils/quiz-draft/keys/findModuleValue";
 import { withModuleText } from "@/utils/quiz-draft/keys/withModuleText";
@@ -20,7 +22,8 @@ import { toNewModule } from "./toNewModule";
 // modules; the module whose settings are open (none: the add panel), the
 // phone's add sheet and the axis drawer; and what the canvas and the add
 // panel change in the draft. A module added is opened at once; a module
-// that is deleted closes its settings.
+// that is deleted closes its settings and leaves the focus to the module
+// beside it, the last one to the tab.
 export const useResultsTab = () => {
   const { draft, apply } = useEditorDraft();
   const isPhone = useMediaQuery(PHONE_MEDIA_QUERY);
@@ -34,6 +37,10 @@ export const useResultsTab = () => {
     [draft],
   );
   const selected = draft.resultModules.find(({ id }) => id === selectedId);
+  const removal = useRemovalFocus(
+    draft.resultModules.map(({ id }) => id),
+    findEditorPlace,
+  );
 
   return {
     survey,
@@ -51,6 +58,9 @@ export const useResultsTab = () => {
     closeSettings: () => {
       setSelectedId(undefined);
       setIsDrawerOpen(false);
+    },
+    expectRemoval: () => {
+      if (selected) removal.expect(selected.id);
     },
     openAdd: () => {
       setSelectedId(undefined);

@@ -69,6 +69,14 @@ describe("<AdminQuizListBody />", () => {
         screen.getByRole("list", { name: "Wczytujemy quizy" }),
       ).toHaveAttribute("aria-busy", "true");
     });
+
+    it("stands still under reduced motion", () => {
+      renderBody({ outcome: undefined });
+
+      for (const bar of screen.getByLabelText("Wczytujemy quizy").children) {
+        expect(bar).toHaveClass("animate-pulse", "motion-reduce:animate-none");
+      }
+    });
   });
 
   describe("given a page of the queue", () => {

@@ -1,0 +1,29 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Pełne"
+msgstr "Full"
+
+msgid "Od {MATCH_FROM}% to już pełne dopasowanie."
+msgstr "From {MATCH_FROM}% on it is a full match."
+
+msgid "Od {PARTIAL_MATCH_FROM}% dopasowanie jest częściowe."
+msgstr "From {PARTIAL_MATCH_FROM}% on the match is partial."
+
+msgid "Poniżej {PARTIAL_MATCH_FROM}% to jeszcze nie dopasowanie."
+msgstr "Below {PARTIAL_MATCH_FROM}% it is not a match yet."
+
+msgid "Brak dopasowania"
+msgstr "No match"
+
+msgid "Częściowe"
+msgstr "Partial"
+
+msgid "Im więcej wspólnych odpowiedzi, tym bliższe dopasowanie."
+msgstr "The more answers in common, the closer the match."

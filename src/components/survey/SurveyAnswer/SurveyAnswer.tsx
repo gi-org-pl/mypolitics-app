@@ -1,6 +1,8 @@
+import { useRef } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { SurveyAnswerShortcut } from "@/components/survey/SurveyAnswerShortcut/SurveyAnswerShortcut";
+import { isMotionReduced } from "@/utils/motion/isMotionReduced";
 
 import {
   ANSWER_TYPE_CONFIG,
@@ -30,6 +32,10 @@ export function SurveyAnswer({
     handleRippleTransitionEnd,
   } = useClickAnimation([title, type, isSelected]);
 
+  // A press is passed on after a moment, and until then no other one is taken:
+  // under reduced motion there is no ripple to hold it off.
+  const isPassingOnRef = useRef(false);
+
   const configKey =
     type === "custom-selectable"
       ? isSelected
@@ -41,10 +47,12 @@ export function SurveyAnswer({
     ANSWER_TYPE_CONFIG[configKey];
 
   const handleClick = () => {
-    if (isDisabled || animationPhase) return;
-    if (rippleColor) {
-      triggerAnimation();
+    if (isDisabled || animationPhase || isPassingOnRef.current) return;
+    if (rippleColor && !isSelected) {
+      isPassingOnRef.current = true;
+      if (!isMotionReduced()) triggerAnimation();
       setTimeout(() => {
+        isPassingOnRef.current = false;
         onClick?.();
       }, CLICK_ANIMATION_MS);
     } else {
@@ -59,7 +67,9 @@ export function SurveyAnswer({
       disabled={isDisabled}
       aria-keyshortcuts={shortcut === undefined ? undefined : String(shortcut)}
       aria-pressed={
-        type === "custom-selectable" && !radio ? isSelected : undefined
+        (type === "custom-selectable" || isSelected) && !radio
+          ? isSelected
+          : undefined
       }
       role={radio ? "radio" : undefined}
       aria-checked={radio?.isChecked}

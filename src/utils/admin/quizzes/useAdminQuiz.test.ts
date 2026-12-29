@@ -8,7 +8,7 @@ import { useAdminQuiz } from "./useAdminQuiz";
 
 type Loaded = Exclude<AdminQuizState, { kind: "loading" }>;
 
-const READY: Loaded = {
+const READY: Extract<Loaded, { kind: "ready" }> = {
   kind: "ready",
   status: "READY_FOR_REVIEW",
   details: { survey: createSurvey(), isPublic: true, slugs: [] },
@@ -82,6 +82,25 @@ describe("useAdminQuiz()", () => {
     });
   });
 
+  describe("when the quiz is made public", () => {
+    it("changes its visibility and nothing else", async () => {
+      const load = vi.fn(async () => ({
+        ...READY,
+        details: { ...READY.details, isPublic: false },
+      }));
+      const { result } = renderHook(() => useAdminQuiz("s1", "pl", load));
+
+      act(() => result.current.applyPublic());
+      expect(result.current.state).toEqual({ kind: "loading" });
+
+      await waitFor(() => expect(result.current.state.kind).toBe("ready"));
+      act(() => result.current.applyPublic());
+
+      expect(result.current.state).toEqual(READY);
+      expect(load).toHaveBeenCalledTimes(1);
+    });
+  });
+
   describe("when a change comes before the quiz", () => {
     it("changes nothing", () => {
       const { result } = renderHook(() =>
@@ -108,6 +127,23 @@ describe("useAdminQuiz()", () => {
       act(() => result.current.reload());
 
       await waitFor(() => expect(result.current.state).toEqual(READY));
+    });
+  });
+
+  describe("when its type was saved", () => {
+    it("changes the type in place", async () => {
+      const load = vi.fn(async () => READY);
+      const { result } = renderHook(() => useAdminQuiz("s1", "pl", load));
+
+      act(() => result.current.applyType("OFFICIAL"));
+
+      expect(result.current.state).toEqual({ kind: "loading" });
+
+      await waitFor(() => expect(result.current.state.kind).toBe("ready"));
+      act(() => result.current.applyType("OFFICIAL"));
+
+      expect(result.current.state).toMatchObject({ type: "OFFICIAL" });
+      expect(load).toHaveBeenCalledTimes(1);
     });
   });
 

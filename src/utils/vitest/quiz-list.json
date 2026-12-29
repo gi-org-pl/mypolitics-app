@@ -4992,7 +4992,7 @@
         "type": "IDEOLOGY",
         "generalName": "Decentralizm",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "22",
         "avatar": "1;4;1:105",
         "isHidden": false
       },
@@ -5001,7 +5001,7 @@
         "type": "IDEOLOGY",
         "generalName": "Centralizm",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "14",
         "avatar": "1;4;1:261",
         "isHidden": false
       },
@@ -5010,7 +5010,7 @@
         "type": "IDEOLOGY",
         "generalName": "Regionalizm i Metropolizacja",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "38",
         "avatar": "1;4;1:238",
         "isHidden": false
       },
@@ -5019,7 +5019,7 @@
         "type": "IDEOLOGY",
         "generalName": "Unitaryzm i Równomierny rozwój",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "29",
         "avatar": "1;4;1:68",
         "isHidden": false
       },
@@ -5028,7 +5028,7 @@
         "type": "IDEOLOGY",
         "generalName": "Silna Rada",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "34",
         "avatar": "1;4;1:238",
         "isHidden": false
       },
@@ -5037,7 +5037,7 @@
         "type": "IDEOLOGY",
         "generalName": "Silny Wójt",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "39",
         "avatar": "1;4;1:238",
         "isHidden": false
       },
@@ -5046,7 +5046,7 @@
         "type": "IDEOLOGY",
         "generalName": "Partycypacja",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "26",
         "avatar": "1;4;1:238",
         "isHidden": false
       },
@@ -5055,7 +5055,7 @@
         "type": "IDEOLOGY",
         "generalName": "Menedżeryzm",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "41",
         "avatar": "1;4;1:238",
         "isHidden": false
       },
@@ -5064,7 +5064,7 @@
         "type": "IDEOLOGY",
         "generalName": "Demokracja bezpośrednia",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "24",
         "avatar": "1;4;1:116",
         "isHidden": false
       },
@@ -5073,7 +5073,7 @@
         "type": "IDEOLOGY",
         "generalName": "Demokracja przedstawicielska",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "42",
         "avatar": "1;4;1:116",
         "isHidden": false
       },
@@ -5082,7 +5082,7 @@
         "type": "IDEOLOGY",
         "generalName": "Inkluzywność",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "25",
         "avatar": "1;4;1:238",
         "isHidden": false
       },
@@ -5091,7 +5091,7 @@
         "type": "IDEOLOGY",
         "generalName": "Tradycyjna reprezentacja",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "40",
         "avatar": "1;4;1:256",
         "isHidden": false
       },
@@ -5100,7 +5100,7 @@
         "type": "IDEOLOGY",
         "generalName": "Radykalna jawność",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "44",
         "avatar": "1;4;1:238",
         "isHidden": false
       },
@@ -5109,7 +5109,7 @@
         "type": "IDEOLOGY",
         "generalName": "Ochrona prywatności i sprawności",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "36",
         "avatar": "1;4;1:223",
         "isHidden": false
       },
@@ -5118,7 +5118,7 @@
         "type": "IDEOLOGY",
         "generalName": "Nadzór prawny (Sądowy)",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "35",
         "avatar": "1;4;1:128",
         "isHidden": false
       },
@@ -5127,7 +5127,7 @@
         "type": "IDEOLOGY",
         "generalName": "Nadzór merytoryczny (Rządowy)",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "27",
         "avatar": "1;4;1:176",
         "isHidden": false
       },
@@ -5136,7 +5136,7 @@
         "type": "IDEOLOGY",
         "generalName": "Komunalizm",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "23",
         "avatar": "1;4;1:90",
         "isHidden": false
       },
@@ -5145,7 +5145,7 @@
         "type": "IDEOLOGY",
         "generalName": "Subsydiarność rynkowa",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "28",
         "avatar": "1;4;1:96",
         "isHidden": false
       },
@@ -5154,7 +5154,7 @@
         "type": "IDENTITY",
         "generalName": "Lokalny Partycypator",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "26",
         "avatar": "1;4;1:182",
         "isHidden": false
       },
@@ -5163,7 +5163,7 @@
         "type": "IDENTITY",
         "generalName": "Samorządowy Menedżer",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "40",
         "avatar": "1;4;1:165",
         "isHidden": false
       },
@@ -5172,7 +5172,7 @@
         "type": "IDENTITY",
         "generalName": "Obywatelski Kontroler",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "34",
         "avatar": "1;4;1:200",
         "isHidden": false
       },
@@ -5181,7 +5181,7 @@
         "type": "IDENTITY",
         "generalName": "Metropolitalny Wizjoner",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "24",
         "avatar": "1;4;1:238",
         "isHidden": false
       },
@@ -5190,7 +5190,7 @@
         "type": "IDENTITY",
         "generalName": "Państwowiec-Legalista",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "36",
         "avatar": "1;4;1:73",
         "isHidden": false
       },
@@ -5199,7 +5199,7 @@
         "type": "IDENTITY",
         "generalName": "Strażnik Wspólnoty",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "29",
         "avatar": "1;4;1:203",
         "isHidden": false
       },
@@ -5208,7 +5208,7 @@
         "type": "VALUE",
         "generalName": "Radykalny Metropolita",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "37",
         "avatar": "1;4;1:238",
         "isHidden": false
       },
@@ -5217,7 +5217,7 @@
         "type": "VALUE",
         "generalName": "Purysta Antykorupcyjny",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "34",
         "avatar": "1;4;1:281",
         "isHidden": false
       },
@@ -5226,7 +5226,7 @@
         "type": "VALUE",
         "generalName": "Zwolennik Modelu z lat 1928–1939",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "28",
         "avatar": "1;4;1:238",
         "isHidden": false
       },
@@ -5235,7 +5235,7 @@
         "type": "VALUE",
         "generalName": "Likwidator Powiatów",
         "logoUrl": null,
-        "color": "#B24C4C",
+        "color": "40",
         "avatar": "1;4;1:238",
         "isHidden": false
       }

@@ -55,6 +55,26 @@ describe("getExplanationPreview()", () => {
     });
   });
 
+  describe("given the first trigger phrase in a question", () => {
+    it("returns nothing", () => {
+      expect(
+        getPreview("Co to znaczy? Euro to wspólna waluta."),
+      ).toBeUndefined();
+    });
+
+    it("returns nothing when the question is not the first sentence", () => {
+      expect(
+        getPreview("Euro jest walutą. Co to znaczy? Płaci nim wiele państw."),
+      ).toBeUndefined();
+    });
+  });
+
+  describe("given a question in another sentence than the trigger phrase", () => {
+    it("returns the text up to the trigger phrase", () => {
+      expect(getPreview("Euro to waluta. Kto nią płaci?")).toBe("Euro to...");
+    });
+  });
+
   describe("given the trigger phrase only inside a longer word", () => {
     it("returns nothing", () => {
       expect(

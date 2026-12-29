@@ -5,7 +5,8 @@ import { readQuizListMinimum } from "@/utils/quiz-list/readQuizListMinimum";
 import { findQuizSlug } from "@/utils/survey/findQuizSlug";
 
 // The quizzes of the list that get a page of their own when the site is built,
-// besides those the app has a page for by itself (`QUIZ_PROJECT_IDS`). None in
+// besides those the app has a page for by itself (`QUIZ_PROJECT_IDS`) and
+// those with no address yet, which the list holds at their identifier. None in
 // a build that does not need the list (`VITE_QUIZ_LIST_MIN`): what such a
 // build has must not depend on whether the API answered.
 export const listedQuizzesLoader = async (): Promise<QuizListEntry[]> => {
@@ -16,7 +17,10 @@ export const listedQuizzesLoader = async (): Promise<QuizListEntry[]> => {
   const quizzes = (await quizCatalogueLoader()) ?? [];
 
   return uniqueBy(
-    quizzes.filter(({ slug }) => findQuizSlug(slug) === undefined),
+    quizzes.filter(
+      ({ slug, surveyId }) =>
+        slug !== surveyId && findQuizSlug(slug) === undefined,
+    ),
     ({ slug }) => slug.toLowerCase(),
   );
 };

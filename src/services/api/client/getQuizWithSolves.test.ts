@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { QUIZ_EXTRAS_TIMEOUT_MS } from "@/constants/api";
 import { type SurveyLoadResult, SurveyLoadStatus } from "@/types/survey";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
@@ -12,7 +13,7 @@ vi.mock("./getQuiz");
 
 const PROJECT_ID = "5ab50822-e95e-4c7c-a1d6-14aceb68f108";
 const survey = createSurvey({ projectId: PROJECT_ID });
-const options = { timeoutMs: 5000 };
+const options = { signal: new AbortController().signal };
 
 const read = (result: SurveyLoadResult) => {
   vi.mocked(getQuiz).mockResolvedValue(result);
@@ -39,10 +40,13 @@ describe("getQuizWithSolves()", () => {
         survey: { ...survey, totalSolvedSurveys: 75_000 },
       });
       expect(getQuiz).toHaveBeenCalledWith("woda", "pl", options);
-      expect(getProject).toHaveBeenCalledWith(PROJECT_ID, options);
+      expect(getProject).toHaveBeenCalledWith(PROJECT_ID, {
+        ...options,
+        timeoutMs: QUIZ_EXTRAS_TIMEOUT_MS,
+      });
     });
 
-    it("is the quiz without the number when the project cannot be read", async () => {
+    it("is the quiz without the number when the project cannot be read in time", async () => {
       vi.mocked(getProject).mockResolvedValue({
         status: SurveyLoadStatus.Failed,
       });

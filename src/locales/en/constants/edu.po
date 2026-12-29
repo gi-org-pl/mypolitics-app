@@ -18,6 +18,8 @@ msgstr "A quiz that teaches: every question explains its topic."
 
 #~ msgid "Czy rozpoznasz przywódców państw świata?"
 #~ msgstr "Can you recognise the world's leaders?"
+msgid "Czy rozpoznasz przywódców państw świata?"
+msgstr "Can you recognise the world's leaders?"
 
 msgid "Jak czytać wyniki"
 msgstr "How to read the results"
@@ -168,6 +170,9 @@ msgstr "Educational poster"
 
 msgid "Scenariusz: Quiz „Samorząd” przed konsultacjami"
 msgstr "Lesson plan: The \"Samorząd\" quiz before a consultation"
+
+msgid "Quiz, który uczy: wiele pytań ma wyjaśnienie tematu."
+msgstr "A quiz that teaches: many questions explain their topic."
 
 msgid "Klasa VIII szkoły podstawowej"
 msgstr "Primary school, year 8"

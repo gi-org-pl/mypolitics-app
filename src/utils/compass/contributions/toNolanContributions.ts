@@ -11,8 +11,8 @@ import { getResultQuestions } from "@/utils/result-modules/getResultQuestions";
 
 import { getCategoryArrows } from "./getCategoryArrows";
 import { getContributionPath } from "./getContributionPath";
+import { getPathWindow } from "./getPathWindow";
 import { getTopAnswers } from "./getTopAnswers";
-import { getZoomWindow } from "./getZoomWindow";
 
 // How the answers of a result built its compass position, ready for the
 // dialog that explains it: the arrows of the categories with their names and
@@ -82,6 +82,7 @@ export const toNolanContributions = (
           ? [
               {
                 questionNumber: step.questionNumber,
+                categoryId: step.categoryId,
                 thesis: question.text,
                 answer: answer.text,
                 move: axis === "horizontal" ? step.move.x : step.move.y,
@@ -92,17 +93,12 @@ export const toNolanContributions = (
       tiedCount: top.tiedCount,
     };
   };
-  const shown = arrows.filter(({ kind }) => kind === "arrow");
+  const position = { x: end.x, y: end.y };
 
   return {
     arrows,
-    window: getZoomWindow([
-      { x: 0, y: 0 },
-      { x: end.x, y: end.y },
-      ...shown.flatMap(({ from, to }) => [from, to]),
-      ...region,
-    ]),
-    position: { x: end.x, y: end.y },
+    window: getPathWindow({ arrows, position }, region),
+    position,
     horizontal: toAnswers("horizontal"),
     vertical: toAnswers("vertical"),
   };

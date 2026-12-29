@@ -215,7 +215,24 @@ describe("<HomePage />", () => {
       }
     });
 
-    it("ends with the contact block that opens the foundation's contact section", () => {
+    it("ends with the closing band, which has no action, after the contact block", () => {
+      renderPage();
+
+      const line = screen.getByText("Poznaj lepiej siebie i innych");
+      const contact = screen.getByRole("region", {
+        name: "Masz pytanie albo pomysł na współpracę?",
+      });
+
+      expect(
+        contact.compareDocumentPosition(line) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      expect(
+        within(line.closest("section") as HTMLElement).queryByRole("link"),
+      ).not.toBeInTheDocument();
+    });
+
+    it("has the contact block that opens the foundation's contact section", () => {
       renderPage();
 
       expect(

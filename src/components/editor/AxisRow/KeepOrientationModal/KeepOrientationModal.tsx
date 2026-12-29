@@ -18,7 +18,8 @@ import { useKeptOrientations } from "./utils/useKeptOrientations";
 // "Którą orientację zostawić?": a compass axis made regular keeps one
 // orientation at each end. For every end that holds more, its name and its
 // orientations as radio rows, the first one picked; "Zmień typ" makes the
-// change with the picked ones, cancelling keeps the axis as it was.
+// change with the picked ones, cancelling keeps the axis as it was. Escape
+// cancels too, without closing the drawer the axis may be edited in.
 export const KeepOrientationModal = ({
   isOpen,
   kind,
@@ -35,6 +36,12 @@ export const KeepOrientationModal = ({
         closeLabel={t`Zamknij okno`}
         isOpen={isOpen}
         onClose={onCancel}
+        onKeyDown={(event) => {
+          if (event.key !== "Escape") return;
+
+          event.stopPropagation();
+          onCancel();
+        }}
         className={INFO_DIALOG_CLASS_NAME}
         title={
           <span className={INFO_DIALOG_TITLE_CLASS_NAME}>

@@ -24,6 +24,7 @@ export const SignUpPanel = ({
   onProviderSelect,
   onSubmit,
   onCaptchaUnavailable,
+  onCaptchaReady,
 }: SignUpPanelProps) => {
   const { t } = useLingui();
   const [errorTitle, errorText] = useSignUpErrorText(
@@ -53,6 +54,7 @@ export const SignUpPanel = ({
         privacyHref={privacyHref}
         onSubmit={onSubmit}
         onCaptchaUnavailable={onCaptchaUnavailable}
+        onCaptchaReady={onCaptchaReady}
       />
       <AuthSwitchLink
         question={t`Masz już konto?`}

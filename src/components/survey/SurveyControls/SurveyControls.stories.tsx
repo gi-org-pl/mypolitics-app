@@ -43,7 +43,7 @@ export const QuizName: Story = {};
 
 export const LongQuizName: Story = {
   args: {
-    quizName: "Really Looong Quiz Name That Does Not Fit",
+    quizName: "Czy rozpoznasz przywódców państw świata?",
   },
 };
 

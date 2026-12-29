@@ -140,8 +140,19 @@ describe("useMyQuizOperations()", () => {
       expect(await render(store).withdrawDraft(DRAFT_ID)).toBe(false);
     });
 
-    it("answers false for a draft that does not wait", async () => {
+    it("is done when the draft already came back from review", async () => {
       const store = await storeWithDraft("draft");
+
+      expect(await render(store).withdrawDraft(DRAFT_ID)).toBe(true);
+      expect((await store.list())[0].status).toBe("draft");
+    });
+
+    it("answers false when the store refuses", async () => {
+      const store = await storeWithDraft("in_review");
+      vi.spyOn(store, "withdraw").mockResolvedValue({
+        ok: false,
+        error: "remote",
+      });
 
       expect(await render(store).withdrawDraft(DRAFT_ID)).toBe(false);
     });

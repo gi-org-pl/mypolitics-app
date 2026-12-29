@@ -7,6 +7,7 @@ import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { TINT_CLASS_NAME } from "@/constants/motion";
 import { focusElement } from "@/utils/dom/focusElement";
+import { useRemovalFocus } from "@/utils/dom/useRemovalFocus";
 import { useDeleteConfirmation } from "@/utils/editor/useDeleteConfirmation";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import type { CategoriesPanelProps } from "./CategoriesPanel.types";
@@ -21,7 +22,8 @@ import { useNewCategoryFocus } from "./utils/useNewCategoryFocus";
 // the eye that hides it from the taker, the delete button and its
 // importance; "Dodaj kategorię" adds an empty one at the end and puts the
 // focus in its name. A delete asks first, with the shared slider. The panel
-// takes the focus when it opens; Escape and the cross close it.
+// takes the focus when it opens and when a category is deleted; Escape and
+// the cross close it.
 export const CategoriesPanel = ({
   categories,
   onRename,
@@ -33,8 +35,15 @@ export const CategoriesPanel = ({
 }: CategoriesPanelProps) => {
   const { t } = useLingui();
   const headingId = useId();
-  const deletion = useDeleteConfirmation(onDelete);
-  const newCategory = useNewCategoryFocus(categories.map(({ id }) => id));
+  const ids = categories.map(({ id }) => id);
+  const removal = useRemovalFocus(ids, () =>
+    document.getElementById(headingId)?.closest("section"),
+  );
+  const deletion = useDeleteConfirmation((id) => {
+    removal.expect(id);
+    onDelete(id);
+  });
+  const newCategory = useNewCategoryFocus(ids);
   const deleted = categories.find(({ id }) => id === deletion.pending);
 
   return (

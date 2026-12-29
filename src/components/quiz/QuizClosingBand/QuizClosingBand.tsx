@@ -4,16 +4,15 @@ import { useRef } from "react";
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
 
 import { QuizBackground } from "../QuizBackground/QuizBackground";
-import { QuizStartLink } from "../QuizStartLink/QuizStartLink";
 import type { QuizClosingBandProps } from "./QuizClosingBand.types";
 
-// The end of the landing page, in the style of the quiz band: the generated
-// background in dark mode with the tinted base, one line and the second
-// action, white.
+// The end of the landing page of a quiz and of the home page, in the style of
+// the quiz band: the generated background in dark mode with the tinted base,
+// one line and, when the page has one, its action.
 export const QuizClosingBand = ({
   slug,
   colors,
-  start,
+  action,
 }: QuizClosingBandProps) => {
   const textRef = useRef<HTMLParagraphElement>(null);
 
@@ -34,7 +33,7 @@ export const QuizClosingBand = ({
         >
           <Trans>Poznaj lepiej siebie i innych</Trans>
         </p>
-        <QuizStartLink start={start} appearance="light" />
+        {action}
       </div>
     </section>
   );
