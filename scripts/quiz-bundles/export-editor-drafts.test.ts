@@ -173,8 +173,8 @@ const readServed = async (
 const toSentSource = (slug: string, draft: QuizDraft): MockedQuizSource => ({
   legacySurveyId: sources[slug].legacySurveyId,
   load: async () => {
-    const { survey } = await loadBundle(slug);
-    const sent = toDraftQuizBundle(draft);
+    const { survey, tags } = await loadBundle(slug);
+    const sent = toDraftQuizBundle(draft, tags);
 
     // A quiz sent from the editor is a community one until a moderator says
     // otherwise.
