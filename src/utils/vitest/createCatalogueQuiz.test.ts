@@ -1,6 +1,8 @@
 import { i18n } from "@lingui/core";
 import { describe, expect, it } from "vitest";
 
+import { readQuizText } from "@/utils/quiz-catalogue/readQuizText";
+
 import { createCatalogueQuiz } from "./createCatalogueQuiz";
 
 describe("createCatalogueQuiz", () => {
@@ -8,7 +10,7 @@ describe("createCatalogueQuiz", () => {
     it("returns a social quiz with three orientations and every fact", () => {
       const quiz = createCatalogueQuiz();
 
-      expect(i18n._(quiz.name)).toBe("Quiz Tożsamościowy");
+      expect(readQuizText(quiz.name, i18n)).toBe("Quiz Tożsamościowy");
       expect(quiz).toMatchObject({
         slug: "mypolitics",
         category: "social",
@@ -28,7 +30,7 @@ describe("createCatalogueQuiz", () => {
         takers: undefined,
       });
 
-      expect(i18n._(quiz.name)).toBe("Wyborczy 2023");
+      expect(readQuizText(quiz.name, i18n)).toBe("Wyborczy 2023");
       expect(quiz.slug).toBe("wyborczy-2023");
       expect(quiz.takers).toBeUndefined();
     });

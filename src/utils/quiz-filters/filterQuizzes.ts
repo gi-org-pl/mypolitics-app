@@ -1,6 +1,4 @@
-import type { MessageDescriptor } from "@lingui/core";
-
-import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
+import type { QuizCatalogueEntry, QuizText } from "@/types/quiz-catalogue";
 import type { QuizFilters } from "@/types/quiz-filters";
 import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
 
@@ -11,7 +9,7 @@ import { matchesQuizFilters } from "./matchesQuizFilters";
 export const filterQuizzes = (
   quizzes: readonly QuizCatalogueEntry[],
   filters: QuizFilters,
-  translate: (message: MessageDescriptor) => string,
+  translate: (text: QuizText) => string,
 ): QuizCatalogueEntry[] =>
   sortQuizzes(
     quizzes.filter((quiz) => matchesQuizFilters(quiz, filters, translate)),

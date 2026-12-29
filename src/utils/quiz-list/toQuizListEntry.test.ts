@@ -1,0 +1,129 @@
+import { describe, expect, it } from "vitest";
+
+import { quizListItemSchema } from "@/services/api/schemas/quizListItem";
+
+import { toQuizListEntry } from "./toQuizListEntry";
+
+const read = (item: object) =>
+  toQuizListEntry(
+    quizListItemSchema.parse({ id: "survey", title: "Nowy quiz", ...item }),
+  );
+
+describe("toQuizListEntry()", () => {
+  describe("given a new quiz the app knows nothing of", () => {
+    it("draws its card from what the API says", () => {
+      expect(
+        read({
+          description: "O czym jest",
+          questionCount: 12,
+          averageFinishTime: 4,
+          createdAt: "2026-12-21T10:00:00.000Z",
+          tags: ["listing", "hero", "history", "unknown", 5],
+          slugs: ["new-quiz"],
+          project: { id: "project", totalSolvedSurveys: 3 },
+          orientations: [
+            {
+              id: "a",
+              type: "IDEOLOGY",
+              generalName: "Ideologia",
+              logoUrl: "https://example.test/a.png",
+              color: "#112233",
+            },
+          ],
+        }),
+      ).toEqual({
+        surveyId: "survey",
+        hasDetails: true,
+        slug: "new-quiz",
+        projectId: "project",
+        name: "Nowy quiz",
+        description: "O czym jest",
+        category: "social",
+        tags: ["history"],
+        specialTags: ["listing", "hero"],
+        questionCount: 12,
+        minutes: 4,
+        takers: 3,
+        publishedAt: "2026-12-21T10:00:00.000Z",
+        colors: ["#112233"],
+        resultKinds: ["ideology"],
+        orientations: [
+          {
+            name: "Ideologia",
+            color: "#112233",
+            imageUrl: "https://example.test/a.png",
+          },
+        ],
+      });
+    });
+  });
+
+  describe("given the bare minimum", () => {
+    it("is addressed by its identifier and leaves out what is not known", () => {
+      expect(read({})).toEqual({
+        surveyId: "survey",
+        hasDetails: false,
+        slug: "survey",
+        name: "Nowy quiz",
+        category: "social",
+        tags: [],
+        specialTags: [],
+        questionCount: 0,
+        colors: [],
+        resultKinds: [],
+        orientations: [],
+      });
+    });
+  });
+
+  describe("given a quiz without a slug in a project the app knows", () => {
+    it("takes the app's own slug", () => {
+      expect(
+        read({ project: { id: "5ab50822-e95e-4c7c-a1d6-14aceb68f108" } }).slug,
+      ).toBe("qt-2025");
+    });
+  });
+
+  describe("given the topic of elections", () => {
+    it("is an electoral quiz", () => {
+      expect(read({ tags: ["elections"] }).category).toBe("electoral");
+    });
+  });
+
+  describe("given the tags of the programmes that paid for the quiz", () => {
+    it("is on no list and in no filter because of them", () => {
+      const entry = read({ tags: ["funding-fm", "funding-proo"] });
+
+      expect(entry.tags).toEqual([]);
+      expect(entry.specialTags).toEqual([]);
+    });
+
+    it("keeps its other tags", () => {
+      const entry = read({ tags: ["funding-fm", "edu-programme", "history"] });
+
+      expect(entry.tags).toEqual(["history"]);
+      expect(entry.specialTags).toEqual(["edu-programme"]);
+    });
+  });
+
+  describe("given a quiz solved on the old site", () => {
+    it("adds those solutions to the ones the API counts", () => {
+      expect(
+        read({
+          slugs: ["filozoficzny"],
+          project: { id: "project", totalSolvedSurveys: 5 },
+        }).takers,
+      ).toBe(30_005);
+      expect(read({ slugs: ["filozoficzny"] }).takers).toBe(30_000);
+    });
+  });
+
+  describe("given a quiz whose day the API does not know", () => {
+    it("has its details and no day", () => {
+      const entry = read({ createdAt: null });
+
+      expect(entry.hasDetails).toBe(true);
+      expect(entry).not.toHaveProperty("publishedAt");
+    });
+  });
+});

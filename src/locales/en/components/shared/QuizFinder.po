@@ -25,6 +25,6 @@ msgstr "question {position} of {count}"
 msgid "Twoje odpowiedzi"
 msgstr "Your answers"
 
-#. placeholder {0}: finder.found.length
+#. placeholder {0}: found.length
 msgid "{0, plural, one {Pasuje # quiz} few {Pasują # quizy} many {Pasuje # quizów} other {Pasuje # quizu}}"
 msgstr "{0, plural, one {# quiz matches} other {# quizzes match}}"

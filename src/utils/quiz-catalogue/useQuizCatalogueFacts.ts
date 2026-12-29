@@ -35,13 +35,25 @@ export const useQuizCatalogueFacts = (
   }
 
   if (takers !== undefined && takers > 0) {
+    // From a thousand up the count is written short, and its last word, not
+    // its last digit, sets the form of the noun.
     const count = formatCompactCount(takers, i18n.locale);
 
     facts.push({
       key: "takers",
       icon: personIcon,
       label: count,
-      accessibleLabel: t`${count} rozwiązań`,
+      accessibleLabel:
+        takers < 1000
+          ? t({
+              message: plural(takers, {
+                one: "# rozwiązanie",
+                few: "# rozwiązania",
+                many: "# rozwiązań",
+                other: "# rozwiązania",
+              }),
+            })
+          : t`${count} rozwiązań`,
     });
   }
 

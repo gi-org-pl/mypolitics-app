@@ -10,30 +10,37 @@ import {
   LLMS_SUMMARY,
 } from "@/constants/llms";
 import { ORGANIZATION_NAME, ORGANIZATION_URL } from "@/constants/organization";
-import { QUIZ_HEADS } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
 import type { LegalDocumentKind } from "@/types/legal";
+import type { QuizPageText } from "@/types/quiz-catalogue";
+import { getAppQuizPage } from "@/utils/document/getAppQuizPage";
 import { getLegalDocument } from "@/utils/legal/getLegalDocument";
 
 import { toLlmsTxt } from "./toLlmsTxt";
 
 // `/llms.txt` of the site (#411), in the language of the app: what the site
-// is, a line per quiz the app has a page for (the same list as the sitemap,
-// so a new quiz appears with no change here), how the results are worked out,
-// the legal documents as Markdown, and the organisation and contact. No
-// result is ever listed: a result address is a key to a person's views.
-export const getLlmsTxt = (): string =>
+// is, a line per quiz with a page (the same quizzes as in the sitemap: those
+// the app has a page for by itself, then those the build read from the API's
+// list), how the results are worked out, the legal documents as Markdown, and
+// the organisation and contact. No result is ever listed: a result address is
+// a key to a person's views.
+export const getLlmsTxt = (listed: readonly QuizPageText[] = []): string =>
   toLlmsTxt({
     title: SITE_NAME,
     summary: i18n._(LLMS_SUMMARY),
     sections: [
       {
         title: i18n._(LLMS_SECTION_TITLES.quizzes),
-        links: Object.keys(QUIZ_PROJECT_IDS).map((slug) => ({
-          name: i18n._(QUIZ_HEADS[slug].title),
+        links: [
+          ...Object.keys(QUIZ_PROJECT_IDS).flatMap(
+            (slug) => getAppQuizPage(slug) ?? [],
+          ),
+          ...listed,
+        ].map(({ slug, name, description }) => ({
+          name,
           url: `${SITE_URL}${PATHS.quiz(slug)}`,
-          description: i18n._(QUIZ_HEADS[slug].description),
+          description,
         })),
       },
       {

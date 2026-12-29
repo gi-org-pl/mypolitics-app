@@ -40,6 +40,11 @@ export const Desktop: Story = {};
 
 export const Phone: Story = { globals: PHONE };
 
+// The place of the first question while the quizzes are read.
+export const Loading: Story = { args: { catalogue: [], isLoading: true } };
+
+export const LoadingPhone: Story = { ...Loading, globals: PHONE };
+
 // The second question, after the topic.
 export const SecondQuestion: Story = {
   parameters: { address: "/?finder=history" },

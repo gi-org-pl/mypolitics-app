@@ -1,27 +1,36 @@
-import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 
 import { MotionPauseButton } from "@/components/shared/MotionPauseButton/MotionPauseButton";
 import { QuizEmptyState } from "@/components/shared/QuizEmptyState/QuizEmptyState";
 import { QuizGrid } from "@/components/shared/QuizGrid/QuizGrid";
+import { QuizListPlaceholder } from "@/components/shared/QuizListPlaceholder/QuizListPlaceholder";
 import { QuizToolbar } from "@/components/shared/QuizToolbar/QuizToolbar";
 import { getTabPanelIdentity } from "@/utils/dom/getTabPanelIdentity";
+import { useQuizCountMessage } from "@/utils/quiz-list/useQuizCountMessage";
 
+import { PLACEHOLDER_COUNT } from "./HomeQuizzes.constants";
 import type { HomeQuizzesProps } from "./HomeQuizzes.types";
 import { HomeQuizzesTile } from "./HomeQuizzesTile/HomeQuizzesTile";
 import { useHomeQuizzes } from "./utils/useHomeQuizzes";
 
 // The "Quizy" section of the home page: the heading with the button that
-// stops the cards' movement, the toolbar shared with /quizzes,
-// then the grid of five quizzes closed by the tile of all quizzes, or the
-// empty state when the search and filters leave nothing. The list is the
-// panel of the chosen category tab, and how many quizzes match is announced
-// as it changes. Creating a quiz has a section of its own after this one.
-export const HomeQuizzes = ({ quizzes, catalogue }: HomeQuizzesProps) => {
+// stops the cards' movement, the toolbar shared with /quizzes, then the grid
+// of five quizzes closed by the tile of all quizzes, or the empty state when
+// the search and filters leave nothing; the grey shapes of the cards while
+// the quizzes are read. The list is the panel of the chosen category tab,
+// and how many quizzes match is announced as it changes. Creating a quiz has
+// a section of its own after this one.
+export const HomeQuizzes = ({
+  quizzes,
+  catalogue,
+  status,
+  onRetry,
+}: HomeQuizzesProps) => {
   const { t } = useLingui();
   const headingId = useId();
   const home = useHomeQuizzes(quizzes, catalogue);
+  const countMessage = useQuizCountMessage(status, home.count);
   const panel = getTabPanelIdentity(home.filters.category);
 
   return (
@@ -46,14 +55,7 @@ export const HomeQuizzes = ({ quizzes, catalogue }: HomeQuizzesProps) => {
           onChange={home.changeFilters}
         />
         <p role="status" className="sr-only">
-          {t({
-            message: plural(home.count, {
-              one: "Pasuje # quiz",
-              few: "Pasują # quizy",
-              many: "Pasuje # quizów",
-              other: "Pasuje # quizu",
-            }),
-          })}
+          {countMessage}
         </p>
         <div
           ref={home.panelRef}
@@ -63,7 +65,14 @@ export const HomeQuizzes = ({ quizzes, catalogue }: HomeQuizzesProps) => {
           tabIndex={-1}
           className="outline-none"
         >
-          {home.shown.length > 0 ? (
+          {status !== "ready" && (
+            <QuizListPlaceholder
+              status={status}
+              count={PLACEHOLDER_COUNT}
+              onRetry={onRetry}
+            />
+          )}
+          {status === "ready" && home.shown.length > 0 && (
             <QuizGrid quizzes={home.shown}>
               <HomeQuizzesTile
                 href={home.href}
@@ -71,7 +80,8 @@ export const HomeQuizzes = ({ quizzes, catalogue }: HomeQuizzesProps) => {
                 quizzes={home.pictures}
               />
             </QuizGrid>
-          ) : (
+          )}
+          {status === "ready" && home.shown.length === 0 && (
             <QuizEmptyState
               query={home.filters.query}
               onClear={home.clearFilters}

@@ -5,19 +5,20 @@ import cardQuestionIcon from "@/assets/icons/card-question.svg";
 import clockIcon from "@/assets/icons/clock.svg";
 import personIcon from "@/assets/icons/kind-person.svg";
 import type { Survey } from "@/types/survey";
+import { getTotalTakers } from "@/utils/quiz-list/getTotalTakers";
 
 import type { QuizFact } from "../QuizLandingBand.types";
 import { getFinishMinutes } from "./getFinishMinutes";
 import { getTakerCount } from "./getTakerCount";
 
-// The facts a person decides on, from the API, in one number format: how
-// many questions, how long, how many people took it. A fact the API does not
-// give is left out.
-export const useQuizFacts = (survey: Survey): QuizFact[] => {
+// The facts a person decides on, in one number format: how many questions, how
+// long, how many people took it, counted as on the card of the quiz. A fact
+// that is not known is left out.
+export const useQuizFacts = (survey: Survey, slug: string): QuizFact[] => {
   const { t, i18n } = useLingui();
   const questionCount = survey.questions.length;
   const minutes = getFinishMinutes(survey.averageFinishTime);
-  const takers = getTakerCount(survey.totalSolvedSurveys);
+  const takers = getTakerCount(getTotalTakers(slug, survey.totalSolvedSurveys));
   const facts: QuizFact[] = [];
 
   if (questionCount > 0) {

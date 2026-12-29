@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { HOME_HERO_SAMPLE_SLIDE_MS } from "@/constants/home";
 import { setMotionPaused } from "@/utils/motion/setMotionPaused";
+import { storeSurveyRecord } from "@/utils/survey/session/hasStartedSurvey.fixtures";
 import { createCatalogueQuiz } from "@/utils/vitest/createCatalogueQuiz";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -127,6 +128,21 @@ describe("<HomeHero />", () => {
       expect(screen.getByTestId("quiz-orientation-row")).toHaveClass(
         "md:[--row-size:52px]",
       );
+    });
+  });
+
+  describe("given a begun quiz whose slug the app does not know", () => {
+    afterEach(() => localStorage.clear());
+
+    it("offers to continue it by its project", () => {
+      storeSurveyRecord("project-of-the-api", { answers: 2 });
+      renderHero(
+        createCatalogueQuiz({ slug: "woda", projectId: "project-of-the-api" }),
+      );
+
+      expect(
+        screen.getByRole("link", { name: "Kontynuuj quiz" }),
+      ).toHaveAttribute("href", "/surveys/woda");
     });
   });
 

@@ -1,11 +1,9 @@
-import type { MessageDescriptor } from "@lingui/core";
-
 import {
   QUIZ_LENGTH_OPTIONS,
   QUIZ_RESULT_KIND_OPTIONS,
 } from "@/constants/quiz-filters";
 import { QUIZ_TAG_OPTIONS } from "@/constants/quiz-tags";
-import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
+import type { QuizCatalogueEntry, QuizText } from "@/types/quiz-catalogue";
 import type { QuizFilterCounts, QuizFilters } from "@/types/quiz-filters";
 
 import { matchesQuizFilters } from "./matchesQuizFilters";
@@ -18,7 +16,7 @@ import { matchesQuizFilters } from "./matchesQuizFilters";
 export const countQuizFilterOptions = (
   quizzes: readonly QuizCatalogueEntry[],
   filters: QuizFilters,
-  translate: (message: MessageDescriptor) => string,
+  translate: (text: QuizText) => string,
 ): QuizFilterCounts => {
   const count = (narrowed: QuizFilters) =>
     quizzes.filter((quiz) => matchesQuizFilters(quiz, narrowed, translate))

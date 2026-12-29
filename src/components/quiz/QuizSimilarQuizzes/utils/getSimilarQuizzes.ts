@@ -1,23 +1,20 @@
-import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
+import type { QuizListEntry } from "@/types/quiz-catalogue";
 
 import { SIMILAR_QUIZ_COUNT } from "../QuizSimilarQuizzes.constants";
 
-// The quizzes a landing page offers: of the catalogue's quizzes, the ones the
-// app may link to, but not the quiz of the page - first those of its
-// category, then the others, each group in the order of the list; three at
-// most.
+// The quizzes a landing page offers: those of the lists but the quiz of the
+// page, known by its slug or its identifier - first those of its category,
+// then the others, each group in the order of the list; three at most.
 export const getSimilarQuizzes = (
-  quizzes: readonly QuizCatalogueEntry[],
+  quizzes: readonly QuizListEntry[],
   slug: string,
-  isListed: (slug: string) => boolean,
-): QuizCatalogueEntry[] => {
+): QuizListEntry[] => {
   const current = slug.toLowerCase();
-  const category = quizzes.find((quiz) => quiz.slug === current)?.category;
-  const offered = quizzes.filter(
-    (quiz) => quiz.slug !== current && isListed(quiz.slug),
-  );
-  const isSameCategory = (quiz: QuizCatalogueEntry) =>
-    quiz.category === category;
+  const isCurrent = (quiz: QuizListEntry) =>
+    quiz.slug === current || quiz.surveyId === current;
+  const category = quizzes.find(isCurrent)?.category;
+  const offered = quizzes.filter((quiz) => !isCurrent(quiz));
+  const isSameCategory = (quiz: QuizListEntry) => quiz.category === category;
 
   return [
     ...offered.filter(isSameCategory),

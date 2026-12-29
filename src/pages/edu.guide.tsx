@@ -1,5 +1,6 @@
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useMemo } from "react";
 import type { MetaArgs } from "react-router";
 
 import bookIcon from "@/assets/icons/book.svg";
@@ -24,31 +25,39 @@ import {
 } from "@/constants/edu";
 import { EDU_GUIDE_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
+import { quizCatalogueClientLoader } from "@/services/api/quizCatalogueClientLoader";
+import { quizCatalogueLoader } from "@/services/api/quizCatalogueLoader";
+import type { QuizListPageProps } from "@/types/quiz-catalogue";
 import { getEduPageMeta } from "@/utils/edu/getEduPageMeta";
-import { getEduQuizzes } from "@/utils/edu/getEduQuizzes";
 import { getListedDownloads } from "@/utils/edu/getListedDownloads";
 import { toEduScenarioCards } from "@/utils/edu/toEduScenarioCards";
+import { useQuizCatalogue } from "@/utils/quiz-list/useQuizCatalogue";
 
 export const meta = ({ matches }: MetaArgs) =>
   getEduPageMeta(EDU_GUIDE_HEAD, PATHS.eduGuide, matches);
 
-// The uploaded files and the cards of the scenarios, read once: they are
-// constants of the app.
+// The list is read when the site is built and again in the browser
+// (`useQuizCatalogue`), never because the address changed.
+export const loader = quizCatalogueLoader;
+export const clientLoader = quizCatalogueClientLoader;
+export const shouldRevalidate = () => false;
+
+// The uploaded files, read once: they are constants of the app.
 const FILES = getListedDownloads(EDU_DOWNLOADS);
 const GUIDE = FILES.find((file) => file.id === EDU_GUIDE_FILE_ID);
-const SCENARIO_CARDS = toEduScenarioCards(
-  EDU_SCENARIOS,
-  [...getEduQuizzes("programme"), ...getEduQuizzes("partners")],
-  FILES,
-);
 
 // The guide for civics teachers and youth leaders (#751) in the frame of a
 // quiz's landing page: the band with the guide's download, who it is for, a
 // lesson step by step with the quiz's screens, the materials as pages, the
 // scenarios, the chapters, what a student takes from a lesson, the files,
 // the pilot and the funding marks.
-export default function EduGuidePage() {
+export default function EduGuidePage({ loaderData }: QuizListPageProps) {
   const { t } = useLingui();
+  const { quizzes } = useQuizCatalogue(loaderData);
+  const scenarioCards = useMemo(
+    () => toEduScenarioCards(EDU_SCENARIOS, quizzes, FILES),
+    [quizzes],
+  );
   const scenarioCount = EDU_SCENARIOS.length;
 
   return (
@@ -87,7 +96,7 @@ export default function EduGuidePage() {
       />
       <EduLessonSteps />
       <EduMaterialsPreview />
-      <EduScenarios cards={SCENARIO_CARDS} />
+      <EduScenarios cards={scenarioCards} />
       <InfoCards
         heading={<Trans>Co jest w poradniku</Trans>}
         items={EDU_GUIDE_CHAPTERS}

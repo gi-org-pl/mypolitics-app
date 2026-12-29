@@ -33,6 +33,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Desktop: Story = {};
 
+export const Loading: Story = {
+  args: { quizzes: [], isLoading: true },
+};
+
 export const Phone: Story = {
   globals: { viewport: { value: "mobile1", isRotated: false } },
 };

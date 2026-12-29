@@ -25,6 +25,9 @@ import { isQuizMigrated } from "@/utils/survey/isQuizMigrated";
 import { useNewAttempt } from "@/utils/survey/session/useNewAttempt";
 import { useQuizSurvey } from "@/utils/survey/useQuizSurvey";
 
+const COLUMN_CLASS =
+  "relative mx-auto box-content max-w-120 px-4 pt-4 pb-8 md:pt-8 md:pb-24";
+
 // A legacy quiz address (#885) leads to the landing page of the quiz first.
 export const clientLoader = legacyAddressLoader;
 
@@ -94,7 +97,20 @@ export default function SurveyPage() {
   );
 
   if (isHeroAddress(quizSlug)) {
-    return <HeroAddressRedirect toPath={PATHS.survey} />;
+    return (
+      <HeroAddressRedirect
+        toPath={PATHS.survey}
+        fallback={
+          <div className={COLUMN_CLASS}>
+            <SurveyQuestionnaire
+              load={{ status: SurveyLoadStatus.Loading }}
+              onRetry={retry}
+              onResultOpen={() => {}}
+            />
+          </div>
+        }
+      />
+    );
   }
 
   if (
@@ -105,7 +121,7 @@ export default function SurveyPage() {
   }
 
   return (
-    <div className="relative mx-auto box-content max-w-120 px-4 pt-4 pb-8 md:pt-8 md:pb-24">
+    <div className={COLUMN_CLASS}>
       {load.status === SurveyLoadStatus.Ready && (
         <h1 className="sr-only">{load.survey.name ?? quizSlug}</h1>
       )}

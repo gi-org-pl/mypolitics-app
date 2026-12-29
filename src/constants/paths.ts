@@ -31,6 +31,9 @@ export const PATHS = {
   // legacy app.
   gdpr: "/gdpr",
   home: "/",
+  // The quizzes of the lists as the API had them when the site was built: a
+  // file, not a page.
+  quizCatalogueSnapshot: "/quiz-catalogue.json",
   // The sign-in page; next is the page to go to once signed in. The API and
   // its e-mails use the same address.
   signIn: (next?: string) =>

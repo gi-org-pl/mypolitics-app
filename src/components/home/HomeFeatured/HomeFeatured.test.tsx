@@ -53,6 +53,22 @@ describe("<HomeFeatured />", () => {
     });
   });
 
+  describe("while the quizzes are read", () => {
+    it("keeps its heading over two shapes of cards", () => {
+      const { container } = renderWithI18n(
+        <MemoryRouter>
+          <HomeFeatured quizzes={[]} isLoading />
+        </MemoryRouter>,
+      );
+
+      expect(
+        screen.getByRole("region", { name: "Wyróżnione" }),
+      ).toHaveAttribute("aria-busy", "true");
+      expect(container.querySelectorAll(".animate-pulse")).toHaveLength(2);
+      expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    });
+  });
+
   describe("given no quizzes", () => {
     it("renders nothing", () => {
       const { container } = renderSection([]);

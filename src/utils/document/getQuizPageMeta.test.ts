@@ -75,6 +75,48 @@ describe("getQuizPageMeta()", () => {
     });
   });
 
+  describe("given a quiz the build read from the API's list", () => {
+    const listed = {
+      slug: "filozoficzny",
+      name: "Nazwa z API",
+      description: "Opis z API.",
+    };
+    const meta = getQuizPageMeta("filozoficzny", MATCHES, listed);
+
+    it("gives what the list says, rather than the home page, with its own share image", () => {
+      expect(meta).toEqual(
+        expect.arrayContaining([
+          { title: "Nazwa z API | myPolitics" },
+          { name: "description", content: "Opis z API." },
+          { name: "robots", content: "index, follow" },
+          {
+            property: "og:image",
+            content: "https://mypolitics.pl/quizzes/filozoficzny/share.png",
+          },
+        ]),
+      );
+      expect(canonicalOf(meta)).toEqual([
+        {
+          tagName: "link",
+          rel: "canonical",
+          href: "https://mypolitics.pl/quizzes/filozoficzny",
+        },
+      ]);
+    });
+
+    it("says in structured data that the page is about the quiz", () => {
+      expect(meta).toContainEqual({
+        "script:ld+json": expect.objectContaining({
+          "@type": "WebPage",
+          about: expect.objectContaining({
+            "@type": "Quiz",
+            name: "Nazwa z API",
+          }),
+        }),
+      });
+    });
+  });
+
   describe("given a quiz of the home page the app knows no project of", () => {
     it("names and describes it as the home page does, with its canonical address", () => {
       const meta = getQuizPageMeta("Filozoficzny", MATCHES);

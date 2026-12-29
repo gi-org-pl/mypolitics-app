@@ -7,6 +7,8 @@ startWithDecidedConsent();
 
 const QUIZ_PATH = "/quizzes/qt-2025";
 const QUIZ_TITLE = "Test poglądów politycznych | myPolitics";
+// A quiz the app knows only from the list of quizzes.
+const LISTED_QUIZ_PATH = "/quizzes/wyborczy-2023";
 const HOME_TITLE = "myPolitics - quizy polityczne i test poglądów";
 // A quiz of the home page's list: the identity quiz is the hero, which
 // starts its questionnaire instead of opening its page.
@@ -266,6 +268,47 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
       expect(response.status()).toBe(200);
       expect(response.headers()["content-type"]).toContain("image/png");
       expect((await response.body()).byteLength).toBeLessThan(1_000_000);
+    });
+  });
+
+  test("Scenario: A crawler finds and reads a quiz of the list of quizzes", async ({
+    request,
+  }) => {
+    let html = "";
+
+    await test.step("Given the sitemap and /llms.txt name the quiz", async () => {
+      expect(await (await request.get("/sitemap.xml")).text()).toContain(
+        `${LISTED_QUIZ_PATH}</loc>`,
+      );
+      expect(await (await request.get("/llms.txt")).text()).toContain(
+        `${LISTED_QUIZ_PATH})`,
+      );
+    });
+
+    await test.step("When a crawler asks for its address", async () => {
+      const response = await request.get(LISTED_QUIZ_PATH);
+
+      expect(response.status()).toBe(200);
+      html = await response.text();
+    });
+
+    await test.step("Then the HTML has the quiz's title, canonical address and structured data", async () => {
+      expect(html).toMatch(/<title>[^<]*2023[^<]* \| myPolitics<\/title>/);
+      expect(html).toMatch(
+        /rel="canonical" href="https?:\/\/[^"]+\/quizzes\/wyborczy-2023"/,
+      );
+      expect(html).toContain('"@type":"Quiz"');
+    });
+
+    await test.step("And its own share image, a PNG served by the site", async () => {
+      expect(html).toMatch(
+        /property="og:image" content="[^"]+\/quizzes\/wyborczy-2023\/share\.png"/,
+      );
+
+      const response = await request.get(`${LISTED_QUIZ_PATH}/share.png`);
+
+      expect(response.status()).toBe(200);
+      expect(response.headers()["content-type"]).toContain("image/png");
     });
   });
 

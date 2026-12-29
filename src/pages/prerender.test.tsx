@@ -4,9 +4,13 @@ import { renderToString } from "react-dom/server";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
 
+import { PATHS } from "@/constants/paths";
 import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { LLMS_PATHS, PRERENDER_PATHS } from "@/constants/seo";
 import App, { ErrorBoundary } from "@/root";
+import type { QuizListPageProps } from "@/types/quiz-catalogue";
+import { getPreparedQuizEntries } from "@/utils/vitest/getPreparedQuizEntries.fixtures";
+
 import HomePage from "./_index";
 import NotFound from "./$";
 import EditorLandingGeneralPage from "./create._index";
@@ -24,26 +28,45 @@ import QuizListPage from "./quizzes._index";
 import QuizPage from "./quizzes.$quizSlug";
 import TermsPage from "./terms";
 
+const QUIZZES = getPreparedQuizEntries();
+
+// A page that lists quizzes with those its loader read, or without them.
+const withQuizzes =
+  (
+    Page: ComponentType<QuizListPageProps>,
+    loaderData: QuizListPageProps["loaderData"],
+  ) =>
+  () => <Page loaderData={loaderData} />;
+
 // The build renders every prerendered page in Node, where there is no
 // window, no document and no storage. A component that reaches for one of
 // them while rendering breaks the build, so each page is rendered here the
 // same way: to a string, in an environment without a DOM.
-const renderPage = (path: string, RootErrorBoundary?: ComponentType) => {
+const renderPage = (
+  path: string,
+  {
+    quizzes = QUIZZES,
+    RootErrorBoundary,
+  }: {
+    quizzes?: typeof QUIZZES | null;
+    RootErrorBoundary?: ComponentType;
+  } = {},
+) => {
   const Stub = createRoutesStub([
     {
       path: "/",
       Component: App,
       ErrorBoundary: RootErrorBoundary,
       children: [
-        { index: true, Component: HomePage },
-        { path: "quizzes", Component: QuizListPage },
+        { index: true, Component: withQuizzes(HomePage, quizzes) },
+        { path: "quizzes", Component: withQuizzes(QuizListPage, quizzes) },
         { path: "quizzes/:quizSlug", Component: QuizPage },
         { path: "login", Component: SignInPage },
         { path: "terms", Component: TermsPage },
         { path: "privacy", Component: PrivacyPage },
         { path: "gdpr", Component: GdprPage },
-        { path: "edu", Component: EduPage },
-        { path: "edu/guide", Component: EduGuidePage },
+        { path: "edu", Component: withQuizzes(EduPage, quizzes) },
+        { path: "edu/guide", Component: withQuizzes(EduGuidePage, quizzes) },
         { path: "edu/youth-democracy-2027", Component: EduSurveyPage },
         { path: "create", Component: EditorLandingGeneralPage },
         {
@@ -69,23 +92,39 @@ describe("prerendered pages", () => {
     expect(typeof window).toBe("undefined");
   });
 
-  // The files for language models are not pages (they have a test of
-  // their own, `llms-files.test.ts`).
-  describe.each(PRERENDER_PATHS.filter((path) => !LLMS_PATHS.includes(path)))(
-    "given the page %s",
-    (path) => {
-      it("renders to HTML without a browser", () => {
-        const html = renderPage(path);
+  // The files for language models and the list of quizzes are not pages (they
+  // have tests of their own).
+  describe.each(
+    PRERENDER_PATHS.filter(
+      (path) =>
+        !LLMS_PATHS.includes(path) && path !== PATHS.quizCatalogueSnapshot,
+    ),
+  )("given the page %s", (path) => {
+    it("renders to HTML without a browser", () => {
+      const html = renderPage(path);
 
-        expect(html).toContain("<main");
-        expect(html).toContain("<footer");
-      });
+      expect(html).toContain("<main");
+      expect(html).toContain("<footer");
+    });
 
-      it("is the same HTML with the error screen of the app in place", () => {
-        expect(renderPage(path, ErrorBoundary)).toBe(renderPage(path));
-      });
-    },
-  );
+    it("is the same HTML with the error screen of the app in place", () => {
+      expect(renderPage(path, { RootErrorBoundary: ErrorBoundary })).toBe(
+        renderPage(path),
+      );
+    });
+  });
+
+  describe("given an API that did not answer the build", () => {
+    it.each([PATHS.home, PATHS.quizzes, PATHS.edu, PATHS.eduGuide])(
+      "renders %s without its quizzes",
+      (path) => {
+        const html = renderPage(path, { quizzes: null });
+
+        expect(html).toContain("<h1");
+        expect(html).not.toContain('href="/quizzes/filozoficzny"');
+      },
+    );
+  });
 
   describe("given the page of a quiz", () => {
     it("renders the loading state of the quiz, which hydration starts from", () => {

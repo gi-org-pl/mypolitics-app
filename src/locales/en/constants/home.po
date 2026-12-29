@@ -40,6 +40,9 @@ msgstr "Music preferences"
 msgid "Kraje starożytne"
 msgstr "Ancient states"
 
+msgid "Quiz Tożsamościowy"
+msgstr "Identity Quiz"
+
 #~ msgid "Częściowo przeciw"
 #~ msgstr "Somewhat against"
 

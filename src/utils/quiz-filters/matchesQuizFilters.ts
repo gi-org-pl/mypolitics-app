@@ -1,6 +1,4 @@
-import type { MessageDescriptor } from "@lingui/core";
-
-import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
+import type { QuizCatalogueEntry, QuizText } from "@/types/quiz-catalogue";
 import type { QuizFilters } from "@/types/quiz-filters";
 import { containsText } from "@/utils/text/containsText";
 
@@ -15,7 +13,7 @@ import { getQuizLength } from "./getQuizLength";
 export const matchesQuizFilters = (
   quiz: QuizCatalogueEntry,
   filters: QuizFilters,
-  translate: (message: MessageDescriptor) => string,
+  translate: (text: QuizText) => string,
 ): boolean => {
   const length = getQuizLength(quiz.minutes);
 

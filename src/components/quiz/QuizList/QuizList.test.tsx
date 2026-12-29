@@ -1,13 +1,13 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { createCatalogueQuiz } from "@/utils/vitest/createCatalogueQuiz";
 
 import { QuizList } from "./QuizList";
+import type { QuizListProps } from "./QuizList.types";
 
 const QUIZZES = [
   createCatalogueQuiz({
@@ -31,11 +31,16 @@ const QUIZZES = [
   }),
 ];
 
-const renderList = (address = "/quizzes", intro?: ReactNode) =>
+const renderList = (address = "/quizzes", props: Partial<QuizListProps> = {}) =>
   render(
     <I18nProvider i18n={i18n}>
       <MemoryRouter initialEntries={[address]}>
-        <QuizList quizzes={QUIZZES} intro={intro} />
+        <QuizList
+          quizzes={QUIZZES}
+          status="ready"
+          onRetry={vi.fn()}
+          {...props}
+        />
       </MemoryRouter>
     </I18nProvider>,
   );
@@ -89,7 +94,7 @@ describe("<QuizList />", () => {
 
   describe("given what the page puts before the list", () => {
     it("shows it between the heading and the toolbar", () => {
-      renderList("/quizzes", <section aria-label="Intro" />);
+      renderList("/quizzes", { intro: <section aria-label="Intro" /> });
 
       const intro = screen.getByRole("region", { name: "Intro" });
 
@@ -159,6 +164,42 @@ describe("<QuizList />", () => {
         screen.getByRole("tabpanel", { name: "Wyborcze" }),
       ).toBeInTheDocument();
       expect(quizHrefs()).toEqual(["/quizzes/prezydencki2025"]);
+    });
+  });
+
+  describe("while the quizzes are read", () => {
+    it("holds their place and counts nothing yet", () => {
+      renderList("/quizzes", { quizzes: [], status: "loading" });
+
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Wczytywanie quizów…",
+      );
+      expect(screen.queryByText("0 quizów")).not.toBeInTheDocument();
+      expect(
+        screen.getByRole("tabpanel").querySelector("[aria-busy='true']"),
+      ).not.toBeNull();
+    });
+  });
+
+  describe("given the quizzes could not be read", () => {
+    it("says so and reads them again when asked", () => {
+      const onRetry = vi.fn();
+
+      renderList("/quizzes", { quizzes: [], status: "failed", onRetry });
+      fireEvent.click(screen.getByRole("button", { name: "Spróbuj ponownie" }));
+
+      expect(screen.getByRole("alert")).toBeInTheDocument();
+      expect(onRetry).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("given no quizzes in the API", () => {
+    it("shows the empty state", () => {
+      renderList("/quizzes", { quizzes: [] });
+
+      expect(
+        screen.getByRole("heading", { name: "Nie znaleźliśmy takiego quizu" }),
+      ).toBeInTheDocument();
     });
   });
 

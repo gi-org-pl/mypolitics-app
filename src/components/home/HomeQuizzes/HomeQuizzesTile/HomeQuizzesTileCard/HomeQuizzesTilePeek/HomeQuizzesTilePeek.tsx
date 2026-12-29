@@ -2,6 +2,8 @@ import { useLingui } from "@lingui/react";
 
 import { QuizThumbnail } from "@/components/shared/QuizThumbnail/QuizThumbnail";
 
+import { readQuizText } from "@/utils/quiz-catalogue/readQuizText";
+
 import type { HomeQuizzesTilePeekProps } from "./HomeQuizzesTilePeek.types";
 
 // The pictures of the other quizzes along the bottom edge of the tile, like
@@ -22,7 +24,7 @@ export const HomeQuizzesTilePeek = ({ pictures }: HomeQuizzesTilePeekProps) => {
           <QuizThumbnail
             key={key}
             slug={quiz.slug}
-            name={i18n._(quiz.name)}
+            name={readQuizText(quiz.name, i18n)}
             colors={quiz.colors}
             orientations={quiz.orientations}
             shift={{ offset, isShifting: false }}
