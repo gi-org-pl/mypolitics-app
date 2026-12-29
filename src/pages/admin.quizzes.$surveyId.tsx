@@ -17,6 +17,7 @@ import { useAdminQuizTags } from "@/utils/admin/quizzes/useAdminQuizTags";
 import { useHeroElsewhere } from "@/utils/admin/quizzes/useHeroElsewhere";
 import { useOpenInEditor } from "@/utils/admin/quizzes/useOpenInEditor";
 import { useQuizOwner } from "@/utils/admin/quizzes/useQuizOwner";
+import { useSaveQuizTags } from "@/utils/admin/quizzes/useSaveQuizTags";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 import { isEditorEnabled } from "@/utils/editor/isEditorEnabled";
 
@@ -32,7 +33,8 @@ export const meta = ({ matches, params }: MetaArgs) =>
 
 // The review of one quiz at /admin/quizzes/:surveyId: the quiz in the
 // language of the page, its moves and their dialogs, its tags - with the
-// other quizzes tagged hero, since the home page shows one - its addresses,
+// other quizzes tagged hero, since the home page shows one, and a special tag
+// an admin sets makes the quiz public - its addresses,
 // and for an admin who its author is, setting the author (an account, or
 // none) and opening the quiz in
 // the editor (in a build that has it), where it can be saved as a new quiz
@@ -61,9 +63,16 @@ function QuizReviewPage({ surveyId }: { surveyId: string }) {
     onOwnerChanged: quiz.applyOwner,
     onConflict: quiz.reload,
   });
+  const saveTags = useSaveQuizTags(
+    canAssignOwner &&
+      quiz.state.kind === "ready" &&
+      quiz.state.details.isPublic === false,
+    quiz.applyPublic,
+  );
   const tags = useAdminQuizTags(
     surveyId,
     quiz.state.kind === "ready" ? quiz.state.tags : undefined,
+    saveTags,
   );
   const heroElsewhere = useHeroElsewhere(surveyId, i18n.locale);
   const slugs = useAdminQuizSlugs(
