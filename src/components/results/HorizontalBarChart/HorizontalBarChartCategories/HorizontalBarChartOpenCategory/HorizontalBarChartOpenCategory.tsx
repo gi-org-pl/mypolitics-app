@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import type { Ref } from "react";
+import { HorizontalBarChartRows } from "@/components/results/HorizontalBarChartRows/HorizontalBarChartRows";
 import { ModuleFootControl } from "@/components/shared/ModuleFootControl/ModuleFootControl";
 import type { RankedComparison } from "@/types/results";
-import { HorizontalBarChartRows } from "../../HorizontalBarChartRows/HorizontalBarChartRows";
 import type { CategoryItem } from "../HorizontalBarChartCategories.types";
 import { HorizontalBarChartCategoryHeading } from "../HorizontalBarChartCategoryHeading/HorizontalBarChartCategoryHeading";
 import { getCategoryMotionId } from "../utils/getCategoryMotionId";

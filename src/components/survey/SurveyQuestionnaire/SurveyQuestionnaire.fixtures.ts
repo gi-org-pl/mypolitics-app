@@ -112,6 +112,36 @@ export const questionsCustomAnswers = createFixture(
   (survey) => createStartedSession(survey, 0),
 );
 
+// One right answer a question: the explanation waits for the answer.
+export const questionsKnowledge = createFixture(
+  createQuiz("questions-knowledge", {
+    questions: padWithCopies(
+      [
+        createSurveyQuestion("capital", [], {
+          categoryId: "foreign",
+          text: "Które miasto jest stolicą Kalifornii?",
+          explanation:
+            "Sacramento jest stolicą Kalifornii, choć największym miastem stanu jest Los Angeles.",
+          answerType: "one-of-many",
+          possibleAnswers: [
+            "Los Angeles",
+            "Sacramento",
+            "San Francisco",
+            "San Diego",
+          ].map((text) => ({
+            id: text,
+            text,
+            weight: 1,
+            orientationIds: text === "Sacramento" ? ["right"] : [],
+          })),
+        }),
+      ],
+      4,
+    ),
+  }),
+  (survey) => createStartedSession(survey, 1),
+);
+
 export const questionsHiddenCategory = createFixture(
   createQuiz("questions-hidden-category", {
     questions: [controlQuestion, ...foreignQuestions],

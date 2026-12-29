@@ -1,0 +1,26 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Punkt na mapie"
+msgstr "Point on the map"
+
+msgid "Blisko środka żadna strona nie przeważa."
+msgstr "Near the centre neither side prevails."
+
+msgid "Im dalej od środka, tym wyraźniejszy wynik."
+msgstr "The further from the centre, the clearer the result."
+
+msgid "Przesuń w stronę: {pole}"
+msgstr "Move towards: {pole}"
+
+msgid "Na skraju jedna strona ma prawie wszystko."
+msgstr "At the edge one side has almost everything."
+
+msgid "Każda odpowiedź przesuwa punkt."
+msgstr "Every answer moves the point."

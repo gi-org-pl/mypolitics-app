@@ -1,0 +1,57 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "w dół"
+msgstr "down"
+
+msgid "Pytanie {first} przesunęło Cię {moves}."
+msgstr "Question {first} moved you {moves}."
+
+msgid "{minor}: prawie bez wpływu."
+msgstr "{minor}: hardly any effect."
+
+msgid "w prawo"
+msgstr "right"
+
+msgid "{direction} o {amount}"
+msgstr "{direction} by {amount}"
+
+msgid "Tu byłby wynik bez kategorii „{name}”."
+msgstr "Your result without the category “{name}” would be here."
+
+msgid "Tu byłby wynik bez tych kategorii."
+msgstr "Your result without these categories would be here."
+
+msgid "Suma tych przesunięć to Twoje miejsce."
+msgstr "These moves add up to your place."
+
+#. placeholder {0}: top.tiedCount
+msgid "{0, plural, one {i jeszcze # odpowiedź o tej samej sile} few {i jeszcze # odpowiedzi o tej samej sile} many {i jeszcze # odpowiedzi o tej samej sile} other {i jeszcze # odpowiedzi o tej samej sile}}"
+msgstr "{0, plural, one {and # more answer that moved it as much} other {and # more answers that moved it as much}}"
+
+msgid "{none}: nie wpływa na kompas."
+msgstr "{none}: no effect on the compass."
+
+msgid "w lewo"
+msgstr "left"
+
+msgid "×{scale}"
+msgstr "×{scale}"
+
+msgid "Odpowiedzi prawie nie przesunęły pozycji."
+msgstr "The answers hardly moved the position."
+
+msgid "w górę"
+msgstr "up"
+
+msgid "Pytania {first}-{last} przesunęły Cię {moves}."
+msgstr "Questions {first}-{last} moved you {moves}."
+
+msgid "Odpowiedzi, które przesunęły Cię najbardziej"
+msgstr "The answers that moved you most"

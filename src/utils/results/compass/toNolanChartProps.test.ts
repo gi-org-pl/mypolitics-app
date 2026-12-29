@@ -102,6 +102,17 @@ describe("toNolanChartProps()", () => {
     });
   });
 
+  describe("given a module its author describes", () => {
+    it("hands over the words", () => {
+      expect(
+        toNolanChartProps({
+          ...findModule("nolan_chart"),
+          description: " Dwie osie miasta. ",
+        }).note,
+      ).toBe("Dwie osie miasta.");
+    });
+  });
+
   describe("given a resolved Nolan chart with a region", () => {
     it("hands the region to the map", () => {
       const region = [

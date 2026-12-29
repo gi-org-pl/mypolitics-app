@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { fn, spyOn } from "storybook/test";
+import { expect, fn, spyOn, userEvent, within } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import { SURVEY_SESSION_CONFIG } from "@/constants/survey";
@@ -18,6 +18,7 @@ import {
   questionsCustomAnswers,
   questionsFirst,
   questionsHiddenCategory,
+  questionsKnowledge,
   questionsLongStatement,
 } from "./SurveyQuestionnaire.fixtures";
 
@@ -64,6 +65,21 @@ export const Questions: Story = toStory(questions);
 export const QuestionsCustomAnswers: Story = toStory(questionsCustomAnswers);
 
 export const QuestionsHiddenCategory: Story = toStory(questionsHiddenCategory);
+
+export const QuestionsKnowledge: Story = toStory(questionsKnowledge);
+
+export const QuestionsKnowledgeAnswered: Story = {
+  ...toStory(questionsKnowledge),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await userEvent.click(canvas.getByRole("button", { name: "San Diego" }));
+
+    await expect(
+      await canvas.findByRole("button", { name: "Dalej" }),
+    ).toBeVisible();
+  },
+};
 
 export const QuestionsFirst: Story = toStory(questionsFirst);
 

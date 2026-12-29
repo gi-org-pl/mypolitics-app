@@ -46,6 +46,25 @@ describe("useQuestionSlide()", () => {
     });
   });
 
+  describe("when the same question is handed in with an explanation", () => {
+    it("moves nothing, and leaves with that explanation", () => {
+      const { result, rerender } = renderSlide();
+      const explained = { ...first, explanation: "To wyjaśnienie." };
+
+      rerender({ question: explained, position: 0 });
+
+      expect(result.current).toEqual({
+        current: explained,
+        direction: undefined,
+        leaving: undefined,
+      });
+
+      rerender({ question: second, position: 1 });
+
+      expect(result.current.leaving).toBe(explained);
+    });
+  });
+
   describe("when the next question takes its place", () => {
     it("arrives forwards while the question before leaves, from the same render on", () => {
       const { result, rerender } = renderSlide();

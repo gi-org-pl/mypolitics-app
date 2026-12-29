@@ -1,9 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
+import { HorizontalBarChartRows } from "@/components/results/HorizontalBarChartRows/HorizontalBarChartRows";
 import { AnimatedHeight } from "@/components/shared/AnimatedHeight/AnimatedHeight";
 import { ModuleFootControl } from "@/components/shared/ModuleFootControl/ModuleFootControl";
 import type { RankedComparison } from "@/types/results";
 import type { RankedEntry } from "../../RankedRow/RankedRow.types";
-import { HorizontalBarChartRows } from "../HorizontalBarChartRows/HorizontalBarChartRows";
 import { useFoldedRanking } from "./utils/useFoldedRanking";
 
 interface HorizontalBarChartFlatListProps {

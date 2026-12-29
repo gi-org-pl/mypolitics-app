@@ -91,7 +91,7 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntry[] = [
     id: "module-ranking",
     group: "results",
     term: msg`Ranking`,
-    text: msg`Lista możliwych wyników quizu od najlepiej do najsłabiej dopasowanego. Przy każdym jest procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Gdy lista jest podzielona na kategorie pytań, procenty w każdej liczą się tylko z jej pytań.`,
+    text: msg`Lista możliwych wyników quizu. Jeśli mają procenty, idą od najlepiej do najsłabiej dopasowanego. Procent to punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ten wynik mógł zdobyć w quizie. Gdy lista jest podzielona na kategorie pytań, procenty w każdej liczą się tylko z jej pytań.`,
   },
   {
     id: "module-single-axis",
@@ -124,6 +124,10 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntry[] = [
     text: msg`Cechy, które można zdobyć w quizie. Cechę zdobywa się, gdy każde pytanie, które jej dotyczy, ma odpowiedź dającą jej najwięcej punktów. Pominięte pytanie odbiera cechę.`,
   },
 ];
+
+// What a ranking is when none of its results has a percent, such as the
+// parties linked to an identity.
+export const RANKING_WITHOUT_VALUES_TEXT = msg`Lista możliwych wyników quizu. Kolejność nie mówi, który pasuje najlepiej.`;
 
 // The entry that explains each result module type: the same words in the
 // editor's glossary and in the results' explanation of a module.

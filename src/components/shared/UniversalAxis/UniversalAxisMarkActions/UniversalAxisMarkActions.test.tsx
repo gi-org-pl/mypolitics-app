@@ -75,4 +75,20 @@ describe("<UniversalAxisMarkActions />", () => {
       expect(screen.queryByRole("button")).not.toBeInTheDocument();
     });
   });
+
+  describe("given an action that opens nothing", () => {
+    it("does not announce a dialog", () => {
+      render(
+        <UniversalAxisMarkActions
+          actions={{
+            start: { label: "Start", onClick: vi.fn(), opensDialog: false },
+          }}
+          hasStart
+          hasEnd={false}
+        />,
+      );
+
+      expect(screen.getByRole("button")).not.toHaveAttribute("aria-haspopup");
+    });
+  });
 });

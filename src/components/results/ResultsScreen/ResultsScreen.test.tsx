@@ -392,6 +392,9 @@ describe("<ResultsScreen />", () => {
 
       const dialog = screen.getByRole("dialog", { name: "Partie" });
 
+      // The scene of the module is a script of its own, loaded on opening.
+      await act(() => vi.dynamicImportSettled());
+
       expect(within(dialog).getByText(PARTIES_DESCRIPTION)).toBeVisible();
       expect(dialog).toContainElement(document.activeElement as HTMLElement);
 

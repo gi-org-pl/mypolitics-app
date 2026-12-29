@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-
+import { getMapPoint } from "@/utils/results/compass/getMapPoint";
 import { MAP_MARKER_DISTANCE } from "../CompassMap.constants";
-import { getMapPoint } from "./getMapPoint";
 import { getMarkerPositions } from "./getMarkerPositions";
 
 // The distance between two marks, in shares of the map.

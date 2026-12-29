@@ -1,0 +1,38 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "wyraźnie"
+msgstr "clearly"
+
+msgid "w dół"
+msgstr "down"
+
+msgid "w prawo"
+msgstr "right"
+
+msgid "lekko"
+msgstr "slightly"
+
+msgid "w lewo"
+msgstr "left"
+
+msgid " i "
+msgstr " and "
+
+msgid "Odpowiedzi prawie nie przesunęły pozycji."
+msgstr "The answers hardly moved the position."
+
+msgid "w górę"
+msgstr "up"
+
+#. placeholder {0}: arrow.number
+#. placeholder {1}: arrow.categoryName
+#. placeholder {2}: toMoves(arrow)
+msgid "{0}. {1}: {2}."
+msgstr "{0}. {1}: {2}."

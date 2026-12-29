@@ -1,15 +1,7 @@
-import type { CompassMapQuadrants } from "@/components/shared/CompassMap/CompassMap.types";
-import type {
-  CompassPlanePoint,
-  ResolvedNolanContributions,
-} from "@/types/results";
+import type { ContributionsSceneProps } from "@/components/results/ContributionsScene/ContributionsScene.types";
 
-export interface ContributionsDialogProps {
-  contributions: ResolvedNolanContributions;
-  horizontalName: string; // the name of the horizontal axis, heading its answers
-  verticalName: string; // the name of the vertical axis, heading its answers
-  quadrants?: CompassMapQuadrants;
-  region?: CompassPlanePoint[]; // the uncertainty region of the result, drawn on the zoomed map
+export interface ContributionsDialogProps extends ContributionsSceneProps {
+  note?: string; // what the author of the quiz says of the module
   isOpen: boolean;
   onClose: () => void;
 }

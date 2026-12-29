@@ -5,25 +5,35 @@ import { SurveyShortcutButton } from "@/components/survey/SurveyShortcutButton/S
 import { isButtonPress } from "@/utils/event/isButtonPress";
 import { getAnswerShortcut } from "@/utils/survey/shortcuts/getAnswerShortcut";
 import { useAnswerShortcuts } from "@/utils/survey/shortcuts/useAnswerShortcuts";
-import { SKIP_CLASS_NAME } from "./SurveyQuestionnaireAnswers.constants";
+import {
+  CONTINUE_CLASS_NAME,
+  SKIP_CLASS_NAME,
+} from "./SurveyQuestionnaireAnswers.constants";
 import type { SurveyQuestionnaireAnswersProps } from "./SurveyQuestionnaireAnswers.types";
 import { useAnswersToDraw } from "./utils/useAnswersToDraw";
 
 // The answers of a question, as a group named by its statement, and the skip
 // button under the last one. An answer reports its press only when its
 // acknowledgement has played, so the press is caught here, on the group, at
-// the moment it happens. An answer of a question is never drawn disabled and
-// never drawn selected. Keys 1-9 choose the answers in their order, and the
+// the moment it happens. Keys 1-9 choose the answers in their order, and the
 // numbers show while Ctrl or Meta is held (`useAnswerShortcuts`); the right
 // arrow skips the question.
+//
+// An answer is drawn disabled or selected only while its question stays on
+// screen answered: the given one is marked by its border alone, for a check
+// mark would say it is right, the others are out of reach, and a continue
+// button stands in place of the skip button, with its key.
 export const SurveyQuestionnaireAnswers = ({
   question,
+  givenAnswerId,
   onPress,
   onAnswer,
   onSkip,
+  onContinue,
 }: SurveyQuestionnaireAnswersProps) => {
   const answers = useAnswersToDraw(question);
   const { listRef, isHintShown } = useAnswerShortcuts<HTMLDivElement>();
+  const isGiven = givenAnswerId !== undefined;
 
   return (
     <div className="flex w-full flex-col gap-4">
@@ -31,7 +41,7 @@ export const SurveyQuestionnaireAnswers = ({
         ref={listRef}
         role="group"
         aria-label={question.text}
-        onClick={(event) => isButtonPress(event) && onPress()}
+        onClick={(event) => !isGiven && isButtonPress(event) && onPress()}
         className="flex w-full flex-col gap-2"
       >
         {answers.map(({ id, label, kind }, index) => (
@@ -39,9 +49,11 @@ export const SurveyQuestionnaireAnswers = ({
             key={id}
             title={label}
             type={kind}
-            shortcut={getAnswerShortcut(index)}
+            isSelected={id === givenAnswerId}
+            isDisabled={isGiven && id !== givenAnswerId}
+            shortcut={isGiven ? undefined : getAnswerShortcut(index)}
             isShortcutShown={isHintShown}
-            onClick={() => onAnswer(id)}
+            onClick={isGiven ? undefined : () => onAnswer(id)}
           />
         ))}
       </div>
@@ -49,10 +61,12 @@ export const SurveyQuestionnaireAnswers = ({
         shortcut="ArrowRight"
         type="ghost"
         variant="primary"
-        onClick={onSkip}
-        className={SKIP_CLASS_NAME}
+        onClick={
+          givenAnswerId === undefined ? onSkip : () => onContinue(givenAnswerId)
+        }
+        className={isGiven ? CONTINUE_CLASS_NAME : SKIP_CLASS_NAME}
       >
-        <Trans>Pomiń</Trans>
+        {isGiven ? <Trans>Dalej</Trans> : <Trans>Pomiń</Trans>}
       </SurveyShortcutButton>
     </div>
   );

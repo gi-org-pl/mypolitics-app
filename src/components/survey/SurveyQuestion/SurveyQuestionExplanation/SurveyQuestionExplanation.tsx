@@ -17,9 +17,10 @@ import { getExplanationPreview } from "./utils/getExplanationPreview";
 // opens and closes it, and the key shows below it while Ctrl or Meta is held.
 export const SurveyQuestionExplanation = ({
   explanation,
+  isInitiallyOpen = false,
 }: SurveyQuestionExplanationProps) => {
   const { i18n } = useLingui();
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(isInitiallyOpen);
   const panelId = useId();
   const { ref, isHintShown } = useKeyShortcut<HTMLButtonElement>("Space");
   const preview =

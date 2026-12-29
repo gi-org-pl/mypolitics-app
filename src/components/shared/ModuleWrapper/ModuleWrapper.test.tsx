@@ -215,7 +215,7 @@ describe("<ModuleWrapper />", () => {
           title="Oś gospodarcza"
           actions={[
             {
-              name: "Jak doszedłeś do wyniku: Oś gospodarcza",
+              name: "Droga do wyniku: Oś gospodarcza",
               icon: "path.svg",
               onClick: onPathClick,
             },
@@ -232,7 +232,7 @@ describe("<ModuleWrapper />", () => {
         screen.getAllByRole("button").map((button) => button.textContent),
       ).toHaveLength(3);
       expect(screen.getAllByRole("button")[0]).toHaveAccessibleName(
-        "Jak doszedłeś do wyniku: Oś gospodarcza",
+        "Droga do wyniku: Oś gospodarcza",
       );
       expect(screen.getAllByRole("button")[1]).toHaveAccessibleName(
         "Statystyki: Oś gospodarcza",
@@ -243,9 +243,7 @@ describe("<ModuleWrapper />", () => {
       const onPathClick = vi.fn();
 
       renderWithActions(onPathClick);
-      fireEvent.click(
-        screen.getByRole("button", { name: /^Jak doszedłeś do wyniku/ }),
-      );
+      fireEvent.click(screen.getByRole("button", { name: /^Droga do wyniku/ }));
 
       expect(onPathClick).toHaveBeenCalledTimes(1);
     });

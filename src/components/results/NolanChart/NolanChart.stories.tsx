@@ -4,13 +4,12 @@ import { fn, userEvent, within } from "storybook/test";
 import { COMPARISON_TINTS } from "@/constants/comparison";
 import type { Orientation } from "@/types/orientation";
 import type { CompassPlanePoint, NolanAxisValues } from "@/types/results";
-import { getNolanPosition } from "@/utils/results/getNolanPosition";
-
 import {
   RESULT_CONTRIBUTIONS,
   RESULT_REGION,
   RESULT_WITH_REGION,
-} from "./ContributionsDialog/ContributionsDialog.fixtures";
+} from "@/utils/compass/contributions/resolvedContributions.fixtures";
+import { getNolanPosition } from "@/utils/results/getNolanPosition";
 import { NolanChart } from "./NolanChart";
 import type {
   NolanAxis,
@@ -517,7 +516,7 @@ export const WithContributionsOpen: Story = {
   play: async ({ canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole("button", {
-        name: /^Jak doszedłeś do wyniku/,
+        name: /^Droga do wyniku/,
       }),
     );
   },

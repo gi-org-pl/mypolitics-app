@@ -25,6 +25,10 @@ interface SlideState {
 // still leaving takes the place of the one that was arriving, and the one
 // that was leaving is gone at once. Under reduced motion nothing leaves and
 // nothing has a direction: the new question is simply there.
+//
+// The same question handed in anew - in another language, or with an
+// explanation it did not have - takes its own place, and leaves as it was last
+// shown.
 export const useQuestionSlide = (
   question: SurveyQuestion,
   position: number,
@@ -43,6 +47,9 @@ export const useQuestionSlide = (
           leaving: state.question,
         };
     setState(shown);
+  } else if (state.question !== question) {
+    shown = { ...state, question };
+    setState(shown);
   }
 
   const leavingId = shown.leaving?.id;
@@ -60,8 +67,6 @@ export const useQuestionSlide = (
     return () => clearTimeout(timeout);
   }, [leavingId, durationMs]);
 
-  // The question itself is the one handed in: the same question read again,
-  // in another language, is shown as it is now.
   return {
     current: question,
     direction: shown.direction,

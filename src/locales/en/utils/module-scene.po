@@ -1,0 +1,23 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "„{name}”"
+msgstr "“{name}”"
+
+msgid "Wynik"
+msgstr "Result"
+
+msgid "W tej sprawie rację ma „{name}”."
+msgstr "“{name}” is right on this one."
+
+msgid "Częściej przekonuje mnie „{name}”."
+msgstr "“{name}” convinces me more often."
+
+msgid "„{name}” to coś dla mnie."
+msgstr "“{name}” is my kind of thing."

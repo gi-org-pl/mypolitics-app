@@ -561,8 +561,17 @@ describe("<SurveyAnswer />", () => {
     });
 
     it("gives the other answer types no pressed state", () => {
-      render(<SurveyAnswer title="Zgadzam się" type="agree" isSelected />);
+      render(<SurveyAnswer title="Zgadzam się" type="agree" />);
       expect(getButton("Zgadzam się")).not.toHaveAttribute("aria-pressed");
+    });
+
+    it("exposes one of them as pressed when it is selected, with its own icon and no ripple", () => {
+      render(<SurveyAnswer title="Zgadzam się" type="agree" isSelected />);
+      fireEvent.click(getButton("Zgadzam się"));
+
+      expect(getButton("Zgadzam się")).toHaveAttribute("aria-pressed", "true");
+      expect(getIcon()).toHaveAttribute("src", "checkmark.svg");
+      expect(getButton("Zgadzam się")).not.toHaveClass("pointer-events-none");
     });
 
     it.each(ANSWER_TYPES)(
