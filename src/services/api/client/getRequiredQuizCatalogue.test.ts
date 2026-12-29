@@ -1,6 +1,10 @@
 import axios, { type AxiosAdapter, AxiosError } from "axios";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import {
+  identityQuizProject,
+  presidentialQuizProject,
+} from "@/services/api/utils/project/readProject.fixtures";
 import { createApiError } from "@/utils/vitest/api/createApiError";
 import { createApiReply } from "@/utils/vitest/api/createApiReply";
 import { routeRequests } from "@/utils/vitest/api/routeRequests";
@@ -77,6 +81,47 @@ describe("getRequiredQuizCatalogue()", () => {
       answerWith(network, listOf(FIRST, SECOND, PREPARED));
 
       await expect(readSlugs(2)).rejects.toThrow("the build needs 2");
+    });
+  });
+
+  describe("given an API with no tagged quiz", () => {
+    const toRoutes = ({ id, latestSurveyId }: typeof identityQuizProject) => ({
+      [`GET /v1/project/${id}`]: createApiReply(200, { id, latestSurveyId }),
+      [`GET /v1/survey/${latestSurveyId}`]: createApiReply(200, {
+        ...FIRST,
+        id: latestSurveyId,
+        projectId: id,
+      }),
+    });
+    const NO_TAGGED = { "GET /v1/survey": createApiReply(200, []) };
+
+    it("counts the quizzes of the app's projects", async () => {
+      answerWith(
+        routeRequests({
+          ...NO_TAGGED,
+          ...toRoutes(identityQuizProject),
+          ...toRoutes(presidentialQuizProject),
+        }),
+      );
+
+      await expect(readSlugs(1)).resolves.toEqual([
+        "qt-2025",
+        "prezydencki2025",
+      ]);
+    });
+
+    it("needs only one of them to answer", async () => {
+      answerWith(
+        routeRequests({ ...NO_TAGGED, ...toRoutes(identityQuizProject) }),
+      );
+
+      await expect(readSlugs(1)).resolves.toEqual(["qt-2025"]);
+    });
+
+    it("rejects when neither does", async () => {
+      answerWith(routeRequests(NO_TAGGED));
+
+      await expect(readSlugs(1)).rejects.toThrow("lists 0 quizzes");
     });
   });
 
