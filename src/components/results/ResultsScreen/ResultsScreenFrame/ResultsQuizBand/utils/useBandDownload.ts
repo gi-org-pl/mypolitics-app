@@ -7,7 +7,7 @@ import { useCardDownload } from "@/utils/short-results/useCardDownload";
 // code that draws it are fetched with the first press, so the page of a
 // result is not made heavier by them.
 export const useBandDownload = (
-  { results, quizName, background }: Partial<ShortResultsCardProps>,
+  { results, quizName, background, tags }: Partial<ShortResultsCardProps>,
   fileName: string,
 ) => {
   const drawCard = useCallback(async () => {
@@ -21,8 +21,9 @@ export const useBandDownload = (
       results,
       quizName: quizName ?? "",
       background,
+      tags,
     });
-  }, [results, quizName, background]);
+  }, [results, quizName, background, tags]);
 
   return useCardDownload(drawCard, fileName);
 };

@@ -101,6 +101,31 @@ export const IdentityOnly: Story = {
   args: { results: identityShortResults },
 };
 
+// A quiz that a programme paid for: its signs are the last thing on the card.
+export const YouthFund: Story = {
+  args: { tags: ["funding-fm"] },
+};
+
+export const YouthFundLongNames: Story = {
+  args: { ...LongNames.args, tags: ["funding-fm"] },
+};
+
+export const YouthFundTie: Story = {
+  args: { ...Tie.args, tags: ["funding-fm"] },
+};
+
+export const YouthFundNothingMatches: Story = {
+  args: { ...NothingMatches.args, tags: ["funding-fm"] },
+};
+
+export const YouthFundIdentityOnly: Story = {
+  args: { ...IdentityOnly.args, tags: ["funding-fm"] },
+};
+
+export const TwoProgrammes: Story = {
+  args: { tags: ["funding-fm", "funding-proo"] },
+};
+
 // The palettes a quiz may have: a light one, and none at all.
 export const LightBackground: Story = {
   args: {

@@ -1,16 +1,15 @@
 import { useLingui } from "@lingui/react/macro";
 import { useId, useState } from "react";
 
+import { AdminQuizTitle } from "@/components/admin/AdminQuizTitle/AdminQuizTitle";
 import { VersionsButton } from "@/components/shared/VersionsButton/VersionsButton";
 import { toNumericDate } from "@/utils/date/toNumericDate";
-
 import { AdminQuizNumbers } from "./AdminQuizNumbers/AdminQuizNumbers";
 import { AdminQuizPeople } from "./AdminQuizPeople/AdminQuizPeople";
 import { LAST_ROW_CLASS_NAME, ROW_CLASS_NAME } from "./AdminQuizRow.constants";
 import type { AdminQuizRowProps } from "./AdminQuizRow.types";
 import { AdminQuizState } from "./AdminQuizState/AdminQuizState";
 import { AdminQuizTags } from "./AdminQuizTags/AdminQuizTags";
-import { AdminQuizTitle } from "./AdminQuizTitle/AdminQuizTitle";
 import { AdminQuizVersions } from "./AdminQuizVersions/AdminQuizVersions";
 import { toAdminQuizPeople } from "./utils/toAdminQuizPeople";
 
@@ -34,7 +33,10 @@ export const AdminQuizRow = ({
     <li className="group/row border-b border-gi-dark-ash text-[13px] leading-4.5 text-gi-dark-gray last:border-0">
       <div className={`${ROW_CLASS_NAME} ${isOpen ? "" : LAST_ROW_CLASS_NAME}`}>
         <div className="flex min-w-0 items-center gap-3 xl:contents">
-          <AdminQuizTitle quiz={front} />
+          <AdminQuizTitle
+            quiz={front}
+            className="xl:col-start-[quiz] xl:row-start-1"
+          />
           {versions.length > 1 && (
             <VersionsButton
               count={versions.length}

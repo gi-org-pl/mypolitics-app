@@ -23,5 +23,9 @@ describe("<SceneVerdict />", () => {
     it("keeps its room without giving the result away", () => {
       expect(drawVerdict(false)).toHaveClass("opacity-0");
     });
+
+    it("hides at once, without a fade that would show the new words", () => {
+      expect(drawVerdict(false)).not.toHaveClass("transition-opacity");
+    });
   });
 });

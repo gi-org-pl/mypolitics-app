@@ -13,6 +13,7 @@ import type {
   ShortResultsIdentitySize,
   ShortResultsLayout,
 } from "../ShortResultsCard.types";
+import { getFundingHeight } from "./getFundingHeight";
 import { getTextLines } from "./getTextLines";
 
 // Every number is in px of the card at its own size.
@@ -118,6 +119,7 @@ const getEndHeight = ({ traits }: ShortResults, quizName: string): number => {
 export const getCardLayout = (
   results: ShortResults,
   quizName: string,
+  programmes = 0, // that paid for the quiz
 ): ShortResultsLayout => {
   const isFitting = ({ identity, zoom }: ShortResultsLayout): boolean => {
     // The map of the compass and its bars have one size.
@@ -129,6 +131,7 @@ export const getCardLayout = (
       getAxesHeight(results, zoom),
       getMatchesHeight(results, zoom),
       getEndHeight(results, quizName),
+      getFundingHeight(programmes),
     ].filter((height) => height > 0);
 
     return sum(parts) + PARTS_GAP * (parts.length - 1) <= SQUARE_ROOM;

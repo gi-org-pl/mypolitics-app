@@ -1,18 +1,24 @@
-import { screen } from "@testing-library/react";
+import { act, fireEvent, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { drawShortResultsCard } from "@/components/results/ShortResultsCard/utils/drawShortResultsCard";
+import type { ShortResults } from "@/types/short-results";
 import type { Survey } from "@/types/survey";
+import { fullShortResults } from "@/utils/short-results/shortResults.fixtures";
 import { storeSurveyRecord } from "@/utils/survey/session/hasStartedSurvey.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
 import { ResultsScreenFrame } from "./ResultsScreenFrame";
 
-const renderFrame = (survey?: Survey) =>
+vi.mock("@/components/results/ShortResultsCard/utils/drawShortResultsCard");
+vi.mock("@/utils/file/downloadBlob");
+
+const renderFrame = (survey?: Survey, shortResults?: ShortResults) =>
   renderWithI18n(
     <MemoryRouter>
-      <ResultsScreenFrame survey={survey}>
+      <ResultsScreenFrame survey={survey} shortResults={shortResults}>
         <p>The sheet of the result</p>
       </ResultsScreenFrame>
     </MemoryRouter>,
@@ -82,6 +88,27 @@ describe("<ResultsScreenFrame />", () => {
 
       expect(getSection()?.compareDocumentPosition(marking)).toBe(
         Node.DOCUMENT_POSITION_FOLLOWING,
+      );
+    });
+
+    it("draws the downloaded picture with the same tags", async () => {
+      vi.mocked(drawShortResultsCard).mockResolvedValue(new Blob());
+      renderFrame(
+        createSurvey({ tags: ["world", "funding-fm"] }),
+        fullShortResults,
+      );
+      await act(async () => {
+        fireEvent.click(
+          screen.getByRole("button", {
+            name: "Pobierz skrócone wyniki jako obrazek",
+          }),
+        );
+      });
+
+      await vi.waitFor(() =>
+        expect(drawShortResultsCard).toHaveBeenCalledWith(
+          expect.objectContaining({ tags: ["world", "funding-fm"] }),
+        ),
       );
     });
   });

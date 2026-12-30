@@ -1,6 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
+import { PATHS } from "@/constants/paths";
 import type {
   AccountAuditQuizAction,
   AccountRole,
@@ -80,15 +81,23 @@ export const GOOGLE_SIGN_IN_REQUIRED_REASON = "google_sign_in_required";
 // The tabs of the panel, in their order.
 export const ADMIN_TABS: { id: AdminTab; label: MessageDescriptor }[] = [
   { id: "quizzes", label: msg`Quizy` },
+  { id: "statistics", label: msg`Statystyki` },
   { id: "accounts", label: msg`Konta` },
 ];
 
 // The parts of the panel each moderator gets: an admin every part, a
-// reviewer who is not an admin the quizzes only. Admin and reviewer are
+// reviewer who is not an admin all but the accounts. Admin and reviewer are
 // separate competencies.
 export const ADMIN_PANEL_TABS: Record<"admin" | "reviewer", AdminTab[]> = {
-  admin: ["quizzes", "accounts"],
-  reviewer: ["quizzes"],
+  admin: ["quizzes", "statistics", "accounts"],
+  reviewer: ["quizzes", "statistics"],
+};
+
+// Where each tab leads.
+export const ADMIN_TAB_PATHS: Record<AdminTab, string> = {
+  quizzes: PATHS.adminQuizzes(),
+  statistics: PATHS.adminStatistics,
+  accounts: PATHS.adminAccounts,
 };
 
 // The status each move of the review leaves the quiz in.

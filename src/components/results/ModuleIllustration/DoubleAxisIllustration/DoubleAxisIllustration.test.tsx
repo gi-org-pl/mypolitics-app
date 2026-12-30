@@ -68,7 +68,7 @@ describe("<DoubleAxisIllustration />", () => {
       renderWithI18n(<DoubleAxisIllustration />);
 
       const group = screen.getByRole("group", {
-        name: "Pasek dzieli się między dwa bieguny osi: im bliżej Ci do jednego, tym większa jego część.",
+        name: "Pasek dzieli się między dwa bieguny osi: im bliżej do jednego, tym większa jego część.",
       });
 
       expect(group).toContainElement(getSlider());

@@ -31,6 +31,9 @@ msgstr "Hiker"
 msgid "Ochocki"
 msgstr "Ochocki"
 
+msgid "Jakim jesteś wolontariuszem?"
+msgstr "What kind of volunteer are you?"
+
 msgid "Tempo zmian"
 msgstr "Pace of change"
 
@@ -42,9 +45,6 @@ msgstr "Who decides?"
 
 msgid "Organizator"
 msgstr "Organiser"
-
-msgid "Jaki z Ciebie wolontariusz?"
-msgstr "What kind of volunteer are you?"
 
 msgid "Łęcka"
 msgstr "Łęcka"

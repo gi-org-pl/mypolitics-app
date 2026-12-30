@@ -2,6 +2,7 @@ import { useEffect } from "react";
 
 import { QuizBackground } from "@/components/quiz/QuizBackground/QuizBackground";
 import { loadEmojiFont } from "@/utils/avatar/loadEmojiFont";
+import { getQuizFunding } from "@/utils/survey/getQuizFunding";
 
 import { ShortResultsAxes } from "./ShortResultsAxes/ShortResultsAxes";
 import { ShortResultsBranding } from "./ShortResultsBranding/ShortResultsBranding";
@@ -14,6 +15,7 @@ import {
   TRAITS_BESIDE_BRANDING_MAX,
 } from "./ShortResultsCard.constants";
 import type { ShortResultsCardProps } from "./ShortResultsCard.types";
+import { ShortResultsFunding } from "./ShortResultsFunding/ShortResultsFunding";
 import { ShortResultsIdentity } from "./ShortResultsIdentity/ShortResultsIdentity";
 import { ShortResultsMatches } from "./ShortResultsMatches/ShortResultsMatches";
 import { ShortResultsPanel } from "./ShortResultsPanel/ShortResultsPanel";
@@ -26,7 +28,9 @@ import { useCardDescription } from "./utils/useCardDescription";
 // their closest matches and their traits, always in this order, and the name
 // of the site and of the quiz at the end, which are always there. A part the
 // quiz has nothing for is left out and the card is that much shorter, down to
-// a square; with little to show, what there is grows until it fills one.
+// a square; with little to show, what there is grows until it fills one. A quiz
+// with a funding tag has the signs of the programme under all of it, by the same
+// rule as its page (`getQuizFunding`).
 //
 // It stands on the generated background of the quiz, drawn for one given size
 // and not for a measured one, so it is there from the first render and is the
@@ -38,11 +42,17 @@ export const ShortResultsCard = ({
   results,
   quizName,
   background,
+  tags,
   ref,
 }: ShortResultsCardProps) => {
   const { identity, position, axes, matches, traits } = results;
-  const description = useCardDescription(results, quizName);
-  const { identity: identitySize, zoom } = getCardLayout(results, quizName);
+  const funding = getQuizFunding(tags);
+  const description = useCardDescription(results, quizName, funding);
+  const { identity: identitySize, zoom } = getCardLayout(
+    results,
+    quizName,
+    funding.length,
+  );
   const isRow = identitySize === "row";
   const hasBlocks =
     position !== undefined || axes.length > 0 || matches.length > 0;
@@ -67,7 +77,11 @@ export const ShortResultsCard = ({
           frame={CARD_BACKGROUND_FRAME}
         />
       </div>
-      <ShortResultsPanel background={background} hasBlocks={hasBlocks}>
+      <ShortResultsPanel
+        background={background}
+        hasBlocks={hasBlocks}
+        programmes={funding.length}
+      >
         <div
           className={`flex flex-1 flex-col gap-3 ${isRow ? "" : "justify-evenly"}`}
         >
@@ -106,6 +120,7 @@ export const ShortResultsCard = ({
             isStacked={isBrandingBeside}
           />
         </div>
+        {funding.length > 0 && <ShortResultsFunding funding={funding} />}
       </ShortResultsPanel>
     </div>
   );

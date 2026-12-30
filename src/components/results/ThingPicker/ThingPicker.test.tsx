@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ThingPicker } from "./ThingPicker";
 
@@ -17,6 +17,10 @@ const drawPicker = (names: string[], onPick = vi.fn()) => {
 };
 
 describe("<ThingPicker />", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   describe("given several things", () => {
     it("draws each to pick, and marks the picked one", () => {
       const onPick = drawPicker(["Rower", "Auto", "Rynek"]);
@@ -50,9 +54,18 @@ describe("<ThingPicker />", () => {
 
   describe("given more things than its rows hold", () => {
     it("fades the last row, so the rest is expected", () => {
-      drawPicker(Array.from({ length: 9 }, (_, index) => `Cecha ${index}`));
+      vi.spyOn(HTMLElement.prototype, "offsetTop", "get").mockReturnValue(170);
+      drawPicker(["Rower", "Auto", "Rynek"]);
 
       expect(screen.getByRole("group")).toHaveClass("md:pb-7");
+    });
+  });
+
+  describe("given as many things as its rows hold", () => {
+    it("fades nothing, however many there are", () => {
+      drawPicker(Array.from({ length: 9 }, (_, index) => `Cecha ${index}`));
+
+      expect(screen.getByRole("group")).not.toHaveClass("md:pb-7");
     });
   });
 });

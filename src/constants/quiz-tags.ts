@@ -95,6 +95,10 @@ export const QUIZ_SPECIAL_TAGS = {
   },
 } satisfies Record<string, { label: MessageDescriptor; icon: QuizOptionIcon }>;
 
+// How every funding tag begins (`QUIZ_FUNDING_TAGS`): kept here, so that a list
+// of quizzes can tell one without the files of the markings.
+export const QUIZ_FUNDING_TAG_PREFIX = "funding-";
+
 // The tags as options of a filter, in the order of QUIZ_TAGS.
 export const QUIZ_TAG_OPTIONS: QuizIconOption<QuizTag>[] = (
   Object.keys(QUIZ_TAGS) as QuizTag[]

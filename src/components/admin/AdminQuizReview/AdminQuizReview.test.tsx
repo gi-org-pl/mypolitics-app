@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import type { AdminQuizState } from "@/types/admin";
 import { toReviewedVersions } from "@/utils/admin/quizzes/reviewedQuizzes.fixtures";
+import { identityResultQuiz } from "@/utils/result-modules/identityQuizResult.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
@@ -32,7 +33,10 @@ const WAITING_VERSION: AdminQuizState = {
   },
 };
 
-const setup = (props: Partial<AdminQuizReviewProps> = {}) => {
+const setup = (
+  props: Partial<AdminQuizReviewProps> = {},
+  address = "/admin/quizzes/s1",
+) => {
   const handlers = {
     onRetry: vi.fn(),
     onOpen: vi.fn(),
@@ -41,7 +45,7 @@ const setup = (props: Partial<AdminQuizReviewProps> = {}) => {
   const onSlugsChange = vi.fn(async () => true);
 
   renderWithI18n(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[address]}>
       <AdminQuizReview
         state={READY}
         tags={["history"]}
@@ -94,11 +98,47 @@ describe("<AdminQuizReview />", () => {
       expect(screen.getByRole("textbox", { name: "Nowy adres" })).toHaveFocus();
     });
 
+    it("leads to the address field from the results too", () => {
+      setup(withoutAddress, "/admin/quizzes/s1?view=results");
+
+      expect(screen.queryByRole("textbox", { name: "Nowy adres" })).toBeNull();
+
+      fireEvent.click(screen.getByRole("button", { name: "Ustaw adres" }));
+
+      expect(screen.getByRole("tab", { name: "Ustawienia" })).toHaveAttribute(
+        "aria-selected",
+        "true",
+      );
+      expect(screen.getByRole("textbox", { name: "Nowy adres" })).toHaveFocus();
+    });
+
     it("lets a new version that takes over an address be published", () => {
       setup({ ...withoutAddress, state: { ...READY, takesOverAddress: true } });
 
       expect(screen.getByRole("button", { name: "Opublikuj" })).toBeEnabled();
       expect(screen.queryByText("Brak adresu")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given the parts of the quiz", () => {
+    it("opens the settings first and the results in their place", () => {
+      setup({
+        state: {
+          ...READY,
+          details: { ...READY.details, survey: identityResultQuiz },
+        },
+      });
+
+      expect(
+        screen.getByRole("tabpanel", { name: "Ustawienia" }),
+      ).toContainElement(screen.getByRole("region", { name: "Adresy" }));
+
+      fireEvent.click(screen.getByRole("tab", { name: "Wyniki" }));
+
+      expect(screen.getByRole("tabpanel", { name: "Wyniki" })).toContainElement(
+        screen.getByRole("button", { name: "Losuj wynik" }),
+      );
+      expect(screen.queryByRole("region", { name: "Adresy" })).toBeNull();
     });
   });
 

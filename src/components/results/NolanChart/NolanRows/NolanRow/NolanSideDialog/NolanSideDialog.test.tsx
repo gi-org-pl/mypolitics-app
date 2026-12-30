@@ -73,7 +73,7 @@ describe("<NolanSideDialog />", () => {
       renderDialog();
 
       expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
-        "Po tej stronie osi „gospodarczo” masz 21% możliwych punktów.",
+        "Po tej stronie osi „gospodarczo” wynik to 21% możliwych punktów.",
       );
       expect(getRowNames()).toHaveLength(1);
       expect(screen.getByText("Wolny rynek")).toBeInTheDocument();
@@ -95,7 +95,7 @@ describe("<NolanSideDialog />", () => {
       expect(rows[1]).toContain("Wolny rynek");
       expect(rows[2]).toContain("Własność prywatna");
       expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
-        "Po tej stronie osi „gospodarczo” masz 30% możliwych punktów. Wpływ poszczególnych orientacji na oś sumuje się do tej liczby.",
+        "Po tej stronie osi „gospodarczo” wynik to 30% możliwych punktów. Wpływ poszczególnych orientacji na oś sumuje się do tej liczby.",
       );
     });
 
@@ -117,7 +117,7 @@ describe("<NolanSideDialog />", () => {
           .map((badge) => badge.textContent),
       ).toEqual(["Wpływ na oś: 11%", "Wpływ na oś: 10%", "Wpływ na oś: 10%"]);
       expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
-        /masz 31% możliwych punktów/,
+        /wynik to 31% możliwych punktów/,
       );
     });
 
@@ -127,7 +127,7 @@ describe("<NolanSideDialog />", () => {
       });
 
       expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
-        "Po tej stronie osi „gospodarczo” masz 42% możliwych punktów.",
+        "Po tej stronie osi „gospodarczo” wynik to 42% możliwych punktów.",
       );
     });
 
