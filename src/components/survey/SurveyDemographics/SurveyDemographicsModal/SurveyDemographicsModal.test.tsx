@@ -41,7 +41,7 @@ describe("<SurveyDemographicsModal />", () => {
       ).toBeInTheDocument();
     });
 
-    it("renders both paragraphs", () => {
+    it("renders the three paragraphs", () => {
       renderModal();
 
       expect(
@@ -50,11 +50,16 @@ describe("<SurveyDemographicsModal />", () => {
         ),
       ).toBeInTheDocument();
       expect(
-        screen.getByText("Twoje dane pozostaną całkowicie anonimowe."),
+        screen.getByText(
+          "Dane zapisujemy bez imienia, adresu e-mail i bez powiązania z kontem.",
+        ),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByText(/Zmienisz je lub usuniesz w opcjach quizu\./),
       ).toBeInTheDocument();
     });
 
-    it("is described by both paragraphs", () => {
+    it("is described by its paragraphs", () => {
       renderModal();
 
       const dialog = screen.getByRole("dialog");
@@ -65,7 +70,9 @@ describe("<SurveyDemographicsModal />", () => {
         ),
       );
       expect(dialog).toHaveAccessibleDescription(
-        expect.stringContaining("Twoje dane pozostaną całkowicie anonimowe."),
+        expect.stringContaining(
+          "Dane zapisujemy bez imienia, adresu e-mail i bez powiązania z kontem.",
+        ),
       );
     });
 

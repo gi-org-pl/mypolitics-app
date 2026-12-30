@@ -1,0 +1,14 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Odpowiedz na pięć pytań o wakacjach i zobacz, co z nich wyjdzie."
+msgstr "Answer five questions about holidays and see what comes out."
+
+msgid "Jak działa algorytm myPolitics"
+msgstr "How the myPolitics algorithm works"

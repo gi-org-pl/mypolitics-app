@@ -16,7 +16,14 @@ const byKnown =
     return sign * (left - right);
   };
 
+const byScore = byKnown(({ ranking }) => ranking?.score, -1);
+const byCompletions = byKnown(
+  ({ ranking, takers }) => ranking?.completions ?? takers,
+  -1,
+);
+
 const COMPARE: Record<QuizSort, Compare> = {
+  recommended: (a, b) => byScore(a, b) || byCompletions(a, b),
   popular: byKnown(({ takers }) => takers, -1),
   newest: byKnown(
     ({ publishedAt }) =>
@@ -28,9 +35,10 @@ const COMPARE: Record<QuizSort, Compare> = {
 
 const bySlug: Compare = (a, b) => a.slug.localeCompare(b.slug);
 
-// A new list of the quizzes in the order asked for: the most taken, the
-// newest or the shortest first. Quizzes the order cannot tell apart go by
-// their slug, which does not change with the language the names are shown in.
+// A new list of the quizzes in the order asked for: the best scored (of equal
+// scores the most completed), the most taken, the newest or the shortest
+// first. Quizzes the order cannot tell apart go by their slug, which does not
+// change with the language the names are shown in.
 export const sortQuizzes = <Quiz extends QuizCatalogueEntry>(
   quizzes: readonly Quiz[],
   sort: QuizSort,

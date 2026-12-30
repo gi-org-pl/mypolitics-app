@@ -4,6 +4,9 @@ import type { SurveyQuestionnaireProps } from "./SurveyQuestionnaire.types";
 import { SurveyQuestionnaireLoadError } from "./SurveyQuestionnaireLoadError/SurveyQuestionnaireLoadError";
 import { SurveyQuestionnaireLoading } from "./SurveyQuestionnaireLoading/SurveyQuestionnaireLoading";
 import { SurveyQuestionnaireSession } from "./SurveyQuestionnaireSession/SurveyQuestionnaireSession";
+import { SurveySwipeGlow } from "./SurveySwipeGlow/SurveySwipeGlow";
+import { SurveySwipePicture } from "./SurveySwipePicture/SurveySwipePicture";
+import { SurveySwipeSurface } from "./SurveySwipeSurface/SurveySwipeSurface";
 
 // The questionnaire screen: one ash card at every width, with the quiz on its
 // way, the quiz that could not be read, or the session of the quiz in it.
@@ -15,6 +18,10 @@ import { SurveyQuestionnaireSession } from "./SurveyQuestionnaireSession/SurveyQ
 //
 // The sides of the card cut off what moves across them - the bubble of a
 // question on its way in or out. Nothing is cut off at the top or the bottom.
+//
+// The card is what moves when an answer is given by swiping, over the colour
+// of the side it goes to. Its unseen outline keeps the edge smooth when it
+// leans: a browser smooths what is drawn in a layer, not the layer's own edge.
 export const SurveyQuestionnaire = ({
   load,
   onRetry,
@@ -22,23 +29,37 @@ export const SurveyQuestionnaire = ({
   onResultOpen,
   onNewerVersionOpen,
 }: SurveyQuestionnaireProps) => (
-  <div className="@container w-full">
-    <div className="w-full overflow-x-clip rounded-4xl bg-gi-ash p-3 @xs:p-4 @sm:p-6">
-      {load.status === SurveyLoadStatus.Loading && (
-        <SurveyQuestionnaireLoading />
-      )}
-      {load.status === SurveyLoadStatus.Failed && (
-        <SurveyQuestionnaireLoadError onRetry={onRetry} />
-      )}
+  <>
+    {load.status === SurveyLoadStatus.Ready && (
+      <SurveySwipeGlow survey={load.survey} />
+    )}
+    <div className="@container relative w-full">
+      <div
+        data-swipe-card=""
+        className="relative w-full overflow-x-clip rounded-4xl bg-gi-ash p-3 outline-2 outline-transparent data-swipe-glass:bg-transparent @xs:p-4 @sm:p-6"
+      >
+        {load.status === SurveyLoadStatus.Ready && (
+          <SurveySwipeSurface survey={load.survey} />
+        )}
+        {load.status === SurveyLoadStatus.Loading && (
+          <SurveyQuestionnaireLoading />
+        )}
+        {load.status === SurveyLoadStatus.Failed && (
+          <SurveyQuestionnaireLoadError onRetry={onRetry} />
+        )}
+        {load.status === SurveyLoadStatus.Ready && (
+          <SurveyQuestionnaireSession
+            key={load.survey.id}
+            survey={load.survey}
+            onFinish={onFinish}
+            onResultOpen={onResultOpen}
+            onNewerVersionOpen={onNewerVersionOpen}
+          />
+        )}
+      </div>
       {load.status === SurveyLoadStatus.Ready && (
-        <SurveyQuestionnaireSession
-          key={load.survey.id}
-          survey={load.survey}
-          onFinish={onFinish}
-          onResultOpen={onResultOpen}
-          onNewerVersionOpen={onNewerVersionOpen}
-        />
+        <SurveySwipePicture survey={load.survey} />
       )}
     </div>
-  </div>
+  </>
 );

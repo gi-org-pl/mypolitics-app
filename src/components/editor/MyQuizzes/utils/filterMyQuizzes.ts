@@ -1,11 +1,14 @@
-import { MY_QUIZ_STATUS_FILTERS } from "@/constants/my-quizzes";
-import type { MyQuiz, MyQuizzesFilter } from "@/types/my-quizzes";
+import type { MyQuizGroup, MyQuizzesFilter } from "@/types/my-quizzes";
+import { listGroupVersions } from "@/utils/my-quizzes/listGroupVersions";
 
-// The quizzes a filter lets through, in their order.
+import { isInFilter } from "./isInFilter";
+
+// The quizzes a filter lets through, by any of their versions, in their
+// order.
 export const filterMyQuizzes = (
-  quizzes: readonly MyQuiz[],
+  groups: readonly MyQuizGroup[],
   filter: MyQuizzesFilter,
-): MyQuiz[] =>
-  filter === "all"
-    ? [...quizzes]
-    : quizzes.filter((quiz) => MY_QUIZ_STATUS_FILTERS[quiz.status] === filter);
+): MyQuizGroup[] =>
+  groups.filter((group) =>
+    listGroupVersions(group).some((quiz) => isInFilter(quiz, filter)),
+  );

@@ -5,6 +5,7 @@ import { createStartedSession } from "@/utils/vitest/survey/createStartedSession
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import { createSurveyCategory } from "@/utils/vitest/survey/createSurveyCategory";
 import { createSurveyQuestion } from "@/utils/vitest/survey/createSurveyQuestion";
+import { createSwipeQuestion } from "@/utils/vitest/survey/swipe/createSwipeQuestion";
 
 // The quizzes and sessions of the stories. The store of a session lives as
 // long as the page does and is found by the quiz identifier, so every story
@@ -201,3 +202,27 @@ export const emailCapture = createFixture(
     phase: "email-capture",
   }),
 );
+
+// The questions of a scale that says which step each answer is: on a phone
+// they are answered by swiping as well.
+const createSwipeFixture = (id: string) =>
+  createFixture(
+    createQuiz(id, {
+      questions: padWithCopies(
+        [
+          createSwipeQuestion("swipe", {
+            categoryId: "foreign",
+            text: scaleQuestion.text,
+            explanation: scaleQuestion.explanation,
+          }),
+        ],
+        11,
+      ),
+    }),
+    (survey) => createStartedSession(survey, 1),
+  );
+
+export const swipeRight = createSwipeFixture("swipe-right");
+export const swipeLeft = createSwipeFixture("swipe-left");
+export const swipeUp = createSwipeFixture("swipe-up");
+export const swipeStill = createSwipeFixture("swipe-still");

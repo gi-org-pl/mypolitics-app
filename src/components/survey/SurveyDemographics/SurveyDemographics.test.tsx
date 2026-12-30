@@ -103,7 +103,7 @@ describe("<SurveyDemographics />", () => {
       ).toBeInTheDocument();
       expect(
         screen.getByText(
-          /Powyższe dane w przyszłości pozwolą Ci porównać się z innymi!/,
+          /Zapamiętamy je w tej przeglądarce na kolejne quizy\./,
         ),
       ).toBeInTheDocument();
     });
@@ -273,7 +273,9 @@ describe("<SurveyDemographics />", () => {
         screen.getByRole("dialog", { name: "Zakres wykorzystania danych" }),
       ).toBeInTheDocument();
       expect(
-        screen.getByText("Twoje dane pozostaną całkowicie anonimowe."),
+        screen.getByText(
+          "Dane zapisujemy bez imienia, adresu e-mail i bez powiązania z kontem.",
+        ),
       ).toBeInTheDocument();
     });
 

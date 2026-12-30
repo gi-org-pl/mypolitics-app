@@ -17,5 +17,11 @@ export const toDraftSummary = (
     questionCount: draft.questions.length,
     orientationCount: draft.orientations.length,
     ...(draft.review?.note ? { reviewNote: draft.review.note } : {}),
+    ...(draft.source?.kind === "api" && {
+      source: {
+        surveyId: draft.source.ref,
+        importedAt: draft.source.importedAt,
+      },
+    }),
   };
 };

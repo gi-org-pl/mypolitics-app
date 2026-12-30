@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import type { MyQuiz } from "@/types/my-quizzes";
+import type { MyQuizGroup } from "@/types/my-quizzes";
 import { createMyQuiz } from "@/utils/my-quizzes/myQuizzes.fixtures";
 
 import { useMyQuizzesView } from "./useMyQuizzesView";
@@ -32,7 +32,7 @@ const FOUR = [
     changedAt: "2026-12-02T00:00:00Z",
   }),
 ];
-const ids = (quizzes: MyQuiz[]) => quizzes.map(({ id }) => id);
+const ids = (groups: MyQuizGroup[]) => groups.map(({ front }) => front.id);
 
 describe("useMyQuizzesView()", () => {
   describe("given four quizzes", () => {
@@ -42,6 +42,29 @@ describe("useMyQuizzesView()", () => {
       expect(result.current.hasFilters).toBe(true);
       expect(result.current.filter).toBe("all");
       expect(ids(result.current.visible)).toEqual(["r", "d", "w", "p"]);
+    });
+  });
+
+  describe("given four versions of two quizzes", () => {
+    it("shows the two quizzes, and has no filters for them", () => {
+      const { result } = renderHook(() =>
+        useMyQuizzesView(
+          ["a1", "a2", "a3", "b1"].map((id, index) =>
+            createMyQuiz({
+              id,
+              version: {
+                id,
+                previousVersionId: { a2: "a1", a3: "a2" }[id],
+                createdAt: `2026-12-0${index + 1}T00:00:00Z`,
+              },
+            }),
+          ),
+        ),
+      );
+
+      expect(ids(result.current.visible).sort()).toEqual(["a3", "b1"]);
+      expect(result.current.counts.all).toBe(2);
+      expect(result.current.hasFilters).toBe(false);
     });
   });
 

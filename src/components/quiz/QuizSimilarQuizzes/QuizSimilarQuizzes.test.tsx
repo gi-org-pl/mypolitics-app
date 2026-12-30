@@ -1,8 +1,20 @@
-import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
+import {
+  act,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { quizCatalogueStore } from "@/services/api/quizCatalogueStore";
+import { rememberOwnResult } from "@/utils/comparison/own-results/rememberOwnResult";
+import { getComparisonStorage } from "@/utils/comparison/people/getComparisonStorage";
 import { getPreparedQuizEntries } from "@/utils/vitest/getPreparedQuizEntries.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -16,8 +28,8 @@ vi.mock("@/services/api/quizCatalogueStore", async () => {
   return { quizCatalogueStore: createSilentQuizCatalogueStore() };
 });
 
-const renderSection = (slug: string) => {
-  const router = createMemoryRouter(
+const createSectionRouter = (slug: string) =>
+  createMemoryRouter(
     [
       {
         path: "/quizzes/:quizSlug",
@@ -26,6 +38,9 @@ const renderSection = (slug: string) => {
     ],
     { initialEntries: [`/quizzes/${slug}`] },
   );
+
+const renderSection = (slug: string) => {
+  const router = createSectionRouter(slug);
 
   const view = renderWithI18n(<RouterProvider router={router} />);
 
@@ -36,6 +51,15 @@ const renderKnown = (slug: string) => {
   vi.mocked(quizCatalogueStore.peek).mockReturnValue(getPreparedQuizEntries());
 
   return renderSection(slug);
+};
+
+const finishQuiz = (slug: string) => {
+  const quiz = getPreparedQuizEntries().find((entry) => entry.slug === slug);
+
+  rememberOwnResult(getComparisonStorage(), {
+    surveyId: quiz?.surveyId ?? "",
+    resultId: "0b9f3c1e-5a7d-4e2b-9c41-7f6a2d8e1b35",
+  });
 };
 
 // The cards: the items of the section's grid, each one link named by its
@@ -51,15 +75,57 @@ const getCardTitles = () =>
 describe("<QuizSimilarQuizzes />", () => {
   afterEach(() => {
     vi.mocked(quizCatalogueStore.peek).mockReset();
+    localStorage.clear();
   });
 
   describe("given the identity quiz", () => {
-    it("offers the three most popular other quizzes of its category", () => {
+    it("offers the first three other quizzes of its category in the recommended order", () => {
       renderKnown("qt-2025");
 
       expect(
         screen.getByRole("heading", { level: 2, name: "Podobne quizy" }),
       ).toBeInTheDocument();
+      expect(getCardTitles()).toEqual([
+        "Polskie Lata 90.",
+        "Orientacja seksualna",
+        "Filozoficzny",
+      ]);
+    });
+  });
+
+  describe("given a quiz finished in this browser", () => {
+    it("meets the prerendered HTML first, which knows nothing of it", async () => {
+      vi.mocked(quizCatalogueStore.peek).mockReturnValue(
+        getPreparedQuizEntries(),
+      );
+      const section = (
+        <I18nProvider i18n={i18n}>
+          <RouterProvider router={createSectionRouter("qt-2025")} />
+        </I18nProvider>
+      );
+      const container = document.createElement("div");
+      const onRecoverableError = vi.fn();
+
+      finishQuiz("test-polityczny-lat-90");
+      container.innerHTML = renderToString(section);
+      document.body.append(container);
+      expect(getCardTitles()[0]).toBe("Polskie Lata 90.");
+
+      const root = await act(async () =>
+        hydrateRoot(container, section, { onRecoverableError }),
+      );
+
+      expect(getCardTitles()[0]).toBe("Orientacja seksualna");
+      expect(onRecoverableError).not.toHaveBeenCalled();
+
+      act(() => root.unmount());
+      container.remove();
+    });
+
+    it("offers another one in its place", () => {
+      finishQuiz("test-polityczny-lat-90");
+      renderKnown("qt-2025");
+
       expect(getCardTitles()).toEqual([
         "Orientacja seksualna",
         "Filozoficzny",
@@ -119,7 +185,7 @@ describe("<QuizSimilarQuizzes />", () => {
       fireEvent.click(within(getCards()[0] as HTMLElement).getByRole("link"));
 
       expect(router.state.location.pathname).toBe(
-        "/quizzes/test-na-orientacje-seksualna",
+        "/quizzes/test-polityczny-lat-90",
       );
     });
   });

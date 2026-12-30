@@ -10,6 +10,10 @@ export interface DraftSummary {
   questionCount: number;
   orientationCount: number;
   reviewNote?: string; // a reviewer's note, until the next send
+  source?: {
+    surveyId: string;
+    importedAt: string; // ISO 8601
+  }; // the quiz on the API it was read from
   publication?: {
     surveyId: string;
     isPublic: boolean;
@@ -64,12 +68,7 @@ export type DraftStoreResult =
 // - "conflict": another device changed the account's copy, and this
 //   browser has changes of its own.
 export type AccountSyncState =
-  | "off"
-  | "saved"
-  | "pending"
-  | "offline"
-  | "failed"
-  | "conflict";
+  "off" | "saved" | "pending" | "offline" | "failed" | "conflict";
 
 // Why the account keeps the copy of a draft deleted here.
 export type KeptCopyReason =
@@ -181,3 +180,13 @@ export type DraftChangeListener = (change: {
   id: string;
   revision?: number; // absent when the draft was removed
 }) => void;
+
+// A draft with changes that were not saved when the page was left.
+export interface UnsavedEdit {
+  draft: QuizDraft;
+  revision: number; // of the stored draft the changes were made on
+  accountId?: string; // absent when nobody was signed in
+  // The version whose save was still on its way: if it was stored after all,
+  // the changes follow it.
+  savingFingerprint?: string;
+}

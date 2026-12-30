@@ -41,7 +41,7 @@ export const getLlmsTxt = (listed: readonly QuizPageText[] = []): string =>
         links: [
           {
             name: i18n._(LLMS_METHOD_LINK.name),
-            url: PATHS.whitepaperPDF,
+            url: `${SITE_URL}${PATHS.howItWorks}`,
             description: i18n._(LLMS_METHOD_LINK.description),
           },
         ],

@@ -39,7 +39,7 @@ const FEATURE_TITLES = [
   "Nikt nas nie finansuje",
   "Algorytm jest jawny",
 ];
-// The grid of the list: left alone, the five most popular quizzes of the
+// The grid of the list: left alone, the five most recommended quizzes of the
 // catalogue without the hero's quiz and the two featured under it; a topic
 // looks through every quiz of the catalogue.
 const HIGHLIGHTED_SLUGS = getQuizzesWithSpecialTag(
@@ -50,7 +50,7 @@ const HERO_SLUG = "qt-2025";
 const ON_TOP = [HERO_SLUG, ...HIGHLIGHTED_SLUGS];
 const GRID_LENGTH = 5;
 const titlesOf = (quizzes: typeof QUIZ_CATALOGUE) =>
-  sortQuizzes(quizzes, "popular")
+  sortQuizzes(quizzes, "recommended")
     .slice(0, GRID_LENGTH)
     .map((quiz) => readQuizText(quiz.name, i18n));
 const HIGHLIGHTED_TITLES = HIGHLIGHTED_SLUGS.map((slug) =>

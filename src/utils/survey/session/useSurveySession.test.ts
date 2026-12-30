@@ -8,6 +8,8 @@ import {
   type Survey,
   SurveyResultState,
 } from "@/types/survey";
+import { readRememberedDemographics } from "@/utils/survey/remembered-demographics/readRememberedDemographics";
+import { rememberDemographics } from "@/utils/survey/remembered-demographics/rememberDemographics";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import { createSurveyCategory } from "@/utils/vitest/survey/createSurveyCategory";
 
@@ -39,7 +41,7 @@ const renderSession = (survey: Survey) =>
 describe("useSurveySession()", () => {
   afterEach(() => {
     vi.restoreAllMocks();
-    sessionStorage.clear();
+    localStorage.clear();
   });
 
   describe("when the screen takes a quiz", () => {
@@ -731,6 +733,65 @@ describe("useSurveySession()", () => {
     });
   });
 
+  describe("when the demographics are remembered", () => {
+    const skipAll = (survey: Survey) => {
+      const view = renderSession(survey);
+
+      act(() => {
+        view.result.current.skipCategories();
+        for (const _ of survey.questions) view.result.current.skip();
+      });
+
+      return view;
+    };
+
+    it("asks once, and fills them in at the next quiz", () => {
+      const { result } = skipAll(createQuiz());
+      expect(result.current.session.phase).toBe("demographics");
+
+      act(() => {
+        result.current.setDemographics(COMPLETE);
+        result.current.leaveDemographics(true);
+      });
+
+      const next = skipAll(createQuiz()).result.current.session;
+      expect(next.phase).toBe("results-calculation");
+      expect(next.areDemographicsGiven).toBe(true);
+      expect(next.demographics).toEqual(COMPLETE);
+    });
+
+    it("fills them in after an answer to the last question too", () => {
+      rememberDemographics(COMPLETE);
+      const survey = createQuiz();
+      const { result } = renderSession(survey);
+
+      act(() => {
+        result.current.skipCategories();
+        result.current.skip();
+        result.current.skip();
+        result.current.skip();
+        result.current.skip();
+        result.current.answer("q5-state");
+      });
+
+      expect(result.current.session.phase).toBe("results-calculation");
+    });
+
+    it("asks again at the next quiz after a skip", () => {
+      const { result } = skipAll(createQuiz());
+
+      act(() => {
+        result.current.setDemographics(COMPLETE);
+        result.current.leaveDemographics(false);
+      });
+
+      expect(readRememberedDemographics()).toBeUndefined();
+      expect(skipAll(createQuiz()).result.current.session.phase).toBe(
+        "demographics",
+      );
+    });
+  });
+
   describe("given a local run", () => {
     const renderLocal = (survey: Survey) => {
       const store = createLocalSessionStore(survey);
@@ -773,6 +834,25 @@ describe("useSurveySession()", () => {
       act(() => result.current.leave());
 
       expect(removeItem).not.toHaveBeenCalled();
+    });
+
+    it("neither uses the remembered demographics nor remembers its own", () => {
+      const own: DemographicsValues = { ...COMPLETE, age: "106" };
+      rememberDemographics(COMPLETE);
+      const survey = createQuiz();
+      const { result } = renderLocal(survey);
+
+      act(() => {
+        result.current.skipCategories();
+        for (const _ of survey.questions) result.current.skip();
+      });
+      expect(result.current.session.phase).toBe("demographics");
+
+      act(() => {
+        result.current.setDemographics(own);
+        result.current.leaveDemographics(true);
+      });
+      expect(readRememberedDemographics()).toEqual(COMPLETE);
     });
 
     it("starts over in the same store", () => {

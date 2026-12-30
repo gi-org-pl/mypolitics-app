@@ -72,6 +72,8 @@ msgstr "Try the quiz"
 
 msgid "Poradnik myPolitics dla nauczycieli i NGO"
 msgstr "myPolitics guide for teachers and NGOs"
+msgid "Jak działa algorytm myPolitics"
+msgstr "How the myPolitics algorithm works"
 
 msgid "Panel administratorów myPolitics: sprawdzanie quizów przed publikacją i konta osób, które je tworzą."
 msgstr "The myPolitics admin panel: reviewing quizzes before they are published, and the accounts of the people who make them."
@@ -111,6 +113,9 @@ msgstr "Start a new quiz in the myPolitics editor: from an empty draft, with the
 
 #~ msgid "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
 #~ msgstr "The most advanced test of political views. Discover your identity, your closest ideology and party, and compare the result with friends."
+
+msgid "Zobacz krok po kroku, jak z odpowiedzi w quizie powstaje wynik: punkty, procenty, osie i kompas. Na przykładzie pięciu pytań o wakacjach."
+msgstr "See step by step how the answers in a quiz become a result: points, percentages, axes and a compass. On an example of five questions about holidays."
 
 msgid "Zobacz mój wynik w quizie myPolitics i sprawdź, jakie poglądy polityczne masz Ty: ideologię, najbliższą partię i porównanie ze znajomymi."
 msgstr "See my result in the myPolitics quiz and find out what political views you hold: your ideology, closest party and a comparison with friends."

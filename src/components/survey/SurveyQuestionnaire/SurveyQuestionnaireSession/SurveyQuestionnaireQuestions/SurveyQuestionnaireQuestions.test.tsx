@@ -5,6 +5,7 @@ import type { Survey } from "@/types/survey";
 import { stepBack } from "@/utils/survey/phases/stepBack";
 import { skipQuestion } from "@/utils/survey/questions/skipQuestion";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
+import { stubPointer } from "@/utils/vitest/stubPointer";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import { createSurveyQuestion } from "@/utils/vitest/survey/createSurveyQuestion";
@@ -70,11 +71,7 @@ const finishAcknowledgement = () =>
 const getBubble = (statement: string) =>
   screen.getByText(statement).closest("[style]") as HTMLElement;
 
-const allowMotion = () =>
-  vi.stubGlobal(
-    "matchMedia",
-    vi.fn(() => ({ matches: false })),
-  );
+const allowMotion = () => stubPointer("fine");
 
 describe("<SurveyQuestionnaireQuestions />", () => {
   beforeEach(() => {

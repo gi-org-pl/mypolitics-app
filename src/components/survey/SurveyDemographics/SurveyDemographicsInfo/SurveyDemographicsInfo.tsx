@@ -6,7 +6,10 @@ export const SurveyDemographicsInfo = ({
   onExplain,
 }: SurveyDemographicsInfoProps) => (
   <p className="rounded-2xl bg-gi-dark-ash p-4 font-(family-name:--font-family-poppins) text-base leading-[19px] wrap-break-word text-gi-primary">
-    <Trans>Powyższe dane w przyszłości pozwolą Ci porównać się z innymi!</Trans>{" "}
+    <Trans>
+      Powyższe dane w przyszłości pozwolą Ci porównać się z innymi! Zapamiętamy
+      je w tej przeglądarce na kolejne quizy.
+    </Trans>{" "}
     <button
       type="button"
       aria-haspopup="dialog"

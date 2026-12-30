@@ -7,11 +7,17 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+msgid "Dane usunięte. Zapytamy o nie na końcu quizu."
+msgstr "Your data is removed. We will ask for it at the end of the quiz."
+
 msgid "Zamknij okno"
 msgstr "Close dialog"
 
 msgid "Checkpointy między pytaniami"
 msgstr "Checkpoints between questions"
+
+msgid "Odpowiadanie przesunięciem"
+msgstr "Answering by swiping"
 
 msgid "Opcje quizu"
 msgstr "Quiz options"
@@ -22,5 +28,11 @@ msgstr "Options"
 msgid "Skróty"
 msgstr "Shortcuts"
 
+msgid "Usuń dane"
+msgstr "Remove the data"
+
 msgid "Zapisano lokalnie"
 msgstr "Saved locally"
+
+msgid "Twoje dane w tej przeglądarce"
+msgstr "Your data in this browser"

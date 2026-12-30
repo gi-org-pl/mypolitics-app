@@ -1,25 +1,31 @@
 import { canHaveCheckpoints } from "@/utils/checkpoint/engine/canHaveCheckpoints";
 import { useSurveySession } from "@/utils/survey/session/useSurveySession";
+import { useCanSwipe } from "@/utils/survey/swipe/useCanSwipe";
 
 import { INFO_PHASES } from "./SurveyInfo.constants";
 import type { SurveyInfoProps } from "./SurveyInfo.types";
 import { SurveyOptions } from "./SurveyOptions/SurveyOptions";
 import { SurveySavedNote } from "./SurveySavedNote/SurveySavedNote";
 import { SurveyShortcutNote } from "./SurveyShortcutNote/SurveyShortcutNote";
+import { useHadRememberedDemographics } from "./utils/useHadRememberedDemographics";
 import { useIsProgressSaved } from "./utils/useIsProgressSaved";
 
 // The quiet line under the card of the questionnaire, while questions are
 // asked: that the answers are saved, unless the browser does not keep them,
-// the key that shows the shortcuts, and the options of the quiz. The
-// checkpoints are the only option, so a quiz too short to have one has no
-// options.
+// the key that shows the shortcuts, and the options of the quiz: its
+// checkpoints, unless it is too short to have one, answering by swiping where
+// the quiz and the device have it, and the demographics once the browser
+// remembers them. A quiz with none of these has no options.
 //
 // The line has a height of its own, so a note that goes moves nothing.
 export const SurveyInfo = ({ survey }: SurveyInfoProps) => {
   const { session, turnCheckpointsOn, turnCheckpointsOff } =
     useSurveySession(survey);
   const isSaved = useIsProgressSaved(survey, session);
-  const hasOptions = canHaveCheckpoints(survey);
+  const hasCheckpoints = canHaveCheckpoints(survey);
+  const canSwipe = useCanSwipe(survey);
+  const hasDemographics = useHadRememberedDemographics();
+  const hasOptions = hasCheckpoints || canSwipe || hasDemographics;
 
   if (!INFO_PHASES.includes(session.phase)) return null;
 
@@ -34,6 +40,9 @@ export const SurveyInfo = ({ survey }: SurveyInfoProps) => {
         <SurveyShortcutNote />
         {hasOptions && (
           <SurveyOptions
+            hasCheckpoints={hasCheckpoints}
+            canSwipe={canSwipe}
+            hasDemographics={hasDemographics}
             areCheckpointsOn={!session.areCheckpointsOff}
             onCheckpointsChange={(areOn) =>
               areOn ? turnCheckpointsOn() : turnCheckpointsOff()

@@ -9,6 +9,7 @@ import { getMyQuizMenuItems } from "./utils/getMyQuizMenuItems";
 // its play mark: a menu under the button on a card, a sheet in a phone's row.
 export const MyQuizMenu = ({
   quiz,
+  title,
   layout,
   isBusy = false,
   handlers,
@@ -17,7 +18,7 @@ export const MyQuizMenu = ({
 
   return (
     <ActionMenu
-      title={quiz.title ?? t`Bez tytułu`}
+      title={title ?? quiz.title ?? t`Bez tytułu`}
       items={getMyQuizMenuItems(quiz, i18n, handlers)}
       layout={layout === "row" ? "sheet" : "popover"}
       isBusy={isBusy}

@@ -1,19 +1,16 @@
 import { useLingui } from "@lingui/react/macro";
 
 import { MyQuizAlert } from "@/components/editor/MyQuizAlert/MyQuizAlert";
-import {
-  MY_QUIZ_FAILURE_MESSAGES,
-  MY_QUIZ_FAILURE_REASON_MESSAGES,
-  MY_QUIZ_NOTE_STATUSES,
-} from "@/constants/my-quizzes";
+import { MY_QUIZ_NOTE_STATUSES } from "@/constants/my-quizzes";
+import { getMyQuizFailureMessage } from "@/utils/my-quizzes/getMyQuizFailureMessage";
 
+import { MyQuizNote } from "../MyQuizNote/MyQuizNote";
+import { getMyQuizAction } from "../utils/getMyQuizAction";
 import { MyQuizCard } from "./MyQuizCard/MyQuizCard";
 import { MY_QUIZ_PANEL_CLASS_NAMES } from "./MyQuizItem.constants";
 import type { MyQuizItemProps } from "./MyQuizItem.types";
-import { MyQuizNote } from "./MyQuizNote/MyQuizNote";
 import { MyQuizRow } from "./MyQuizRow/MyQuizRow";
 import { MyQuizStrip } from "./MyQuizStrip/MyQuizStrip";
-import { getMyQuizAction } from "./utils/getMyQuizAction";
 import { useMyQuizPreview } from "./utils/useMyQuizPreview";
 
 // One quiz of the author's list: its card on a computer or its row on a
@@ -48,9 +45,6 @@ export const MyQuizItem = ({
   const isNoted = Boolean(note) || isUnready;
   const entry = { quiz, preview, action, busy, choice, handlers };
   const panel = isNoted ? "note" : failure ? "failure" : "none";
-  const reasonMessage =
-    failure?.reason &&
-    MY_QUIZ_FAILURE_REASON_MESSAGES[failure.kind]?.[failure.reason];
 
   return (
     <div
@@ -86,9 +80,7 @@ export const MyQuizItem = ({
           }
         >
           <MyQuizAlert
-            message={i18n._(
-              reasonMessage ?? MY_QUIZ_FAILURE_MESSAGES[failure.kind],
-            )}
+            message={i18n._(getMyQuizFailureMessage(failure))}
             onRetry={
               choice && failure.kind === "send" ? undefined : failure.retry
             }

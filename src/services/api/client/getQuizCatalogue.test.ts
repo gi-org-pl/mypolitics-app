@@ -38,12 +38,16 @@ const getUrls = () => adapter.mock.calls.map(([{ url }]) => url);
 
 describe("getQuizCatalogue()", () => {
   beforeEach(() => {
+    vi.spyOn(Date, "now").mockReturnValue(
+      Date.parse("2026-12-30T12:00:00.000Z"),
+    );
     adapter.mockReset();
     loadKnown.mockReset().mockResolvedValue(undefined);
     apiClient.defaults.adapter = adapter;
   });
 
   afterAll(() => {
+    vi.restoreAllMocks();
     apiClient.defaults.adapter = realAdapter;
   });
 
@@ -74,6 +78,7 @@ describe("getQuizCatalogue()", () => {
           colors: ["#112233"],
           resultKinds: ["party"],
           orientations: [{ name: "A", color: "#112233" }],
+          ranking: { score: 46.09, completions: 3 },
         },
       ]);
       expect(adapter.mock.calls[0][0].params).toEqual({
@@ -110,6 +115,7 @@ describe("getQuizCatalogue()", () => {
         minutes: KNOWN.minutes,
         orientations: KNOWN.orientations,
         hasDetails: true,
+        ranking: { score: 58.64, completions: 3 },
       });
       expect(getUrls()).toEqual(["/v1/survey"]);
     });

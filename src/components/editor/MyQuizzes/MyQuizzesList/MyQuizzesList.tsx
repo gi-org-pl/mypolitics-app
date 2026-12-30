@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 
 import { getMyQuizKey } from "@/utils/my-quizzes/getMyQuizKey";
 
-import { MyQuizItem } from "./MyQuizItem/MyQuizItem";
+import { MyQuizGroup } from "./MyQuizGroup/MyQuizGroup";
 import { MyQuizzesAccountRow } from "./MyQuizzesAccountRow/MyQuizzesAccountRow";
 import { MyQuizzesEmpty } from "./MyQuizzesEmpty/MyQuizzesEmpty";
 import {
@@ -19,7 +19,8 @@ import { MyQuizzesSkeleton } from "./MyQuizzesSkeleton/MyQuizzesSkeleton";
 // read.
 export const MyQuizzesList = ({
   listRef,
-  quizzes,
+  groups,
+  filter = "all",
   isLoading,
   isEmpty,
   account,
@@ -52,24 +53,21 @@ export const MyQuizzesList = ({
           <MyQuizzesEmpty layout={layout} />
         </li>
       )}
-      {quizzes.map((quiz) => {
-        const key = getMyQuizKey(quiz);
-
-        return (
-          <li key={key}>
-            <MyQuizItem
-              quiz={quiz}
-              layout={layout}
-              busy={busy?.quizKey === key ? busy.kind : undefined}
-              failure={failures.find(({ quizKey }) => quizKey === key)}
-              choice={getChoice?.(quiz)}
-              loadPreview={loadPreview}
-              handlers={handlers}
-              onDismissFailure={onDismissFailure}
-            />
-          </li>
-        );
-      })}
+      {groups.map((group) => (
+        <li key={getMyQuizKey(group.front)}>
+          <MyQuizGroup
+            group={group}
+            filter={filter}
+            layout={layout}
+            busy={busy}
+            failures={failures}
+            getChoice={getChoice}
+            loadPreview={loadPreview}
+            handlers={handlers}
+            onDismissFailure={onDismissFailure}
+          />
+        </li>
+      ))}
       {!isLoading && account === "loading" && (
         <li>
           <MyQuizzesSkeleton layout={layout} />

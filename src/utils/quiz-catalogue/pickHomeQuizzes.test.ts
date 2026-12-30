@@ -44,6 +44,43 @@ describe("pickHomeQuizzes()", () => {
     });
   });
 
+  describe("given quizzes with scores", () => {
+    it("orders the list by them and leaves the places on top to the most popular", () => {
+      const ranked = (
+        slug: string,
+        takers: number,
+        score: number,
+        ...specialTags: QuizSpecialTag[]
+      ) => ({
+        ...quiz(slug, takers, "listing", ...specialTags),
+        ranking: { score, completions: takers },
+      });
+
+      expect(
+        pickSlugs([
+          ranked("old", 900, 69),
+          ranked("rising", 800, 75),
+          ranked("hero", 2, 10, "hero"),
+          ranked("other-hero", 1, 90, "hero"),
+          ranked("featured", 4, 20, "featured"),
+          ranked("other-featured", 3, 80, "featured"),
+        ]),
+      ).toEqual({
+        hero: "hero",
+        highlighted: ["featured", "other-featured"],
+        others: ["other-hero", "rising", "old"],
+        listing: [
+          "other-hero",
+          "other-featured",
+          "rising",
+          "old",
+          "featured",
+          "hero",
+        ],
+      });
+    });
+  });
+
   describe("given several quizzes tagged for the hero", () => {
     it("takes the most popular one and lists the others", () => {
       expect(
