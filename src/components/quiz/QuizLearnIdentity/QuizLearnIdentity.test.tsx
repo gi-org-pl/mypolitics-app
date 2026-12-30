@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import { QuizLearnIdentity } from "./QuizLearnIdentity";
 
@@ -29,10 +30,7 @@ const getShown = (container: HTMLElement) =>
 describe("<QuizLearnIdentity />", () => {
   beforeEach(() => {
     vi.useFakeTimers();
-    vi.stubGlobal(
-      "matchMedia",
-      vi.fn(() => ({ matches: false })),
-    );
+    stubReducedMotion(false);
   });
 
   afterEach(() => {
@@ -91,10 +89,7 @@ describe("<QuizLearnIdentity />", () => {
 
   describe("under reduced motion", () => {
     it("shows the last frame at once", () => {
-      vi.stubGlobal(
-        "matchMedia",
-        vi.fn(() => ({ matches: true })),
-      );
+      stubReducedMotion(true);
       const { container } = renderIdentity(false);
 
       expect(getShown(container)).toEqual(["true", "true"]);

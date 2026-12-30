@@ -8,6 +8,7 @@ import { createRoutesStub } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_LANGUAGE } from "./constants/common";
 import { FONT_PRELOAD_LINKS } from "./constants/fonts";
+import { MOTION_ATTRIBUTE, MOTION_SCRIPT } from "./constants/motion";
 import { PATHS } from "./constants/paths";
 import { VIEW_VISIT_STORAGE_KEY_PREFIX } from "./constants/storage";
 import NotFound from "./pages/$";
@@ -175,6 +176,29 @@ describe("root App", () => {
         "data-page-transition",
         "forward",
       );
+    });
+  });
+
+  describe("given a person whose browser asks for less movement", () => {
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      document.documentElement.removeAttribute(MOTION_ATTRIBUTE);
+    });
+
+    it("tells the stylesheet that nothing may move", () => {
+      stubReducedMotion(true);
+      renderRoot();
+
+      expect(document.documentElement).toHaveAttribute(MOTION_ATTRIBUTE, "off");
+    });
+
+    it("says so before the stylesheet and the app load", () => {
+      renderRoot();
+
+      const script = document.head.querySelector("script");
+
+      expect(script?.textContent).toBe(MOTION_SCRIPT);
+      expect(script).not.toHaveAttribute("src");
     });
   });
 

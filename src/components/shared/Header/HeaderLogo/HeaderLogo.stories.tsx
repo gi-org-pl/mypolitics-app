@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { HeaderLogo } from "./HeaderLogo";
+import { chooseMotion } from "@/utils/storybook/chooseMotion";
 
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+import { HeaderLogo } from "./HeaderLogo";
 
 const meta: Meta<typeof HeaderLogo> = {
   title: "Shared/Header/HeaderLogo",
@@ -29,25 +29,10 @@ export const Playing: Story = {
   },
 };
 
-// A first visit for a person who asked the system for less movement: the
-// blue logo, nothing moves.
+// A first visit under reduced motion: the blue logo, nothing moves.
 export const ReducedMotion: Story = {
   args: {
     playId: "first-visit",
   },
-  beforeEach: () => {
-    const { matchMedia } = window;
-
-    window.matchMedia = (query: string) => {
-      const list = matchMedia.call(window, query);
-
-      return query === REDUCED_MOTION_QUERY
-        ? Object.create(list, { matches: { value: true } })
-        : list;
-    };
-
-    return () => {
-      window.matchMedia = matchMedia;
-    };
-  },
+  beforeEach: () => chooseMotion(true),
 };

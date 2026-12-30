@@ -494,6 +494,47 @@ test.describe("Feature: The landing page of a quiz", () => {
     });
   });
 
+  test("Scenario: A visitor stops everything that moves on the page and starts it again", async ({
+    page,
+  }) => {
+    const examples = page.getByRole("group", { name: "Przykładowe wyniki" });
+    const footer = page.getByRole("contentinfo");
+
+    await test.step("Given the landing page of an identity quiz, on the page's own clock", async () => {
+      await page.clock.install();
+      await mockSurveyApi(page, resultSurveyFixture, resultSectionsFixture);
+      await openPage(page, LANDING_PATH);
+      await expect(examples.getByRole("button").first()).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+    });
+
+    await test.step("When they stop the movement in the footer and time passes", async () => {
+      await footer.getByRole("button", { name: "Zatrzymaj ruch" }).click();
+      await page.clock.fastForward(20_000);
+    });
+
+    await test.step("Then the first example is still chosen", async () => {
+      await expect(examples.getByRole("button").first()).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+    });
+
+    await test.step("When they start it again and a few seconds pass", async () => {
+      await footer.getByRole("button", { name: "Wznów ruch" }).click();
+      await page.clock.fastForward(5000);
+    });
+
+    await test.step("Then the second example is chosen by itself", async () => {
+      await expect(examples.getByRole("button").nth(1)).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+    });
+  });
+
   test("Scenario: With reduced motion the illustrations rest on their last frame at once", async ({
     page,
   }) => {
