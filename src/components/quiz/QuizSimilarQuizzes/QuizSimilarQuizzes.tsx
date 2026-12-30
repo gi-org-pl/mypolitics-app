@@ -11,6 +11,7 @@ import { getComparisonStorage } from "@/utils/comparison/people/getComparisonSto
 import { getQuizzesWithSpecialTag } from "@/utils/quiz-catalogue/getQuizzesWithSpecialTag";
 import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
 import { useQuizCatalogue } from "@/utils/quiz-list/useQuizCatalogue";
+import { useIsHydrated } from "@/utils/router/useIsHydrated";
 
 import { QuizBackground } from "../QuizBackground/QuizBackground";
 import { SIMILAR_QUIZ_COUNT } from "./QuizSimilarQuizzes.constants";
@@ -31,10 +32,13 @@ export const QuizSimilarQuizzes = ({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const catalogue = useQuizCatalogue();
   const isLoading = catalogue.status === "loading";
+  const canReadFinished = useIsHydrated() && !isLoading;
   const finishedIds = useMemo(
     () =>
-      isLoading ? NONE_FINISHED : getFinishedQuizIds(getComparisonStorage()),
-    [isLoading],
+      canReadFinished
+        ? getFinishedQuizIds(getComparisonStorage())
+        : NONE_FINISHED,
+    [canReadFinished],
   );
   const quizzes = getSimilarQuizzes(
     sortQuizzes(

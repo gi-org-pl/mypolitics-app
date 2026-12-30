@@ -45,8 +45,8 @@ const SAMPLE_RESULT = "Przykładowy wynik";
 const FEATURED_SECTION = "Wyróżnione";
 const FEATURED_QUIZZES = ["Quiz Prezydencki 2025", "Polskie Lata 90."];
 const FEATURED_QUIZ_ADDRESS = "/quizzes/prezydencki2025";
-// The grid shows the first five of the other quizzes in the recommended order; a topic or a
-// search looks through every quiz.
+// The grid shows the first five of the other quizzes in the recommended order;
+// a topic or a search looks through every quiz.
 const ELECTIONS = "Wybory";
 const HISTORY = "Historia";
 const TOPIC_NAMES = [
