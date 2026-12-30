@@ -54,6 +54,18 @@ describe("getFittingPhase()", () => {
       ).toBe("results-calculation");
     });
 
+    it("keeps the survey of a study that was taken, and its offer", () => {
+      const taken = {
+        ...done,
+        probe: { surveyId: "probe", isAccepted: true },
+      };
+
+      expect(getFittingPhase(survey, taken, "probe", EMAIL_OFF)).toBe("probe");
+      expect(getFittingPhase(survey, taken, "probe-offer", EMAIL_OFF)).toBe(
+        "probe-offer",
+      );
+    });
+
     it("does not read the phase of the session it is handed", () => {
       expect(done.phase).toBe("demographics");
       expect(
@@ -137,6 +149,31 @@ describe("getFittingPhase()", () => {
           EMAIL_OFF,
         ),
       ).toBe("questions");
+    });
+
+    it("repairs the survey of a study that was not taken, and its offer when there was none", () => {
+      const passed = {
+        ...done,
+        probe: { surveyId: "probe", isAccepted: false },
+      };
+
+      expect(getFittingPhase(survey, passed, "probe", EMAIL_OFF)).toBe(
+        "demographics",
+      );
+      expect(getFittingPhase(survey, done, "probe-offer", EMAIL_OFF)).toBe(
+        "demographics",
+      );
+    });
+
+    it("repairs the survey of a study while a question is open", () => {
+      const taken = {
+        ...midway,
+        probe: { surveyId: "probe", isAccepted: true },
+      };
+
+      expect(getFittingPhase(survey, taken, "probe", EMAIL_OFF)).toBe(
+        "questions",
+      );
     });
 
     it("repairs a card while checkpoints are off", () => {

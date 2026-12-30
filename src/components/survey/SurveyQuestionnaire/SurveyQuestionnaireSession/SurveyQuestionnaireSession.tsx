@@ -1,19 +1,23 @@
-import { use } from "react";
+import { use, useCallback } from "react";
 
 import { AnimatedHeight } from "@/components/shared/AnimatedHeight/AnimatedHeight";
+import { forgetProbeAnswers } from "@/utils/survey/probe-hand-in/forgetProbeAnswers";
 import { LocalSessionContext } from "@/utils/survey/session/localSessionContext";
 import { useSurveySession } from "@/utils/survey/session/useSurveySession";
 import { SurveyQuestionnaireFrame } from "./SurveyQuestionnaireFrame/SurveyQuestionnaireFrame";
+import { SurveyQuestionnaireProbeNote } from "./SurveyQuestionnaireProbeNote/SurveyQuestionnaireProbeNote";
 import { CONTENT_CHANGE_MS } from "./SurveyQuestionnaireSession.constants";
 import type { SurveyQuestionnaireSessionProps } from "./SurveyQuestionnaireSession.types";
 import { SurveyQuestionnaireTransition } from "./SurveyQuestionnaireTransition/SurveyQuestionnaireTransition";
 import { getPhaseContent } from "./utils/getPhaseContent";
 import { getPhaseKey } from "./utils/getPhaseKey";
+import { getProbeFrame } from "./utils/getProbeFrame";
 import { getSurveyFrame } from "./utils/getSurveyFrame";
 import { useContentChange } from "./utils/useContentChange";
 import { useFinish } from "./utils/useFinish";
 import { useLeave } from "./utils/useLeave";
 import { usePhaseFocus } from "./utils/usePhaseFocus";
+import { useProbe } from "./utils/useProbe";
 import { useScreenLock } from "./utils/useScreenLock";
 import { useUndrawnPhase } from "./utils/useUndrawnPhase";
 
@@ -34,7 +38,12 @@ export const SurveyQuestionnaireSession = ({
   onNewerVersionOpen,
 }: SurveyQuestionnaireSessionProps) => {
   const session = useSurveySession(survey);
-  const { contentKey, direction } = useContentChange(session.session);
+  const probe = useProbe(survey, session);
+  const shownProbe = session.session.phase === "probe" ? probe : undefined;
+  const { contentKey, direction } = useContentChange(
+    session.session,
+    shownProbe?.session.session,
+  );
   const { isLocked, lock } = useScreenLock(contentKey);
   const { topRef, contentRef } = usePhaseFocus(contentKey);
   const finish = useFinish(session, onFinish);
@@ -44,16 +53,49 @@ export const SurveyQuestionnaireSession = ({
     use(LocalSessionContext) !== undefined,
   );
 
+  const { back, reset, offerProbe, fillDemographics } = session;
+  const probeSurvey = probe?.survey;
+
+  const stepBack = () =>
+    shownProbe && shownProbe.session.session.entries.length > 0
+      ? shownProbe.session.back()
+      : back();
+
+  // A quiz started over offers the survey anew.
+  const startOver = () => {
+    if (probeSurvey) {
+      forgetProbeAnswers(probeSurvey);
+    }
+
+    reset();
+  };
+
+  // What stands between the last question and the result, in its order: the
+  // survey of a study, when there is one to offer, and the demographics, when
+  // they are not remembered. Each step does nothing once the one before it has
+  // taken the screen.
+  const finishQuestions = useCallback(() => {
+    if (probeSurvey) {
+      offerProbe(probeSurvey);
+    }
+
+    fillDemographics();
+  }, [offerProbe, probeSurvey, fillDemographics]);
+
   useUndrawnPhase(session, Content !== undefined);
 
   return (
     <SurveyQuestionnaireFrame
-      quizName={survey.name ?? ""}
-      frame={getSurveyFrame(survey, session.session)}
+      quizName={(shownProbe?.survey ?? survey).name ?? ""}
+      frame={
+        shownProbe
+          ? getProbeFrame(shownProbe)
+          : getSurveyFrame(survey, session.session)
+      }
       isLocked={isLocked}
       topRef={topRef}
-      onPrevious={session.back}
-      onReset={session.reset}
+      onPrevious={stepBack}
+      onReset={startOver}
     >
       <AnimatedHeight durationMs={CONTENT_CHANGE_MS}>
         <SurveyQuestionnaireTransition
@@ -70,10 +112,13 @@ export const SurveyQuestionnaireSession = ({
               onFinish={finish}
               onLeave={leave}
               onNewerVersionOpen={onNewerVersionOpen}
+              probe={probe}
+              onQuestionsDone={finishQuestions}
             />
           )}
         </SurveyQuestionnaireTransition>
       </AnimatedHeight>
+      <SurveyQuestionnaireProbeNote session={session.session} />
     </SurveyQuestionnaireFrame>
   );
 };

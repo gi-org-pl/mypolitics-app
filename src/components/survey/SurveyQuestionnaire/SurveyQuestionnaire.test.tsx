@@ -1,9 +1,16 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import {
+  SWIPE_CARD_ATTRIBUTE,
+  SWIPE_DEMO_DELAY_MS,
+  SWIPE_LEAVE_MS,
+  SWIPE_STILL_ATTRIBUTE,
+} from "@/constants/survey-swipe";
 import { createResult } from "@/services/api/client/createResult";
+import { getResearchProbe } from "@/services/api/client/getResearchProbe";
 import { getResult } from "@/services/api/client/getResult";
 import {
   CreateResultOutcome,
@@ -11,15 +18,22 @@ import {
   SurveyLoadStatus,
 } from "@/types/survey";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
+import { swipeDemoSeenFlag } from "@/utils/survey/swipe/swipeFlags";
 import { createResultModule } from "@/utils/vitest/results/createResultModule";
+import { stubPointer } from "@/utils/vitest/stubPointer";
+import { createProbeSurvey } from "@/utils/vitest/survey/createProbeSurvey";
 import { createResultLoad } from "@/utils/vitest/survey/createResultLoad";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
+import { createSurveyQuestion } from "@/utils/vitest/survey/createSurveyQuestion";
+import { createSwipeQuestion } from "@/utils/vitest/survey/swipe/createSwipeQuestion";
+import { dispatchTouch } from "@/utils/vitest/survey/swipe/dispatchTouch";
 
 import { SurveyQuestionnaire } from "./SurveyQuestionnaire";
 import type { SurveyQuestionnaireProps } from "./SurveyQuestionnaire.types";
 
 vi.mock("@/services/api/client/createResult");
+vi.mock("@/services/api/client/getResearchProbe");
 vi.mock("@/services/api/client/getResult");
 
 const PROMPT = "Wybierz 1 najważniejszy dla Ciebie temat.";
@@ -62,6 +76,10 @@ const renderScreen = (load: SurveyQuestionnaireProps["load"]) => {
 };
 
 describe("<SurveyQuestionnaire />", () => {
+  beforeEach(() => {
+    vi.mocked(getResearchProbe).mockResolvedValue(undefined);
+  });
+
   afterEach(() => {
     vi.useRealTimers();
     vi.resetAllMocks();
@@ -264,6 +282,142 @@ describe("<SurveyQuestionnaire />", () => {
       expect(onFinish).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledTimes(1);
       expect(onResultOpen).toHaveBeenCalledWith(store.getState().id);
+    });
+  });
+
+  describe("given a quiz answered by swiping, and the survey of a study to offer", () => {
+    const OFFER = /tym badaniu brakuje Twojego głosu/;
+    const SCALE = [
+      "Zdecydowanie tak",
+      "Raczej tak",
+      "Raczej nie",
+      "Zdecydowanie nie",
+    ];
+
+    // The last question of the quiz on a phone. The answers of the survey read
+    // as the four steps of a scale, and have no icons that say so.
+    const renderLastQuestion = async () => {
+      const survey = createQuiz({
+        questions: [createSwipeQuestion("s1"), createSwipeQuestion("s2")],
+      });
+      const probe = createProbeSurvey({
+        id: crypto.randomUUID(),
+        questions: [
+          createSurveyQuestion("p1", SCALE),
+          createSurveyQuestion("p2", SCALE),
+        ],
+      });
+
+      vi.mocked(getResearchProbe).mockResolvedValue(probe);
+
+      const store = getSurveySessionStore(survey);
+
+      store.setState(createStartedSession(survey, 1), true);
+
+      const { container } = renderScreen({
+        status: SurveyLoadStatus.Ready,
+        survey,
+      });
+      const card = container.querySelector(
+        `[${SWIPE_CARD_ATTRIBUTE}]`,
+      ) as HTMLElement;
+
+      card.getBoundingClientRect = () => new DOMRect(20, 100, 360, 400);
+      await wait(0);
+
+      return {
+        card,
+        getSession: store.getState,
+        getProbeSession: getSurveySessionStore(probe).getState,
+      };
+    };
+
+    const wait = (ms: number) =>
+      act(() => vi.advanceTimersByTimeAsync(ms).then(() => undefined));
+
+    // The card goes out of the screen, and the next content arrives on it.
+    const swipeRight = async (card: HTMLElement) => {
+      dispatchTouch(card, "touchstart", [{ x: 200, y: 250 }]);
+      dispatchTouch(card, "touchmove", [{ x: 330, y: 250 }]);
+      dispatchTouch(card, "touchend");
+      await wait(SWIPE_LEAVE_MS + 1000);
+    };
+
+    const press = async (name: string) => {
+      fireEvent.click(screen.getByRole("button", { name }));
+      await wait(1000);
+    };
+
+    beforeEach(() => {
+      vi.useFakeTimers();
+      stubPointer("coarse");
+      swipeDemoSeenFlag.set(true);
+    });
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      localStorage.clear();
+    });
+
+    it("offers the survey when the last question is swiped, with the card at rest again", async () => {
+      const { card, getSession } = await renderLastQuestion();
+
+      await swipeRight(card);
+
+      expect(getSession().entries.at(-1)).toMatchObject({
+        questionId: "s2",
+        answerId: "s2-a2",
+      });
+      expect(getSession().phase).toBe("probe-offer");
+      expect(screen.getByRole("heading", { name: OFFER })).toBeInTheDocument();
+      expect(card.style.transform).toBe("");
+      expect(card.style.opacity).toBe("");
+    });
+
+    it("answers no question of the survey by swiping, and shows no way to", async () => {
+      const { card, getProbeSession } = await renderLastQuestion();
+
+      await swipeRight(card);
+      await press("Biorę udział");
+      swipeDemoSeenFlag.set(false);
+
+      expect(screen.getByText("Stwierdzenie p1.")).toBeInTheDocument();
+      expect(card.style.touchAction).toBe("");
+
+      dispatchTouch(card, "touchstart", [{ x: 200, y: 250 }]);
+      dispatchTouch(card, "touchmove", [{ x: 330, y: 250 }]);
+      expect(card.style.transform).toBe("");
+      dispatchTouch(card, "touchend");
+      await wait(SWIPE_LEAVE_MS + 1000);
+      expect(getProbeSession().entries).toEqual([]);
+
+      await press("Pomiń");
+      await wait(SWIPE_DEMO_DELAY_MS + 100);
+      expect(screen.getByText("Stwierdzenie p2.")).toBeInTheDocument();
+      expect(card.style.transform).toBe("");
+      expect(document.documentElement).not.toHaveAttribute(
+        SWIPE_STILL_ATTRIBUTE,
+      );
+      expect(swipeDemoSeenFlag.get()).toBe(false);
+    });
+
+    it("answers the last question by swiping again after the steps back from the survey", async () => {
+      const { card, getSession } = await renderLastQuestion();
+
+      await swipeRight(card);
+      await press("Biorę udział");
+      await press("Wróć");
+      await press("Poprzednie pytanie");
+
+      expect(getSession().phase).toBe("questions");
+      expect(screen.getByText("Stwierdzenie s2.")).toBeInTheDocument();
+      expect(card.style.touchAction).toBe("pan-y pinch-zoom");
+
+      await swipeRight(card);
+
+      expect(getSession().entries).toHaveLength(2);
+      expect(getSession().phase).toBe("probe-offer");
+      expect(screen.getByRole("heading", { name: OFFER })).toBeInTheDocument();
     });
   });
 

@@ -12,11 +12,13 @@ import type {
 } from "@/types/survey";
 import { getResultLinkUrl } from "@/utils/survey/email-capture/getResultLinkUrl";
 
-// The seven phases of a session, in their fixed order.
+// The phases of a session, in their fixed order.
 export const SURVEY_PHASES: readonly SurveyPhase[] = [
   "category-select",
   "questions",
   "checkpoints",
+  "probe-offer",
+  "probe",
   "demographics",
   "email-capture",
   "results-calculation",
@@ -165,6 +167,9 @@ export const EMAIL_MAX_LENGTH = 254;
 export const SURVEY_SESSION_CONFIG: SurveySessionConfig = {
   isEmailSendingSetUp: RESULT_LINK_URL !== undefined,
 };
+
+// How long the hand-in of a quiz is waited for.
+export const CREATE_RESULT_TIMEOUT_MS = 10_000;
 
 // Reading a result until it is calculated: the pause between the answer to
 // one read and the next read, and how long the reads go on before the wait

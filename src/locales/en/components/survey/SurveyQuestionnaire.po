@@ -73,6 +73,9 @@ msgstr "Let's go"
 #~ msgid "Miasto powyżej 500 tys. mieszkańców"
 #~ msgstr "City of over 500,000 residents"
 
+msgid "Twoich odpowiedzi z badania nie wysłaliśmy i już je usunęliśmy, bo obejmuje ono osoby od 16 lat."
+msgstr "We did not send your answers to the study and have already deleted them, because it covers people aged 16 and over."
+
 msgid "Zobacz wyniki"
 msgstr "See results"
 
@@ -93,6 +96,9 @@ msgstr "Almost done!"
 
 msgid "Prostujemy osie"
 msgstr "Straightening the axes"
+
+msgid "Wybierz wszystkie cztery pola"
+msgstr "Choose all four fields"
 
 msgid "Przeliczamy jeszcze raz"
 msgstr "Counting once more"
@@ -138,3 +144,6 @@ msgstr "Starting the third reading"
 
 #~ msgid "Wyższe"
 #~ msgstr "Higher"
+
+msgid "Wczytywanie badania"
+msgstr "Loading the study"

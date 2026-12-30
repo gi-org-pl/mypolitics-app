@@ -32,6 +32,12 @@ export const PrimaryDisabled: Story = {
   },
 };
 
+export const NoSkip: Story = {
+  args: {
+    onSkip: undefined,
+  },
+};
+
 export const LongLabel: Story = {
   args: {
     primaryLabel: "Wyślij i zobacz swoje pełne wyniki",

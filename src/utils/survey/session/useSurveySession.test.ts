@@ -10,6 +10,7 @@ import {
 } from "@/types/survey";
 import { readRememberedDemographics } from "@/utils/survey/remembered-demographics/readRememberedDemographics";
 import { rememberDemographics } from "@/utils/survey/remembered-demographics/rememberDemographics";
+import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import { createSurveyCategory } from "@/utils/vitest/survey/createSurveyCategory";
 
@@ -331,6 +332,32 @@ describe("useSurveySession()", () => {
     });
   });
 
+  describe("when the survey of a study is offered after the questions", () => {
+    it("applies each action of it to the session", () => {
+      const survey = createQuiz();
+      const { result } = renderSession(survey);
+
+      act(() => {
+        getSurveySessionStore(survey).setState(
+          createStartedSession(survey, 5),
+          true,
+        );
+      });
+      act(() => result.current.offerProbe({ id: "probe" }));
+      expect(result.current.session.phase).toBe("probe-offer");
+
+      act(() => result.current.answerProbeOffer(true));
+      expect(result.current.session.phase).toBe("probe");
+
+      act(() => result.current.leaveProbe());
+      expect(result.current.session.phase).toBe("demographics");
+      expect(result.current.session.probe?.isAccepted).toBe(true);
+
+      act(() => result.current.dropProbe());
+      expect(result.current.session.probe).toBeUndefined();
+    });
+  });
+
   describe("when the session changes", () => {
     it("keeps the actions the same functions", () => {
       const survey = createQuiz();
@@ -342,7 +369,7 @@ describe("useSurveySession()", () => {
       const { session: nextSession, ...nextActions } = result.current;
 
       expect(nextSession).not.toBe(session);
-      expect(Object.keys(actions)).toHaveLength(20);
+      expect(Object.keys(actions)).toHaveLength(25);
 
       for (const [name, action] of Object.entries(actions)) {
         expect(nextActions[name as keyof typeof actions]).toBe(action);
@@ -740,6 +767,7 @@ describe("useSurveySession()", () => {
       act(() => {
         view.result.current.skipCategories();
         for (const _ of survey.questions) view.result.current.skip();
+        view.result.current.fillDemographics();
       });
 
       return view;
@@ -760,21 +788,45 @@ describe("useSurveySession()", () => {
       expect(next.demographics).toEqual(COMPLETE);
     });
 
-    it("fills them in after an answer to the last question too", () => {
+    it("stops after the last question, for what may stand before them", () => {
       rememberDemographics(COMPLETE);
       const survey = createQuiz();
       const { result } = renderSession(survey);
 
       act(() => {
         result.current.skipCategories();
-        result.current.skip();
-        result.current.skip();
-        result.current.skip();
-        result.current.skip();
-        result.current.answer("q5-state");
+        for (const _ of survey.questions) result.current.skip();
+      });
+      expect(result.current.session.phase).toBe("demographics");
+
+      act(() => {
+        result.current.offerProbe({ id: "probe" });
+        result.current.fillDemographics();
+      });
+      expect(result.current.session.phase).toBe("probe-offer");
+    });
+
+    it.each([
+      ["passed", false],
+      ["taken to its end", true],
+    ])("fills them in once the survey of a study is %s", (_name, isTaken) => {
+      rememberDemographics(COMPLETE);
+      const survey = createQuiz();
+      const { result } = renderSession(survey);
+
+      act(() => {
+        result.current.skipCategories();
+        for (const _ of survey.questions) result.current.skip();
+        result.current.offerProbe({ id: "probe" });
+        result.current.answerProbeOffer(isTaken);
+        result.current.leaveProbe();
       });
 
-      expect(result.current.session.phase).toBe("results-calculation");
+      expect(result.current.session).toMatchObject({
+        phase: "results-calculation",
+        areDemographicsGiven: true,
+        demographics: COMPLETE,
+      });
     });
 
     it("asks again at the next quiz after a skip", () => {
@@ -845,6 +897,7 @@ describe("useSurveySession()", () => {
       act(() => {
         result.current.skipCategories();
         for (const _ of survey.questions) result.current.skip();
+        result.current.fillDemographics();
       });
       expect(result.current.session.phase).toBe("demographics");
 

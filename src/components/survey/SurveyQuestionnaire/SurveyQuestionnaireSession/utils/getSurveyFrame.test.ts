@@ -164,6 +164,42 @@ describe("getSurveyFrame()", () => {
     });
   });
 
+  describe("given the survey of a study", () => {
+    const probe = { surveyId: "probe", isAccepted: false };
+
+    it("draws a full bar under the name of the quiz on the offer", () => {
+      expect(
+        getSurveyFrame(survey, inPhase("probe-offer", allDone, { probe })),
+      ).toEqual({
+        progress: { done: allDone, all: allDone },
+        canStepBack: true,
+        canReset: true,
+      });
+    });
+
+    it("draws no bar while the survey is read again", () => {
+      const frame = getSurveyFrame(survey, inPhase("probe", allDone));
+
+      expect(frame.progress).toBeUndefined();
+      expect(frame.previousLabel).toBe(GO_BACK_LABEL);
+    });
+
+    it("names back on the demographics by where it leads", () => {
+      expect(
+        getSurveyFrame(survey, inPhase("demographics", allDone, { probe }))
+          .previousLabel,
+      ).toBe(GO_BACK_LABEL);
+      expect(
+        getSurveyFrame(
+          survey,
+          inPhase("demographics", allDone, {
+            probe: { ...probe, isAccepted: true },
+          }),
+        ).previousLabel,
+      ).toBeUndefined();
+    });
+  });
+
   describe("given demographics", () => {
     it('draws no bar and "Prawie koniec!"', () => {
       expect(getSurveyFrame(survey, inPhase("demographics", allDone))).toEqual({

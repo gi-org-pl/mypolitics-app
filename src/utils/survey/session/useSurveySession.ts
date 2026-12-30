@@ -20,8 +20,13 @@ import { setSessionDemographics } from "@/utils/survey/demographics/setSessionDe
 import { leaveSessionEmailCapture } from "@/utils/survey/email-capture/leaveSessionEmailCapture";
 import { setSessionEmail } from "@/utils/survey/email-capture/setSessionEmail";
 import { stepBack } from "@/utils/survey/phases/stepBack";
+import { answerSessionProbeOffer } from "@/utils/survey/probe/answerSessionProbeOffer";
+import { dropSessionProbe } from "@/utils/survey/probe/dropSessionProbe";
+import { leaveSessionProbe } from "@/utils/survey/probe/leaveSessionProbe";
+import { offerSessionProbe } from "@/utils/survey/probe/offerSessionProbe";
 import { answerQuestion } from "@/utils/survey/questions/answerQuestion";
 import { skipQuestion } from "@/utils/survey/questions/skipQuestion";
+import { fillRememberedDemographics } from "@/utils/survey/remembered-demographics/fillRememberedDemographics";
 import { rememberDemographics } from "@/utils/survey/remembered-demographics/rememberDemographics";
 import { withRememberedDemographics } from "@/utils/survey/remembered-demographics/withRememberedDemographics";
 import { setSessionResultState } from "@/utils/survey/result/setSessionResultState";
@@ -56,7 +61,9 @@ import { resetSession } from "./resetSession";
 // the same functions for as long as the quiz object does.
 //
 // The demographics given once are remembered in the browser, and a later quiz
-// goes past them with the remembered values.
+// goes past them with the remembered values. The last question does not do it
+// by itself: whoever shows the quiz decides what stands between the questions
+// and the demographics, and calls `fillDemographics` when nothing does.
 //
 // In a local run (`LocalSessionContext`) the session is the one of the store
 // the run was given, which is never written to the storage of the tab. It
@@ -79,18 +86,8 @@ export const useSurveySession = (survey: Survey): SurveySessionApi => {
         confirmSessionCategories,
       ),
       skipCategories: bindSessionAction(store, survey, skipSessionCategories),
-      answer: bindSessionAction(
-        store,
-        survey,
-        localStore
-          ? answerQuestion
-          : withRememberedDemographics(answerQuestion),
-      ),
-      skip: bindSessionAction(
-        store,
-        survey,
-        localStore ? skipQuestion : withRememberedDemographics(skipQuestion),
-      ),
+      answer: bindSessionAction(store, survey, answerQuestion),
+      skip: bindSessionAction(store, survey, skipQuestion),
       back: bindSessionAction(store, survey, stepBack),
       showCheckpoint: bindSessionAction(store, survey, showSessionCheckpoint),
       closeCheckpoint: bindSessionAction(store, survey, closeSessionCheckpoint),
@@ -110,6 +107,11 @@ export const useSurveySession = (survey: Survey): SurveySessionApi => {
         setSessionCheckpointRecord,
       ),
       setDemographics: bindSessionAction(store, survey, setSessionDemographics),
+      fillDemographics: () => {
+        if (!localStore) {
+          bindSessionAction(store, survey, fillRememberedDemographics)();
+        }
+      },
       leaveDemographics: (isGiven) => {
         bindSessionAction(store, survey, leaveSessionDemographics)(isGiven);
 
@@ -130,6 +132,22 @@ export const useSurveySession = (survey: Survey): SurveySessionApi => {
         store,
         survey,
         showSessionShortResults,
+      ),
+      offerProbe: bindSessionAction(store, survey, offerSessionProbe),
+      answerProbeOffer: bindSessionAction(
+        store,
+        survey,
+        withRememberedDemographics(answerSessionProbeOffer),
+      ),
+      leaveProbe: bindSessionAction(
+        store,
+        survey,
+        withRememberedDemographics(leaveSessionProbe),
+      ),
+      dropProbe: bindSessionAction(
+        store,
+        survey,
+        withRememberedDemographics(dropSessionProbe),
       ),
       reset: bindSessionAction(store, survey, resetSession),
       // Only the record goes. The session in memory stays, so the screen keeps

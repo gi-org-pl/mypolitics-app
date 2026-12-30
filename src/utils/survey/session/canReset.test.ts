@@ -76,6 +76,19 @@ describe("canReset()", () => {
     });
   });
 
+  describe("given the survey of a study after the questions", () => {
+    it("can reset on its offer and not in the middle of it", () => {
+      const probe = { surveyId: "probe", isAccepted: true };
+
+      expect(canReset({ ...onDemographics, phase: "probe-offer", probe })).toBe(
+        true,
+      );
+      expect(canReset({ ...onDemographics, phase: "probe", probe })).toBe(
+        false,
+      );
+    });
+  });
+
   describe("given a session in results calculation", () => {
     it("can reset in results calculation only when it has failed", () => {
       const states: [SurveyResultState, boolean][] = [

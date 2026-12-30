@@ -36,8 +36,6 @@ export const MIN_LINES = 5;
 // What the field holds. The last line stays current until the run ends.
 export const MAX_LINES = 8;
 
-export const CREATE_RESULT_TIMEOUT_MS = 10_000;
-
 // The purpose of the seeded draw that orders the lines.
 export const RESULTS_CALCULATION_DRAW = "results-calculation";
 

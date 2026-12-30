@@ -10,6 +10,7 @@ export const canReset = (session: SurveySession): boolean => {
           session.prioritizedCategoryIds.length > 0)
       );
     case "checkpoints":
+    case "probe-offer":
     case "demographics":
     case "email-capture":
       return true;
