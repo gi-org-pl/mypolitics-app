@@ -6,8 +6,7 @@ import { toWebAddress } from "@/utils/url/toWebAddress";
 
 // What the build the app runs from was given, as far as anyone can read it
 // from the scripts anyway: its mode, the address of the API, and whether the
-// quiz mocks are on and the optional endpoints are configured - only whether,
-// never their addresses.
+// optional endpoints are configured - only whether, never their addresses.
 export const getBuildFacts = (): BuildFact[] => [
   { id: "mode", value: import.meta.env.MODE },
   {
