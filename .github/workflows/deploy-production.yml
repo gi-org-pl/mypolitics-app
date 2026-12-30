@@ -92,6 +92,7 @@ jobs:
         env:
           VITE_SITE_URL: ${{ env.SITE_URL }}
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+          VITE_GTM_ID: ${{ vars.PRODUCTION_GTM_ID }}
           # The build stops when the API lists fewer quizzes than this, so
           # that a failed reading never takes the pages of quizzes off the
           # site. It is below the number of quizzes, so that a few can be
