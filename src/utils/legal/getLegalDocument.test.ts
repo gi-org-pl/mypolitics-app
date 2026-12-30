@@ -85,6 +85,10 @@ describe("getLegalDocument()", () => {
       expect(document.html).not.toMatch(/<h1\b/);
     });
 
+    it("mentions no domain that no longer resolves", () => {
+      expect(document.html).not.toMatch(/generacjainnowacja.pl|mypolitics.eu/);
+    });
+
     it("links inside the app only to pages the app has", () => {
       const paths: unknown[] = Object.values(PATHS);
 

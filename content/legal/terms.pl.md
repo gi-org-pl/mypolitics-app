@@ -26,7 +26,7 @@ summary: contact | Kontakt | W sprawach serwisu napisz na biuro@mypolitics.pl. |
 ## I. Pojęcia ogólne {#general-terms}
 
 - Regulamin – niniejszy regulamin
-- Serwis – serwis internetowy "myPolitics", działających pod adresami https://mypolitics.pl i https://mypolitics.eu
+- Serwis – serwis internetowy "myPolitics", działających pod adresami https://mypolitics.pl i https://mypolitics.pl
 - Usługodawca – Fundacja Generacja Innowacja, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229, NIP 5214023308.
 - Usługobiorca – każda osoba fizyczna, uzyskująca dostęp do Serwisu i korzystająca z usług świadczonych za pośrednictwem Serwisu przez Usługodawcę.
 - Komunikacja Drogą Elektroniczną – Komunikacja pomiędzy stronami za pośrednictwem poczty elektronicznej (e-mail) oraz formularzy kontaktowych dostępnych na stronie www.
