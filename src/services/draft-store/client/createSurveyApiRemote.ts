@@ -46,9 +46,15 @@ const CHANGE_ERRORS: Record<
   forbidden: "forbidden",
   "not-found": "refused",
   conflict: "not-draft",
+  unreachable: "unreachable",
   failed: "unreachable",
   "not-ready": "not-ready",
 };
+
+// Taking a copy back and deleting it tell an API that refused, in whatever
+// way, from one that did not answer: only then can the copy still go.
+const toCopyRefusal = (error: keyof typeof CHANGE_ERRORS): RemoteError =>
+  error === "failed" ? "refused" : CHANGE_ERRORS[error];
 
 const fail = (
   error: RemoteError,
@@ -255,7 +261,7 @@ export const createSurveyApiRemote = (
     withdraw: async (link) => {
       const change = await changeQuizStatus(http, link.surveyId, "DRAFT");
 
-      if (!change.ok) return fail(CHANGE_ERRORS[change.error]);
+      if (!change.ok) return fail(toCopyRefusal(change.error));
 
       return {
         ok: true,
@@ -308,7 +314,7 @@ export const createSurveyApiRemote = (
       if (removed.ok || removed.error === "not-found")
         return { ok: true, value: undefined };
 
-      return fail(CHANGE_ERRORS[removed.error]);
+      return fail(toCopyRefusal(removed.error));
     },
 
     versionTarget: async (sourceSurveyId) => {

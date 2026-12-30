@@ -297,6 +297,30 @@ describe("<MyQuizzes />", () => {
     });
   });
 
+  describe("when the account keeps the copy of a deleted draft", () => {
+    it("says so above the list, by the quiz's title", async () => {
+      render(
+        {},
+        undefined,
+        createOperations({
+          remove: vi.fn().mockResolvedValue({ keptCopy: "refused" }),
+        }),
+      );
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Więcej: Szkoła marzeń" }),
+      );
+      fireEvent.click(screen.getByRole("menuitem", { name: "Usuń" }));
+      fireEvent.keyDown(screen.getByRole("slider"), { key: "End" });
+
+      expect(await screen.findByRole("alert")).toHaveTextContent(
+        "Szkic „Szkoła marzeń” usunięto, ale quiz na koncie został",
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Zamknij" }));
+      expect(screen.queryByRole("alert")).toBeNull();
+    });
+  });
+
   describe("when a quiz that could not be deleted is filtered out", () => {
     it("leaves the focus alone", async () => {
       render(

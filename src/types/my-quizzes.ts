@@ -6,6 +6,7 @@ import type {
 } from "@/services/owner-quizzes/schemas/ownedQuiz";
 import type { AvatarValue } from "@/types/avatar";
 import type { DraftImportResult } from "@/types/draft-file";
+import type { KeptCopyReason } from "@/types/draft-store";
 
 export type OwnedQuiz = z.infer<typeof ownedQuizSchema>;
 export type OwnedQuizStatus = z.infer<typeof ownedQuizStatusSchema>;
@@ -48,6 +49,7 @@ export interface MyQuiz {
   changedAt: string; // ISO 8601
   questionCount?: number;
   orientationCount?: number;
+  hasAccountCopy?: boolean; // of a draft of this browser: the account has a copy that is deleted with it
 }
 
 export type MyQuizzesSort = "status" | "changed" | "title";
@@ -79,7 +81,13 @@ export type QuizStatusChangeResult =
   | { ok: false; error: "not-ready"; problems: SurveyReviewProblem[] }
   | {
       ok: false;
-      error: "signed-out" | "forbidden" | "not-found" | "conflict" | "failed";
+      error:
+        | "signed-out"
+        | "forbidden"
+        | "not-found"
+        | "conflict"
+        | "unreachable" // no answer came
+        | "failed"; // any other refusal
     };
 
 // What the API answers when the owner starts a new version of a published
@@ -137,7 +145,7 @@ export type MyQuizLayout = "card" | "row";
 export interface MyQuizOperations {
   duplicate: (quizId: string) => Promise<boolean>; // a new draft beside it
   exportFile: (quizId: string) => Promise<boolean>; // saved as a `.json` file
-  remove: (quizId: string) => Promise<boolean>; // a draft of this browser
+  remove: (quizId: string) => Promise<MyQuizRemoval>; // a draft of this browser
   withdrawDraft: (quizId: string) => Promise<boolean>; // a draft of this browser, back from review
   checkDraft: (quizId: string) => Promise<MyQuizDraftCheck | undefined>; // a draft of this browser, before a send
   sendDraft: (quizId: string) => Promise<MyQuizTaskOutcome>; // a draft of this browser, for review
@@ -150,12 +158,30 @@ export interface MyQuizOperations {
   importFile: (file: File) => Promise<DraftImportResult>;
 }
 
+// How deleting a draft of this browser ended: deleted, deleted while the
+// account kept its copy (and why), not deleted, or not deleted because the
+// account did not answer about the copy.
+export type MyQuizRemoval =
+  boolean | "unreachable" | { keptCopy: KeptCopyReason };
+
+// A deleted draft of this browser whose copy the account kept.
+export interface MyQuizKeptCopy {
+  quiz: MyQuiz;
+  reason: KeptCopyReason;
+}
+
 // What the API answers when the owner deletes a draft of the account.
 export type QuizDeleteResult =
   | { ok: true }
   | {
       ok: false;
-      error: "signed-out" | "forbidden" | "not-found" | "conflict" | "failed";
+      error:
+        | "signed-out"
+        | "forbidden"
+        | "not-found"
+        | "conflict"
+        | "unreachable" // no answer came
+        | "failed"; // any other refusal
     };
 
 // What the author can do with a quiz of the list besides opening it; the

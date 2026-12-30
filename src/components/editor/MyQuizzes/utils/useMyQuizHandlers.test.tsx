@@ -298,6 +298,46 @@ describe("useMyQuizHandlers()", () => {
       expect(onStale).not.toHaveBeenCalled();
     });
 
+    it("says when the account did not answer about the draft's copy", async () => {
+      const { result, onStale } = render({
+        operations: createOperations({
+          remove: vi.fn().mockResolvedValue("unreachable"),
+        }),
+      });
+
+      act(() => result.current.handlers.onDelete(DEVICE_DRAFT));
+      await act(async () => result.current.confirmDelete());
+
+      expect(result.current.failure).toMatchObject({
+        quizKey: "device-d1",
+        kind: "delete",
+        reason: "unreachable",
+      });
+      expect(result.current.keptCopy).toBeUndefined();
+      expect(onStale).not.toHaveBeenCalled();
+    });
+
+    it("tells which draft left its copy on the account, until put away", async () => {
+      const { result, onStale } = render({
+        operations: createOperations({
+          remove: vi.fn().mockResolvedValue({ keptCopy: "forbidden" }),
+        }),
+      });
+
+      act(() => result.current.handlers.onDelete(DEVICE_DRAFT));
+      await act(async () => result.current.confirmDelete());
+
+      expect(result.current.failure).toBeUndefined();
+      expect(result.current.keptCopy).toEqual({
+        quiz: DEVICE_DRAFT,
+        reason: "forbidden",
+      });
+      expect(onStale).toHaveBeenCalledTimes(1);
+
+      act(() => result.current.dismissKeptCopy());
+      expect(result.current.keptCopy).toBeUndefined();
+    });
+
     it("deletes a draft of the account on the API and reads the list again", async () => {
       const { result, operations, onStale } = render();
 
@@ -333,6 +373,7 @@ describe("useMyQuizHandlers()", () => {
       ["conflict", "conflict", 1],
       ["signed-out", undefined, 1],
       ["forbidden", "forbidden", 0],
+      ["unreachable", "unreachable", 0],
       ["failed", undefined, 0],
     ] as const)(
       "leaves a failure when the API answers %s",

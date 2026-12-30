@@ -16,13 +16,13 @@ import type { MyQuiz, MyQuizHandlers } from "@/types/my-quizzes";
 // What the "more" menu of a quiz offers besides its main action, by where
 // the quiz is kept and its status. A draft of this browser can be tried,
 // duplicated, saved as a file and deleted; while it waits for review it can
-// be taken back instead of deleted. A quiz of the account can be sent for
-// review or taken back - the only status changes the API leaves to its
-// owner - and copied into this browser; a draft of the account, also one
-// sent back for fixes, can be deleted, and a published one opens its page
-// at its address (#837) and can be edited as a new version, which keeps
-// taking answers until the new one is published. A draft of this browser
-// that became such a quiz offers both too, once the account's list has it.
+// be taken back too. A quiz of the account can be sent for review or taken
+// back - the only status changes the API leaves to its owner - and copied
+// into this browser; a draft of the account, also one sent back for fixes,
+// can be deleted, and a published one opens its page at its address (#837)
+// and can be edited as a new version, which keeps taking answers until the
+// new one is published. A draft of this browser that became such a quiz
+// offers both too, once the account's list has it.
 export const getMyQuizMenuItems = (
   quiz: MyQuiz,
   i18n: I18n,
@@ -94,7 +94,7 @@ export const getMyQuizMenuItems = (
 
   if (quiz.source === "device") {
     if (quiz.status === "in-review")
-      return [tryOut, withdraw, duplicate, exportFile];
+      return [tryOut, withdraw, duplicate, exportFile, remove];
 
     const isPublished =
       quiz.status === "published" || quiz.status === "unlisted";

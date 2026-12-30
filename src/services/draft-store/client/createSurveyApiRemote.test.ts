@@ -1073,6 +1073,20 @@ describe("createSurveyApiRemote()", () => {
       });
     });
 
+    it.each([404, 500])(
+      "is refused when the API answers %i",
+      async (status) => {
+        const { remote } = setup({
+          "PUT /v1/survey/api-old/status": createApiReply(status),
+        });
+
+        await expect(remote.withdraw(sentLink())).resolves.toMatchObject({
+          ok: false,
+          error: "refused",
+        });
+      },
+    );
+
     it("is unreachable when the API cannot be reached", async () => {
       const { remote } = setup({
         "PUT /v1/survey/api-old/status": createApiError("ERR_NETWORK"),
@@ -1105,7 +1119,8 @@ describe("createSurveyApiRemote()", () => {
       [401, "signed-out"],
       [403, "forbidden"],
       [409, "not-draft"],
-      [500, "unreachable"],
+      [429, "refused"],
+      [500, "refused"],
     ])("answers %i as %s", async (status, error) => {
       const { remote } = setup({
         "DELETE /v1/survey/api-old": createApiReply(status),
@@ -1114,6 +1129,17 @@ describe("createSurveyApiRemote()", () => {
       await expect(remote.remove(sentLink())).resolves.toMatchObject({
         ok: false,
         error,
+      });
+    });
+
+    it("is unreachable when no answer comes", async () => {
+      const { remote } = setup({
+        "DELETE /v1/survey/api-old": createApiError("ERR_NETWORK"),
+      });
+
+      await expect(remote.remove(sentLink())).resolves.toMatchObject({
+        ok: false,
+        error: "unreachable",
       });
     });
   });
