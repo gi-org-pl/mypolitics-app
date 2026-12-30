@@ -7,6 +7,10 @@ import { describe, expect, it } from "vitest";
 
 import { compileMessagesPlugin } from "./compileMessagesPlugin";
 
+// Spelled in parts: written out, the imports would make this file a source of
+// texts for the catalogues itself.
+const LINGUI = ["@", "lingui"].join("");
+
 const transform = (source: string, descriptorFields = "message") =>
   transformSync(source, {
     filename: "Example.tsx",
@@ -22,7 +26,7 @@ const transform = (source: string, descriptorFields = "message") =>
 const readMessage = (expression: string): MessageDescriptor =>
   runInThisContext(
     transform(
-      `import { msg, plural } from "@lingui/core/macro"; ${expression};`,
+      `import { msg, plural } from "${LINGUI}/core/macro"; ${expression};`,
     ),
   );
 
@@ -79,7 +83,7 @@ describe("compileMessagesPlugin()", () => {
     it("compiles it as well", () => {
       expect(
         transform(
-          'import { Trans } from "@lingui/react/macro"; const Example = ({ count }) => <Trans>Masz <b>{count}</b> pytań</Trans>;',
+          `import { Trans } from "${LINGUI}/react/macro"; const Example = ({ count }) => <Trans>Masz <b>{count}</b> pytań</Trans>;`,
         ),
       ).toContain('message: ["Masz <0>", ["count"], "</0> pytań"]');
     });
@@ -89,7 +93,7 @@ describe("compileMessagesPlugin()", () => {
     it("fails when the macros left out its text", () => {
       expect(() =>
         transform(
-          'import { msg } from "@lingui/core/macro"; msg`Rozpocznij quiz`;',
+          `import { msg } from "${LINGUI}/core/macro"; msg\`Rozpocznij quiz\`;`,
           "id-only",
         ),
       ).toThrow("This message has no source text.");
@@ -98,7 +102,7 @@ describe("compileMessagesPlugin()", () => {
     it("fails when its text does not compile", () => {
       expect(() =>
         transform(
-          'import { msg } from "@lingui/core/macro"; msg({ message: "Masz {count" });',
+          `import { msg } from "${LINGUI}/core/macro"; msg({ message: "Masz {count" });`,
         ),
       ).toThrow("This message does not compile");
     });
