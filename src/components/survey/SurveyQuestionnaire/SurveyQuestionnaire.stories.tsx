@@ -51,9 +51,9 @@ const toSwipeStory = (
   { isMotionReduced = false, isDemoSeen = true } = {},
 ): Story => ({
   ...toStory(fixture),
-  // A card held past the edge of the screen does not make the page wider.
+  // The card is cut off at the edge of the screen, past the margin of a story.
   decorators: (Story) => (
-    <div className="overflow-x-clip">
+    <div className="-mx-4 overflow-x-clip px-4">
       <Story />
     </div>
   ),
