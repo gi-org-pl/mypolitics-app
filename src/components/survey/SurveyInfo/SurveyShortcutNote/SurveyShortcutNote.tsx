@@ -11,7 +11,8 @@ import { useShortcutHint } from "@/utils/survey/shortcuts/useShortcutHint";
 
 // The key that shows the shortcuts of the questionnaire while it is held:
 // Ctrl, or the Command sign on an Apple keyboard. Its cap is filled for as
-// long as they are shown. Nothing without a keyboard.
+// long as they are shown. Nothing without a keyboard, nor in a window as narrow
+// as a phone, where it would push the text of the save to a third line.
 export const SurveyShortcutNote = () => {
   const ref = useRef<HTMLParagraphElement>(null);
   const isHeld = useShortcutHint(ref);
@@ -19,7 +20,7 @@ export const SurveyShortcutNote = () => {
   if (!useHasKeyboard()) return null;
 
   return (
-    <p ref={ref} className="flex items-center gap-2">
+    <p ref={ref} className="hidden items-center gap-2 md:flex">
       <Trans>Skróty</Trans>
       <kbd
         data-held={isHeld}
