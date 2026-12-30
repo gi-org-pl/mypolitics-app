@@ -13,6 +13,7 @@ import {
   SEND_IN_USE_MESSAGE,
   SEND_LANGUAGE_MESSAGE,
 } from "@/constants/send-for-review";
+import type { KeptCopyReason } from "@/types/draft-store";
 import type {
   MyQuizFailureReason,
   MyQuizStatus,
@@ -239,6 +240,7 @@ export const MY_QUIZ_FAILURE_REASON_MESSAGES: Partial<
   delete: {
     conflict: msg`Tego quizu nie da się już usunąć - ma odpowiedzi albo zmienił się w międzyczasie.`,
     forbidden: msg`Nie możesz usunąć tego quizu.`,
+    unreachable: msg`Nie usunięto: sprawdź połączenie z internetem i spróbuj ponownie.`,
   },
   send: {
     forbidden: msg`Nie możesz wysłać tego quizu do sprawdzenia.`,
@@ -253,6 +255,22 @@ export const MY_QUIZ_FAILURE_REASON_MESSAGES: Partial<
     forbidden: msg`Nie możesz wycofać tego quizu ze sprawdzania.`,
     "signed-out": SESSION_ENDED_MESSAGE,
   },
+};
+
+// What the author is told when a draft is deleted and its copy on the account
+// stays, by the reason it stays.
+export const MY_QUIZ_KEPT_COPY_MESSAGES: Record<
+  KeptCopyReason,
+  (title: string) => MessageDescriptor
+> = {
+  "signed-out": (title) =>
+    msg`Szkic „${title}” usunięto, ale quiz na koncie został: zaloguj się, aby go usunąć.`,
+  forbidden: (title) =>
+    msg`Szkic „${title}” usunięto, ale wysłany quiz został: nie należy do Twojego konta.`,
+  "not-draft": (title) =>
+    msg`Szkic „${title}” usunięto, ale quiz na koncie został: ma już odpowiedzi albo zmienił status.`,
+  refused: (title) =>
+    msg`Szkic „${title}” usunięto, ale quiz na koncie został: serwis nie przyjął usunięcia.`,
 };
 
 // What the author is told when the one quiz file they picked did not become

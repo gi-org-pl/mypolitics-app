@@ -7,10 +7,11 @@ import type { MyQuizDeleteModalProps } from "./MyQuizDeleteModal.types";
 
 // Asks before a draft is deleted, as the editor asks before it deletes
 // anything (the shared slide-to-confirm): the quiz by its title, what goes
-// with it - from this device, or from the account for good - and the
-// slider. Open while a quiz is given.
+// with it - from this device, with its copy on the account, or from the
+// account for good - and the slider. Open while a quiz is given.
 export const MyQuizDeleteModal = ({
   quiz,
+  isSignedOut = false,
   onConfirm,
   onCancel,
 }: MyQuizDeleteModalProps) => {
@@ -28,6 +29,8 @@ export const MyQuizDeleteModal = ({
               <MyQuizDeleteDescription
                 questionCount={quiz.questionCount ?? 0}
                 orientationCount={quiz.orientationCount ?? 0}
+                hasAccountCopy={quiz.hasAccountCopy && !isSignedOut}
+                isInReview={quiz.status === "in-review"}
               />
             )
       }

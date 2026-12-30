@@ -10,7 +10,8 @@ export const sendQuizToReview = async (
 ): Promise<boolean> => {
   const sent = await changeQuizStatus(http, surveyId, "READY_FOR_REVIEW");
 
-  if (sent.ok || sent.error !== "failed") return sent.ok;
+  if (sent.ok || (sent.error !== "failed" && sent.error !== "unreachable"))
+    return sent.ok;
 
   return (await changeQuizStatus(http, surveyId, "READY_FOR_REVIEW")).ok;
 };
