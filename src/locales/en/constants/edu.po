@@ -31,8 +31,8 @@ msgstr "Knows what they think about a topic and why - not only what they know ab
 msgid "Jak prowadzić dyskusję bezpiecznie i neutralnie."
 msgstr "How to lead a discussion safely and neutrally."
 
-msgid "Jak powstają pytania i wyniki, i czego quiz nie mówi o człowieku."
-msgstr "How questions and results are made, and what a quiz does not say about a person."
+#~ msgid "Jak powstają pytania i wyniki, i czego quiz nie mówi o człowieku."
+#~ msgstr "How questions and results are made, and what a quiz does not say about a person."
 
 #~ msgid "Witkacy bez tajemnic"
 #~ msgstr "Witkacy uncovered"
@@ -79,6 +79,9 @@ msgstr "Worksheet for scenario 1"
 #~ msgid "Scenariusz: Polska i jej sąsiedzi"
 #~ msgstr "Lesson plan: Poland and its neighbours"
 
+msgid "Do czego służą, jakie są ich rodzaje i jak działa informacja zwrotna."
+msgstr "What they are for, what kinds there are and how feedback works."
+
 msgid "Na przykład prawa obywatela UE albo zadania samorządu gminnego."
 msgstr "For example, the rights of an EU citizen or the tasks of a municipality."
 
@@ -93,6 +96,9 @@ msgstr "Local community and local government"
 
 msgid "Zaufanie do instytucji"
 msgstr "Trust in institutions"
+
+msgid "Wyniki quizów wiedzy i światopoglądowych, osie, wyniki zbiorcze i pytania do dyskusji."
+msgstr "The results of knowledge and worldview quizzes, axes, group results and discussion questions."
 
 msgid "Co młodzi wiedzą o swoich prawach i jak z nich korzystają."
 msgstr "What young people know about their rights and how they use them."
@@ -142,6 +148,9 @@ msgstr "Justifies their position and listens to the arguments of people who disa
 msgid "Jak przeprowadzić quiz w klasie"
 msgstr "How to run a quiz in class"
 
+msgid "W samorządzie uczniowskim, organizacjach pozarządowych i radach młodzieżowych."
+msgstr "In student councils, NGOs and youth councils."
+
 #~ msgid "Stowarzyszenie Nowa Polska Organizacja"
 #~ msgstr "Nowa Polska Organizacja Association"
 
@@ -153,6 +162,9 @@ msgstr "Poland in Europe"
 
 #~ msgid "Dla liderów młodzieżowych"
 #~ msgstr "For youth leaders"
+
+msgid "Czym jest platforma i do czego można jej użyć w edukacji obywatelskiej."
+msgstr "What the platform is and what it can be used for in civic education."
 
 #~ msgid "Dla kogo i po co"
 #~ msgstr "Who it is for and why"
@@ -196,8 +208,8 @@ msgstr "How to talk about views"
 #~ msgid "Scenariusz: Quiz „Samorząd” przed konsultacjami"
 #~ msgstr "Lesson plan: The \"Samorząd\" quiz before a consultation"
 
-msgid "Quiz, który uczy: wiele pytań ma wyjaśnienie tematu."
-msgstr "A quiz that teaches: many questions explain their topic."
+#~ msgid "Quiz, który uczy: wiele pytań ma wyjaśnienie tematu."
+#~ msgstr "A quiz that teaches: many questions explain their topic."
 
 msgid "Klasa VIII szkoły podstawowej"
 msgstr "Primary school, year 8"
@@ -235,8 +247,8 @@ msgstr "Worksheet for scenario 3"
 msgid "Scenariusz 1: Polska i jej sąsiedzi"
 msgstr "Lesson plan 1: Poland and its neighbours"
 
-msgid "Przygotowanie, wypełnienie i zebranie wyników w 45 minut."
-msgstr "Preparing, taking the quiz and collecting the results in 45 minutes."
+#~ msgid "Przygotowanie, wypełnienie i zebranie wyników w 45 minut."
+#~ msgstr "Preparing, taking the quiz and collecting the results in 45 minutes."
 
 msgid "Organizacje pozarządowe"
 msgstr "Non-governmental organisations"
@@ -256,8 +268,8 @@ msgstr "Scenario 2: The EU in practice"
 msgid "Jak działa myPolitics"
 msgstr "How myPolitics works"
 
-msgid "W szkole i w organizacjach: na lekcji, w samorządzie, w radzie młodzieżowej."
-msgstr "In schools and organisations: in class, in the student council, in the youth council."
+#~ msgid "W szkole i w organizacjach: na lekcji, w samorządzie, w radzie młodzieżowej."
+#~ msgstr "In schools and organisations: in class, in the student council, in the youth council."
 
 #~ msgid "Quiz „Samorząd” przed konsultacjami"
 #~ msgstr "The \"Samorząd\" quiz before a consultation"
@@ -268,8 +280,8 @@ msgstr "December 2026"
 #~ msgid "Czy naprawdę znasz Polskę?"
 #~ msgstr "Do you really know Poland?"
 
-msgid "Co znaczą osie i dopasowania, i jak omówić je z grupą."
-msgstr "What the axes and matches mean, and how to discuss them with a group."
+#~ msgid "Co znaczą osie i dopasowania, i jak omówić je z grupą."
+#~ msgstr "What the axes and matches mean, and how to discuss them with a group."
 
 msgid "Czy i dlaczego młodzi głosują, a co ich od tego odciąga."
 msgstr "Whether and why young people vote, and what keeps them from it."
@@ -288,6 +300,9 @@ msgstr "Engaged and passive attitudes"
 
 msgid "Samorząd, rady młodzieżowe, sprawy najbliższej okolicy."
 msgstr "Local government, youth councils, the matters of the neighbourhood."
+
+msgid "Przygotowanie, wprowadzenie, przebieg i podsumowanie quizu."
+msgstr "Preparing, introducing, running and wrapping up a quiz."
 
 msgid "Zastosowanie quizów"
 msgstr "Using the quizzes"

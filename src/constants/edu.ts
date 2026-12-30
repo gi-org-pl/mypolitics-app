@@ -160,19 +160,19 @@ export const EDU_GUIDE_CHAPTERS: EduCardItem[] = [
     id: "platform",
     icon: "service",
     heading: msg`Jak działa myPolitics`,
-    text: msg`Jak powstają pytania i wyniki, i czego quiz nie mówi o człowieku.`,
+    text: msg`Czym jest platforma i do czego można jej użyć w edukacji obywatelskiej.`,
   },
   {
     id: "educational-quizzes",
     icon: "rules",
     heading: msg`Czym są quizy edukacyjne`,
-    text: msg`Quiz, który uczy: wiele pytań ma wyjaśnienie tematu.`,
+    text: msg`Do czego służą, jakie są ich rodzaje i jak działa informacja zwrotna.`,
   },
   {
     id: "in-class",
     icon: "time",
     heading: msg`Jak przeprowadzić quiz w klasie`,
-    text: msg`Przygotowanie, wypełnienie i zebranie wyników w 45 minut.`,
+    text: msg`Przygotowanie, wprowadzenie, przebieg i podsumowanie quizu.`,
   },
   {
     id: "conversation",
@@ -184,13 +184,13 @@ export const EDU_GUIDE_CHAPTERS: EduCardItem[] = [
     id: "results",
     icon: "data",
     heading: msg`Jak czytać i omawiać wyniki`,
-    text: msg`Co znaczą osie i dopasowania, i jak omówić je z grupą.`,
+    text: msg`Wyniki quizów wiedzy i światopoglądowych, osie, wyniki zbiorcze i pytania do dyskusji.`,
   },
   {
     id: "uses",
     icon: "purpose",
     heading: msg`Zastosowanie quizów`,
-    text: msg`W szkole i w organizacjach: na lekcji, w samorządzie, w radzie młodzieżowej.`,
+    text: msg`W samorządzie uczniowskim, organizacjach pozarządowych i radach młodzieżowych.`,
   },
 ];
 

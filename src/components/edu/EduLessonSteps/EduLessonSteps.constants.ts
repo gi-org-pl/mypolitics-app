@@ -17,7 +17,7 @@ export const EDU_LESSON_STEPS: EduLessonStepItem[] = [
   },
   {
     id: "quiz",
-    title: msg`Quiz - ok. 10 minut`,
+    title: msg`Quiz - 5-10 minut`,
     text: msg`Uczniowie odpowiadają sami, we własnym tempie. Wiele pytań ma wyjaśnienie tematu.`,
   },
   {

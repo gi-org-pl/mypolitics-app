@@ -1,9 +1,9 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 
-import posterPicture from "@/assets/images/edu/poster.png";
-import scenarioPicture from "@/assets/images/edu/scenario-first-page.png";
-import worksheetPicture from "@/assets/images/edu/worksheet-first-page.png";
+import posterPicture from "@/assets/images/edu/poster.webp";
+import scenarioPicture from "@/assets/images/edu/scenario-first-page.webp";
+import worksheetPicture from "@/assets/images/edu/worksheet-first-page.webp";
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
 
 import { EduMaterialsPreviewItem } from "./EduMaterialsPreviewItem/EduMaterialsPreviewItem";
