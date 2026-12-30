@@ -17,6 +17,9 @@ const NOT_FOUND_HEADING = /To jest błąd 404/;
 const TALL_WINDOW = { width: 1280, height: 1600 };
 const LOW_WINDOW = { width: 1280, height: 320 };
 const NARROW_WINDOW = { width: 360, height: 740 };
+// The narrowest window with the logos and the links of the footer in one row.
+const TABLET_WINDOW = { width: 768, height: 1024 };
+const GI_LOGO_WIDTH = 50;
 
 const expectHeaderNavigation = async (page: Page) => {
   const navigation = page.getByRole("banner").getByRole("navigation");
@@ -83,6 +86,28 @@ test.describe("Feature: Application shell", () => {
 
         expect(footer.y + footer.height).toBeCloseTo(TALL_WINDOW.height, 0);
       }).toPass();
+    });
+  });
+
+  test("Scenario: The links of the footer leave the logos their place on a tablet", async ({
+    page,
+  }) => {
+    const footer = page.getByRole("contentinfo");
+
+    await test.step("Given a user opens a page with the longest row of links in the footer", async () => {
+      await page.setViewportSize(TABLET_WINDOW);
+      await openPage(page, HOME_PATH);
+      await expect(
+        footer.getByRole("button", { name: "Zatrzymaj ruch" }),
+      ).toBeVisible();
+    });
+
+    await test.step("Then the foundation's logo has its full width", async () => {
+      const logo = await footer
+        .getByRole("img", { name: "Generacja Innowacja" })
+        .boundingBox();
+
+      expect(logo?.width).toBeCloseTo(GI_LOGO_WIDTH, 0);
     });
   });
 

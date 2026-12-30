@@ -1,6 +1,8 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import pauseIcon from "@/assets/icons/pause.svg";
+import playIcon from "@/assets/icons/play.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { MOTION_PAUSE_STORAGE_KEY } from "@/constants/motion";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -50,6 +52,19 @@ describe("<FooterMotionButton />", () => {
       expect(
         screen.getByRole("button", { name: "Zatrzymaj ruch" }),
       ).toBeInTheDocument();
+    });
+
+    it("carries the pause sign while things move and the play sign while they do not", () => {
+      stubReducedMotion(false);
+      renderButton();
+
+      const icon = screen.getByRole("button").firstElementChild as HTMLElement;
+
+      expect(pauseIcon).not.toBe(playIcon);
+      expect(icon.style.maskImage).toBe(`url("${pauseIcon}")`);
+
+      press("Zatrzymaj ruch");
+      expect(icon.style.maskImage).toBe(`url("${playIcon}")`);
     });
 
     it("shows keyboard focus as the shared outline", () => {

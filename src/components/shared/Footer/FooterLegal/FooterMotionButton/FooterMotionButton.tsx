@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 
 import pauseIcon from "@/assets/icons/pause.svg";
-import resumeIcon from "@/assets/icons/reset.svg";
+import playIcon from "@/assets/icons/play.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { FOOTER_LINK_CLASS_NAME } from "@/constants/layout";
@@ -31,7 +31,7 @@ export const FooterMotionButton = () => {
       <span
         aria-hidden="true"
         className={`${BUTTON_ICON_MASK_CLASS_NAME} size-3.5 mask-contain`}
-        style={getIconMaskStyle(isReduced ? resumeIcon : pauseIcon)}
+        style={getIconMaskStyle(isReduced ? playIcon : pauseIcon)}
       />
       {isReduced ? t`Wznów ruch` : t`Zatrzymaj ruch`}
     </button>
