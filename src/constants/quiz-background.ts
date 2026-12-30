@@ -127,5 +127,8 @@ export const QUIZ_BACKGROUND_HEIGHT_HEADROOM = 1.2;
 // A new picture is drawn only once the band has kept one size this long, so
 // a resize or a height transition draws once at its end, not on every frame.
 export const QUIZ_BACKGROUND_REDRAW_DELAY_MS = 200;
+// A picture shorter than its place - a band that is still growing - runs out
+// into the base over at most this height.
+export const QUIZ_BACKGROUND_SOFT_EDGE_PX = 96;
 // The marker of the tonal slot of the palette.
 export const QUIZ_BACKGROUND_TONE = "tone";
