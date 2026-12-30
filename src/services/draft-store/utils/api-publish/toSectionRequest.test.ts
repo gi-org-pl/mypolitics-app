@@ -126,25 +126,29 @@ describe("toSectionRequest()", () => {
   });
 
   describe("given a module that says how its axes are read", () => {
-    it.each(["separate", { pl: "separate" }])(
-      "leaves the setting out, as the API refuses it: %j",
-      (value) => {
-        const request = toSectionRequest(
-          module({
-            type: "double_axis",
-            values: [
-              { key: "axisScale", value },
-              { key: "marker", value: 40 },
-            ],
-          }),
-          0,
-          languages,
-        );
+    it("sends the setting with the others", () => {
+      const request = toSectionRequest(
+        module({
+          type: "double_axis",
+          values: [{ key: "axisScale", value: "separate" }],
+        }),
+        0,
+        languages,
+      );
 
-        expect(request.config).toEqual([{ key: "marker", value: 40 }]);
-        expect(request.copies).toEqual([]);
-      },
-    );
+      expect(request.config).toEqual([{ key: "axisScale", value: "separate" }]);
+      expect(request.copies).toEqual([]);
+    });
+
+    it("sends nothing for a module that leaves the setting out", () => {
+      const request = toSectionRequest(
+        module({ type: "double_axis", values: [] }),
+        0,
+        languages,
+      );
+
+      expect(request.config).toEqual([]);
+    });
   });
 
   describe("given another module with a name of the comparison", () => {

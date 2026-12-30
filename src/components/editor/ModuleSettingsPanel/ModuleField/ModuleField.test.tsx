@@ -164,6 +164,9 @@ describe("<ModuleField />", () => {
     ["lowMatch", "header", "Pokaż lidera", "named"],
     ["selection", "horizontal_bar", "Powiązane z liderem", "linked_to_leader"],
     ["groupBy", "multi_axis", "Kategoriami", "category"],
+    ["axisScale", "double_axis", "Każda osobno", "separate"],
+    ["axisScale", "multi_axis", "Każda osobno", "separate"],
+    ["axisScale", "nolan_chart", "Każda osobno", "separate"],
   ] as const)("given the %s field", (field, type, choice, value) => {
     it("writes the picked choice under its key", () => {
       const { onValueChange } = renderField(field, type);

@@ -15,6 +15,7 @@ export type ModuleSettingsFieldId =
   | "lowMatch"
   | "selection"
   | "groupBy"
+  | "axisScale"
   | "visibleRows"
   | "marker"
   | "label.link"
@@ -29,8 +30,15 @@ export const MODULE_SETTINGS_FIELDS: Record<
 > = {
   header: ["orientations", "lowMatch", "label.link", "description"],
   single_axis: ["orientation", "marker", "description"],
-  double_axis: ["axis", "editAxes", "marker", "description"],
-  multi_axis: ["axes", "groupBy", "marker", "editAxes", "description"],
+  double_axis: ["axis", "editAxes", "axisScale", "marker", "description"],
+  multi_axis: [
+    "axes",
+    "groupBy",
+    "axisScale",
+    "marker",
+    "editAxes",
+    "description",
+  ],
   horizontal_bar: [
     "orientations",
     "selection",
@@ -39,7 +47,7 @@ export const MODULE_SETTINGS_FIELDS: Record<
     "label.empty",
     "description",
   ],
-  nolan_chart: ["compass", "editAxes", "description"],
+  nolan_chart: ["compass", "editAxes", "axisScale", "description"],
   archetype: ["orientations", "lowMatch", "description"],
   traits: ["orientations", "description"],
 };
@@ -61,6 +69,10 @@ export const MODULE_CHOICE_FIELDS = {
   groupBy: {
     label: msg`Grupuj`,
     choices: { none: msg`Bez grup`, category: msg`Kategoriami` },
+  },
+  axisScale: {
+    label: msg`Procenty stron`,
+    choices: { proportional: msg`Razem 100%`, separate: msg`Każda osobno` },
   },
 } as const satisfies Record<
   string,

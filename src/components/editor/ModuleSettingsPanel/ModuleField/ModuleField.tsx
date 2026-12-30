@@ -85,7 +85,8 @@ export const ModuleField = ({
     }
     case "lowMatch":
     case "selection":
-    case "groupBy": {
+    case "groupBy":
+    case "axisScale": {
       return (
         <ModuleChoiceField
           choiceKey={field}

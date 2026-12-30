@@ -46,6 +46,29 @@ describe("<ModuleChoiceField />", () => {
     });
   });
 
+  describe("given the axisScale key", () => {
+    it.each([
+      [[], "Razem 100%"],
+      [[{ key: "axisScale", value: "separate" }], "Każda osobno"],
+    ])("shows how %j reads the two sides of an axis", (values, choice) => {
+      renderWithI18n(
+        <ModuleChoiceField
+          choiceKey="axisScale"
+          module={{ values }}
+          onChange={vi.fn()}
+        />,
+      );
+
+      expect(screen.getByText("Procenty stron")).toBeTruthy();
+      expect(screen.getAllByRole("radio")).toHaveLength(2);
+      expect(
+        screen
+          .getByRole("radio", { name: choice })
+          .getAttribute("aria-checked"),
+      ).toBe("true");
+    });
+  });
+
   describe("given a module that holds a choice", () => {
     it("shows that choice as selected", () => {
       renderWithI18n(
