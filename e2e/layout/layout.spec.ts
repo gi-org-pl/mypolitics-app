@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Page, type Route, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "./openPage";
@@ -13,6 +13,7 @@ const DATA_ADDRESS = "https://data.mypolitics.pl";
 const OPEN_MENU_NAME = "Otwórz menu nawigacji";
 const NAVIGATION_LINKS = ["Edu", "Dane", "Quizy"];
 const FOOTER_LINKS = ["Regulamin", "Prywatność", "O nas"];
+const MOTION_BUTTON = /ruch$/;
 const NOT_FOUND_HEADING = /To jest błąd 404/;
 const TALL_WINDOW = { width: 1280, height: 1600 };
 const LOW_WINDOW = { width: 1280, height: 320 };
@@ -20,6 +21,14 @@ const NARROW_WINDOW = { width: 360, height: 740 };
 // The narrowest window with the logos and the links of the footer in one row.
 const TABLET_WINDOW = { width: 768, height: 1024 };
 const GI_LOGO_WIDTH = 50;
+// Pages with the stop-motion button, which only the app can put in the footer.
+const MOVING_PAGES = [
+  { path: "/", reducedMotion: "no-preference" },
+  { path: "/", reducedMotion: "reduce" },
+  { path: "/quizzes", reducedMotion: "no-preference" },
+  { path: "/edu", reducedMotion: "no-preference" },
+  { path: "/create", reducedMotion: "no-preference" },
+] as const;
 
 const expectHeaderNavigation = async (page: Page) => {
   const navigation = page.getByRole("banner").getByRole("navigation");
@@ -35,6 +44,42 @@ const expectFooter = async (page: Page) => {
   for (const name of FOOTER_LINKS) {
     await expect(footer.getByRole("link", { name })).toBeVisible();
   }
+};
+
+// Keeps the app away, so the page stays as it was prerendered.
+const holdScripts = (route: Route) =>
+  route.request().resourceType() === "script"
+    ? route.abort()
+    : route.fallback();
+
+// Where each link and the consent button stand in the footer, in a wide window
+// and on a phone: in the footer, because the page above it may still grow.
+const getFooterLinkPlaces = async (page: Page) => {
+  const places: string[] = [];
+
+  for (const size of [LOW_WINDOW, NARROW_WINDOW]) {
+    await page.setViewportSize(size);
+    places.push(
+      ...(await page.getByRole("contentinfo").evaluate((footer) => {
+        const { top } = footer.getBoundingClientRect();
+
+        return Array.from(
+          footer.querySelectorAll("nav > a, nav > button"),
+          (item) => ({
+            name: item.textContent,
+            box: item.getBoundingClientRect(),
+          }),
+        )
+          .filter(({ name }) => !name?.endsWith("ruch"))
+          .map(
+            ({ name, box }) =>
+              `${name} ${Math.round(box.left)},${Math.round(box.top - top)}`,
+          );
+      })),
+    );
+  }
+
+  return places;
 };
 
 const getBox = async (page: Page, role: "main" | "contentinfo") => {
@@ -88,6 +133,38 @@ test.describe("Feature: Application shell", () => {
       }).toPass();
     });
   });
+
+  for (const { path, reducedMotion } of MOVING_PAGES) {
+    test(`Scenario: The links of the footer stay in place when the app takes over ${path} (motion: ${reducedMotion})`, async ({
+      page,
+    }) => {
+      const footer = page.getByRole("contentinfo");
+      let prerendered: string[] = [];
+
+      await test.step("Given the prerendered page, with an app that has not arrived", async () => {
+        await page.emulateMedia({ reducedMotion });
+        await page.route("**/*", holdScripts);
+        await openPage(page, path);
+        await expect(
+          footer.getByRole("button", { name: MOTION_BUTTON }),
+        ).toHaveCount(0);
+        prerendered = await getFooterLinkPlaces(page);
+        expect(prerendered.length).toBeGreaterThan(0);
+      });
+
+      await test.step("When the app arrives and offers to stop or start the movement", async () => {
+        await page.unroute("**/*", holdScripts);
+        await openPage(page, path);
+        await expect(
+          footer.getByRole("button", { name: MOTION_BUTTON }),
+        ).toBeVisible();
+      });
+
+      await test.step("Then every link stands where it stood, in a wide window and on a phone", async () => {
+        expect(await getFooterLinkPlaces(page)).toEqual(prerendered);
+      });
+    });
+  }
 
   test("Scenario: The links of the footer leave the logos their place on a tablet", async ({
     page,

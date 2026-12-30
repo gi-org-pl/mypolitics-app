@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MemoryRouter } from "react-router";
 
 import { chooseMotion } from "@/utils/storybook/chooseMotion";
 
@@ -10,10 +11,12 @@ const meta = {
   component: FooterMotionButton,
   decorators: [
     (Story) => (
-      <div className="text-base leading-4.75 text-gi-primary">
-        <LoopingPlace />
-        <Story />
-      </div>
+      <MemoryRouter>
+        <div className="text-base leading-4.75 text-gi-primary">
+          <LoopingPlace />
+          <Story />
+        </div>
+      </MemoryRouter>
     ),
   ],
 } satisfies Meta<typeof FooterMotionButton>;
