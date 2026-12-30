@@ -229,7 +229,7 @@ test.describe("Feature: Results", () => {
     await test.step("When they close the dialog", async () => {
       await page
         .getByRole("dialog")
-        .getByRole("button", { name: "Zamknij", exact: true })
+        .getByRole("button", { name: "Zamknij okno" })
         .click();
     });
 
@@ -269,7 +269,7 @@ test.describe("Feature: Results", () => {
     await test.step("When they close it, the dialog is gone", async () => {
       await page
         .getByRole("dialog")
-        .getByRole("button", { name: "Zamknij", exact: true })
+        .getByRole("button", { name: "Zamknij okno" })
         .click();
       await expect(page.getByRole("dialog")).toHaveCount(0);
     });

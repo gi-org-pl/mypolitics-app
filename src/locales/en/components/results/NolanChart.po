@@ -127,5 +127,5 @@ msgstr "You have {percent}% of the points on this side of the “{axisName}” a
 #~ msgid "Odpowiedzi, które przesunęły Cię najbardziej"
 #~ msgstr "The answers that moved you most"
 
-msgid "Zamknij"
-msgstr "Close"
+#~ msgid "Zamknij"
+#~ msgstr "Close"
