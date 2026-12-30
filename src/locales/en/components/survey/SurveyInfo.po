@@ -16,6 +16,9 @@ msgstr "Close dialog"
 msgid "Checkpointy między pytaniami"
 msgstr "Checkpoints between questions"
 
+msgid "Odpowiadanie przesunięciem"
+msgstr "Answering by swiping"
+
 msgid "Opcje quizu"
 msgstr "Quiz options"
 

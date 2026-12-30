@@ -19,12 +19,7 @@ const createOptionsDialog = () => lazy(loadOptionsDialog);
 // The button of the options and their dialog, downloaded when it is first
 // opened. When the download fails nothing opens, and the next press downloads
 // again. An error inside the dialog goes on to the error screen of the route.
-export const SurveyOptions = ({
-  hasCheckpoints,
-  hasDemographics,
-  areCheckpointsOn,
-  onCheckpointsChange,
-}: SurveyOptionsProps) => {
+export const SurveyOptions = (options: SurveyOptionsProps) => {
   const [OptionsDialog, setOptionsDialog] = useState(createOptionsDialog);
   const [isOpen, setOpen] = useState(false);
   const [dialogError, setDialogError] = useState<{ error: unknown }>();
@@ -61,13 +56,7 @@ export const SurveyOptions = ({
       {isOpen && (
         <ErrorBoundary onError={handleError}>
           <Suspense fallback={null}>
-            <OptionsDialog
-              hasCheckpoints={hasCheckpoints}
-              hasDemographics={hasDemographics}
-              areCheckpointsOn={areCheckpointsOn}
-              onCheckpointsChange={onCheckpointsChange}
-              onClose={() => setOpen(false)}
-            />
+            <OptionsDialog {...options} onClose={() => setOpen(false)} />
           </Suspense>
         </ErrorBoundary>
       )}

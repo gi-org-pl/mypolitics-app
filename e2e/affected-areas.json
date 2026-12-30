@@ -103,15 +103,30 @@
       "run": ["e2e/editor/"]
     },
     { "match": ["src/components/home/**"], "run": ["e2e/home/", "e2e/seo/"] },
+    {
+      "match": [
+        "src/pages/how-it-works.tsx",
+        "src/components/how-it-works/**",
+        "src/utils/how-it-works/**"
+      ],
+      "run": ["e2e/how-it-works/", "e2e/seo/"]
+    },
     { "match": ["src/components/legal/**"], "run": ["e2e/legal/", "e2e/seo/"] },
     {
       "match": ["src/components/quiz/**", "src/utils/quiz-example/**"],
-      "run": ["e2e/quiz/", "e2e/editor/", "e2e/home/", "e2e/seo/"]
+      "run": [
+        "e2e/quiz/",
+        "e2e/how-it-works/",
+        "e2e/editor/",
+        "e2e/home/",
+        "e2e/seo/"
+      ]
     },
     {
       "match": ["src/components/results/**"],
       "run": [
         "e2e/results/",
+        "e2e/how-it-works/",
         "e2e/survey/",
         "e2e/quiz/",
         "e2e/editor/",
@@ -122,7 +137,7 @@
     { "match": ["src/components/share/**", "src/utils/share/**"], "run": [] },
     {
       "match": ["src/components/survey/**"],
-      "run": ["e2e/survey/", "e2e/editor/", "e2e/home/"]
+      "run": ["e2e/survey/", "e2e/how-it-works/", "e2e/editor/", "e2e/home/"]
     },
 
     {

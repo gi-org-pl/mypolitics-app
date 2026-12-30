@@ -12,6 +12,7 @@ const meta = {
   component: SurveyOptionsDialog,
   args: {
     hasCheckpoints: true,
+    canSwipe: false,
     hasDemographics: false,
     areCheckpointsOn: true,
     onCheckpointsChange: fn(),
@@ -33,8 +34,15 @@ export const CheckpointsOn: Story = {};
 
 export const CheckpointsOff: Story = { args: { areCheckpointsOn: false } };
 
+export const WithSwiping: Story = { args: { canSwipe: true } };
+
 export const CheckpointsAndDemographics: Story = {
   args: { hasDemographics: true },
+  beforeEach: rememberExample,
+};
+
+export const AllOptions: Story = {
+  args: { canSwipe: true, hasDemographics: true },
   beforeEach: rememberExample,
 };
 

@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+
 import { describe, expect, it } from "vitest";
 
 import {
@@ -90,6 +92,11 @@ describe("getHostRedirects()", () => {
   ])("leaves %s, which is not settled, to the app", (path) => {
     expect(answer(path)).toBeUndefined();
     expect(getLegacyRedirect(path)).toBeDefined();
+  });
+
+  // No page links the document any more, but its address is in old articles.
+  it("still serves the whitepaper at its old address", () => {
+    expect(existsSync("public/static/whitepaper.pdf")).toBe(true);
   });
 
   it("never leads a target on to another row", () => {

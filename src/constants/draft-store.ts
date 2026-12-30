@@ -166,3 +166,10 @@ export const COPY_CONTENT_KEYS = [
   "axis",
   "questions",
 ] as const;
+
+// The edit an author had not saved when the page was left: one key per draft,
+// holding an `UnsavedEdit` as JSON in the browser's `localStorage`, which
+// writes at once. A longer one is not kept: that storage takes a few million
+// characters and the whole app shares it.
+export const UNSAVED_EDIT_STORAGE_KEY_PREFIX = "mypolitics:unsaved-edit:";
+export const MAX_UNSAVED_EDIT_LENGTH = 1_000_000;

@@ -42,6 +42,7 @@ describe("<SurveyOptions />", () => {
   const options = (
     <SurveyOptions
       hasCheckpoints
+      canSwipe={false}
       hasDemographics={false}
       areCheckpointsOn
       onCheckpointsChange={onCheckpointsChange}

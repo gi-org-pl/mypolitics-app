@@ -1,5 +1,6 @@
 import { canHaveCheckpoints } from "@/utils/checkpoint/engine/canHaveCheckpoints";
 import { useSurveySession } from "@/utils/survey/session/useSurveySession";
+import { useCanSwipe } from "@/utils/survey/swipe/useCanSwipe";
 
 import { INFO_PHASES } from "./SurveyInfo.constants";
 import type { SurveyInfoProps } from "./SurveyInfo.types";
@@ -12,8 +13,9 @@ import { useIsProgressSaved } from "./utils/useIsProgressSaved";
 // The quiet line under the card of the questionnaire, while questions are
 // asked: that the answers are saved, unless the browser does not keep them,
 // the key that shows the shortcuts, and the options of the quiz: its
-// checkpoints, unless it is too short to have one, and the demographics once
-// the browser remembers them. A quiz with neither has no options.
+// checkpoints, unless it is too short to have one, answering by swiping where
+// the quiz and the device have it, and the demographics once the browser
+// remembers them. A quiz with none of these has no options.
 //
 // The line has a height of its own, so a note that goes moves nothing.
 export const SurveyInfo = ({ survey }: SurveyInfoProps) => {
@@ -21,8 +23,9 @@ export const SurveyInfo = ({ survey }: SurveyInfoProps) => {
     useSurveySession(survey);
   const isSaved = useIsProgressSaved(survey, session);
   const hasCheckpoints = canHaveCheckpoints(survey);
+  const canSwipe = useCanSwipe(survey);
   const hasDemographics = useHadRememberedDemographics();
-  const hasOptions = hasCheckpoints || hasDemographics;
+  const hasOptions = hasCheckpoints || canSwipe || hasDemographics;
 
   if (!INFO_PHASES.includes(session.phase)) return null;
 
@@ -38,6 +41,7 @@ export const SurveyInfo = ({ survey }: SurveyInfoProps) => {
         {hasOptions && (
           <SurveyOptions
             hasCheckpoints={hasCheckpoints}
+            canSwipe={canSwipe}
             hasDemographics={hasDemographics}
             areCheckpointsOn={!session.areCheckpointsOff}
             onCheckpointsChange={(areOn) =>

@@ -43,6 +43,9 @@ msgstr "Stop motion"
 msgid "Odwiedź nasz profil na Facebooku"
 msgstr "Visit our Facebook profile"
 
+msgid "Jak liczymy wyniki"
+msgstr "How results are calculated"
+
 msgid "Odwiedź nasz profil na X"
 msgstr "Visit our X profile"
 

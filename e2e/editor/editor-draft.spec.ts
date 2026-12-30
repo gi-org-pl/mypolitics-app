@@ -80,6 +80,20 @@ test.describe("Feature: A draft in the editor", () => {
     await expect(titleField(page)).toHaveValue("Miasto dla ludzi");
   });
 
+  test("Scenario: An author types a new title, reloads the page at once and finds it", async ({
+    page,
+  }) => {
+    // Given a draft saved in this browser
+    await openDraft(page, DRAFT_ID);
+
+    // When the author types a new title and reloads before it is saved
+    await titleField(page).fill("Miasto dla ludzi");
+    await page.reload();
+
+    // Then the title is kept
+    await expect(titleField(page)).toHaveValue("Miasto dla ludzi");
+  });
+
   test("Scenario: An author goes from 'Do uzupełnienia' to the question left without text", async ({
     page,
   }) => {

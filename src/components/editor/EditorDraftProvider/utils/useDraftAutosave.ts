@@ -12,6 +12,8 @@ import {
   PUBLISHED_PUBLICATION_STATUSES,
 } from "@/constants/draft-store";
 import { DEFAULT_AUTOSAVE_DELAY_MS } from "@/constants/editor";
+import { dropUnsavedEdit } from "@/services/draft-store/utils/unsaved-edit/dropUnsavedEdit";
+import { keepUnsavedEdit } from "@/services/draft-store/utils/unsaved-edit/keepUnsavedEdit";
 import type {
   DraftReviewProblem,
   DraftStoreError,
@@ -25,6 +27,7 @@ import type {
 } from "@/types/editor";
 import type { QuizDraft } from "@/types/quiz-draft";
 import { AuthSessionContext } from "@/utils/auth/authSessionContext";
+import { useBeforePageLeave } from "@/utils/dom/useBeforePageLeave";
 
 import { useAccountAutosave } from "./useAccountAutosave";
 
@@ -42,7 +45,10 @@ export const useDraftAutosave = (
   initial: QuizDraft,
   delayMs: number = DEFAULT_AUTOSAVE_DELAY_MS,
 ): AutosavedDraft => {
-  const refreshSession = useContext(AuthSessionContext)?.refresh;
+  const auth = useContext(AuthSessionContext);
+  const refreshSession = auth?.refresh;
+  const accountId =
+    auth?.session.status === "signed-in" ? auth.session.account.id : undefined;
   const [draft, setDraft] = useState(initial);
   const [status, setStatus] = useState<DraftSaveStatus>("saved");
   const [error, setError] = useState<DraftStoreError>();
@@ -53,6 +59,7 @@ export const useDraftAutosave = (
   const ownRevisionRef = useRef<number | undefined>(undefined);
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const savingRef = useRef<Promise<boolean> | undefined>(undefined);
+  const savingDraftRef = useRef<QuizDraft | undefined>(undefined);
 
   const changeStatus = useCallback(
     (next: DraftSaveStatus, cause?: DraftStoreError) => {
@@ -78,6 +85,7 @@ export const useDraftAutosave = (
       const toSave = draftRef.current;
 
       changeStatus("saving");
+      savingDraftRef.current = toSave;
       ownRevisionRef.current = revisionRef.current + 1;
 
       const result = await store.save(
@@ -85,6 +93,7 @@ export const useDraftAutosave = (
         revisionRef.current,
       );
 
+      savingDraftRef.current = undefined;
       ownRevisionRef.current = undefined;
 
       if (!result.ok) {
@@ -117,6 +126,7 @@ export const useDraftAutosave = (
         return false;
       }
 
+      dropUnsavedEdit(toSave.id);
       changeStatus("saved");
 
       return true;
@@ -185,20 +195,37 @@ export const useDraftAutosave = (
     [changeStatus, store],
   );
 
-  // Leaving the editor - a link to another page or another draft - saves an
-  // edit still waiting for its delay at once, and tries again to save one
-  // the browser refused. A draft waiting for review has no edits: there a
+  // An edit still waiting for its delay or for a save on its way, or one the
+  // browser refused. A draft waiting for review has no edits: there a
   // withdrawal failed, not a save.
-  useEffect(
-    () => () => {
-      const isRefused =
-        statusRef.current === "failed" && draftRef.current.status === "draft";
-
-      if (statusRef.current === "unsaved" || isRefused)
-        void saveNowRef.current();
-    },
+  const hasWaitingEdit = useCallback(
+    () =>
+      ["unsaved", "saving"].includes(statusRef.current) ||
+      (statusRef.current === "failed" && draftRef.current.status === "draft"),
     [],
   );
+
+  // Leaving the editor by a link to another page or another draft.
+  useEffect(
+    () => () => {
+      if (hasWaitingEdit()) void saveNowRef.current();
+    },
+    [hasWaitingEdit],
+  );
+
+  // Reloading, closing or hiding the page. The save started here may not end:
+  // it reads the stored draft before it writes, and a page that is going away
+  // does not always get the answer. So the edit is also kept where writing
+  // needs no answer, and is saved when the draft is next opened.
+  useBeforePageLeave(() => {
+    if (!hasWaitingEdit()) return;
+
+    keepUnsavedEdit(
+      { draft: draftRef.current, revision: revisionRef.current, accountId },
+      savingDraftRef.current,
+    );
+    void saveNowRef.current();
+  });
 
   // After another device's change, the draft in memory becomes the account's
   // version; after another tab's, the one stored in this browser.

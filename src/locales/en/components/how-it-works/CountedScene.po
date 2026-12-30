@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Cudze wyniki"
+msgstr "Other people’s results"
+
+msgid "Kto w quizie zaznaczy to samo, dostanie ten sam wynik."
+msgstr "Anyone who picks the same things in a quiz gets the same result."
+
+msgid "Wiek"
+msgstr "Age"
+
+msgid "Nie liczy się"
+msgstr "Doesn’t count"
+
+msgid "Odpowiedzi"
+msgstr "Answers"
+
+msgid "Liczy się tylko to, co zaznaczysz"
+msgstr "Only what you pick counts"
+
+msgid "Konto"
+msgstr "Account"
+
+msgid "Miejscowość"
+msgstr "Town"
+
+msgid "Wykształcenie"
+msgstr "Education"
+
+msgid "Ważne tematy"
+msgstr "Important topics"
+
+msgid "Płeć"
+msgstr "Gender"
+
+msgid "Liczy się"
+msgstr "Counts"

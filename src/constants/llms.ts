@@ -13,8 +13,8 @@ export const LLMS_SECTION_TITLES = {
 };
 
 export const LLMS_METHOD_LINK = {
-  name: msg`Jak działa algorytm myPolitics (PDF)`,
-  description: msg`Jawny opis algorytmu, który dopasowuje odpowiedzi do poglądów.`,
+  name: msg`Jak działa algorytm myPolitics`,
+  description: msg`Krok po kroku, na przykładowym quizie: jak z odpowiedzi powstaje wynik.`,
 };
 
 export const LLMS_ORGANIZATION_DESCRIPTION = msg`Fundacja, która prowadzi myPolitics.`;

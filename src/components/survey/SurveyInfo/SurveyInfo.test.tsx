@@ -13,6 +13,7 @@ import { COMPLETE_DEMOGRAPHICS } from "@/utils/vitest/survey/completeDemographic
 import { createNineQuestionSurvey } from "@/utils/vitest/survey/createNineQuestionSurvey";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
+import { createSwipeQuestion } from "@/utils/vitest/survey/swipe/createSwipeQuestion";
 
 import { SurveyInfo } from "./SurveyInfo";
 
@@ -131,6 +132,30 @@ describe("<SurveyInfo />", () => {
     expect(screen.getByText(SAVED)).toBeVisible();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
+
+  it(
+    "opens the switch of swiping of a short quiz on a phone",
+    async () => {
+      stubPointer("coarse");
+
+      const survey = createSurvey({
+        id: crypto.randomUUID(),
+        questions: [createSwipeQuestion("q")],
+      });
+
+      renderInfo(survey, createStartedSession(survey));
+      fireEvent.click(getOptionsButton());
+
+      expect(
+        await screen.findByRole(
+          "switch",
+          { name: "Odpowiadanie przesunięciem" },
+          { timeout: LAZY_LOAD_MS },
+        ),
+      ).toBeChecked();
+    },
+    LAZY_LOAD_MS,
+  );
 
   it(
     "opens the remembered demographics of a quiz with no other option, also once removed",

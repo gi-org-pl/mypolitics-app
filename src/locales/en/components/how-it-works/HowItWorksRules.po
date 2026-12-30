@@ -1,0 +1,53 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Dzielimy procent jednej strony przez sumę procentów obu stron. Jeśli strony mają 60% i 20%, oś pokaże 75% i 25%."
+msgstr "We divide one side’s percentage by the sum of both. If the sides have 60% and 20%, the axis shows 75% and 25%."
+
+msgid "To ustala każdy quiz, a w naszym przykładzie jest to 1,5 raza. Mnożymy i zebrane punkty, i te do zebrania. Dlatego procent może też spaść, jeśli akurat w tym temacie pasujesz słabiej."
+msgstr "Every quiz sets that itself, and in our example it is 1.5 times. We multiply both the points collected and the points there were to collect. That is why a percentage can also go down, if you match less well on that very topic."
+
+msgid "Skąd biorą się liczby na osi?"
+msgstr "Where do the numbers on an axis come from?"
+
+msgid "Od 80% to dopasowanie, a od 50% częściowe dopasowanie. Poniżej 26% wynik zwykle nie podaje żadnej nazwy."
+msgstr "From 80% it is a match, and from 50% a partial match. Below 26% a result usually names nobody."
+
+msgid "Co z pominiętym pytaniem?"
+msgstr "What about a skipped question?"
+
+msgid "Jak trafiasz na swoje miejsce na kompasie?"
+msgstr "How do you get your place on the compass?"
+
+msgid "Nie daje punktów nikomu, ale dalej liczy się do punktów, które można było zebrać. Im więcej pominiesz, tym niższe procenty."
+msgstr "It gives nobody any points, but it still counts towards the points there were to collect. The more you skip, the lower the percentages."
+
+msgid "Dla dociekliwych"
+msgstr "For the curious"
+
+msgid "O ile więcej waży ważny temat?"
+msgstr "How much more does an important topic weigh?"
+
+msgid "Na skali „zdecydowanie” daje 2 punkty, a „częściowo” 1 punkt. Zgoda liczy się jednej stronie, a sprzeciw drugiej. Gdy odpowiedzi są do wyboru z listy, punkty ustala autor quizu."
+msgstr "On the scale “strongly” gives 2 points and “somewhat” gives 1 point. Agreeing counts for one side and disagreeing for the other. When the answers are a list to choose from, the author of the quiz sets the points."
+
+msgid "Kiedy quiz mówi, że do kogoś pasujesz?"
+msgstr "When does a quiz say that you match someone?"
+
+msgid "Ile punktów daje odpowiedź?"
+msgstr "How many points does an answer give?"
+
+msgid "Nie. Pokazuje, do czego pasują Twoje odpowiedzi w tym jednym quizie. Wybór należy do Ciebie."
+msgstr "No. It shows what your answers in this one quiz match. The choice is yours."
+
+msgid "Czy wynik mówi, na kogo głosować?"
+msgstr "Does a result tell you who to vote for?"
+
+msgid "Na każdej osi odejmujemy procent jednej strony od procentu drugiej. Gdy są równe, punkt stoi pośrodku."
+msgstr "On each axis we subtract one side’s percentage from the other’s. When they are equal, the point stands in the middle."

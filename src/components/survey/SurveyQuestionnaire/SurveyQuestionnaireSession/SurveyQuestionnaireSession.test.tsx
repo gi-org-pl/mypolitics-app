@@ -20,6 +20,7 @@ import { getSessionStorageKey } from "@/utils/survey/session/getSessionStorageKe
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createResultModule } from "@/utils/vitest/results/createResultModule";
+import { stubPointer } from "@/utils/vitest/stubPointer";
 import { createProbeSurvey } from "@/utils/vitest/survey/createProbeSurvey";
 import { createResultLoad } from "@/utils/vitest/survey/createResultLoad";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
@@ -154,11 +155,7 @@ const getBubble = (statement: string) =>
 const queryLeavingBubbles = (container: HTMLElement) =>
   container.querySelectorAll("[data-leaving]");
 
-const allowMotion = () =>
-  vi.stubGlobal(
-    "matchMedia",
-    vi.fn(() => ({ matches: false })),
-  );
+const allowMotion = () => stubPointer("fine");
 
 const finishAcknowledgement = () =>
   act(() => vi.advanceTimersByTime(ACKNOWLEDGEMENT_MS));

@@ -4,6 +4,7 @@ import { getCurrentQuestion } from "@/utils/survey/questions/getCurrentQuestion"
 
 import { SurveyQuestionnaireAnswers } from "./SurveyQuestionnaireAnswers/SurveyQuestionnaireAnswers";
 import { SurveyQuestionSlide } from "./SurveyQuestionSlide/SurveyQuestionSlide";
+import { useAnswerSwipe } from "./utils/useAnswerSwipe";
 import { useHeldExplanation } from "./utils/useHeldExplanation";
 import { useQuestionActions } from "./utils/useQuestionActions";
 
@@ -13,7 +14,8 @@ import { useQuestionActions } from "./utils/useQuestionActions";
 // be followed by a checkpoint card: both are the actions' to see to. In a quiz
 // that checks knowledge a question with an explanation stays on screen when it
 // is answered: the explanation unfolds, and the taker goes on
-// (`useHeldExplanation`).
+// (`useHeldExplanation`). A question with the four steps of the scale is also
+// answered by swiping the card (`useAnswerSwipe`).
 export const SurveyQuestionnaireQuestions = ({
   survey,
   session,
@@ -27,6 +29,8 @@ export const SurveyQuestionnaireQuestions = ({
     session.session,
     question,
   );
+
+  useAnswerSwipe({ survey, question, lock, onAnswer: answer });
 
   if (!question) return null;
 
