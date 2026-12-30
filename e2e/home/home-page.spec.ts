@@ -58,17 +58,17 @@ const TOPIC_NAMES = [
   "Rozrywka",
 ];
 const ALL_QUIZZES = [
-  "Eurowyborczy 2024",
-  "Warszawski Radar Wyborczy",
   "Wyborczy 2023",
+  "Orientacja seksualna",
+  "Eurowyborczy 2024",
   "Filozoficzny",
-  "Kraje starożytne",
+  "600+ pytań",
 ];
 const ELECTION_QUIZZES = [
+  "Wyborczy 2023",
   "Quiz Prezydencki 2025",
   "Eurowyborczy 2024",
   "Warszawski Radar Wyborczy",
-  "Wyborczy 2023",
 ];
 const LOGO_QUIZ = "Wyborczy 2023";
 const LOGO_QUIZ_ADDRESS = "/quizzes/wyborczy-2023";
@@ -115,7 +115,7 @@ const EDITOR_LINE =
 const EDITOR_EXAMPLES = [
   { group: "Gmina", quiz: "Skąd energia dla naszej gminy?" },
   { group: "Klasa", quiz: "Kim jesteś w „Lalce”?" },
-  { group: "Zespół", quiz: "Jaki z Ciebie wolontariusz?" },
+  { group: "Zespół", quiz: "Jakim jesteś wolontariuszem?" },
   { group: "Znajomi", quiz: "Góry czy plaża?" },
 ];
 const EDITOR_REPORT = "Raport z zebranych wyników";

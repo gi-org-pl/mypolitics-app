@@ -38,10 +38,10 @@ describe("deleteQuiz()", () => {
       });
     });
 
-    it("fails when the API cannot be reached", async () => {
+    it("is unreachable when no answer comes", async () => {
       await expect(remove(createApiError("ERR_NETWORK"))).resolves.toEqual({
         ok: false,
-        error: "failed",
+        error: "unreachable",
       });
     });
   });

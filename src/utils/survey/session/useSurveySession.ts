@@ -14,6 +14,7 @@ import { closeSessionCheckpoint } from "@/utils/survey/checkpoints/closeSessionC
 import { setSessionCheckpointRecord } from "@/utils/survey/checkpoints/setSessionCheckpointRecord";
 import { showSessionCheckpoint } from "@/utils/survey/checkpoints/showSessionCheckpoint";
 import { turnSessionCheckpointsOff } from "@/utils/survey/checkpoints/turnSessionCheckpointsOff";
+import { turnSessionCheckpointsOn } from "@/utils/survey/checkpoints/turnSessionCheckpointsOn";
 import { leaveSessionDemographics } from "@/utils/survey/demographics/leaveSessionDemographics";
 import { setSessionDemographics } from "@/utils/survey/demographics/setSessionDemographics";
 import { leaveSessionEmailCapture } from "@/utils/survey/email-capture/leaveSessionEmailCapture";
@@ -81,6 +82,11 @@ export const useSurveySession = (survey: Survey): SurveySessionApi => {
         store,
         survey,
         turnSessionCheckpointsOff,
+      ),
+      turnCheckpointsOn: bindSessionAction(
+        store,
+        survey,
+        turnSessionCheckpointsOn,
       ),
       setCheckpointRecord: bindSessionAction(
         store,

@@ -60,8 +60,10 @@ export const QUIZ_TAGS = {
 // page; hero: the quiz the hero of the home page shows, one at a time;
 // listing: the quizzes the lists of the app show; edu-programme and
 // edu-partner: the two groups of quizzes of the educational section, the
-// programme's own and its partners'). Each has a name and a
-// picture drawn as a topic's is, which the moderation panel shows it by.
+// programme's own and its partners'; research-probe: the survey of a study
+// offered at the end of every other quiz, which puts a quiz on no list). Each
+// has a name and a picture drawn as a topic's is, which the moderation panel
+// shows it by.
 // Adding one is one entry here, its English name, and the place it drives.
 // The ids share the namespace of QUIZ_TAGS, so none repeats there.
 export const QUIZ_SPECIAL_TAGS = {
@@ -93,7 +95,19 @@ export const QUIZ_SPECIAL_TAGS = {
       color: QUIZ_OPTION_COLORS.purple,
     },
   },
+  "research-probe": {
+    label: msg`Sonda badawcza`,
+    icon: {
+      kind: "set",
+      id: "fa-chart-pie",
+      color: QUIZ_OPTION_COLORS.turquoise,
+    },
+  },
 } satisfies Record<string, { label: MessageDescriptor; icon: QuizOptionIcon }>;
+
+// How every funding tag begins (`QUIZ_FUNDING_TAGS`): kept here, so that a list
+// of quizzes can tell one without the files of the markings.
+export const QUIZ_FUNDING_TAG_PREFIX = "funding-";
 
 // The tags as options of a filter, in the order of QUIZ_TAGS.
 export const QUIZ_TAG_OPTIONS: QuizIconOption<QuizTag>[] = (

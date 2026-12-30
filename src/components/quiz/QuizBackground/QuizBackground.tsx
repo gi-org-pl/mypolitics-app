@@ -36,7 +36,7 @@ export const QuizBackground = ({
     [colors, mode],
   );
   const measured = useQuizBackgroundFrame(textRef);
-  const { pictures, topRef } = useQuizBackgroundPictures(
+  const { pictures, fadeRef } = useQuizBackgroundPictures(
     measured.frame,
     measured.isMeasured,
   );
@@ -57,15 +57,21 @@ export const QuizBackground = ({
           placement="covering"
         />
       ) : (
-        pictures.map(({ key, frame, isInSight }, index) => (
-          <QuizBackgroundPicture
-            {...picture}
-            key={key}
-            ref={index === pictures.length - 1 ? topRef : undefined}
-            frame={frame}
-            placement={isInSight ? "measured" : "hidden"}
-          />
-        ))
+        // A group of its own, so that the light of the two pictures is added
+        // up between them and not with the base.
+        <div ref={fadeRef} className="absolute inset-0 isolate">
+          {pictures.map(({ key, frame, isInSight }, index) => (
+            <QuizBackgroundPicture
+              {...picture}
+              key={key}
+              frame={frame}
+              placement={isInSight ? "measured" : "hidden"}
+              fade={
+                pictures.length > 1 ? (index === 0 ? "out" : "in") : undefined
+              }
+            />
+          ))}
+        </div>
       )}
     </div>
   );

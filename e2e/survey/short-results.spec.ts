@@ -29,8 +29,8 @@ const getStartLink = (page: Page) =>
   page.getByRole("link", { name: "Rozwiąż quiz" }).first();
 
 // A finished quiz with the loader over: the short card is on screen.
-const finishQuiz = async (page: Page) => {
-  await mockEuropeanElectionApi(page);
+const finishQuiz = async (page: Page, tags?: string[]) => {
+  await mockEuropeanElectionApi(page, tags);
   await openPage(page, `/surveys/${EUROPEAN_ELECTION_SLUG}?debug`);
 
   const panel = page.getByRole("complementary", { name: "Panel debugowania" });
@@ -156,6 +156,38 @@ test.describe("Feature: The short results card", () => {
 
     await test.step("And nothing of the card stays on the page", async () => {
       await expect(page.getByTestId("short-results-card")).toHaveCount(0);
+    });
+  });
+
+  test("Scenario: A taker downloads the card of a quiz a programme paid for", async ({
+    page,
+  }) => {
+    await test.step("Given a user finished a quiz with a funding tag", async () => {
+      await finishQuiz(page, ["funding-fm"]);
+    });
+
+    await test.step("Then the card ends with the signs of the programme, and its description names it", async () => {
+      const card = getCard(page);
+
+      await expect(
+        card.getByTestId("short-results-funding").locator("img"),
+      ).toBeVisible();
+      await expect(card).toHaveAttribute(
+        "aria-label",
+        /w ramach Rządowego Programu Fundusz Młodzieżowy/,
+      );
+    });
+
+    await test.step('When they press "Pobierz", then a picture of the card is saved', async () => {
+      const [download] = await Promise.all([
+        page.waitForEvent("download", { timeout: DRAW_TIMEOUT_MS }),
+        getButton(page, "Pobierz").click(),
+      ]);
+      const { signature, width, height } = await readPicture(download);
+
+      expect(signature).toBe(PNG_SIGNATURE);
+      expect(width).toBe(PICTURE_WIDTH);
+      expect(height).toBeGreaterThanOrEqual(PICTURE_WIDTH);
     });
   });
 

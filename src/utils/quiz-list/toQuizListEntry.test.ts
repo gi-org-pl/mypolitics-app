@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { LEGACY_QUIZ_TAKERS } from "@/constants/legacy-quiz-takers";
 import { quizListItemSchema } from "@/services/api/schemas/quizListItem";
 
 import { toQuizListEntry } from "./toQuizListEntry";
@@ -98,6 +99,13 @@ describe("toQuizListEntry()", () => {
       expect(entry.specialTags).toEqual([]);
     });
 
+    it("carries them apart, for the share image of the quiz", () => {
+      expect(
+        read({ tags: ["history", "funding-fm", "funding-proo"] }).fundingTags,
+      ).toEqual(["funding-fm", "funding-proo"]);
+      expect(read({ tags: ["history"] })).not.toHaveProperty("fundingTags");
+    });
+
     it("keeps its other tags", () => {
       const entry = read({ tags: ["funding-fm", "edu-programme", "history"] });
 
@@ -113,8 +121,10 @@ describe("toQuizListEntry()", () => {
           slugs: ["test-filozoficzny"],
           project: { id: "project", totalSolvedSurveys: 5 },
         }).takers,
-      ).toBe(30_005);
-      expect(read({ slugs: ["test-filozoficzny"] }).takers).toBe(30_000);
+      ).toBe(LEGACY_QUIZ_TAKERS["test-filozoficzny"] + 5);
+      expect(read({ slugs: ["test-filozoficzny"] }).takers).toBe(
+        LEGACY_QUIZ_TAKERS["test-filozoficzny"],
+      );
     });
   });
 

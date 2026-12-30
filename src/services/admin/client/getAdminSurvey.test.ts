@@ -1,10 +1,13 @@
 import type { AxiosAdapter } from "axios";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { getResultSections } from "@/services/api/client/getResultSections";
 import { createApiReply } from "@/utils/vitest/api/createApiReply";
 import { createAccountHttp as answering } from "@/utils/vitest/auth/createAccountHttp";
 
 import { getAdminSurvey } from "./getAdminSurvey";
+
+vi.mock("@/services/api/client/getResultSections");
 
 const SURVEY_ID = "4f1e2d3c-5b6a-4798-8a9b-0c1d2e3f4a5b";
 
@@ -26,6 +29,52 @@ const surveyResponse = {
 };
 
 describe("getAdminSurvey()", () => {
+  beforeEach(() => {
+    vi.mocked(getResultSections).mockResolvedValue([]);
+  });
+
+  describe("given a quiz with results", () => {
+    it("reads its result modules, which the API sends apart", async () => {
+      vi.mocked(getResultSections).mockResolvedValue([
+        { id: "s1", type: "header", position: 0, orientationIds: ["o1"] },
+      ]);
+
+      const outcome = await getAdminSurvey(
+        answering(
+          createApiReply(200, {
+            ...surveyResponse,
+            orientations: [
+              { id: "o1", type: "IDEOLOGY", generalName: "Ekologizm" },
+            ],
+          }),
+        ),
+        SURVEY_ID,
+        "pl",
+      );
+
+      expect(
+        outcome.kind === "read" && outcome.details.survey.resultModules,
+      ).toMatchObject([{ type: "header", orientationIds: ["o1"] }]);
+      expect(getResultSections).toHaveBeenCalledWith(SURVEY_ID, "pl", {
+        signal: undefined,
+      });
+    });
+  });
+
+  describe("given result modules that could not be read", () => {
+    it("fails, rather than giving a quiz without results", async () => {
+      vi.mocked(getResultSections).mockResolvedValue(undefined);
+
+      await expect(
+        getAdminSurvey(
+          answering(createApiReply(200, surveyResponse)),
+          SURVEY_ID,
+          "pl",
+        ),
+      ).resolves.toEqual({ kind: "failed" });
+    });
+  });
+
   describe("given a quiz of the API", () => {
     it("asks for it in the language with the cookie, and reads the quiz, its visibility and slugs", async () => {
       const adapter = vi.fn<AxiosAdapter>(createApiReply(200, surveyResponse));

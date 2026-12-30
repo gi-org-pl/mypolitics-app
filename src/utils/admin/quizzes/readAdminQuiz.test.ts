@@ -1,10 +1,13 @@
 import type { AxiosAdapter } from "axios";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { getResultSections } from "@/services/api/client/getResultSections";
 import { createApiReply } from "@/utils/vitest/api/createApiReply";
 import { createAccountHttp } from "@/utils/vitest/auth/createAccountHttp";
 
 import { readAdminQuiz } from "./readAdminQuiz";
+
+vi.mock("@/services/api/client/getResultSections");
 
 const SURVEY_ID = "4f1e2d3c-5b6a-4798-8a9b-0c1d2e3f4a5b";
 
@@ -51,6 +54,10 @@ const reviewed = (
   });
 
 describe("readAdminQuiz()", () => {
+  beforeEach(() => {
+    vi.mocked(getResultSections).mockResolvedValue([]);
+  });
+
   describe("given the review state of the quiz and its content", () => {
     it("is ready with the status, the type, the note and the tags of its review state", async () => {
       await expect(
@@ -116,13 +123,14 @@ describe("readAdminQuiz()", () => {
 
     it("takes over the address of that quiz when it has none", async () => {
       await expect(reading([])).resolves.toMatchObject({
-        takesOverAddress: true,
+        takenOverAddress: { slugs: ["woda"] },
       });
     });
 
     it("needs none when it has its own", async () => {
       await expect(reading(["deszczowka"])).resolves.toMatchObject({
-        takesOverAddress: false,
+        kind: "ready",
+        takenOverAddress: undefined,
       });
     });
   });

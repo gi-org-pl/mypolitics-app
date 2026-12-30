@@ -1,5 +1,7 @@
+import { useLingui } from "@lingui/react/macro";
 import { ModuleWrapper } from "@/components/shared/ModuleWrapper/ModuleWrapper";
 import { MotionSwap } from "@/components/shared/MotionSwap/MotionSwap";
+import { getModuleTypeName } from "@/utils/result-modules/getModuleTypeName";
 import { getAxisValues } from "@/utils/results/compass/getAxisValues";
 import { getQuadrantColor } from "@/utils/results/compass/getQuadrantColor";
 import { useMapDescription } from "@/utils/results/compass-title/useMapDescription";
@@ -26,6 +28,7 @@ export const NolanChart = ({
   onStatsClick,
   onInfoClick,
 }: NolanChartProps) => {
+  const { i18n } = useLingui();
   const { isOpen, rowsId, controlRef, toggle } = useOpenRows();
   const position = getNolanPosition(
     getAxisValues(horizontal),
@@ -42,6 +45,9 @@ export const NolanChart = ({
   const verticalName = toSingleLine(vertical?.name);
 
   const title = useNolanTitle(position, quadrants, centreName);
+  // The head is the quadrant's chip; with no name to put there it is the
+  // name of the type, as for the modules that take a title.
+  const plainTitle = title.name || getModuleTypeName("nolan_chart", i18n);
   const description = useMapDescription({
     title: title.name,
     horizontalName,
@@ -56,12 +62,12 @@ export const NolanChart = ({
     <ModuleWrapper
       title={
         title.look === "plain" ? (
-          title.name || undefined
+          plainTitle
         ) : (
           <QuadrantTitle {...title} look={title.look} />
         )
       }
-      ariaLabel={title.name}
+      ariaLabel={plainTitle}
       onStatsClick={onStatsClick}
       onInfoClick={onInfoClick}
     >

@@ -69,7 +69,7 @@ const PAYLOAD: SurveyPayload = {
   ],
 };
 
-const CREATOR = { accountId: "account-1", isAdmin: false };
+const CREATOR = { accountId: "account-1", isAdmin: false, isAuthor: true };
 
 const owned = (status: string, id = "api-survey") => [
   {
@@ -249,18 +249,19 @@ describe("writeSurveyCopy()", () => {
   });
 
   describe("given an admin session", () => {
-    it("checks the new survey by its id, as it has no owner, and goes on", async () => {
+    it("makes the admin the owner of the new survey before the rest is written", async () => {
       const { http, requests, createId } = setup({ ownedList: [] });
 
       await writeSurveyCopy(http, "d1", PAYLOAD, {
         createId,
         onProgress: vi.fn(),
-        sender: { accountId: "account-1", isAdmin: true },
+        sender: { accountId: "account-1", isAdmin: true, isAuthor: true },
       });
 
-      expect(requests.map(({ route }) => route).slice(0, 3)).toEqual([
+      expect(requests.map(({ route }) => route).slice(0, 4)).toEqual([
         "POST /v1/survey",
         "GET /v1/survey/api-survey/review",
+        "PUT /v1/survey/api-survey/owner",
         "POST /v1/survey/api-survey/axis",
       ]);
     });

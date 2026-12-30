@@ -28,7 +28,7 @@ export const DoubleAxisIllustration = () => {
   return (
     <div
       role="group"
-      aria-label={t`Pasek dzieli się między dwa bieguny osi: im bliżej Ci do jednego, tym większa jego część.`}
+      aria-label={t`Pasek dzieli się między dwa bieguny osi: im bliżej do jednego, tym większa jego część.`}
       className="flex w-full min-w-0 flex-col gap-3"
     >
       <div aria-hidden="true" className="w-full min-w-0">

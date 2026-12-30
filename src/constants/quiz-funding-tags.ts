@@ -6,6 +6,7 @@ import {
   QUIZ_OPTION_COLORS,
   type QuizIconOption,
 } from "@/constants/quiz-filters";
+import type { QUIZ_FUNDING_TAG_PREFIX } from "@/constants/quiz-tags";
 import type { QuizOptionIcon } from "@/types/quiz-filters";
 import type { QuizFundingTag } from "@/types/quiz-tags";
 
@@ -34,7 +35,7 @@ export const QUIZ_FUNDING_TAGS = {
     marks: FUNDING_MARKS.proo,
   },
 } satisfies Record<
-  string,
+  `${typeof QUIZ_FUNDING_TAG_PREFIX}${string}`,
   { label: MessageDescriptor; icon: QuizOptionIcon; marks: FundingMarksSet }
 >;
 

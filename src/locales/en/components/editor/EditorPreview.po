@@ -25,8 +25,8 @@ msgstr "This is what a participant sees. Answers are not saved."
 msgid "Pokaż wyniki"
 msgstr "Show results"
 
-msgid "Ten quiz nie ma jeszcze wyników"
-msgstr "This quiz has no results yet"
+#~ msgid "Ten quiz nie ma jeszcze wyników"
+#~ msgstr "This quiz has no results yet"
 
 msgid "Od początku"
 msgstr "Start over"
@@ -39,3 +39,6 @@ msgstr "Go to Results"
 
 msgid "Bez tytułu"
 msgstr "Untitled"
+
+msgid "Wygląd wyników nie jest jeszcze ustawiony"
+msgstr "The look of the results is not set yet"

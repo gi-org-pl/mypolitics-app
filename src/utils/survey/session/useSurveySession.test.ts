@@ -18,7 +18,7 @@ import { LocalSessionContext } from "./localSessionContext";
 import { useSurveySession } from "./useSurveySession";
 
 const COMPLETE: DemographicsValues = {
-  age: "42",
+  age: "105",
   gender: "female",
   residenceAreaSize: "village",
   education: "higher",
@@ -100,6 +100,12 @@ describe("useSurveySession()", () => {
 
       act(() => result.current.back());
       expect(result.current.session.entries).toHaveLength(1);
+
+      act(() => result.current.turnCheckpointsOff());
+      expect(result.current.session.areCheckpointsOff).toBe(true);
+
+      act(() => result.current.turnCheckpointsOn());
+      expect(result.current.session.areCheckpointsOff).toBe(false);
 
       act(() => result.current.turnCheckpointsOff());
       expect(result.current.session.areCheckpointsOff).toBe(true);
@@ -194,7 +200,7 @@ describe("useSurveySession()", () => {
         result.current.skip();
         result.current.skip();
         result.current.skip();
-        result.current.setDemographics({ ...COMPLETE, age: "17" });
+        result.current.setDemographics({ ...COMPLETE, age: "102" });
         result.current.leaveDemographics(true);
       });
 
@@ -334,7 +340,7 @@ describe("useSurveySession()", () => {
       const { session: nextSession, ...nextActions } = result.current;
 
       expect(nextSession).not.toBe(session);
-      expect(Object.keys(actions)).toHaveLength(19);
+      expect(Object.keys(actions)).toHaveLength(20);
 
       for (const [name, action] of Object.entries(actions)) {
         expect(nextActions[name as keyof typeof actions]).toBe(action);

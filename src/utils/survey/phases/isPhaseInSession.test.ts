@@ -101,7 +101,7 @@ describe("isPhaseInSession()", () => {
         survey,
         createStartedSession(survey, 5),
         {
-          age: "17",
+          age: "102",
           gender: "female",
           residenceAreaSize: "village",
           education: "primary",
@@ -120,16 +120,16 @@ describe("isPhaseInSession()", () => {
       );
     });
 
-    it("has no email-capture for any age from 13 to 17", () => {
-      for (const age of ["13", "14", "15", "16", "17"]) {
+    it("has no email-capture for the age ranges under 18", () => {
+      for (const age of ["101", "102"]) {
         expect(
           isPhaseInSession("email-capture", survey, withAge(age), EMAIL_ON),
         ).toBe(false);
       }
     });
 
-    it("has email-capture for an age of 18 or more, and for no age", () => {
-      for (const age of ["18", "19", "42", "99", undefined]) {
+    it("has email-capture for the age ranges of 18 or more, and for no age", () => {
+      for (const age of ["103", "104", "105", "106", "107", undefined]) {
         expect(
           isPhaseInSession("email-capture", survey, withAge(age), EMAIL_ON),
         ).toBe(true);
@@ -140,7 +140,7 @@ describe("isPhaseInSession()", () => {
       );
     });
 
-    it("counts an age that is no number as no age", () => {
+    it("counts an age that is no range as no age", () => {
       const odd: SurveySession = { ...session, demographics: { age: "" } };
 
       expect(isPhaseInSession("email-capture", survey, odd, EMAIL_ON)).toBe(

@@ -186,7 +186,7 @@ const resume = (
         isReadable
           ? readSurvey(survey, sections, surveyId, language, { isDraft: true })
           : { status: SurveyLoadStatus.Failed },
-      sender: { accountId: "account-1", isAdmin: false },
+      sender: { accountId: "account-1", isAdmin: false, isAuthor: true },
     },
   );
 };

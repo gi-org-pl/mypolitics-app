@@ -24,7 +24,9 @@ export const matchesAdminQuizFilters = (
   ADMIN_QUIZ_TABS.some(
     ({ value, statuses }) => value === tab && statuses.includes(quiz.status),
   ) &&
-  [quiz.title, ...quiz.slugs].some((text) => containsText(text, query)) &&
+  [quiz.title, ...quiz.slugs, ...(quiz.takenOverSlugs ?? [])].some((text) =>
+    containsText(text, query),
+  ) &&
   hasChosen(topics, quiz.topics) &&
   hasChosen(specialTags, quiz.specialTags) &&
   hasChosen(types, quiz.type ? [quiz.type] : []) &&

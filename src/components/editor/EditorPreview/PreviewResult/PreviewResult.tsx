@@ -32,7 +32,7 @@ export const PreviewResult = ({
     return (
       <section className={`${NOTICE_CARD_CLASS_NAME} mx-auto max-w-178`}>
         <h2 className="text-xl leading-6.5 font-bold">
-          <Trans>Ten quiz nie ma jeszcze wyników</Trans>
+          <Trans>Wygląd wyników nie jest jeszcze ustawiony</Trans>
         </h2>
         <p>
           <Trans>Dodaj moduły w zakładce Wyniki, aby zobaczyć tu wynik.</Trans>

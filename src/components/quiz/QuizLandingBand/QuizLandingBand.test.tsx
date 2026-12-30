@@ -1,11 +1,16 @@
 import { screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
 import { QuizLandingBand } from "./QuizLandingBand";
+
+// Numbers of its own: the ones of the old site are read again before the switch.
+vi.mock("@/constants/legacy-quiz-takers", () => ({
+  LEGACY_QUIZ_TAKERS: { "test-filozoficzny": 97_320 },
+}));
 
 describe("<QuizLandingBand />", () => {
   describe("given a quiz without a logo", () => {
@@ -84,7 +89,7 @@ describe("<QuizLandingBand />", () => {
         <QuizLandingBand survey={createSurvey()} slug="test-filozoficzny" />,
       );
 
-      expect(screen.getByText(/30.000\+ rozwiązań/)).toBeInTheDocument();
+      expect(screen.getByText(/97.000\+ rozwiązań/)).toBeInTheDocument();
     });
   });
 

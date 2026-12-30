@@ -4,12 +4,18 @@ import { describe, expect, it } from "vitest";
 import { getQuizBackground } from "@/utils/quiz-background/getQuizBackground";
 
 import { QuizBackgroundPicture } from "./QuizBackgroundPicture";
-import type { QuizBackgroundPlacement } from "./QuizBackgroundPicture.types";
+import type {
+  QuizBackgroundFade,
+  QuizBackgroundPlacement,
+} from "./QuizBackgroundPicture.types";
 
 const COLORS = ["#945BA4", "#4EB96F"];
 const FRAME = { width: 375, height: 380 };
 
-const renderPicture = (placement: QuizBackgroundPlacement) =>
+const renderPicture = (
+  placement: QuizBackgroundPlacement,
+  fade?: QuizBackgroundFade,
+) =>
   render(
     <QuizBackgroundPicture
       slug="mypolitics"
@@ -17,11 +23,12 @@ const renderPicture = (placement: QuizBackgroundPlacement) =>
       mode="dark"
       frame={FRAME}
       placement={placement}
+      fade={fade}
     />,
   ).container.firstElementChild as HTMLElement;
 
 describe("<QuizBackgroundPicture />", () => {
-  it("draws the picture of its frame on the base over its whole place, so it covers the one under it", () => {
+  it("draws the shapes of its frame over its whole place, without the base colour, which would flicker in a fade", () => {
     const picture = renderPicture("measured");
     const expected = getQuizBackground({
       slug: "mypolitics",
@@ -31,10 +38,28 @@ describe("<QuizBackgroundPicture />", () => {
     });
 
     expect(picture).toHaveClass("absolute", "inset-0");
-    expect(picture).toHaveStyle({ backgroundColor: expected.base });
+    expect(picture.style.backgroundColor).toBe("");
     expect(picture.querySelector("svg")?.children).toHaveLength(
       expected.shapes.length,
     );
+  });
+
+  describe("given a fade between two pictures", () => {
+    it("takes opposite shares of it, and the light of the new picture is added to the old one", () => {
+      expect(renderPicture("measured", "out")).toHaveClass(
+        "opacity-[calc(1-var(--quiz-background-fade))]",
+      );
+      expect(renderPicture("measured", "in")).toHaveClass(
+        "opacity-(--quiz-background-fade)",
+        "mix-blend-plus-lighter",
+      );
+    });
+
+    it("has no share to take while it is the only picture", () => {
+      expect(renderPicture("measured").className.trim()).toBe(
+        "absolute inset-0",
+      );
+    });
   });
 
   describe("given a measured place", () => {

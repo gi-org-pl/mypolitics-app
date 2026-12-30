@@ -1,0 +1,29 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "30-39 lat"
+msgstr "30-39 years"
+
+msgid "50-59 lat"
+msgstr "50-59 years"
+
+msgid "40-49 lat"
+msgstr "40-49 years"
+
+msgid "18-29 lat"
+msgstr "18-29 years"
+
+msgid "16-17 lat"
+msgstr "16-17 years"
+
+msgid "15 lat lub mniej"
+msgstr "15 years or younger"
+
+msgid "60 lat lub więcej"
+msgstr "60 years or older"

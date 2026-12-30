@@ -12,16 +12,13 @@ import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import { ModuleInfoDialog } from "./ModuleInfoDialog";
 
-// Two types with a scene, one of them with nothing to change, and the others
-// without, whatever scenes there are.
+// One type with a scene and the others without, whatever scenes there are.
 vi.mock("./ModuleInfoDialog.constants", () => ({
   MODULE_SCENES: {
     nolan_chart: ({ module }: { module: ResolvedModule }) => (
       <p>Scena modułu {module.title}</p>
     ),
-    traits: () => <p>Scena bez zmian</p>,
   },
-  STILL_SCENE_TYPES: new Set(["traits"]),
 }));
 
 const DESCRIPTION =
@@ -236,18 +233,6 @@ describe("<ModuleInfoDialog />", () => {
         explanationOf("nolan_chart"),
       );
       expect(screen.getByText(explanationOf("nolan_chart"))).not.toBeVisible();
-    });
-
-    it("keeps room for the way back only where something can be changed", () => {
-      renderDialog({ type: "nolan_chart", title: "Kompas" });
-      renderDialog({ type: "traits", title: "Cechy" });
-
-      expect(screen.getByRole("dialog", { name: "Kompas" })).toHaveClass(
-        "md:pb-21",
-      );
-      expect(screen.getByRole("dialog", { name: "Cechy" })).not.toHaveClass(
-        "md:pb-21",
-      );
     });
   });
 

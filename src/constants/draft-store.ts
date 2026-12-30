@@ -1,3 +1,5 @@
+import { msg } from "@lingui/core/macro";
+
 import type { DraftStoreError } from "@/types/draft-store";
 import type { OwnedQuizStatus } from "@/types/my-quizzes";
 import type {
@@ -53,6 +55,10 @@ export const EMPTY_API_TEXT = "{}";
 // How many times a send reads its copy back and writes again the questions
 // whose answers the API returned in another order.
 export const MAX_ANSWER_ORDER_ROUNDS = 5;
+
+// Why a new quiz of an admin session gets its owner, as the panel's history
+// of the account shows it.
+export const NEW_QUIZ_OWNER_REASON = msg`Quiz utworzony w edytorze`;
 
 // The survey endpoints the editor writes a draft's copy with, relative to the
 // API's base address. The status and the account's list are the owner's

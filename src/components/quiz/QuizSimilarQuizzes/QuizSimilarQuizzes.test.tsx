@@ -61,9 +61,9 @@ describe("<QuizSimilarQuizzes />", () => {
         screen.getByRole("heading", { level: 2, name: "Podobne quizy" }),
       ).toBeInTheDocument();
       expect(getCardTitles()).toEqual([
+        "Orientacja seksualna",
         "Filozoficzny",
-        "Polskie Lata 90.",
-        "Kraje starożytne",
+        "600+ pytań",
       ]);
     });
   });
@@ -73,9 +73,9 @@ describe("<QuizSimilarQuizzes />", () => {
       renderKnown("prezydencki2025");
 
       expect(getCardTitles()).toEqual([
+        "Wyborczy 2023",
         "Eurowyborczy 2024",
         "Warszawski Radar Wyborczy",
-        "Wyborczy 2023",
       ]);
     });
   });
@@ -118,7 +118,9 @@ describe("<QuizSimilarQuizzes />", () => {
 
       fireEvent.click(within(getCards()[0] as HTMLElement).getByRole("link"));
 
-      expect(router.state.location.pathname).toBe("/quizzes/test-filozoficzny");
+      expect(router.state.location.pathname).toBe(
+        "/quizzes/test-na-orientacje-seksualna",
+      );
     });
   });
 

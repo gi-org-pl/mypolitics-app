@@ -26,4 +26,9 @@ export const Featured: Story = { args: { layout: "featured" } };
 
 export const FeaturedPhone: Story = { ...Featured, globals: PHONE };
 
+export const FeaturedWrappedName: Story = {
+  args: { layout: "featured", index: 1 },
+  globals: PHONE,
+};
+
 export const LongNames: Story = { args: { titleLines: 3, chipCount: 2 } };

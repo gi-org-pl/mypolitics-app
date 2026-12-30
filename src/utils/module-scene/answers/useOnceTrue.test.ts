@@ -20,4 +20,22 @@ describe("useOnceTrue()", () => {
       expect(result.current).toBe(true);
     });
   });
+
+  describe("given another key", () => {
+    it("waits for the condition again", () => {
+      const { result, rerender } = renderHook(
+        ({ condition, key }) => useOnceTrue(condition, key),
+        { initialProps: { condition: true, key: "transport" } },
+      );
+
+      rerender({ condition: false, key: "transport" });
+      expect(result.current).toBe(true);
+
+      rerender({ condition: false, key: "greenery" });
+      expect(result.current).toBe(false);
+
+      rerender({ condition: true, key: "greenery" });
+      expect(result.current).toBe(true);
+    });
+  });
 });

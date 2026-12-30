@@ -1,7 +1,9 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { Survey } from "@/types/survey";
 import { QuizVoiceContext } from "@/utils/module-scene/quizVoiceContext";
+import { toQuizVoice } from "@/utils/module-scene/toQuizVoice";
 import { mockResizeObserver } from "@/utils/vitest/mockResizeObserver";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -88,6 +90,22 @@ describe("<AuthorNote />", () => {
       renderWithI18n(<AuthorNote text="Opis." />);
 
       expect(screen.getByText("Od twórców quizu")).toBeVisible();
+    });
+
+    it.each([
+      ["the makers of the quiz", undefined],
+      ["an author", [{ id: "a", name: "Anna", imageUrl: "/banner.png" }]],
+    ])("draws an icon, never a logo or a banner: %s", (_, authors) => {
+      const { container } = renderWithI18n(
+        <QuizVoiceContext
+          value={toQuizVoice({ logoUrl: "/logo.png", authors } as Survey)}
+        >
+          <AuthorNote text="Opis." />
+        </QuizVoiceContext>,
+      );
+
+      expect(container.querySelector("img")).toBeNull();
+      expect(container.querySelector(".mask-contain")).toBeInTheDocument();
     });
   });
 });

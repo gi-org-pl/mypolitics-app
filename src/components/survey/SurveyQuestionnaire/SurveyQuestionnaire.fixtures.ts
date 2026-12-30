@@ -184,7 +184,7 @@ export const demographicsComplete = createFixture(
   (survey) => ({
     ...createStartedSession(survey, survey.questions.length),
     demographics: {
-      age: "27",
+      age: "103",
       gender: "female",
       residenceAreaSize: "city_below_200k",
       education: "higher",

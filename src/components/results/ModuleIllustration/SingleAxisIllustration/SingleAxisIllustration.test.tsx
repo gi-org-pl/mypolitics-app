@@ -52,7 +52,7 @@ describe("<SingleAxisIllustration />", () => {
 
       expect(
         screen.getByRole("img", {
-          name: "Pasek wypełnia się do Twojego wyniku na osi.",
+          name: "Pasek wypełnia się do wyniku na osi.",
         }),
       ).not.toHaveTextContent(/./);
     });

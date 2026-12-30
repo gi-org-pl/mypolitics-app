@@ -16,7 +16,7 @@ export type AdminAccess =
   | { status: "granted"; account: Account };
 
 // The parts of the panel, one tab each.
-export type AdminTab = "quizzes" | "accounts";
+export type AdminTab = "quizzes" | "statistics" | "accounts";
 
 // The review status of a quiz in the API (mypolitics-survey-producer-api
 // #523): the author moves it between DRAFT and READY_FOR_REVIEW; a reviewer
@@ -214,6 +214,12 @@ export type AdminAccountsOutcome =
   | { kind: "listed"; page: AdminAccountPage }
   | AdminFailure;
 
+// The address a new version without its own gets, once published, from the
+// version before it.
+export interface TakenOverAddress {
+  slugs: string[]; // the main one first, none when they could not be read
+}
+
 // Where reading a quiz for its review stands. The status, the last note of
 // a reviewer and the tags come from the review state, the rest from the quiz
 // itself.
@@ -229,7 +235,7 @@ export type AdminQuizState =
       reviewNote?: string;
       tags: string[]; // as the API keeps them, those the app does not know included
       ownerAccountId?: string; // none when the quiz has no owner
-      takesOverAddress?: boolean; // a new version gets the published one's
+      takenOverAddress?: TakenOverAddress; // none when it has its own, or gets none
     };
 
 // Where reading the whole content of a quiz, to be read as its author built
