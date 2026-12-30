@@ -17,6 +17,8 @@ import {
 import { useHeroElsewhere } from "@/utils/admin/quizzes/useHeroElsewhere";
 import { useQuizOwner } from "@/utils/admin/quizzes/useQuizOwner";
 import { useSaveQuizTags } from "@/utils/admin/quizzes/useSaveQuizTags";
+import { useProjectStatistics } from "@/utils/admin/statistics/project-statistics/useProjectStatistics";
+import { createProjectStatistics } from "@/utils/admin/statistics/statistics.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
@@ -31,6 +33,7 @@ vi.mock("@/utils/admin/quizzes/useSaveQuizTags");
 vi.mock("@/utils/admin/quizzes/useAdminQuizSlugs");
 vi.mock("@/utils/admin/quizzes/useHeroElsewhere");
 vi.mock("@/utils/admin/quizzes/useQuizOwner");
+vi.mock("@/utils/admin/statistics/project-statistics/useProjectStatistics");
 
 const quiz = {
   state: {
@@ -116,6 +119,10 @@ describe("the /admin/quizzes/:surveyId page", () => {
     vi.mocked(useSaveQuizTags).mockReturnValue(saveTags);
     vi.mocked(useAdminQuizSlugs).mockReturnValue(slugs);
     vi.mocked(useHeroElsewhere).mockReturnValue([]);
+    vi.mocked(useProjectStatistics).mockReturnValue({
+      state: { kind: "ready", statistics: createProjectStatistics(1240) },
+      retry: vi.fn(),
+    });
     vi.mocked(useQuizOwner).mockReturnValue({
       kind: "account",
       account: {
@@ -147,6 +154,33 @@ describe("the /admin/quizzes/:surveyId page", () => {
       expect(
         screen.getByRole("button", { name: "Zmień konto" }),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe("given the statistics of the quiz", () => {
+    it("reads them for its project once their tab is open", () => {
+      const survey = createSurvey({ projectId: "p1" });
+
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
+      vi.mocked(useAdminQuiz).mockReturnValue({
+        ...quiz,
+        state: {
+          ...quiz.state,
+          details: { ...quiz.state.details, survey },
+        },
+      });
+      renderAt("/admin/quizzes/s1");
+
+      expect(useProjectStatistics).toHaveBeenLastCalledWith(undefined);
+
+      fireEvent.click(screen.getByRole("tab", { name: "Statystyki" }));
+
+      expect(useProjectStatistics).toHaveBeenLastCalledWith({
+        projectId: "p1",
+      });
+      expect(
+        screen.getByRole("tabpanel", { name: "Statystyki" }),
+      ).toHaveTextContent(/1\s?240/);
     });
   });
 

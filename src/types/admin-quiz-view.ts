@@ -1,1 +1,1 @@
-export type AdminQuizPart = "settings" | "results";
+export type AdminQuizPart = "settings" | "results" | "statistics";

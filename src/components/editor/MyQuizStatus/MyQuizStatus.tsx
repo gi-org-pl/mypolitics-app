@@ -30,11 +30,9 @@ export const MyQuizStatus = ({
 
   if (layout === "row") {
     return (
-      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-4.5 font-medium text-gi-dark-gray">
-        <span className="inline-flex items-center gap-1.5">
-          {icon}
-          {i18n._(look.label)}
-        </span>
+      <p className="flex min-w-0 items-center gap-1.5 text-sm leading-4.5 font-medium text-gi-dark-gray">
+        {icon}
+        <span className="min-w-0">{i18n._(look.label)}</span>
         {isOnDevice && (
           <span
             role="img"

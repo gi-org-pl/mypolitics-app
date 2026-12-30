@@ -2,13 +2,13 @@ import { useLingui } from "@lingui/react/macro";
 
 import { AdminLoadError } from "@/components/admin/AdminLoadError/AdminLoadError";
 import { AdminPills } from "@/components/admin/AdminPills/AdminPills";
+import { AdminStatisticsSkeleton } from "@/components/admin/AdminStatisticsSkeleton/AdminStatisticsSkeleton";
 import { DailySolvesChart } from "@/components/admin/DailySolvesChart/DailySolvesChart";
 import { SolveCountTiles } from "@/components/admin/SolveCountTiles/SolveCountTiles";
 import { STATISTICS_TYPE_OPTIONS } from "@/constants/admin-statistics";
 
 import { AdminSolveRanking } from "./AdminSolveRanking/AdminSolveRanking";
 import type { AdminStatisticsProps } from "./AdminStatistics.types";
-import { AdminStatisticsSkeleton } from "./AdminStatisticsSkeleton/AdminStatisticsSkeleton";
 
 // How much the quizzes are solved: ever and lately, day by day, and which of
 // them the most. The type narrows all of it.

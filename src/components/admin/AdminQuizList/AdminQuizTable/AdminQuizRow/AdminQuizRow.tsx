@@ -1,6 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import { useId, useState } from "react";
+
 import { AdminQuizTitle } from "@/components/admin/AdminQuizTitle/AdminQuizTitle";
+import { VersionsButton } from "@/components/shared/VersionsButton/VersionsButton";
 import { toNumericDate } from "@/utils/date/toNumericDate";
 import { AdminQuizNumbers } from "./AdminQuizNumbers/AdminQuizNumbers";
 import { AdminQuizPeople } from "./AdminQuizPeople/AdminQuizPeople";
@@ -9,7 +11,6 @@ import type { AdminQuizRowProps } from "./AdminQuizRow.types";
 import { AdminQuizState } from "./AdminQuizState/AdminQuizState";
 import { AdminQuizTags } from "./AdminQuizTags/AdminQuizTags";
 import { AdminQuizVersions } from "./AdminQuizVersions/AdminQuizVersions";
-import { AdminQuizVersionsButton } from "./AdminQuizVersionsButton/AdminQuizVersionsButton";
 import { toAdminQuizPeople } from "./utils/toAdminQuizPeople";
 
 // A project of the list. Up to three lines - what it is, where it stands,
@@ -37,10 +38,11 @@ export const AdminQuizRow = ({
             className="xl:col-start-[quiz] xl:row-start-1"
           />
           {versions.length > 1 && (
-            <AdminQuizVersionsButton
+            <VersionsButton
               count={versions.length}
               isOpen={isOpen}
               controls={versionsId}
+              className="xl:col-start-[versions] xl:row-start-1 xl:justify-self-start"
               onClick={() => setIsOpen(!isOpen)}
             />
           )}

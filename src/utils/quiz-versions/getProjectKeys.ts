@@ -1,10 +1,14 @@
-import type { AdminQuizEntry } from "@/types/admin-quizzes";
-
-type Version = Pick<AdminQuizEntry, "id" | "previousVersionId" | "card">;
+// What tells which quiz a version is of.
+interface Version {
+  id: string;
+  previousVersionId?: string; // the version it was made from
+  card?: { projectId?: string };
+}
 
 // The project of each quiz by its id. The API names the project on the card,
-// which not everyone who reviews gets; without it a version belongs with the
-// one it was made from, and a quiz made from none is a project of its own.
+// which only some lists and some people get; without it a version belongs
+// with the one it was made from, and a quiz made from none is a project of
+// its own.
 export const getProjectKeys = (
   versions: readonly Version[],
 ): ReadonlyMap<string, string> => {

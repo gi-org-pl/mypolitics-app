@@ -18,7 +18,7 @@ export const ownedQuizStatusSchema = z.enum([
 // One quiz of `GET /v1/account/me/surveys`, as far as the app reads it. The
 // title comes translated into the language asked for (or the quiz's own).
 // Its slugs, the main one first, are left out when they are not a list of
-// texts.
+// texts; so is the version it was made from when it is not a text.
 export const ownedQuizSchema = z.object({
   id: z.string().min(1),
   title: z.string(),
@@ -26,6 +26,7 @@ export const ownedQuizSchema = z.object({
   isPublic: z.boolean(),
   status: ownedQuizStatusSchema,
   reviewNote: z.string().nullable(),
+  previousVersionId: z.string().min(1).nullish().catch(undefined),
   slugs: z.array(z.string()).optional().catch(undefined),
 });
 
