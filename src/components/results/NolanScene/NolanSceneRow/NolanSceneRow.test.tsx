@@ -35,8 +35,8 @@ describe("<NolanSceneRow />", () => {
       expect(screen.getByRole("heading")).toHaveTextContent(
         "Ulice — raczej pieszo",
       );
-      expect(screen.getByText("76%")).toBeInTheDocument();
-      expect(screen.getByText("21%")).toBeInTheDocument();
+      expect(screen.getByText("78%")).toBeInTheDocument();
+      expect(screen.getByText("22%")).toBeInTheDocument();
     });
   });
 

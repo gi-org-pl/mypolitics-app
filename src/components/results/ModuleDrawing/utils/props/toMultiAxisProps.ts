@@ -7,8 +7,10 @@ export const toMultiAxisProps = ({
   title,
   groups,
   marker,
+  axisScale,
 }: ResolvedModuleOf<"multi_axis">): MultiAxisChartProps => ({
   title,
   groups,
   marker,
+  axisScale,
 });

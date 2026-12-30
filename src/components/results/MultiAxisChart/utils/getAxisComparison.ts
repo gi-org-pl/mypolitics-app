@@ -1,4 +1,4 @@
-import type { AxisEntry } from "@/types/axis";
+import type { AxisComparisonEntry } from "@/types/axis";
 import { isNumber } from "@/utils/number/isNumber";
 
 import type { AxisComparison, AxisPair } from "../MultiAxisChart.types";
@@ -6,10 +6,10 @@ import type { AxisComparison, AxisPair } from "../MultiAxisChart.types";
 export const getAxisComparison = (
   axis: AxisPair,
   comparison?: AxisComparison,
-): AxisEntry | undefined => {
-  const value = comparison?.values?.[axis.id];
+): AxisComparisonEntry | undefined => {
+  const values = comparison?.values?.[axis.id];
 
-  return comparison?.orientation && isNumber(value)
-    ? { orientation: comparison.orientation, value }
+  return comparison?.orientation && isNumber(values?.value)
+    ? { orientation: comparison.orientation, ...values }
     : undefined;
 };

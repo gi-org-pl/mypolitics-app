@@ -125,6 +125,28 @@ describe("toSectionRequest()", () => {
     });
   });
 
+  describe("given a module that says how its axes are read", () => {
+    it.each(["separate", { pl: "separate" }])(
+      "leaves the setting out, as the API refuses it: %j",
+      (value) => {
+        const request = toSectionRequest(
+          module({
+            type: "double_axis",
+            values: [
+              { key: "axisScale", value },
+              { key: "marker", value: 40 },
+            ],
+          }),
+          0,
+          languages,
+        );
+
+        expect(request.config).toEqual([{ key: "marker", value: 40 }]);
+        expect(request.copies).toEqual([]);
+      },
+    );
+  });
+
   describe("given another module with a name of the comparison", () => {
     it("keeps it", () => {
       const request = toSectionRequest(

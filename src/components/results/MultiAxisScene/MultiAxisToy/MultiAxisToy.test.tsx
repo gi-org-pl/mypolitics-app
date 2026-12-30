@@ -33,7 +33,7 @@ describe("<MultiAxisToy />", () => {
 
       expect(
         screen.getAllByRole("img").map((bar) => bar.getAttribute("aria-label")),
-      ).toEqual(["Autobus: 60%, Samochód: 20%", "Parki: 10%, Parkingi: 30%"]);
+      ).toEqual(["Autobus: 75%, Samochód: 25%", "Parki: 25%, Parkingi: 75%"]);
     });
   });
 });

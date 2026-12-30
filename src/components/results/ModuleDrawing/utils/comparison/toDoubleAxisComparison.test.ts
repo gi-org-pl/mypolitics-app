@@ -7,12 +7,13 @@ const other = findFriendModule("double_axis");
 
 describe("toDoubleAxisComparison()", () => {
   describe("given the double axis of the other result", () => {
-    it("hands the start-side value of the other side, not the end-side one", () => {
+    it("hands the values of the other side at both ends of the axis", () => {
       expect(other.axis.start.value).toBe(0);
       expect(other.axis.end.value).toBe(100);
       expect(toDoubleAxisComparison(other, FRIEND)).toEqual({
         orientation: FRIEND,
         value: 0,
+        endValue: 100,
       });
     });
   });

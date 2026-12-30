@@ -8,8 +8,10 @@ export const resolveMultiAxis: ModuleResolver<"multi_axis"> = (
   record,
   context,
 ) => {
-  const { groupBy, marker } = getModuleValues(record);
+  const { groupBy, marker, axisScale } = getModuleValues(record);
   const groups = getAxisGroups({ axisIds: record.axisIds, groupBy }, context);
 
-  return groups.length > 0 ? { type: "multi_axis", groups, marker } : undefined;
+  return groups.length > 0
+    ? { type: "multi_axis", groups, marker, axisScale }
+    : undefined;
 };

@@ -301,15 +301,15 @@ describe("<SurveyCheckpointAxisCloseness />", () => {
 
   describe("given values that do not reach 100 together, and values that exceed it", () => {
     it("draws the bar and names the leading side the card gives", () => {
-      const { unmount } = renderCard(createDoubleCard(45, 20));
+      const { unmount } = renderCard(createDoubleCard(45, 15));
 
-      // The gap stays in the middle.
-      expect(getFillWidth("start")).toBe("45%");
-      expect(getFillWidth("end")).toBe("20%");
+      // The sides share the whole bar.
+      expect(getFillWidth("start")).toBe("75%");
+      expect(getFillWidth("end")).toBe("25%");
       expect(getTitle("Eurosceptycyzm")).toBeVisible();
 
       unmount();
-      // Scaled by the bar; the title is still the side the card says leads.
+      // The title is still the side the card says leads.
       renderCard(createDoubleCard(60, 90));
 
       expect(getFillWidth("start")).toBe("40%");

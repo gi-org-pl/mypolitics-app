@@ -67,7 +67,7 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntry[] = [
     id: "compass",
     group: "results",
     term: msg`Kompas`,
-    text: msg`Mapa z dwóch osi: poziomej i pionowej. Na każdej osi procent jednej strony odejmuje się od procentu drugiej i to wyznacza położenie punktu. Im dalej od środka leży punkt, tym wyraźniej wynik skłania się ku stronom osi, a ćwiartka mówi, ku którym.`,
+    text: msg`Mapa z dwóch osi: poziomej i pionowej. Na każdej osi liczy się, jaką część możliwych punktów zdobyła każda ze stron, a różnica między nimi wyznacza położenie punktu. Im dalej od środka leży punkt, tym wyraźniej wynik skłania się ku stronom osi, a ćwiartka mówi, ku którym.`,
   },
   {
     id: "result-module",
@@ -103,13 +103,13 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntry[] = [
     id: "module-two-sided-axis",
     group: "results",
     term: msg`Oś dwustronna`,
-    text: msg`Oś z dwiema przeciwnymi stronami. Każda strona ma swój procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ta strona mogła zdobyć. Wynik jest bliżej tej strony, która ma wyższy procent.`,
+    text: msg`Oś z dwiema przeciwnymi stronami. Dla każdej liczy się, jaką część możliwych punktów zdobyła w odpowiedziach. Pasek pokazuje proporcję między stronami, więc oba procenty dają razem 100%. Wynik jest bliżej tej strony, która ma wyższy procent.`,
   },
   {
     id: "module-axis-set",
     group: "results",
     term: msg`Zestaw osi`,
-    text: msg`Kilka osi z dwiema przeciwnymi stronami, jedna pod drugą, czasem pogrupowanych według kategorii pytań. Każdą czyta się tak samo: każda strona ma swój procent, a wynik jest bliżej strony z wyższym procentem.`,
+    text: msg`Kilka osi z dwiema przeciwnymi stronami, jedna pod drugą, czasem pogrupowanych według kategorii pytań. Każdą czyta się tak samo: pasek pokazuje proporcję między stronami, oba procenty dają razem 100%, a wynik jest bliżej strony z wyższym procentem.`,
   },
   {
     id: "module-archetype",
@@ -128,6 +128,12 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntry[] = [
 // What a ranking is when none of its results has a percent, such as the
 // parties linked to an identity.
 export const RANKING_WITHOUT_VALUES_TEXT = msg`Lista możliwych wyników quizu. Kolejność nie mówi, który pasuje najlepiej.`;
+
+// The same for axes whose sides are read separately.
+export const SEPARATE_AXIS_TEXTS = {
+  double_axis: msg`Oś z dwiema przeciwnymi stronami. Każda strona ma swój procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ta strona mogła zdobyć. Wynik jest bliżej tej strony, która ma wyższy procent.`,
+  multi_axis: msg`Kilka osi z dwiema przeciwnymi stronami, jedna pod drugą, czasem pogrupowanych według kategorii pytań. Każdą czyta się tak samo: każda strona ma swój procent, a wynik jest bliżej strony z wyższym procentem.`,
+};
 
 // The entry that explains each result module type: the same words in the
 // editor's glossary and in the results' explanation of a module.

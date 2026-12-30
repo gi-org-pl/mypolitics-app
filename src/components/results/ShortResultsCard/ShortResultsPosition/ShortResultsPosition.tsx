@@ -38,7 +38,12 @@ export const ShortResultsPosition = ({ module }: ShortResultsPositionProps) => {
               className="grid grid-cols-[minmax(0,1fr)_15rem] items-center gap-3"
             >
               <ShortResultsAxisName name={name} leadName={leadName} />
-              <UniversalAxis start={start} end={end} hasDetails={false} />
+              <UniversalAxis
+                start={start}
+                end={end}
+                scale={module.axisScale}
+                hasDetails={false}
+              />
             </div>
           ),
         )}

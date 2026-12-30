@@ -8,7 +8,9 @@ describe("toShortResultsAxis()", () => {
   it("names the side with the higher value as the lead", () => {
     const axis = createAxisPair("axis", "Lewica", "Prawica", 30, 60);
 
-    expect(toShortResultsAxis(axis, 50, "Gospodarka")).toMatchObject({
+    expect(
+      toShortResultsAxis(axis, { marker: 50 }, "Gospodarka"),
+    ).toMatchObject({
       id: "axis",
       name: "Gospodarka",
       lead: axis.end.orientation,
@@ -16,9 +18,17 @@ describe("toShortResultsAxis()", () => {
     });
   });
 
+  it("keeps how the module reads its bars", () => {
+    const axis = createAxisPair("axis", "Lewica", "Prawica", 30, 60);
+
+    expect(
+      toShortResultsAxis(axis, { marker: false, axisScale: "separate" }).scale,
+    ).toBe("separate");
+  });
+
   it("names no lead of equal sides", () => {
     const axis = createAxisPair("axis", "Lewica", "Prawica", 50, 50);
 
-    expect(toShortResultsAxis(axis, false).lead).toBeNull();
+    expect(toShortResultsAxis(axis, { marker: false }).lead).toBeNull();
   });
 });

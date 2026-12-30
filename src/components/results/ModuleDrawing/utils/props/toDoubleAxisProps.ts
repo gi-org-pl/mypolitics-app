@@ -6,8 +6,10 @@ import type { ResolvedModuleOf } from "../../ModuleDrawing.types";
 export const toDoubleAxisProps = ({
   axis,
   marker,
+  axisScale,
 }: ResolvedModuleOf<"double_axis">): DoubleAxisChartProps => ({
   start: axis.start,
   end: axis.end,
   marker,
+  axisScale,
 });
