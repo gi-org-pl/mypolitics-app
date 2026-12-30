@@ -16,8 +16,8 @@ msgstr "Questions"
 #~ msgid "Szukaj"
 #~ msgstr "Search"
 
-msgid "Aktualna"
-msgstr "Live"
+#~ msgid "Aktualna"
+#~ msgstr "Live"
 
 msgid "Oznaczenie"
 msgstr "Mark"
@@ -31,8 +31,8 @@ msgstr "Marks: {names}"
 msgid "Wczytujemy quizy"
 msgstr "Loading quizzes"
 
-msgid "Wersje: {count}"
-msgstr "Versions: {count}"
+#~ msgid "Wersje: {count}"
+#~ msgstr "Versions: {count}"
 
 msgid "Tagi"
 msgstr "Tags"

@@ -1,12 +1,14 @@
 import { MY_QUIZ_STATUS_FILTERS } from "@/constants/my-quizzes";
-import type { MyQuiz, MyQuizzesFilter } from "@/types/my-quizzes";
+import type { MyQuizGroup, MyQuizzesFilter } from "@/types/my-quizzes";
+import { listGroupVersions } from "@/utils/my-quizzes/listGroupVersions";
 
-// How many quizzes each filter holds; "all" holds every one.
+// How many quizzes each filter holds; "all" holds every one. A quiz counts
+// once in each filter that one of its versions belongs to.
 export const countMyQuizzes = (
-  quizzes: readonly MyQuiz[],
+  groups: readonly MyQuizGroup[],
 ): Record<MyQuizzesFilter, number> => {
   const counts: Record<MyQuizzesFilter, number> = {
-    all: quizzes.length,
+    all: groups.length,
     returned: 0,
     draft: 0,
     "in-review": 0,
@@ -16,7 +18,15 @@ export const countMyQuizzes = (
     replaced: 0,
   };
 
-  for (const quiz of quizzes) counts[MY_QUIZ_STATUS_FILTERS[quiz.status]] += 1;
+  for (const group of groups) {
+    const filters = new Set(
+      listGroupVersions(group).map(
+        ({ status }) => MY_QUIZ_STATUS_FILTERS[status],
+      ),
+    );
+
+    for (const filter of filters) counts[filter] += 1;
+  }
 
   return counts;
 };

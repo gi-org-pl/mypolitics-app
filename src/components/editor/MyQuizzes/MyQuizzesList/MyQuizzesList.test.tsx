@@ -2,6 +2,7 @@ import { screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
+import type { MyQuiz } from "@/types/my-quizzes";
 import { createMyQuiz } from "@/utils/my-quizzes/myQuizzes.fixtures";
 import { createMyQuizHandlers } from "@/utils/vitest/my-quizzes/createMyQuizHandlers";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -9,11 +10,17 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { MyQuizzesList } from "./MyQuizzesList";
 import type { MyQuizzesListProps } from "./MyQuizzesList.types";
 
+// A quiz with no earlier version.
+const createGroup = (overrides?: Partial<MyQuiz>) => ({
+  front: createMyQuiz(overrides),
+  earlier: [],
+});
+
 const render = (props: Partial<MyQuizzesListProps> = {}) =>
   renderWithI18n(
     <MemoryRouter>
       <MyQuizzesList
-        quizzes={[]}
+        groups={[]}
         isLoading={false}
         isEmpty={false}
         account="ready"
@@ -43,9 +50,9 @@ describe("<MyQuizzesList />", () => {
   describe("given quizzes and the account's on their way", () => {
     it("lists the quizzes in order with one grey place after them", () => {
       render({
-        quizzes: [
-          createMyQuiz({ id: "1", title: "Pierwszy" }),
-          createMyQuiz({ id: "2", title: "Drugi" }),
+        groups: [
+          createGroup({ id: "1", title: "Pierwszy" }),
+          createGroup({ id: "2", title: "Drugi" }),
         ],
         account: "loading",
       });
@@ -79,7 +86,7 @@ describe("<MyQuizzesList />", () => {
 
   describe("given the phone's layout", () => {
     it("is one column of rows", () => {
-      render({ layout: "row", quizzes: [createMyQuiz()] });
+      render({ layout: "row", groups: [createGroup()] });
 
       expect(screen.getByRole("list", { name: "Moje quizy" })).toHaveClass(
         "flex-col",
@@ -90,10 +97,10 @@ describe("<MyQuizzesList />", () => {
   describe("given a task running on one quiz and a failure on another", () => {
     it("tells only those quizzes", () => {
       render({
-        quizzes: [
-          createMyQuiz({ id: "1", title: "Pierwszy" }),
-          createMyQuiz({ id: "2", title: "Drugi" }),
-          createMyQuiz({ id: "2", source: "account", title: "Na koncie" }),
+        groups: [
+          createGroup({ id: "1", title: "Pierwszy" }),
+          createGroup({ id: "2", title: "Drugi" }),
+          createGroup({ id: "2", source: "account", title: "Na koncie" }),
         ],
         busy: { quizKey: "device-1", kind: "duplicate" },
         failures: [{ quizKey: "device-2", kind: "export", retry: vi.fn() }],

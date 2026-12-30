@@ -10,6 +10,10 @@ export interface DraftSummary {
   questionCount: number;
   orientationCount: number;
   reviewNote?: string; // a reviewer's note, until the next send
+  source?: {
+    surveyId: string;
+    importedAt: string; // ISO 8601
+  }; // the quiz on the API it was read from
   publication?: {
     surveyId: string;
     isPublic: boolean;

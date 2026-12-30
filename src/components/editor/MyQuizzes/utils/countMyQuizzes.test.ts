@@ -1,23 +1,29 @@
 import { describe, expect, it } from "vitest";
 
+import type { MyQuizStatus } from "@/types/my-quizzes";
 import { createMyQuiz } from "@/utils/my-quizzes/myQuizzes.fixtures";
 
 import { countMyQuizzes } from "./countMyQuizzes";
+
+const createGroup = (front: MyQuizStatus, ...earlier: MyQuizStatus[]) => ({
+  front: createMyQuiz({ status: front }),
+  earlier: earlier.map((status) => createMyQuiz({ status })),
+});
 
 describe("countMyQuizzes()", () => {
   describe("given quizzes in every status", () => {
     it("counts each group, published ones together", () => {
       expect(
         countMyQuizzes([
-          createMyQuiz({ status: "returned" }),
-          createMyQuiz({ status: "draft" }),
-          createMyQuiz({ status: "draft" }),
-          createMyQuiz({ status: "in-review" }),
-          createMyQuiz({ status: "published" }),
-          createMyQuiz({ status: "unlisted" }),
-          createMyQuiz({ status: "rejected" }),
-          createMyQuiz({ status: "removed" }),
-          createMyQuiz({ status: "replaced" }),
+          createGroup("returned"),
+          createGroup("draft"),
+          createGroup("draft"),
+          createGroup("in-review"),
+          createGroup("published"),
+          createGroup("unlisted"),
+          createGroup("rejected"),
+          createGroup("removed"),
+          createGroup("replaced"),
         ]),
       ).toEqual({
         all: 9,
@@ -29,6 +35,16 @@ describe("countMyQuizzes()", () => {
         removed: 1,
         replaced: 1,
       });
+    });
+  });
+
+  describe("given a quiz with earlier versions", () => {
+    it("counts it once, and once in each filter one of its versions is in", () => {
+      expect(
+        countMyQuizzes([
+          createGroup("draft", "published", "replaced", "replaced"),
+        ]),
+      ).toMatchObject({ all: 1, draft: 1, published: 1, replaced: 1 });
     });
   });
 

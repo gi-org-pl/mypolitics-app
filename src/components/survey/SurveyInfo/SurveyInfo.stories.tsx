@@ -18,7 +18,6 @@ const toStory = (survey: Survey, session: SurveySession): Story => ({
   },
 });
 
-const newQuiz = createNineQuestionSurvey({ id: "story-info-new" });
 const startedQuiz = createNineQuestionSurvey({ id: "story-info-started" });
 const refusedQuiz = createNineQuestionSurvey({ id: "story-info-refused" });
 const shortQuiz = createSurvey({ id: "story-info-short" });
@@ -26,17 +25,12 @@ const shortQuiz = createSurvey({ id: "story-info-short" });
 const meta = {
   title: "Survey/SurveyInfo",
   component: SurveyInfo,
-  args: { survey: newQuiz },
+  args: { survey: startedQuiz },
 } satisfies Meta<typeof SurveyInfo>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
-
-export const BeforeTheFirstAnswer: Story = toStory(
-  newQuiz,
-  createStartedSession(newQuiz),
-);
 
 export const Saved: Story = toStory(
   startedQuiz,

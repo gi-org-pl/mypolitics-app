@@ -47,6 +47,18 @@ export interface AdminStatisticsData {
   ranking: RankedQuiz[]; // the most solved first
 }
 
+// How many times one quiz was solved, all its versions together.
+export interface ProjectStatistics {
+  counts: SolveCounts;
+  daily: DailySolves;
+}
+
+export type ProjectStatisticsOutcome =
+  { kind: "ready"; statistics: ProjectStatistics } | { kind: "failed" };
+
+export type ProjectStatisticsState =
+  { kind: "loading" } | ProjectStatisticsOutcome;
+
 export type AdminStatisticsState =
   | { kind: "loading" }
   | { kind: "failed" }

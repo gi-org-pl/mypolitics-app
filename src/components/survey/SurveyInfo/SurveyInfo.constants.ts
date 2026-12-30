@@ -7,6 +7,3 @@ export const INFO_PHASES: readonly SurveyPhase[] = [
   "questions",
   "checkpoints",
 ];
-
-// How long a save made a moment ago stands out.
-export const FRESH_SAVE_MS = 1800;

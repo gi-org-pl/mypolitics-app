@@ -37,7 +37,14 @@ export type OwnerQuizMove = Extract<
 // Where the quiz is kept: this browser's draft store, or the account.
 export type MyQuizSource = "device" | "account";
 
-// One entry of the author's quiz list (the /editor page).
+// Which version of which quiz of the account an entry is.
+export interface MyQuizVersion {
+  id: string; // of the account's quiz, also of the one a draft of this browser became; the entry's key of a draft that has none
+  previousVersionId?: string; // the version it was made from
+  createdAt: string; // ISO 8601
+}
+
+// One quiz of the author's list (the /editor page), or one version of it.
 export interface MyQuiz {
   id: string;
   source: MyQuizSource;
@@ -47,9 +54,17 @@ export interface MyQuiz {
   address?: string; // of the page of a published quiz of the account: its main slug, or its identifier while it has none
   publishedId?: string; // of the account's published quiz a draft of this browser became, once the account's list has it
   changedAt: string; // ISO 8601
+  version?: MyQuizVersion; // none for a draft that is a quiz of its own
   questionCount?: number;
   orientationCount?: number;
   hasAccountCopy?: boolean; // of a draft of this browser: the account has a copy that is deleted with it
+}
+
+// One entry of the author's quiz list: a quiz with its versions.
+export interface MyQuizGroup {
+  front: MyQuiz; // the newest version
+  earlier: MyQuiz[]; // the others, newest first
+  live?: MyQuiz; // the version people take, one of them all
 }
 
 export type MyQuizzesSort = "status" | "changed" | "title";

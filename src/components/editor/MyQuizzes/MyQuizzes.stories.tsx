@@ -10,6 +10,7 @@ import {
   loadStoryPreview,
   STORY_QUIZZES,
   STORY_SEND_QUIZZES,
+  STORY_VERSION_QUIZZES,
 } from "./MyQuizzes.fixtures";
 
 const meta = {
@@ -59,6 +60,39 @@ export const List: Story = {};
 
 export const Phone: Story = {
   globals: { viewport: { value: "mobile1" } },
+};
+
+// The versions of one quiz under its newest one, closed.
+export const Versions: Story = {
+  args: { state: createStoryState({ quizzes: STORY_VERSION_QUIZZES }) },
+};
+
+export const VersionsOpen: Story = {
+  ...Versions,
+  play: async ({ canvasElement }) => {
+    const buttons = within(canvasElement).getAllByRole("button", {
+      name: /^Wersje/,
+    });
+
+    for (const button of buttons) await userEvent.click(button);
+    await expect(within(canvasElement).getAllByText("Aktualna")).toHaveLength(
+      2,
+    );
+  },
+};
+
+export const VersionMenu: Story = {
+  ...Versions,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole("button", { name: "Wersje: 3" }),
+    );
+    await userEvent.click(
+      within(canvasElement).getByRole("button", {
+        name: "Więcej: Samorząd od podszewki, wersja 2",
+      }),
+    );
+  },
 };
 
 export const FilterReturned: Story = {

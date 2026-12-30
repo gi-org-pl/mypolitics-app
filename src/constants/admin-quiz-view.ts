@@ -15,4 +15,5 @@ export const ADMIN_QUIZ_PARTS: readonly {
 }[] = [
   { value: "settings", label: msg`Ustawienia` },
   { value: "results", label: msg`Wyniki` },
+  { value: "statistics", label: msg`Statystyki` },
 ];

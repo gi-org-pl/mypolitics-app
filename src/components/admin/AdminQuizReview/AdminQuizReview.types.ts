@@ -9,6 +9,7 @@ import type {
 import type { AdminQuizVersion } from "@/types/admin-versions";
 
 import type { AdminQuizSlugsProps } from "./AdminQuizSlugs/AdminQuizSlugs.types";
+import type { AdminQuizStatisticsProps } from "./AdminQuizStatistics/AdminQuizStatistics.types";
 import type { AdminQuizTypeProps } from "./AdminQuizType/AdminQuizType.types";
 
 export interface AdminQuizReviewProps {
@@ -22,6 +23,7 @@ export interface AdminQuizReviewProps {
   versions: AdminQuizVersion[]; // of its project, newest first
   owner?: AdminQuizOwnerState; // the account of the quiz
   canChangeOwner?: boolean; // an admin: opens the account and changes it
+  statistics: AdminQuizStatisticsProps; // of all its versions together
   onRetry: () => void;
   onOpen: (dialog: AdminQuizDialog) => void;
   onToggleTag: (tag: string) => void;
