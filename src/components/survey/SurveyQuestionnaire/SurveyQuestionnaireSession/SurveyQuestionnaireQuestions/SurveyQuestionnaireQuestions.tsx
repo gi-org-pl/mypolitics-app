@@ -18,8 +18,9 @@ export const SurveyQuestionnaireQuestions = ({
   survey,
   session,
   lock,
+  onQuestionsDone,
 }: SurveyPhaseContentProps) => {
-  const { answer, skip } = useQuestionActions(survey, session);
+  const { answer, skip } = useQuestionActions(survey, session, onQuestionsDone);
   const question = getCurrentQuestion(survey, session.session);
   const { isHeld, givenAnswerId, give } = useHeldExplanation(
     survey,

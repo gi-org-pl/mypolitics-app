@@ -62,6 +62,14 @@ describe("<SurveyPhaseActions />", () => {
     });
   });
 
+  describe("given a step that cannot be skipped", () => {
+    it("draws the main button alone", () => {
+      renderActions({ onSkip: undefined });
+
+      expect(screen.getAllByRole("button")).toEqual([getPrimaryButton()]);
+    });
+  });
+
   describe("when the buttons are pressed", () => {
     it("calls onPrimary and onSkip", () => {
       const { onPrimary, onSkip } = renderActions();

@@ -2,6 +2,7 @@ import { act, renderHook } from "@testing-library/react";
 import { createElement, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  CREATE_RESULT_TIMEOUT_MS,
   RESULT_OVERDUE_MS,
   RESULT_READ_INTERVAL_MS,
   RESULT_WAIT_MS,
@@ -26,7 +27,6 @@ import { useSurveySession } from "@/utils/survey/session/useSurveySession";
 import { createResultLoad } from "@/utils/vitest/survey/createResultLoad";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
-import { CREATE_RESULT_TIMEOUT_MS } from "../SurveyQuestionnaireResultsCalculation.constants";
 import { HandInState } from "../SurveyQuestionnaireResultsCalculation.types";
 import { useResultHandIn } from "./useResultHandIn";
 

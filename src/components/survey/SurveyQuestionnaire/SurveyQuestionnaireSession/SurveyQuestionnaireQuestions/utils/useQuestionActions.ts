@@ -31,12 +31,16 @@ import { useQuestionTimer } from "./useQuestionTimer";
 // nothing back the next question is shown exactly as if checkpoints did not
 // exist. Nobody is asked on the way back.
 //
+// The last question is followed by no card. Whoever asked is told that the
+// questions are done, in the same event, so nothing is drawn in between.
+//
 // The engine is handed the answer counts of the quiz as they are at that
 // moment: nothing while they have not arrived, or when there is no source. A
 // question never waits for them.
 export const useQuestionActions = (
   survey: Survey,
   { session, answer, skip, showCheckpoint }: SurveySessionApi,
+  onQuestionsDone?: () => void,
 ): QuestionActions => {
   const store = use(LocalSessionContext) ?? getSurveySessionStore(survey);
   const isOnScreen = useRef(false);
@@ -65,6 +69,12 @@ export const useQuestionActions = (
 
       if (sessionAfter === sessionBefore) return;
 
+      if (sessionAfter.phase === "demographics") {
+        onQuestionsDone?.();
+
+        return;
+      }
+
       const card = getSessionCheckpoint(
         survey,
         fitSession(survey, sessionAfter, SURVEY_SESSION_CONFIG),
@@ -85,5 +95,14 @@ export const useQuestionActions = (
       },
       skip: () => finishQuestion(() => skip(getSeconds())),
     };
-  }, [store, survey, answer, skip, showCheckpoint, getSeconds, getAggregates]);
+  }, [
+    store,
+    survey,
+    answer,
+    skip,
+    showCheckpoint,
+    onQuestionsDone,
+    getSeconds,
+    getAggregates,
+  ]);
 };

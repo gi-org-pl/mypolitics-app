@@ -7,6 +7,8 @@ import { skipSessionCategories } from "@/utils/survey/categories/skipSessionCate
 import { stepBack } from "@/utils/survey/phases/stepBack";
 import { skipQuestion } from "@/utils/survey/questions/skipQuestion";
 import { createSession } from "@/utils/survey/session/createSession";
+import { createProbeSurvey } from "@/utils/vitest/survey/createProbeSurvey";
+import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
 import { getContentKey } from "./getContentKey";
@@ -74,6 +76,29 @@ describe("useContentChange()", () => {
         contentKey: getContentKey(first),
         direction: "backwards",
       });
+    });
+
+    it("moves as the survey of a study does, between two of its questions", () => {
+      const session: SurveySession = {
+        ...createStartedSession(survey, 5),
+        phase: "probe",
+      };
+      const probe = createProbeSurvey();
+      const first = createStartedSession(probe, 0);
+      const second = skipQuestion(probe, first);
+      const { result, rerender } = renderHook(
+        ({ probeSession }) => useContentChange(session, probeSession),
+        { initialProps: { probeSession: first } },
+      );
+
+      rerender({ probeSession: second });
+      expect(result.current).toEqual({
+        contentKey: getContentKey(session, second),
+        direction: "forwards",
+      });
+
+      rerender({ probeSession: stepBack(probe, second) });
+      expect(result.current.direction).toBe("backwards");
     });
 
     it("keeps the direction while the new content stays", () => {

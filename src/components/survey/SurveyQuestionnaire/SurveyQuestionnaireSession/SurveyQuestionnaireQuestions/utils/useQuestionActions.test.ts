@@ -40,6 +40,7 @@ const renderActions = (
   overrides: Partial<SurveySession> = {},
 ) => {
   const store = getSurveySessionStore(survey);
+  const onQuestionsDone = vi.fn();
 
   store.setState({ ...createStartedSession(survey, done), ...overrides }, true);
 
@@ -49,10 +50,11 @@ const renderActions = (
 
       return {
         session: session.session,
-        actions: useQuestionActions(survey, session),
+        actions: useQuestionActions(survey, session, onQuestionsDone),
       };
     }),
     survey,
+    onQuestionsDone,
     getStoredSession: store.getState,
   };
 };
@@ -101,6 +103,27 @@ describe("useQuestionActions()", () => {
 
       expect(result.current.session.phase).toBe("demographics");
       expect(result.current.session.checkpointRecord.cardsShown).toEqual([]);
+    });
+  });
+
+  describe("when the last question is made done", () => {
+    it("tells whoever asked, once, after an answer and after a skip", () => {
+      const answered = renderActions(4);
+      const skipped = renderActions(4);
+
+      act(() => answered.result.current.actions.answer("q5-state"));
+      act(() => skipped.result.current.actions.skip());
+
+      expect(answered.onQuestionsDone).toHaveBeenCalledTimes(1);
+      expect(skipped.onQuestionsDone).toHaveBeenCalledTimes(1);
+    });
+
+    it("tells nothing after an earlier question", () => {
+      const { result, onQuestionsDone } = renderActions(3);
+
+      act(() => result.current.actions.skip());
+
+      expect(onQuestionsDone).not.toHaveBeenCalled();
     });
   });
 

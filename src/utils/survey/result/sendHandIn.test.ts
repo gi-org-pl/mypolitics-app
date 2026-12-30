@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { CREATE_RESULT_TIMEOUT_MS } from "@/constants/survey";
 import { createResult } from "@/services/api/client/createResult";
 import { getResult } from "@/services/api/client/getResult";
 import {
@@ -7,7 +8,6 @@ import {
   ResultLoadStatus,
 } from "@/types/survey";
 import { createResultLoad } from "@/utils/vitest/survey/createResultLoad";
-import { CREATE_RESULT_TIMEOUT_MS } from "../SurveyQuestionnaireResultsCalculation.constants";
 import { sendHandIn } from "./sendHandIn";
 
 vi.mock("@/services/api/client/createResult");

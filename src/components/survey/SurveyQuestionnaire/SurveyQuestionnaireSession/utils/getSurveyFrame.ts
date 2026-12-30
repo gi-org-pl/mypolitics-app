@@ -52,8 +52,24 @@ export const getSurveyFrame = (
           }
         : { ...controls, progress };
     }
+    case "probe-offer":
+      // The quiz is answered in full, and the pill still names it.
+      return {
+        ...controls,
+        progress: { done: progress.all, all: progress.all },
+      };
+    case "probe":
+      // Until the survey of the study is here; then the frame is its own
+      // (`getProbeFrame`).
+      return { ...controls, previousLabel: GO_BACK_LABEL };
     case "demographics":
-      return { ...controls, label: ALMOST_DONE_LABEL };
+      return {
+        ...controls,
+        label: ALMOST_DONE_LABEL,
+        // Back is not a question where it leads to a declined offer.
+        previousLabel:
+          session.probe?.isAccepted === false ? GO_BACK_LABEL : undefined,
+      };
     case "email-capture":
       // Every question is behind the taker: the bar is full.
       return {

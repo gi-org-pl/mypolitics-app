@@ -39,14 +39,16 @@ export const SurveyPhaseActions = ({
           {reason}
         </span>
       )}
-      <Button
-        type="ghost"
-        variant="primary"
-        onClick={onSkip}
-        className={SKIP_CLASS_NAME}
-      >
-        <Trans>Pomiń</Trans>
-      </Button>
+      {onSkip && (
+        <Button
+          type="ghost"
+          variant="primary"
+          onClick={onSkip}
+          className={SKIP_CLASS_NAME}
+        >
+          <Trans>Pomiń</Trans>
+        </Button>
+      )}
     </div>
   );
 };

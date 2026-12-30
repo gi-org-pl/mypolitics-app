@@ -37,11 +37,13 @@ describe("the constants of the survey session", () => {
   });
 
   describe("SURVEY_PHASES", () => {
-    it("holds the seven phases in their fixed order", () => {
+    it("holds the phases in their fixed order", () => {
       expect(SURVEY_PHASES).toEqual([
         "category-select",
         "questions",
         "checkpoints",
+        "probe-offer",
+        "probe",
         "demographics",
         "email-capture",
         "results-calculation",

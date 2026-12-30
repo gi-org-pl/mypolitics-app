@@ -23,6 +23,7 @@ export const fitSession = (
 ): SurveySession => {
   const entries = getFittingEntries(survey, session.entries);
   const doneIds = new Set(entries.map(({ questionId }) => questionId));
+  const areQuestionsDone = entries.length >= survey.questions.length;
   const demographics = getValidDemographics(session.demographics);
   const fittedSession: SurveySession = {
     id: session.id,
@@ -51,6 +52,8 @@ export const fitSession = (
     },
     email: session.email,
     resultState: session.resultState,
+    // Offered once every question is done, so never with one open.
+    probe: areQuestionsDone ? session.probe : undefined,
   };
   // Entries were thrown away: the session continues from there, whatever
   // phase it was in.

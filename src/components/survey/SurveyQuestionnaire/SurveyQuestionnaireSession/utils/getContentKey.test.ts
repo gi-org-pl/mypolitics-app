@@ -4,6 +4,7 @@ import { setSessionCategories } from "@/utils/survey/categories/setSessionCatego
 import { setSessionDemographics } from "@/utils/survey/demographics/setSessionDemographics";
 import { answerQuestion } from "@/utils/survey/questions/answerQuestion";
 import { createSession } from "@/utils/survey/session/createSession";
+import { createProbeSurvey } from "@/utils/vitest/survey/createProbeSurvey";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
@@ -53,6 +54,18 @@ describe("getContentKey()", () => {
       expect(getContentKey({ ...session, phase: "checkpoints" })).not.toBe(
         getContentKey(session),
       );
+    });
+
+    it("changes with the question of the survey of a study", () => {
+      const session = createStartedSession(survey, 5);
+      const probe = createProbeSurvey();
+      const first = createStartedSession(probe, 0);
+      const second = answerQuestion(probe, first, "p1-a1");
+
+      expect(getContentKey(session, second)).not.toBe(
+        getContentKey(session, first),
+      );
+      expect(getContentKey(session, first)).not.toBe(getContentKey(session));
     });
 
     it("changes with the session", () => {

@@ -1,0 +1,23 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Odpowiedzi zapiszemy osobno, bez wyniku quizu."
+msgstr "We save your answers separately, without your quiz result."
+
+msgid "W tym badaniu brakuje Twojego głosu"
+msgstr "This study is missing your voice"
+
+msgid "Przejdź do wyniku"
+msgstr "Go to my result"
+
+msgid "Biorę udział"
+msgstr "Take part"
+
+msgid "Ty"
+msgstr "You"
