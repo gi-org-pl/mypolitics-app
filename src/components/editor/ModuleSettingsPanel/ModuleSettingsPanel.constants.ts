@@ -1,6 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
+import { NAMED_MATCH_FROM } from "@/constants/results";
 import type { ResultModuleType } from "@/types/results";
 
 // A field of a module's settings: a key of the results configuration, or
@@ -48,8 +49,12 @@ export const MODULE_SETTINGS_FIELDS: Record<
 // name of each choice.
 export const MODULE_CHOICE_FIELDS = {
   lowMatch: {
-    label: msg`Słaby wynik`,
-    choices: { no_match: msg`Brak dopasowania`, named: msg`Pokaż lidera` },
+    label: msg`Pokaż lidera`,
+    choices: {
+      no_match: msg`Od ${NAMED_MATCH_FROM.no_match}%`,
+      closest: msg`Od ${NAMED_MATCH_FROM.closest}%`,
+      named: msg`Zawsze`,
+    },
   },
   selection: {
     label: msg`Wybór`,

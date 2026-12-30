@@ -147,6 +147,22 @@ describe("toSectionRequest()", () => {
     );
   });
 
+  describe("given a header that says which match it names", () => {
+    it.each([
+      ["closest", []], // the default, which the API has no word for
+      ["no_match", [{ key: "lowMatch", value: "no_match" }]],
+      ["named", [{ key: "lowMatch", value: "named" }]],
+    ])("sends the choice unless it is the default: %s", (value, config) => {
+      const request = toSectionRequest(
+        module({ type: "header", values: [{ key: "lowMatch", value }] }),
+        0,
+        languages,
+      );
+
+      expect(request.config).toEqual(config);
+    });
+  });
+
   describe("given another module with a name of the comparison", () => {
     it("keeps it", () => {
       const request = toSectionRequest(

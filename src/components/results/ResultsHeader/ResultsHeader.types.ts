@@ -12,6 +12,7 @@ export interface ResultsHeaderProps {
   linkLabel?: string;
   // What the header does with an orientation below a partial match: it says
   // that nothing matches, or names the orientation with its confidence.
+  // Absent = named from a weak match up.
   lowMatch?: ResultModuleLowMatch;
   // What it says under an orientation it names below a partial match.
   lowMatchLabel?: string;

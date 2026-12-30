@@ -10,6 +10,7 @@ import type {
   ResultModule,
   ResultModuleColumn,
   ResultModuleKey,
+  ResultModuleLowMatch,
   ResultModuleType,
   ResultModuleValueDefinition,
 } from "@/types/results";
@@ -25,6 +26,9 @@ export const MATCH_BAND_CLASS_NAMES: Record<MatchBand, string> = {
   match: "text-gi-green",
 };
 
+// Where a match starts to be weak, partial and full, in the whole percent it is
+// shown as.
+export const WEAK_MATCH_FROM = 26;
 export const PARTIAL_MATCH_FROM = 50;
 export const MATCH_FROM = 80;
 
@@ -138,6 +142,10 @@ export const HEADER_MODULE_TYPE = "header" satisfies ResultModuleType;
 export const LABEL_KEY_PREFIX = "label.";
 export const COLOR_KEY_PREFIX = "color.";
 
+// What a module without `lowMatch` does. The API has no word for it: a saved
+// module leaves the key out.
+export const DEFAULT_LOW_MATCH = "closest";
+
 // The names on the map: its middle, a lean along each axis by pole and level,
 // and each corner by level, in full and in a shorter form for a narrow card.
 const NOLAN_CHART_LABEL_NAMES = [
@@ -236,11 +244,12 @@ export const RESULT_MODULE_VALUE_DEFINITIONS = {
     fallback: DEFAULT_VISIBLE_ROWS,
   },
   // What a module does with a leader below a partial match: says that
-  // nothing matches, or names it with its value all the same.
+  // nothing matches, names it from a weak match up, or names it with its
+  // value all the same (`NAMED_MATCH_FROM`).
   lowMatch: {
     kind: "choice",
-    choices: ["no_match", "named"],
-    fallback: "no_match",
+    choices: ["no_match", DEFAULT_LOW_MATCH, "named"],
+    fallback: DEFAULT_LOW_MATCH,
   },
   // The label of the link to the website of the header's orientation.
   "label.link": LOCALIZED_TEXT,
@@ -287,6 +296,13 @@ export const RESULT_MODULE_KEYS = {
   archetype: ["title", "description", "lowMatch"],
   traits: ["title", "description"],
 } as const satisfies Record<ResultModuleType, readonly ResultModuleKey[]>;
+
+// The shown percent from which each choice of `lowMatch` names the leader.
+export const NAMED_MATCH_FROM: Record<ResultModuleLowMatch, number> = {
+  no_match: PARTIAL_MATCH_FROM,
+  closest: WEAK_MATCH_FROM,
+  named: MIN_CONFIDENCE,
+};
 
 // The sheet a result is read on: a white card with rounded corners that is a
 // container for what is inside it, with its outline drawn over its content so

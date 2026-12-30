@@ -415,7 +415,7 @@ export interface ResolvedHeader {
 }
 
 export interface ResolvedResult {
-  leader?: ResultEntry; // absent = nobody leads, or the highest is below a partial match
+  leader?: ResultEntry; // absent = nobody leads, or the header does not name the highest
   header?: ResolvedHeader; // absent = the quiz has no header record
   modules: ResolvedModule[]; // only the ones that can be drawn, in the order they are drawn
 }

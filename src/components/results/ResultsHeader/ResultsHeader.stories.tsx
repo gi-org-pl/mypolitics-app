@@ -77,6 +77,12 @@ export const NoMatch: Story = {
   },
 };
 
+// Above 25% the orientation is named, in the colour of the lowest band.
+export const WeakMatch: Story = {
+  globals: narrow,
+  args: { confidence: 38 },
+};
+
 export const Desktop: Story = {
   args: {
     orientation: withExtras,

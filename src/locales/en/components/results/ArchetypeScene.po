@@ -13,17 +13,17 @@ msgstr "Closest: {name}, {percent}% of the possible points."
 msgid "Pełne"
 msgstr "Full"
 
-#~ msgid "Od {MATCH_FROM}% to już pełne dopasowanie."
-#~ msgstr "From {MATCH_FROM}% on it is a full match."
+msgid "Od {WEAK_MATCH_FROM}% dopasowanie jest słabe."
+msgstr "From {WEAK_MATCH_FROM}% on the match is weak."
 
 msgid "Od {PARTIAL_MATCH_FROM}% dopasowanie jest częściowe."
 msgstr "From {PARTIAL_MATCH_FROM}% on the match is partial."
 
-msgid "Dopasowanie zaczyna się od {PARTIAL_MATCH_FROM}%."
-msgstr "A match starts at {PARTIAL_MATCH_FROM}%."
+msgid "Dopasowanie zaczyna się od {namedFrom}%."
+msgstr "A match starts at {namedFrom}%."
 
-#~ msgid "Poniżej {PARTIAL_MATCH_FROM}% to jeszcze nie dopasowanie."
-#~ msgstr "Below {PARTIAL_MATCH_FROM}% it is not a match yet."
+msgid "Słabe"
+msgstr "Weak"
 
 msgid "Brak dopasowania"
 msgstr "No match"
@@ -33,9 +33,6 @@ msgstr "Partial"
 
 msgid "Możliwe dopasowania"
 msgstr "Possible matches"
-
-#~ msgid "Im więcej wspólnych odpowiedzi, tym bliższe dopasowanie."
-#~ msgstr "The more answers in common, the closer the match."
 
 msgid "Od {MATCH_FROM}% dopasowanie jest pełne."
 msgstr "From {MATCH_FROM}% on the match is full."

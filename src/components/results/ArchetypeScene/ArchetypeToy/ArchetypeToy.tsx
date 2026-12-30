@@ -19,7 +19,7 @@ interface ArchetypeToyProps {
 
 // The module on the stage of its scene: the character, or the question mark
 // in its place, its name as the card writes it, and the percent on a bar
-// with the two places where the module changes its mind.
+// with the places where the module changes its mind.
 export const ArchetypeToy = ({
   orientation,
   name,
@@ -50,6 +50,7 @@ export const ArchetypeToy = ({
         name={name}
         value={value}
         isNamed={isNamed}
+        hasWeakMatch={lowMatch !== "no_match"}
       />
     </div>
   );

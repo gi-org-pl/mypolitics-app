@@ -127,7 +127,7 @@ export const SCENE_ARCHETYPE: ResolvedModuleOf<"archetype"> = {
   position: 3,
   column: "start",
   title: "Kim jesteś w mieście",
-  lowMatch: "no_match",
+  lowMatch: "closest",
   entries: [
     createEntry("Kierowca z zasady", 31, "#c0632b", "fa-gears"),
     createEntry("Miejski ogrodnik", 68, "#2f9e44", "fa-feather"),
@@ -141,11 +141,21 @@ export const SCENE_AVATAR_ARCHETYPE: ResolvedModuleOf<"archetype"> = {
   entries: [SCENE_AVATAR_AXIS.axis.start],
 };
 
+// The closest one named below a partial match.
+export const SCENE_WEAK_ARCHETYPE: ResolvedModuleOf<"archetype"> = {
+  ...SCENE_ARCHETYPE,
+  id: "scene-weak-archetype",
+  entries: [
+    createEntry("Miejski ogrodnik", 38, "#2f9e44", "fa-feather"),
+    createEntry("Kierowca z zasady", 21, "#c0632b", "fa-gears"),
+  ],
+};
+
 // Nobody close enough to be named.
 export const SCENE_LOW_ARCHETYPE: ResolvedModuleOf<"archetype"> = {
   ...SCENE_ARCHETYPE,
   id: "scene-low-archetype",
-  entries: [createEntry("Miejski ogrodnik", 41, "#2f9e44", "fa-feather")],
+  entries: [createEntry("Miejski ogrodnik", 21, "#2f9e44", "fa-feather")],
 };
 
 export const SCENE_RANKING: Extract<

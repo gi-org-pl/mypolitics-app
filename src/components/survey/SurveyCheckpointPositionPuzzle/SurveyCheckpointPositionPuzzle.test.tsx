@@ -697,7 +697,7 @@ describe("<SurveyCheckpointPositionPuzzle />", () => {
 
   describe("given a leader with a closeness from 50 up to 80", () => {
     it("uses the partial match colour on a hit", () => {
-      for (const closeness of [50, 64, 79.99]) {
+      for (const closeness of [50, 64, 79.4]) {
         const { unmount } = renderCard(createCard(closeness));
 
         pick(LEADER_NAME);

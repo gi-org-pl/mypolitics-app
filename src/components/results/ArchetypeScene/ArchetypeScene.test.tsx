@@ -14,6 +14,7 @@ import {
 import {
   SCENE_ARCHETYPE,
   SCENE_LOW_ARCHETYPE,
+  SCENE_WEAK_ARCHETYPE,
 } from "@/utils/module-scene/sceneModules.fixtures";
 import { renderScene } from "@/utils/vitest/module-scene/renderScene";
 import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
@@ -66,7 +67,7 @@ describe("<ArchetypeScene />", () => {
   });
 
   describe("when another character is picked", () => {
-    it("names it also below a partial match", () => {
+    it("names it also when it is no match", () => {
       drawScene(ARCHETYPE_SOURCE);
       fireEvent.click(
         screen.getByRole("button", { name: "Kierowca z zasady" }),
@@ -74,7 +75,7 @@ describe("<ArchetypeScene />", () => {
 
       expect(getName()).toHaveTextContent("Kierowca z zasady");
       expect(getStatus()).toHaveTextContent("3. miejsce: Kierowca z zasady");
-      expect(getStatus()).toHaveTextContent("Dopasowanie zaczyna się od 50%.");
+      expect(getStatus()).toHaveTextContent("Od 26% dopasowanie jest słabe.");
     });
   });
 
@@ -93,6 +94,16 @@ describe("<ArchetypeScene />", () => {
     });
   });
 
+  describe("given a weak match", () => {
+    it("names the closest one, and says that the match is weak", () => {
+      drawScene(null, SCENE_WEAK_ARCHETYPE);
+
+      expect(getName()).toHaveTextContent("Miejski ogrodnik");
+      expect(getStatus()).toHaveTextContent("1. miejsce: Miejski ogrodnik");
+      expect(getStatus()).toHaveTextContent("Od 26% dopasowanie jest słabe.");
+    });
+  });
+
   describe("given nobody close enough", () => {
     it("names nobody, as the card does, and says who is the closest", () => {
       drawScene(null, SCENE_LOW_ARCHETYPE);
@@ -100,7 +111,7 @@ describe("<ArchetypeScene />", () => {
       expect(getName()).toHaveTextContent("Brak dopasowania");
       expect(getStatus()).toHaveTextContent("Brak dopasowania");
       expect(getStatus()).toHaveTextContent(
-        "Najbliżej: Miejski ogrodnik, 41% możliwych punktów.",
+        "Najbliżej: Miejski ogrodnik, 21% możliwych punktów.",
       );
     });
 
