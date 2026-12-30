@@ -208,7 +208,7 @@ Set up once, outside this repository, by an administrator:
 - **Going back to an earlier version** - start `deploy-production` with the older commit as the `ref`. The rebuilds after it keep that commit.
 - **Going back to the old product** - revert the change of the DNS records in [cloudflare-iac](https://github.com/gi-org-pl/cloudflare-iac).
 
-The bucket and the distribution are named in the workflow, and the role it takes in AWS is in [aws-iac](https://github.com/gi-org-pl/aws-iac). That role accepts only runs of the environment `production`, which is limited to `main`: start the workflow on `main` and name anything else in `ref`.
+The bucket is named in the workflow, the distribution in the repository variable `PRODUCTION_DISTRIBUTION_ID` (`tofu output distribution_ids` in mypolitics-app-iac), and the role it takes in AWS is in [aws-iac](https://github.com/gi-org-pl/aws-iac). That role accepts only runs of the environment `production`, which is limited to `main`: start the workflow on `main` and name anything else in `ref`.
 
 ## Testing
 

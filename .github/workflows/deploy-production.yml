@@ -142,7 +142,7 @@ jobs:
     env:
       BUCKET: mypolitics-app-production
       # From the outputs of mypolitics-app-iac.
-      DISTRIBUTION_ID: ""
+      DISTRIBUTION_ID: ${{ vars.PRODUCTION_DISTRIBUTION_ID }}
       # Browsers ask again on every visit; CloudFront keeps the file until the
       # next deployment, a day at most.
       PAGE_CACHE: public, max-age=0, s-maxage=86400, must-revalidate
@@ -150,7 +150,7 @@ jobs:
       - name: Check the configuration
         run: |
           if [ -z "$DISTRIBUTION_ID" ]; then
-            echo "::error::DISTRIBUTION_ID is empty in deploy-production.yml"
+            echo "::error::The repository variable PRODUCTION_DISTRIBUTION_ID is not set"
             exit 1
           fi
 
