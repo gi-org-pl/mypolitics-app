@@ -5,6 +5,8 @@ import { QUIZ_LIST_DETAILS_TIMEOUT_MS } from "@/constants/quiz-list";
 import { createApiError } from "@/utils/vitest/api/createApiError";
 import { createApiReply } from "@/utils/vitest/api/createApiReply";
 
+import quizList from "@/utils/vitest/quiz-list.json";
+
 import { apiClient } from "./apiClient";
 import { getQuizListDetails } from "./getQuizListDetails";
 
@@ -117,6 +119,23 @@ describe("getQuizListDetails()", () => {
         url: "/v1/survey/a/result-sections",
         params: { lang: "pl" },
         timeout: QUIZ_LIST_DETAILS_TIMEOUT_MS,
+      });
+    });
+
+    it("reads the kinds from the modules the app keeps for the identity quiz when its sections cannot be read", async () => {
+      const identity = quizList.find(({ slugs }) => slugs.includes("qt-2025"));
+
+      adapter.mockImplementation(
+        reply(
+          createApiReply(200, identity),
+          createApiError(AxiosError.ERR_NETWORK),
+        ),
+      );
+
+      await expect(
+        getQuizListDetails(identity?.id ?? "", "pl"),
+      ).resolves.toMatchObject({
+        resultKinds: ["identity", "ideology", "party"],
       });
     });
 
