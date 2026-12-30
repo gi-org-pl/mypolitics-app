@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { EDU_GUIDE_PUBLISHED } from "./edu-guide";
 import { LEGAL_DOCUMENT_PATHS } from "./legal";
 import { PATHS } from "./paths";
 import {
@@ -21,12 +22,13 @@ describe("INDEXABLE_PATHS", () => {
 
   it("lists the pages of the educational section", () => {
     expect(INDEXABLE_PATHS).toEqual(
-      expect.arrayContaining([
-        "/edu",
-        "/edu/guide",
-        "/edu/youth-democracy-2027",
-      ]),
+      expect.arrayContaining(["/edu", "/edu/youth-democracy-2027"]),
     );
+  });
+
+  it("lists the guide page only while it is published", () => {
+    expect(INDEXABLE_PATHS.includes(PATHS.eduGuide)).toBe(EDU_GUIDE_PUBLISHED);
+    expect(PRERENDER_PATHS.includes(PATHS.eduGuide)).toBe(EDU_GUIDE_PUBLISHED);
   });
 
   it("lists the landing pages of the editor", () => {

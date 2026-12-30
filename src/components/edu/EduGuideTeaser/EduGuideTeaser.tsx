@@ -43,12 +43,14 @@ export const EduGuideTeaser = ({
             przeprowadzić quiz i rozmawiać o wynikach.
           </Trans>
         </p>
-        <Link
-          to={guidePath}
-          className={`self-start rounded-sm text-base leading-5.5 font-bold text-gi-primary underline ${FOCUS_CLASS_NAME}`}
-        >
-          <Trans>Zobacz wszystkie materiały</Trans>
-        </Link>
+        {guidePath && (
+          <Link
+            to={guidePath}
+            className={`self-start rounded-sm text-base leading-5.5 font-bold text-gi-primary underline ${FOCUS_CLASS_NAME}`}
+          >
+            <Trans>Zobacz wszystkie materiały</Trans>
+          </Link>
+        )}
       </div>
       <ul className="flex w-full min-w-0 flex-col gap-4 rounded-3xl bg-white p-4 shadow-lg md:p-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
         {scenarios.map((scenario) => (

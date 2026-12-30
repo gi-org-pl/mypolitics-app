@@ -1,7 +1,7 @@
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useMemo } from "react";
-import type { MetaArgs } from "react-router";
+import { type MetaArgs, redirect } from "react-router";
 
 import bookIcon from "@/assets/icons/book.svg";
 import clockIcon from "@/assets/icons/clock.svg";
@@ -23,6 +23,7 @@ import {
   EDU_GUIDE_OUTCOMES,
   EDU_SCENARIOS,
 } from "@/constants/edu";
+import { EDU_GUIDE_PUBLISHED } from "@/constants/edu-guide";
 import { EDU_GUIDE_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
 import { quizCatalogueClientLoader } from "@/services/api/quizCatalogueClientLoader";
@@ -38,8 +39,16 @@ export const meta = ({ matches }: MetaArgs) =>
 
 // The list is read when the site is built and again in the browser
 // (`useQuizCatalogue`), never because the address changed.
-export const loader = quizCatalogueLoader;
-export const clientLoader = quizCatalogueClientLoader;
+export const loader = () => {
+  if (!EDU_GUIDE_PUBLISHED) throw redirect(PATHS.edu);
+
+  return quizCatalogueLoader();
+};
+export const clientLoader = () => {
+  if (!EDU_GUIDE_PUBLISHED) throw redirect(PATHS.edu);
+
+  return quizCatalogueClientLoader();
+};
 export const shouldRevalidate = () => false;
 
 // The uploaded files, read once: they are constants of the app.

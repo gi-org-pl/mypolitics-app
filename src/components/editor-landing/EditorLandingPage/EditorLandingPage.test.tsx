@@ -9,6 +9,7 @@ import {
   EDITOR_LANDING_ORGANISATIONS,
   EDITOR_LANDING_TEACHERS,
 } from "@/constants/editor-landing";
+import { EDU_GUIDE_PUBLISHED } from "@/constants/edu-guide";
 import type { RequireAuth } from "@/types/auth";
 import type { EditorLandingPersona } from "@/types/editor-landing";
 import { AuthDialogContext } from "@/utils/auth/authDialogContext";
@@ -142,6 +143,16 @@ describe("<EditorLandingPage />", () => {
           screen.getByRole("figure", { name: "Przykładowy raport" }),
         ).getByText("Skąd energia dla naszej gminy?"),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe("given the teachers' page", () => {
+    it("links to the guide's page only while it is published", () => {
+      renderPage(EDITOR_LANDING_TEACHERS);
+
+      expect(
+        screen.queryAllByRole("link", { name: "Zobacz wszystkie materiały" }),
+      ).toHaveLength(EDU_GUIDE_PUBLISHED ? 1 : 0);
     });
   });
 

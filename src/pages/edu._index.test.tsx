@@ -2,6 +2,7 @@ import { screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
+import { EDU_GUIDE_PUBLISHED } from "@/constants/edu-guide";
 import type { QuizListEntry } from "@/types/quiz-catalogue";
 import { getPreparedQuizEntries } from "@/utils/vitest/getPreparedQuizEntries.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -54,6 +55,14 @@ describe("<EduPage />", () => {
           "Chcesz stworzyć quiz ze swoją klasą lub organizacją?",
         ]),
       );
+    });
+
+    it("links to the guide's page only while it is published", () => {
+      renderPage();
+
+      expect(
+        screen.queryAllByRole("link", { name: "Zobacz wszystkie materiały" }),
+      ).toHaveLength(EDU_GUIDE_PUBLISHED ? 1 : 0);
     });
 
     it("ends with the funding marks and the link to the task's description", () => {

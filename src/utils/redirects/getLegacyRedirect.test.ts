@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { EDU_GUIDE_PUBLISHED } from "@/constants/edu-guide";
 import { LEGACY_PATH_REDIRECTS } from "@/constants/redirects";
 
 import { getLegacyRedirect } from "./getLegacyRedirect";
@@ -148,7 +149,7 @@ describe("getLegacyRedirect() for the addresses renamed to English", () => {
     ["/tworz/rady-mlodziezowe", "/create/youth-councils"],
     ["/tworz/nauczyciele", "/create/teachers"],
     ["/tworz/cos/innego", "/create/cos/innego"],
-    ["/edu/poradnik", "/edu/guide"],
+    ["/edu/poradnik", EDU_GUIDE_PUBLISHED ? "/edu/guide" : "/edu"],
     ["/edu/demokracja-mlodych-2027", "/edu/youth-democracy-2027"],
   ])("leads %s to %s", (from, to) => {
     expect(getLegacyRedirect(from)).toBe(to);

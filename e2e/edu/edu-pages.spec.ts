@@ -29,7 +29,10 @@ test.describe("Feature: The educational section", () => {
 
     await test.step("Given a user is on the section's landing", async () => {
       await mockSurveyApi(page);
-      await mockQuizBySlug(page, { slug: "przyszlosc-europy", title: PROGRAMME_QUIZ });
+      await mockQuizBySlug(page, {
+        slug: "przyszlosc-europy",
+        title: PROGRAMME_QUIZ,
+      });
       await page.emulateMedia({ reducedMotion: "reduce" });
       await openPage(page, EDU_PATH);
     });
@@ -62,7 +65,7 @@ test.describe("Feature: The educational section", () => {
     });
   });
 
-  test("Scenario: A teacher finds the section from the footer and reaches the guide", async ({
+  test("Scenario: A teacher finds the section from the footer and is not led to the unfinished guide", async ({
     page,
   }) => {
     await test.step("Given a user is on the home page", async () => {
@@ -88,23 +91,22 @@ test.describe("Feature: The educational section", () => {
       ).toBeVisible();
     });
 
-    await test.step("When they open all the guide's materials", async () => {
-      await page
-        .getByRole("link", { name: "Zobacz wszystkie materiały" })
-        .click();
+    await test.step("Then the teachers' section lists the scenarios and links to no guide", async () => {
+      await expect(
+        page.getByRole("region", { name: "Dla nauczycieli i liderów" }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: "Zobacz wszystkie materiały" }),
+      ).toHaveCount(0);
     });
 
-    await test.step("Then they see the guide with the lesson step by step and the scenarios", async () => {
-      await expect(page).toHaveURL(GUIDE_PATH);
-      await expect(
-        getTitle(page, "Poradnik myPolitics dla nauczyciela WOS i organizacji"),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("region", { name: "Lekcja z quizem krok po kroku" }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("region", { name: "Scenariusze lekcji" }),
-      ).toBeVisible();
+    await test.step("When they open the address of the guide", async () => {
+      await page.goto(GUIDE_PATH);
+    });
+
+    await test.step("Then they are led back to the section's landing", async () => {
+      await expect(page).toHaveURL(EDU_PATH);
+      await expect(getTitle(page, "Quizy edukacyjne")).toBeVisible();
     });
 
     await test.step("Then the header's navigation marks Edu as the current page", async () => {
