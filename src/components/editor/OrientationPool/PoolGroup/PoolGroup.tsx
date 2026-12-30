@@ -33,7 +33,7 @@ export const PoolGroup = ({
         aria-expanded={!isCollapsed}
         aria-controls={listId}
         onClick={onToggle}
-        className={`flex h-6 w-full items-center gap-2 rounded-sm text-sm leading-4.5 text-gi-primary ${FOCUS_CLASS_NAME}`}
+        className={`group flex h-6 w-full items-center gap-2 rounded-sm text-sm leading-4.5 text-gi-primary ${FOCUS_CLASS_NAME}`}
       >
         {group.iconUrl && (
           <span
@@ -42,7 +42,9 @@ export const PoolGroup = ({
             style={getIconMaskStyle(group.iconUrl)}
           />
         )}
-        <span className="font-bold">{group.label}</span>
+        <span className="font-bold underline-offset-2 group-hover:underline">
+          {group.label}
+        </span>
         <span className="text-gi-primary/50">{group.orientations.length}</span>
         <span
           aria-hidden

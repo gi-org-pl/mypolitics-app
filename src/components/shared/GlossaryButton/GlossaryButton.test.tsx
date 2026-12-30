@@ -24,6 +24,9 @@ describe("<GlossaryButton />", () => {
           .getByRole("button", { name: "Słowniczek" })
           .getAttribute("aria-haspopup"),
       ).toBe("dialog");
+      expect(screen.getByRole("button", { name: "Słowniczek" })).toHaveClass(
+        "hover:underline",
+      );
     });
   });
 

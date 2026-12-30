@@ -19,5 +19,20 @@ describe("<GlossaryTerm />", () => {
 
       expect(open).toHaveBeenCalledWith("poles");
     });
+
+    it("darkens its dashes under the pointer", () => {
+      render(
+        <GlossaryContext value={vi.fn()}>
+          <GlossaryTerm entryId="poles">Bieguny</GlossaryTerm>
+        </GlossaryContext>,
+      );
+
+      expect(screen.getByRole("button", { name: "Bieguny" })).toHaveClass(
+        "group",
+      );
+      expect(screen.getByText("Bieguny")).toHaveClass(
+        "group-hover:border-gi-primary",
+      );
+    });
   });
 });

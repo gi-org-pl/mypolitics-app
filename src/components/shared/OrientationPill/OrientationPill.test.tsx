@@ -53,6 +53,7 @@ describe("<OrientationPill />", () => {
 
       expect(pill).toBe(screen.getByTestId("orientation-pill"));
       expect(pill.className).toContain("cursor-grab");
+      expect(pill).toHaveClass("hover:bg-gi-ash");
       expect(pill.className).toContain("touch-manipulation");
       expect(pill.className).toContain("focus-visible:outline-2");
       expect(
@@ -69,6 +70,9 @@ describe("<OrientationPill />", () => {
 
       expect(screen.getByTestId("orientation-pill").className).not.toContain(
         "cursor-grab",
+      );
+      expect(screen.getByTestId("orientation-pill")).not.toHaveClass(
+        "hover:bg-gi-ash",
       );
     });
   });

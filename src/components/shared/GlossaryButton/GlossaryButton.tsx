@@ -19,7 +19,7 @@ export const GlossaryButton = ({
       type="button"
       aria-haspopup="dialog"
       onClick={() => openGlossary()}
-      className={`flex h-10 items-center gap-2 rounded-full text-base leading-5 font-bold text-gi-primary ${isCompactOnPhone ? "w-10 shrink-0 justify-center md:w-auto" : ""} ${FOCUS_CLASS_NAME}`}
+      className={`flex h-10 items-center gap-2 rounded-full text-base leading-5 font-bold text-gi-primary underline-offset-2 hover:underline ${isCompactOnPhone ? "w-10 shrink-0 justify-center md:w-auto" : ""} ${FOCUS_CLASS_NAME}`}
     >
       <span
         aria-hidden
