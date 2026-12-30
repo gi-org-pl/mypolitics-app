@@ -9,7 +9,7 @@ import { ArchetypeToy } from "./ArchetypeToy";
 
 const draw = (
   value: number,
-  lowMatch: ResultModuleLowMatch = "no_match",
+  lowMatch: ResultModuleLowMatch = "closest",
   isSettled = true,
 ) =>
   renderWithI18n(
@@ -26,23 +26,23 @@ const draw = (
 const getName = () => screen.getByTestId("archetype-toy-name").textContent;
 
 describe("<ArchetypeToy />", () => {
-  describe("given a partial match", () => {
+  describe("given a weak match", () => {
     it("names the character over its percent", () => {
-      draw(50);
+      draw(26);
 
       expect(getName()).toBe("Lew");
-      expect(screen.getByRole("img", { name: "Lew: 50%" })).toBeInTheDocument();
+      expect(screen.getByRole("img", { name: "Lew: 26%" })).toBeInTheDocument();
     });
   });
 
-  describe("given less than a partial match", () => {
+  describe("given less than a weak match", () => {
     it("names nobody, unless the module is set to", () => {
-      const { unmount } = draw(49);
+      const { unmount } = draw(25);
 
       expect(getName()).toBe("Brak dopasowania");
 
       unmount();
-      draw(49, "named");
+      draw(25, "named");
 
       expect(getName()).toBe("Lew");
     });
@@ -50,7 +50,7 @@ describe("<ArchetypeToy />", () => {
 
   describe("given a value still on its way", () => {
     it("does not call it a missing match yet", () => {
-      draw(20, "no_match", false);
+      draw(20, "closest", false);
 
       expect(getName()).toBe("");
     });

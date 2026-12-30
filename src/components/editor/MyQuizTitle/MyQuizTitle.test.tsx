@@ -48,6 +48,14 @@ describe("<MyQuizTitle />", () => {
       expect(onCopy).toHaveBeenCalledWith("a1");
     });
 
+    it("stays within the card when a word of the title is very long", () => {
+      render({ action: { kind: "copy", quizId: "a1" } });
+
+      expect(screen.getByRole("button", { name: "Szkoła marzeń" })).toHaveClass(
+        "max-w-full",
+      );
+    });
+
     it("cannot be pressed again while the copy is on its way", () => {
       render({ action: { kind: "copy", quizId: "a1" }, isCopying: true });
 

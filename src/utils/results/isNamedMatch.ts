@@ -1,11 +1,11 @@
+import { DEFAULT_LOW_MATCH, NAMED_MATCH_FROM } from "@/constants/results";
 import type { ResultModuleLowMatch } from "@/types/results";
 
-import { getMatchBand } from "./getMatchBand";
+import { getShownMatch } from "./getShownMatch";
 
-// Whether a result names the orientation it is closest to: once the value is
-// a partial match at least, or below that when its header is set to name it
-// all the same.
+// Whether a result names the orientation it is closest to: from a weak match
+// up, or from where its module is set to.
 export const isNamedMatch = (
   value: number,
-  lowMatch: ResultModuleLowMatch = "no_match",
-): boolean => getMatchBand(value) !== "none" || lowMatch === "named";
+  lowMatch: ResultModuleLowMatch = DEFAULT_LOW_MATCH,
+): boolean => getShownMatch(value) >= NAMED_MATCH_FROM[lowMatch];

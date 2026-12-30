@@ -135,7 +135,7 @@ export const linkedMatchesShortResults: ShortResults = {
   matches: fullShortResults.matches.map(({ orientation }) => ({ orientation })),
 };
 
-// The header of the quiz names nobody: nothing reaches a partial match.
+// The header of the quiz names nobody: nothing reaches a weak match.
 export const unmatchedShortResults: ShortResults = {
   ...fullShortResults,
   identity: { result: null },

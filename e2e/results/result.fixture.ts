@@ -237,7 +237,6 @@ export const resultSectionsFixture = [
     type: "header",
     position: 0,
     orientationIds: [IDS.green, IDS.conservative, IDS.centrist, IDS.liberal],
-    config: [{ key: "lowMatch", value: "named" }],
     copies: [{ key: "label.lowMatch", value: LOW_MATCH_NOTICE }],
   },
   {
@@ -255,7 +254,6 @@ export const resultSectionsFixture = [
     position: 2,
     column: "end",
     orientationIds: [IDS.green, IDS.conservative],
-    config: [{ key: "lowMatch", value: "named" }],
     copies: [{ key: "title", value: "Tożsamość" }],
   },
   {

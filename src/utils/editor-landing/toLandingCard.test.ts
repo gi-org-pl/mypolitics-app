@@ -18,7 +18,7 @@ describe("toLandingCard()", () => {
     it("is an example's card: its title, its use as the line, no takers", () => {
       expect(card).toMatchObject({
         slug: "kim-jestes-w-lalce",
-        name: { message: "Kim jesteś w „Lalce”?" },
+        name: "Kim jesteś w „Lalce”?",
         description: LALKA_QUIZ.useCase,
         isExample: true,
         questionCount: 8,

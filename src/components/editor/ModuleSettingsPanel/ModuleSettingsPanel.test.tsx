@@ -65,7 +65,7 @@ describe("ModuleSettingsPanel", () => {
   describe.each([
     [
       "header",
-      ["Orientacje", "Słaby wynik", "Tekst przycisku", "Opis dla uczestnika"],
+      ["Orientacje", "Pokaż lidera", "Tekst przycisku", "Opis dla uczestnika"],
     ],
     ["single_axis", ["Orientacja", "Znacznik", "Opis dla uczestnika"]],
     ["double_axis", ["Oś", "Edytuj oś", "Znacznik", "Opis dla uczestnika"]],
@@ -84,7 +84,7 @@ describe("ModuleSettingsPanel", () => {
         "Opis dla uczestnika",
       ],
     ],
-    ["archetype", ["Archetypy", "Słaby wynik", "Opis dla uczestnika"]],
+    ["archetype", ["Archetypy", "Pokaż lidera", "Opis dla uczestnika"]],
     ["traits", ["Cechy", "Opis dla uczestnika"]],
   ] as const)("given a %s module", (type, labels) => {
     it("shows its fields in the order of the frames, then the delete button", () => {

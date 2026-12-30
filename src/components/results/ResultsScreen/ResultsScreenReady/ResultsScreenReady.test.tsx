@@ -29,6 +29,13 @@ const renderReady = (props: Partial<ResultsScreenReadyProps> = {}) =>
 const getTab = (name: string) => screen.getByRole("tab", { name });
 const queryDownload = () => screen.queryByRole("button", { name: DOWNLOAD });
 
+// The result was handed in from this browser.
+const handIn = ({ survey, result }: ResultsScreenReadyProps) =>
+  window.localStorage.setItem(
+    OWN_RESULTS_STORAGE_KEY,
+    JSON.stringify([{ surveyId: survey.id, resultId: result.id }]),
+  );
+
 const explainTraits = async () => {
   stubReducedMotion(true);
   renderReady(moduleTaker);
@@ -47,15 +54,7 @@ describe("<ResultsScreenReady />", () => {
 
   describe("given a module that explains itself with the answers", () => {
     it("shows them on a result handed in from this browser", async () => {
-      window.localStorage.setItem(
-        OWN_RESULTS_STORAGE_KEY,
-        JSON.stringify([
-          {
-            surveyId: moduleTaker.survey.id,
-            resultId: moduleTaker.result.id,
-          },
-        ]),
-      );
+      handIn(moduleTaker);
 
       expect(await explainTraits()).toHaveTextContent("Masz tę cechę");
       expect(queryAnswers()).toBeInTheDocument();
@@ -64,6 +63,25 @@ describe("<ResultsScreenReady />", () => {
     it("shows none of them on any other result", async () => {
       expect(await explainTraits()).toHaveTextContent("Ten wynik ma tę cechę");
       expect(queryAnswers()).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given the tab of the results", () => {
+    // Read right after the first render, so no other label is shown before it.
+    it("calls them the viewer's own on a result handed in from this browser", () => {
+      handIn(identityResults);
+      renderReady();
+
+      expect(getTab("Twoje wyniki")).toBeInTheDocument();
+    });
+
+    it("does not on any other result", () => {
+      renderReady();
+
+      expect(getTab("Ten wynik")).toBeInTheDocument();
+      expect(
+        screen.queryByRole("tab", { name: "Twoje wyniki" }),
+      ).not.toBeInTheDocument();
     });
   });
 
@@ -77,7 +95,7 @@ describe("<ResultsScreenReady />", () => {
 
       expect(queryDownload()).not.toBeInTheDocument();
 
-      fireEvent.click(getTab("Twoje wyniki"));
+      fireEvent.click(getTab("Ten wynik"));
 
       expect(queryDownload()).toBeInTheDocument();
     });

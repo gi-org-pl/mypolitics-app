@@ -5,6 +5,7 @@ import {
   MATCH_BAND_COLORS,
   MATCH_FROM,
   PARTIAL_MATCH_FROM,
+  WEAK_MATCH_FROM,
 } from "@/constants/results";
 import type { Orientation } from "@/types/orientation";
 
@@ -15,16 +16,18 @@ interface MatchBarProps {
   name: string; // what the scene calls it
   value: number;
   isNamed: boolean;
+  hasWeakMatch: boolean; // false = the module names nobody below a partial match
 }
 
-// The percent of the match on the bar of the card, with a line where each
-// band starts. While nobody is named, the bar shows nobody either: no
-// picture, and the colour of no match.
+// The percent of the match on the bar of the card, with a line where a
+// weak, a partial and a full one start. While nobody is named, the bar shows
+// nobody either: no picture, and the colour of no match.
 export const MatchBar = ({
   orientation,
   name,
   value,
   isNamed,
+  hasWeakMatch,
 }: MatchBarProps) => {
   const { t } = useLingui();
   const shown: Orientation = isNamed
@@ -42,6 +45,13 @@ export const MatchBar = ({
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 right-0 left-5"
       >
+        {hasWeakMatch && (
+          <MatchThreshold
+            from={WEAK_MATCH_FROM}
+            label={t`Słabe`}
+            value={value}
+          />
+        )}
         <MatchThreshold
           from={PARTIAL_MATCH_FROM}
           label={t`Częściowe`}

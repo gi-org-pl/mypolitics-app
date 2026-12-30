@@ -2,8 +2,8 @@ import type { OwnResultModule } from "@/types/results";
 
 // The result modules of the presidential quiz (slug `prezydencki2025`), as
 // the result page of the old site showed them: the header with the link to
-// the programme of the closest candidate, saying that nobody is close below a
-// partial match; then the candidates, the presidential identity and the
+// the programme of the closest candidate, naming one from a weak match up;
+// then the candidates, the presidential identity and the
 // candidates by category. Every identifier points at the survey
 // `270f6c12-6551-4661-bfcf-52635a703928`, the latest of the quiz on
 // 2026-10-13. The comment beside an identifier says which record it is.

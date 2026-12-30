@@ -732,7 +732,7 @@ const RESOLVED = {
       orientation: "565946a2-6622-4fb6-8eee-196408544e9a",
       confidence: 100,
       linkLabel: "Program",
-      lowMatch: "no_match",
+      lowMatch: "closest",
     },
     modules: [
       {
@@ -761,7 +761,7 @@ const RESOLVED = {
         column: "end",
         title: "Prezydent",
         type: "archetype",
-        lowMatch: "no_match",
+        lowMatch: "closest",
         entries: [
           {
             orientation: "c28e9896-ff92-4881-a650-0e7f828ec381",

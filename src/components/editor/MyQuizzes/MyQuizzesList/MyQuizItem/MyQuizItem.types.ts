@@ -1,5 +1,6 @@
 import type {
   MyQuiz,
+  MyQuizChoice,
   MyQuizFailure,
   MyQuizHandlers,
   MyQuizLayout,
@@ -12,7 +13,8 @@ export interface MyQuizItemProps {
   layout: MyQuizLayout;
   busy?: MyQuizTaskKind; // the task running on this quiz
   failure?: MyQuizFailure; // the last task on this quiz did not work
+  choice?: MyQuizChoice; // while quizzes are chosen for review
   loadPreview: (quiz: MyQuiz) => Promise<MyQuizPreview | undefined>;
   handlers: MyQuizHandlers;
-  onDismissFailure: () => void;
+  onDismissFailure: (failure: MyQuizFailure) => void;
 }

@@ -25,9 +25,11 @@ import {
 // of its own: one that answered at least 80% of the quiz is given the result
 // its answers place it at, and is laid over the modules like a friend; below
 // that nothing is resolved, and it is compared question by question only.
+//
+// A result that is not the viewer's is its person's: nobody is "you".
 export const toComparingState = (
   other: OtherSide,
-  { survey, result, resolved }: ComparisonContext,
+  { survey, result, resolved, pagePerson }: ComparisonContext,
 ): ComparingState => {
   const otherResult =
     other.mode === ComparisonMode.Friend
@@ -53,5 +55,6 @@ export const toComparingState = (
     views,
     view: views[0],
     friends: other.mode === ComparisonMode.Friend ? [other] : [],
+    ...(pagePerson && { taker: pagePerson }),
   };
 };

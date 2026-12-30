@@ -207,7 +207,7 @@ describe("<ResultsPage />", () => {
       renderPage(`/results/${RESULT_ID}?compare=wyniki`);
 
       expect(
-        await screen.findByRole("tab", { name: "Twoje wyniki" }),
+        await screen.findByRole("tab", { name: "Ten wynik" }),
       ).toHaveAttribute("aria-selected", "true");
     });
   });

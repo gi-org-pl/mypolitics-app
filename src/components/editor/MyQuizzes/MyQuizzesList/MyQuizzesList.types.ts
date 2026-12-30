@@ -3,6 +3,7 @@ import type { RefObject } from "react";
 import type {
   MyQuiz,
   MyQuizBusy,
+  MyQuizChoice,
   MyQuizFailure,
   MyQuizHandlers,
   MyQuizLayout,
@@ -18,9 +19,10 @@ export interface MyQuizzesListProps {
   account: MyQuizzesAccountState;
   layout: MyQuizLayout;
   busy?: MyQuizBusy; // the task running on one of the quizzes
-  failure?: MyQuizFailure; // the last task that did not work
+  failures?: readonly MyQuizFailure[]; // the tasks that did not work; a quiz shows its first
+  getChoice?: (quiz: MyQuiz) => MyQuizChoice; // while quizzes are chosen for review
   loadPreview: (quiz: MyQuiz) => Promise<MyQuizPreview | undefined>;
   handlers: MyQuizHandlers;
-  onDismissFailure: () => void;
+  onDismissFailure: (failure: MyQuizFailure) => void;
   onRetry: () => void;
 }

@@ -96,7 +96,7 @@ describe("<MyQuizzesList />", () => {
           createMyQuiz({ id: "2", source: "account", title: "Na koncie" }),
         ],
         busy: { quizKey: "device-1", kind: "duplicate" },
-        failure: { quizKey: "device-2", kind: "export", retry: vi.fn() },
+        failures: [{ quizKey: "device-2", kind: "export", retry: vi.fn() }],
       });
 
       expect(

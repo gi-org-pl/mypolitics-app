@@ -1,5 +1,5 @@
 import { act, render } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   QUIZ_BACKGROUND_DEFAULT_FRAME,
@@ -7,6 +7,7 @@ import {
 } from "@/constants/quiz-background";
 import { getQuizBackground } from "@/utils/quiz-background/getQuizBackground";
 import { mockResizeObserver } from "@/utils/vitest/mockResizeObserver";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import { QuizBackground } from "./QuizBackground";
 
@@ -200,6 +201,70 @@ describe("<QuizBackground />", () => {
         "viewBox",
         "0 0 1440 1248",
       );
+    });
+  });
+
+  describe("given a band that needs another picture", () => {
+    const FADE = { cancel: vi.fn(), onfinish: () => undefined };
+
+    // Draws the background and takes its band to another width.
+    const renderResized = () => {
+      vi.useFakeTimers();
+
+      const { observers } = mockResizeObserver();
+      const rect = layOut(1440, 400);
+      const { container } = render(
+        <QuizBackground slug="filozoficzny" colors={COLORS} mode="dark" />,
+      );
+      const first = container.querySelector("svg");
+
+      rect.mockReturnValue({
+        left: 0,
+        top: 0,
+        width: 900,
+        height: 400,
+      } as DOMRect);
+      act(() => observers[0].callback([], {} as ResizeObserver));
+      act(() => vi.advanceTimersByTime(QUIZ_BACKGROUND_REDRAW_DELAY_MS));
+
+      return { container, first };
+    };
+
+    const getViewBoxes = (container: Element) =>
+      [...container.querySelectorAll("svg")].map((svg) =>
+        svg.getAttribute("viewBox"),
+      );
+
+    beforeEach(() => {
+      Object.defineProperty(Element.prototype, "animate", {
+        value: vi.fn(() => FADE),
+        configurable: true,
+      });
+    });
+
+    afterEach(() => {
+      Reflect.deleteProperty(Element.prototype, "animate");
+    });
+
+    it("fades the new picture in over the old one", () => {
+      stubReducedMotion(false);
+
+      const { container, first } = renderResized();
+
+      expect(getViewBoxes(container)).toEqual(["0 0 1440 400", "0 0 900 400"]);
+      expect(container.querySelector("svg")).toBe(first);
+
+      act(() => FADE.onfinish());
+
+      expect(getViewBoxes(container)).toEqual(["0 0 900 400"]);
+    });
+
+    it("draws only the new picture under reduced motion", () => {
+      stubReducedMotion(true);
+
+      const { container } = renderResized();
+
+      expect(getViewBoxes(container)).toEqual(["0 0 900 400"]);
     });
   });
 

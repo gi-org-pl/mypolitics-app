@@ -12,7 +12,8 @@ import type { MyQuizTitleProps } from "./MyQuizTitle.types";
 // The title of a quiz of the author's list, and the quiz's main action: a
 // link into the editor, or a button that copies a quiz of the account into
 // this browser first. Either covers the whole card or row it sits in. A quiz
-// without an action keeps a plain title.
+// without an action keeps a plain title. The button is held to the width of
+// the title: unlike a link, it would grow to its longest word.
 export const MyQuizTitle = ({
   id,
   title,
@@ -43,7 +44,7 @@ export const MyQuizTitle = ({
           aria-busy={isCopying}
           disabled={isCopying}
           onClick={() => onCopy(action.quizId)}
-          className={`${MY_QUIZ_ACTION_CLASS_NAME} cursor-pointer disabled:cursor-progress`}
+          className={`${MY_QUIZ_ACTION_CLASS_NAME} max-w-full cursor-pointer disabled:cursor-progress`}
         >
           {text}
         </button>

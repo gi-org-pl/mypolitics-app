@@ -7,7 +7,7 @@ import { ModuleChoiceField } from "./ModuleChoiceField";
 
 describe("<ModuleChoiceField />", () => {
   describe("given the lowMatch key", () => {
-    it("is labelled 'Słaby wynik' and offers its two choices", () => {
+    it("says from which match the leader is shown", () => {
       renderWithI18n(
         <ModuleChoiceField
           choiceKey="lowMatch"
@@ -16,9 +16,11 @@ describe("<ModuleChoiceField />", () => {
         />,
       );
 
-      expect(screen.getByText("Słaby wynik")).toBeTruthy();
-      expect(screen.getByText("Brak dopasowania")).toBeTruthy();
       expect(screen.getByText("Pokaż lidera")).toBeTruthy();
+
+      for (const name of ["Od 50%", "Od 26%", "Zawsze"]) {
+        expect(screen.getByRole("radio", { name })).toBeTruthy();
+      }
     });
   });
 
@@ -58,7 +60,7 @@ describe("<ModuleChoiceField />", () => {
 
       expect(
         screen
-          .getByRole("radio", { name: "Pokaż lidera" })
+          .getByRole("radio", { name: "Zawsze" })
           .getAttribute("aria-checked"),
       ).toBe("true");
     });
@@ -76,7 +78,7 @@ describe("<ModuleChoiceField />", () => {
 
       expect(
         screen
-          .getByRole("radio", { name: "Brak dopasowania" })
+          .getByRole("radio", { name: "Od 26%" })
           .getAttribute("aria-checked"),
       ).toBe("true");
     });
@@ -94,7 +96,7 @@ describe("<ModuleChoiceField />", () => {
 
       expect(
         screen
-          .getByRole("radio", { name: "Brak dopasowania" })
+          .getByRole("radio", { name: "Od 26%" })
           .getAttribute("aria-checked"),
       ).toBe("true");
     });
@@ -111,7 +113,7 @@ describe("<ModuleChoiceField />", () => {
           onChange={onChange}
         />,
       );
-      fireEvent.click(screen.getByRole("radio", { name: "Pokaż lidera" }));
+      fireEvent.click(screen.getByRole("radio", { name: "Zawsze" }));
 
       expect(onChange).toHaveBeenCalledWith("named");
     });

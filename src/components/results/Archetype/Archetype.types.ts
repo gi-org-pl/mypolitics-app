@@ -11,6 +11,7 @@ export interface ArchetypeProps {
   archetypes: ArchetypeEntry[];
   // What the card does with a leader below a partial match: it says that
   // nothing matches, or names the leader with its match and its descriptions.
+  // Absent = named from a weak match up.
   lowMatch?: ResultModuleLowMatch;
   comparison?: RankedComparison;
   comparisons?: RankedComparison[]; // every other of a group, each a marker on the bars

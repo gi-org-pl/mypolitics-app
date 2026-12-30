@@ -112,16 +112,16 @@ describe("<ResultsHeader />", () => {
       ).toHaveClass("text-gi-orange");
     });
 
-    it("decides the band on the exact value, not the rounded one", () => {
-      renderHeader({ confidence: 79.9 });
+    it("decides the band on the percent it shows", () => {
+      renderHeader({ confidence: 79.4 });
 
-      expect(screen.getByText("80% pewności")).toHaveClass("text-gi-orange");
+      expect(screen.getByText("79% pewności")).toHaveClass("text-gi-orange");
     });
   });
 
   describe("given no match", () => {
     it("sizes the no match wording like a name", () => {
-      renderHeader({ confidence: 49 });
+      renderHeader({ confidence: 25 });
 
       const heading = screen.getByRole("heading", { name: "Brak dopasowania" });
 
@@ -130,7 +130,7 @@ describe("<ResultsHeader />", () => {
     });
 
     it("renders the question mark and the no match wording", () => {
-      renderHeader({ confidence: 49 });
+      renderHeader({ confidence: 25 });
 
       expect(
         screen.getByTestId("results-header-question-mark"),
@@ -141,7 +141,7 @@ describe("<ResultsHeader />", () => {
     });
 
     it("renders no ring and no confidence", () => {
-      renderHeader({ confidence: 49 });
+      renderHeader({ confidence: 25 });
 
       expect(
         screen.queryByTestId("results-header-ring"),
@@ -153,7 +153,7 @@ describe("<ResultsHeader />", () => {
     });
 
     it("does not render the orientation name or image", () => {
-      renderHeader({ confidence: 49 });
+      renderHeader({ confidence: 25 });
 
       expect(screen.queryByText("Liberalizm")).not.toBeInTheDocument();
       expect(
@@ -166,7 +166,7 @@ describe("<ResultsHeader />", () => {
 
     it("draws neither the slogan nor the link, whatever the orientation carries", () => {
       renderHeader({
-        confidence: 49,
+        confidence: 25,
         orientation: {
           ...liberalism,
           slogan: "Wolność i równość",
@@ -677,9 +677,20 @@ describe("<ResultsHeader />", () => {
     });
   });
 
-  describe("given a header that is not set to name an orientation below a partial match", () => {
-    it("shows no match and no line, whatever line it is given", () => {
-      renderHeader({ confidence: 43.67, lowMatchLabel: NOTICE });
+  describe("given a header without a setting for a low match", () => {
+    it("names an orientation above 25%, in the colour of no match", () => {
+      renderHeader({ confidence: 26 });
+
+      expect(screen.getByTestId("results-header-confidence")).toHaveTextContent(
+        "26% pewności",
+      );
+      expect(screen.getByTestId("results-header-confidence")).toHaveClass(
+        "text-gi-red",
+      );
+    });
+
+    it("shows no match and no line at 25% or less, whatever line it is given", () => {
+      renderHeader({ confidence: 25, lowMatchLabel: NOTICE });
 
       expectNoMatch();
       expect(getNotice()).not.toBeInTheDocument();

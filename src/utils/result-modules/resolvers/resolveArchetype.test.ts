@@ -42,9 +42,9 @@ describe("resolveArchetype()", () => {
   });
 
   describe("given a record that says nothing of a leader below a partial match", () => {
-    it("returns that the card says that nothing matches", () => {
+    it("returns that the card names a weak match", () => {
       expect(resolve({ orientationIds: ["liberal"] })?.lowMatch).toBe(
-        "no_match",
+        "closest",
       );
     });
   });

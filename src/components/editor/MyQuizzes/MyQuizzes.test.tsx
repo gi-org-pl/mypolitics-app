@@ -1,4 +1,10 @@
-import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { useState } from "react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -372,6 +378,122 @@ describe("<MyQuizzes />", () => {
 
       await waitFor(() => expect(retry).toHaveBeenCalledTimes(1));
       expect(screen.queryByRole("alert")).toBeNull();
+    });
+  });
+
+  describe("given quizzes that can be sent together", () => {
+    const DRAFTS = [
+      ...QUIZZES,
+      createMyQuiz({ id: "d2", title: "Las", status: "draft" }),
+      createMyQuiz({ id: "d3", title: "Rzeka", status: "draft" }),
+    ];
+    const createSendOperations = (
+      sendDraft: MyQuizOperations["sendDraft"] = async () => true,
+    ) =>
+      createOperations({
+        checkDraft: async (id) => ({
+          blockingCount: id === "d3" ? 3 : 0,
+          needsChoice: false,
+        }),
+        checkAccount: async () => "signed-in",
+        sendDraft: vi.fn(sendDraft),
+      });
+
+    const openChoice = async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Wyślij kilka" }));
+
+      return screen.findByRole("heading", {
+        level: 1,
+        name: "Wyślij do sprawdzenia",
+      });
+    };
+
+    it("turns into the choice of those quizzes, and back with the focus", async () => {
+      render({ quizzes: DRAFTS }, undefined, createSendOperations());
+
+      expect(await openChoice()).toHaveFocus();
+      expect(titles().sort()).toEqual([
+        "Las",
+        "Miasto",
+        "Rzeka",
+        "Szkoła marzeń",
+      ]);
+      expect(screen.queryByRole("group", { name: "Pokaż quizy" })).toBeNull();
+      expect(screen.queryByRole("checkbox", { name: "Rzeka" })).toBeNull();
+      expect(screen.getByText("Uzupełnij 3 rzeczy, aby wysłać")).toBeVisible();
+
+      fireEvent.click(screen.getByRole("button", { name: "Anuluj" }));
+
+      expect(
+        screen.getByRole("heading", { level: 1, name: "Moje quizy" }),
+      ).toHaveFocus();
+    });
+
+    it("sends the chosen ones after one question and shows what was refused", async () => {
+      const operations = createSendOperations(async (id) =>
+        id === "d2" ? "in-use" : true,
+      );
+      render({ quizzes: DRAFTS }, undefined, operations);
+      await openChoice();
+
+      fireEvent.click(screen.getByRole("checkbox", { name: "Wszystkie" }));
+
+      expect(screen.getByRole("status")).toHaveTextContent("Zaznaczone: 2 z 2");
+
+      fireEvent.click(screen.getByRole("button", { name: "Wyślij 2" }));
+      expect(operations.sendDraft).not.toHaveBeenCalled();
+      fireEvent.click(
+        within(
+          screen.getByRole("dialog", {
+            name: "Wysłać 2 quizy do sprawdzenia?",
+          }),
+        ).getByRole("button", { name: "Wyślij do sprawdzenia" }),
+      );
+
+      await screen.findByRole("heading", { level: 1, name: "Moje quizy" });
+
+      expect(operations.sendDraft).toHaveBeenCalledTimes(2);
+      expect(screen.getByRole("status")).toHaveTextContent("Wysłano: 1 z 2");
+
+      const alert = screen.getByRole("alert");
+
+      expect(alert.closest("li")).toHaveTextContent("Las");
+      fireEvent.click(screen.getByRole("button", { name: "Zamknij" }));
+      expect(screen.queryByRole("alert")).toBeNull();
+    });
+
+    it("stays with the rest ticked when the connection is gone", async () => {
+      render(
+        { quizzes: DRAFTS },
+        undefined,
+        createSendOperations(async () => "unreachable"),
+      );
+      await openChoice();
+      fireEvent.click(screen.getByRole("checkbox", { name: "Wszystkie" }));
+      fireEvent.click(screen.getByRole("button", { name: "Wyślij 2" }));
+      fireEvent.click(
+        within(screen.getByRole("dialog")).getByRole("button", {
+          name: "Wyślij do sprawdzenia",
+        }),
+      );
+
+      expect(await screen.findByRole("alert")).toHaveTextContent(
+        "Sprawdź połączenie z internetem i spróbuj ponownie.",
+      );
+      expect(screen.getByRole("button", { name: "Wyślij 2" })).toBeEnabled();
+      expect(screen.getByRole("checkbox", { name: "Las" })).toBeChecked();
+    });
+  });
+
+  describe.each<[string, Partial<MyQuizzesState>]>([
+    ["one quiz to send", { quizzes: [QUIZZES[0], QUIZZES[2]] }],
+    ["an author signed out", { account: "signed-out" }],
+    ["an account that is still read", { account: "loading" }],
+  ])("given %s", (_, state) => {
+    it("offers no sending together", () => {
+      render(state);
+
+      expect(screen.queryByRole("button", { name: "Wyślij kilka" })).toBeNull();
     });
   });
 
