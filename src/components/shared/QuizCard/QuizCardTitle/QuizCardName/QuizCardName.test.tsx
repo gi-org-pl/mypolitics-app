@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { getLongestWordWidth } from "@/utils/text/getLongestWordWidth";
 import { QuizCardName } from "./QuizCardName";
-import { NAME_SIZE_CLASS_NAME } from "./QuizCardName.constants";
+import { NAME_CLASS_NAME } from "./QuizCardName.constants";
 
 describe("<QuizCardName />", () => {
   describe("given a name", () => {
@@ -12,7 +12,7 @@ describe("<QuizCardName />", () => {
 
       const name = screen.getByText("Quiz Tożsamościowy");
 
-      expect(name).toHaveClass(NAME_SIZE_CLASS_NAME);
+      expect(name).toHaveClass(NAME_CLASS_NAME);
       expect(name.style.getPropertyValue("--longest-word")).toBe(
         getLongestWordWidth("Tożsamościowy").toFixed(2),
       );

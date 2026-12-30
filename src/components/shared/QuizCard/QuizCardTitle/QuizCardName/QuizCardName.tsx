@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 import { getLongestWordWidth } from "@/utils/text/getLongestWordWidth";
 
-import { NAME_SIZE_CLASS_NAME } from "./QuizCardName.constants";
+import { NAME_CLASS_NAME } from "./QuizCardName.constants";
 import type { QuizCardNameProps } from "./QuizCardName.types";
 
 // The name of a quiz in the title of its card, sized by the room the title
@@ -11,7 +11,7 @@ import type { QuizCardNameProps } from "./QuizCardName.types";
 export const QuizCardName = ({ name }: QuizCardNameProps) => (
   <span className="@container block">
     <span
-      className={NAME_SIZE_CLASS_NAME}
+      className={NAME_CLASS_NAME}
       style={
         {
           "--longest-word": Math.max(1, getLongestWordWidth(name)).toFixed(2),
