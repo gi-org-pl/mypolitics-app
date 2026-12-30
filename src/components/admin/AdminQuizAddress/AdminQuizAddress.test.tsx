@@ -29,4 +29,14 @@ describe("<AdminQuizAddress />", () => {
       expect(screen.getByText("woda +2")).toBeInTheDocument();
     });
   });
+
+  describe("given the small size", () => {
+    it("writes the address smaller", () => {
+      const { container } = renderWithI18n(
+        <AdminQuizAddress slugs={["woda"]} size="small" />,
+      );
+
+      expect(container.firstChild).toHaveClass("text-[13px]");
+    });
+  });
 });
