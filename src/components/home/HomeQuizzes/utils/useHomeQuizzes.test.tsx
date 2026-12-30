@@ -19,8 +19,8 @@ const REST = ["a", "b", "c", "d", "e", "f"].map((slug, index) =>
 );
 const CATALOGUE = [HERO, ...REST];
 
-const render = (address = "/") =>
-  renderHook(() => useHomeQuizzes(REST, CATALOGUE), {
+const render = (address = "/", rest = REST, catalogue = CATALOGUE) =>
+  renderHook(() => useHomeQuizzes(rest, catalogue), {
     wrapper: ({ children }: { children: ReactNode }) => (
       <I18nProvider i18n={i18n}>
         <MemoryRouter initialEntries={[address]}>{children}</MemoryRouter>
@@ -39,6 +39,15 @@ describe("useHomeQuizzes()", () => {
       expect(result.current.count).toBe(7);
       expect(slugs(result.current.pictures)).toEqual(["hero", "f"]);
       expect(result.current.href).toBe("/quizzes");
+    });
+  });
+
+  describe("given that the page shows every quiz above the grid", () => {
+    it("shows them again, as nothing was searched for", () => {
+      const { result } = render("/", [], [HERO]);
+
+      expect(slugs(result.current.shown)).toEqual(["hero"]);
+      expect(result.current.count).toBe(1);
     });
   });
 
