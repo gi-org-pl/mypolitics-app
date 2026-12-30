@@ -5,11 +5,14 @@ import { LINK_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import { SOCIAL_LINKS } from "./FooterSocials.constants";
 
+// The icons stand in the middle of their buttons, so the row reaches 11 px past
+// its place on both sides: the outer icons end where the text above and below
+// them does. The seven buttons fit in one row down to 320 px.
 export const FooterSocials = () => {
   const { i18n } = useLingui();
 
   return (
-    <div className="order-2 flex max-w-53.5 flex-wrap justify-center gap-2 md:order-1 md:max-w-none md:flex-nowrap md:gap-3">
+    <div className="-mx-2.75 flex justify-between md:gap-3 lg:gap-2">
       {SOCIAL_LINKS.map((social) => (
         <Button
           key={social.platform}
@@ -18,7 +21,7 @@ export const FooterSocials = () => {
           type="ghost"
           variant="primary"
           size="regular"
-          className={FOCUS_CLASS_NAME}
+          className={`max-md:size-11 ${FOCUS_CLASS_NAME}`}
         >
           <a
             href={social.href}

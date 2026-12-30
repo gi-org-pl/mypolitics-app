@@ -12,22 +12,24 @@ const UNKNOWN_PATH = "/nie-ma-takiej-strony";
 const DATA_ADDRESS = "https://data.mypolitics.pl";
 const OPEN_MENU_NAME = "Otwórz menu nawigacji";
 const NAVIGATION_LINKS = ["Edu", "Dane", "Quizy"];
-const FOOTER_LINKS = ["Regulamin", "Prywatność", "O nas"];
-const MOTION_BUTTON = /ruch$/;
+const FOOTER_LINKS = ["Quizy", "Dane", "Regulamin", "Prywatność", "O nas"];
+const STOP = "Zatrzymaj ruch";
+const RESUME = "Wznów ruch";
 const NOT_FOUND_HEADING = /To jest błąd 404/;
 const TALL_WINDOW = { width: 1280, height: 1600 };
 const LOW_WINDOW = { width: 1280, height: 320 };
 const NARROW_WINDOW = { width: 360, height: 740 };
-// The narrowest window with the logos and the links of the footer in one row.
-const TABLET_WINDOW = { width: 768, height: 1024 };
+// The narrowest window with the logos and the columns of the footer in one row.
+const LAPTOP_WINDOW = { width: 1024, height: 768 };
 const GI_LOGO_WIDTH = 50;
-// Pages with the stop-motion button, which only the app can put in the footer.
-const MOVING_PAGES = [
-  { path: "/", reducedMotion: "no-preference" },
-  { path: "/", reducedMotion: "reduce" },
-  { path: "/quizzes", reducedMotion: "no-preference" },
-  { path: "/edu", reducedMotion: "no-preference" },
-  { path: "/create", reducedMotion: "no-preference" },
+// Pages with something that moves by itself and pages with nothing of the
+// kind: the prerendered footer already offers what the browser asks for.
+const FOOTER_PAGES = [
+  { path: "/", reducedMotion: "no-preference", label: STOP },
+  { path: "/", reducedMotion: "reduce", label: RESUME },
+  { path: "/create", reducedMotion: "no-preference", label: STOP },
+  { path: TERMS_PATH, reducedMotion: "no-preference", label: STOP },
+  { path: TERMS_PATH, reducedMotion: "reduce", label: RESUME },
 ] as const;
 
 const expectHeaderNavigation = async (page: Page) => {
@@ -52,9 +54,9 @@ const holdScripts = (route: Route) =>
     ? route.abort()
     : route.fallback();
 
-// Where each link and the consent button stand in the footer, in a wide window
-// and on a phone: in the footer, because the page above it may still grow.
-const getFooterLinkPlaces = async (page: Page) => {
+// What the footer shows and where, in a wide window and on a phone: in the
+// footer, because the page above it may still grow.
+const getFooterItemPlaces = async (page: Page) => {
   const places: string[] = [];
 
   for (const size of [LOW_WINDOW, NARROW_WINDOW]) {
@@ -64,17 +66,13 @@ const getFooterLinkPlaces = async (page: Page) => {
         const { top } = footer.getBoundingClientRect();
 
         return Array.from(
-          footer.querySelectorAll("nav > a, nav > button"),
-          (item) => ({
-            name: item.textContent,
-            box: item.getBoundingClientRect(),
-          }),
-        )
-          .filter(({ name }) => !name?.endsWith("ruch"))
-          .map(
-            ({ name, box }) =>
-              `${name} ${Math.round(box.left)},${Math.round(box.top - top)}`,
-          );
+          footer.querySelectorAll<HTMLElement>("nav a, nav button"),
+          (item) => {
+            const box = item.getBoundingClientRect();
+
+            return `${item.innerText} ${Math.round(box.left)},${Math.round(box.top - top)}`;
+          },
+        );
       })),
     );
   }
@@ -134,8 +132,8 @@ test.describe("Feature: Application shell", () => {
     });
   });
 
-  for (const { path, reducedMotion } of MOVING_PAGES) {
-    test(`Scenario: The links of the footer stay in place when the app takes over ${path} (motion: ${reducedMotion})`, async ({
+  for (const { path, reducedMotion, label } of FOOTER_PAGES) {
+    test(`Scenario: The items of the footer stay in place when the app takes over ${path} (motion: ${reducedMotion})`, async ({
       page,
     }) => {
       const footer = page.getByRole("contentinfo");
@@ -146,37 +144,81 @@ test.describe("Feature: Application shell", () => {
         await page.route("**/*", holdScripts);
         await openPage(page, path);
         await expect(
-          footer.getByRole("button", { name: MOTION_BUTTON }),
-        ).toHaveCount(0);
-        prerendered = await getFooterLinkPlaces(page);
+          footer.getByRole("button", { name: label, exact: true }),
+        ).toBeVisible();
+        prerendered = await getFooterItemPlaces(page);
         expect(prerendered.length).toBeGreaterThan(0);
       });
 
-      await test.step("When the app arrives and offers to stop or start the movement", async () => {
+      await test.step("When the app arrives", async () => {
         await page.unroute("**/*", holdScripts);
         await openPage(page, path);
+        // Only the app leaves one label in the button instead of two.
         await expect(
-          footer.getByRole("button", { name: MOTION_BUTTON }),
-        ).toBeVisible();
+          footer.locator("button > span", { hasText: /ruch$/ }),
+        ).toHaveCount(1);
       });
 
-      await test.step("Then every link stands where it stood, in a wide window and on a phone", async () => {
-        expect(await getFooterLinkPlaces(page)).toEqual(prerendered);
+      await test.step("Then every item reads the same and stands where it stood, in a wide window and on a phone", async () => {
+        expect(await getFooterItemPlaces(page)).toEqual(prerendered);
       });
     });
   }
 
-  test("Scenario: The links of the footer leave the logos their place on a tablet", async ({
+  test("Scenario: A visitor stops the movement on a page where nothing moves", async ({
+    page,
+  }) => {
+    const footer = page.getByRole("contentinfo");
+    const stop = footer.getByRole("button", { name: STOP });
+    const resume = footer.getByRole("button", { name: RESUME });
+
+    await test.step("Given a user reads the terms", async () => {
+      await openPage(page, TERMS_PATH);
+      await expect(stop).toBeVisible();
+    });
+
+    await test.step("When they stop the movement in the footer with the keyboard", async () => {
+      await stop.focus();
+      await page.keyboard.press("Enter");
+    });
+
+    await test.step("Then the same button, still focused, offers to resume it", async () => {
+      await expect(resume).toBeFocused();
+      await expect(stop).toHaveCount(0);
+    });
+
+    await test.step("When they follow the first link of the footer", async () => {
+      await footer.getByRole("link", { name: "Quizy" }).click();
+      await expect(page).toHaveURL(QUIZZES_PATH);
+    });
+
+    await test.step("Then the movement is stopped there too, also after a reload", async () => {
+      await expect(resume).toBeVisible();
+      await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
+      await page.reload();
+      await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
+      await expect(resume).toBeVisible();
+    });
+
+    await test.step("When they resume it", async () => {
+      await resume.click();
+    });
+
+    await test.step("Then the page may move again", async () => {
+      await expect(page.locator("html")).toHaveAttribute("data-motion", "on");
+      await expect(stop).toBeVisible();
+    });
+  });
+
+  test("Scenario: The columns of the footer leave the logos their place on a small laptop", async ({
     page,
   }) => {
     const footer = page.getByRole("contentinfo");
 
-    await test.step("Given a user opens a page with the longest row of links in the footer", async () => {
-      await page.setViewportSize(TABLET_WINDOW);
+    await test.step("Given a user opens a page in a window with everything in one row", async () => {
+      await page.setViewportSize(LAPTOP_WINDOW);
       await openPage(page, HOME_PATH);
-      await expect(
-        footer.getByRole("button", { name: "Zatrzymaj ruch" }),
-      ).toBeVisible();
+      await expect(footer.getByRole("button", { name: STOP })).toBeVisible();
     });
 
     await test.step("Then the foundation's logo has its full width", async () => {

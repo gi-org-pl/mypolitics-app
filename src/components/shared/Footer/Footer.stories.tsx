@@ -6,7 +6,7 @@ import { createMemoryStorage } from "@/utils/storage/createMemoryStorage";
 import { chooseMotion } from "@/utils/storybook/chooseMotion";
 
 import { Footer } from "./Footer";
-import { LoopingPlace } from "./FooterLegal/FooterMotionButton/FooterMotionButton.fixtures";
+import { LONG_COLUMNS } from "./Footer.fixtures";
 
 const meta: Meta<typeof Footer> = {
   title: "Shared/Footer",
@@ -23,6 +23,7 @@ const meta: Meta<typeof Footer> = {
   parameters: {
     layout: "fullscreen",
   },
+  beforeEach: () => chooseMotion(false),
 };
 
 export default meta;
@@ -30,22 +31,8 @@ type Story = StoryObj<typeof Footer>;
 
 export const Desktop: Story = {};
 
-// On a page where something moves by itself: with the stop-motion button.
-export const Moving: Story = {
-  decorators: [
-    (Story) => (
-      <>
-        <LoopingPlace />
-        <Story />
-      </>
-    ),
-  ],
-  beforeEach: () => chooseMotion(false),
-};
-
-// The same page with the movement off.
+// The same footer for a person who has stopped the movement.
 export const Stopped: Story = {
-  ...Moving,
   beforeEach: () => chooseMotion(true),
 };
 
@@ -53,4 +40,10 @@ export const Mobile: Story = {
   globals: {
     viewport: { value: "mobile1" },
   },
+};
+
+// More links and longer labels than the site has: a column grows down, labels
+// wrap and nothing leaves its column.
+export const LongColumns: Story = {
+  args: { columns: LONG_COLUMNS },
 };

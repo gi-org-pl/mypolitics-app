@@ -11,8 +11,9 @@ export const PAGE_FRAME_CLASS_NAME =
 // The widths below the tablet breakpoint (md, 768 px): a phone.
 export const PHONE_MEDIA_QUERY = "(max-width: 767.98px)";
 
-// A link of the footer is at least 24 px tall, the smallest target a finger
-// can hit reliably (WCAG 2.5.8), whatever the height of its line,
-// and it is underlined under the pointer.
-export const FOOTER_LINK_CLASS_NAME =
-  "inline-flex min-h-6 items-center underline-offset-2 hover:underline";
+// An item of a column of the footer, a link or a control: 44 px tall under a
+// finger, 32 px under a mouse in a wide window, and underlined under the
+// pointer. A label of two lines makes it taller and keeps its distance from
+// the next one.
+export const FOOTER_ITEM_CLASS_NAME =
+  "inline-flex min-h-11 items-center py-1.5 underline-offset-2 hover:underline md:pointer-fine:min-h-8";

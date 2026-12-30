@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 
-import { useLoopingMotion } from "@/utils/looping-motion/useLoopingMotion";
-
 import { useIsMotionReduced } from "./useIsMotionReduced";
 
 export interface RandomStepOptions {
@@ -23,8 +21,6 @@ export const useRandomStep = (
   const isMotionReduced = useIsMotionReduced();
   const [step, setStep] = useState(0);
   const isStill = isPaused || isMotionReduced || count < 2;
-
-  useLoopingMotion(count > 1);
 
   useEffect(() => {
     if (isStill) return;

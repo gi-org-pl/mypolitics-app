@@ -4,8 +4,7 @@ import { LEGAL_DOCUMENT_LINKS } from "./LegalDocumentRelated.constants";
 import type { LegalDocumentRelatedProps } from "./LegalDocumentRelated.types";
 import { LegalDocumentRelatedLink } from "./LegalDocumentRelatedLink/LegalDocumentRelatedLink";
 
-// Links to the other legal documents. The page of how data is processed is
-// not in the footer, so this is the way to it from the other two.
+// Links to the other legal documents, at hand while reading one of them.
 export const LegalDocumentRelated = ({ kind }: LegalDocumentRelatedProps) => {
   const { t } = useLingui();
   const links = LEGAL_DOCUMENT_LINKS.filter((link) => link.kind !== kind);

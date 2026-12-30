@@ -1,22 +1,17 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { MemoryRouter } from "react-router";
 
 import { chooseMotion } from "@/utils/storybook/chooseMotion";
 
 import { FooterMotionButton } from "./FooterMotionButton";
-import { LoopingPlace } from "./FooterMotionButton.fixtures";
 
 const meta = {
   title: "Shared/Footer/FooterMotionButton",
   component: FooterMotionButton,
   decorators: [
     (Story) => (
-      <MemoryRouter>
-        <div className="text-base leading-4.75 text-gi-primary">
-          <LoopingPlace />
-          <Story />
-        </div>
-      </MemoryRouter>
+      <div className="text-base leading-5 text-gi-primary">
+        <Story />
+      </div>
     ),
   ],
 } satisfies Meta<typeof FooterMotionButton>;
@@ -25,7 +20,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-// Something on the page moves: the button offers to stop it.
+// The site moves: the button offers to stop it.
 export const Moving: Story = { beforeEach: () => chooseMotion(false) };
 
 // Nothing moves, because the person stopped it here or because their browser
