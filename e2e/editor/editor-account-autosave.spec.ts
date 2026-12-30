@@ -2,13 +2,19 @@ import { expect, type Page, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
-import { DRAFT_TITLE, READY_DRAFT_ID, readyDraft } from "./draft.fixture";
+import {
+  DRAFT_TITLE,
+  fromPublishedQuiz,
+  READY_DRAFT_ID,
+  readyDraft,
+} from "./draft.fixture";
 import {
   leftToDo,
   savedOnAccount,
   sendForReview,
   titleField,
 } from "./editorPath";
+import { mockNewVersionApi } from "./mockNewVersionApi";
 import { mockPublishApi, SURVEY_ID } from "./mockPublishApi";
 import { seedDrafts } from "./seedDrafts";
 
@@ -29,7 +35,7 @@ const writesTo = (
   path: string,
 ) => writes.filter((write) => write.method === method && write.path === path);
 
-test.describe("Feature: A creator's draft is kept on the account as it is edited", () => {
+test.describe("Feature: A draft is kept on the account as it is edited", () => {
   test("Scenario: A new draft goes to the account when it opens, and every change follows it", async ({
     page,
   }) => {
@@ -70,6 +76,61 @@ test.describe("Feature: A creator's draft is kept on the account as it is edited
       ).toMatchObject({ title: { pl: NEW_TITLE } });
       expect(writesTo(api.writes, "POST", "/survey")).toHaveLength(1);
       await savedOnAccount(page, "Gotowe do wysłania");
+    });
+  });
+
+  test("Scenario: An admin's own draft goes to the account when it opens, with the admin as its owner", async ({
+    page,
+  }) => {
+    const api = await mockPublishApi(page, { roles: ["CREATOR", "ADMIN"] });
+
+    await test.step("Given an admin signed in with Google with a draft made in this browser", async () => {
+      await openReadyDraft(page);
+    });
+
+    await test.step("Then the account has the draft, and it is not sent for review", async () => {
+      await savedOnAccount(page, "Gotowe do wysłania");
+      expect(writesTo(api.writes, "POST", "/survey")).toHaveLength(1);
+      expect(
+        writesTo(api.writes, "PUT", `/survey/${SURVEY_ID}/owner`),
+      ).toHaveLength(1);
+      expect(
+        writesTo(api.writes, "PUT", `/survey/${SURVEY_ID}/status`),
+      ).toHaveLength(0);
+    });
+  });
+
+  test("Scenario: An admin's draft of a published quiz stays in the browser until it is published", async ({
+    page,
+  }) => {
+    const api = await mockNewVersionApi(page);
+
+    await test.step("Given an admin with a draft read from a published quiz", async () => {
+      await seedDrafts(page, [fromPublishedQuiz]);
+      await openPage(page, `/editor/${READY_DRAFT_ID}`);
+      await expect(titleField(page)).toHaveValue(DRAFT_TITLE);
+    });
+
+    await test.step("When the admin renames it and the save to the account has asked who is signed in", async () => {
+      const asked = page.waitForResponse(/\/v1\/account\/me$/, {
+        timeout: 15_000,
+      });
+
+      await titleField(page).fill(NEW_TITLE);
+      await titleField(page).press("Enter");
+      await asked;
+    });
+
+    await test.step("Then after a reload the draft can still replace the quiz, and nothing was written to the API", async () => {
+      await page.reload();
+      await expect(titleField(page)).toHaveValue(NEW_TITLE);
+      await expect(
+        page.getByText(/Szkic jest zapisany tylko w tej przeglądarce/),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "Opublikuj nową wersję" }),
+      ).toBeVisible();
+      expect(api.writes).toEqual([]);
     });
   });
 

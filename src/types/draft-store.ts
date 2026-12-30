@@ -57,9 +57,10 @@ export type DraftStoreResult =
 
 // Where the account's copy of a draft stands against the draft stored in
 // this browser:
-// - "off": the draft is not kept on the account - no creator is signed in,
-//   it has a language the API does not have, it is not a draft, or it has
-//   not changed since it was made here;
+// - "off": the draft is not kept on the account - nobody is signed in, an
+//   admin edits a quiz the admin does not own or the next version of a
+//   published one, it has a language the API does not have, it is not a
+//   draft, or it has not changed since it was made here;
 // - "saved": the account has the draft as it is stored here;
 // - "pending": the account lacks some of its changes;
 // - "offline": the API did not answer; the account gets the changes later;

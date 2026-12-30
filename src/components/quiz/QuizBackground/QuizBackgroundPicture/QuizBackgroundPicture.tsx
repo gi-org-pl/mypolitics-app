@@ -3,11 +3,24 @@ import { createElement, useMemo } from "react";
 import { QUIZ_BACKGROUND_SOFT_EDGE_PX } from "@/constants/quiz-background";
 import { getQuizBackground } from "@/utils/quiz-background/getQuizBackground";
 
-import type { QuizBackgroundPictureProps } from "./QuizBackgroundPicture.types";
+import type {
+  QuizBackgroundFade,
+  QuizBackgroundPictureProps,
+} from "./QuizBackgroundPicture.types";
 
-// One picture of a quiz's background, on the base colour over its whole
-// place: it covers the picture under it, so the one that takes the place of
-// another only has to fade in.
+const FADE_CLASS_NAMES: Record<QuizBackgroundFade, string> = {
+  in: "opacity-(--quiz-background-fade) mix-blend-plus-lighter",
+  out: "opacity-[calc(1-var(--quiz-background-fade))]",
+};
+
+// One picture of a quiz's background: its shapes, without the base colour
+// under them, which belongs to the place and is the same for every picture.
+//
+// While one picture takes the place of another, the two share one fade and
+// their light is added up ("plus lighter"), so a shape that is in both keeps
+// its colour from start to end. The base takes no part in it: blending a
+// colour with itself rounds it a level up or down from frame to frame, which
+// is seen as a flicker of the whole place.
 //
 // A measured picture stands at its own size from the top of the place,
 // centred, and the place cuts off what it does not show. A place wider than
@@ -16,13 +29,13 @@ import type { QuizBackgroundPictureProps } from "./QuizBackgroundPicture.types";
 // base under it for that moment, so a height transition never scales it; the
 // picture then runs out into the base instead of ending in a straight edge.
 export const QuizBackgroundPicture = ({
-  ref,
   slug,
   colors,
   mode,
   intensity,
   frame,
   placement,
+  fade,
 }: QuizBackgroundPictureProps) => {
   const { base, width, height, shapes } = useMemo(
     () => getQuizBackground({ slug, colors, mode, intensity, ...frame }),
@@ -31,11 +44,7 @@ export const QuizBackgroundPicture = ({
   const isMeasured = placement === "measured";
 
   return (
-    <div
-      ref={ref}
-      className="absolute inset-0"
-      style={{ backgroundColor: base }}
-    >
+    <div className={`absolute inset-0 ${fade ? FADE_CLASS_NAMES[fade] : ""}`}>
       <svg
         viewBox={`0 0 ${width} ${height}`}
         focusable="false"

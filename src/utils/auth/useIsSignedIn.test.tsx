@@ -7,10 +7,10 @@ import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 
 import { AuthSessionContext } from "./authSessionContext";
-import { useIsCreatorSession } from "./useIsCreatorSession";
+import { useIsSignedIn } from "./useIsSignedIn";
 
 const renderWith = (session: AuthSession) =>
-  renderHook(() => useIsCreatorSession(), {
+  renderHook(() => useIsSignedIn(), {
     wrapper: ({ children }: { children: ReactNode }) => (
       <AuthSessionContext value={createSessionValue({ session })}>
         {children}
@@ -18,7 +18,7 @@ const renderWith = (session: AuthSession) =>
     ),
   });
 
-describe("useIsCreatorSession()", () => {
+describe("useIsSignedIn()", () => {
   describe("given a signed-in creator", () => {
     it("is true", () => {
       expect(
@@ -29,7 +29,7 @@ describe("useIsCreatorSession()", () => {
   });
 
   describe("given an admin's Google session", () => {
-    it("is false", () => {
+    it("is true", () => {
       expect(
         renderWith({
           status: "signed-in",
@@ -38,7 +38,7 @@ describe("useIsCreatorSession()", () => {
             signedInWith: "google",
           }),
         }).result.current,
-      ).toBe(false);
+      ).toBe(true);
     });
   });
 
@@ -53,9 +53,7 @@ describe("useIsCreatorSession()", () => {
 
   describe("outside the session's provider", () => {
     it("is false", () => {
-      expect(renderHook(() => useIsCreatorSession()).result.current).toBe(
-        false,
-      );
+      expect(renderHook(() => useIsSignedIn()).result.current).toBe(false);
     });
   });
 });

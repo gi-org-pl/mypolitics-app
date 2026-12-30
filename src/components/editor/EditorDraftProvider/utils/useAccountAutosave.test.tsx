@@ -31,23 +31,29 @@ const createStore = (initial: AccountSyncState = "saved") => {
   };
 };
 
-const asCreator = ({ children }: { children: ReactNode }) => (
-  <AuthSessionContext
-    value={createSessionValue({
-      session: { status: "signed-in", account: createAuthAccount() },
-    })}
-  >
-    {children}
-  </AuthSessionContext>
+const signedInAs =
+  (account = createAuthAccount()) =>
+  ({ children }: { children: ReactNode }) => (
+    <AuthSessionContext
+      value={createSessionValue({ session: { status: "signed-in", account } })}
+    >
+      {children}
+    </AuthSessionContext>
+  );
+
+const asCreator = signedInAs();
+const asAdmin = signedInAs(
+  createAuthAccount({ roles: ["ADMIN"], signedInWith: "google" }),
 );
+const signedOut = ({ children }: { children: ReactNode }) => <>{children}</>;
 
 const render = (
   store: QuizDraftStore,
   onConflict = vi.fn(),
-  isCreator = true,
+  wrapper = asCreator,
 ) =>
   renderHook(() => useAccountAutosave(store, DRAFT_ID, { onConflict }), {
-    ...(isCreator && { wrapper: asCreator }),
+    wrapper,
   });
 
 const advance = (ms: number) =>
@@ -64,10 +70,10 @@ describe("useAccountAutosave()", () => {
     vi.useRealTimers();
   });
 
-  describe("given nobody signed in as a creator", () => {
+  describe("given nobody signed in", () => {
     it("is off and keeps nothing on the account", async () => {
       const { store, syncToAccount, readAccountSync } = createStore();
-      const hook = render(store, vi.fn(), false);
+      const hook = render(store, vi.fn(), signedOut);
 
       await advance(0);
       act(() => hook.result.current.saved());
@@ -76,6 +82,39 @@ describe("useAccountAutosave()", () => {
       expect(hook.result.current.status).toBe("off");
       expect(readAccountSync).not.toHaveBeenCalled();
       expect(syncToAccount).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("given an admin session", () => {
+    it("keeps the draft on the account too", async () => {
+      const { store, syncToAccount } = createStore();
+      const hook = render(store, vi.fn(), asAdmin);
+      await advance(0);
+
+      act(() => hook.result.current.saved());
+      await advance(ACCOUNT_AUTOSAVE_DELAY_MS);
+
+      expect(syncToAccount).toHaveBeenCalledTimes(1);
+      expect(hook.result.current.status).toBe("saved");
+    });
+  });
+
+  describe("given a draft the account does not keep", () => {
+    it("asks again after each edit, and stays off meanwhile", async () => {
+      const { store, syncToAccount } = createStore("pending");
+      syncToAccount.mockResolvedValue("off");
+      const hook = render(store, vi.fn(), asAdmin);
+      await advance(0);
+      expect(hook.result.current.status).toBe("off");
+
+      act(() => hook.result.current.saved());
+      expect(hook.result.current.status).toBe("off");
+
+      syncToAccount.mockResolvedValue("saved");
+      await advance(ACCOUNT_AUTOSAVE_DELAY_MS);
+
+      expect(syncToAccount).toHaveBeenCalledTimes(2);
+      expect(hook.result.current.status).toBe("saved");
     });
   });
 
