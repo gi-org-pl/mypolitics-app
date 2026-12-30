@@ -12,10 +12,20 @@ const EDITOR_SECTION = "Zrób własny quiz";
 // The last step of an example's story: the group in the result, and the
 // report.
 const EDITOR_LAST_STEP = "3";
-// Longer than the longest wait of a row (9 s) and than a featured beat.
-const WATCH_MS = 20_000;
+// The page's clock goes on by a second at a time. A row that comes on screen
+// starts only once the browser has reported it and the app has drawn it, which
+// takes real time: a clock that jumps far ahead at once is past the watch
+// before the row starts. Together the steps are longer than the longest wait
+// of a row (9 s) and than a featured beat, with room for a slow start.
+const WATCH_STEP_MS = 1000;
+const WATCH_STEPS = 40;
 const WIDE_WINDOW = { width: 1280, height: 900 };
 const NARROW_WINDOW = { width: 360, height: 740 };
+
+const getRows = (page: Page) =>
+  page.locator(
+    "[data-testid='quiz-orientation-track'], [data-testid='quiz-thumbnail-track'], [data-testid='quiz-card-featured-track']",
+  );
 
 // What the rows show - of the cards, of the phone rows' thumbnails and of
 // the featured pictures: the orientations of every row and whether it is
@@ -23,19 +33,26 @@ const NARROW_WINDOW = { width: 360, height: 740 };
 // picture that fails to load leaves its disc, so it changes nothing here.
 // Equal snapshots mean nothing moved.
 const snapshotRows = (page: Page) =>
-  page
-    .locator(
-      "[data-testid='quiz-orientation-track'], [data-testid='quiz-thumbnail-track'], [data-testid='quiz-card-featured-track']",
-    )
-    .evaluateAll((tracks) =>
-      tracks.map(
-        (track) =>
-          `${track.className}|${Array.from(
-            track.querySelectorAll("[data-testid='orientation-avatar']"),
-            (avatar) => avatar.getAttribute("style"),
-          ).join(",")}`,
-      ),
-    );
+  getRows(page).evaluateAll((tracks) =>
+    tracks.map(
+      (track) =>
+        `${track.className}|${Array.from(
+          track.querySelectorAll("[data-testid='orientation-avatar']"),
+          (avatar) => avatar.getAttribute("style"),
+        ).join(",")}`,
+    ),
+  );
+
+// Brings a row on screen and takes the mouse away. Rows rest while they are
+// off screen or pointed at, whatever the state of movement, and a press on
+// the button in the footer leaves the page scrolled to its end.
+const showRows = async (page: Page) => {
+  const row = getRows(page).filter({ visible: true }).first();
+
+  await page.mouse.move(0, 0);
+  await row.scrollIntoViewIfNeeded();
+  await expect(row).toBeInViewport();
+};
 
 // Opens a page with Playwright's clock in charge of time, and waits until
 // the app has taken over the prerendered lists (they hold a row and a tile
@@ -50,19 +67,37 @@ const openWithClock = async (page: Page, path: string) => {
 const getMotionButton = (page: Page, name: string) =>
   page.getByRole("contentinfo").getByRole("button", { name });
 
+const watch = async (page: Page) => {
+  for (let step = 0; step < WATCH_STEPS; step += 1) {
+    await page.clock.runFor(WATCH_STEP_MS);
+  }
+};
+
 const expectNothingMoves = async (page: Page) => {
+  await showRows(page);
+
   const before = await snapshotRows(page);
 
   expect(before.length).toBeGreaterThan(0);
-  await page.clock.runFor(WATCH_MS);
+  await watch(page);
   expect(await snapshotRows(page)).toEqual(before);
 };
 
 const expectMovement = async (page: Page) => {
+  await showRows(page);
+
   const before = await snapshotRows(page);
 
-  await page.clock.runFor(WATCH_MS);
-  expect(await snapshotRows(page)).not.toEqual(before);
+  await expect
+    .poll(
+      async () => {
+        await page.clock.runFor(WATCH_STEP_MS);
+
+        return snapshotRows(page);
+      },
+      { intervals: [50] },
+    )
+    .not.toEqual(before);
 };
 
 test.describe("Feature: Movement on the home page and the list of quizzes", () => {
@@ -117,7 +152,7 @@ test.describe("Feature: Movement on the home page and the list of quizzes", () =
       // The example is drawn once its section comes near the window.
       await editor.scrollIntoViewIfNeeded();
       await expect(example).toHaveAttribute("data-step", EDITOR_LAST_STEP);
-      await page.clock.runFor(WATCH_MS);
+      await watch(page);
       await expect(example).toHaveAttribute("data-step", EDITOR_LAST_STEP);
       await expect(
         editor.getByRole("tab", { name: "Gmina", selected: true }),
