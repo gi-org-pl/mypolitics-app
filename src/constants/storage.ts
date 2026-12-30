@@ -22,3 +22,6 @@ export const OWN_RESULTS_STORAGE_KEY = "mypolitics:own-results";
 // that build was gone: the `version` of React Router's manifest. A tab reloads
 // at most once per build (`reloadOnStaleChunk`).
 export const STALE_CHUNK_RELOAD_STORAGE_KEY = "mypolitics:stale-chunk-reload";
+
+// Written and removed at once, to see whether the browser keeps a write.
+export const STORAGE_PROBE_KEY = "mypolitics:storage-probe";
