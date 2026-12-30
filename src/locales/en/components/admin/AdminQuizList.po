@@ -10,14 +10,41 @@ msgstr ""
 msgid "Szukaj quizu"
 msgstr "Search quizzes"
 
+msgid "Pytania"
+msgstr "Questions"
+
 msgid "Szukaj"
 msgstr "Search"
+
+msgid "Aktualna"
+msgstr "Live"
+
+msgid "Oznaczenie"
+msgstr "Mark"
 
 msgid "Nic nie czeka na sprawdzenie"
 msgstr "Nothing is waiting for review"
 
+msgid "Oznaczenia: {names}"
+msgstr "Marks: {names}"
+
 msgid "Wczytujemy quizy"
 msgstr "Loading quizzes"
+
+msgid "Wersje: {count}"
+msgstr "Versions: {count}"
+
+msgid "Tagi"
+msgstr "Tags"
+
+msgid "Rodzaj"
+msgstr "Type"
+
+msgid "Dodano"
+msgstr "Added"
+
+msgid "Wersje"
+msgstr "Versions"
 
 msgid "Strony listy quizów"
 msgstr "Pages of the quiz list"
@@ -28,8 +55,41 @@ msgstr "No quizzes"
 msgid "Nic nie pasuje do wyszukiwania"
 msgstr "Nothing matches the search"
 
+msgid "Nowa wersja"
+msgstr "New version"
+
+msgid "Wersja {number}"
+msgstr "Version {number}"
+
+msgid "Czeka"
+msgstr "Waiting"
+
+msgid "Rozwiązania"
+msgstr "Solves"
+
+msgid "Szukaj quizów"
+msgstr "Search the quizzes"
+
+msgid "Quiz"
+msgstr "Quiz"
+
 msgid "Temat"
 msgstr "Topic"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Tytuł lub adres"
+msgstr "Title or address"
+
+msgid "Wysłane przez"
+msgstr "Sent by"
+
+msgid "Sortuj"
+msgstr "Sort"
+
+msgid "Brakuje"
+msgstr "Missing"
 
 msgid "Status quizów"
 msgstr "Quiz status"

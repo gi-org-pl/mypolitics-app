@@ -22,7 +22,7 @@ const shortResultSections = resultSectionsFixture
 // with `?short`, the quiz of e2e/survey/survey-axis.fixture.ts on a quiz address
 // in the debug mode (`?debug`), whose panel then has orientations and an axis to
 // show, the quiz of e2e/quiz/quiz-about.fixture.ts, with a description, authors
-// and a funder, on a quiz address with `?funding`, no listed quiz with
+// and a funder, on a quiz or result address with `?funding`, no listed quiz with
 // `?empty`, and the quiz of e2e/survey/survey.fixture.ts everywhere else,
 // signed out. The cookie question is answered, so its dialog covers no page.
 // A story needs no API.
@@ -39,10 +39,10 @@ const mockScreenshotApi = async (
   await mockAuthApi(page);
 
   if (shot.target.startsWith("/results/")) {
-    await mockResultsApi(
-      page,
-      /[?&]short\b/.test(shot.target) ? { sections: shortResultSections } : {},
-    );
+    await mockResultsApi(page, {
+      ...(/[?&]short\b/.test(shot.target) && { sections: shortResultSections }),
+      ...(/[?&]funding\b/.test(shot.target) && { survey: aboutQuizFixture }),
+    });
   } else if (/[?&]funding\b/.test(shot.target)) {
     await mockSurveyApi(page, aboutQuizFixture, resultSectionsFixture);
   } else if (/[?&]debug\b/.test(shot.target)) {

@@ -4,7 +4,9 @@ import type { ProjectVersion } from "@/types/admin-versions";
 // other published one was made from. The project names a latest version too,
 // but keeps the old name after a new one is published, so it is not asked.
 export const findLiveVersionId = (
-  versions: ProjectVersion[], // newest first
+  versions: readonly (Pick<ProjectVersion, "id" | "status"> & {
+    previousVersionId?: string | null;
+  })[], // newest first
 ): string | undefined => {
   const published = versions.filter(({ status }) => status === "PUBLISHED");
   const replaced = new Set(
