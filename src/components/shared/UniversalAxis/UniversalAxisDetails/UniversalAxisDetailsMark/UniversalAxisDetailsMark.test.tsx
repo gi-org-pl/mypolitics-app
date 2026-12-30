@@ -38,6 +38,7 @@ describe("<UniversalAxisDetailsMark />", () => {
           place,
           "size-8",
           "cursor-pointer",
+          "hover:bg-gi-primary/20",
           ...FOCUS_CLASS_NAME.split(" "),
         );
         expect(button).toHaveAttribute("aria-haspopup", "dialog");

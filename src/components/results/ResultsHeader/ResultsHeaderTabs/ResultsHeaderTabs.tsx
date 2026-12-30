@@ -9,7 +9,7 @@ type ResultsHeaderTabsProps = Required<
 >;
 
 const TABS_CLASS_NAME =
-  "-mt-px! border-t! border-b-0! border-gi-dark-ash! bg-white [&>[aria-hidden=true]]:hidden! [&>[role=tab]]:min-w-0! [&>[role=tab]]:px-4! [&>[role=tab]]:py-2! [&>[role=tab]]:leading-[19px]! [&>[role=tab][aria-selected=true]]:bg-gi-ash!";
+  "-mt-px! border-t! border-b-0! border-gi-dark-ash! bg-white [&>[aria-hidden=true]]:hidden! [&>[role=tab]]:min-w-0! [&>[role=tab]]:px-4! [&>[role=tab]]:py-2! [&>[role=tab]]:leading-[19px]! [&>[role=tab][aria-selected=true]]:bg-gi-ash! [&>[role=tab][aria-selected=false]:hover]:bg-gi-ash/50!";
 
 export const ResultsHeaderTabs = ({
   activeTab,
