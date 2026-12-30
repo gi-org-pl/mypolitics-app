@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { use, useCallback, useEffect, useMemo, useState } from "react";
 
 import { ComparisonMode, type DifferenceFilter } from "@/types/comparison";
 import { getOfferedOrientations } from "@/utils/comparison/getOfferedOrientations";
@@ -9,6 +9,7 @@ import { findOwnResult } from "@/utils/comparison/own-results/findOwnResult";
 import { createStoredComparison } from "@/utils/comparison/people/createStoredComparison";
 import { getComparisonStorage } from "@/utils/comparison/people/getComparisonStorage";
 import { writeStoredComparison } from "@/utils/comparison/people/writeStoredComparison";
+import { ResultSourceContext } from "@/utils/module-scene/resultSourceContext";
 import { getQuizAddress } from "@/utils/quiz-slugs/getQuizAddress";
 
 import {
@@ -25,6 +26,7 @@ import { openFriendEntry } from "../friend/openFriendEntry";
 import { removeFriend } from "../friend/removeFriend";
 import { renameFriend } from "../friend/renameFriend";
 import { toDrawnOthers } from "../friend/toDrawnOthers";
+import { toPagePerson } from "../friend/toPagePerson";
 import { getComparisonSetup } from "../link/getComparisonSetup";
 import { toComparisonAddress } from "../link/toComparisonAddress";
 import { toComparisonPeople } from "../link/toComparisonPeople";
@@ -58,7 +60,9 @@ import { useComparisonReads } from "./useComparisonReads";
 // the people go by. Opened on a result of this browser, the people of the link join the
 // comparison kept for it, and the link has done its job. Opened by anyone
 // else, it is a comparison of its own, kept under the link: the result of the
-// page is one of its people, and the viewer is offered to join.
+// page is one of its people, and the viewer is offered to join. A comparison
+// started on a result this browser did not hand in is the same: its person
+// is one of the people, not "you".
 export const useResultsComparison = ({
   survey,
   result,
@@ -67,6 +71,7 @@ export const useResultsComparison = ({
   onLinkUsed,
 }: ResultsComparisonProps): ResultsComparisonControls => {
   const { t } = useLingui();
+  const isOwn = use(ResultSourceContext)?.isOwn !== false;
   const [setup] = useState(() =>
     getComparisonSetup(getComparisonStorage(), result.id, linkPeople),
   );
@@ -85,13 +90,18 @@ export const useResultsComparison = ({
     () => getOrientationGroupLabels(survey, orientations),
     [survey, orientations],
   );
-  const context = useMemo(
-    () => ({ survey, result, resolved }),
-    [survey, result, resolved],
-  );
   const nameFriend = useCallback<FriendNamer>(
     (letter) => (letter ? t`Znajomy ${letter}` : t`Znajomy`),
     [t],
+  );
+  const context = useMemo(
+    () => ({
+      survey,
+      result,
+      resolved,
+      ...(!isOwn && { pagePerson: toPagePerson(result.id, nameFriend) }),
+    }),
+    [survey, result, resolved, isOwn, nameFriend],
   );
   const stored =
     state.status === ComparisonStatus.Comparing ? state.stored : undefined;

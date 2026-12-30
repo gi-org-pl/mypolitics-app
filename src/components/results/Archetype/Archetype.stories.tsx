@@ -138,7 +138,17 @@ export const NoMatch: Story = {
   args: {
     archetypes: archetypes.map((archetype, index) => ({
       ...archetype,
-      match: 45 - index * 6,
+      match: 25 - index * 3,
+    })),
+  },
+};
+
+// Above 25% the leader is named, in the colour of the lowest band.
+export const WeakMatch: Story = {
+  args: {
+    archetypes: archetypes.map((archetype, index) => ({
+      ...archetype,
+      match: 38 - index * 4,
     })),
   },
 };
@@ -260,8 +270,8 @@ export const MarkupInDescription: Story = {
   },
 };
 
-// A card set to name its leader below a partial match: the leader with its
-// match in the colour of that band, its description, and the others behind
+// A card set to name its leader at any match: the leader with its match in
+// the colour of the lowest band, its description, and the others behind
 // the ranking control.
 export const LowMatchNamed: Story = {
   args: { ...NoMatch.args, lowMatch: "named" },

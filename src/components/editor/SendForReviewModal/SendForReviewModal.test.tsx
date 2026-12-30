@@ -46,6 +46,25 @@ describe("<SendForReviewModal />", () => {
     });
   });
 
+  describe.each([
+    [2, "Wysłać 2 quizy do sprawdzenia?"],
+    [5, "Wysłać 5 quizów do sprawdzenia?"],
+  ])("given %i quizzes sent together", (count, title) => {
+    it("asks about all of them", () => {
+      renderWithI18n(
+        <SendForReviewModal
+          isOpen
+          count={count}
+          isSending={false}
+          onConfirm={vi.fn()}
+          onCancel={vi.fn()}
+        />,
+      );
+
+      expect(screen.getByRole("dialog", { name: title })).toBeVisible();
+    });
+  });
+
   describe("given the send is on its way", () => {
     it("cannot be sent twice", () => {
       renderWithI18n(

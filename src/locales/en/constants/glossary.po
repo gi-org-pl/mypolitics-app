@@ -19,9 +19,6 @@ msgstr "Compass"
 msgid "Kilka osi z dwiema przeciwnymi stronami, jedna pod drugą, czasem pogrupowanych według kategorii pytań. Każdą czyta się tak samo: każda strona ma swój procent, a wynik jest bliżej strony z wyższym procentem."
 msgstr "Several axes with two opposite sides, one under another, sometimes grouped by question category. Each is read the same way: each side has its percentage, and the result leans towards the side with the higher one."
 
-msgid "Możliwy wynik quizu z najwyższym procentem dopasowania, pokazany jako postać z opisem. Od 80% to dopasowanie, od 50% dopasowanie częściowe. Pozostałe wyniki z ich procentami można rozwinąć w rankingu."
-msgstr "The possible result of the quiz with the highest match, shown as a character with a description. From 80% it is a match, from 50% a partial match. The other results, with their percentages, can be opened in the ranking."
-
 msgid "Nagłówek"
 msgstr "Header"
 
@@ -108,6 +105,9 @@ msgstr "The icon in the badge of a figure or a silhouette, e.g. a bike or a leaf
 
 msgid "Oś z dwiema przeciwnymi stronami. Każda strona ma swój procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ta strona mogła zdobyć. Wynik jest bliżej tej strony, która ma wyższy procent."
 msgstr "An axis with two opposite sides. Each side has its percentage: the points earned in the answers divided by the most points that side could earn. The result leans towards the side with the higher percentage."
+
+msgid "Możliwy wynik quizu z najwyższym procentem dopasowania, pokazany jako postać z opisem. Od 80% to dopasowanie, od 50% dopasowanie częściowe, od 26% słabe. Pozostałe wyniki z ich procentami można rozwinąć w rankingu."
+msgstr "The possible result of the quiz with the highest match, shown as a character with a description. From 80% it is a match, from 50% a partial match, from 26% a weak one. The other results, with their percentages, can be opened in the ranking."
 
 msgid "Grupuje orientacje: organizacja, idea, tożsamość, wartość, styl, postać, miejsce, biegun albo inne. Widzisz tylko typy, które mają orientacje."
 msgstr "Groups orientations: organisation, idea, identity, value, style, figure, place, pole or other. You only see the types that have orientations."

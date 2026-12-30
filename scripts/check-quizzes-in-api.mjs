@@ -226,7 +226,7 @@ const findWithoutAddress = async (quiz, publicList) => {
   return undefined;
 };
 
-// Without the setting the header shows "?" instead of a result under 50%.
+// Without the setting the header shows "?" instead of a result of 25% or less.
 const namesLowMatch = (sections) =>
   sections
     .filter(({ type }) => type === "header")
@@ -302,7 +302,7 @@ const checkQuiz = async (quiz, { publicList, taggedIds }) => {
 
     if (quiz.namesLowMatch && !namesLowMatch(sections ?? [])) {
       problems.push(
-        `people under 50% see "?" instead of their result: import ${quiz.file} again, check that "Wyniki" > the header module > "Słaby wynik" is "Pokaż lidera", and press "Opublikuj nową wersję"`,
+        `people at 25% or less see "?" instead of their result: import ${quiz.file} again, check that "Wyniki" > the header module > "Pokaż lidera" is "Zawsze", and press "Opublikuj nową wersję"`,
       );
     }
 

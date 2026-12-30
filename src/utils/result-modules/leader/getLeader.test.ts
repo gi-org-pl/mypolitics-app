@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { PARTIAL_MATCH_FROM } from "@/constants/results";
+import { WEAK_MATCH_FROM } from "@/constants/results";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 
 import { getLeader } from "./getLeader";
@@ -8,7 +8,7 @@ import { getLeader } from "./getLeader";
 const orientation = createOrientation("socialist", "Socjalista");
 
 describe("getLeader()", () => {
-  describe("given a header whose orientation is a partial match at least", () => {
+  describe("given a header whose orientation is a weak match at least", () => {
     it("returns the orientation with its value", () => {
       expect(getLeader({ orientation, confidence: 82.5 })).toEqual({
         orientation,
@@ -17,16 +17,17 @@ describe("getLeader()", () => {
     });
 
     it("returns it at the threshold itself", () => {
-      expect(
-        getLeader({ orientation, confidence: PARTIAL_MATCH_FROM }),
-      ).toEqual({ orientation, value: PARTIAL_MATCH_FROM });
+      expect(getLeader({ orientation, confidence: WEAK_MATCH_FROM })).toEqual({
+        orientation,
+        value: WEAK_MATCH_FROM,
+      });
     });
   });
 
-  describe("given a header whose orientation is below a partial match", () => {
+  describe("given a header whose orientation is below the match it is named from", () => {
     it("returns nothing", () => {
       expect(
-        getLeader({ orientation, confidence: PARTIAL_MATCH_FROM - 0.1 }),
+        getLeader({ orientation, confidence: WEAK_MATCH_FROM - 1 }),
       ).toBeUndefined();
       expect(getLeader({ orientation, confidence: 0 })).toBeUndefined();
     });
@@ -39,8 +40,8 @@ describe("getLeader()", () => {
 
     it("returns the orientation with its value when the header names it all the same", () => {
       expect(
-        getLeader({ orientation, confidence: 43.8, lowMatch: "named" }),
-      ).toEqual({ orientation, value: 43.8 });
+        getLeader({ orientation, confidence: 12.5, lowMatch: "named" }),
+      ).toEqual({ orientation, value: 12.5 });
     });
 
     it("returns nothing when the header names it with nothing scored", () => {

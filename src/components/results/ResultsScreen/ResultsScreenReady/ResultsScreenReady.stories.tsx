@@ -10,6 +10,7 @@ import {
   lowMatchResults,
   noMatchResults,
   oneColumnResults,
+  weakMatchResults,
 } from "../ResultsScreenContent/ResultsScreenContent.fixtures";
 import { ResultsScreenReady } from "./ResultsScreenReady";
 
@@ -53,8 +54,14 @@ export const NoMatch: Story = {
   args: noMatchResults,
 };
 
-// The closest identity at 44 %: the quiz names it all the same, with its
-// notice, and its parties card lists the parties linked to it.
+// A quiz without a setting of its own, whose closest candidate and president
+// are a weak match.
+export const WeakMatch: Story = {
+  args: weakMatchResults,
+};
+
+// The closest identity at 44 %: the quiz names it with a notice of its own,
+// and its parties card lists the parties linked to it.
 export const LowMatch: Story = {
   args: lowMatchResults,
 };

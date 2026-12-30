@@ -381,12 +381,12 @@ describe("<SurveyQuestionnaireSession /> - Checkpoints phase", () => {
       press("Resetuj quiz");
 
       expect(getSession()).toMatchObject({
-        phase: "category-select",
+        phase: "questions",
         areCheckpointsOff: true,
       });
 
-      // Category select, then the first five questions again.
-      skipQuestion();
+      // The quiz has one topic, so no category select: the first five
+      // questions again.
       skipQuestion();
       skipQuestion();
       skipQuestion();
@@ -414,7 +414,7 @@ describe("<SurveyQuestionnaireSession /> - Checkpoints phase", () => {
       expect(queryCard()).not.toBeInTheDocument();
       expect(getSession().id).not.toBe(id);
       expect(getSession()).toMatchObject({
-        phase: "category-select",
+        phase: "questions",
         entries: [],
         areCheckpointsOff: false,
         checkpointRecord: { cardsShown: [], timeSamples: [] },

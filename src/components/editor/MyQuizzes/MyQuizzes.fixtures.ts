@@ -94,6 +94,58 @@ export const STORY_QUIZZES: MyQuiz[] = [
   },
 ];
 
+// The same author with more to send, some of it with long names.
+export const STORY_SEND_QUIZZES: MyQuiz[] = [
+  ...STORY_QUIZZES.filter(({ id }) => id !== "mq-nowy"),
+  {
+    id: "mq-las",
+    source: "device",
+    title:
+      "Czy las przy osiedlu powinien zostać parkiem, rezerwatem czy placem zabaw dla całej dzielnicy?",
+    status: "draft",
+    changedAt: ago(4),
+    questionCount: 9,
+    orientationCount: 3,
+  },
+  {
+    id: "mq-budzet",
+    source: "device",
+    title: "Budżet obywatelski",
+    status: "draft",
+    changedAt: ago(5),
+    questionCount: 14,
+    orientationCount: 4,
+  },
+  {
+    id: "mq-tydzien",
+    source: "device",
+    title: "Tydzień w szkole",
+    status: "draft",
+    changedAt: ago(6),
+    questionCount: 2,
+    orientationCount: 2,
+  },
+  {
+    id: "mq-transport",
+    source: "device",
+    title: "Transport",
+    status: "draft",
+    changedAt: ago(7),
+    questionCount: 16,
+    orientationCount: 5,
+  },
+  {
+    id: "mq-dziedzictwo",
+    source: "account",
+    title:
+      "Międzypokoleniowe dziedzictwo Konstantynopolitańczykowianeczek w gminie",
+    status: "returned",
+    reviewNote:
+      "Opisy orientacji są zbyt podobne do siebie - po teście trudno zrozumieć, czym różni się jedna od drugiej.",
+    changedAt: ago(30),
+  },
+];
+
 export const STORY_PREVIEWS: Record<string, MyQuizPreview> = {
   "mq-miasto": preview(
     [
@@ -114,6 +166,37 @@ export const STORY_PREVIEWS: Record<string, MyQuizPreview> = {
       ["⚽", "#4EB96F"],
     ],
     12,
+  ),
+  "mq-las": preview(
+    [
+      ["🌲", "#27B899"],
+      ["🛝", "#F89D37"],
+      ["🦊", "#E54C3C"],
+    ],
+    9,
+  ),
+  "mq-budzet": preview(
+    [
+      ["💡", "#F89D37"],
+      ["🌳", "#4EB96F"],
+      ["🏀", "#E54C3C"],
+      ["📖", "#945BA4"],
+    ],
+    14,
+  ),
+  "mq-tydzien": preview(
+    [
+      ["📅", "#00718F"],
+      ["🎒", "#F89D37"],
+    ],
+    2,
+  ),
+  "mq-transport": preview(
+    [
+      ["🚆", "#0092B8"],
+      ["🚲", "#4EB96F"],
+    ],
+    16,
   ),
   "mq-klimat": preview(
     [

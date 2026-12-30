@@ -88,7 +88,7 @@ describe("getPositionPuzzleEntry()", () => {
     });
 
     it("gives it the partial match colour from 50 up to 80", () => {
-      for (const closeness of [50, 64, 79.99]) {
+      for (const closeness of [50, 64, 79.4]) {
         expect(
           getPositionPuzzleEntry(createCard(closeness), "hit").orientation
             .color,

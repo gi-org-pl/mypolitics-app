@@ -94,6 +94,16 @@ export const PhoneLight: Story = {
   globals: { viewport: { value: "iphone6" } },
 };
 
+// Drag the bottom right corner: the picture stays while the size changes and
+// fades to the one of the new size once the corner rests.
+export const Resizable: Story = {
+  render: (args) => (
+    <div className="grid h-100 max-w-full resize overflow-hidden">
+      <Band {...args} title="Quiz Tożsamościowy" />
+    </div>
+  ),
+};
+
 export const AllStylesDark: Story = {
   render: () => <AllStyles mode="dark" />,
 };

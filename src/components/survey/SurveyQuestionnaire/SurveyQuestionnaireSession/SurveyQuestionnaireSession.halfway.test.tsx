@@ -186,13 +186,13 @@ describe("<SurveyQuestionnaireSession /> - the halfway card", () => {
       press("Resetuj quiz");
 
       expect(getSession()).toMatchObject({
-        phase: "category-select",
+        phase: "questions",
         entries: [],
         checkpointRecord: { cardsShown: [] },
       });
 
-      // Category select, then the first five questions again.
-      skipQuestion();
+      // The quiz has one topic, so no category select: the first five
+      // questions again.
       answerQuestion();
       answerQuestion();
       answerQuestion();

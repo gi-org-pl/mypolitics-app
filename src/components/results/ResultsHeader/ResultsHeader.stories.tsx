@@ -4,6 +4,8 @@ import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import type { Orientation } from "@/types/orientation";
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
+import { ResultSourceContext } from "@/utils/module-scene/resultSourceContext";
+import { OTHER_SOURCE } from "@/utils/module-scene/sceneSource.fixtures";
 
 import { ResultsHeader } from "./ResultsHeader";
 
@@ -50,6 +52,15 @@ export const Standard: Story = {
   globals: narrow,
 };
 
+// The result of somebody else, opened by its address.
+export const OfSomebodyElse: Story = {
+  render: (args) => (
+    <ResultSourceContext value={OTHER_SOURCE}>
+      <ResultsHeader {...args} />
+    </ResultSourceContext>
+  ),
+};
+
 export const WithExtras: Story = {
   globals: narrow,
   args: {
@@ -64,6 +75,12 @@ export const NoMatch: Story = {
     orientation: undefined,
     confidence: undefined,
   },
+};
+
+// Above 25% the orientation is named, in the colour of the lowest band.
+export const WeakMatch: Story = {
+  globals: narrow,
+  args: { confidence: 38 },
 };
 
 export const Desktop: Story = {

@@ -15,6 +15,7 @@ import {
   coveredOrientation,
   moduleFriendResult,
   moduleTaker,
+  otherTaker,
   partialOrientation,
 } from "../../ResultsComparison.fixtures";
 import {
@@ -116,6 +117,15 @@ describe("toComparingState()", () => {
         ComparisonView.Overview,
       ]);
       expect(state.view).toBe(ComparisonView.Questions);
+    });
+  });
+
+  describe("given a result that is not the viewer's", () => {
+    it("draws its person in the place of the viewer", () => {
+      expect(toComparingState(orientation, otherTaker).taker).toBe(
+        otherTaker.pagePerson,
+      );
+      expect(toComparingState(orientation, moduleTaker).taker).toBeUndefined();
     });
   });
 

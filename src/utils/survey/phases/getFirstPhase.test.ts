@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Survey } from "@/types/survey";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import { createSurveyCategory } from "@/utils/vitest/survey/createSurveyCategory";
+import { createSurveyQuestion } from "@/utils/vitest/survey/createSurveyQuestion";
 
 import { getFirstPhase } from "./getFirstPhase";
 
@@ -30,6 +31,20 @@ describe("getFirstPhase()", () => {
   describe("given a quiz with nothing to pick from", () => {
     it("is questions for a quiz with one visible category", () => {
       expect(getFirstPhase(createQuiz(1))).toBe("questions");
+    });
+
+    it("is questions when only one visible category has a question", () => {
+      const survey = createSurvey({
+        categories: [
+          createSurveyCategory("asked"),
+          createSurveyCategory("not"),
+        ],
+        questions: [
+          createSurveyQuestion("q1", ["Tak", "Nie"], { categoryId: "asked" }),
+        ],
+      });
+
+      expect(getFirstPhase(survey)).toBe("questions");
     });
 
     it("is questions for a quiz with no category", () => {
