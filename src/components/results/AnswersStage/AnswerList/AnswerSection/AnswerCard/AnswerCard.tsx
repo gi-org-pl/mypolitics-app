@@ -6,6 +6,8 @@ import {
 } from "@/constants/answer-step-icons";
 import type { AnswerItem } from "@/types/module-scene";
 
+import { EffectArrow } from "./EffectArrow/EffectArrow";
+
 interface AnswerCardProps {
   item: AnswerItem;
   isQuiet?: boolean; // drawn as an outline alone. Default false
@@ -15,7 +17,7 @@ interface AnswerCardProps {
 // and what it gave, in words. The points of the answer start their way at
 // those words.
 export const AnswerCard = ({
-  item: { id, thesis, answer, kind, effect, note },
+  item: { id, thesis, answer, kind, effect, effectAngle, note },
   isQuiet = false,
 }: AnswerCardProps) => (
   <div
@@ -41,8 +43,9 @@ export const AnswerCard = ({
       {effect && (
         <span
           data-effect-of={id}
-          className="shrink-0 rounded-full bg-white px-2 py-0.5 font-bold"
+          className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-2 py-0.5 font-bold"
         >
+          {effectAngle !== undefined && <EffectArrow angle={effectAngle} />}
           {effect}
         </span>
       )}

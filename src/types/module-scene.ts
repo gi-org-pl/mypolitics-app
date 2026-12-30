@@ -39,6 +39,7 @@ export interface AnswerItem {
   answer?: string; // absent = the question was skipped
   kind?: SurveyAnswerKind;
   effect?: string; // what it gave, in words
+  effectAngle?: number; // degrees clockwise from the right, when the effect has a direction
   note?: string; // a second line under the answer
 }
 

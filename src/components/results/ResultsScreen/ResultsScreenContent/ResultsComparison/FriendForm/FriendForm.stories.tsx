@@ -2,7 +2,13 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
-import { FRIEND_ID, TAKER_ID } from "../ResultsComparison.fixtures";
+import { ResultSourceContext } from "@/utils/module-scene/resultSourceContext";
+
+import {
+  FRIEND_ID,
+  moduleTaker,
+  TAKER_ID,
+} from "../ResultsComparison.fixtures";
 import { FriendForm } from "./FriendForm";
 import { FriendNotice } from "./FriendForm.types";
 
@@ -42,6 +48,17 @@ export const Fetching: Story = {
 
 export const RefusedOwn: Story = {
   args: { friendId: TAKER_ID, notice: FriendNotice.Own },
+};
+
+export const OfSomebodyElse: Story = {
+  args: { friendId: TAKER_ID, notice: FriendNotice.Added },
+  decorators: [
+    (Story) => (
+      <ResultSourceContext value={{ ...moduleTaker, isOwn: false }}>
+        <Story />
+      </ResultSourceContext>
+    ),
+  ],
 };
 
 export const RefusedOtherSurvey: Story = {

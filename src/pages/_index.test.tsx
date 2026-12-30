@@ -66,13 +66,6 @@ const ELECTION_TITLES = titlesOf(
   QUIZ_CATALOGUE.filter((quiz) => quiz.tags.includes("elections")),
 );
 
-// The quizzes with none tagged for the hero and one featured.
-const WITHOUT_HERO: QuizListEntry[] = PREPARED.map((quiz) => ({
-  ...quiz,
-  specialTags:
-    quiz.slug === HIGHLIGHTED_SLUGS[0] ? ["listing", "featured"] : ["listing"],
-}));
-
 // The quizzes of the list, and the tile of all quizzes after them.
 const expectListedQuizzes = (titles: string[]) => {
   const section = within(screen.getByRole("region", { name: "Quizy" }));
@@ -399,7 +392,7 @@ describe("<HomePage />", () => {
       expectListedQuizzes(LIST_TITLES);
     });
 
-    it("holds the places of the sections that follow: no hero and one featured quiz", async () => {
+    it("holds the places of the sections that follow: the hero and two featured quizzes", async () => {
       let answer: (quizzes: QuizListEntry[]) => void = () => {};
 
       vi.mocked(quizCatalogueStore.read).mockReturnValueOnce(
@@ -412,22 +405,23 @@ describe("<HomePage />", () => {
       const getFeatured = () =>
         within(screen.getByRole("region", { name: "Wyróżnione" }));
 
-      expect(screen.queryByTestId(HERO_SKELETON)).not.toBeInTheDocument();
+      expect(screen.getByTestId(HERO_SKELETON)).toBeInTheDocument();
       expect(getFeatured().getAllByTestId("quiz-card-skeleton")).toHaveLength(
-        1,
+        2,
       );
 
-      answer(WITHOUT_HERO);
+      answer(PREPARED);
 
       expect(
         await screen.findByRole("link", { name: "Eurowyborczy 2024" }),
       ).toBeInTheDocument();
+      expect(screen.queryByTestId(HERO_SKELETON)).not.toBeInTheDocument();
       expect(
-        screen.queryByRole("link", { name: "Rozpocznij quiz" }),
-      ).not.toBeInTheDocument();
+        screen.getByRole("link", { name: "Rozpocznij quiz" }),
+      ).toBeInTheDocument();
       expect(
         getFeatured().getAllByTestId("quiz-card-featured-track"),
-      ).toHaveLength(1);
+      ).toHaveLength(2);
     });
 
     it("says that they could not be read and reads them again when asked", async () => {

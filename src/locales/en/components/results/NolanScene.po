@@ -7,20 +7,71 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Punkt na mapie"
-msgstr "Point on the map"
+#~ msgid "Punkt na mapie"
+#~ msgstr "Point on the map"
 
-msgid "Blisko środka żadna strona nie przeważa."
-msgstr "Near the centre neither side prevails."
+msgid "Miejsce na kompasie"
+msgstr "Place on the compass"
 
-msgid "Im dalej od środka, tym wyraźniejszy wynik."
-msgstr "The further from the centre, the clearer the result."
+msgid "w dół"
+msgstr "down"
 
-msgid "Przesuń w stronę: {pole}"
-msgstr "Move towards: {pole}"
+msgid "Najdalej: {strongest}."
+msgstr "The furthest: {strongest}."
 
-msgid "Na skraju jedna strona ma prawie wszystko."
-msgstr "At the edge one side has almost everything."
+msgid "w prawo"
+msgstr "right"
 
-msgid "Każda odpowiedź przesuwa punkt."
-msgstr "Every answer moves the point."
+msgid "Pytania z tej kategorii prawie nie przesunęły punktu."
+msgstr "The questions of this category hardly moved the point."
+
+#~ msgid "Blisko środka żadna strona nie przeważa."
+#~ msgstr "Near the centre neither side prevails."
+
+msgid "Pytania z tej kategorii przesunęły punkt {moves}."
+msgstr "The questions of this category moved the point {moves}."
+
+msgid "W stronę wyniku"
+msgstr "Towards the result"
+
+msgid "Cały wynik"
+msgstr "Whole result"
+
+msgid "W przeciwną stronę"
+msgstr "The other way"
+
+msgid "Przesunęły punkt"
+msgstr "Moved the point"
+
+msgid "Kategorie pytań"
+msgstr "Question categories"
+
+#~ msgid "Im dalej od środka, tym wyraźniejszy wynik."
+#~ msgstr "The further from the centre, the clearer the result."
+
+msgid "w lewo"
+msgstr "left"
+
+#~ msgid "Przesuń w stronę: {pole}"
+#~ msgstr "Move towards: {pole}"
+
+msgid " i "
+msgstr " and "
+
+msgid "Punkt startuje w środku mapy, a odpowiedzi go przesuwają."
+msgstr "The point starts in the middle of the map, and the answers move it."
+
+msgid "w górę"
+msgstr "up"
+
+msgid "Punkt startuje w środku mapy, a Twoje odpowiedzi go przesuwają."
+msgstr "The point starts in the middle of the map, and your answers move it."
+
+#~ msgid "Na skraju jedna strona ma prawie wszystko."
+#~ msgstr "At the edge one side has almost everything."
+
+#~ msgid "Każda odpowiedź przesuwa punkt."
+#~ msgstr "Every answer moves the point."
+
+msgid "Bez wpływu"
+msgstr "No effect"

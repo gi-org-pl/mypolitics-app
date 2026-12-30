@@ -6,6 +6,8 @@ import {
   type SurveyPhaseContentProps,
 } from "@/types/survey";
 import { buildResultInput } from "@/utils/survey/result/buildResultInput";
+import { isResultCalculated } from "@/utils/survey/result/isResultCalculated";
+import { loadResult } from "@/utils/survey/result/loadResult";
 import { LocalSessionContext } from "@/utils/survey/session/localSessionContext";
 
 import {
@@ -17,14 +19,14 @@ import {
   type ResultHandIn,
 } from "../SurveyQuestionnaireResultsCalculation.types";
 import { sendHandIn } from "./sendHandIn";
-import { waitForResult } from "./waitForResult";
 
 interface ReachedState extends ResultHandIn {
   run: number; // the run the state belongs to
 }
 
 // Steps 1 and 3 of a run: the hand-in is sent when the run starts, and once
-// the result is stored it is read until it is calculated. Every run sends the
+// the result is stored it is waited for: calculated by the API, or here when
+// the API does not do it in time (`loadResult`). Every run sends the
 // hand-in that was built when the phase opened - it is never changed to get
 // it accepted, and a result that already exists counts as stored - so a
 // retry and a refresh simply start from the hand-in again.
@@ -50,6 +52,7 @@ export const useResultHandIn = (
   const { id, projectId, createdAt } = survey;
   const isLocal = use(LocalSessionContext) !== undefined;
   const [input] = useState(() => buildResultInput(survey, session));
+  const [answeredSurvey] = useState(survey);
   const [reached, setReached] = useState<ReachedState>({
     run,
     state: HandInState.Sending,
@@ -92,10 +95,17 @@ export const useResultHandIn = (
 
       reach(HandInState.Created);
 
-      const isCalculated = await waitForResult(input.sessionId, signal);
+      const load = await loadResult(input.sessionId, answeredSurvey, {
+        signal,
+        isKnownStored: true,
+      });
 
       if (!signal.aborted) {
-        reach(isCalculated ? HandInState.Calculated : HandInState.NotReady);
+        reach(
+          isResultCalculated(load)
+            ? HandInState.Calculated
+            : HandInState.NotReady,
+        );
       }
     };
 
@@ -109,7 +119,16 @@ export const useResultHandIn = (
     handIn();
 
     return () => controller.abort();
-  }, [id, projectId, createdAt, input, isLocal, run, setResultState]);
+  }, [
+    id,
+    projectId,
+    createdAt,
+    input,
+    answeredSurvey,
+    isLocal,
+    run,
+    setResultState,
+  ]);
 
   // A new run is sending from the render that starts it.
   return reached.run === run ? reached : { state: HandInState.Sending };

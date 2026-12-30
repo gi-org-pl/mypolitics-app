@@ -154,6 +154,7 @@ export interface SurveyResult extends QuizResult {
   id: string; // the identifier the result was asked for by; it seeds the region of its compass
   isCalculated: boolean;
   surveyId?: string; // the survey the result was handed in for
+  createdAt?: string; // when the answers were stored; none when the API does not say
 }
 
 // A result calculated in the browser for a run that hands nothing in, with
@@ -177,6 +178,13 @@ export type ResultLoadResult =
   | { status: typeof ResultLoadStatus.Ready; result: SurveyResult }
   | { status: typeof ResultLoadStatus.NotFound }
   | { status: typeof ResultLoadStatus.Failed };
+
+// How a stored result is waited for.
+export interface StoredResultOptions {
+  signal: AbortSignal; // aborted = the wait was left
+  surveyId?: string; // the only survey a result is of use for: one of another is not waited for
+  isKnownStored?: boolean; // the API said the result is stored: a read that fails, or finds none, is tried again
+}
 
 export type ResultLinkLanguage = "pl" | "en";
 

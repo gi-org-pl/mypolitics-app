@@ -51,6 +51,7 @@ export const STILL_SCENE_TYPES: ReadonlySet<DrawnModuleType> = new Set([
   "archetype",
   "double_axis",
   "horizontal_bar",
+  "nolan_chart",
   "single_axis",
   "traits",
 ]);

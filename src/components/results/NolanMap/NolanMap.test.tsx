@@ -85,10 +85,9 @@ describe("<NolanMap />", () => {
     });
   });
 
-  it("passes no trail without one, and no description to it", () => {
+  it("keeps the description to itself", () => {
     renderMap(MODERATE, OTHER);
 
-    expect(getMapProps()?.trail).toBeUndefined();
     expect(getMapProps()).not.toHaveProperty("description");
   });
 
@@ -279,28 +278,6 @@ describe("<NolanMap />", () => {
       expect(screen.getByRole("img")).not.toContainElement(
         screen.getByRole("button", { name: "Punkt" }),
       );
-    });
-  });
-
-  describe("given the way to the position", () => {
-    it("draws it on the map", () => {
-      const trail = [
-        { x: 0.5, y: 0.5 },
-        { x: 0, y: 0 },
-      ];
-
-      render(
-        <NolanMap
-          description="Opis"
-          horizontalName="Gospodarka"
-          verticalName="Światopogląd"
-          position={CENTRE}
-          trail={trail}
-          otherPosition={null}
-        />,
-      );
-
-      expect(getMapProps()).toMatchObject({ trail });
     });
   });
 });

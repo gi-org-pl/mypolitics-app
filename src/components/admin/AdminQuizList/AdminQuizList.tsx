@@ -1,83 +1,49 @@
-import { Input } from "@gi-org-pl/athena";
-import { useLingui } from "@lingui/react/macro";
-
-import searchIcon from "@/assets/icons/search.svg";
-import { FilterChips } from "@/components/shared/FilterChips/FilterChips";
-import { PillTabs } from "@/components/shared/PillTabs/PillTabs";
-import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
-import { getTabPanelIdentity } from "@/utils/dom/getTabPanelIdentity";
-import { toQuizTag } from "@/utils/quiz-tags/toQuizTag";
-import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
+import { AdminLoadError } from "@/components/admin/AdminLoadError/AdminLoadError";
+import { useQuizCountMessage } from "@/utils/quiz-list/useQuizCountMessage";
 
 import type { AdminQuizListProps } from "./AdminQuizList.types";
-import { AdminQuizListBody } from "./AdminQuizListBody/AdminQuizListBody";
-import { toQuizFilterTabs } from "./utils/toQuizFilterTabs";
-import { toQuizTagChips } from "./utils/toQuizTagChips";
+import { AdminQuizListResults } from "./AdminQuizListResults/AdminQuizListResults";
+import { AdminQuizListSkeleton } from "./AdminQuizListSkeleton/AdminQuizListSkeleton";
+import { AdminQuizToolbar } from "./AdminQuizToolbar/AdminQuizToolbar";
 
-// The quizzes of the panel: the filters by status as pills - what waits for
-// a review first, with its count - a search by title, the
-// topics as chips, one at a time, and the page of the review queue the
-// filters ask for.
+// The quizzes of the panel: the toolbar that narrows and orders them, and a
+// table of one row per project. It holds no list state: the filters come in
+// and every change goes out.
 export const AdminQuizList = ({
-  outcome,
-  isUpdating = false,
-  filter,
-  tag,
-  search,
-  waitingCount,
-  onFilterChange,
-  onTagChange,
-  onSearchChange,
-  onPageChange,
+  status,
+  listing,
+  hasCards,
+  senders,
+  filters,
+  onChange,
   onRetry,
 }: AdminQuizListProps) => {
-  const { t, i18n } = useLingui();
-  const panel = getTabPanelIdentity(filter);
+  const resultCount = listing?.resultCount ?? 0;
+  const message = useQuizCountMessage(status, resultCount);
 
   return (
     <div className="flex w-full flex-col gap-4">
-      <div className="flex w-full flex-col gap-3 md:flex-row md:items-center">
-        <div className="min-w-0 flex-1">
-          <PillTabs
-            label={t`Status quizów`}
-            tabs={toQuizFilterTabs(waitingCount, (label) => i18n._(label))}
-            value={filter}
-            onChange={onFilterChange}
-          />
-        </div>
-        <div className="w-full md:w-72">
-          <Input
-            type="search"
-            aria-label={t`Szukaj quizu`}
-            placeholder={t`Szukaj`}
-            value={search}
-            onChange={onSearchChange}
-            LeftIcon={
-              <span
-                aria-hidden
-                className={`${ICON_MASK_CLASS_NAME} size-4 bg-gi-primary/60 mask-contain`}
-                style={getIconMaskStyle(searchIcon)}
-              />
-            }
-          />
-        </div>
-      </div>
-      <FilterChips
-        label={t`Temat`}
-        chips={toQuizTagChips((label) => i18n._(label))}
-        value={tag}
-        onChange={(chosen) => onTagChange(toQuizTag(chosen))}
+      <AdminQuizToolbar
+        filters={filters}
+        counts={listing?.counts}
+        resultCount={resultCount}
+        hasSolves={hasCards}
+        onChange={onChange}
       />
-      <div role="tabpanel" id={panel.id} aria-labelledby={panel.labelledBy}>
-        <AdminQuizListBody
-          outcome={outcome}
-          isUpdating={isUpdating}
-          filter={filter}
-          search={search}
-          onPageChange={onPageChange}
-          onRetry={onRetry}
+      <p role="status" className="sr-only">
+        {message}
+      </p>
+      {status === "loading" && <AdminQuizListSkeleton />}
+      {status === "failed" && <AdminLoadError onRetry={onRetry} />}
+      {listing && (
+        <AdminQuizListResults
+          listing={listing}
+          hasCards={hasCards}
+          senders={senders}
+          filters={filters}
+          onChange={onChange}
         />
-      </div>
+      )}
     </div>
   );
 };

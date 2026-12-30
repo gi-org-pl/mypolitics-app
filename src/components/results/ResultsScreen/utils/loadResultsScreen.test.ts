@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { RESULT_READ_INTERVAL_MS, RESULT_WAIT_MS } from "@/constants/survey";
+import {
+  RESULT_READ_INTERVAL_MS,
+  RESULT_WAIT_MS,
+  RESULT_WAIT_TRIES,
+} from "@/constants/survey";
 import { getResult } from "@/services/api/client/getResult";
 import { getSurvey } from "@/services/api/client/getSurvey";
 import { ResultLoadStatus, SurveyLoadStatus } from "@/types/survey";
@@ -8,6 +12,7 @@ import {
   identityQuizResult,
   identityResultQuiz,
 } from "@/utils/result-modules/identityQuizResult.fixtures";
+import { toCalculatedResult } from "@/utils/survey/result/toCalculatedResult";
 import { createResultLoad } from "@/utils/vitest/survey/createResultLoad";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
@@ -28,6 +33,15 @@ const CALCULATED = createResultLoad({
   surveyId: SURVEY_ID,
   ...identityQuizResult,
 });
+// Stored with answers, and never calculated by the API.
+const STORED = createResultLoad({
+  id: RESULT_ID,
+  surveyId: SURVEY_ID,
+  answers: identityResultQuiz.questions.map(({ id, possibleAnswers }) => ({
+    questionId: id,
+    answerId: possibleAnswers[0].id,
+  })),
+});
 const SURVEY_READY = {
   status: SurveyLoadStatus.Ready,
   survey: identityResultQuiz,
@@ -42,6 +56,7 @@ const load = (resultId = RESULT_ID, signal = new AbortController().signal) =>
 // The load, carried through however long its waits are.
 const finish = async <State>(loading: Promise<State>): Promise<State> => {
   await vi.advanceTimersByTimeAsync(RESULT_WAIT_MS);
+  await vi.dynamicImportSettled();
 
   return loading;
 };
@@ -106,13 +121,45 @@ describe("loadResultsScreen()", () => {
       expect(getSurveyMock).toHaveBeenCalledTimes(1);
     });
 
-    it("is not ready when it is still not calculated after 30 seconds, and asks for no survey", async () => {
-      getResultMock.mockResolvedValue(PENDING);
+    it("is ready with scores calculated here after the last try, with one read of the survey", async () => {
+      getResultMock.mockResolvedValue(STORED);
+
+      const state = await finish(load());
+
+      expect(state).toEqual(
+        toResultsScreenState(
+          identityResultQuiz,
+          await toCalculatedResult(STORED.result, identityResultQuiz),
+        ),
+      );
+      expect(state.status).toBe(ResultsScreenStatus.Ready);
+      expect(getResultMock).toHaveBeenCalledTimes(RESULT_WAIT_TRIES);
+      expect(getSurveyMock).toHaveBeenCalledTimes(1);
+    });
+
+    it("does not wait for one that was stored long ago", async () => {
+      getResultMock.mockResolvedValue(
+        createResultLoad({
+          ...STORED.result,
+          createdAt: "2025-01-01T21:36:58Z",
+        }),
+      );
+
+      expect((await finish(load())).status).toBe(ResultsScreenStatus.Ready);
+      expect(getResultMock).toHaveBeenCalledTimes(1);
+    });
+
+    it("is not ready when it cannot be calculated here either", async () => {
+      getResultMock.mockResolvedValue(
+        createResultLoad({
+          ...STORED.result,
+          answers: [{ questionId: "unknown", answerId: "unknown" }],
+        }),
+      );
 
       expect(await finish(load())).toEqual({
         status: ResultsScreenStatus.NotReady,
       });
-      expect(getSurveyMock).not.toHaveBeenCalled();
     });
   });
 

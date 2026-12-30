@@ -4,11 +4,6 @@ import { fn, userEvent, within } from "storybook/test";
 import { COMPARISON_TINTS } from "@/constants/comparison";
 import type { Orientation } from "@/types/orientation";
 import type { CompassPlanePoint, NolanAxisValues } from "@/types/results";
-import {
-  RESULT_CONTRIBUTIONS,
-  RESULT_REGION,
-  RESULT_WITH_REGION,
-} from "@/utils/compass/contributions/resolvedContributions.fixtures";
 import { getNolanPosition } from "@/utils/results/getNolanPosition";
 import { NolanChart } from "./NolanChart";
 import type {
@@ -505,23 +500,6 @@ export const LongNames: Story = {
   play: openCard,
 };
 
-// With how the answers built the position: the header offers the dialog
-// that shows it, first among its actions.
-export const WithContributions: Story = {
-  args: { contributions: RESULT_CONTRIBUTIONS },
-};
-
-export const WithContributionsOpen: Story = {
-  args: { contributions: RESULT_CONTRIBUTIONS },
-  play: async ({ canvasElement }) => {
-    await userEvent.click(
-      within(canvasElement).getByRole("button", {
-        name: /^Droga do wyniku/,
-      }),
-    );
-  },
-};
-
 // The uncertainty region of a spread result in place of the halo.
 export const WithRegion: Story = {
   args: {
@@ -536,18 +514,6 @@ export const WithRegion: Story = {
 export const WithRegionOnAPhone: Story = {
   args: WithRegion.args,
   globals: { viewport: { value: "iphone12" } },
-};
-
-// The dialog of how the answers built the position draws the region on its
-// zoomed map too.
-export const WithRegionAndContributionsOpen: Story = {
-  args: {
-    horizontal: createEconomy(55, 45),
-    vertical: createWorldview(59, 41),
-    contributions: RESULT_WITH_REGION,
-    region: RESULT_REGION,
-  },
-  play: WithContributionsOpen.play,
 };
 
 // Two people: each region in its own colour - the taker's outlined beside

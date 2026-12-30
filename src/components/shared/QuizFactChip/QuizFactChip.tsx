@@ -1,7 +1,11 @@
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
-import { TONE_CLASS_NAMES } from "./QuizFactChip.constants";
+import {
+  CHIP_CLASS_NAME,
+  CHIP_ICON_SIZE_CLASS_NAME,
+  TONE_CLASS_NAMES,
+} from "./QuizFactChip.constants";
 import type { QuizFactChipProps } from "./QuizFactChip.types";
 
 // One fact of a quiz as a chip: a hairline, the icon and the fact - white on
@@ -14,12 +18,10 @@ export const QuizFactChip = ({
   accessibleLabel,
   tone = "dark",
 }: QuizFactChipProps) => (
-  <li
-    className={`flex min-h-10 items-center gap-2 rounded-full border px-2.75 py-2 text-base leading-none font-bold tracking-[-0.01em] ${TONE_CLASS_NAMES[tone]}`}
-  >
+  <li className={`${CHIP_CLASS_NAME} ${TONE_CLASS_NAMES[tone]}`}>
     <span
       aria-hidden="true"
-      className={`${ICON_MASK_CLASS_NAME} size-4 mask-contain forced-colors:bg-[color:CanvasText]`}
+      className={`${ICON_MASK_CLASS_NAME} ${CHIP_ICON_SIZE_CLASS_NAME} mask-contain forced-colors:bg-[color:CanvasText]`}
       style={getIconMaskStyle(icon)}
     />
     {accessibleLabel === undefined ? (

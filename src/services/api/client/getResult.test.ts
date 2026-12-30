@@ -12,6 +12,7 @@ import { getResult } from "./getResult";
 
 const RESULT_ID = "3f0c2a52-6f7b-4d53-9a55-0d5f1b9f3c11";
 const SURVEY_ID = "60beb898-a4e4-4160-88c4-07a9931ab499";
+const CREATED_AT = "2026-10-08T09:59:58.000Z";
 const ANSWERS = [{ questionId: "30eb37ca", answerId: "c1646132" }];
 
 const calculation = {
@@ -26,7 +27,7 @@ const createResultResponse = (results: unknown): Record<string, unknown> => ({
   prioritizedCategories: [],
   results,
   answers: ANSWERS,
-  createdAt: "2026-10-08T09:59:58.000Z",
+  createdAt: CREATED_AT,
   calculatedAt: null,
 });
 
@@ -35,6 +36,7 @@ const createResultResponse = (results: unknown): Record<string, unknown> => ({
 const NOT_CALCULATED_RESULT = createSurveyResult({
   id: RESULT_ID,
   surveyId: SURVEY_ID,
+  createdAt: CREATED_AT,
   answers: ANSWERS,
 });
 const NOT_CALCULATED: ResultLoadResult = {

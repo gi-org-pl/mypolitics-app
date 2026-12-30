@@ -1,6 +1,6 @@
 import { CompassMap } from "@/components/shared/CompassMap/CompassMap";
 
-import { AxisPill } from "./AxisPill/AxisPill";
+import { AxisPill } from "../AxisPill/AxisPill";
 import type { NolanMapProps } from "./NolanMap.types";
 
 // The map of the result's Nolan chart with the names of its two axes beside
@@ -13,7 +13,6 @@ export const NolanMap = ({
   verticalName,
   quadrants,
   position,
-  trail,
   region,
   otherOrientation,
   otherPosition,
@@ -31,7 +30,6 @@ export const NolanMap = ({
           <CompassMap
             quadrants={quadrants}
             position={position}
-            trail={trail}
             region={region}
             otherOrientation={otherOrientation}
             otherPosition={otherPosition}

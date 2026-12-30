@@ -1,178 +1,178 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { act, fireEvent, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
+import {
+  COMPASS_SOURCE,
+  OTHER_COMPASS_SOURCE,
+  SOURCE_COMPASS,
+  UNANSWERED_COMPASS_SOURCE,
+} from "@/utils/module-scene/compassSource.fixtures";
+import {
+  type ResultSource,
+  ResultSourceContext,
+} from "@/utils/module-scene/resultSourceContext";
 import { SCENE_COMPASS } from "@/utils/module-scene/sceneModules.fixtures";
 import { renderScene } from "@/utils/vitest/module-scene/renderScene";
 import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import { NolanScene } from "./NolanScene";
 
-const press = (name: string, times = 1) => {
-  for (let count = 0; count < times; count += 1)
-    fireEvent.click(screen.getByRole("button", { name }));
-};
+const drawScene = (
+  source: ResultSource | null,
+  module: ResolvedModuleOf<"nolan_chart"> = SOURCE_COMPASS,
+) =>
+  renderScene(
+    <ResultSourceContext value={source}>
+      <NolanScene module={module} />
+    </ResultSourceContext>,
+  );
 
-const getPlace = () =>
-  screen.getByRole("slider").getAttribute("aria-valuetext");
+const pick = (name: string) =>
+  fireEvent.click(screen.getByRole("button", { name }));
+
+const getTitles = () =>
+  screen
+    .queryAllByRole("heading", { level: 3 })
+    .map(({ textContent }) => textContent);
+
+const getStatus = () => screen.getByRole("status");
+
+const getPicker = () =>
+  screen.queryByRole("group", { name: "Kategorie pytań" });
 
 describe("<NolanScene />", () => {
   beforeEach(() => stubReducedMotion(true));
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
   });
 
   describe("given the person's own compass", () => {
-    it("stands at their result, with its quadrant, percents and the rule", () => {
-      renderScene(<NolanScene module={SCENE_COMPASS} />);
+    it("names the place and lists the answers that led to it", () => {
+      drawScene(COMPASS_SOURCE);
 
-      expect(getPlace()).toBe(
-        "Miasto kompaktowe. Ulice: -0.55, Zabudowa: 0.28",
-      );
-      expect(screen.getByText("78%")).toBeInTheDocument();
-      expect(screen.getByRole("status")).toHaveTextContent(
-        "Każda odpowiedź przesuwa punkt.",
-      );
-      expect(screen.queryByTestId("own-place")).not.toBeInTheDocument();
+      expect(getStatus()).toHaveTextContent("Miasto kompaktowe");
+      expect(getStatus()).toHaveTextContent("Najdalej: Zabudowa.");
+      expect(getTitles()).toEqual([
+        "W stronę wyniku 8 odpowiedzi",
+        "W przeciwną stronę 2 odpowiedzi",
+        "Bez wpływu 1 pytanie",
+      ]);
+    });
+
+    it("has nothing to drag and no category to switch off", () => {
+      drawScene(COMPASS_SOURCE);
+
+      expect(screen.queryByRole("slider")).toBeNull();
+      expect(screen.queryByRole("switch")).toBeNull();
     });
   });
 
-  describe("given a compass whose sides are read separately", () => {
-    it("draws each side with its own percent", () => {
-      renderScene(
-        <NolanScene module={{ ...SCENE_COMPASS, axisScale: "separate" }} />,
-      );
+  describe("when a category is picked", () => {
+    it("says how it moved the point and lists its answers alone", () => {
+      drawScene(COMPASS_SOURCE);
+      pick("Transport");
 
-      expect(screen.getByText("76%")).toBeInTheDocument();
-      expect(screen.getByText("21%")).toBeInTheDocument();
+      expect(getStatus()).toHaveTextContent("Transport");
+      expect(getStatus()).toHaveTextContent(
+        "Pytania z tej kategorii przesunęły punkt wyraźnie w lewo.",
+      );
+      expect(getTitles()).toEqual([
+        "W stronę wyniku 3 odpowiedzi",
+        "W przeciwną stronę 1 odpowiedź",
+        "Bez wpływu 1 pytanie",
+      ]);
+    });
+
+    it("keeps its arrow, and the others step back", () => {
+      drawScene(COMPASS_SOURCE);
+      pick("Transport");
+
+      expect(
+        screen
+          .getAllByTestId("contributions-arrow")
+          .map(({ style }) => style.opacity),
+      ).toEqual(["1", "0.25", "0.25"]);
+    });
+
+    it("explains also the one that hardly moved the point", () => {
+      drawScene(COMPASS_SOURCE);
+      pick("Zabytki");
+
+      expect(getStatus()).toHaveTextContent("prawie nie przesunęły punktu");
+      expect(getTitles()).toEqual([
+        "W stronę wyniku 1 odpowiedź",
+        "W przeciwną stronę 1 odpowiedź",
+      ]);
+    });
+
+    it("goes back to the whole result", () => {
+      drawScene(COMPASS_SOURCE);
+      pick("Transport");
+      pick("Cały wynik");
+
+      expect(getStatus()).toHaveTextContent("Miasto kompaktowe");
     });
   });
 
-  describe("when the point is pushed over the middle", () => {
-    it("names the next quadrant, moves the axis and marks where the result was", () => {
-      renderScene(<NolanScene module={SCENE_COMPASS} />);
+  describe("given somebody else's compass", () => {
+    it("shows the way with its categories, and no answer", () => {
+      drawScene(OTHER_COMPASS_SOURCE);
 
-      press("Przesuń w stronę: Ruch samochodowy", 5);
-
-      expect(getPlace()).toBe("Metropolia. Ulice: 0.45, Zabudowa: 0.28");
-      expect(screen.getByTestId("nolan-scene-title")).toHaveTextContent(
-        "Metropolia",
-      );
-      expect(screen.getByText("73%")).toBeInTheDocument();
-      expect(screen.getByRole("status")).toHaveTextContent(
-        "Im dalej od środka, tym wyraźniejszy wynik.",
-      );
-      expect(screen.getByTestId("own-place")).toBeInTheDocument();
-    });
-
-    it("says what an edge of the map means", () => {
-      renderScene(<NolanScene module={SCENE_COMPASS} />);
-
-      press("Przesuń w stronę: Wysoka zabudowa", 5);
-
-      expect(getPlace()).toBe(
-        "Miasto pięciu minut. Ulice: -0.55, Zabudowa: 1.0",
-      );
-      expect(screen.getByRole("status")).toHaveTextContent(
-        "Na skraju jedna strona ma prawie wszystko.",
-      );
+      expect(getStatus()).toHaveTextContent("Miasto kompaktowe");
+      expect(screen.getAllByTestId("contributions-arrow")).toHaveLength(3);
+      expect(getTitles()).toEqual([]);
     });
   });
 
-  describe("when the way back is taken", () => {
-    it("stands at the result again", () => {
-      const { goBack } = renderScene(<NolanScene module={SCENE_COMPASS} />);
+  describe("given a compass nobody knows the way of", () => {
+    it.each([
+      ["saved without answers", UNANSWERED_COMPASS_SOURCE],
+      ["an example", null],
+    ])("shows the place alone: %s", (_, source) => {
+      drawScene(source, SCENE_COMPASS);
 
-      press("Przesuń w stronę: Niska zabudowa");
-      goBack();
-
-      expect(getPlace()).toBe(
-        "Miasto kompaktowe. Ulice: -0.55, Zabudowa: 0.28",
-      );
-      expect(screen.queryByTestId("own-place")).not.toBeInTheDocument();
+      expect(getStatus()).toHaveTextContent("Miasto kompaktowe");
+      expect(screen.queryAllByTestId("contributions-arrow")).toEqual([]);
+      expect(getPicker()).toBeNull();
+      expect(getTitles()).toEqual([]);
     });
   });
 
-  describe("given percents that fall between two whole ones", () => {
-    it("writes them as the card does, on an axis the point was not moved along", () => {
-      const { horizontal, vertical } = SCENE_COMPASS;
-
-      renderScene(
-        <NolanScene
-          module={{
-            ...SCENE_COMPASS,
-            horizontal: {
-              ...horizontal,
-              start: { ...horizontal.start, value: 50 },
-              end: { ...horizontal.end, value: (23 / 40) * 100 },
-            },
-            vertical: {
-              ...vertical,
-              start: { ...vertical.start, value: 30 },
-              end: { ...vertical.end, value: 80 },
-            },
-          }}
-        />,
-      );
-
-      expect(screen.getByText("53%")).toBeInTheDocument();
-
-      press("Przesuń w stronę: Wysoka zabudowa");
-      expect(screen.queryByText("73%")).not.toBeInTheDocument();
-      expect(screen.getByText("53%")).toBeInTheDocument();
-    });
-  });
-
-  describe("when the point is let go over the backdrop", () => {
-    beforeEach(() => {
+  describe("given the point still walks", () => {
+    it("names the place once it is there, and picks without walking again", () => {
       vi.useFakeTimers();
-      Object.defineProperty(Element.prototype, "setPointerCapture", {
-        configurable: true,
-        value: vi.fn(),
-      });
-    });
+      stubReducedMotion(false);
+      drawScene(COMPASS_SOURCE);
 
-    afterEach(() => {
-      vi.useRealTimers();
-      Reflect.deleteProperty(Element.prototype, "setPointerCapture");
-    });
+      expect(getStatus().dataset.shown).toBe("false");
 
-    it("keeps the dialog, which a press of the backdrop closes", () => {
-      const onClose = vi.fn();
+      for (let step = 0; step < 4; step += 1)
+        act(() => vi.advanceTimersByTime(700));
 
-      renderScene(<NolanScene module={SCENE_COMPASS} />, undefined, onClose);
+      expect(getStatus().dataset.shown).toBe("true");
 
-      const handle = screen.getByRole("slider");
-      const backdrop = screen.getByRole("dialog").parentElement as HTMLElement;
+      pick("Zabudowa");
 
-      fireEvent.pointerDown(handle, { pointerId: 1 });
-      fireEvent.pointerUp(handle, { pointerId: 1 });
-      fireEvent.click(backdrop);
-      expect(onClose).not.toHaveBeenCalled();
-
-      vi.runAllTimers();
-      fireEvent.click(backdrop);
-      expect(onClose).toHaveBeenCalledTimes(1);
+      expect(getStatus().dataset.shown).toBe("true");
     });
   });
 
   describe("given a compass without a result", () => {
-    it("draws no point, which would be made up", () => {
+    it("draws nothing, which would be made up", () => {
       const { horizontal } = SCENE_COMPASS;
 
-      renderScene(
-        <NolanScene
-          module={{
-            ...SCENE_COMPASS,
-            horizontal: {
-              ...horizontal,
-              start: { ...horizontal.start, value: undefined },
-            },
-          }}
-        />,
-      );
+      drawScene(null, {
+        ...SCENE_COMPASS,
+        horizontal: {
+          ...horizontal,
+          start: { ...horizontal.start, value: undefined },
+        },
+      });
 
-      expect(screen.queryByRole("slider")).not.toBeInTheDocument();
+      expect(screen.queryByTestId("scene-stage")).toBeNull();
     });
   });
 });

@@ -322,20 +322,6 @@ describe("resolveNolanChart()", () => {
       expect(resolved?.region?.length).toBeGreaterThanOrEqual(3);
     });
 
-    it("zooms the map of the dialog out to hold the whole region", () => {
-      const resolved = resolveIdentity(CONTRADICTORY_ANSWERS);
-      const window = resolved?.contributions?.window;
-
-      for (const { x, y } of resolved?.region ?? []) {
-        expect(Math.abs(x - (window?.centre.x ?? 0))).toBeLessThanOrEqual(
-          (window?.half ?? 0) + 1e-9,
-        );
-        expect(Math.abs(y - (window?.centre.y ?? 0))).toBeLessThanOrEqual(
-          (window?.half ?? 0) + 1e-9,
-        );
-      }
-    });
-
     it("adds no region when its answers agree, so the map draws the halo", () => {
       expect(resolveIdentity(CONSISTENT_ANSWERS)).not.toHaveProperty("region");
     });
