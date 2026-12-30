@@ -25,6 +25,9 @@ msgstr "Report in 2027"
 msgid "Anonimowo"
 msgstr "Anonymous"
 
+msgid "Badamy, jak młodzi w Polsce widzą demokrację i swój udział w niej. Ankieta rusza wkrótce, a wyniki trafią do raportu dla szkół, organizacji i decydentów."
+msgstr "We study how young people in Poland see democracy and their part in it. The survey opens soon, and the results will go into a report for schools, organisations and decision makers."
+
 msgid "Badamy, jak młodzi w Polsce widzą demokrację i swój udział w niej. Każda odpowiedź to głos w raporcie dla szkół, organizacji i decydentów."
 msgstr "We study how young people in Poland see democracy and their part in it. Every answer is a voice in a report for schools, organisations and decision-makers."
 

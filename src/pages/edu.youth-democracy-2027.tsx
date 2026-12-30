@@ -26,10 +26,12 @@ export const meta = ({ matches }: MetaArgs) =>
 // The page of the civic attitudes survey (#751) in the frame of a quiz's
 // landing page: the band, what the survey studies, how to take part, the
 // timeline, where the results come out, contact and the funding marks.
-// Until the questionnaire is published the page only informs; once it is,
-// the band starts it.
+// Until the questionnaire is published the page only announces the survey:
+// it has no way to take part and no timeline, which claim answers are being
+// collected. Once it is, those return and the band starts it.
 export default function EduSurveyPage() {
   const { t } = useLingui();
+  const isLive = EDU_SURVEY.state === "live";
 
   return (
     <>
@@ -37,11 +39,19 @@ export default function EduSurveyPage() {
         slug="demokracja-mlodych-2027"
         title={t`Demokracja Młodych 2027`}
         lead={
-          <Trans>
-            Badamy, jak młodzi w Polsce widzą demokrację i swój udział w niej.
-            Każda odpowiedź to głos w raporcie dla szkół, organizacji i
-            decydentów.
-          </Trans>
+          isLive ? (
+            <Trans>
+              Badamy, jak młodzi w Polsce widzą demokrację i swój udział w niej.
+              Każda odpowiedź to głos w raporcie dla szkół, organizacji i
+              decydentów.
+            </Trans>
+          ) : (
+            <Trans>
+              Badamy, jak młodzi w Polsce widzą demokrację i swój udział w niej.
+              Ankieta rusza wkrótce, a wyniki trafią do raportu dla szkół,
+              organizacji i decydentów.
+            </Trans>
+          )
         }
         facts={[
           { key: "age", icon: personIcon, label: t`Dla osób 15-29 lat` },
@@ -61,11 +71,13 @@ export default function EduSurveyPage() {
         }
       />
       <InfoCards heading={<Trans>Co badamy</Trans>} items={EDU_SURVEY_AREAS} />
-      <EduSurveyParticipation />
-      <InfoCards
-        heading={<Trans>Harmonogram</Trans>}
-        items={EDU_SURVEY_TIMELINE}
-      />
+      {isLive && <EduSurveyParticipation />}
+      {isLive && (
+        <InfoCards
+          heading={<Trans>Harmonogram</Trans>}
+          items={EDU_SURVEY_TIMELINE}
+        />
+      )}
       <EduSurveyResults />
       <div className="mx-auto box-content flex max-w-300 flex-col gap-4 px-4 pt-8 pb-8 md:gap-8 md:px-8 md:pb-24">
         <HomeContact
