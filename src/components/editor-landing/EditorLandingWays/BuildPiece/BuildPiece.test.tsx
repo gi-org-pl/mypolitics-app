@@ -1,5 +1,7 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+
+import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { BuildPiece } from "./BuildPiece";
 import type { BuildPieceProps } from "./BuildPiece.types";
@@ -7,7 +9,7 @@ import type { BuildPieceProps } from "./BuildPiece.types";
 const renderPiece = (props: Partial<BuildPieceProps> = {}) => {
   const onAdd = vi.fn();
 
-  render(
+  renderWithI18n(
     <BuildPiece
       label="Tytuł"
       isBuilt={false}
@@ -25,10 +27,10 @@ const renderPiece = (props: Partial<BuildPieceProps> = {}) => {
 
 describe("<BuildPiece />", () => {
   describe("given the next piece of a quiz made by hand", () => {
-    it("is a button that adds it", () => {
+    it("is a button that says it adds the piece", () => {
       const onAdd = renderPiece({ isNext: true });
 
-      fireEvent.click(screen.getByRole("button", { name: "Tytuł" }));
+      fireEvent.click(screen.getByRole("button", { name: "Dodaj: Tytuł" }));
 
       expect(onAdd).toHaveBeenCalledTimes(1);
     });

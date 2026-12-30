@@ -75,7 +75,7 @@ export const EditorLandingPage = ({ persona }: EditorLandingPageProps) => {
           />
         </div>
       )}
-      <EditorLandingWays quiz={lead} onStart={startQuiz} />
+      <EditorLandingWays key={lead.spec.slug} quiz={lead} onStart={startQuiz} />
       {persona.hasGuide && (
         <EduGuideTeaser
           scenarios={EDU_SCENARIOS.slice(0, 3)}

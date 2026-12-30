@@ -59,15 +59,15 @@ describe("<BuildStage />", () => {
     it("moves the focus on to the next piece, and after the last one to the button that sends the quiz", () => {
       renderStage();
       press("od zera");
-      press("Tytuł");
+      press("Dodaj: Tytuł");
 
       expect(
-        screen.getByRole("button", { name: "Możliwe wyniki" }),
+        screen.getByRole("button", { name: "Dodaj: Możliwe wyniki" }),
       ).toHaveFocus();
 
-      press("Możliwe wyniki");
-      press("Pytania");
-      press("Strona wyniku");
+      press("Dodaj: Możliwe wyniki");
+      press("Dodaj: Pytania");
+      press("Dodaj: Strona wyniku");
 
       expect(
         screen.getByRole("button", { name: "Wyślij do sprawdzenia" }),

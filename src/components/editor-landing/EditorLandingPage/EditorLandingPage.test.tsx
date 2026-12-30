@@ -1,4 +1,6 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
@@ -10,7 +12,6 @@ import {
 import type { RequireAuth } from "@/types/auth";
 import type { EditorLandingPersona } from "@/types/editor-landing";
 import { AuthDialogContext } from "@/utils/auth/authDialogContext";
-import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { EditorLandingPage } from "./EditorLandingPage";
 
@@ -19,15 +20,21 @@ import { EditorLandingPage } from "./EditorLandingPage";
 const renderPage = (persona: EditorLandingPersona) => {
   const requireAuth = vi.fn<RequireAuth>(() => () => undefined);
 
-  renderWithI18n(
-    <AuthDialogContext value={requireAuth}>
-      <MemoryRouter>
-        <EditorLandingPage persona={persona} />
-      </MemoryRouter>
-    </AuthDialogContext>,
+  const getPage = (shown: EditorLandingPersona) => (
+    <I18nProvider i18n={i18n}>
+      <AuthDialogContext value={requireAuth}>
+        <MemoryRouter>
+          <EditorLandingPage persona={shown} />
+        </MemoryRouter>
+      </AuthDialogContext>
+    </I18nProvider>
   );
+  const { rerender } = render(getPage(persona));
 
-  return { requireAuth };
+  return {
+    requireAuth,
+    showPersona: (next: EditorLandingPersona) => rerender(getPage(next)),
+  };
 };
 
 // The sections of the page by their headings; the pieces of the editor inside
@@ -120,6 +127,21 @@ describe("<EditorLandingPage />", () => {
 
       expect(names.at(-1)).toBe("Chcecie zrobić quiz razem z nami?");
       expect(names).not.toContain("Dla nauczycieli i liderów");
+    });
+  });
+
+  describe("when the page of another kind of author takes its place", () => {
+    it("starts the making of a quiz again, with that author's example", () => {
+      const { showPersona } = renderPage(EDITOR_LANDING_TEACHERS);
+      const getByHand = () =>
+        screen.getByRole("radio", { name: /^Samodzielnie/ });
+
+      fireEvent.click(getByHand());
+      expect(getByHand()).toBeChecked();
+
+      showPersona(EDITOR_LANDING_ORGANISATIONS);
+
+      expect(getByHand()).not.toBeChecked();
     });
   });
 });

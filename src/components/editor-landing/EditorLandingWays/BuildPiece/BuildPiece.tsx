@@ -1,3 +1,5 @@
+import { useLingui } from "@lingui/react/macro";
+
 import plusIcon from "@/assets/icons/plus.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
@@ -20,36 +22,41 @@ export const BuildPiece = ({
   className = "",
   outlineClassName = "",
   children,
-}: BuildPieceProps) => (
-  <div className={`relative min-w-0 ${className}`}>
-    <div
-      inert={!isBuilt}
-      className={`h-full transition-[opacity,scale] duration-500 ease-out motion-reduce:transition-none ${isBuilt ? "" : "invisible scale-95 opacity-0"}`}
-    >
-      {children}
-    </div>
-    {!isBuilt &&
-      (isNext ? (
-        <button
-          type="button"
-          data-build-next
-          onClick={onAdd}
-          className={`${OUTLINE_CLASS_NAME} cursor-pointer border-current bg-current/5 hover:bg-current/10 ${outlineClassName} ${FOCUS_CLASS_NAME}`}
-        >
-          <span
+}: BuildPieceProps) => {
+  const { t } = useLingui();
+
+  return (
+    <div className={`relative min-w-0 ${className}`}>
+      <div
+        inert={!isBuilt}
+        className={`h-full transition-[opacity,scale] duration-500 ease-out motion-reduce:transition-none ${isBuilt ? "" : "invisible scale-95 opacity-0"}`}
+      >
+        {children}
+      </div>
+      {!isBuilt &&
+        (isNext ? (
+          <button
+            type="button"
+            data-build-next
+            aria-label={t`Dodaj: ${label}`}
+            onClick={onAdd}
+            className={`${OUTLINE_CLASS_NAME} cursor-pointer border-current bg-current/5 hover:bg-current/10 ${outlineClassName} ${FOCUS_CLASS_NAME}`}
+          >
+            <span
+              aria-hidden="true"
+              className={`${BUTTON_ICON_MASK_CLASS_NAME} size-3.5 mask-contain`}
+              style={getIconMaskStyle(plusIcon)}
+            />
+            {label}
+          </button>
+        ) : (
+          <div
             aria-hidden="true"
-            className={`${BUTTON_ICON_MASK_CLASS_NAME} size-3.5 mask-contain`}
-            style={getIconMaskStyle(plusIcon)}
-          />
-          {label}
-        </button>
-      ) : (
-        <div
-          aria-hidden="true"
-          className={`${OUTLINE_CLASS_NAME} border-current/25 ${outlineClassName}`}
-        >
-          <span className="opacity-60">{isNamed && label}</span>
-        </div>
-      ))}
-  </div>
-);
+            className={`${OUTLINE_CLASS_NAME} border-current/25 ${outlineClassName}`}
+          >
+            <span className="opacity-60">{isNamed && label}</span>
+          </div>
+        ))}
+    </div>
+  );
+};

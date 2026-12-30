@@ -80,7 +80,7 @@ describe("<EditorLandingWays />", () => {
         "Pytania",
         "Strona wyniku",
       ]) {
-        press(name);
+        press(`Dodaj: ${name}`);
       }
       fireEvent.click(getSend());
 

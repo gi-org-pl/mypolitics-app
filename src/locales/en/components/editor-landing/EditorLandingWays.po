@@ -55,3 +55,6 @@ msgstr "Sample result"
 
 msgid "Strona wyniku"
 msgstr "Result page"
+
+msgid "Dodaj: {label}"
+msgstr "Add: {label}"

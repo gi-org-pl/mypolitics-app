@@ -67,7 +67,7 @@ export const Blank: Story = { play: startBlank };
 export const BlankWithTitle: Story = {
   play: async (context) => {
     await startBlank(context);
-    await press(context.canvasElement, "Tytuł");
+    await press(context.canvasElement, "Dodaj: Tytuł");
   },
 };
 

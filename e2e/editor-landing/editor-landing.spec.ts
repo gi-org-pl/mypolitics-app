@@ -151,7 +151,7 @@ test.describe("Feature: The landing pages of the quiz editor", () => {
         "Pytania",
         "Strona wyniku",
       ]) {
-        await section.getByRole("button", { name: piece, exact: true }).click();
+        await section.getByRole("button", { name: `Dodaj: ${piece}` }).click();
       }
     });
 
