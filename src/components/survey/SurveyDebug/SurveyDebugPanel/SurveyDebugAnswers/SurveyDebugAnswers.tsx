@@ -63,7 +63,7 @@ export const SurveyDebugAnswers = ({
         <Trans>Wczytaj odpowiedzi</Trans>
       </Button>
       <details className="rounded-xl bg-gi-ash p-2">
-        <summary className="cursor-pointer font-bold">
+        <summary className="cursor-pointer font-bold underline-offset-2 hover:underline">
           <Trans>Dane do wysłania</Trans>
         </summary>
         <pre className="mt-2 max-h-60 overflow-auto text-xs">

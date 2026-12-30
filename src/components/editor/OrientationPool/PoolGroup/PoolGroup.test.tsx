@@ -32,6 +32,7 @@ describe("<PoolGroup />", () => {
           .getByRole("button", { name: /Idee/ })
           .getAttribute("aria-expanded"),
       ).toBe("true");
+      expect(screen.getByText("Idee")).toHaveClass("group-hover:underline");
       expect(screen.getAllByRole("listitem")).toHaveLength(2);
       expect(screen.getByLabelText("Przeciągnij: Wolny rynek")).toBeTruthy();
       expect(

@@ -9,7 +9,7 @@ import { getShortResultsTraits } from "./getShortResultsTraits";
 
 const createModule = (
   names: (string | undefined)[],
-  earnedIds: string[],
+  earnedIds: string[] | undefined,
 ): ResolvedModule => ({
   type: "traits",
   id: "traits",
@@ -45,6 +45,10 @@ describe("getShortResultsTraits()", () => {
     expect(getIds([createModule(names, earnedIds)])).toHaveLength(
       SHORT_RESULTS_TRAITS_MAX,
     );
+  });
+
+  it("gives none when it is not known which are earned", () => {
+    expect(getIds([createModule(["Odwaga"], undefined)])).toEqual([]);
   });
 
   it("gives none without a module of traits", () => {

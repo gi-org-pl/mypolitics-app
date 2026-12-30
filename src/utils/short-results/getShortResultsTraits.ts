@@ -14,7 +14,7 @@ export const getShortResultsTraits = (
     if (module.type !== "traits") continue;
 
     for (const trait of module.traits) {
-      if (module.earnedIds.includes(trait.id) && toSingleLine(trait.name)) {
+      if (module.earnedIds?.includes(trait.id) && toSingleLine(trait.name)) {
         traits.set(trait.id, trait);
       }
     }

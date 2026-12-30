@@ -39,7 +39,7 @@ export const PartnersSection = ({
         {tiles.map(({ partner, isPhoneHidden, isDesktopHidden }) => (
           <li
             key={partner.title}
-            className={`group ${CELL_CLASS_NAME} ${isPhoneHidden ? "max-md:hidden" : ""} ${isDesktopHidden ? "md:hidden" : ""}`}
+            className={`${CELL_CLASS_NAME} ${isPhoneHidden ? "max-md:hidden" : ""} ${isDesktopHidden ? "md:hidden" : ""}`}
           >
             <PartnerLogo partner={partner} />
           </li>

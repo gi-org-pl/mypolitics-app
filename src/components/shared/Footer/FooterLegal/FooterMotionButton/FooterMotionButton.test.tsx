@@ -59,6 +59,15 @@ describe("<FooterMotionButton />", () => {
         ...FOCUS_CLASS_NAME.split(" "),
       );
     });
+
+    it("is underlined under the pointer, as the links beside it", () => {
+      renderButton();
+
+      expect(screen.getByRole("button")).toHaveClass(
+        "cursor-pointer",
+        "hover:underline",
+      );
+    });
   });
 
   describe("given a person whose browser asks for less movement", () => {

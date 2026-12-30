@@ -55,6 +55,14 @@ describe("<LegalDocumentToc />", () => {
       ).toEqual(["", "pl-4", ""]);
     });
 
+    it("underlines the button that unfolds it on a phone under the pointer", () => {
+      renderToc();
+
+      expect(screen.getByRole("button", { name: "Spis treści" })).toHaveClass(
+        "hover:underline",
+      );
+    });
+
     it("shows keyboard focus on every link as the shared outline", () => {
       renderToc();
 

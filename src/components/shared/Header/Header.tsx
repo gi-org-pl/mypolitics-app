@@ -60,7 +60,7 @@ export const Header = ({ routeId }: HeaderProps) => {
           variant="primary"
           size="regular"
           isIconButton
-          className={`-my-2 -mr-2.5 w-auto bg-transparent px-2.5 hover:bg-transparent md:hidden ${FOCUS_CLASS_NAME}`}
+          className={`-my-2 -mr-2.5 w-auto bg-transparent px-2.5 md:hidden ${FOCUS_CLASS_NAME}`}
           aria-label={
             isOpen ? t`Zamknij menu nawigacji` : t`Otwórz menu nawigacji`
           }
