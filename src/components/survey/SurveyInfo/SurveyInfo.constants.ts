@@ -7,3 +7,7 @@ export const INFO_PHASES: readonly SurveyPhase[] = [
   "questions",
   "checkpoints",
 ];
+
+// The caps of the line's 14px text sit one pixel above the middle of their
+// line box, so an icon centred on the box hangs one pixel low beside them.
+export const INFO_ICON_CLASS_NAME = "-translate-y-px";
