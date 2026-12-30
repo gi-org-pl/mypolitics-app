@@ -63,5 +63,13 @@ describe("<FooterLegal />", () => {
         expect(link).toHaveClass(...FOCUS_CLASS_NAME.split(" "));
       }
     });
+
+    it("underlines every link under the pointer", () => {
+      renderLegal();
+
+      for (const link of screen.getAllByRole("link")) {
+        expect(link).toHaveClass("hover:underline");
+      }
+    });
   });
 });

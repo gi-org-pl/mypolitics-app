@@ -134,6 +134,14 @@ describe("<Header />", () => {
       ).toHaveClass(...BUTTON_ICON_MASK_CLASS_NAME.split(" "));
     });
 
+    it("leaves the menu button the hover of the shared one", () => {
+      renderHeader();
+
+      expect(
+        screen.getByRole("button", { name: OPEN_MENU_NAME }),
+      ).not.toHaveClass("hover:bg-transparent");
+    });
+
     it("shows keyboard focus on the logo link and the menu button as the shared outline", () => {
       renderHeader();
 
