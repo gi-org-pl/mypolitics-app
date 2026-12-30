@@ -48,12 +48,12 @@ export const HOLIDAY_AVATARS: Readonly<Record<string, AvatarValue>> = {
     config: {
       style: "01",
       symbol: "fa-mountain-sun",
-      preset: "f",
+      preset: "m",
       parts: {
         face: "oval",
         mouth: "smile",
-        hairFront: "swept",
-        hairBack: "ponytail",
+        hair: "wavy",
+        facialHair: "stubble",
         top: "overshirt",
       },
       colors: { skin: "skin2", hair: "brown", clothing: "cream" },
@@ -80,12 +80,12 @@ export const HOLIDAY_AVATARS: Readonly<Record<string, AvatarValue>> = {
     config: {
       style: "01",
       symbol: "anchor",
-      preset: "f",
+      preset: "m",
       parts: {
         face: "oval",
         mouth: "smile",
-        hairFront: "fringe",
-        hairBack: "bob",
+        hair: "quiff",
+        facialHair: "shortBeard",
         top: "sweater",
       },
       colors: { skin: "skin1", hair: "blonde", clothing: "navy" },
