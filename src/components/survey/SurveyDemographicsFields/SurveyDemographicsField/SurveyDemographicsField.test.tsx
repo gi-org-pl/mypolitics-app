@@ -1,10 +1,8 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import type { ComponentProps } from "react";
 import { describe, expect, it, vi } from "vitest";
-
+import type { DemographicsOption } from "@/types/survey";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-
-import type { DemographicsOption } from "../SurveyDemographics.types";
 import { SurveyDemographicsField } from "./SurveyDemographicsField";
 
 const options: DemographicsOption[] = [

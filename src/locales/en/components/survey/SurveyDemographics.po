@@ -16,8 +16,11 @@ msgstr "Your identity"
 msgid "Zamknij okno"
 msgstr "Close dialog"
 
-msgid "Wiek"
-msgstr "Age"
+msgid "Powyższe dane w przyszłości pozwolą Ci porównać się z innymi! Zapamiętamy je w tej przeglądarce na kolejne quizy."
+msgstr "This will let you compare yourself with others in the future! We will remember it in this browser for your next quizzes."
+
+#~ msgid "Wiek"
+#~ msgstr "Age"
 
 msgid "W tym teście otrzymasz dostosowaną pod siebie kartę tożsamości"
 msgstr "In this test you will get an identity card tailored to you"
@@ -28,20 +31,26 @@ msgstr "Meaning?"
 msgid "W tym teście otrzymasz wynik dopasowany do Ciebie"
 msgstr "In this test you will get a result matched to you"
 
-msgid "Twoje dane pozostaną całkowicie anonimowe."
-msgstr "Your data stays completely anonymous."
+#~ msgid "Twoje dane pozostaną całkowicie anonimowe."
+#~ msgstr "Your data stays completely anonymous."
 
-msgid "Wielkość miejsca zamieszkania"
-msgstr "Size of the place you live in"
+#~ msgid "Wielkość miejsca zamieszkania"
+#~ msgstr "Size of the place you live in"
 
-msgid "Wykształcenie"
-msgstr "Education"
+msgid "Zapamiętamy je też w tej przeglądarce i dodamy do kolejnych quizów, żeby nie pytać drugi raz. Zmienisz je lub usuniesz w opcjach quizu."
+msgstr "We will also remember it in this browser and add it to your next quizzes, so that we do not ask twice. You can change or remove it in the options of a quiz."
 
-msgid "Powyższe dane w przyszłości pozwolą Ci porównać się z innymi!"
-msgstr "This will let you compare yourself with others in the future!"
+#~ msgid "Wykształcenie"
+#~ msgstr "Education"
 
-msgid "Płeć"
-msgstr "Gender"
+#~ msgid "Powyższe dane w przyszłości pozwolą Ci porównać się z innymi!"
+#~ msgstr "This will let you compare yourself with others in the future!"
+
+msgid "Dane zapisujemy bez imienia, adresu e-mail i bez powiązania z kontem."
+msgstr "We save the data without your name or e-mail address and without a link to an account."
+
+#~ msgid "Płeć"
+#~ msgstr "Gender"
 
 msgid "Dzięki Twoim odpowiedziom w tej sekcji będziemy mogli przeanalizować Twoje wyniki w przyszłości w celu poprawienia działania quizu, a także przygotowania analiz na data.mypolitics.pl."
 msgstr "Your answers in this section let us analyse results in the future, to improve the quiz and to prepare analyses on data.mypolitics.pl."

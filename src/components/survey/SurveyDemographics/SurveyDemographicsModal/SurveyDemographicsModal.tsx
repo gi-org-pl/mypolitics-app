@@ -45,7 +45,17 @@ export const SurveyDemographicsModal = ({
             </Trans>
           </p>
           <p className="font-bold">
-            <Trans>Twoje dane pozostaną całkowicie anonimowe.</Trans>
+            <Trans>
+              Dane zapisujemy bez imienia, adresu e-mail i bez powiązania z
+              kontem.
+            </Trans>
+          </p>
+          <p>
+            <Trans>
+              Zapamiętamy je też w tej przeglądarce i dodamy do kolejnych
+              quizów, żeby nie pytać drugi raz. Zmienisz je lub usuniesz w
+              opcjach quizu.
+            </Trans>
           </p>
         </div>
       </Modal>

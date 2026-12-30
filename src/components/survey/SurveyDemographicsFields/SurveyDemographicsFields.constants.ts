@@ -1,6 +1,6 @@
 import { msg } from "@lingui/core/macro";
 
-import type { DemographicsField } from "./SurveyDemographics.types";
+import type { DemographicsField } from "./SurveyDemographicsFields.types";
 
 export const DEMOGRAPHICS_FIELDS: DemographicsField[] = [
   { id: "age", name: msg`Wiek`, width: "half" },

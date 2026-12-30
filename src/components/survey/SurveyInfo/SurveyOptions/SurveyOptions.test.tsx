@@ -40,7 +40,12 @@ const press = (name: string) =>
 describe("<SurveyOptions />", () => {
   const onCheckpointsChange = vi.fn();
   const options = (
-    <SurveyOptions areCheckpointsOn onCheckpointsChange={onCheckpointsChange} />
+    <SurveyOptions
+      hasCheckpoints
+      hasDemographics={false}
+      areCheckpointsOn
+      onCheckpointsChange={onCheckpointsChange}
+    />
   );
 
   beforeEach(() => {

@@ -20,6 +20,8 @@ const createOptionsDialog = () => lazy(loadOptionsDialog);
 // opened. When the download fails nothing opens, and the next press downloads
 // again. An error inside the dialog goes on to the error screen of the route.
 export const SurveyOptions = ({
+  hasCheckpoints,
+  hasDemographics,
   areCheckpointsOn,
   onCheckpointsChange,
 }: SurveyOptionsProps) => {
@@ -60,6 +62,8 @@ export const SurveyOptions = ({
         <ErrorBoundary onError={handleError}>
           <Suspense fallback={null}>
             <OptionsDialog
+              hasCheckpoints={hasCheckpoints}
+              hasDemographics={hasDemographics}
               areCheckpointsOn={areCheckpointsOn}
               onCheckpointsChange={onCheckpointsChange}
               onClose={() => setOpen(false)}
