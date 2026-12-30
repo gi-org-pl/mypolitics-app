@@ -6,6 +6,7 @@ import {
   DRAFT_STORE_DB_VERSION,
 } from "@/constants/draft-store";
 import { toDraftSummary } from "@/services/draft-store/utils/toDraftSummary";
+import { dropUnsavedEdit } from "@/services/draft-store/utils/unsaved-edit/dropUnsavedEdit";
 import type {
   DraftChangeListener,
   DraftStoreResult,
@@ -240,6 +241,7 @@ export const createLocalDraftStore = (
         ),
       ]);
       await transaction.done;
+      dropUnsavedEdit(id);
       notify({ id });
 
       return undefined;

@@ -1,7 +1,7 @@
 import "fake-indexeddb/auto";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
-
+import { keepUnsavedEdit } from "@/services/draft-store/utils/unsaved-edit/keepUnsavedEdit";
 import {
   createTestDraft,
   DRAFT_ID,
@@ -46,6 +46,18 @@ const putRaw = async (dbName: string, document: unknown) => {
 describe("createLocalDraftStore()", () => {
   afterEach(() => {
     vi.restoreAllMocks();
+  });
+
+  describe("when a draft with an edit left unsaved is removed", () => {
+    it("forgets the edit too", async () => {
+      const store = createStore();
+
+      await store.create(createTestDraft());
+      keepUnsavedEdit({ draft: createTestDraft(), revision: 0 });
+      await store.remove(DRAFT_ID);
+
+      expect(localStorage).toHaveLength(0);
+    });
   });
 
   describe("given a stored document of a newer version", () => {
