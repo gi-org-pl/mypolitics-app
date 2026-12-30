@@ -1,0 +1,76 @@
+import { fireEvent, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { FOCUS_CLASS_NAME } from "@/constants/focus";
+import { MOTION_PAUSE_STORAGE_KEY } from "@/constants/motion";
+import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
+
+import { FooterMotionButton } from "./FooterMotionButton";
+import { LoopingPlace } from "./FooterMotionButton.fixtures";
+
+const renderButton = () =>
+  renderWithI18n(
+    <>
+      <LoopingPlace />
+      <FooterMotionButton />
+    </>,
+  );
+
+const press = (name: string) =>
+  fireEvent.click(screen.getByRole("button", { name }));
+
+describe("<FooterMotionButton />", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  describe("given a page where nothing moves by itself", () => {
+    it("is left out", () => {
+      stubReducedMotion(false);
+
+      const { container } = renderWithI18n(<FooterMotionButton />);
+
+      expect(container).toBeEmptyDOMElement();
+    });
+  });
+
+  describe("given a page where something moves", () => {
+    it("stops the movement and starts it again, and keeps each choice", () => {
+      stubReducedMotion(false);
+      renderButton();
+
+      press("Zatrzymaj ruch");
+      expect(window.localStorage.getItem(MOTION_PAUSE_STORAGE_KEY)).toBe(
+        "true",
+      );
+
+      press("Wznów ruch");
+      expect(window.localStorage.getItem(MOTION_PAUSE_STORAGE_KEY)).toBe(
+        "false",
+      );
+      expect(
+        screen.getByRole("button", { name: "Zatrzymaj ruch" }),
+      ).toBeInTheDocument();
+    });
+
+    it("shows keyboard focus as the shared outline", () => {
+      renderButton();
+
+      expect(screen.getByRole("button")).toHaveClass(
+        ...FOCUS_CLASS_NAME.split(" "),
+      );
+    });
+  });
+
+  describe("given a person whose browser asks for less movement", () => {
+    it("shows that the movement is off and lets them turn it on", () => {
+      stubReducedMotion(true);
+      renderButton();
+
+      press("Wznów ruch");
+
+      expect(
+        screen.getByRole("button", { name: "Zatrzymaj ruch" }),
+      ).toBeInTheDocument();
+    });
+  });
+});

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-import { prefersReducedMotion } from "@/utils/motion/prefersReducedMotion";
+import { isMotionReduced } from "@/utils/motion/isMotionReduced";
 
 import { LOGO_ANIMATION_MS, LOGO_REST_PIECES } from "../HeaderLogo.constants";
 import type { LogoAnimation, LogoPiece } from "../HeaderLogo.types";
@@ -22,7 +22,7 @@ export const useLogoAnimation = (playId?: string): LogoAnimation => {
     if (
       playId === undefined ||
       frameRequestRef.current !== undefined ||
-      prefersReducedMotion()
+      isMotionReduced()
     ) {
       return;
     }

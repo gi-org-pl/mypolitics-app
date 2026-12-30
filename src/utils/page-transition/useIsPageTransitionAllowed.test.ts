@@ -8,7 +8,6 @@ import { useIsPageTransitionAllowed } from "./useIsPageTransitionAllowed";
 
 describe("useIsPageTransitionAllowed()", () => {
   afterEach(() => {
-    act(() => setMotionPaused(false));
     vi.unstubAllGlobals();
   });
 

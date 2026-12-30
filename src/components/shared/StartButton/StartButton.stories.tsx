@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
 import { userEvent } from "storybook/test";
-
+import { MOTION_PAUSE_STORAGE_KEY } from "@/constants/motion";
 import { START_BUTTON_GROUP_CLASS_NAME } from "@/constants/start-button";
 import { setMotionPaused } from "@/utils/motion/setMotionPaused";
 
@@ -48,7 +48,7 @@ const tabToButton = async () => {
 const stopMotion = () => {
   setMotionPaused(true);
 
-  return () => setMotionPaused(false);
+  return () => window.localStorage.removeItem(MOTION_PAUSE_STORAGE_KEY);
 };
 
 export const Pill: Story = {};

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { HeaderLogo } from "./HeaderLogo";
+import { REDUCED_MOTION_QUERY } from "@/constants/motion";
 
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+import { HeaderLogo } from "./HeaderLogo";
 
 const meta: Meta<typeof HeaderLogo> = {
   title: "Shared/Header/HeaderLogo",

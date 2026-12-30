@@ -1,12 +1,14 @@
 import { screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { PATHS } from "@/constants/paths";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import { FooterLegal } from "./FooterLegal";
+import { LoopingPlace } from "./FooterMotionButton/FooterMotionButton.fixtures";
 
 const renderLegal = () =>
   renderWithI18n(
@@ -16,6 +18,8 @@ const renderLegal = () =>
   );
 
 describe("<FooterLegal />", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
   describe("given any page", () => {
     it("renders a navigation landmark named as the footer navigation", () => {
       renderLegal();
@@ -62,6 +66,22 @@ describe("<FooterLegal />", () => {
       for (const link of screen.getAllByRole("link")) {
         expect(link).toHaveClass(...FOCUS_CLASS_NAME.split(" "));
       }
+    });
+  });
+
+  describe("given a page where something moves by itself", () => {
+    it("ends with the stop-motion button, the last stop of the keyboard on the page", () => {
+      stubReducedMotion(false);
+      renderWithI18n(
+        <MemoryRouter>
+          <LoopingPlace />
+          <FooterLegal />
+        </MemoryRouter>,
+      );
+
+      expect(screen.getAllByRole("button").at(-1)).toHaveAccessibleName(
+        "Zatrzymaj ruch",
+      );
     });
   });
 });

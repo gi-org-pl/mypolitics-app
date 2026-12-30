@@ -2,21 +2,12 @@ import { act, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { setMotionPaused } from "@/utils/motion/setMotionPaused";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import type { EditorLoopFrame } from "../HomeEditorIllustration.types";
 import { useIllustrationLoop } from "./useIllustrationLoop";
 
 type Callback = (entries: { isIntersecting: boolean }[]) => void;
-
-const stubReducedMotion = (matches: boolean) =>
-  vi.stubGlobal(
-    "matchMedia",
-    vi.fn(() => ({
-      matches,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-    })),
-  );
 
 // The illustration's sightings, reported by the test.
 const stubIntersection = () => {
@@ -120,7 +111,7 @@ describe("useIllustrationLoop()", () => {
   });
 
   describe("when the visitor stops the movement in the middle of a run", () => {
-    it("stops where it is", () => {
+    it("shows the result of the drag", () => {
       render(<Probe />);
       setInView(true);
       advance(800);
@@ -129,7 +120,7 @@ describe("useIllustrationLoop()", () => {
       act(() => setMotionPaused(true));
       advance(10_000);
 
-      expect(getFrame()).toBe("over");
+      expect(getFrame()).toBe("dropped");
     });
   });
 
@@ -149,14 +140,14 @@ describe("useIllustrationLoop()", () => {
   });
 
   describe("given the movement was stopped before", () => {
-    it("rests", () => {
+    it("shows the result of the drag", () => {
       setMotionPaused(true);
       render(<Probe />);
       setInView(true);
 
       advance(10_000);
 
-      expect(getFrame()).toBe("rest");
+      expect(getFrame()).toBe("dropped");
     });
   });
 

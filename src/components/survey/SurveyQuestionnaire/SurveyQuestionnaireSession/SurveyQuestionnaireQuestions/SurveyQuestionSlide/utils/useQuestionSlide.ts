@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 import type { SurveyQuestion } from "@/types/survey";
-import { prefersReducedMotion } from "@/utils/motion/prefersReducedMotion";
+import { isMotionReduced } from "@/utils/motion/isMotionReduced";
 
 import type {
   QuestionSlide,
@@ -38,7 +38,7 @@ export const useQuestionSlide = (
   let shown = state;
 
   if (state.question.id !== question.id) {
-    shown = prefersReducedMotion()
+    shown = isMotionReduced()
       ? { question, position }
       : {
           question,
