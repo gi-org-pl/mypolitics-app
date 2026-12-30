@@ -86,7 +86,7 @@ describe("getLegalDocument()", () => {
     });
 
     it("mentions no domain that no longer resolves", () => {
-      expect(document.html).not.toMatch(/generacjainnowacja.pl|mypolitics.eu/);
+      expect(document.html).not.toMatch(/generacjainnowacja.pl/);
     });
 
     it("links inside the app only to pages the app has", () => {

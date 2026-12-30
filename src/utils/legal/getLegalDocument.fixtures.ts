@@ -11,7 +11,6 @@ export const OWNER_TEXT_EDITS: ReadonlyArray<readonly [string, string]> = [
     ", 2023, ul. J. P. Woronicza 33/112, 02-640 Warszawa",
     ", ul. Twarda 18, 00-105 Warszawa",
   ],
-  ["https://mypolitics.eu", "https://mypolitics.pl"],
 ];
 
 export const LEGACY_DOCUMENT_HTML = {
