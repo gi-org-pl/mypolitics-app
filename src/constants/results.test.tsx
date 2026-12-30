@@ -234,11 +234,11 @@ describe("RESULT_MODULE_VALUE_DEFINITIONS", () => {
     expect(DEFAULT_VISIBLE_ROWS).toBe(3);
   });
 
-  it("defines what a module does with a leader below a partial match, with saying that nothing matches as its default", () => {
+  it("defines what a module does with a leader below a partial match, with naming a weak match as its default", () => {
     expect(RESULT_MODULE_VALUE_DEFINITIONS.lowMatch).toStrictEqual({
       kind: "choice",
-      choices: ["no_match", "named"],
-      fallback: "no_match",
+      choices: ["no_match", "closest", "named"],
+      fallback: "closest",
     });
   });
 

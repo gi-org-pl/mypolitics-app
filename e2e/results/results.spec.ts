@@ -571,21 +571,21 @@ test.describe("Feature: Results", () => {
     });
   });
 
-  test("Scenario: A user who is close to no identity opens their result", async ({
+  test("Scenario: A user with a weak match opens their result", async ({
     page,
   }) => {
     await mockResultsApi(page);
 
     await test.step("Given a calculated result in which the closest identity has 40 of 100", async () => {
-      // The mocked API holds it, and the quiz says what to show below a
-      // partial match.
+      // The mocked API holds it, and the quiz has a notice for a low match but
+      // no setting of its own.
     });
 
     await test.step("When the user opens its address", async () => {
       await openPage(page, `/results/${LOW_MATCH_RESULT_ID}`);
     });
 
-    await test.step("Then the header names the closest identity all the same, with its confidence and the notice of the quiz", async () => {
+    await test.step("Then the header names the closest identity, with its confidence and the notice of the quiz", async () => {
       await expect(
         page.getByRole("heading", { level: 1, name: LEADER_NAME, exact: true }),
       ).toBeVisible();

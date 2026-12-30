@@ -38,6 +38,7 @@ import {
   SCENE_RANKING,
   SCENE_SINGLE_AXIS,
   SCENE_TRAITS,
+  SCENE_WEAK_ARCHETYPE,
 } from "@/utils/module-scene/sceneModules.fixtures";
 import {
   OTHER_SOURCE,
@@ -193,6 +194,10 @@ export const ArchetypeWithoutAnswers: Story = {
 
 export const ArchetypeAvatar: Story = {
   args: { module: describeModule(SCENE_AVATAR_ARCHETYPE, DESCRIPTIONS.long) },
+};
+
+export const ArchetypeWeakMatch: Story = {
+  args: { module: describeModule(SCENE_WEAK_ARCHETYPE) },
 };
 
 export const ArchetypeWithoutMatch: Story = {

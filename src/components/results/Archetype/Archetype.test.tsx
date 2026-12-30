@@ -46,9 +46,9 @@ const ARCHETYPES: ArchetypeEntry[] = [
 ];
 
 const NO_MATCH: ArchetypeEntry[] = [
-  archetype("Delta", 20),
-  archetype("Alfa", 45, { description: SHORT, fullDescription: FULL }),
-  archetype("Beta", 30),
+  archetype("Delta", 12),
+  archetype("Alfa", 25, { description: SHORT, fullDescription: FULL }),
+  archetype("Beta", 18),
 ];
 
 const FRIEND = createOrientation("ania", "Ania", { type: "person" });
@@ -132,7 +132,7 @@ describe("<Archetype />", () => {
   describe("given a leader that is a partial match", () => {
     it("renders its bar in the partial colour", () => {
       renderArchetype({
-        archetypes: [archetype("Alfa", 50), archetype("Beta", 79.9)],
+        archetypes: [archetype("Alfa", 50), archetype("Beta", 79.4)],
       });
 
       expect(screen.getByRole("heading", { name: "Beta" })).toBeVisible();
@@ -203,7 +203,7 @@ describe("<Archetype />", () => {
       press("Ranking");
 
       expect(
-        screen.getByRole("img", { name: "Alfa: 45%, porównanie z Ania: 60%" }),
+        screen.getByRole("img", { name: "Alfa: 25%, porównanie z Ania: 60%" }),
       ).toBeVisible();
     });
   });
@@ -912,7 +912,7 @@ describe("<Archetype />", () => {
         "text-gi-primary",
       );
       expect(
-        screen.getByRole("img", { name: "Alfa: 45%" }),
+        screen.getByRole("img", { name: "Alfa: 25%" }),
       ).toBeInTheDocument();
       expect(
         screen
@@ -945,9 +945,27 @@ describe("<Archetype />", () => {
     });
   });
 
+  describe("given a card without the setting", () => {
+    it("names a leader above 25%, in the colour of the band of no match", () => {
+      renderArchetype({ archetypes: [archetype("Alfa", 26)] });
+
+      expect(screen.getByTestId("archetype-leader-name")).toHaveTextContent(
+        "Alfa",
+      );
+      expect(
+        screen
+          .getByTestId("universal-axis-fill-start")
+          .style.getPropertyValue("--axis-color"),
+      ).toBe(MATCH_BAND_COLORS.none);
+    });
+  });
+
   describe("given a card set to say that nothing matches", () => {
     it("shows the no match wording for a leader below a partial match", () => {
-      renderArchetype({ archetypes: NO_MATCH, lowMatch: "no_match" });
+      renderArchetype({
+        archetypes: [archetype("Alfa", 49)],
+        lowMatch: "no_match",
+      });
 
       expect(screen.getByTestId("archetype-leader-name")).toHaveTextContent(
         "Brak dopasowania",

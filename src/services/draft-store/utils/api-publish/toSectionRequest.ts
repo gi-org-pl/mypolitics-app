@@ -1,4 +1,4 @@
-import { HEADER_MODULE_TYPE } from "@/constants/results";
+import { DEFAULT_LOW_MATCH, HEADER_MODULE_TYPE } from "@/constants/results";
 import type { QuizDraft, ResultModuleDraft } from "@/types/quiz-draft";
 import type {
   ApiSectionRequest,
@@ -35,6 +35,8 @@ export const toSectionRequest = (
 
   for (const { key, value } of uniqueBy(module.values, (each) => each.key)) {
     if (key === REFUSED_KEY) continue;
+    // The API has no word for the default: a section without the key is one.
+    if (key === "lowMatch" && value === DEFAULT_LOW_MATCH) continue;
 
     if (!isSectionCopy(key, value)) {
       const setting = isSectionColor(key) ? toApiColor(value) : value;

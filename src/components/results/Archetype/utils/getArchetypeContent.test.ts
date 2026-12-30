@@ -18,9 +18,9 @@ const archetype = (
 const REST = [archetype("b", 70), archetype("c", 20)];
 
 describe("getArchetypeContent()", () => {
-  describe("given a leader that is a match or a partial match", () => {
+  describe("given a leader above 25%", () => {
     it("returns both descriptions and the rest as the ranking", () => {
-      const leader = archetype("a", 50, {
+      const leader = archetype("a", 26, {
         description: " Krótki. ",
         fullDescription: "Pełny.\n\n\nDrugi.",
       });
@@ -86,8 +86,8 @@ describe("getArchetypeContent()", () => {
     });
   });
 
-  describe("given a leader that is no match", () => {
-    const leader = archetype("a", 49, {
+  describe("given a leader at 25%", () => {
+    const leader = archetype("a", 25, {
       description: "Krótki.",
       fullDescription: "Pełny.",
     });

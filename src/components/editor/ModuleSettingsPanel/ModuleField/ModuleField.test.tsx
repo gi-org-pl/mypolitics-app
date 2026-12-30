@@ -161,7 +161,7 @@ describe("<ModuleField />", () => {
   });
 
   describe.each([
-    ["lowMatch", "header", "Pokaż lidera", "named"],
+    ["lowMatch", "header", "Zawsze", "named"],
     ["selection", "horizontal_bar", "Powiązane z liderem", "linked_to_leader"],
     ["groupBy", "multi_axis", "Kategoriami", "category"],
   ] as const)("given the %s field", (field, type, choice, value) => {

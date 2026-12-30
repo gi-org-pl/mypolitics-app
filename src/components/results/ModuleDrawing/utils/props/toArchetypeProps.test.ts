@@ -10,7 +10,7 @@ describe("toArchetypeProps()", () => {
 
       expect(toArchetypeProps(module)).toEqual({
         title: "Tożsamość",
-        lowMatch: "no_match",
+        lowMatch: "closest",
         archetypes: [
           { orientation: module.entries[0].orientation, match: 20 },
           { orientation: module.entries[1].orientation, match: 100 },

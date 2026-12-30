@@ -91,7 +91,7 @@ const DEFAULTS: Record<string, unknown> = {
   marker: 50,
   axisScale: "proportional",
   visibleRows: 3,
-  lowMatch: "no_match",
+  lowMatch: "closest",
 };
 
 // What a type is given when its record sets nothing.
@@ -181,14 +181,14 @@ describe("getModuleValues()", () => {
 
   // The rows of "Reading a key".
   describe("given a key that is left out", () => {
-    it("returns its default: selection all, groupBy none, marker 50, visibleRows 3, lowMatch no_match", () => {
+    it("returns its default: selection all, groupBy none, marker 50, visibleRows 3, lowMatch closest", () => {
       expect(readBar({})).toMatchObject({
         selection: "all",
         groupBy: "none",
         visibleRows: 3,
       });
       expect(readAxes({})).toMatchObject({ groupBy: "none", marker: 50 });
-      expect(readHeader({})).toMatchObject({ lowMatch: "no_match" });
+      expect(readHeader({})).toMatchObject({ lowMatch: "closest" });
     });
 
     it("returns no title, no description, no label and no colour", () => {
@@ -198,7 +198,7 @@ describe("getModuleValues()", () => {
       });
       expect(readHeader({})).toStrictEqual({
         description: undefined,
-        lowMatch: "no_match",
+        lowMatch: "closest",
         "label.link": undefined,
         "label.lowMatch": undefined,
         "label.compare": undefined,
@@ -224,15 +224,18 @@ describe("getModuleValues()", () => {
   });
 
   describe("given what a module does with a leader below a partial match", () => {
-    it.each([["no_match"], ["named"]])("returns %s as it is", (lowMatch) => {
-      expect(readHeader({ lowMatch })).toMatchObject({ lowMatch });
-    });
+    it.each([["no_match"], ["closest"], ["named"]])(
+      "returns %s as it is",
+      (lowMatch) => {
+        expect(readHeader({ lowMatch })).toMatchObject({ lowMatch });
+      },
+    );
 
     it.each([["leader"], ["NAMED"], [""], [1]])(
-      "reads %j as its default, saying that nothing matches",
+      "reads %j as its default, naming a weak match",
       (lowMatch) => {
         expect(readHeader({ lowMatch })).toMatchObject({
-          lowMatch: "no_match",
+          lowMatch: "closest",
         });
       },
     );
@@ -511,7 +514,7 @@ describe("getModuleValues()", () => {
       }>();
       expectTypeOf(header).toEqualTypeOf<{
         description: string | undefined;
-        lowMatch: "no_match" | "named";
+        lowMatch: "no_match" | "closest" | "named";
         "label.link": string | undefined;
         "label.lowMatch": string | undefined;
         "label.compare": string | undefined;

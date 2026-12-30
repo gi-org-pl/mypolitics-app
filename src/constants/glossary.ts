@@ -115,7 +115,7 @@ export const GLOSSARY_ENTRIES: readonly GlossaryEntry[] = [
     id: "module-archetype",
     group: "results",
     term: msg`Archetyp`,
-    text: msg`Możliwy wynik quizu z najwyższym procentem dopasowania, pokazany jako postać z opisem. Od 80% to dopasowanie, od 50% dopasowanie częściowe. Pozostałe wyniki z ich procentami można rozwinąć w rankingu.`,
+    text: msg`Możliwy wynik quizu z najwyższym procentem dopasowania, pokazany jako postać z opisem. Od 80% to dopasowanie, od 50% dopasowanie częściowe, od 26% słabe. Pozostałe wyniki z ich procentami można rozwinąć w rankingu.`,
   },
   {
     id: "module-traits",

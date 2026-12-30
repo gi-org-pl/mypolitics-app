@@ -136,18 +136,24 @@ export const noMatchResults = toContent(identityQuiz, {
   answers: [],
 });
 
-// The same quiz for a taker whose closest identity stays below a partial
-// match: the scores of the green progressive's taker at 44 % of what they
-// are. The quiz names that identity all the same, under a notice, and links
-// no party to it.
-export const lowMatchResults = toContent(identityQuiz, {
-  ...identityQuizResult,
+// A result with every score at the given share of what it is.
+const scaleScores = (result: QuizResult, share: number): QuizResult => ({
+  ...result,
   scores: Object.fromEntries(
-    Object.entries(identityQuizResult.scores).map(
-      ([id, { points, maximum }]) => [id, { points: points * 0.44, maximum }],
-    ),
+    Object.entries(result.scores).map(([id, { points, maximum }]) => [
+      id,
+      { points: points * share, maximum },
+    ]),
   ),
 });
+
+// The same quiz for a taker whose closest identity stays below a partial
+// match: the scores of the green progressive's taker at 44 % of what they
+// are. The quiz names that identity under a notice of its own.
+export const lowMatchResults = toContent(
+  identityQuiz,
+  scaleScores(identityQuizResult, 0.44),
+);
 
 const CANDIDATES: [id: string, name: string, color: string][] = [
   ["candidate-1", "Anna Kowalska", "#dc2626"],
@@ -299,6 +305,13 @@ const candidateQuiz: Survey = createSurvey({
 export const candidateResults = toContent(
   candidateQuiz,
   answerFirst(candidateQuiz),
+);
+
+// The same quiz for a taker whose closest candidate is a weak match. The quiz
+// says nothing of a low match.
+export const weakMatchResults = toContent(
+  candidateQuiz,
+  scaleScores(answerFirst(candidateQuiz), 0.5),
 );
 
 const LONG =

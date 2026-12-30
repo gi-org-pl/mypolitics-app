@@ -37,6 +37,11 @@ msgstr "Traits"
 msgid "Strona internetowa"
 msgstr "Website"
 
+#. placeholder {0}: NAMED_MATCH_FROM.closest
+#. placeholder {0}: NAMED_MATCH_FROM.no_match
+msgid "Od {0}%"
+msgstr "From {0}%"
+
 msgid "Widoczne wiersze"
 msgstr "Visible rows"
 
@@ -90,6 +95,9 @@ msgstr "All"
 msgid "Bez grup"
 msgstr "No groups"
 
+msgid "Zawsze"
+msgstr "Always"
+
 msgid "Ustawienia: {typeName}"
 msgstr "Settings: {typeName}"
 
@@ -107,12 +115,6 @@ msgstr "Description for the taker"
 
 msgid "Pokaż znacznik"
 msgstr "Show the marker"
-
-msgid "Słaby wynik"
-msgstr "Weak result"
-
-msgid "Brak dopasowania"
-msgstr "No match"
 
 msgid "Znacznik"
 msgstr "Marker"

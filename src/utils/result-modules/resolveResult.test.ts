@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PARTIAL_MATCH_FROM } from "@/constants/results";
+import { WEAK_MATCH_FROM } from "@/constants/results";
 import { OWN_RECORD_IDS } from "@/services/api/temporary-quiz-data/result-modules.fixtures";
 import { readResultModules } from "@/services/api/utils/result-module/readResultModules";
 import type {
@@ -110,7 +110,7 @@ describe("resolveResult()", () => {
         orientation: expect.objectContaining({ id: "socialist" }),
         confidence: 100,
         linkLabel: "Zobacz stronę",
-        lowMatch: "no_match",
+        lowMatch: "closest",
       });
       expect(resolved.leader).toEqual({
         orientation: expect.objectContaining({ id: "socialist" }),
@@ -233,7 +233,7 @@ describe("resolveResult()", () => {
             value: 100,
           },
         ],
-        lowMatch: "no_match",
+        lowMatch: "closest",
       });
     });
 
@@ -391,7 +391,7 @@ describe("resolveResult()", () => {
       expect(resolved.modules).toHaveLength(1);
     });
 
-    it("is absent below a partial match, while the header still carries the orientation and its value", () => {
+    it("is absent below a weak match, while the header still carries the orientation and its value", () => {
       const resolved = resolveWith(
         [
           header(["liberal", "socialist"]),
@@ -401,19 +401,19 @@ describe("resolveResult()", () => {
           }),
         ],
         withScores({
-          socialist: { points: PARTIAL_MATCH_FROM - 1, maximum: 100 },
+          socialist: { points: WEAK_MATCH_FROM - 1, maximum: 100 },
         }),
       );
 
       expect(resolved.header).toMatchObject({
         orientation: { id: "socialist" },
-        confidence: PARTIAL_MATCH_FROM - 1,
+        confidence: WEAK_MATCH_FROM - 1,
       });
       expect(resolved.leader).toBeUndefined();
       expect(resolved.modules).toEqual([]);
     });
 
-    it("is the orientation the header names below a partial match, with what it links", () => {
+    it("is the orientation the header names at any match, with what it links", () => {
       const resolved = resolveWith(
         [
           createResultModule("header", "header", {
@@ -426,13 +426,13 @@ describe("resolveResult()", () => {
           }),
         ],
         withScores({
-          socialist: { points: PARTIAL_MATCH_FROM - 1, maximum: 100 },
+          socialist: { points: WEAK_MATCH_FROM - 1, maximum: 100 },
         }),
       );
 
       expect(resolved.leader).toMatchObject({
         orientation: { id: "socialist" },
-        value: PARTIAL_MATCH_FROM - 1,
+        value: WEAK_MATCH_FROM - 1,
       });
       expect(resolved.modules).toMatchObject([
         {
@@ -444,17 +444,17 @@ describe("resolveResult()", () => {
       ]);
     });
 
-    it("leads from the partial match threshold on", () => {
+    it("leads from the weak match threshold on", () => {
       expect(
         resolveWith(
           [header(["socialist"])],
           withScores({
-            socialist: { points: PARTIAL_MATCH_FROM, maximum: 100 },
+            socialist: { points: WEAK_MATCH_FROM, maximum: 100 },
           }),
         ).leader,
       ).toMatchObject({
         orientation: { id: "socialist" },
-        value: PARTIAL_MATCH_FROM,
+        value: WEAK_MATCH_FROM,
       });
     });
 
@@ -805,7 +805,7 @@ describe("resolveResult()", () => {
       expect(resolved.leader).toBeUndefined();
       expect(resolved.header).toEqual({
         linkLabel: "Zobacz stronę",
-        lowMatch: "no_match",
+        lowMatch: "closest",
       });
       // The parties are linked to a leader, and there is none.
       expect(resolved.modules.map(({ id }) => id)).toEqual([

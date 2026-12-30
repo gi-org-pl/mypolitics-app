@@ -14,6 +14,7 @@ import {
   lowMatchResults,
   noMatchResults,
   RESULT_ID,
+  weakMatchResults,
 } from "./ResultsScreenContent.fixtures";
 
 // The tab is kept by the page around the result.
@@ -257,6 +258,21 @@ describe("<ResultsScreenContent />", () => {
           "Brak najbliższej partii",
         ),
       ).toBeVisible();
+    });
+  });
+
+  describe("given a weak match in a quiz that sets nothing for it", () => {
+    it("names the closest one in the header and on the archetype card", () => {
+      renderContent(weakMatchResults);
+
+      const confidence = screen.getByTestId("results-header-confidence");
+
+      expect(Number.parseInt(confidence.textContent, 10)).toBeGreaterThan(25);
+      expect(Number.parseInt(confidence.textContent, 10)).toBeLessThan(50);
+      expect(screen.queryByText("Brak dopasowania")).not.toBeInTheDocument();
+      expect(
+        screen.queryByTestId("results-header-low-match-notice"),
+      ).not.toBeInTheDocument();
     });
   });
 
