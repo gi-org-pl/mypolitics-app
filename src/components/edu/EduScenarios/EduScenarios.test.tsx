@@ -26,12 +26,7 @@ describe("<EduScenarios />", () => {
         within(section)
           .getAllByRole("heading", { level: 3 })
           .map((heading) => heading.textContent),
-      ).toEqual([
-        "Polska i jej sąsiedzi",
-        "Unia Europejska w praktyce",
-        "Młodzi obywatele w gminie",
-        "Quiz „Samorząd” przed konsultacjami",
-      ]);
+      ).toEqual(["Polska i jej sąsiedzi", "UE w praktyce", "Młodzi obywatele"]);
     });
   });
 });

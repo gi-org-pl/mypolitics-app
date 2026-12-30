@@ -70,6 +70,9 @@ msgstr "Try the quiz"
 #~ msgid "Opisz pomysł, a AI ułoży pytania i wyniki quizu obywatelskiego. Dla nauczycieli, rad młodzieżowych, organizacji i twórców. Bezpłatnie."
 #~ msgstr "Describe your idea, and AI writes the questions and results of a civic quiz. For teachers, youth councils, organisations and creators. Free."
 
+msgid "Poradnik myPolitics dla nauczycieli i NGO"
+msgstr "myPolitics guide for teachers and NGOs"
+
 msgid "Panel administratorów myPolitics: sprawdzanie quizów przed publikacją i konta osób, które je tworzą."
 msgstr "The myPolitics admin panel: reviewing quizzes before they are published, and the accounts of the people who make them."
 
@@ -118,8 +121,8 @@ msgstr "New password"
 #~ msgid "Quiz Prezydencki 2025"
 #~ msgstr "Presidential Quiz 2025"
 
-msgid "Poradnik dla nauczyciela WOS i organizacji"
-msgstr "Guide for civics teachers and organisations"
+#~ msgid "Poradnik dla nauczyciela WOS i organizacji"
+#~ msgstr "Guide for civics teachers and organisations"
 
 msgid "Załóż konto"
 msgstr "Create an account"

@@ -16,17 +16,23 @@ msgstr "Who it is for"
 msgid "Co jest w poradniku"
 msgstr "What is in the guide"
 
+msgid "7 rozdziałów"
+msgstr "7 chapters"
+
+msgid "Poradnik myPolitics dla nauczycieli i NGO"
+msgstr "myPolitics guide for teachers and NGOs"
+
 msgid "Lekcja 45 min"
 msgstr "45-minute lesson"
 
 msgid "Materiały do pobrania"
 msgstr "Materials to download"
 
-msgid "Poradnik myPolitics dla nauczyciela WOS i organizacji"
-msgstr "myPolitics guide for civics teachers and organisations"
+#~ msgid "Poradnik myPolitics dla nauczyciela WOS i organizacji"
+#~ msgstr "myPolitics guide for civics teachers and organisations"
 
-msgid "6 rozdziałów"
-msgstr "6 chapters"
+#~ msgid "6 rozdziałów"
+#~ msgstr "6 chapters"
 
 msgid "Po lekcji uczeń"
 msgstr "After the lesson, a student"

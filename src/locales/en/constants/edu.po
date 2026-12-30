@@ -19,8 +19,11 @@ msgstr ""
 #~ msgid "Czy rozpoznasz przywódców państw świata?"
 #~ msgstr "Can you recognise the world's leaders?"
 
-msgid "Jak czytać wyniki"
-msgstr "How to read the results"
+msgid "Karta pracy do scenariusza 2"
+msgstr "Worksheet for scenario 2"
+
+#~ msgid "Jak czytać wyniki"
+#~ msgstr "How to read the results"
 
 msgid "Wie, co myśli o temacie i dlaczego - a nie tylko, co o nim wie."
 msgstr "Knows what they think about a topic and why - not only what they know about it."
@@ -34,23 +37,26 @@ msgstr "How questions and results are made, and what a quiz does not say about a
 #~ msgid "Witkacy bez tajemnic"
 #~ msgstr "Witkacy uncovered"
 
-msgid "Materiały skrócone dla edukatorów"
-msgstr "Short materials for educators"
+#~ msgid "Materiały skrócone dla edukatorów"
+#~ msgstr "Short materials for educators"
 
-msgid "Rozmowa o poglądach"
-msgstr "Talking about views"
+#~ msgid "Rozmowa o poglądach"
+#~ msgstr "Talking about views"
 
 #~ msgid "Młodzieżowy radny w praktyce - prawa i możliwości"
 #~ msgstr "The youth councillor in practice - rights and possibilities"
 
+msgid "Liceum ogólnokształcące i technikum"
+msgstr "General secondary school and technical school"
+
 msgid "Zna temat z podstawy WOS"
 msgstr "Knows a topic of the civics curriculum"
 
-msgid "Unia Europejska w praktyce"
-msgstr "The European Union in practice"
+#~ msgid "Unia Europejska w praktyce"
+#~ msgstr "The European Union in practice"
 
-msgid "Karta pracy: Unia Europejska w praktyce"
-msgstr "Worksheet: The European Union in practice"
+#~ msgid "Karta pracy: Unia Europejska w praktyce"
+#~ msgstr "Worksheet: The European Union in practice"
 
 msgid "Raport i otwarte dane na data.mypolitics.pl - do samodzielnej analizy."
 msgstr "The report and open data on data.mypolitics.pl - for your own analysis."
@@ -61,23 +67,29 @@ msgstr "The report and open data on data.mypolitics.pl - for your own analysis."
 msgid "Zbieramy odpowiedzi - celem jest 20 000+ osób w wieku 15-29 lat."
 msgstr "We collect answers - the goal is 20,000+ people aged 15-29."
 
-msgid "Scenariusz: Unia Europejska w praktyce"
-msgstr "Lesson plan: The European Union in practice"
+#~ msgid "Scenariusz: Unia Europejska w praktyce"
+#~ msgstr "Lesson plan: The European Union in practice"
 
 msgid "Zaangażowanie lokalne"
 msgstr "Local engagement"
 
-msgid "Scenariusz: Polska i jej sąsiedzi"
-msgstr "Lesson plan: Poland and its neighbours"
+msgid "Karta pracy do scenariusza 1"
+msgstr "Worksheet for scenario 1"
+
+#~ msgid "Scenariusz: Polska i jej sąsiedzi"
+#~ msgstr "Lesson plan: Poland and its neighbours"
 
 msgid "Na przykład prawa obywatela UE albo zadania samorządu gminnego."
 msgstr "For example, the rights of an EU citizen or the tasks of a municipality."
 
+msgid "Plakat „Poznaj siebie i innych”"
+msgstr "Poster \"Get to know yourself and others\""
+
 msgid "Społeczność lokalna i samorząd terytorialny"
 msgstr "Local community and local government"
 
-msgid "Quiz w klasie krok po kroku"
-msgstr "A quiz in class, step by step"
+#~ msgid "Quiz w klasie krok po kroku"
+#~ msgstr "A quiz in class, step by step"
 
 msgid "Zaufanie do instytucji"
 msgstr "Trust in institutions"
@@ -91,8 +103,8 @@ msgstr "At the start of a project - a diagnosis, during it - an introduction to 
 msgid "Do 2027"
 msgstr "Until 2027"
 
-msgid "Liceum i technikum"
-msgstr "Secondary and technical schools"
+#~ msgid "Liceum i technikum"
+#~ msgstr "Secondary and technical schools"
 
 msgid "Rozmawia z innymi"
 msgstr "Talks with others"
@@ -100,8 +112,8 @@ msgstr "Talks with others"
 msgid "Wdrożenie nowych radnych i rozmowa o potrzebach młodych mieszkańców przed konsultacjami."
 msgstr "Onboarding new councillors and talking about the needs of young residents before a consultation."
 
-msgid "Scenariusz: Młodzi obywatele w gminie"
-msgstr "Lesson plan: Young citizens in their municipality"
+#~ msgid "Scenariusz: Młodzi obywatele w gminie"
+#~ msgstr "Lesson plan: Young citizens in their municipality"
 
 msgid "Komu ufają, a komu nie - od szkoły po państwo."
 msgstr "Whom they trust and whom they do not - from school to the state."
@@ -112,17 +124,23 @@ msgstr "What educational quizzes are"
 msgid "Quiz jako wprowadzenie do tematu, podsumowanie albo punkt wyjścia do dyskusji na lekcji."
 msgstr "A quiz as an introduction to a topic, a summary or a starting point for a discussion in class."
 
+msgid "Poradnik myPolitics dla nauczycieli i NGO"
+msgstr "myPolitics guide for teachers and NGOs"
+
 #~ msgid "Młodzieżowa Rada Miejska w Łasku"
 #~ msgstr "Youth City Council in Łask"
 
-msgid "Samorząd uczniowski, rada młodzieżowa"
-msgstr "Student council, youth council"
+#~ msgid "Samorząd uczniowski, rada młodzieżowa"
+#~ msgstr "Student council, youth council"
 
-msgid "Karta pracy: Quiz „Samorząd” przed konsultacjami"
-msgstr "Worksheet: The \"Samorząd\" quiz before a consultation"
+#~ msgid "Karta pracy: Quiz „Samorząd” przed konsultacjami"
+#~ msgstr "Worksheet: The \"Samorząd\" quiz before a consultation"
 
 msgid "Uzasadnia swoje stanowisko i słucha argumentów osób o innym zdaniu."
 msgstr "Justifies their position and listens to the arguments of people who disagree."
+
+msgid "Jak przeprowadzić quiz w klasie"
+msgstr "How to run a quiz in class"
 
 #~ msgid "Stowarzyszenie Nowa Polska Organizacja"
 #~ msgstr "Nowa Polska Organizacja Association"
@@ -133,17 +151,23 @@ msgstr "The methodology and the questionnaire, the start of collecting answers."
 msgid "Polska w Europie"
 msgstr "Poland in Europe"
 
-msgid "Dla liderów młodzieżowych"
-msgstr "For youth leaders"
+#~ msgid "Dla liderów młodzieżowych"
+#~ msgstr "For youth leaders"
 
-msgid "Dla kogo i po co"
-msgstr "Who it is for and why"
+#~ msgid "Dla kogo i po co"
+#~ msgstr "Who it is for and why"
+
+msgid "Jak czytać i omawiać wyniki"
+msgstr "How to read and discuss the results"
+
+msgid "Młodzi obywatele"
+msgstr "Young citizens"
 
 #~ msgid "Mały gest, wielka zmiana - jak możesz pomagać?"
 #~ msgstr "Small gesture, big change - how can you help?"
 
-msgid "Karta pracy: Polska i jej sąsiedzi"
-msgstr "Worksheet: Poland and its neighbours"
+#~ msgid "Karta pracy: Polska i jej sąsiedzi"
+#~ msgstr "Worksheet: Poland and its neighbours"
 
 #~ msgid "Wciel się w projektanta ustroju swojej gminy i zdecyduj, kto powinien mieć decydujący głos w Twojej Małej Ojczyźnie: mieszkańcy, rada czy wójt? Odpowiedz na 50 pytań o samorząd i sprawdź, która z 6 Tożsamości Samorządowych jest Ci najbliższa."
 #~ msgstr "Design how your municipality is run and decide who should have the final say in your home town: the residents, the council or the mayor? Answer 50 questions about local government and see which of the 6 local government identities is closest to you."
@@ -151,8 +175,8 @@ msgstr "Worksheet: Poland and its neighbours"
 msgid "Infografiki do wyświetlenia na lekcji"
 msgstr "Infographics to show in class"
 
-msgid "Dokumentacja metodologiczna"
-msgstr "Methodology documentation"
+#~ msgid "Dokumentacja metodologiczna"
+#~ msgstr "Methodology documentation"
 
 msgid "Udział w wyborach"
 msgstr "Voting"
@@ -160,20 +184,26 @@ msgstr "Voting"
 msgid "Klasa VII szkoły podstawowej"
 msgstr "Primary school, year 7"
 
-msgid "Młodzi obywatele w gminie"
-msgstr "Young citizens in their municipality"
+#~ msgid "Młodzi obywatele w gminie"
+#~ msgstr "Young citizens in their municipality"
 
-msgid "Plakat edukacyjny"
-msgstr "Educational poster"
+#~ msgid "Plakat edukacyjny"
+#~ msgstr "Educational poster"
 
-msgid "Scenariusz: Quiz „Samorząd” przed konsultacjami"
-msgstr "Lesson plan: The \"Samorząd\" quiz before a consultation"
+msgid "Jak rozmawiać o poglądach"
+msgstr "How to talk about views"
+
+#~ msgid "Scenariusz: Quiz „Samorząd” przed konsultacjami"
+#~ msgstr "Lesson plan: The \"Samorząd\" quiz before a consultation"
 
 msgid "Quiz, który uczy: wiele pytań ma wyjaśnienie tematu."
 msgstr "A quiz that teaches: many questions explain their topic."
 
 msgid "Klasa VIII szkoły podstawowej"
 msgstr "Primary school, year 8"
+
+msgid "Karty pracy do scenariuszy 1-3"
+msgstr "Worksheets for scenarios 1-3"
 
 msgid "Nazywa swoje poglądy"
 msgstr "Names their own views"
@@ -193,11 +223,17 @@ msgstr "Poland and its neighbours"
 #~ msgid "myPolitics Europa 3.0 – Jakiej Europy chcesz?"
 #~ msgstr "myPolitics Europe 3.0 – What Europe do you want?"
 
-msgid "Dla nauczycieli WOS, opiekunów samorządów i liderów organizacji młodzieżowych."
-msgstr "For civics teachers, student council advisers and leaders of youth organisations."
+#~ msgid "Dla nauczycieli WOS, opiekunów samorządów i liderów organizacji młodzieżowych."
+#~ msgstr "For civics teachers, student council advisers and leaders of youth organisations."
 
 msgid "Rady młodzieżowe"
 msgstr "Youth councils"
+
+msgid "Karta pracy do scenariusza 3"
+msgstr "Worksheet for scenario 3"
+
+msgid "Scenariusz 1: Polska i jej sąsiedzi"
+msgstr "Lesson plan 1: Poland and its neighbours"
 
 msgid "Przygotowanie, wypełnienie i zebranie wyników w 45 minut."
 msgstr "Preparing, taking the quiz and collecting the results in 45 minutes."
@@ -211,14 +247,20 @@ msgstr "Non-governmental organisations"
 msgid "Warsztaty, debaty i dni tematyczne, poznawanie opinii uczniów, przygotowanie do wyborów w szkole."
 msgstr "Workshops, debates and theme days, learning students' opinions, preparing for school elections."
 
-msgid "Karta pracy: Młodzi obywatele w gminie"
-msgstr "Worksheet: Young citizens in their municipality"
+#~ msgid "Karta pracy: Młodzi obywatele w gminie"
+#~ msgstr "Worksheet: Young citizens in their municipality"
+
+msgid "Scenariusz 2: UE w praktyce"
+msgstr "Scenario 2: The EU in practice"
 
 msgid "Jak działa myPolitics"
 msgstr "How myPolitics works"
 
-msgid "Quiz „Samorząd” przed konsultacjami"
-msgstr "The \"Samorząd\" quiz before a consultation"
+msgid "W szkole i w organizacjach: na lekcji, w samorządzie, w radzie młodzieżowej."
+msgstr "In schools and organisations: in class, in the student council, in the youth council."
+
+#~ msgid "Quiz „Samorząd” przed konsultacjami"
+#~ msgstr "The \"Samorząd\" quiz before a consultation"
 
 msgid "Grudzień 2026"
 msgstr "December 2026"
@@ -238,8 +280,8 @@ msgstr "Student councils"
 msgid "Postawy zaangażowane i bierne"
 msgstr "Engaged and passive attitudes"
 
-msgid "Poradnik dla nauczyciela WOS i organizacji"
-msgstr "Guide for civics teachers and organisations"
+#~ msgid "Poradnik dla nauczyciela WOS i organizacji"
+#~ msgstr "Guide for civics teachers and organisations"
 
 #~ msgid "Spróbuj spojrzeć na historię oczami ludzi, którzy musieli podejmować trudne decyzje, nie znając ich przyszłych konsekwencji. Sprawdź, jak oceniasz historyczne wybory i czy w obliczu dylematów bliżej Ci do kompromisu czy walki o ideały."
 #~ msgstr "Look at history through the eyes of people who had to make hard decisions without knowing what would follow. See how you judge the choices of the past and whether, facing a dilemma, you lean towards compromise or towards fighting for ideals."
@@ -247,11 +289,20 @@ msgstr "Guide for civics teachers and organisations"
 msgid "Samorząd, rady młodzieżowe, sprawy najbliższej okolicy."
 msgstr "Local government, youth councils, the matters of the neighbourhood."
 
+msgid "Zastosowanie quizów"
+msgstr "Using the quizzes"
+
+msgid "UE w praktyce"
+msgstr "The EU in practice"
+
+msgid "Scenariusz 3: Młodzi obywatele"
+msgstr "Scenario 3: Young citizens"
+
 msgid "Prawa obywatelskie"
 msgstr "Civic rights"
 
-msgid "Karta pracy dla ucznia"
-msgstr "Student worksheet"
+#~ msgid "Karta pracy dla ucznia"
+#~ msgstr "Student worksheet"
 
 msgid "Co sprawia, że ktoś działa, a ktoś zostaje z boku."
 msgstr "What makes one person act and another stay on the sidelines."

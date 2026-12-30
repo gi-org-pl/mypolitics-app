@@ -18,19 +18,23 @@ describe("<EduMaterialsPreview />", () => {
       expect(materials.children).toHaveLength(3);
     });
 
-    it("marks both pages as the content draft and the poster as still to be made", () => {
+    it("shows the first pages of the scenario and the worksheet and the poster", () => {
       renderWithI18n(<EduMaterialsPreview />);
 
-      expect(screen.getAllByText("Szkic treści")).toHaveLength(2);
-      expect(
-        screen.getByRole("figure", {
-          name: "Scenariusz 1: Polska i jej sąsiedzi",
-        }),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole("figure", { name: "Karta pracy" }),
-      ).toBeInTheDocument();
-      expect(screen.getByText("Plakat edukacyjny")).toBeInTheDocument();
+      for (const name of [
+        "Pierwsza strona scenariusza 1: Polska i jej sąsiedzi",
+        "Pierwsza strona karty pracy do scenariusza 1",
+        "Plakat „Poznaj siebie i innych”",
+      ]) {
+        expect(screen.getByRole("img", { name })).toBeInTheDocument();
+      }
+    });
+
+    it("leaves no placeholder behind", () => {
+      renderWithI18n(<EduMaterialsPreview />);
+
+      expect(screen.queryByText("Szkic treści")).not.toBeInTheDocument();
+      expect(screen.queryByText(/przygotowaniu/)).not.toBeInTheDocument();
     });
   });
 });

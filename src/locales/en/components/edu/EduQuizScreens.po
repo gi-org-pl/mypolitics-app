@@ -37,8 +37,8 @@ msgstr "Compromise"
 msgid "Zgadzam się"
 msgstr "Agree"
 
-msgid "Osie z koncepcji quizu „Historia” - robocze nazwy i przykładowe wartości."
-msgstr "Axes from the concept of the \"Historia\" quiz - working names and example values."
+#~ msgid "Osie z koncepcji quizu „Historia” - robocze nazwy i przykładowe wartości."
+#~ msgstr "Axes from the concept of the \"Historia\" quiz - working names and example values."
 
 msgid "Skuteczność"
 msgstr "Effectiveness"
@@ -54,6 +54,9 @@ msgstr "Principles"
 
 msgid "Wojna secesyjna wybuchła głównie ze sporu o to, czy niewolnictwo jest moralnie dopuszczalne."
 msgstr "The American Civil War broke out mainly over whether slavery is morally acceptable."
+
+msgid "Przykładowy wynik: w quizie zobaczysz osie i wartości tego quizu."
+msgstr "Sample result: in the quiz you will see that quiz's own axes and values."
 
 msgid "Idee"
 msgstr "Ideas"

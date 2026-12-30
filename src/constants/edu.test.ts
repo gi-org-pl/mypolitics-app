@@ -45,6 +45,14 @@ describe("the educational section's content", () => {
       expect(FILE_IDS).toContain(EDU_GUIDE_FILE_ID);
     });
 
+    it("gives every file an address whose extension is its format", () => {
+      expect(
+        EDU_DOWNLOADS.filter(
+          (file) => !file.url?.endsWith(`.${file.format.toLowerCase()}`),
+        ),
+      ).toEqual([]);
+    });
+
     it("keeps every uploaded file in the section's folder, with its size", () => {
       const uploaded = EDU_DOWNLOADS.filter((file) => file.url !== undefined);
 

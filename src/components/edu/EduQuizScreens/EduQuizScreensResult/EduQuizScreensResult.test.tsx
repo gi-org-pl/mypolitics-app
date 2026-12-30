@@ -15,12 +15,10 @@ describe("<EduQuizScreensResult />", () => {
       }
     });
 
-    it("says the axes are working names with example values", () => {
+    it("says the result is an example", () => {
       renderWithI18n(<EduQuizScreensResult />);
 
-      expect(
-        screen.getByText(/robocze nazwy i przykładowe wartości/),
-      ).toBeInTheDocument();
+      expect(screen.getByText(/Przykładowy wynik/)).toBeInTheDocument();
     });
   });
 });
