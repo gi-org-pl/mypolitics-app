@@ -3,7 +3,21 @@ import { getProjectKeys } from "@/utils/quiz-versions/getProjectKeys";
 
 import { getMyQuizKey } from "./getMyQuizKey";
 
-const toCreation = ({ version }: MyQuiz) => version?.createdAt ?? "";
+// When a version was made. A draft's date is from the clock of this browser,
+// which can be behind the API's: a version is never older than the one it was
+// made from.
+const toCreation = ({ version }: MyQuiz, versions: readonly MyQuiz[]) => {
+  const previous = versions.find(
+    (other) =>
+      other.version !== undefined &&
+      other.version.id === version?.previousVersionId,
+  )?.version;
+
+  return Math.max(
+    Date.parse(version?.createdAt ?? ""),
+    previous ? Date.parse(previous.createdAt) + 1 : Number.NEGATIVE_INFINITY,
+  );
+};
 
 const isLive = ({ status }: MyQuiz) =>
   status === "published" || status === "unlisted";
@@ -26,8 +40,8 @@ export const groupMyQuizzes = (quizzes: readonly MyQuiz[]): MyQuizGroup[] => {
   }
 
   return [...groups.values()].map((group) => {
-    const versions = [...group].sort((first, second) =>
-      toCreation(second).localeCompare(toCreation(first)),
+    const versions = [...group].sort(
+      (first, second) => toCreation(second, group) - toCreation(first, group),
     );
     const [front, ...earlier] = versions;
 

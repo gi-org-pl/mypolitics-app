@@ -103,6 +103,27 @@ describe("groupMyQuizzes()", () => {
     });
   });
 
+  describe("given a draft made on a device whose clock is behind", () => {
+    it("still puts it in front of the quiz it was read from", () => {
+      const draft = createMyQuiz({
+        id: "a2",
+        version: {
+          id: "device-a2",
+          previousVersionId: "a2",
+          createdAt: "2025-01-01T09:00:00.000Z",
+        },
+      });
+      const quizzes = [
+        createVersion("a1", "01", undefined, { status: "replaced" }),
+        createVersion("a2", "03", "a1", { status: "published" }),
+        draft,
+      ];
+
+      expect(groupMyQuizzes(quizzes)[0].front).toBe(draft);
+      expect(toIds(quizzes)).toEqual([["a2", "a2", "a1"]]);
+    });
+  });
+
   describe("given which version people take", () => {
     it.each(["published", "unlisted"] as const)(
       "names the %s one",
