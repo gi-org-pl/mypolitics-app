@@ -9,14 +9,17 @@ import {
 } from "../layout/windows";
 import {
   ALL_QUIZZES_TILE,
+  ALL_TOPICS,
+  expectChosenTopic,
   expectListedQuizzes,
   expectToolbarShowsNarrowing,
   FILTERS,
+  getMenu,
+  getQuizList,
   getSearchField,
-  getTab,
+  getTopic,
   NARROWING,
   narrowQuizList,
-  TAB_LIST_NAME,
   typeSearch,
 } from "../quiz/quizListToolbar";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
@@ -28,8 +31,7 @@ startWithDecidedConsent();
 // The happy paths of the home page, in the order of its sections: the hero,
 // the featured quizzes, the list of quizzes and its toolbar, the editor's
 // section, the press, the wall of partners, the contact and the closing band.
-// The quiz finder above the list has its own feature (../quiz/quiz-finder.spec.ts); the
-// editor's section leads to the editor's landing pages
+// The editor's section leads to the editor's landing pages
 // (../editor-landing/editor-landing.spec.ts).
 
 const HOME_PATH = "/";
@@ -43,11 +45,18 @@ const SAMPLE_RESULT = "Przykładowy wynik";
 const FEATURED_SECTION = "Wyróżnione";
 const FEATURED_QUIZZES = ["Quiz Prezydencki 2025", "Polskie Lata 90."];
 const FEATURED_QUIZ_ADDRESS = "/quizzes/prezydencki2025";
-// The grid shows the five most popular of the other quizzes; a tab or a
+// The grid shows the five most popular of the other quizzes; a topic or a
 // search looks through every quiz.
-const ALL_TAB = "Wszystkie";
-const ELECTORAL_TAB = "Wyborcze";
-const SOCIAL_TAB = "Społecznościowe";
+const ELECTIONS = "Wybory";
+const HISTORY = "Historia";
+const TOPIC_NAMES = [
+  ALL_TOPICS,
+  ELECTIONS,
+  "Polityka",
+  HISTORY,
+  "Świat",
+  "Rozrywka",
+];
 const ALL_QUIZZES = [
   "Eurowyborczy 2024",
   "Warszawski Radar Wyborczy",
@@ -55,18 +64,11 @@ const ALL_QUIZZES = [
   "Filozoficzny",
   "Kraje starożytne",
 ];
-const ELECTORAL_QUIZZES = [
+const ELECTION_QUIZZES = [
   "Quiz Prezydencki 2025",
   "Eurowyborczy 2024",
   "Warszawski Radar Wyborczy",
   "Wyborczy 2023",
-];
-const SOCIAL_QUIZZES = [
-  "Quiz Tożsamościowy",
-  "Filozoficzny",
-  "Polskie Lata 90.",
-  "Kraje starożytne",
-  "Test preferencji muzycznych",
 ];
 const LOGO_QUIZ = "Wyborczy 2023";
 const LOGO_QUIZ_ADDRESS = "/quizzes/wyborczy-2023";
@@ -98,8 +100,10 @@ const CONTACT_LINK = "Napisz do nas (otwiera się w nowej karcie)";
 const CONTACT_ADDRESS = "https://gi.org.pl/#kontakt";
 const CLOSING_LINE = "Poznaj lepiej siebie i innych";
 const TABLET_WINDOW = { width: 768, height: 1024 };
-// Twice the regular gap between two tabs: more than that is a hole in the row.
-const WIDEST_TAB_GAP = 16;
+// The narrowest phone, where the topics stand in two rows.
+const NARROW_PHONE_WINDOW = { width: 320, height: 740 };
+// The least size of what a finger presses.
+const TOUCH_TARGET = 44;
 // The editor's section: one line, the link to the editor's landing page and the
 // editor's drag and drop, which plays once the section is near the window.
 const EDITOR_SECTION = "Zrób własny quiz";
@@ -196,33 +200,17 @@ const expectOuterOrientationsCutAtHalf = async (page: Page) => {
   }
 };
 
-// The distance between every two neighbouring tabs that stand in one row.
-const getGapsBetweenTabsInARow = (page: Page) =>
-  page.getByRole("tablist", { name: TAB_LIST_NAME }).evaluate((tabList) => {
-    const boxes = Array.from(tabList.querySelectorAll("[role=tab]"), (tab) =>
-      tab.getBoundingClientRect(),
-    );
+// Whether the text of an element is wider than the element.
+const isCutOff = (element: Locator) =>
+  element.evaluate((node) => node.scrollWidth > node.clientWidth);
 
-    return boxes
-      .slice(1)
-      .flatMap((box, index) =>
-        Math.abs(box.top - boxes[index].top) < 1
-          ? [box.left - boxes[index].right]
-          : [],
-      );
-  });
+// The quizzes of the list and the tile of all quizzes after them.
+const expectQuizzesAndTile = async (page: Page, quizzes: string[]) => {
+  const list = getQuizList(page, HOME_PATH);
 
-// The quizzes of a tab's panel and the tile of all quizzes after them.
-const expectQuizzesAndTile = async (
-  page: Page,
-  tabName: string,
-  quizzes: string[],
-) => {
-  await expectListedQuizzes(page, tabName, quizzes);
+  await expectListedQuizzes(list, quizzes);
   await expect(
-    page
-      .getByRole("tabpanel", { name: tabName })
-      .getByRole("link", { name: ALL_QUIZZES_TILE }),
+    list.getByRole("link", { name: ALL_QUIZZES_TILE }),
   ).toBeVisible();
 };
 
@@ -333,12 +321,9 @@ test.describe("Feature: Home page", () => {
       await openHomePage(page);
     });
 
-    await test.step("Then the five most popular other quizzes are under the tab of all quizzes, each card a link to its page, then the tile of all quizzes", async () => {
-      await expect(getTab(page, ALL_TAB)).toHaveAttribute(
-        "aria-selected",
-        "true",
-      );
-      await expectQuizzesAndTile(page, ALL_TAB, ALL_QUIZZES);
+    await test.step("Then the five most popular other quizzes are listed, each card a link to its page, then the tile of all quizzes", async () => {
+      await expectChosenTopic(page, ALL_TOPICS);
+      await expectQuizzesAndTile(page, ALL_QUIZZES);
       await expect(getQuizCard(page, LOGO_QUIZ)).toHaveAttribute(
         "href",
         LOGO_QUIZ_ADDRESS,
@@ -348,20 +333,20 @@ test.describe("Feature: Home page", () => {
       ).toHaveAttribute("href", LIST_PATH);
     });
 
-    await test.step("And the controls of the toolbar stand in one row, 40 px high", async () => {
-      // The search field is the pill around the input.
+    await test.step("And the topics, the menus and the order stand in one row, 40 px high", async () => {
       const controls = [
-        main.getByRole("search").locator(":scope > div").first(),
-        getTab(page, ALL_TAB),
-        main.getByRole("button", { name: FILTERS }),
+        ...TOPIC_NAMES.map((name) => getTopic(page, name)),
+        getMenu(page, "Wynik"),
+        getMenu(page, "Czas"),
         main.getByRole("button", { name: /^Sortuj:/ }),
       ];
+      const row = (await controls[0].boundingBox())?.y ?? -1;
 
       for (const control of controls) {
-        expect(
-          (await control.boundingBox())?.height,
-          await control.evaluate((element) => element.outerHTML.slice(0, 80)),
-        ).toBeCloseTo(40, 0);
+        const box = await control.boundingBox();
+
+        expect(box?.y).toBeCloseTo(row, 0);
+        expect(box?.height).toBeCloseTo(40, 0);
       }
     });
 
@@ -387,15 +372,22 @@ test.describe("Feature: Home page", () => {
       expect(await isPageAsWideAsWindow(page)).toBe(true);
     });
 
-    await test.step("And the quiz tabs that share a row stand next to each other", async () => {
-      const gaps = await getGapsBetweenTabsInARow(page);
+    await test.step("And the topics share a row, each whole and big enough for a finger", async () => {
+      const row = (await getTopic(page, ALL_TOPICS).boundingBox())?.y ?? -1;
 
-      expect(gaps.length).toBeGreaterThan(0);
-      expect(Math.max(...gaps)).toBeLessThan(WIDEST_TAB_GAP);
+      for (const name of TOPIC_NAMES) {
+        const topic = getTopic(page, name);
+        const box = await topic.boundingBox();
+
+        expect(box?.y).toBeCloseTo(row, 0);
+        expect(box?.width).toBeGreaterThanOrEqual(TOUCH_TARGET);
+        expect(box?.height).toBeGreaterThanOrEqual(TOUCH_TARGET);
+        expect(await isCutOff(topic)).toBe(false);
+      }
     });
 
     await test.step("And the five quizzes are rows of a list, then the tile of all quizzes", async () => {
-      await expectQuizzesAndTile(page, ALL_TAB, ALL_QUIZZES);
+      await expectQuizzesAndTile(page, ALL_QUIZZES);
     });
 
     await test.step("When they open the filters", async () => {
@@ -433,103 +425,58 @@ test.describe("Feature: Home page", () => {
     });
   });
 
-  test("Scenario: A visitor sees the toolbar on a tablet", async ({ page }) => {
-    const main = page.getByRole("main");
-
-    await test.step("Given a user opens the home page on a tablet", async () => {
-      await page.setViewportSize(TABLET_WINDOW);
-      await openHomePage(page);
-    });
-
-    await test.step("Then the search, Filtry and the order share a row and the tabs stand whole in the row under it", async () => {
-      const search = await main
-        .getByRole("search")
-        .locator(":scope > div")
-        .first()
-        .boundingBox();
-      const filters = await main
-        .getByRole("button", { name: FILTERS })
-        .boundingBox();
-      const sort = await main
-        .getByRole("button", { name: /^Sortuj:/ })
-        .boundingBox();
-      const tabList = await page
-        .getByRole("tablist", { name: TAB_LIST_NAME })
-        .boundingBox();
-
-      expect(filters?.y).toBeCloseTo(search?.y ?? -1, 0);
-      expect(sort?.y).toBeCloseTo(search?.y ?? -1, 0);
-      for (const name of [ALL_TAB, ELECTORAL_TAB, SOCIAL_TAB]) {
-        const tab = await getTab(page, name).boundingBox();
-
-        expect(tab?.y ?? 0).toBeGreaterThan(
-          (search?.y ?? 0) + (search?.height ?? 0),
-        );
-        expect((tab?.x ?? 0) + (tab?.width ?? 0)).toBeLessThanOrEqual(
-          (tabList?.x ?? 0) + (tabList?.width ?? 0) + 0.5,
-        );
-      }
-    });
-  });
-
-  test("Scenario: A visitor picks a kind of quizzes with the tabs", async ({
+  test("Scenario: A visitor sees the topics on a tablet and on the narrowest phone", async ({
     page,
   }) => {
+    for (const size of [TABLET_WINDOW, NARROW_PHONE_WINDOW]) {
+      await test.step(`When a user opens the home page in a window ${size.width} px wide`, async () => {
+        await page.setViewportSize(size);
+        await openHomePage(page);
+      });
+
+      await test.step("Then every topic is whole and the page is as wide as the window", async () => {
+        for (const name of TOPIC_NAMES) {
+          const topic = getTopic(page, name);
+
+          await expect(topic).toBeVisible();
+          expect(await isCutOff(topic)).toBe(false);
+        }
+        expect(await isPageAsWideAsWindow(page)).toBe(true);
+      });
+    }
+  });
+
+  test("Scenario: A visitor picks a topic of the quizzes", async ({ page }) => {
     await test.step("Given a user opens the home page", async () => {
       await page.setViewportSize(LAPTOP_WINDOW.size);
       await openHomePage(page);
-      await expectQuizzesAndTile(page, ALL_TAB, ALL_QUIZZES);
+      await expectQuizzesAndTile(page, ALL_QUIZZES);
     });
 
-    await test.step("When they choose the electoral tab", async () => {
-      await getTab(page, ELECTORAL_TAB).click();
+    await test.step("When they choose the elections", async () => {
+      await getTopic(page, ELECTIONS).click();
     });
 
-    await test.step("Then that tab is selected and only the electoral quizzes are listed", async () => {
-      await expect(getTab(page, ELECTORAL_TAB)).toHaveAttribute(
-        "aria-selected",
-        "true",
-      );
-      await expect(getTab(page, ALL_TAB)).toHaveAttribute(
-        "aria-selected",
-        "false",
-      );
-      await expectQuizzesAndTile(page, ELECTORAL_TAB, ELECTORAL_QUIZZES);
+    await test.step("Then the topic is chosen, only its quizzes are listed and the tile leads to the list of the topic", async () => {
+      await expectChosenTopic(page, ELECTIONS);
+      await expectQuizzesAndTile(page, ELECTION_QUIZZES);
+      await expect(
+        page.getByRole("main").getByRole("link", { name: ALL_QUIZZES_TILE }),
+      ).toHaveAttribute("href", `${LIST_PATH}?topic=elections`);
     });
 
-    await test.step("When they choose the social tab", async () => {
-      await getTab(page, SOCIAL_TAB).click();
+    await test.step("When they take the topic back with the keyboard", async () => {
+      await getTopic(page, ELECTIONS).focus();
+      await page.keyboard.press("Space");
     });
 
-    await test.step("Then only the social quizzes are listed", async () => {
-      await expectQuizzesAndTile(page, SOCIAL_TAB, SOCIAL_QUIZZES);
-    });
-
-    await test.step("When they move back to the first tab with the keyboard", async () => {
-      await getTab(page, SOCIAL_TAB).focus();
-      await page.keyboard.press("Home");
-    });
-
-    await test.step("Then the tab of all quizzes has the focus and every quiz is listed again", async () => {
-      await expect(getTab(page, ALL_TAB)).toBeFocused();
-      await expect(getTab(page, ALL_TAB)).toHaveAttribute(
-        "aria-selected",
-        "true",
-      );
-      await expectQuizzesAndTile(page, ALL_TAB, ALL_QUIZZES);
-    });
-
-    await test.step("When they press the right arrow", async () => {
-      await page.keyboard.press("ArrowRight");
-    });
-
-    await test.step("Then the electoral tab is selected and its quizzes are listed", async () => {
-      await expect(getTab(page, ELECTORAL_TAB)).toBeFocused();
-      await expectQuizzesAndTile(page, ELECTORAL_TAB, ELECTORAL_QUIZZES);
+    await test.step("Then the first quizzes are listed again", async () => {
+      await expectChosenTopic(page, ALL_TOPICS);
+      await expectQuizzesAndTile(page, ALL_QUIZZES);
     });
   });
 
-  test("Scenario: A visitor types a search and picks a tab at once", async ({
+  test("Scenario: A visitor types a search and picks a topic at once", async ({
     page,
   }) => {
     await test.step("Given a user opens the home page", async () => {
@@ -537,15 +484,15 @@ test.describe("Feature: Home page", () => {
       await openHomePage(page);
     });
 
-    await test.step(`When they type "${SEARCH}" and choose the social tab right after`, async () => {
+    await test.step(`When they type "${SEARCH}" and choose a topic right after`, async () => {
       await typeSearch(page, SEARCH);
-      await getTab(page, SOCIAL_TAB).click();
+      await getTopic(page, HISTORY).click();
     });
 
-    await test.step("Then both the search and the tab stay, in the field and in the address", async () => {
-      await expect(page).toHaveURL(`/?q=${SEARCH}&category=social`);
+    await test.step("Then both the search and the topic stay, in the field and in the address", async () => {
+      await expect(page).toHaveURL(`/?q=${SEARCH}&topic=history`);
       await expect(getSearchField(page)).toHaveValue(SEARCH);
-      await expectQuizzesAndTile(page, SOCIAL_TAB, [SEARCH_RESULT]);
+      await expectQuizzesAndTile(page, [SEARCH_RESULT]);
     });
   });
 
@@ -574,20 +521,23 @@ test.describe("Feature: Home page", () => {
 
       await test.step("Then every control still shows the choice and the same quizzes are listed", async () => {
         await expectToolbarShowsNarrowing(page, window);
-        await expectQuizzesAndTile(page, NARROWING.tab, NARROWING.quizzes);
+        await expectQuizzesAndTile(page, NARROWING.quizzes);
       });
 
       await test.step("When they open all quizzes from the tile", async () => {
         await main.getByRole("link", { name: ALL_QUIZZES_TILE }).click();
       });
 
-      await test.step("Then the list of all quizzes opens with the same search, tab, filters and order", async () => {
+      await test.step("Then the list of all quizzes opens with the same search, topic, filters and order", async () => {
         await expect(page).toHaveURL(`${LIST_PATH}?${NARROWING.address}`);
         await expect(
-          main.getByRole("heading", { level: 1, name: "Wszystkie quizy" }),
+          main.getByRole("heading", { level: 1, name: "Quizy" }),
         ).toBeVisible();
         await expectToolbarShowsNarrowing(page, window);
-        await expectListedQuizzes(page, NARROWING.tab, NARROWING.quizzes);
+        await expectListedQuizzes(
+          getQuizList(page, LIST_PATH),
+          NARROWING.quizzes,
+        );
       });
     });
   }

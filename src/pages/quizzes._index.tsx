@@ -3,7 +3,6 @@ import { useMemo } from "react";
 import type { MetaArgs } from "react-router";
 
 import { QuizList } from "@/components/quiz/QuizList/QuizList";
-import { QuizFinder } from "@/components/shared/QuizFinder/QuizFinder";
 import { SITE_NAME } from "@/constants/document";
 import { QUIZ_LIST_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
@@ -69,9 +68,8 @@ export const meta = ({ matches, loaderData }: MetaArgs<typeof loader>) => {
 
 // Every quiz of the site at /quizzes, which the header's "Quizy" and the
 // home page's tile of all quizzes lead to. The search and the filters live
-// in the address, so the tile lands on the list it promised. The quiz finder
-// comes first, under the heading; its answers are its own and leave the
-// filters of the list as they are. The page is prerendered without either.
+// in the address, so the tile lands on the list it promised. The page is
+// prerendered without them.
 export default function QuizListPage({ loaderData }: QuizListPageProps) {
   const { status, quizzes, retry } = useQuizCatalogue(loaderData);
   const listed = useMemo(
@@ -80,15 +78,8 @@ export default function QuizListPage({ loaderData }: QuizListPageProps) {
   );
 
   return (
-    <div className="mx-auto box-content max-w-300 px-4 pt-6 pb-16 md:pt-8 md:pb-24">
-      <QuizList
-        quizzes={listed}
-        status={status}
-        onRetry={retry}
-        intro={
-          <QuizFinder catalogue={listed} isLoading={status === "loading"} />
-        }
-      />
+    <div className="mx-auto box-content max-w-300 px-4 pt-4 pb-16 md:pt-6 md:pb-24">
+      <QuizList quizzes={listed} status={status} onRetry={retry} />
     </div>
   );
 }

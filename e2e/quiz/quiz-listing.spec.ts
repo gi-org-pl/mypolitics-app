@@ -9,23 +9,27 @@ import {
 } from "../layout/windows";
 import { mockEmptyQuizList } from "./mockEmptyQuizList";
 import {
-  expectListedQuizzes as expectQuizzesOfTab,
+  ALL_TOPICS,
+  chooseInMenu,
+  expectChosenTopic,
+  expectListedQuizzes as expectQuizzesOfList,
   expectToolbarShowsNarrowing,
-  FILTERS,
   getListedQuizCards,
+  getMenu,
   getSearchField,
+  getTopic,
   NARROWING,
   narrowQuizList,
+  pressInMenu,
   typeSearch,
 } from "./quizListToolbar";
 
 startWithDecidedConsent();
 
 const LIST_PATH = "/quizzes";
-const HEADING = "Wszystkie quizy";
+const HEADING = "Quizy";
 const EMPTY_HEADING = "Nie ma tu jeszcze żadnego quizu";
-const QUIZ_COUNT = "14 quizów";
-const ALL_TAB = "Wszystkie";
+const QUIZ_COUNT = "Pasuje 14 quizów";
 // Every quiz of the catalogue, the most popular first.
 const ALL_QUIZZES = [
   "Quiz Prezydencki 2025",
@@ -43,12 +47,28 @@ const ALL_QUIZZES = [
   "Polityka USA",
   "Test męskości",
 ];
-const IDENTITY_FILTER = /^Tożsamość/;
-const IDENTITY_CHIP = "Usuń filtr Wynik: Tożsamość";
+const RESULT_MENU = "Wynik";
+const IDENTITY = "Tożsamość";
 const IDENTITY_QUIZZES = ["Quiz Tożsamościowy"];
-const HISTORY_FILTER = /^Historia/;
-const HISTORY_CHIP = "Usuń filtr Temat: Historia";
+const HISTORY = "Historia";
 const HISTORY_QUIZZES = ["Polskie Lata 90.", "Kraje starożytne"];
+const WORLD = "Świat";
+const WORLD_QUIZZES = ["Polityka USA"];
+const ELECTIONS = "Wybory";
+const ELECTION_QUIZZES = [
+  "Quiz Prezydencki 2025",
+  "Eurowyborczy 2024",
+  "Warszawski Radar Wyborczy",
+  "Wyborczy 2023",
+];
+// Links shared while the lists had tabs and a quiz finder, and what they
+// lead to now.
+const EARLIER_LINKS = [
+  { search: "category=electoral", topic: ELECTIONS, quizzes: ELECTION_QUIZZES },
+  { search: "category=social", topic: ALL_TOPICS, quizzes: ALL_QUIZZES },
+  { search: "finder=world.party.short", topic: WORLD, quizzes: WORLD_QUIZZES },
+  { search: "finder=any.any.any", topic: ALL_TOPICS, quizzes: ALL_QUIZZES },
+];
 const MISSING_SEARCH = "kompas gospodarczy";
 const CLEAR_ALL = "Wyczyść wyszukiwanie i filtry";
 // A quiz the lists do not have: what the API's list says of it, and what only
@@ -77,17 +97,14 @@ const LIST_ADDRESS = /\/v1\/survey\?/;
 // prerendered HTML; a production build reports it by number.
 const HYDRATION_ERROR = /hydrat|Minified React error #(418|423|425)/i;
 
-// The quizzes of the list in their order, under the tab of all quizzes.
 const expectListedQuizzes = (page: Page, quizzes: string[]) =>
-  expectQuizzesOfTab(page, ALL_TAB, quizzes);
+  expectQuizzesOfList(page.getByRole("main"), quizzes);
 
 test.describe("Feature: The list of all quizzes", () => {
   for (const window of HAPPY_PATH_WINDOWS) {
     test(`Scenario: A visitor narrows all quizzes and keeps them on reload (${window.label})`, async ({
       page,
     }) => {
-      const main = page.getByRole("main");
-
       await test.step(`Given a user opens the list of all quizzes on a ${window.name}`, async () => {
         await page.setViewportSize(window.size);
         await openPage(page, LIST_PATH);
@@ -106,22 +123,13 @@ test.describe("Feature: The list of all quizzes", () => {
 
       await narrowQuizList(page, window, LIST_PATH);
 
-      await test.step("And a chip names each chosen filter", async () => {
-        for (const name of NARROWING.chips) {
-          await expect(main.getByRole("button", { name })).toBeVisible();
-        }
-      });
-
       await test.step("When they reload the page", async () => {
         await page.reload();
       });
 
       await test.step("Then every control still shows the choice and the same quizzes are listed", async () => {
         await expectToolbarShowsNarrowing(page, window);
-        for (const name of NARROWING.chips) {
-          await expect(main.getByRole("button", { name })).toBeVisible();
-        }
-        await expectQuizzesOfTab(page, NARROWING.tab, NARROWING.quizzes);
+        await expectListedQuizzes(page, NARROWING.quizzes);
       });
     });
   }
@@ -136,37 +144,27 @@ test.describe("Feature: The list of all quizzes", () => {
       await openPage(page, LIST_PATH);
     });
 
-    await test.step("Then every quiz is listed, the most popular first, under the count of all quizzes", async () => {
-      await expect(main.getByText(QUIZ_COUNT, { exact: true })).toBeVisible();
+    await test.step("Then every quiz is listed, the most popular first, and a screen reader hears how many", async () => {
+      await expect(main.getByRole("status")).toHaveText(QUIZ_COUNT);
       await expectListedQuizzes(page, ALL_QUIZZES);
     });
 
-    await test.step("When they choose a result kind in the filters", async () => {
-      await main.getByRole("button", { name: FILTERS }).click();
-      await main
-        .getByRole("group", { name: FILTERS })
-        .getByRole("button", { name: IDENTITY_FILTER })
-        .click();
-      await main.getByRole("button", { name: /^Pokaż/ }).click();
+    await test.step("When they choose a result kind in its menu", async () => {
+      await chooseInMenu(page, RESULT_MENU, IDENTITY);
     });
 
-    await test.step("Then the address holds it, a chip names it and only its quizzes are listed", async () => {
+    await test.step("Then the address and the menu hold it and only its quizzes are listed", async () => {
       await expect(page).toHaveURL(`${LIST_PATH}?result=identity`);
-      await expect(
-        main.getByRole("button", { name: IDENTITY_CHIP }),
-      ).toBeVisible();
+      await expect(getMenu(page, RESULT_MENU, IDENTITY)).toBeVisible();
       await expectListedQuizzes(page, IDENTITY_QUIZZES);
     });
 
-    await test.step("When they remove the chip", async () => {
-      await main.getByRole("button", { name: IDENTITY_CHIP }).click();
+    await test.step("When they press the same option again", async () => {
+      await pressInMenu(page, RESULT_MENU, IDENTITY);
     });
 
     await test.step("Then the address is plain again and every quiz is listed", async () => {
       await expect(page).toHaveURL(LIST_PATH);
-      await expect(
-        main.getByRole("button", { name: IDENTITY_CHIP }),
-      ).toHaveCount(0);
       await expectListedQuizzes(page, ALL_QUIZZES);
     });
   });
@@ -174,30 +172,59 @@ test.describe("Feature: The list of all quizzes", () => {
   test("Scenario: A visitor narrows all quizzes to a topic", async ({
     page,
   }) => {
-    const main = page.getByRole("main");
-
     await test.step("Given a user opens the list of all quizzes", async () => {
       await page.setViewportSize(LAPTOP_WINDOW.size);
       await openPage(page, LIST_PATH);
+      await expectChosenTopic(page, ALL_TOPICS);
     });
 
-    await test.step("When they choose a topic in the filters", async () => {
-      await main.getByRole("button", { name: FILTERS }).click();
-      await main
-        .getByRole("group", { name: FILTERS })
-        .getByRole("button", { name: HISTORY_FILTER })
-        .click();
-      await main.getByRole("button", { name: /^Pokaż/ }).click();
+    await test.step("When they choose a topic", async () => {
+      await getTopic(page, HISTORY).click();
     });
 
-    await test.step("Then the address holds it, a chip names it and only the quizzes of the topic are listed", async () => {
+    await test.step("Then the address holds it and only its quizzes are listed", async () => {
       await expect(page).toHaveURL(`${LIST_PATH}?topic=history`);
-      await expect(
-        main.getByRole("button", { name: HISTORY_CHIP }),
-      ).toBeVisible();
+      await expectChosenTopic(page, HISTORY);
       await expectListedQuizzes(page, HISTORY_QUIZZES);
     });
+
+    await test.step("When they choose another topic with the keyboard", async () => {
+      await getTopic(page, WORLD).focus();
+      await page.keyboard.press("Enter");
+    });
+
+    await test.step("Then it takes the place of the first one and keeps the focus", async () => {
+      await expect(page).toHaveURL(`${LIST_PATH}?topic=world`);
+      await expectChosenTopic(page, WORLD);
+      await expect(getTopic(page, WORLD)).toBeFocused();
+      await expectListedQuizzes(page, WORLD_QUIZZES);
+    });
+
+    await test.step("When they go back to all topics", async () => {
+      await getTopic(page, ALL_TOPICS).click();
+    });
+
+    await test.step("Then the address is plain again and every quiz is listed", async () => {
+      await expect(page).toHaveURL(LIST_PATH);
+      await expectListedQuizzes(page, ALL_QUIZZES);
+    });
   });
+
+  for (const { search, topic, quizzes } of EARLIER_LINKS) {
+    test(`Scenario: A visitor opens a link shared from an earlier version (${search})`, async ({
+      page,
+    }) => {
+      await test.step("When a user opens the link", async () => {
+        await page.setViewportSize(LAPTOP_WINDOW.size);
+        await openPage(page, `${LIST_PATH}?${search}`);
+      });
+
+      await test.step(`Then the topic "${topic}" is chosen and its quizzes are listed`, async () => {
+        await expectChosenTopic(page, topic);
+        await expectListedQuizzes(page, quizzes);
+      });
+    });
+  }
 
   test("Scenario: A visitor types a search of two words that finds nothing and clears it", async ({
     page,
@@ -248,10 +275,8 @@ test.describe("Feature: The list of all quizzes", () => {
       await openPage(page, `${LIST_PATH}?result=identity`);
     });
 
-    await test.step("Then the chip names the filter, only its quizzes are listed and the page came to life without a hydration error", async () => {
-      await expect(
-        page.getByRole("main").getByRole("button", { name: IDENTITY_CHIP }),
-      ).toBeVisible();
+    await test.step("Then the menu names the filter, only its quizzes are listed and the page came to life without a hydration error", async () => {
+      await expect(getMenu(page, RESULT_MENU, IDENTITY)).toBeVisible();
       await expectListedQuizzes(page, IDENTITY_QUIZZES);
       expect(errors.filter((error) => HYDRATION_ERROR.test(error))).toEqual([]);
     });
@@ -305,7 +330,7 @@ test.describe("Feature: The list of all quizzes", () => {
     await test.step("Then every quiz is listed, the new one with what the list says of it", async () => {
       await expect(card).toHaveAccessibleDescription("17 pytań");
       await expect(card).toHaveAttribute("href", "/quizzes/kraje-azji");
-      await expect(getListedQuizCards(page, ALL_TAB)).toHaveCount(
+      await expect(getListedQuizCards(page.getByRole("main"))).toHaveCount(
         ALL_QUIZZES.length + 1,
       );
     });

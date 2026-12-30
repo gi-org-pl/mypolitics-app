@@ -22,7 +22,7 @@ export const QuizFilterFooter = ({
       <button
         type="button"
         onClick={onClear}
-        className={`px-1 text-sm leading-5 font-bold text-gi-primary underline ${FOCUS_CLASS_NAME}`}
+        className={`min-h-11 px-1 text-sm leading-5 font-bold text-gi-primary underline ${FOCUS_CLASS_NAME}`}
       >
         <Trans>Wyczyść</Trans>
       </button>
@@ -30,7 +30,7 @@ export const QuizFilterFooter = ({
         type="primary"
         variant="primary"
         onClick={onDone}
-        className={`h-10 px-4 text-sm font-bold ${FORCED_COLORS_BORDER_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
+        className={`h-11 px-4 text-sm font-bold ${FORCED_COLORS_BORDER_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
       >
         {t({
           message: plural(resultCount, {

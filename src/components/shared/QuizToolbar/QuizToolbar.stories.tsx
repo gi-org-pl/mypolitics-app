@@ -4,6 +4,7 @@ import { fn, userEvent, within } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import { DEFAULT_QUIZ_FILTERS } from "@/constants/quiz-filters";
+import { QUIZ_LIST_HEADING_CLASS_NAME } from "@/constants/quiz-list";
 import type { QuizFilters } from "@/types/quiz-filters";
 
 import { QuizToolbar } from "./QuizToolbar";
@@ -60,6 +61,7 @@ const meta = {
     filters: DEFAULT_QUIZ_FILTERS,
     counts: COUNTS,
     resultCount: 13,
+    children: <h2 className={QUIZ_LIST_HEADING_CLASS_NAME}>Quizy</h2>,
     onChange: fn(),
   },
 } satisfies Meta<typeof QuizToolbar>;
@@ -75,7 +77,6 @@ export const WithActiveFilters: Story = {
     filters: {
       ...DEFAULT_QUIZ_FILTERS,
       query: "lata",
-      category: "social",
       resultKinds: ["identity"],
       tags: ["history"],
     },
@@ -83,18 +84,22 @@ export const WithActiveFilters: Story = {
   },
 };
 
-const openFilters: Story["play"] = async ({ canvasElement }) => {
-  await userEvent.click(
-    within(canvasElement).getByRole("button", { name: /^Filtry/ }),
-  );
-};
-
-export const FiltersOpen: Story = {
+export const MenuOpen: Story = {
   args: {
     filters: { ...DEFAULT_QUIZ_FILTERS, resultKinds: ["identity"] },
     resultCount: 2,
   },
-  play: openFilters,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole("button", { name: /^Wynik/ }),
+    );
+  },
+};
+
+// Before the quizzes are read there is nothing to count: every topic takes
+// its place, and the options have no counts.
+export const WithoutCounts: Story = {
+  args: { counts: undefined, resultCount: 0 },
 };
 
 export const Phone: Story = {
@@ -107,7 +112,11 @@ export const PhoneWithActiveFilter: Story = {
 };
 
 export const PhoneSheet: Story = {
-  args: FiltersOpen.args,
+  args: MenuOpen.args,
   globals: { viewport: { value: "iphone6" } },
-  play: openFilters,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole("button", { name: /^Filtry/ }),
+    );
+  },
 };
