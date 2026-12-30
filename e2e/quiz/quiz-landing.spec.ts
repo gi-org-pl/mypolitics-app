@@ -307,15 +307,15 @@ test.describe("Feature: The landing page of a quiz", () => {
       await openPage(page, "/quizzes/kraje-starozytne");
     });
 
-    await test.step("Then three quizzes are offered, the most popular of its kind first: the identity quiz", async () => {
+    await test.step("Then three quizzes are offered, the most popular of its kind first", async () => {
       await expect(similar.getByRole("link")).toHaveCount(3);
       await expect(similar.getByRole("link").first()).toHaveAccessibleName(
-        "Quiz Tożsamościowy",
+        "Orientacja seksualna",
       );
     });
 
     await test.step("When they open the identity quiz", async () => {
-      await similar.getByRole("link").first().click();
+      await similar.getByRole("link", { name: "Quiz Tożsamościowy" }).click();
     });
 
     await test.step("Then its landing page opens", async () => {

@@ -8,17 +8,9 @@ import type { QuizCardFacts } from "@/types/quiz-catalogue";
 export const QUIZ_CARD_FACTS: Readonly<Record<string, QuizCardFacts>> = {
   // Its candidates are parties in its data.
   prezydencki2025: { orientationType: "party" },
-  "test-polityczny-lat-90": { earlierTakers: 25_000 },
-  "eurowyborczy-2024": { logoUrl: eurowyborczyLogo, earlierTakers: 40_000 },
-  "warszawski-radar-wyborczy": { logoUrl: radarLogo, earlierTakers: 40_000 },
-  "wyborczy-2023": { logoUrl: wyborczyLogo, earlierTakers: 40_000 },
-  "test-filozoficzny": { earlierTakers: 30_000 },
-  "kraje-starozytne": { earlierTakers: 20_000 },
-  "preferencje-muzyczne": { earlierTakers: 15_000 },
-  "600-pytan": { earlierTakers: 10_000 },
+  "eurowyborczy-2024": { logoUrl: eurowyborczyLogo },
+  "warszawski-radar-wyborczy": { logoUrl: radarLogo },
+  "wyborczy-2023": { logoUrl: wyborczyLogo },
   // Its four orientations are parties in its data.
-  "test-na-orientacje-seksualna": {
-    orientationType: "party",
-    earlierTakers: 12_000,
-  },
+  "test-na-orientacje-seksualna": { orientationType: "party" },
 };

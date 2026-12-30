@@ -32,20 +32,20 @@ const EMPTY_HEADING = "Nie ma tu jeszcze żadnego quizu";
 const QUIZ_COUNT = "Pasuje 14 quizów";
 // Every quiz of the catalogue, the most popular first.
 const ALL_QUIZZES = [
+  "Wyborczy 2023",
   "Quiz Prezydencki 2025",
+  "Orientacja seksualna",
   "Quiz Tożsamościowy",
   "Eurowyborczy 2024",
-  "Warszawski Radar Wyborczy",
-  "Wyborczy 2023",
   "Filozoficzny",
-  "Polskie Lata 90.",
-  "Kraje starożytne",
-  "Test preferencji muzycznych",
-  "Orientacja seksualna",
   "600+ pytań",
-  "2137values",
-  "Polityka USA",
+  "Test preferencji muzycznych",
+  "Polskie Lata 90.",
   "Test męskości",
+  "2137values",
+  "Warszawski Radar Wyborczy",
+  "Kraje starożytne",
+  "Polityka USA",
 ];
 const RESULT_MENU = "Wynik";
 const IDENTITY = "Tożsamość";
@@ -56,10 +56,10 @@ const WORLD = "Świat";
 const WORLD_QUIZZES = ["Polityka USA"];
 const ELECTIONS = "Wybory";
 const ELECTION_QUIZZES = [
+  "Wyborczy 2023",
   "Quiz Prezydencki 2025",
   "Eurowyborczy 2024",
   "Warszawski Radar Wyborczy",
-  "Wyborczy 2023",
 ];
 // Links shared while the lists had tabs and a quiz finder, and what they
 // lead to now.
