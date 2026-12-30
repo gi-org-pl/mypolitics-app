@@ -3,7 +3,10 @@ import { useRef } from "react";
 
 import { MyQuizAlert } from "@/components/editor/MyQuizAlert/MyQuizAlert";
 import { PHONE_MEDIA_QUERY } from "@/constants/layout";
-import { MY_QUIZZES_IMPORT_MESSAGES } from "@/constants/my-quizzes";
+import {
+  MY_QUIZZES_FILES_IMPORT_MESSAGES,
+  MY_QUIZZES_IMPORT_MESSAGES,
+} from "@/constants/my-quizzes";
 import { useMediaQuery } from "@/utils/dom/useMediaQuery";
 import { useRemovalFocus } from "@/utils/dom/useRemovalFocus";
 import { getMyQuizKey } from "@/utils/my-quizzes/getMyQuizKey";
@@ -20,8 +23,8 @@ import { useMyQuizzesView } from "./utils/useMyQuizzesView";
 // "Moje quizy" (/editor): every quiz of the author in one list - the drafts
 // of this browser and the quizzes of the account - each as the quiz card it
 // will become, with its status and its "more" menu. What needs the author
-// comes first. On a phone the cards are rows. A quiz file read from the
-// title row joins the list as a draft of this browser. A deleted quiz leaves
+// comes first. On a phone the cards are rows. Quiz files read from the
+// title row join the list as drafts of this browser. A deleted quiz leaves
 // the focus to the quiz beside it, the last one to the list.
 export const MyQuizzes = ({
   state,
@@ -63,13 +66,20 @@ export const MyQuizzes = ({
         isImporting={fileImport.isImporting}
         onImport={fileImport.pick}
       />
-      {fileImport.problem && (
+      {fileImport.failures.map((failure) => (
         <MyQuizAlert
-          message={i18n._(MY_QUIZZES_IMPORT_MESSAGES[fileImport.problem])}
+          key={failure.problem}
+          message={i18n._(
+            fileImport.isBatch
+              ? MY_QUIZZES_FILES_IMPORT_MESSAGES[failure.problem](
+                  failure.fileNames.join(", "),
+                )
+              : MY_QUIZZES_IMPORT_MESSAGES[failure.problem],
+          )}
           isFramed
-          onDismiss={fileImport.dismiss}
+          onDismiss={() => fileImport.dismiss(failure)}
         />
-      )}
+      ))}
       {view.hasFilters && (
         <MyQuizzesToolbar
           counts={view.counts}

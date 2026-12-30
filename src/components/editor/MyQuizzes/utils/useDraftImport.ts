@@ -1,38 +1,47 @@
 import { useCallback, useState } from "react";
 
 import type { DraftImportResult } from "@/types/draft-file";
-import type { MyQuizzesImportProblem } from "@/types/my-quizzes";
+import type { MyQuizzesImportFailure } from "@/types/my-quizzes";
 
-// Reads a quiz file the author picked into this browser's drafts; the list
-// shows the new draft through the store. A file that is not a quiz of the
-// editor, one saved by a newer editor, and a browser that will not store it
-// each have their own words; any other failure counts as not a quiz.
+import { groupImportFailures } from "./groupImportFailures";
+
+// Reads the quiz files the author picked into this browser's drafts, one
+// after another; the list shows each new draft through the store. A file that
+// fails does not stop the ones after it: the failures are told together, once
+// every file was tried.
 export const useDraftImport = (
   importFile: (file: File) => Promise<DraftImportResult>,
 ) => {
   const [isImporting, setIsImporting] = useState(false);
-  const [problem, setProblem] = useState<MyQuizzesImportProblem>();
+  const [failures, setFailures] = useState<MyQuizzesImportFailure[]>([]);
+  const [isBatch, setIsBatch] = useState(false);
 
   const pick = useCallback(
-    async (file: File) => {
+    async (files: File[]) => {
+      const results: { fileName: string; result: DraftImportResult }[] = [];
+
       setIsImporting(true);
-      setProblem(undefined);
-      const imported = await importFile(file).catch(
-        (): DraftImportResult => ({ ok: false, error: "storage" }),
-      );
+      setIsBatch(files.length > 1);
+      setFailures([]);
+      for (const file of files) {
+        results.push({
+          fileName: file.name,
+          result: await importFile(file).catch(
+            (): DraftImportResult => ({ ok: false, error: "storage" }),
+          ),
+        });
+      }
 
       setIsImporting(false);
-      if (imported.ok) return;
-
-      setProblem(
-        imported.error === "newer-version" || imported.error === "storage"
-          ? imported.error
-          : "not-a-quiz",
-      );
+      setFailures(groupImportFailures(results));
     },
     [importFile],
   );
-  const dismiss = useCallback(() => setProblem(undefined), []);
+  const dismiss = useCallback(
+    (failure: MyQuizzesImportFailure) =>
+      setFailures((shown) => shown.filter((other) => other !== failure)),
+    [],
+  );
 
-  return { isImporting, problem, pick, dismiss };
+  return { isImporting, isBatch, failures, pick, dismiss };
 };
