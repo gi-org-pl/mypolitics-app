@@ -115,7 +115,7 @@ const EDITOR_LINE =
 const EDITOR_EXAMPLES = [
   { group: "Gmina", quiz: "Skąd energia dla naszej gminy?" },
   { group: "Klasa", quiz: "Kim jesteś w „Lalce”?" },
-  { group: "Zespół", quiz: "Jaki z Ciebie wolontariusz?" },
+  { group: "Zespół", quiz: "Jakim jesteś wolontariuszem?" },
   { group: "Znajomi", quiz: "Góry czy plaża?" },
 ];
 const EDITOR_REPORT = "Raport z zebranych wyników";

@@ -38,13 +38,15 @@ const scoreAnswers = (answers: SentAnswer[]): OrientationScore[] =>
   });
 
 // Stands in for the API that has the European election quiz, for a visitor
-// who is signed out: a result handed in is scored, as the API does it.
+// who is signed out: a result handed in is scored, as the API does it. The quiz
+// carries the given tags.
 export const mockEuropeanElectionApi = async (
   page: Page,
+  tags: string[] = [],
 ): Promise<SurveyApiMock> => {
   const mock = await mockSurveyApi(
     page,
-    europeanElectionSurveyFixture,
+    { ...europeanElectionSurveyFixture, tags },
     europeanElectionSectionsFixture,
     scoreAnswers,
   );

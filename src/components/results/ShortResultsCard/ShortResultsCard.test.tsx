@@ -1,6 +1,7 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { FUNDING_MARKS } from "@/constants/funding";
 import type { ShortResults } from "@/types/short-results";
 import { getQuizBackground } from "@/utils/quiz-background/getQuizBackground";
 import {
@@ -18,6 +19,10 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { ShortResultsCard } from "./ShortResultsCard";
 import { CARD_BACKGROUND_FRAME } from "./ShortResultsCard.constants";
+import { getPanelFade } from "./utils/getPanelFade";
+
+const FM_SENTENCE =
+  "Sfinansowano ze środków Narodowego Instytutu Wolności – Centrum Rozwoju Społeczeństwa Obywatelskiego w ramach Rządowego Programu Fundusz Młodzieżowy na lata 2022–2033";
 
 const SLOTS = [
   "short-results-identity",
@@ -28,14 +33,21 @@ const SLOTS = [
   "short-results-branding",
 ];
 
-const renderCard = (results: ShortResults, quizName = "Test poglądów") =>
+const renderCard = (
+  results: ShortResults,
+  quizName = "Test poglądów",
+  tags?: string[],
+) =>
   renderWithI18n(
     <ShortResultsCard
       results={results}
       quizName={quizName}
       background={shortResultsBackground}
+      tags={tags}
     />,
   );
+
+const queryFunding = () => screen.queryByTestId("short-results-funding");
 
 const getSlots = (container: HTMLElement) =>
   [...container.querySelectorAll("[data-testid]")]
@@ -71,6 +83,55 @@ describe("<ShortResultsCard />", () => {
           "Zieloni, Równość",
         ].join(". "),
       );
+    });
+  });
+
+  describe("given a quiz that a programme paid for", () => {
+    it.each([
+      ["funding-fm", FUNDING_MARKS.fm],
+      ["funding-proo", FUNDING_MARKS.proo],
+    ])("ends with the signs of the programme of %s", (tag, { shortSet }) => {
+      renderCard(fullShortResults, "Test poglądów", ["history", tag]);
+
+      const signs = queryFunding()?.querySelectorAll("img");
+
+      expect(signs).toHaveLength(1);
+      expect(signs?.[0]).toHaveAttribute("src", shortSet);
+      expect(
+        screen
+          .getByTestId("short-results-branding")
+          .compareDocumentPosition(queryFunding() as HTMLElement),
+      ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+
+    it("is white above the signs already, where the branding stands", () => {
+      renderCard(fullShortResults, "Test poglądów", ["funding-fm"]);
+
+      expect(
+        screen
+          .getByTestId("short-results-panel-fade")
+          .style.getPropertyValue("--fade-end"),
+      ).toBe(getPanelFade(true, 1).end);
+    });
+
+    it("says who paid at the end of its description", () => {
+      renderCard(minimalShortResults, "Test poglądów", ["funding-fm"]);
+
+      expect(getDescription()).toBe(
+        `Skrócone wyniki: Test poglądów. Poprawne 73%, Niepoprawne 27%. ${FM_SENTENCE}`,
+      );
+    });
+  });
+
+  describe("given a quiz without a funding tag", () => {
+    it.each([
+      ["no tags", undefined],
+      ["other tags", ["history", "listing", "funding-unknown"]],
+    ])("has no marking (%s)", (_, tags) => {
+      renderCard(fullShortResults, "Test poglądów", tags);
+
+      expect(queryFunding()).not.toBeInTheDocument();
+      expect(getDescription()).not.toContain("Sfinansowano");
     });
   });
 

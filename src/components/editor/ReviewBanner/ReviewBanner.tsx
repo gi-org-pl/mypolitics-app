@@ -10,11 +10,10 @@ import type { ReviewBannerProps } from "./ReviewBanner.types";
 
 // Above the tabs: while the quiz waits for review, that it waits, what is
 // checked and that editing comes back after withdrawing (one short line on a
-// phone) - or, for an admin session's send, which no account's list shows,
-// the link to the quiz in the moderation panel instead of the explanation;
-// for such a quiz published from here, that it is published, with the same
-// link; once it is a draft again, the note the review left, until the next
-// send. Nothing otherwise.
+// phone) - or, for an admin session's send, the link to the quiz in the
+// moderation panel instead of the explanation; for such a quiz published from
+// here, that it is published, with the same link; once it is a draft again,
+// the note the review left, until the next send. Nothing otherwise.
 export const ReviewBanner = ({
   status,
   note,

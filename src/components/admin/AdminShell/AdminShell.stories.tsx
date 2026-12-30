@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 
+import { ADMIN_PANEL_TABS } from "@/constants/admin";
 import type { AdminTab } from "@/types/admin";
 
 import { AdminShell } from "./AdminShell";
@@ -27,5 +28,5 @@ export const Quizzes: Story = {};
 
 export const Accounts: Story = { args: { tab: "accounts" } };
 
-// A reviewer who is not an admin: the quizzes only, without tabs.
-export const Reviewer: Story = { args: { tabs: ["quizzes"] } };
+// A reviewer who is not an admin: without the accounts.
+export const Reviewer: Story = { args: { tabs: ADMIN_PANEL_TABS.reviewer } };

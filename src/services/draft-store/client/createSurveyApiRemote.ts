@@ -64,12 +64,12 @@ const fail = (
 // creator whose draft another account keeps, and for a quiz in a language
 // the API does not have. An admin session sends like a
 // creator, except that the API gives its new survey no owner: the survey is
-// then read by its id, not from the account's list, and the moderation panel
-// is where it is found. The logo and the banner go to the API only from an
-// admin. An admin session can also replace a published quiz with a draft
+// then read by its id, not from the account's list, and the admin is made its
+// owner (`claimSenderDraft`). The logo and the banner go to the API only from
+// an admin. An admin session can also replace a published quiz with a draft
 // read from it, as its new version (`publishVersion`). Only a creator's
 // session keeps a draft on the account as it is edited (`save`): an admin's
-// draft would become a survey without an owner on every change.
+// draft goes there with its send.
 export const createSurveyApiRemote = (
   http: AxiosInstance,
   createId: () => string = createDraftId,
@@ -103,6 +103,11 @@ export const createSurveyApiRemote = (
       return fail("forbidden");
 
     const accountId = isAdmin ? known?.accountId : account.id;
+    const sender = {
+      accountId: account.id,
+      isAdmin,
+      isAuthor: !known?.accountId || known.accountId === account.id,
+    };
 
     const built = toSurveyPayload(draft);
 
@@ -119,7 +124,7 @@ export const createSurveyApiRemote = (
         { ...known, attempt: known.attempt },
         {
           read: read ?? getSurveyDraft,
-          sender: { accountId: account.id, isAdmin },
+          sender,
         },
       ).catch((error: unknown) => fail(toRemoteError(error)));
 
@@ -167,7 +172,7 @@ export const createSurveyApiRemote = (
                 progress = { ...started, accountId };
                 onProgress?.({ ...progress, attempt: payload });
               },
-              sender: { accountId: account.id, isAdmin },
+              sender,
             });
 
       progress = { ...written, accountId };
@@ -262,8 +267,8 @@ export const createSurveyApiRemote = (
       };
     },
 
-    // An admin session reads each copy by its id: what it sent has no owner,
-    // so the account's list does not have it.
+    // An admin session reads each copy by its id: the account's list lacks a
+    // copy the admin does not own.
     statuses: async (surveyIds) => {
       try {
         const account = await getCurrentAccount(http);

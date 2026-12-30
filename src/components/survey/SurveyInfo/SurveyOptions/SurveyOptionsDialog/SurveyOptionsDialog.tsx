@@ -1,0 +1,46 @@
+import { Modal } from "@gi-org-pl/athena";
+import { Trans, useLingui } from "@lingui/react/macro";
+
+import { DialogPortal } from "@/components/shared/DialogPortal/DialogPortal";
+import {
+  INFO_DIALOG_CLASS_NAME,
+  INFO_DIALOG_SHEET_CLASS_NAME,
+  INFO_DIALOG_STICKY_HEADER_CLASS_NAME,
+  INFO_DIALOG_TITLE_CLASS_NAME,
+} from "@/constants/dialog";
+
+import { CheckpointsOption } from "./CheckpointsOption/CheckpointsOption";
+import type { SurveyOptionsDialogProps } from "./SurveyOptionsDialog.types";
+
+// The options of the quiz being taken, one block under another: a new option
+// is a new block. A change counts at once, so there is nothing to confirm.
+export const SurveyOptionsDialog = ({
+  areCheckpointsOn,
+  onCheckpointsChange,
+  onClose,
+}: SurveyOptionsDialogProps) => {
+  const { t } = useLingui();
+
+  return (
+    <DialogPortal>
+      <Modal
+        closeLabel={t`Zamknij okno`}
+        isOpen
+        onClose={onClose}
+        className={`${INFO_DIALOG_CLASS_NAME} ${INFO_DIALOG_SHEET_CLASS_NAME} ${INFO_DIALOG_STICKY_HEADER_CLASS_NAME}`}
+        title={
+          <span className={INFO_DIALOG_TITLE_CLASS_NAME}>
+            <Trans>Opcje quizu</Trans>
+          </span>
+        }
+      >
+        <div className="flex w-full flex-col gap-2">
+          <CheckpointsOption
+            isOn={areCheckpointsOn}
+            onChange={onCheckpointsChange}
+          />
+        </div>
+      </Modal>
+    </DialogPortal>
+  );
+};

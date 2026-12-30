@@ -6,8 +6,8 @@ import type { AdminShellProps } from "./AdminShell.types";
 import { AdminShellTabs } from "./AdminShellTabs/AdminShellTabs";
 
 // The moderation panel: its heading, the tabs of the parts the moderator has
-// - the quizzes to review, and the accounts for an admin - and the part that
-// is open. A moderator with one part gets it without tabs.
+// - the quizzes to review, their statistics, and the accounts for an admin -
+// and the part that is open. A moderator with one part gets it without tabs.
 export const AdminShell = ({
   tab,
   tabs = ADMIN_PANEL_TABS.admin,

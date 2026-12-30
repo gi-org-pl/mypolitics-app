@@ -88,7 +88,7 @@ describe("<NolanIllustration />", () => {
       renderWithI18n(<NolanIllustration />);
 
       const group = screen.getByRole("group", {
-        name: "Kompas: kropka pokazuje Twoje miejsce na dwóch osiach, a ćwiartka, w której stoi, je nazywa.",
+        name: "Kompas: kropka pokazuje miejsce wyniku na dwóch osiach, a ćwiartka, w której stoi, je nazywa.",
       });
 
       expect(screen.getAllByRole("button")).toHaveLength(4);
