@@ -13,7 +13,7 @@ import { useSlugAddField } from "./utils/useSlugAddField";
 // has, the limit) under it while there is text. The button, as tall as the
 // field and level with it beside it, adds it; once the API keeps it the
 // field is emptied, and when the API refuses it the text stays to be
-// corrected. It starts with the proposal it is given.
+// corrected. It starts empty: text that looks entered is not saved yet.
 export const AdminQuizSlugAdd = (props: AdminQuizSlugAddProps) => {
   const { t, i18n } = useLingui();
   const field = useSlugAddField(props);

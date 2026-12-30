@@ -21,7 +21,7 @@ type Story = StoryObj<typeof AdminQuizSlugs>;
 // Three addresses: the main one first, the old ones still open the quiz.
 export const WithSlugs: Story = {};
 
-// No address yet: the field proposes the title as a slug.
+// No address yet: the title is offered as a slug to add; the field is empty.
 export const Proposal: Story = { args: { slugs: [] } };
 
 // A save running: the actions wait.

@@ -13,7 +13,6 @@ const setup = (props: Partial<AdminQuizSlugAddProps> = {}) => {
   const hook = renderHook(() =>
     useSlugAddField({
       slugs: [],
-      proposal: "woda",
       isSaving: false,
       onAdd,
       ...props,
@@ -24,12 +23,12 @@ const setup = (props: Partial<AdminQuizSlugAddProps> = {}) => {
 };
 
 describe("useSlugAddField()", () => {
-  describe("given a proposal", () => {
-    it("starts with it, with nothing against it", () => {
+  describe("at the start", () => {
+    it("is empty, which cannot be added", () => {
       const { result } = setup();
 
-      expect(result.current.value).toBe("woda");
-      expect(result.current.problem).toBeUndefined();
+      expect(result.current.value).toBe("");
+      expect(result.current.problem).toBe("empty");
     });
   });
 
@@ -63,6 +62,7 @@ describe("useSlugAddField()", () => {
     it("keeps the text to be corrected", async () => {
       const { result } = setup({ onAdd: vi.fn(async () => false) });
 
+      act(() => result.current.change("woda"));
       await act(async () => result.current.submit(submitEvent()));
 
       expect(result.current.value).toBe("woda");
@@ -73,6 +73,7 @@ describe("useSlugAddField()", () => {
     it("sends nothing", async () => {
       const { result, onAdd } = setup({ slugs: ["woda"] });
 
+      act(() => result.current.change("woda"));
       await act(async () => result.current.submit(submitEvent()));
 
       expect(result.current.problem).toBe("duplicate");
@@ -84,6 +85,7 @@ describe("useSlugAddField()", () => {
     it("sends nothing", async () => {
       const { result, onAdd } = setup({ isSaving: true });
 
+      act(() => result.current.change("woda"));
       await act(async () => result.current.submit(submitEvent()));
 
       expect(onAdd).not.toHaveBeenCalled();

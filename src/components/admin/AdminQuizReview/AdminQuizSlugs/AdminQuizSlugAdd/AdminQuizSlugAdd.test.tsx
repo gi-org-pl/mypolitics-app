@@ -11,13 +11,7 @@ const renderAdd = (
   const onAdd = vi.fn(async () => true);
 
   renderWithI18n(
-    <AdminQuizSlugAdd
-      slugs={[]}
-      proposal="jak-oszczedzac-wode"
-      isSaving={false}
-      onAdd={onAdd}
-      {...props}
-    />,
+    <AdminQuizSlugAdd slugs={[]} isSaving={false} onAdd={onAdd} {...props} />,
   );
 
   return {
@@ -28,19 +22,20 @@ const renderAdd = (
 };
 
 describe("<AdminQuizSlugAdd />", () => {
-  describe("given a proposal", () => {
-    it("fills the field with it after the path of the quiz pages", () => {
+  describe("at the start", () => {
+    it("is empty, with nothing to add", () => {
       const { field, button } = renderAdd();
 
-      expect(field).toHaveValue("jak-oszczedzac-wode");
-      expect(screen.getByText("/quizzes/")).toBeInTheDocument();
-      expect(button).toBeEnabled();
+      expect(field).toHaveValue("");
+      expect(button).toBeDisabled();
     });
   });
 
-  describe("when the proposal is added", () => {
+  describe("when an address is typed and added", () => {
     it("passes it on and empties the field once it is kept", async () => {
       const { field, button, onAdd } = renderAdd();
+
+      fireEvent.change(field, { target: { value: "jak-oszczedzac-wode" } });
 
       await act(async () => fireEvent.click(button));
 
@@ -68,7 +63,7 @@ describe("<AdminQuizSlugAdd />", () => {
 
   describe("given an empty field", () => {
     it("says nothing and adds nothing", () => {
-      const { button } = renderAdd({ proposal: "" });
+      const { button } = renderAdd();
 
       expect(button).toBeDisabled();
       expect(screen.queryByText(/Użyj/)).toBeNull();
@@ -77,7 +72,9 @@ describe("<AdminQuizSlugAdd />", () => {
 
   describe("while a save runs", () => {
     it("adds nothing", () => {
-      const { button } = renderAdd({ isSaving: true });
+      const { field, button } = renderAdd({ isSaving: true });
+
+      fireEvent.change(field, { target: { value: "woda" } });
 
       expect(button).toBeDisabled();
     });

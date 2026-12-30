@@ -42,13 +42,62 @@ describe("<AdminQuizSlugs />", () => {
   });
 
   describe("given a quiz without slugs", () => {
-    it("lists nothing and proposes the title as a slug", () => {
+    it("lists nothing, leaves the field empty and offers the title as a slug to add", () => {
       const { section } = renderSlugs({ slugs: [] });
 
       expect(within(section).queryByRole("list")).toBeNull();
       expect(
         within(section).getByRole("textbox", { name: "Nowy adres" }),
-      ).toHaveValue("jak-oszczedzac-wode-w-miescie");
+      ).toHaveValue("");
+      expect(
+        within(section).getByRole("button", {
+          name: "Dodaj adres: /quizzes/jak-oszczedzac-wode-w-miescie",
+        }),
+      ).toBeEnabled();
+    });
+
+    it("offers nothing when the title gives no valid address", () => {
+      renderSlugs({ slugs: [], title: "???" });
+
+      expect(
+        screen.queryByRole("button", { name: /^Dodaj adres: / }),
+      ).toBeNull();
+    });
+
+    it("saves the offered address with one press and focuses the section", async () => {
+      const { onChange, section } = renderSlugs({ slugs: [] });
+
+      await act(async () =>
+        fireEvent.click(
+          screen.getByRole("button", {
+            name: "Dodaj adres: /quizzes/jak-oszczedzac-wode-w-miescie",
+          }),
+        ),
+      );
+
+      expect(onChange).toHaveBeenCalledWith(["jak-oszczedzac-wode-w-miescie"]);
+      expect(section).toHaveFocus();
+    });
+
+    it("keeps the focus where it is when the save is refused", async () => {
+      const { section } = renderSlugs({
+        slugs: [],
+        onChange: vi.fn(async () => false),
+      });
+      const offer = screen.getByRole("button", { name: /^Dodaj adres: / });
+
+      offer.focus();
+      await act(async () => fireEvent.click(offer));
+
+      expect(section).not.toHaveFocus();
+    });
+
+    it("fades the offer while a save runs", () => {
+      renderSlugs({ slugs: [], isSaving: true });
+
+      expect(
+        screen.getByRole("button", { name: /^Dodaj adres: / }),
+      ).toBeDisabled();
     });
   });
 
