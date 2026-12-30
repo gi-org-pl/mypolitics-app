@@ -10,8 +10,8 @@ import {
   EDU_GUIDE_FILE_ID,
   EDU_SCENARIOS,
 } from "@/constants/edu";
+import { EDU_GUIDE_LINK_PATH } from "@/constants/edu-guide";
 import { HOME_PRESS } from "@/constants/home";
-import { PATHS } from "@/constants/paths";
 import { getLandingQuizzes } from "@/utils/editor-landing/getLandingQuizzes";
 import { useStartQuiz } from "@/utils/editor-landing/useStartQuiz";
 import { getListedDownloads } from "@/utils/edu/getListedDownloads";
@@ -84,7 +84,7 @@ export const EditorLandingPage = ({ persona }: EditorLandingPageProps) => {
       {persona.hasGuide && (
         <EduGuideTeaser
           scenarios={EDU_SCENARIOS.slice(0, 3)}
-          guidePath={PATHS.eduGuide}
+          guidePath={EDU_GUIDE_LINK_PATH}
           guideUrl={GUIDE_URL}
         />
       )}

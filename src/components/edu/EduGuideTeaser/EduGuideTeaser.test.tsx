@@ -8,12 +8,12 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { EduGuideTeaser } from "./EduGuideTeaser";
 
-const renderTeaser = (guideUrl?: string) =>
+const renderTeaser = (guideUrl?: string, hasGuidePath = true) =>
   renderWithI18n(
     <MemoryRouter>
       <EduGuideTeaser
         scenarios={EDU_SCENARIOS.slice(0, 3)}
-        guidePath={PATHS.eduGuide}
+        guidePath={hasGuidePath ? PATHS.eduGuide : undefined}
         guideUrl={guideUrl}
       />
     </MemoryRouter>,
@@ -37,6 +37,21 @@ describe("<EduGuideTeaser />", () => {
       expect(
         screen.getByRole("link", { name: "Zobacz wszystkie materiały" }),
       ).toHaveAttribute("href", PATHS.eduGuide);
+    });
+  });
+
+  describe("given no path of the guide's page", () => {
+    it("lists the scenarios and has no link to the page", () => {
+      renderTeaser(undefined, false);
+
+      const section = screen.getByRole("region", {
+        name: "Dla nauczycieli i liderów",
+      });
+
+      expect(within(section).getAllByRole("listitem")).toHaveLength(3);
+      expect(
+        screen.queryByRole("link", { name: "Zobacz wszystkie materiały" }),
+      ).not.toBeInTheDocument();
     });
   });
 

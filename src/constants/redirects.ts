@@ -4,6 +4,7 @@ import type {
   LegacyRedirect,
 } from "../types/redirects";
 
+import { EDU_GUIDE_PUBLISHED } from "./edu-guide";
 import { PATHS } from "./paths";
 
 // The redirect map of the legacy addresses (#292), one entry per address, to
@@ -137,7 +138,11 @@ const RENAMED_PATH_REDIRECTS: LegacyPathRedirect[] = [
     to: `${PATHS.editorLanding}/$1`,
     keepQuery: true,
   },
-  { pattern: /^\/edu\/poradnik\/?$/i, to: PATHS.eduGuide, keepQuery: true },
+  {
+    pattern: /^\/edu\/poradnik\/?$/i,
+    to: EDU_GUIDE_PUBLISHED ? PATHS.eduGuide : PATHS.edu,
+    keepQuery: true,
+  },
   {
     pattern: /^\/edu\/demokracja-mlodych-2027\/?$/i,
     to: PATHS.eduSurvey,

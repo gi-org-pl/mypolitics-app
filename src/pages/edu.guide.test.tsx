@@ -2,10 +2,12 @@ import { screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
+import { EDU_GUIDE_PUBLISHED } from "@/constants/edu-guide";
+import { PATHS } from "@/constants/paths";
 import { getPreparedQuizEntries } from "@/utils/vitest/getPreparedQuizEntries.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import EduGuidePage from "./edu.guide";
+import EduGuidePage, { clientLoader, loader } from "./edu.guide";
 
 vi.mock("@/services/api/quizCatalogueStore", async () => {
   const { createSilentQuizCatalogueStore } = await import(
@@ -21,6 +23,34 @@ const renderPage = () =>
       <EduGuidePage loaderData={getPreparedQuizEntries()} />
     </MemoryRouter>,
   );
+
+const getRedirect = (run: () => unknown) => {
+  try {
+    run();
+  } catch (thrown) {
+    return thrown instanceof Response ? thrown : undefined;
+  }
+
+  return undefined;
+};
+
+describe("the loaders of the guide page", () => {
+  it.each([
+    ["loader", loader],
+    ["clientLoader", clientLoader],
+  ])(
+    "send the %s to the section's landing while the guide is hidden",
+    (_, run) => {
+      const response = getRedirect(run);
+
+      if (EDU_GUIDE_PUBLISHED) expect(response).toBeUndefined();
+      else {
+        expect(response?.status).toBe(302);
+        expect(response?.headers.get("Location")).toBe(PATHS.edu);
+      }
+    },
+  );
+});
 
 describe("<EduGuidePage />", () => {
   describe("when opened", () => {

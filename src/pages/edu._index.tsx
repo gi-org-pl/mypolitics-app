@@ -14,6 +14,7 @@ import {
   EDU_GUIDE_FILE_ID,
   EDU_SCENARIOS,
 } from "@/constants/edu";
+import { EDU_GUIDE_LINK_PATH } from "@/constants/edu-guide";
 import { EDU_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
 import { QUIZ_PLACEHOLDER_COUNTS } from "@/constants/quiz-placeholders";
@@ -72,7 +73,7 @@ export default function EduPage({ loaderData }: QuizListPageProps) {
       <EduUses />
       <EduGuideTeaser
         scenarios={EDU_SCENARIOS.slice(0, 3)}
-        guidePath={PATHS.eduGuide}
+        guidePath={EDU_GUIDE_LINK_PATH}
         guideUrl={GUIDE_URL}
       />
       <EduSurveyTeaser surveyPath={PATHS.eduSurvey} />

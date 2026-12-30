@@ -1,6 +1,8 @@
 // The constants of crawling also reach the config of React Router (the
 // pages to prerender, the files written after the build), which does not
 // resolve the `@` alias: they import by relative paths.
+
+import { EDU_GUIDE_PUBLISHED } from "./edu-guide";
 import { LEGAL_DOCUMENT_PATHS } from "./legal";
 import { PATHS } from "./paths";
 import { HERO_ADDRESS } from "./redirects";
@@ -15,7 +17,7 @@ export const INDEXABLE_PATHS: readonly string[] = [
   PATHS.home,
   PATHS.quizzes,
   PATHS.edu,
-  PATHS.eduGuide,
+  ...(EDU_GUIDE_PUBLISHED ? [PATHS.eduGuide] : []),
   PATHS.eduSurvey,
   PATHS.editorLanding,
   PATHS.editorLandingOrganisations,
