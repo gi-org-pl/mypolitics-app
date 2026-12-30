@@ -1,8 +1,8 @@
-export const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+import { REDUCED_MOTION_QUERY } from "@/constants/motion";
 
-// Whether movement on screen has to be left out. It is left out when the
-// taker asked the system for less of it, and also where nothing can say what
-// they asked for: movement is an extra, so the answer without a source is no.
+// Whether the browser says the person wants less movement - the starting
+// value of `isMotionReduced`, which is what the rest of the app asks. Where
+// nothing can say what they want the answer is yes: movement is an extra.
 export const prefersReducedMotion = (): boolean =>
   typeof window.matchMedia !== "function" ||
   window.matchMedia(REDUCED_MOTION_QUERY).matches;

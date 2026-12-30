@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getQuizExamples } from "@/utils/quiz-example/getQuizExamples";
 import { identityResultQuiz } from "@/utils/result-modules/identityQuizResult.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import { getArchetypeOrientations } from "../utils/getArchetypeOrientations";
 import { QuizLearnRow } from "./QuizLearnRow";
@@ -12,10 +13,7 @@ const [example] = getQuizExamples(identityResultQuiz, "mypolitics");
 
 describe("<QuizLearnRow />", () => {
   beforeEach(() => {
-    vi.stubGlobal(
-      "matchMedia",
-      vi.fn(() => ({ matches: true })),
-    );
+    stubReducedMotion(true);
   });
 
   afterEach(() => {

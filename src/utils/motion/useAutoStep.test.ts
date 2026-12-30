@@ -1,13 +1,11 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { useAutoStep } from "./useAutoStep";
+import { loopingMotionStore } from "@/utils/looping-motion/loopingMotionStore";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
-const stubReducedMotion = (matches: boolean) =>
-  vi.stubGlobal(
-    "matchMedia",
-    vi.fn(() => ({ matches })),
-  );
+import { setMotionPaused } from "./setMotionPaused";
+import { useAutoStep } from "./useAutoStep";
 
 const advance = (ms: number) =>
   act(() => {
@@ -101,6 +99,24 @@ describe("useAutoStep()", () => {
     });
   });
 
+  describe("when the movement is stopped on the way", () => {
+    it("shows the last step, and goes on from where it was when it resumes", () => {
+      stubReducedMotion(false);
+
+      const { result } = renderHook(() => useAutoStep(4, 1000));
+
+      advance(1000);
+      act(() => setMotionPaused(true));
+      expect(result.current).toBe(3);
+      advance(5000);
+
+      act(() => setMotionPaused(false));
+      expect(result.current).toBe(1);
+      advance(1000);
+      expect(result.current).toBe(2);
+    });
+  });
+
   describe("given a rest", () => {
     it("rests on the last step, then starts again from the first", () => {
       stubReducedMotion(false);
@@ -127,6 +143,16 @@ describe("useAutoStep()", () => {
 
       act(() => vi.advanceTimersByTime(5000));
       expect(result.current).toBe(2);
+    });
+
+    it("counts as movement that needs a way to stop it, unlike a play that ends", () => {
+      const looping = renderHook(() => useAutoStep(3, 100, false, 500));
+
+      expect(loopingMotionStore.count).toBe(1);
+      looping.unmount();
+
+      renderHook(() => useAutoStep(3, 100));
+      expect(loopingMotionStore.count).toBe(0);
     });
   });
 });

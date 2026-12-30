@@ -1,10 +1,11 @@
-import { isMotionPaused } from "./isMotionPaused";
 import { prefersReducedMotion } from "./prefersReducedMotion";
+import { readMotionPaused } from "./readMotionPaused";
 
-// Whether a change of state has to happen at once, with no movement: the
-// visitor asked the system for less motion, or stopped the movement on the
-// site with the stop-motion button. Every animation of a change of state -
-// content that comes or goes, a box that changes its height, a part that
-// moves to its new place - asks this first.
+// The one state of movement in the app: true - nothing moves, and a change of
+// state happens at once. It is what the person chose with the stop-motion
+// button, in either direction, and what they asked their browser for as long
+// as they have not chosen. Everything that moves asks this, never the browser
+// alone: code through here or `useIsMotionReduced`, class names through the
+// `motion-reduce:` and `motion-safe:` variants of index.css.
 export const isMotionReduced = (): boolean =>
-  prefersReducedMotion() || isMotionPaused();
+  readMotionPaused() ?? prefersReducedMotion();
