@@ -6,13 +6,15 @@ import { BasicsAxes } from "./BasicsAxes/BasicsAxes";
 import { BasicsDescription } from "./BasicsDescription/BasicsDescription";
 import { BasicsImages } from "./BasicsImages/BasicsImages";
 import { BasicsLanguages } from "./BasicsLanguages/BasicsLanguages";
+import { BasicsReplace } from "./BasicsReplace/BasicsReplace";
 import { useBasicsTab } from "./utils/useBasicsTab";
 
 // Podstawy: the frame of the quiz in one place. On a computer Opis, Osie,
 // then Obrazy and Języki side by side, with the orientations in a side panel
 // to drag onto the axes; on a phone one column, the orientations between
-// Opis and Osie. Each section exists once; only the layout changes. While
-// the quiz waits for review nothing here takes an edit; the orientations
+// Opis and Osie. Last, on both, a file to replace it all with. Each section
+// exists once; only the layout changes. While the quiz waits for review
+// nothing here takes an edit and that file is not offered; the orientations
 // can still be searched, opened by kind and scrolled.
 export const EditorBasicsTab = () => {
   const tab = useBasicsTab();
@@ -60,6 +62,11 @@ export const EditorBasicsTab = () => {
         >
           <BasicsImages />
           <BasicsLanguages />
+          {!tab.isReadOnly && (
+            <div className="lg:col-span-2">
+              <BasicsReplace />
+            </div>
+          )}
         </div>
       </div>
     </EditorDragAndDrop>
