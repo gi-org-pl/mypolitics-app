@@ -14,7 +14,7 @@ export const Footer = ({ columns = FOOTER_COLUMNS }: FooterProps) => {
 
   return (
     <footer className="w-full border-t border-[#d4e1e4] bg-background text-base leading-5 text-gi-primary">
-      <div className="mx-auto box-content flex max-w-300 flex-col gap-6 px-4 py-8 md:px-8 lg:flex-row lg:justify-between lg:gap-12 lg:py-12">
+      <div className="mx-auto box-content flex max-w-300 flex-col gap-6 px-4 py-8 md:px-8 lg:flex-row lg:justify-between lg:gap-6 lg:py-12 xl:gap-12">
         <div className="flex shrink-0 flex-col gap-6 md:flex-row md:items-center md:justify-between lg:flex-col lg:items-start lg:justify-start">
           <FooterLeft />
           <FooterSocials />

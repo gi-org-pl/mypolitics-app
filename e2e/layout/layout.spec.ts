@@ -19,6 +19,8 @@ const NOT_FOUND_HEADING = /To jest błąd 404/;
 const TALL_WINDOW = { width: 1280, height: 1600 };
 const LOW_WINDOW = { width: 1280, height: 320 };
 const NARROW_WINDOW = { width: 360, height: 740 };
+// A window of 320 px, less the scrollbar of a desktop browser.
+const NARROWEST_WINDOW = { width: 305, height: 640 };
 // The narrowest window with the logos and the columns of the footer in one row.
 const LAPTOP_WINDOW = { width: 1024, height: 768 };
 const GI_LOGO_WIDTH = 50;
@@ -207,6 +209,27 @@ test.describe("Feature: Application shell", () => {
     await test.step("Then the page may move again", async () => {
       await expect(page.locator("html")).toHaveAttribute("data-motion", "on");
       await expect(stop).toBeVisible();
+    });
+  });
+
+  test("Scenario: The footer fits the narrowest window", async ({ page }) => {
+    await test.step("Given a user opens a page in the narrowest window", async () => {
+      await page.setViewportSize(NARROWEST_WINDOW);
+      await openPage(page, TERMS_PATH);
+    });
+
+    await test.step("Then nothing in the footer reaches past its text margins", async () => {
+      const outside = await page.getByRole("contentinfo").evaluate((footer) =>
+        Array.from(footer.querySelectorAll("nav a, nav button, img, a[rel]"))
+          .filter((item) => {
+            const { left, right } = item.getBoundingClientRect();
+
+            return left < 16 || right > window.innerWidth - 16;
+          })
+          .map((item) => item.outerHTML),
+      );
+
+      expect(outside).toEqual([]);
     });
   });
 
