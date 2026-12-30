@@ -74,6 +74,26 @@ describe("<ResultsScreenFrame />", () => {
     });
   });
 
+  describe("given a quiz a programme paid for", () => {
+    it("shows the marking of the programme under the result", () => {
+      renderFrame(createSurvey({ tags: ["world", "funding-fm"] }));
+
+      const marking = screen.getByText(/Fundusz Młodzieżowy na lata/);
+
+      expect(getSection()?.compareDocumentPosition(marking)).toBe(
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      );
+    });
+  });
+
+  describe("given a quiz without a funding tag", () => {
+    it("shows no marking", () => {
+      renderFrame(createSurvey({ tags: ["world"] }));
+
+      expect(screen.queryByText(/^Sfinansowano/)).not.toBeInTheDocument();
+    });
+  });
+
   describe("given a quiz of the community", () => {
     afterEach(() => localStorage.clear());
 

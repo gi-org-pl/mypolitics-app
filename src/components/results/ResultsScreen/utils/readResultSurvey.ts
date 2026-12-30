@@ -12,8 +12,10 @@ import { toPublishedQuizLoad } from "@/utils/survey/toPublishedQuizLoad";
 
 // A version of a quiz that is no longer published, with the address of the
 // one published now: the slugs moved there, and its own identifier opens
-// nothing. When that one cannot be read in time, the survey is as it was.
-const withCurrentAddress = async (
+// nothing. Its tags are joined by those of the published one, so a funding tag
+// given to the quiz later counts for its older results too. When that one
+// cannot be read in time, the survey is as it was.
+const withPublishedVersion = async (
   survey: Survey,
   language: string,
   signal: AbortSignal,
@@ -30,17 +32,21 @@ const withCurrentAddress = async (
     undefined,
   );
   const load = current && toPublishedQuizLoad(current);
-  const address =
-    load?.status === SurveyLoadStatus.Ready
-      ? getQuizAddress(load.survey)
-      : undefined;
 
-  return address === undefined ? survey : { ...survey, address };
+  if (load?.status !== SurveyLoadStatus.Ready) return survey;
+
+  const tags = new Set([...(survey.tags ?? []), ...(load.survey.tags ?? [])]);
+
+  return {
+    ...survey,
+    address: getQuizAddress(load.survey),
+    tags: [...tags],
+  };
 };
 
 // The quiz a result belongs to: exactly the survey the result names, never
 // the latest one of its project, so an old result keeps reading as it did.
-// Only the address of the quiz is that of its current version.
+// Only its address and its tags follow the current version of the quiz.
 // It answers with nothing when the result names no survey, or that survey
 // cannot be read - it is gone, no longer public, or the read failed.
 export const readResultSurvey = async (
@@ -53,6 +59,6 @@ export const readResultSurvey = async (
   const load = await getSurvey(surveyId, language, { signal });
 
   return load.status === SurveyLoadStatus.Ready
-    ? withCurrentAddress(load.survey, language, signal)
+    ? withPublishedVersion(load.survey, language, signal)
     : undefined;
 };
