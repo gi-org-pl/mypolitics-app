@@ -189,14 +189,14 @@ describe("<EditorQuestionsTab />", () => {
   });
 
   describe("given a draft waiting for review", () => {
-    it("has no 'Kategorie', no outline question and an inert pool", () => {
+    it("has no 'Kategorie', no outline question and no pool to drag from", () => {
       setup({ ...createSampleQuiz(), status: "in_review" });
 
       expect(screen.queryByRole("button", { name: "Kategorie" })).toBeNull();
       expect(
         screen.queryByRole("textbox", { name: "Treść nowego pytania" }),
       ).toBeNull();
-      expect(getPool()?.parentElement).toHaveAttribute("inert");
+      expect(getPool()).toBeFalsy();
       expect(lists.at(-1)?.isReadOnly).toBe(true);
     });
   });

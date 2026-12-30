@@ -12,5 +12,4 @@ export const NOTICE_TEXTS: Record<AdminQuizNotice, MessageDescriptor> = {
   owner: msg`Autor ustawiony.`,
   "owner-cleared": msg`Quiz jest teraz bez autora.`,
   conflict: msg`Status quizu zmienił się w międzyczasie. Pokazujemy aktualny.`,
-  "editor-failed": msg`Nie udało się otworzyć quizu w edytorze. Spróbuj za chwilę.`,
 };

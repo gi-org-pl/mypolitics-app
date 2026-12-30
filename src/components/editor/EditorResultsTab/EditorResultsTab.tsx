@@ -14,7 +14,7 @@ import { useResultsTab } from "./utils/useResultsTab";
 // moduł" under the modules opens the types as a sheet, and a gear opens the
 // settings as a sheet. The axis buttons of the settings open the axis
 // drawer. While the quiz waits for review the result screen is shown as it
-// is and nothing on it can be pressed.
+// is, over the whole width, and nothing on it can be pressed.
 export const EditorResultsTab = () => {
   const tab = useResultsTab();
   const onDrop = useResultsDrop();
@@ -23,7 +23,8 @@ export const EditorResultsTab = () => {
     <EditorDragAndDrop onDrop={onDrop}>
       <div
         inert={tab.isReadOnly}
-        className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_23rem] md:items-start md:gap-x-6"
+        data-read-only={tab.isReadOnly || undefined}
+        className={`grid grid-cols-1 gap-4 md:items-start md:gap-x-6 ${tab.isReadOnly ? "" : "md:grid-cols-[minmax(0,1fr)_23rem]"}`}
       >
         <ResultModuleCanvas
           survey={tab.survey}

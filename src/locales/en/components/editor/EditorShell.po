@@ -22,8 +22,8 @@ msgstr "Load the saved draft"
 msgid "Nie wysłano do sprawdzenia - spróbuj za chwilę"
 msgstr "Not sent for review - try again in a moment"
 
-msgid "Części quizu"
-msgstr "Parts of the quiz"
+#~ msgid "Części quizu"
+#~ msgstr "Parts of the quiz"
 
 msgid "Szkic jest zapisany tylko w tej przeglądarce. Żeby go przenieść albo zachować, <0>wyeksportuj go</0>."
 msgstr "This draft is saved in this browser only. To move it or keep it, <0>export it</0>."
@@ -124,8 +124,8 @@ msgstr "Ready to send · saved on this device"
 msgid "Eksportuj tę wersję"
 msgstr "Export this version"
 
-msgid "{count} do uzupełnienia"
-msgstr "{count} to do"
+#~ msgid "{count} do uzupełnienia"
+#~ msgstr "{count} to do"
 
 msgid "Eksportuj"
 msgstr "Export"

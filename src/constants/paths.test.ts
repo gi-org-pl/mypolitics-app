@@ -126,6 +126,7 @@ describe("the addresses of the moderation panel", () => {
 
   it("puts a quiz and an account under their lists", () => {
     expect(PATHS.adminQuiz("a/b")).toBe("/admin/quizzes/a%2Fb");
+    expect(PATHS.adminQuizEditor("a/b")).toBe("/admin/quizzes/a%2Fb/editor");
     expect(PATHS.adminAccount("a/b")).toBe("/admin/accounts/a%2Fb");
     expect(PATHS.adminAccounts).toBe("/admin/accounts");
   });

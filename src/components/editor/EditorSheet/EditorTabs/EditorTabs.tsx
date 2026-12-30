@@ -8,7 +8,7 @@ import { EDITOR_TABS_CLASS_NAME } from "./EditorTabs.constants";
 import type { EditorTabsProps } from "./EditorTabs.types";
 
 // Podstawy, Pytania, Wyniki - each with the neutral count of what is left on
-// it. Athena's tab list, with its roles and keys; the panel is the shell's.
+// it. Athena's tab list, with its roles and keys; the panel is the sheet's.
 export const EditorTabs = ({ tab, counts, onChange }: EditorTabsProps) => {
   const { t, i18n } = useLingui();
 

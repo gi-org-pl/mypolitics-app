@@ -3,6 +3,7 @@ import { useLingui } from "@lingui/react/macro";
 import pencilIcon from "@/assets/icons/pencil.svg";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { TINT_CLASS_NAME } from "@/constants/motion";
+import { EDIT_ONLY_CLASS_NAME } from "@/constants/read-only";
 import { useTitleField } from "@/utils/editor/useTitleField";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import type { ModuleTitleFieldProps } from "./ModuleTitleField.types";
@@ -31,7 +32,7 @@ export const ModuleTitleField = ({
       />
       <span
         aria-hidden
-        className={`${ICON_MASK_CLASS_NAME} size-3 mask-contain`}
+        className={`${ICON_MASK_CLASS_NAME} size-3 mask-contain ${EDIT_ONLY_CLASS_NAME}`}
         style={getIconMaskStyle(pencilIcon)}
       />
     </label>

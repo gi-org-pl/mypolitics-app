@@ -73,6 +73,20 @@ describe("getSurvey()", () => {
       ]);
     });
 
+    it.each(["READY_FOR_REVIEW", "BACK_FOR_FIXES", "REMOVED"])(
+      "reads a quiz that is not public (%s) without a session",
+      async (status) => {
+        adapter.mockImplementationOnce(
+          createApiReply(200, { ...surveyResponse, status }),
+        );
+
+        const { status: loaded } = await getSurvey(SURVEY_ID, "pl");
+
+        expect(loaded).toBe(SurveyLoadStatus.Ready);
+        expect(adapter.mock.calls[0][0].withCredentials).toBeFalsy();
+      },
+    );
+
     it("asks for nothing at an address that can name no quiz", async () => {
       for (const address of ["../result/a b?lang=en", "all", "review-queue"]) {
         await expect(getSurvey(address, "pl")).resolves.toEqual({
