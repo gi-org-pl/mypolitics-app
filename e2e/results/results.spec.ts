@@ -31,6 +31,7 @@ import {
   SECOND_FRIEND_RESULT_ID,
   TRAITS_MODULE_TITLE,
 } from "./result.fixture";
+import { startWithOwnResult } from "./startWithOwnResult";
 
 startWithDecidedConsent();
 
@@ -402,15 +403,15 @@ test.describe("Feature: Results", () => {
         ).length;
       });
 
-    await test.step("Given a user reads their result", async () => {
+    await test.step("Given a user reads a result this browser did not hand in", async () => {
       await mockResultsApi(page);
       await openPage(page, RESULT_PATH);
       await expectResult(page);
     });
 
-    await test.step('When they choose "Tryb porównania" and then "Twoje wyniki" again', async () => {
+    await test.step('When they choose "Tryb porównania" and then "Ten wynik" again', async () => {
       await page.getByRole("tab", { name: "Tryb porównania" }).click();
-      await page.getByRole("tab", { name: "Twoje wyniki" }).click();
+      await page.getByRole("tab", { name: "Ten wynik" }).click();
       await expectResult(page);
     });
 
@@ -640,6 +641,7 @@ test.describe("Feature: Results", () => {
     const api = await mockResultsApi(page);
 
     await test.step("Given a user is on their result and has a friend's result identifier of the same quiz", async () => {
+      await startWithOwnResult(page, RESULT_ID);
       await openPage(page, RESULT_PATH);
       await expectResult(page);
     });
@@ -1029,15 +1031,7 @@ test.describe("Feature: Results", () => {
     await mockResultsApi(guest);
     // The other person took the quiz in their own browser before: their
     // result is one this browser handed in.
-    await guest.addInitScript(
-      ([key, value]) => localStorage.setItem(key, value),
-      [
-        "mypolitics:own-results",
-        JSON.stringify([
-          { surveyId: SURVEY_ID, resultId: LOW_MATCH_RESULT_ID },
-        ]),
-      ],
-    );
+    await startWithOwnResult(guest, LOW_MATCH_RESULT_ID);
 
     await test.step("When another person opens it in a browser of their own", async () => {
       await openPage(guest, link);
