@@ -42,8 +42,7 @@ export const probeSurveyFixture = {
   projectId: "7c1f0a52-3d84-4b6e-9f27-5a0e8d6b1c44",
   slugs: ["przykladowe-badanie"],
   title: PROBE_NAME,
-  description:
-    "Sprawdzamy, jak ludzie widzą swoją okolicę i czy czują, że mają na nią wpływ.",
+  description: "Powiedz, jak żyje się w Twojej okolicy",
   createdAt: "2026-12-01T10:00:00.000Z",
   type: "OFFICIAL",
   isPublic: true,

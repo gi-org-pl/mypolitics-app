@@ -7,17 +7,27 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Odpowiedzi zapiszemy osobno, bez wyniku quizu."
-msgstr "We save your answers separately, without your quiz result."
-
 msgid "W tym badaniu brakuje Twojego głosu"
 msgstr "This study is missing your voice"
 
-msgid "Przejdź do wyniku"
-msgstr "Go to my result"
+msgid "Odpowiedzi nie zostaną zapisane do wyników obecnego quizu."
+msgstr "Your answers won’t be saved to the results of the current quiz."
 
-msgid "Biorę udział"
-msgstr "Take part"
+msgid "Pomiń"
+msgstr "Skip"
+
+#. placeholder {0}: bindShortWords(name)
+msgid "Współtwórz z nami badanie „{0}”."
+msgstr "Help us create the “{0}” study."
+
+msgid "Mam {minutes} min, wypełniam"
+msgstr "I have {minutes} min, let’s go"
 
 msgid "Ty"
 msgstr "You"
+
+msgid "Wypełniam"
+msgstr "Take part"
+
+msgid "Mamy dla Ciebie <0>{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}</0>, które {questionCount, plural, one {zajmie} few {zajmą} many {zajmą} other {zajmą}} Ci maks. <1>{minutes} min</1>."
+msgstr "We have <0>{questionCount, plural, one {# question} other {# questions}}</0> for you, which will take <1>{minutes} min</1> at most."

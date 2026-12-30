@@ -43,7 +43,7 @@ export const LongTexts: Story = {
   },
 };
 
-export const NameAlone: Story = {
+export const NoDescription: Story = {
   args: {
     survey: createProbeSurvey({
       description: undefined,

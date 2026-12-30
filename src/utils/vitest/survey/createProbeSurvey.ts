@@ -13,8 +13,7 @@ export const createProbeSurvey = (overrides: Partial<Survey> = {}): Survey =>
   createSurvey({
     id: "probe",
     name: "Przykładowe badanie",
-    description:
-      "Sprawdzamy, jak ludzie widzą swoją okolicę i czy czują, że mają na nią wpływ.",
+    description: "Powiedz, jak żyje się w Twojej okolicy",
     averageFinishTime: 1,
     tags: [RESEARCH_PROBE_TAG],
     categories: [],

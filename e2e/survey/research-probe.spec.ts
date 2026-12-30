@@ -6,12 +6,15 @@ import { mockProbe } from "./mockProbe";
 import { mockSurveyApi, type SurveyApiMock } from "./mockSurveyApi";
 import { openFullResult } from "./openFullResult";
 import { QUESTIONS, SURVEY_ID } from "./survey.fixture";
-import { PROBE_ID, PROBE_QUESTIONS } from "./survey-probe.fixture";
+import {
+  PROBE_ID,
+  PROBE_QUESTIONS,
+  probeSurveyFixture,
+} from "./survey-probe.fixture";
 
 startWithDecidedConsent();
 
 const QUIZ_PATH = "/surveys/qt-2025";
-const OFFER_HEADING = "W tym badaniu brakuje Twojego głosu";
 const EMAIL_HEADING = "Zapisz swoje wyniki!";
 const QUIZ_ANSWERS = [
   "Zdecydowanie za",
@@ -37,7 +40,7 @@ const answerQuiz = async (page: Page) => {
   }
 
   await expect(
-    page.getByRole("heading", { name: OFFER_HEADING }),
+    page.getByRole("heading", { name: probeSurveyFixture.description }),
   ).toBeVisible();
 };
 
@@ -45,7 +48,7 @@ const answerQuiz = async (page: Page) => {
 const takeProbe = async (page: Page) => {
   const [first, ...others] = PROBE_QUESTIONS;
 
-  await getButton(page, "Biorę udział").click();
+  await getButton(page, "Mam 1 min, wypełniam").click();
   await getAnswer(page, first.text, "Raczej tak").click();
 
   for (const { text } of others) {
@@ -162,7 +165,10 @@ test.describe("Feature: The survey of a study at the end of a quiz", () => {
     });
 
     await test.step("When they go to the result instead", async () => {
-      await getButton(page, "Przejdź do wyniku").click();
+      await getButton(page, "Pomiń").click();
+      await expect(
+        page.getByRole("heading", { name: "Twoja tożsamość" }),
+      ).toBeVisible();
     });
 
     await test.step("Then the demographics can be skipped, as in any quiz, and only the quiz is sent", async () => {

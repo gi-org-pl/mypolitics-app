@@ -1,28 +1,30 @@
 import { Button } from "@gi-org-pl/athena";
-import { Trans } from "@lingui/react/macro";
+import { Plural, Trans } from "@lingui/react/macro";
 
 import { TALL_BUTTON_CLASS_NAME } from "@/constants/button";
-import { useQuizSizeFacts } from "@/utils/quiz-facts/useQuizSizeFacts";
+import { getFinishMinutes } from "@/utils/quiz-facts/getFinishMinutes";
 import { getQuizDescription } from "@/utils/survey/getQuizDescription";
 import { getQuizFunding } from "@/utils/survey/getQuizFunding";
+import { bindShortWords } from "@/utils/text/bindShortWords";
 
 import type { SurveyProbeOfferProps } from "./SurveyProbeOffer.types";
 import { SurveyProbeOfferFunding } from "./SurveyProbeOfferFunding/SurveyProbeOfferFunding";
 import { SurveyProbeOfferPicture } from "./SurveyProbeOfferPicture/SurveyProbeOfferPicture";
 
-// The whole invitation to the survey of a study: the picture, what the study
-// is about in the words of its authors, what it takes, what happens to the
-// answers, and two buttons of one size. No result is promised, since the
-// survey gives none.
+// The whole invitation to the survey of a study: the picture, a heading in the
+// words of the study's authors, what the study is called and what it takes,
+// what happens to the answers, and the two ways on. Everything about the study
+// comes from its survey, so another study needs no change here. No result is
+// promised, since the survey gives none.
 export const SurveyProbeOffer = ({
   survey,
   onTake,
   onPass,
 }: SurveyProbeOfferProps) => {
-  const size = useQuizSizeFacts(survey)
-    .map(({ label }) => label)
-    .join(", ");
-  const about = getQuizDescription(survey) ?? survey.name;
+  const { name } = survey;
+  const heading = getQuizDescription(survey);
+  const minutes = getFinishMinutes(survey.averageFinishTime);
+  const questionCount = survey.questions.length;
   const funding = getQuizFunding(survey.tags);
 
   return (
@@ -30,12 +32,48 @@ export const SurveyProbeOffer = ({
       <SurveyProbeOfferPicture />
       <div className="flex min-w-0 flex-col gap-2 text-base leading-5.5 wrap-break-word">
         <h2 className="font-(family-name:--font-family-poppins) text-2xl leading-7.5 font-bold text-balance md:text-[28px] md:leading-9">
-          <Trans>W&nbsp;tym badaniu brakuje Twojego głosu</Trans>
+          {heading ? (
+            bindShortWords(heading)
+          ) : (
+            <Trans>W&nbsp;tym badaniu brakuje Twojego głosu</Trans>
+          )}
         </h2>
-        {about && <p>{about}</p>}
         <p>
-          {size && <strong className="font-bold">{size}. </strong>}
-          <Trans>Odpowiedzi zapiszemy osobno, bez wyniku quizu.</Trans>
+          {name && (
+            <>
+              <Trans>
+                Współtwórz z&nbsp;nami badanie „{bindShortWords(name)}”.
+              </Trans>{" "}
+            </>
+          )}
+          {questionCount > 0 && minutes !== undefined && (
+            <>
+              <Trans>
+                Mamy dla Ciebie{" "}
+                <strong>
+                  <Plural
+                    value={questionCount}
+                    one="#&nbsp;pytanie"
+                    few="#&nbsp;pytania"
+                    many="#&nbsp;pytań"
+                    other="#&nbsp;pytania"
+                  />
+                </strong>
+                , które{" "}
+                <Plural
+                  value={questionCount}
+                  one="zajmie"
+                  few="zajmą"
+                  many="zajmą"
+                  other="zajmą"
+                />{" "}
+                Ci maks. <strong>{minutes}&nbsp;min</strong>.
+              </Trans>{" "}
+            </>
+          )}
+          <Trans>
+            Odpowiedzi nie zostaną zapisane do wyników obecnego quizu.
+          </Trans>
         </p>
       </div>
       <div className="flex w-full flex-wrap gap-2">
@@ -43,17 +81,21 @@ export const SurveyProbeOffer = ({
           type="primary"
           variant="primary"
           onClick={onTake}
-          className={`${TALL_BUTTON_CLASS_NAME} grow basis-0 whitespace-nowrap`}
+          className={`${TALL_BUTTON_CLASS_NAME} grow whitespace-nowrap`}
         >
-          <Trans>Biorę udział</Trans>
+          {minutes === undefined ? (
+            <Trans>Wypełniam</Trans>
+          ) : (
+            <Trans>Mam {minutes}&nbsp;min, wypełniam</Trans>
+          )}
         </Button>
         <Button
           type="ghost"
           variant="primary"
           onClick={onPass}
-          className={`${TALL_BUTTON_CLASS_NAME} grow basis-0 bg-gi-dark-ash whitespace-nowrap text-gi-primary hover:bg-gi-ash-hover`}
+          className={`${TALL_BUTTON_CLASS_NAME} grow bg-gi-dark-ash whitespace-nowrap text-gi-primary hover:bg-gi-ash-hover`}
         >
-          <Trans>Przejdź do wyniku</Trans>
+          <Trans>Pomiń</Trans>
         </Button>
       </div>
       {funding.length > 0 && <SurveyProbeOfferFunding funding={funding} />}
