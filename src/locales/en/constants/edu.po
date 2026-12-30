@@ -13,13 +13,11 @@ msgstr ""
 #~ msgid "Jak dobrze znasz 50 stanów USA?"
 #~ msgstr "How well do you know the 50 US states?"
 
-msgid "Quiz, który uczy: każde pytanie ma wyjaśnienie tematu."
-msgstr "A quiz that teaches: every question explains its topic."
+#~ msgid "Quiz, który uczy: każde pytanie ma wyjaśnienie tematu."
+#~ msgstr "A quiz that teaches: every question explains its topic."
 
 #~ msgid "Czy rozpoznasz przywódców państw świata?"
 #~ msgstr "Can you recognise the world's leaders?"
-msgid "Czy rozpoznasz przywódców państw świata?"
-msgstr "Can you recognise the world's leaders?"
 
 msgid "Jak czytać wyniki"
 msgstr "How to read the results"
