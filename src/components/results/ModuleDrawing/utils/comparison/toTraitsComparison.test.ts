@@ -27,4 +27,12 @@ describe("toTraitsComparison()", () => {
       });
     });
   });
+
+  describe("given an other side whose traits are not known", () => {
+    it("hands nothing, so that the module is drawn for the taker alone", () => {
+      expect(
+        toTraitsComparison({ ...other, earnedIds: undefined }, FRIEND),
+      ).toBeUndefined();
+    });
+  });
 });

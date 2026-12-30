@@ -18,12 +18,11 @@ describe("readQuizFilters()", () => {
       expect(
         readQuizFilters(
           new URLSearchParams(
-            "q=lata&category=social&result=party,identity&topic=history,elections&length=long&sort=newest",
+            "q=lata&result=party,identity&topic=history,elections&length=long&sort=newest",
           ),
         ),
       ).toEqual({
         query: "lata",
-        category: "social",
         resultKinds: ["identity", "party"],
         tags: ["elections", "history"],
         lengths: ["long"],
@@ -32,12 +31,23 @@ describe("readQuizFilters()", () => {
     });
   });
 
+  describe("given the tab and the finder's answers of an earlier version", () => {
+    it("reads them as the filters of today", () => {
+      expect(
+        readQuizFilters(new URLSearchParams("category=electoral")),
+      ).toEqual({ ...DEFAULT_QUIZ_FILTERS, tags: ["elections"] });
+      expect(
+        readQuizFilters(new URLSearchParams("finder=world.any.any")),
+      ).toEqual({ ...DEFAULT_QUIZ_FILTERS, tags: ["world"] });
+    });
+  });
+
   describe("given values that are not options", () => {
     it("leaves them out and keeps the defaults", () => {
       expect(
         readQuizFilters(
           new URLSearchParams(
-            "category=sport&result=party,horoscope,party&topic=history,Historia,sport&length=&sort=random",
+            "result=party,horoscope,party&topic=history,Historia,sport&length=&sort=random",
           ),
         ),
       ).toEqual({

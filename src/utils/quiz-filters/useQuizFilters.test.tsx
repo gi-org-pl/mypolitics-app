@@ -49,13 +49,13 @@ describe("useQuizFilters()", () => {
         const { changeFilters } = result.current;
 
         changeFilters({ query: "lata" });
-        changeFilters({ category: "social" });
+        changeFilters({ tags: ["history"] });
       });
 
       expect(result.current.filters).toEqual({
         ...DEFAULT_QUIZ_FILTERS,
         query: "lata",
-        category: "social",
+        tags: ["history"],
       });
     });
   });

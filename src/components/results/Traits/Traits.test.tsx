@@ -46,6 +46,8 @@ const friend: Orientation = {
 };
 
 const EMPTY_LINE = "Brak zdobytych cech";
+const UNKNOWN_LINE =
+  "Nie wiadomo, jakie cechy ma ten wynik. Brakuje w nim zapisanych odpowiedzi.";
 
 const getPill = (name: string) => {
   const pill = screen
@@ -342,6 +344,27 @@ describe("<Traits />", () => {
         expect(body).toHaveClass(HATCH_LIGHT_CLASS_NAME);
       }
       expect(screen.getAllByTestId("trait-pill-avatar")).toHaveLength(2);
+    });
+  });
+
+  describe("given a result whose traits are not known", () => {
+    it("says so, and not that there are none", () => {
+      renderWithI18n(<Traits title="Cechy" traits={traits} />);
+
+      expect(screen.getByText(UNKNOWN_LINE)).toBeVisible();
+      expect(screen.queryByText(EMPTY_LINE)).not.toBeInTheDocument();
+    });
+
+    it("draws no trait of the other side as theirs alone", () => {
+      renderWithI18n(
+        <Traits
+          traits={traits}
+          comparison={{ orientation: friend, earnedIds: ["pro-euro"] }}
+        />,
+      );
+
+      expect(screen.getByText(UNKNOWN_LINE)).toBeVisible();
+      expect(screen.queryByTestId("trait-pill")).not.toBeInTheDocument();
     });
   });
 

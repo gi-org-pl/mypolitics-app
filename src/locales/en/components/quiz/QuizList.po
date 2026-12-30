@@ -10,37 +10,40 @@ msgstr ""
 msgid "Nie ma tu jeszcze żadnego quizu"
 msgstr "There are no quizzes here yet"
 
-msgid "Wynik"
-msgstr "Result"
+#~ msgid "Wynik"
+#~ msgstr "Result"
 
 msgid "Zrób własny quiz"
 msgstr "Make your own quiz"
 
-msgid "Czas"
-msgstr "Time"
+#~ msgid "Czas"
+#~ msgstr "Time"
 
-msgid "Usuń filtr {label}"
-msgstr "Remove filter {label}"
+#~ msgid "Usuń filtr {label}"
+#~ msgstr "Remove filter {label}"
 
-msgid "Wybrane filtry"
-msgstr "Chosen filters"
+#~ msgid "Wybrane filtry"
+#~ msgstr "Chosen filters"
 
-msgid "{count, plural, one {# quiz} few {# quizy} many {# quizów} other {# quizu}}"
-msgstr "{count, plural, one {# quiz} other {# quizzes}}"
+#~ msgid "{count, plural, one {# quiz} few {# quizy} many {# quizów} other {# quizu}}"
+#~ msgstr "{count, plural, one {# quiz} other {# quizzes}}"
 
 #. placeholder {0}: list.shown.length
 #~ msgid "{0, plural, one {Pasuje # quiz} few {Pasują # quizy} many {Pasuje # quizów} other {Pasuje # quizu}}"
 #~ msgstr "{0, plural, one {# quiz matches} other {# quizzes match}}"
 
-msgid "Temat"
-msgstr "Topic"
+msgid "Quizy"
+msgstr "Quizzes"
 
-msgid "Wyczyść filtry"
-msgstr "Clear filters"
+#~ msgid "Temat"
+#~ msgstr "Topic"
 
-msgid "Wszystkie quizy"
-msgstr "All quizzes"
+#~ msgid "Wyczyść filtry"
+#~ msgstr "Clear filters"
+
+#~ msgid "Wszystkie quizy"
+#~ msgstr "All quizzes"
 
 #. placeholder {0}: quizzes.length
-msgid "{0, plural, one {# quiz} few {# quizy} many {# quizów} other {# quizu}}"
-msgstr "{0, plural, one {# quiz} other {# quizzes}}"
+#~ msgid "{0, plural, one {# quiz} few {# quizy} many {# quizów} other {# quizu}}"
+#~ msgstr "{0, plural, one {# quiz} other {# quizzes}}"

@@ -43,13 +43,6 @@ describe("matchesQuizFilters()", () => {
     });
   });
 
-  describe("given a category", () => {
-    it("matches the quiz's own category only", () => {
-      expect(matches({ category: "social" })).toBe(true);
-      expect(matches({ category: "electoral" })).toBe(false);
-    });
-  });
-
   describe("given result kinds", () => {
     it("matches when the quiz tells one of them", () => {
       expect(matches({ resultKinds: ["identity", "party"] })).toBe(true);

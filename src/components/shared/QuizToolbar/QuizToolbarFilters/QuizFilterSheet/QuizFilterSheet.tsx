@@ -58,7 +58,7 @@ export const QuizFilterSheet = ({
             type="button"
             aria-label={t`Zamknij`}
             onClick={onClose}
-            className={`flex size-10 shrink-0 items-center justify-center rounded-full text-gi-primary hover:bg-gi-ash ${FOCUS_CLASS_NAME}`}
+            className={`flex size-11 shrink-0 items-center justify-center rounded-full text-gi-primary hover:bg-gi-ash ${FOCUS_CLASS_NAME}`}
           >
             <span
               className={`${BUTTON_ICON_MASK_CLASS_NAME} size-5 mask-contain`}

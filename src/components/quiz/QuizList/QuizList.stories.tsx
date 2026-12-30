@@ -32,6 +32,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
+export const WithTopic: Story = {
+  parameters: { address: "/quizzes?topic=elections" },
+};
+
 export const WithActiveFilter: Story = {
   parameters: { address: "/quizzes?result=identity" },
 };

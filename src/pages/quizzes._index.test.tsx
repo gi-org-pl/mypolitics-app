@@ -1,6 +1,6 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 import { getSiteMeta } from "@/utils/document/getSiteMeta";
@@ -33,38 +33,26 @@ const POPULAR_PATHS = sortQuizzes(QUIZ_CATALOGUE, "popular").map(
   (quiz) => `/quizzes/${quiz.slug}`,
 );
 
+const quizPaths = () =>
+  screen.getAllByRole("link").map((link) => link.getAttribute("href"));
+
 describe("<QuizListPage />", () => {
   describe("when a user opens /quizzes", () => {
-    it('is headed "Wszystkie quizy" and lists every quiz of the catalogue, the most popular first', () => {
+    it('is headed "Quizy" and lists every quiz of the catalogue, the most popular first', () => {
       renderPage();
 
       expect(
-        screen.getByRole("heading", { level: 1, name: "Wszystkie quizy" }),
+        screen.getByRole("heading", { level: 1, name: "Quizy" }),
       ).toBeInTheDocument();
-      expect(
-        within(screen.getByRole("tabpanel"))
-          .getAllByRole("link")
-          .map((link) => link.getAttribute("href")),
-      ).toEqual(POPULAR_PATHS);
+      expect(quizPaths()).toEqual(POPULAR_PATHS);
     });
   });
 
-  describe("when a user opens /quizzes with answers of the quiz finder", () => {
-    it("asks the finder first, shows what it found, and keeps every quiz in the list", () => {
+  describe("when a user opens a shared link with answers of the former quiz finder", () => {
+    it("lists the quizzes of the topic it asked for", () => {
       renderPage("/quizzes?finder=world.any.any");
 
-      const finder = screen.getByRole("region", {
-        name: "Znajdź quiz dla siebie",
-      });
-
-      expect(
-        within(finder).getByRole("link", { name: "Polityka USA" }),
-      ).toHaveAttribute("href", "/quizzes/polityka-usa-2022");
-      expect(
-        within(screen.getByRole("tabpanel"))
-          .getAllByRole("link")
-          .map((link) => link.getAttribute("href")),
-      ).toEqual(POPULAR_PATHS);
+      expect(quizPaths()).toEqual(["/quizzes/polityka-usa-2022"]);
     });
   });
 

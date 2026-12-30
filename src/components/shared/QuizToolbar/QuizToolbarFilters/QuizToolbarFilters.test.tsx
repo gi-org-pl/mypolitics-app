@@ -1,29 +1,35 @@
 import { fireEvent, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { DEFAULT_QUIZ_FILTERS } from "@/constants/quiz-filters";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { QuizToolbarFilters } from "./QuizToolbarFilters";
 
-const COUNTS = {
-  resultKinds: { identity: 2, ideology: 11, party: 8, candidate: 1 },
-  tags: {},
-  lengths: { short: 6, medium: 5, long: 2 },
-};
-
-const stubPhone = () =>
-  vi.stubGlobal("matchMedia", (query: string) => ({
-    matches: query.includes("max-width"),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-  }));
+const CLOCK = { kind: "clock" as const, minutes: 10, color: "#0092B8" };
 
 const renderFilters = (onChange = vi.fn()) => {
   renderWithI18n(
     <QuizToolbarFilters
-      filters={{ ...DEFAULT_QUIZ_FILTERS, resultKinds: ["identity"] }}
-      counts={COUNTS}
+      filters={{
+        ...DEFAULT_QUIZ_FILTERS,
+        tags: ["history"],
+        resultKinds: ["identity"],
+      }}
+      groups={{
+        tags: [],
+        resultKinds: [
+          {
+            value: "party",
+            label: "Partie",
+            icon: CLOCK,
+            count: 8,
+            isChosen: false,
+          },
+        ],
+        lengths: [],
+        sorts: [],
+      }}
       resultCount={2}
       onChange={onChange}
     />,
@@ -32,75 +38,51 @@ const renderFilters = (onChange = vi.fn()) => {
   return onChange;
 };
 
-const openFilters = () =>
-  fireEvent.click(screen.getByRole("button", { name: "Filtry, wybrane: 1" }));
+const getButton = () =>
+  screen.getByRole("button", { name: "Filtry, wybrane: 1" });
 
 describe("<QuizToolbarFilters />", () => {
-  afterEach(() => vi.unstubAllGlobals());
-
-  describe("given a chosen option", () => {
-    it('counts it on "Filtry", closed', () => {
+  describe("given a chosen option and a topic", () => {
+    it("counts the option only, closed", () => {
       renderFilters();
 
-      expect(
-        screen.getByRole("button", { name: "Filtry, wybrane: 1" }),
-      ).toHaveAttribute("aria-expanded", "false");
-      expect(screen.queryByRole("group", { name: "Filtry" })).toBeNull();
-    });
-  });
-
-  describe("when it is opened on a wide screen", () => {
-    it("shows the set in a panel under the button, without the order", () => {
-      renderFilters();
-      openFilters();
-
-      const panel = screen.getByRole("group", { name: "Filtry" });
-
-      expect(
-        screen.getByRole("button", { name: "Filtry, wybrane: 1" }),
-      ).toHaveAttribute("aria-controls", panel.id);
+      expect(getButton()).toHaveAttribute("aria-expanded", "false");
       expect(screen.queryByRole("dialog")).toBeNull();
-      expect(screen.queryByRole("group", { name: "Sortuj" })).toBeNull();
     });
   });
 
-  describe("when an option is chosen in it", () => {
-    it("passes the change on", () => {
+  describe("when an option is chosen in the sheet", () => {
+    it("passes the change on and stays open", () => {
       const onChange = renderFilters();
 
-      openFilters();
+      fireEvent.click(getButton());
       fireEvent.click(screen.getByRole("button", { name: /^Partie/ }));
 
       expect(onChange).toHaveBeenCalledWith({
         resultKinds: ["identity", "party"],
       });
+      expect(
+        screen.getByRole("dialog", { name: "Filtry" }),
+      ).toBeInTheDocument();
     });
   });
 
-  describe("when its main button is pressed", () => {
-    it("closes and gives the focus back to Filtry", () => {
+  describe("when the main button of the sheet is pressed", () => {
+    it("closes and gives the focus back to the button that opened it", () => {
       renderFilters();
-      openFilters();
+      fireEvent.click(getButton());
       fireEvent.click(screen.getByRole("button", { name: "Pokaż 2 quizy" }));
 
-      expect(screen.queryByRole("group", { name: "Filtry" })).toBeNull();
-      expect(
-        screen.getByRole("button", { name: "Filtry, wybrane: 1" }),
-      ).toHaveFocus();
+      expect(screen.queryByRole("dialog")).toBeNull();
+      expect(getButton()).toHaveFocus();
     });
   });
 
-  describe("when it is opened on a phone", () => {
-    it("shows the set with the order in a sheet that Escape closes", () => {
-      stubPhone();
+  describe("when Escape is pressed in the sheet", () => {
+    it("closes", () => {
       renderFilters();
-      openFilters();
-
-      const sheet = screen.getByRole("dialog", { name: "Filtry" });
-
-      expect(screen.getByRole("group", { name: "Sortuj" })).toBeInTheDocument();
-
-      fireEvent.keyDown(sheet, { key: "Escape" });
+      fireEvent.click(getButton());
+      fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
 
       expect(screen.queryByRole("dialog")).toBeNull();
     });
