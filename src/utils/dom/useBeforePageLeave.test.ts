@@ -29,6 +29,17 @@ describe("useBeforePageLeave()", () => {
     });
   });
 
+  describe("when the browser says only that the page is gone", () => {
+    it("calls the function", () => {
+      const onLeave = vi.fn();
+
+      renderHook(() => useBeforePageLeave(onLeave));
+      globalThis.dispatchEvent(new Event("pagehide"));
+
+      expect(onLeave).toHaveBeenCalledOnce();
+    });
+  });
+
   describe("when the page is hidden", () => {
     it("calls the function, and not when the page is shown again", () => {
       const onLeave = vi.fn();
@@ -48,6 +59,7 @@ describe("useBeforePageLeave()", () => {
 
       hook.unmount();
       globalThis.dispatchEvent(new Event("beforeunload"));
+      globalThis.dispatchEvent(new Event("pagehide"));
       changeVisibility("hidden");
 
       expect(onLeave).not.toHaveBeenCalled();
