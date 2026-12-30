@@ -6,6 +6,10 @@ export type ResultsTab = "results" | "comparison";
 
 export type ResultsHeadingLevel = 1 | 2 | 3;
 
+// ash: the band across the top of a result. white: a block of its own on an
+// ash surface.
+export type ResultsHeaderSurface = "ash" | "white";
+
 export interface ResultsHeaderProps {
   orientation?: Orientation;
   confidence?: number;
@@ -19,6 +23,7 @@ export interface ResultsHeaderProps {
   // The level of the heading that names the result: 1 on the result's own
   // page, lower where the header stands under another page's heading.
   headingLevel?: ResultsHeadingLevel;
+  surface?: ResultsHeaderSurface;
   // The tabs of the result and the comparison; without them (the editor's
   // module canvas) the header has no tabs.
   activeTab?: ResultsTab;

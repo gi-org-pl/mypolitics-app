@@ -7,6 +7,9 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+msgid "Wybór ważnych tematów ma wpływ na wynik w punktacji."
+msgstr "The important topics you choose affect the points in your result."
+
 msgid "Ważny temat waży więcej"
 msgstr "An important topic weighs more"
 
@@ -16,5 +19,5 @@ msgstr "None"
 msgid "po wyborze tematu"
 msgstr "after picking the topic"
 
-msgid "Odpowiedzi z wybranego tematu mocniej wpływają na wynik."
-msgstr "Answers on the topic you pick affect the result more."
+#~ msgid "Odpowiedzi z wybranego tematu mocniej wpływają na wynik."
+#~ msgstr "Answers on the topic you pick affect the result more."

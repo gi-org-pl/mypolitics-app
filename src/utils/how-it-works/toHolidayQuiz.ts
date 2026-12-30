@@ -15,7 +15,7 @@ import type { HolidayQuiz } from "@/types/how-it-works";
 // character on that side.
 export const toHolidayQuiz = (i18n: I18n): HolidayQuiz => ({
   orientations: [
-    ...HOLIDAY_SIDES.map((side) => ({ ...side, type: "value" as const })),
+    ...HOLIDAY_SIDES,
     ...HOLIDAY_CHARACTERS.map(({ id, name, color }) => ({
       id,
       name,

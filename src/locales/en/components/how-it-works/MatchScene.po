@@ -7,8 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Postacie zbierają punkty z tych samych odpowiedzi co strony."
-msgstr "Characters collect points from the same answers as the sides."
+#~ msgid "Postacie zbierają punkty z tych samych odpowiedzi co strony."
+#~ msgstr "Characters collect points from the same answers as the sides."
 
 msgid "Najwyższy procent to Twój wynik"
 msgstr "The highest percentage is your result"
+
+msgid "Najbliższa orientacja określana jest na podstawie wyniku procentowego."
+msgstr "The closest orientation is chosen by its percentage."
