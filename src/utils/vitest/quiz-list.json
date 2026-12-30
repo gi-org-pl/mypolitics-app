@@ -768,7 +768,7 @@
     "averageFinishTime": 8,
     "createdAt": "2021-03-13T20:59:56.887Z",
     "tags": ["featured", "listing", "history", "politics"],
-    "slugs": ["polskie-lata-90"],
+    "slugs": ["test-polityczny-lat-90"],
     "project": {
       "id": "604d27cc-4e81-4ee0-8006-4fc505000001",
       "totalSolvedSurveys": 0
@@ -1498,7 +1498,7 @@
     "averageFinishTime": 14,
     "createdAt": "2021-04-06T20:50:47.326Z",
     "tags": ["listing", "politics"],
-    "slugs": ["filozoficzny"],
+    "slugs": ["test-filozoficzny"],
     "project": {
       "id": "606cc9a7-9e9c-4380-8006-36dd8e000001",
       "totalSolvedSurveys": 0
@@ -4188,7 +4188,7 @@
     "averageFinishTime": 13,
     "createdAt": "2021-03-14T00:44:34.233Z",
     "tags": ["listing", "world", "politics"],
-    "slugs": ["polityka-usa"],
+    "slugs": ["polityka-usa-2022"],
     "project": {
       "id": "604d5c72-4cb5-45b0-8006-901e9b000001",
       "totalSolvedSurveys": 0
@@ -4508,7 +4508,7 @@
     "averageFinishTime": 6,
     "createdAt": "2021-03-15T12:11:12.088Z",
     "tags": ["listing", "entertainment"],
-    "slugs": ["orientacja-seksualna"],
+    "slugs": ["test-na-orientacje-seksualna"],
     "project": {
       "id": "604f4ee0-4cb5-45b0-8006-aa9a8b000001",
       "totalSolvedSurveys": 0
@@ -4605,7 +4605,7 @@
     "averageFinishTime": 7,
     "createdAt": null,
     "tags": ["edu-programme", "world", "politics"],
-    "slugs": ["europe"],
+    "slugs": ["przyszlosc-europy"],
     "project": {
       "id": "2c095092-26c4-447c-8bbb-ea7ae1000001",
       "totalSolvedSurveys": 0
@@ -4981,7 +4981,7 @@
     "averageFinishTime": 7,
     "createdAt": null,
     "tags": ["edu-programme", "politics"],
-    "slugs": ["local-government"],
+    "slugs": ["samorzad-jak-urzadzilbys-swoja-mala-ojczyzne"],
     "project": {
       "id": "80b856df-bff4-4463-8fbe-446a4f000001",
       "totalSolvedSurveys": 0
@@ -5249,7 +5249,7 @@
     "averageFinishTime": 4,
     "createdAt": null,
     "tags": ["edu-programme", "history"],
-    "slugs": ["history"],
+    "slugs": ["historia-dylematy-przeszlosci"],
     "project": {
       "id": "36aaa85d-e49e-4419-8d82-e0addd000001",
       "totalSolvedSurveys": 0
@@ -5544,7 +5544,7 @@
     "averageFinishTime": 4,
     "createdAt": null,
     "tags": ["edu-partner"],
-    "slugs": ["civil-defence-in-a-crisis"],
+    "slugs": ["nie-ucz-sie-tego-w-kryzysie-obrona-cywilna"],
     "project": {
       "id": "f739ac89-f712-4402-86bd-bf1a5b000001",
       "totalSolvedSurveys": 0
@@ -5612,7 +5612,7 @@
     "averageFinishTime": 1,
     "createdAt": null,
     "tags": ["edu-partner"],
-    "slugs": ["small-gesture-big-change"],
+    "slugs": ["maly-gest-wielka-zmiana-jak-mozesz-pomagac"],
     "project": {
       "id": "122193db-9d69-44bf-8bbe-515c76000001",
       "totalSolvedSurveys": 0
@@ -5646,7 +5646,7 @@
     "averageFinishTime": 3,
     "createdAt": null,
     "tags": ["edu-partner"],
-    "slugs": ["world-leaders"],
+    "slugs": ["czy-rozpoznasz-przywodcow-panstw-swiata"],
     "project": {
       "id": "4e2da3cc-a232-44b7-8c85-078b88000001",
       "totalSolvedSurveys": 0
@@ -5671,7 +5671,7 @@
     "averageFinishTime": 4,
     "createdAt": null,
     "tags": ["edu-partner"],
-    "slugs": ["do-you-know-poland"],
+    "slugs": ["czy-naprawde-znasz-polske"],
     "project": {
       "id": "7be016d3-dff8-447d-8a89-9da7c0000001",
       "totalSolvedSurveys": 0
@@ -5696,7 +5696,7 @@
     "averageFinishTime": 3,
     "createdAt": null,
     "tags": ["edu-partner"],
-    "slugs": ["us-states"],
+    "slugs": ["jak-dobrze-znasz-50-stanow-usa"],
     "project": {
       "id": "69c0871a-f458-4476-89b4-10d2e9000001",
       "totalSolvedSurveys": 0
@@ -5721,7 +5721,7 @@
     "averageFinishTime": 4,
     "createdAt": null,
     "tags": ["edu-partner"],
-    "slugs": ["youth-councillor-in-practice"],
+    "slugs": ["mlodziezowy-radny-w-praktyce-prawa-i-mozliwosci"],
     "project": {
       "id": "3e562f75-2d98-4432-86a6-e36041000001",
       "totalSolvedSurveys": 0

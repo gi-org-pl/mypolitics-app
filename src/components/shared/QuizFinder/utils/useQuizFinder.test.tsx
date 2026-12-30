@@ -48,7 +48,7 @@ describe("useQuizFinder()", () => {
         "?ref=mail&finder=history.party.short",
       );
       expect(result.current.question).toBeUndefined();
-      expect(result.current.found?.[0]?.slug).toBe("polskie-lata-90");
+      expect(result.current.found?.[0]?.slug).toBe("test-polityczny-lat-90");
       expect(result.current.hasActed).toBe(true);
     });
   });
@@ -58,7 +58,7 @@ describe("useQuizFinder()", () => {
       const { result } = render("/?finder=world.any.any");
 
       expect(result.current.answers).toEqual(["world", "any", "any"]);
-      expect(result.current.found?.[0]?.slug).toBe("polityka-usa");
+      expect(result.current.found?.[0]?.slug).toBe("polityka-usa-2022");
       expect(result.current.hasActed).toBe(false);
     });
 
@@ -158,7 +158,7 @@ describe("useQuizFinder()", () => {
       act(() => void result.current.navigate(-1));
 
       expect(result.current.answers).toEqual(["history", "party", "short"]);
-      expect(result.current.found?.[0]?.slug).toBe("polskie-lata-90");
+      expect(result.current.found?.[0]?.slug).toBe("test-polityczny-lat-90");
 
       act(() => void result.current.navigate(1));
 

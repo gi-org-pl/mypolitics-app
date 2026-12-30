@@ -47,7 +47,7 @@ describe("legacyAddressLoader()", () => {
   ])("leads %s to the landing page of the quiz", async (address) => {
     const location = await open(address);
 
-    expect(location.pathname).toBe("/quizzes/polskie-lata-90");
+    expect(location.pathname).toBe("/quizzes/test-polityczny-lat-90");
     expect(location.search).toBe("");
   });
 

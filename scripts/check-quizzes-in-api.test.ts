@@ -83,7 +83,7 @@ describe("check-quizzes-in-api.mjs", () => {
   });
 
   describe("given a quiz of the educational section", () => {
-    it.each(["europe", "us-states"])(
+    it.each(["przyszlosc-europy", "jak-dobrze-znasz-50-stanow-usa"])(
       "is ready with the tag of its grant (%s)",
       async (slug) => {
         const { code, output } = await check(slug, ["funding-fm"]);
@@ -93,7 +93,7 @@ describe("check-quizzes-in-api.mjs", () => {
       },
     );
 
-    it.each(["europe", "us-states"])(
+    it.each(["przyszlosc-europy", "jak-dobrze-znasz-50-stanow-usa"])(
       "is wrong without it, and says what to switch on (%s)",
       async (slug) => {
         const { code, output } = await check(slug, []);
@@ -107,7 +107,7 @@ describe("check-quizzes-in-api.mjs", () => {
     );
 
     it("is wrong with the tag of another grant too", async () => {
-      const { code, output } = await check("europe", [
+      const { code, output } = await check("przyszlosc-europy", [
         "funding-fm",
         "funding-proo",
       ]);

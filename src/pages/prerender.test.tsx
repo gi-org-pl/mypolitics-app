@@ -121,7 +121,7 @@ describe("prerendered pages", () => {
         const html = renderPage(path, { quizzes: null });
 
         expect(html).toContain("<h1");
-        expect(html).not.toContain('href="/quizzes/filozoficzny"');
+        expect(html).not.toContain('href="/quizzes/test-filozoficzny"');
       },
     );
   });

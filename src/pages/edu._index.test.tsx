@@ -77,9 +77,9 @@ describe("<EduPage />", () => {
           .map((link) => link.getAttribute("href"));
 
       expect(readHrefs("Quizy edukacyjne")).toEqual([
-        "/quizzes/europe",
-        "/quizzes/local-government",
-        "/quizzes/history",
+        "/quizzes/przyszlosc-europy",
+        "/quizzes/samorzad-jak-urzadzilbys-swoja-mala-ojczyzne",
+        "/quizzes/historia-dylematy-przeszlosci",
       ]);
       expect(readHrefs("Quizy partnerów")).toHaveLength(7);
       expect(readHrefs("Quizy partnerów")).not.toContain("/quizzes/qt-2025");

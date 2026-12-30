@@ -8,13 +8,13 @@ import { getLegacyQuizRedirect } from "./getLegacyQuizRedirect";
 
 describe("getLegacyQuizRedirect()", () => {
   it.each([
-    ["/quizzes/1MRfrZ26Fl", "/quizzes/polskie-lata-90"],
+    ["/quizzes/1MRfrZ26Fl", "/quizzes/test-polityczny-lat-90"],
     ["/quizzes/7-vTS639ty", "/quizzes/600-pytan"],
     ["/quizzes/-TJxxhTS47", "/quizzes/kraje-starozytne"],
     ["/quizzes/wyborczy2023", "/quizzes/wyborczy-2023"],
     ["/quizzes/604cdf356ab38a000755286e", "/quizzes/600-pytan"],
-    ["/quizzes/EYAL5MGNw8", "/quizzes/orientacja-seksualna"],
-    ["/surveys/604f4ee04cb55b0006aa9a8b/gql", "/quizzes/orientacja-seksualna"],
+    ["/quizzes/EYAL5MGNw8", "/quizzes/test-na-orientacje-seksualna"],
+    ["/surveys/604f4ee04cb55b0006aa9a8b/gql", "/quizzes/test-na-orientacje-seksualna"],
   ])("sends the quiz page %s to %s", (address, target) => {
     expect(getLegacyQuizRedirect(address)).toBe(target);
   });
@@ -27,7 +27,7 @@ describe("getLegacyQuizRedirect()", () => {
     "/pl/surveys/yH_h8rnNix/gql",
     "/quizzes/yh_h8rnnix/",
   ])("sends %s to the page, not the questionnaire", (address) => {
-    expect(getLegacyQuizRedirect(address)).toBe("/quizzes/filozoficzny");
+    expect(getLegacyQuizRedirect(address)).toBe("/quizzes/test-filozoficzny");
   });
 
   it.each([
@@ -53,7 +53,7 @@ describe("getLegacyQuizRedirect()", () => {
 
   it.each([
     "/quizzes/mypolitics",
-    "/quizzes/polskie-lata-90",
+    "/quizzes/test-polityczny-lat-90",
     "/quizzes/A9BdEG9FwO",
     "/quizzes",
     "/quizzes/initialize",

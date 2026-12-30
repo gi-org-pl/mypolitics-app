@@ -89,7 +89,7 @@ describe("findQuizzes()", () => {
       expect(found).toHaveLength(QUIZ_FINDER_RESULT_LIMITS.max);
       expect(slugs(found).slice(0, 3)).toEqual([
         "prezydencki2025",
-        "polskie-lata-90",
+        "test-polityczny-lat-90",
         "qt-2025",
       ]);
     });
@@ -121,11 +121,11 @@ describe("findQuizzes()", () => {
     });
 
     it.each([
-      [["history", "party", "short"], "polskie-lata-90"],
+      [["history", "party", "short"], "test-polityczny-lat-90"],
       [["elections", "candidate", "short"], "prezydencki2025"],
       [["entertainment", "any", "long"], "2137values"],
       [["politics", "identity", "medium"], "qt-2025"],
-      [["world", "any", "any"], "polityka-usa"],
+      [["world", "any", "any"], "polityka-usa-2022"],
     ])(
       "puts first, for %j, the quiz that meets every answer",
       (answers, slug) => {

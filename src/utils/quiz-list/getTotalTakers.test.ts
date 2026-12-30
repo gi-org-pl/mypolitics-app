@@ -5,8 +5,8 @@ import { getTotalTakers } from "./getTotalTakers";
 describe("getTotalTakers()", () => {
   describe("given a quiz solved on the old site", () => {
     it("adds those solutions to the ones the API counts", () => {
-      expect(getTotalTakers("filozoficzny", 5)).toBe(30_005);
-      expect(getTotalTakers("filozoficzny")).toBe(30_000);
+      expect(getTotalTakers("test-filozoficzny", 5)).toBe(30_005);
+      expect(getTotalTakers("test-filozoficzny")).toBe(30_000);
     });
   });
 
