@@ -236,7 +236,7 @@ order, there is nothing left to write over, and the read can go.
 | `orientationIds`, `axisIds` | same                   | match             | sent                                                             | read                         | -                |
 | `values` (config kinds)     | `config`               | match             | sent; a colour the API cannot take is left out                   | read                         | -                |
 | `values` (text kinds)       | `copies` translated    | match             | every language filled from the default one; empty texts left out | read per language            | -                |
-| header `label.compare`      | not in `HEADER_SCHEMA` | -                 | dropped                                                          | the app adds its own wording | API: add the key |
+| header `label.compare`      | not in `HEADER_SCHEMA` | -                 | dropped                                                          | the quiz shows the app's default | API: add the key |
 | `position`                  | `position`             | match             | index in the draft                                               | order                        | -                |
 
 ### Assets

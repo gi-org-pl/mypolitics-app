@@ -18,6 +18,7 @@ const LISTED: ReviewQueueOutcome = {
         status: "READY_FOR_REVIEW",
         isPublic: true,
         tags: [],
+        slugs: [],
         createdAt: "2026-12-01T10:00:00.000Z",
       },
     ],

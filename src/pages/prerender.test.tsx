@@ -183,10 +183,10 @@ describe("prerendered pages", () => {
   });
 
   describe("given the home page", () => {
-    it("renders its content, the hero of the identity quiz included, into the HTML", () => {
+    it("renders its content, the hero with the quiz's name and description included, into the HTML", () => {
       const html = renderPage("/");
 
-      expect(html).toContain('alt="Quiz Tożsamościowy"');
+      expect(html).toMatch(/<h1[^>]*>Quiz Tożsamościowy<\/h1>/);
       expect(html).toContain(
         "Najbardziej zaawansowany test poglądów politycznych.",
       );
@@ -198,7 +198,7 @@ describe("prerendered pages", () => {
       const html = renderPage("/quizzes");
       const links = html.match(/href="\/quizzes\/[^"/]+"/g) ?? [];
 
-      expect(html).toContain("Wszystkie quizy</h1>");
+      expect(html).toContain("Quizy</h1>");
       expect(html).toContain('href="/quizzes/wyborczy-2023"');
       expect(new Set(links).size).toBe(QUIZ_CATALOGUE.length);
       expect(links).toHaveLength(QUIZ_CATALOGUE.length * 2);

@@ -51,6 +51,24 @@ export const AnotherQuiz: Story = {
   },
 };
 
+// The real titles from the API: the identity quiz, whose longest word is the
+// widest a name has, and the longest title of all, at the width of a phone.
+export const RealIdentityTitle: Story = {
+  args: { quiz: { ...IDENTITY, name: "myPolitics Quiz Tożsamościowy" } },
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+};
+
+export const LongestTitle: Story = {
+  args: {
+    quiz: {
+      ...IDENTITY,
+      name: "Młodzieżowy radny w praktyce - prawa i możliwości",
+      description: "Poznaj prawa i możliwości młodzieżowego radnego.",
+    },
+  },
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+};
+
 // Without the sample identity the example takes the quiz's first one,
 // "Międzynarodowa socjalistka", the longest name of the row.
 export const LongIdentityName: Story = {

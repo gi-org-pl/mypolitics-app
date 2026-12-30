@@ -1,6 +1,6 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { DEFAULT_QUIZ_FILTERS } from "@/constants/quiz-filters";
@@ -10,18 +10,25 @@ import { QuizToolbar } from "./QuizToolbar";
 
 const COUNTS = {
   resultKinds: { identity: 2, ideology: 11, party: 8, candidate: 1 },
-  tags: {},
+  tags: { history: 2, world: 1 },
   lengths: { short: 6, medium: 5, long: 2 },
 };
 
 const renderToolbar = (onChange = vi.fn()) => {
   renderWithI18n(
     <QuizToolbar
-      filters={{ ...DEFAULT_QUIZ_FILTERS, query: "lata", category: "social" }}
+      filters={{
+        ...DEFAULT_QUIZ_FILTERS,
+        query: "lata",
+        tags: ["history"],
+        resultKinds: ["identity"],
+      }}
       counts={COUNTS}
       resultCount={3}
       onChange={onChange}
-    />,
+    >
+      <h1>Quizy</h1>
+    </QuizToolbar>,
   );
 
   return onChange;
@@ -29,24 +36,31 @@ const renderToolbar = (onChange = vi.fn()) => {
 
 describe("<QuizToolbar />", () => {
   describe("given filters", () => {
-    it("is a search region with the search, the tabs, Filtry and the order", () => {
+    it("shows the heading passed in, the search, the topics, the menus and the order", () => {
       renderToolbar();
 
-      const toolbar = screen.getByRole("search", { name: "Szukaj quizów" });
-
-      expect(screen.getByRole("searchbox", { name: "Szukaj" })).toHaveValue(
-        "lata",
-      );
       expect(
-        screen.getByRole("tab", { name: "Społecznościowe" }),
-      ).toHaveAttribute("aria-selected", "true");
-      expect(
-        screen.getByRole("button", { name: "Filtry" }),
+        screen.getByRole("heading", { level: 1, name: "Quizy" }),
       ).toBeInTheDocument();
+      expect(
+        within(screen.getByRole("search", { name: "Szukaj quizów" })).getByRole(
+          "searchbox",
+          { name: "Szukaj" },
+        ),
+      ).toHaveValue("lata");
+      expect(
+        within(screen.getByRole("group", { name: "Temat" })).getByRole(
+          "button",
+          { pressed: true },
+        ),
+      ).toHaveAccessibleName("Historia");
+      expect(
+        screen.getByRole("button", { name: "Wynik Tożsamość" }),
+      ).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Czas" })).toBeInTheDocument();
       expect(
         screen.getByRole("button", { name: "Sortuj: Najpopularniejsze" }),
       ).toBeInTheDocument();
-      expect(toolbar).toHaveClass("flex-wrap");
     });
   });
 
@@ -79,6 +93,7 @@ describe("<QuizToolbar />", () => {
       const props = {
         counts: COUNTS,
         resultCount: 3,
+        children: <h1>Quizy</h1>,
         onChange: vi.fn(),
       };
       const { rerender } = renderWithI18n(
@@ -98,13 +113,31 @@ describe("<QuizToolbar />", () => {
     });
   });
 
-  describe("when a tab is chosen", () => {
-    it("passes its category on", () => {
+  describe("when a topic is chosen", () => {
+    it("passes it on in place of the one before", () => {
       const onChange = renderToolbar();
 
-      fireEvent.click(screen.getByRole("tab", { name: "Wyborcze" }));
+      fireEvent.click(screen.getByRole("button", { name: "Świat" }));
 
-      expect(onChange).toHaveBeenCalledWith({ category: "electoral" });
+      expect(onChange).toHaveBeenCalledWith({ tags: ["world"] });
+    });
+  });
+
+  describe("when options of the menus are chosen", () => {
+    it("passes each on with those already chosen in its menu", () => {
+      const onChange = renderToolbar();
+
+      fireEvent.click(screen.getByRole("button", { name: "Wynik Tożsamość" }));
+      fireEvent.click(screen.getByRole("button", { name: /^Partie/ }));
+
+      expect(onChange).toHaveBeenLastCalledWith({
+        resultKinds: ["identity", "party"],
+      });
+
+      fireEvent.click(screen.getByRole("button", { name: "Czas" }));
+      fireEvent.click(screen.getByRole("button", { name: /^20\+ min/ }));
+
+      expect(onChange).toHaveBeenLastCalledWith({ lengths: ["long"] });
     });
   });
 

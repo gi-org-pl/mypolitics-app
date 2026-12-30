@@ -15,6 +15,7 @@ const HERO: ReviewQueueItem = {
   status: "PUBLISHED",
   isPublic: true,
   tags: ["politics", "hero"],
+  slugs: [],
   createdAt: "2026-12-01T10:00:00Z",
 };
 const THIS: ReviewQueueItem = { ...HERO, id: "quiz-water", title: "Woda" };

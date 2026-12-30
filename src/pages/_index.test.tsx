@@ -39,11 +39,9 @@ const FEATURE_TITLES = [
   "Nikt nas nie finansuje",
   "Algorytm jest jawny",
 ];
-const FINDER_QUESTION = "Co Cię interesuje?";
-const TAB_NAMES = ["Wszystkie", "Wyborcze", "Społecznościowe"];
 // The grid of the list: left alone, the five most popular quizzes of the
-// catalogue without the hero's quiz and the two featured under it; a tab
-// looks through every quiz of its category.
+// catalogue without the hero's quiz and the two featured under it; a topic
+// looks through every quiz of the catalogue.
 const HIGHLIGHTED_SLUGS = getQuizzesWithSpecialTag(
   QUIZ_CATALOGUE,
   "featured",
@@ -64,28 +62,23 @@ const HIGHLIGHTED_TITLES = HIGHLIGHTED_SLUGS.map((slug) =>
 const LIST_TITLES = titlesOf(
   QUIZ_CATALOGUE.filter((quiz) => !ON_TOP.includes(quiz.slug)),
 );
-const ELECTORAL_TITLES = titlesOf(
-  QUIZ_CATALOGUE.filter((quiz) => quiz.category === "electoral"),
-);
-const SOCIAL_TITLES = titlesOf(
-  QUIZ_CATALOGUE.filter((quiz) => quiz.category === "social"),
+const ELECTION_TITLES = titlesOf(
+  QUIZ_CATALOGUE.filter((quiz) => quiz.tags.includes("elections")),
 );
 
-// The quizzes of a tab's panel, and the tile of all quizzes after them.
-const TAB_LIST_NAME = "Rodzaje quizów";
-
-const expectPanelQuizzes = (tabName: string, titles: string[]) => {
-  const panel = within(screen.getByRole("tabpanel", { name: tabName }));
-  const quizLinks = panel
+// The quizzes of the list, and the tile of all quizzes after them.
+const expectListedQuizzes = (titles: string[]) => {
+  const section = within(screen.getByRole("region", { name: "Quizy" }));
+  const quizLinks = section
     .getAllByRole("link")
     .filter((link) => link.getAttribute("href")?.startsWith("/quizzes/"));
 
   expect(quizLinks).toHaveLength(titles.length);
   for (const title of titles) {
-    expect(panel.getByRole("link", { name: title })).toBeInTheDocument();
+    expect(section.getByRole("link", { name: title })).toBeInTheDocument();
   }
   expect(
-    panel.getByRole("link", { name: /^Wszystkie quizy/ }),
+    section.getByRole("link", { name: /^Wszystkie quizy/ }),
   ).toBeInTheDocument();
 };
 
@@ -160,28 +153,6 @@ describe("<HomePage />", () => {
       }
     });
 
-    it("asks the first question of the quiz finder between the featured quizzes and the list of quizzes", () => {
-      renderPage();
-
-      const section = screen.getByRole("region", {
-        name: "Znajdź quiz dla siebie",
-      });
-
-      expect(
-        within(section).getByRole("radiogroup", { name: FINDER_QUESTION }),
-      ).toBeInTheDocument();
-      expect(
-        screen
-          .getByRole("region", { name: "Wyróżnione" })
-          .compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING,
-      ).toBeTruthy();
-      expect(
-        section.compareDocumentPosition(
-          screen.getByRole("tablist", { name: TAB_LIST_NAME }),
-        ) & Node.DOCUMENT_POSITION_FOLLOWING,
-      ).toBeTruthy();
-    });
-
     it("shows the wall of partners and media, every logo or name after Pokaż wszystkie", () => {
       renderPage();
 
@@ -249,20 +220,6 @@ describe("<HomePage />", () => {
       ).toHaveAttribute("href", PATHS.generacjaInnowacjaContact);
     });
 
-    it("renders the quiz tabs with all quizzes selected", () => {
-      renderPage();
-
-      expect(
-        within(screen.getByRole("tablist", { name: "Rodzaje quizów" }))
-          .getAllByRole("tab")
-          .map((tab) => tab.textContent),
-      ).toEqual(TAB_NAMES);
-      expect(screen.getByRole("tab", { name: "Wszystkie" })).toHaveAttribute(
-        "aria-selected",
-        "true",
-      );
-    });
-
     it("features two quizzes under the hero, each a link to its quiz", () => {
       renderPage();
 
@@ -279,7 +236,7 @@ describe("<HomePage />", () => {
     it("lists the five most popular other quizzes, without the hero's and the featured ones, and the tile of all quizzes", () => {
       renderPage();
 
-      expectPanelQuizzes("Wszystkie", LIST_TITLES);
+      expectListedQuizzes(LIST_TITLES);
       expect(
         screen.getByRole("link", { name: /^Wszystkie quizy/ }),
       ).toHaveAttribute("href", PATHS.quizzes);
@@ -307,23 +264,13 @@ describe("<HomePage />", () => {
     });
   });
 
-  describe("when the user chooses the electoral tab", () => {
-    it("lists the electoral quizzes only, the featured one too", () => {
+  describe("when the user chooses the topic of elections", () => {
+    it("lists its quizzes only, the featured one too", () => {
       renderPage();
 
-      fireEvent.click(screen.getByRole("tab", { name: "Wyborcze" }));
+      fireEvent.click(screen.getByRole("button", { name: "Wybory" }));
 
-      expectPanelQuizzes("Wyborcze", ELECTORAL_TITLES);
-    });
-  });
-
-  describe("when the user chooses the social tab", () => {
-    it("lists the social quizzes only", () => {
-      renderPage();
-
-      fireEvent.click(screen.getByRole("tab", { name: "Społecznościowe" }));
-
-      expectPanelQuizzes("Społecznościowe", SOCIAL_TITLES);
+      expectListedQuizzes(ELECTION_TITLES);
     });
   });
 
@@ -375,7 +322,7 @@ describe("<HomePage />", () => {
         target: { value: "lata" },
       });
 
-      expectPanelQuizzes("Wszystkie", ["Polskie Lata 90."]);
+      expectListedQuizzes(["Polskie Lata 90."]);
       expect(
         screen.getByRole("link", { name: /^Wszystkie quizy/ }),
       ).toHaveAttribute("href", `${PATHS.quizzes}?q=lata`);
@@ -405,7 +352,7 @@ describe("<HomePage />", () => {
         screen.queryByRole("region", { name: "Wyróżnione" }),
       ).not.toBeInTheDocument();
       expect(
-        within(screen.getByRole("tabpanel", { name: "Wszystkie" })).getByRole(
+        within(screen.getByRole("region", { name: "Quizy" })).getByRole(
           "link",
           {
             name: HERO_TITLE,
@@ -443,7 +390,7 @@ describe("<HomePage />", () => {
       expect(
         screen.getByRole("heading", { level: 1, name: HERO_TITLE }),
       ).toBeInTheDocument();
-      expectPanelQuizzes("Wszystkie", LIST_TITLES);
+      expectListedQuizzes(LIST_TITLES);
     });
 
     it("says that they could not be read and reads them again when asked", async () => {
@@ -486,9 +433,6 @@ describe("<HomePage />", () => {
         "Masz pytanie albo pomysł na współpracę?",
       ]);
       expect(screen.queryByTestId(HERO_SKELETON)).not.toBeInTheDocument();
-      expect(
-        screen.queryByRole("tablist", { name: TAB_LIST_NAME }),
-      ).not.toBeInTheDocument();
       expect(screen.queryByRole("search")).not.toBeInTheDocument();
       expect(screen.queryByRole("status")).not.toBeInTheDocument();
       expect(
@@ -541,7 +485,7 @@ describe("<HomePage />", () => {
         screen.queryByRole("link", { name: "Rozpocznij quiz" }),
       ).not.toBeInTheDocument();
       expect(
-        within(screen.getByRole("tabpanel", { name: "Wszystkie" })).getByRole(
+        within(screen.getByRole("region", { name: "Quizy" })).getByRole(
           "link",
           {
             name: HERO_TITLE,

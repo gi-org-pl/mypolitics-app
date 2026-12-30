@@ -1085,12 +1085,11 @@ describe("resolveResult()", () => {
         );
       });
 
-      it("leaves the header without a link label or a name for the comparison: the app uses its own", () => {
+      it("leaves the header without a link label", () => {
         expect(withoutTexts.header).toMatchObject({
           orientation: withTexts.header?.orientation,
         });
         expect(withoutTexts.header?.linkLabel).toBeUndefined();
-        expect(withoutTexts.header?.compareLabel).toBeUndefined();
       });
     });
   });

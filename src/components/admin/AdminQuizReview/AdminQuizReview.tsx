@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useRef } from "react";
 import { Link } from "react-router";
 
 import { NOTICE_CARD_CLASS_NAME } from "@/constants/notice";
@@ -35,6 +36,7 @@ export const AdminQuizReview = ({
   onToggleTag,
 }: AdminQuizReviewProps) => {
   const { t } = useLingui();
+  const addressesRef = useRef<HTMLDivElement>(null);
 
   if (state.kind === "loading")
     return (
@@ -65,6 +67,8 @@ export const AdminQuizReview = ({
       </div>
     );
 
+  const hasAddress = slugs.slugs.length > 0 || state.takesOverAddress === true;
+
   return (
     <article className="flex w-full flex-col gap-6 text-gi-primary">
       <AdminQuizReviewHeader
@@ -72,6 +76,11 @@ export const AdminQuizReview = ({
         status={state.status}
         isPublic={state.details.isPublic}
         canAssignOwner={canAssignOwner}
+        onShowAddresses={
+          hasAddress
+            ? undefined
+            : () => addressesRef.current?.querySelector("input")?.focus()
+        }
         onOpen={onOpen}
         onOpenInEditor={onOpenInEditor}
         isOpeningInEditor={isOpeningInEditor}
@@ -85,7 +94,9 @@ export const AdminQuizReview = ({
         heroElsewhere={heroElsewhere}
         onToggle={onToggleTag}
       />
-      <AdminQuizSlugs {...slugs} title={state.details.survey.name} />
+      <div ref={addressesRef}>
+        <AdminQuizSlugs {...slugs} title={state.details.survey.name} />
+      </div>
       <AdminQuizOutline
         survey={state.details.survey}
         description={state.details.description}

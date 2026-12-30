@@ -1,10 +1,9 @@
 import type { QuizFilters } from "@/types/quiz-filters";
 
-// How many options of the "Filtry" set are chosen - the number the button
-// shows. The search, the category tab and the order have controls of their
-// own and do not count.
+// How many options of the filters of a phone are chosen - the number their
+// button shows. The search and the topics are in view beside the button, and
+// the order narrows nothing, so they do not count.
 export const countActiveQuizFilters = ({
   resultKinds,
-  tags,
   lengths,
-}: QuizFilters): number => resultKinds.length + tags.length + lengths.length;
+}: QuizFilters): number => resultKinds.length + lengths.length;

@@ -81,7 +81,7 @@ const openPage = (
   );
 };
 
-const findNewQuiz = async (region: HTMLElement) =>
+const findNewQuiz = async (region = document.body) =>
   within(region).findByRole("link", { name: new RegExp(TITLE) });
 
 describe("a quiz published and tagged after the site was built", () => {
@@ -106,7 +106,7 @@ describe("a quiz published and tagged after the site was built", () => {
       openPage(HomePage);
 
       expect(
-        await findNewQuiz(screen.getByRole("tabpanel", { name: "Wszystkie" })),
+        await findNewQuiz(screen.getByRole("region", { name: "Quizy" })),
       ).toHaveAttribute("href", "/quizzes/brand-new");
     });
 
@@ -123,10 +123,7 @@ describe("a quiz published and tagged after the site was built", () => {
       answer(["listing"]);
       openPage(QuizListPage);
 
-      expect(await findNewQuiz(screen.getByRole("tabpanel"))).toHaveAttribute(
-        "href",
-        "/quizzes/brand-new",
-      );
+      expect(await findNewQuiz()).toHaveAttribute("href", "/quizzes/brand-new");
     });
 
     it.each([
@@ -145,7 +142,7 @@ describe("a quiz published and tagged after the site was built", () => {
       answer(["listing"], "test-filozoficzny");
       openPage(QuizListPage);
 
-      expect(await findNewQuiz(screen.getByRole("tabpanel"))).toHaveAttribute(
+      expect(await findNewQuiz()).toHaveAttribute(
         "href",
         "/quizzes/test-filozoficzny",
       );
@@ -174,11 +171,7 @@ describe("a quiz published and tagged after the site was built", () => {
       apiClient.defaults.adapter = answerWith(["listing"]);
       openPage(Page, []);
 
-      expect(
-        await findNewQuiz(
-          await screen.findByRole("tabpanel", { name: "Wszystkie" }),
-        ),
-      ).toHaveAttribute("href", "/quizzes/brand-new");
+      expect(await findNewQuiz()).toHaveAttribute("href", "/quizzes/brand-new");
     });
 
     it("opens the home page with the quiz of the hero", async () => {
@@ -233,9 +226,7 @@ describe("a list opened from another page of a site built while the API had no q
     openPage(QuizListPage, await quizCatalogueClientLoader());
 
     expect(screen.queryByText(EMPTY)).not.toBeInTheDocument();
-    expect(
-      await findNewQuiz(await screen.findByRole("tabpanel")),
-    ).toHaveAttribute("href", "/quizzes/brand-new");
+    expect(await findNewQuiz()).toHaveAttribute("href", "/quizzes/brand-new");
   });
 
   it("says so at once when the API has answered it in the same visit", async () => {
@@ -287,7 +278,7 @@ describe("a site whose API has no tagged quiz", () => {
 
   it.each([
     ["home", HomePage, "myPolitics - quizy polityczne i test poglądów"],
-    ["all quizzes", QuizListPage, "Wszystkie quizy"],
+    ["all quizzes", QuizListPage, "Quizy"],
     ["education", EduPage, "Quizy edukacyjne"],
   ])("shows no quiz under one heading: %s", async (_, Page, title) => {
     await openEmpty(Page);
