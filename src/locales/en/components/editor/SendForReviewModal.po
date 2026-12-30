@@ -1,0 +1,38 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Zanim quiz trafi do publikacji, sprawdzimy, czy:"
+msgstr "Before the quiz is published, we check that:"
+
+msgid "Do czasu decyzji quiz jest zablokowany. Jeśli zechcesz coś poprawić, wycofaj go - wróci do szkicu."
+msgstr "Until the decision the quiz is locked. If you want to change something, withdraw it - it goes back to a draft."
+
+msgid "Zamknij okno"
+msgstr "Close dialog"
+
+msgid "Wysłać quiz do sprawdzenia?"
+msgstr "Send the quiz for review?"
+
+msgid "wyniki da się uczciwie policzyć"
+msgstr "the results can be counted fairly"
+
+msgid "opis i obrazy pasują do tematu"
+msgstr "the description and images fit the topic"
+
+msgid "Anuluj"
+msgstr "Cancel"
+
+msgid "{count, plural, one {Wysłać # quiz do sprawdzenia?} few {Wysłać # quizy do sprawdzenia?} many {Wysłać # quizów do sprawdzenia?} other {Wysłać # quizu do sprawdzenia?}}"
+msgstr "{count, plural, one {Send # quiz for review?} other {Send # quizzes for review?}}"
+
+msgid "Wyślij do sprawdzenia"
+msgstr "Send for review"
+
+msgid "pytania są rzeczowe i nikogo nie obrażają"
+msgstr "the questions are factual and offend no one"

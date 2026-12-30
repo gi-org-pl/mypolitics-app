@@ -1,9 +1,8 @@
 import { useState } from "react";
-
+import { SendForReviewModal } from "@/components/editor/SendForReviewModal/SendForReviewModal";
 import { useBottomBarSpace } from "@/utils/dom/useBottomBarSpace";
 import { NewVersionDialog } from "./NewVersionDialog/NewVersionDialog";
 import { SendForReviewButton } from "./SendForReviewButton/SendForReviewButton";
-import { SendForReviewModal } from "./SendForReviewModal/SendForReviewModal";
 import type { SubmitForReviewProps } from "./SubmitForReview.types";
 import { useReviewFlow } from "./utils/useReviewFlow";
 import { VersionChoiceButtons } from "./VersionChoiceButtons/VersionChoiceButtons";
