@@ -20,6 +20,7 @@ export const AdminQuizHeadline = ({
   status,
   isPublic,
   type,
+  versions,
 }: AdminQuizHeadlineProps) => {
   const { t } = useLingui();
   const title = survey.name ?? t`Quiz bez tytułu`;
@@ -56,6 +57,7 @@ export const AdminQuizHeadline = ({
           slugs={slugs}
           status={status}
           isPublic={isPublic}
+          versions={versions}
         />
       </div>
     </div>

@@ -21,6 +21,7 @@ export const AdminQuizReviewHeader = ({
   status,
   isPublic,
   type,
+  versions,
   owner,
   canChangeOwner = false,
   onShowAddresses,
@@ -45,6 +46,7 @@ export const AdminQuizReviewHeader = ({
         status={status}
         isPublic={isPublic}
         type={type}
+        versions={versions}
       />
       <div className="flex flex-col gap-3 border-t border-gi-primary/10 px-4 py-3 empty:hidden md:flex-row md:items-center md:justify-between md:px-5">
         {owner && (

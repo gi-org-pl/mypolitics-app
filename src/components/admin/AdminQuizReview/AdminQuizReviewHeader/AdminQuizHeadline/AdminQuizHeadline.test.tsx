@@ -21,6 +21,7 @@ describe("<AdminQuizHeadline />", () => {
             slugs={[]}
             status="READY_FOR_REVIEW"
             isPublic
+            versions={[]}
           />
         </MemoryRouter>,
       );
@@ -40,6 +41,7 @@ describe("<AdminQuizHeadline />", () => {
             slugs={[]}
             status="READY_FOR_REVIEW"
             isPublic
+            versions={[]}
           />
         </MemoryRouter>,
       );
