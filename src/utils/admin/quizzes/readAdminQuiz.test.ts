@@ -94,6 +94,39 @@ describe("readAdminQuiz()", () => {
     });
   });
 
+  describe("given a new version of a published quiz", () => {
+    const reading = (slugs: string[]) =>
+      readAdminQuiz(
+        createAccountHttp((config) =>
+          config.url === `/v1/survey/${SURVEY_ID}`
+            ? createApiReply(200, { ...quiz, slugs })(config)
+            : createApiReply(200, {
+                id: SURVEY_ID,
+                title: quiz.title,
+                status: "READY_FOR_REVIEW",
+                isPublic: true,
+                previousVersionId: "quiz-before",
+                slugs: config.url?.includes("quiz-before") ? ["woda"] : slugs,
+                createdAt: "2026-12-01T10:00:00.000Z",
+              })(config),
+        ),
+        SURVEY_ID,
+        "pl",
+      );
+
+    it("takes over the address of that quiz when it has none", async () => {
+      await expect(reading([])).resolves.toMatchObject({
+        takesOverAddress: true,
+      });
+    });
+
+    it("needs none when it has its own", async () => {
+      await expect(reading(["deszczowka"])).resolves.toMatchObject({
+        takesOverAddress: false,
+      });
+    });
+  });
+
   describe("given a quiz whose review state is not found", () => {
     it("is not found", async () => {
       await expect(
