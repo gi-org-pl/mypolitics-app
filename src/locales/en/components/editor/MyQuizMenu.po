@@ -7,8 +7,8 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Więcej: {title}"
-msgstr "More: {title}"
+#~ msgid "Więcej: {title}"
+#~ msgstr "More: {title}"
 
 msgid "Eksportuj do pliku"
 msgstr "Export to a file"
