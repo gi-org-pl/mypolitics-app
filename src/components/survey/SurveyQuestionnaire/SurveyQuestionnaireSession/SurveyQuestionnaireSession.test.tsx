@@ -291,9 +291,7 @@ describe("<SurveyQuestionnaireSession />", () => {
     it("passes an empty quiz name for a quiz without one", () => {
       renderScreen(createSession, createQuiz({ name: undefined }));
 
-      expect(getBackButton().nextElementSibling).toBe(
-        getResetButton().parentElement,
-      );
+      expect(getBackButton().nextElementSibling).toBe(getResetButton().parentElement);
     });
   });
 

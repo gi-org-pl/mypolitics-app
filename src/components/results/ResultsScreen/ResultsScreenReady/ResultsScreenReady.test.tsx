@@ -86,14 +86,14 @@ describe("<ResultsScreenReady />", () => {
   });
 
   describe("given a result", () => {
-    it("offers its picture while the results are shown, not on the comparison", () => {
+    it("offers its picture on the results and on the comparison", () => {
       renderReady();
 
       expect(queryDownload()).toBeInTheDocument();
 
       fireEvent.click(getTab("Tryb porównania"));
 
-      expect(queryDownload()).not.toBeInTheDocument();
+      expect(queryDownload()).toBeInTheDocument();
 
       fireEvent.click(getTab("Ten wynik"));
 
@@ -102,7 +102,7 @@ describe("<ResultsScreenReady />", () => {
   });
 
   describe("given a comparison link", () => {
-    it("opens on the comparison tab, with no picture to download", () => {
+    it("opens on the comparison tab, with the picture to download", () => {
       vi.mocked(getResult).mockResolvedValue({
         status: ResultLoadStatus.NotFound,
       });
@@ -117,7 +117,7 @@ describe("<ResultsScreenReady />", () => {
         "aria-selected",
         "true",
       );
-      expect(queryDownload()).not.toBeInTheDocument();
+      expect(queryDownload()).toBeInTheDocument();
     });
   });
 
