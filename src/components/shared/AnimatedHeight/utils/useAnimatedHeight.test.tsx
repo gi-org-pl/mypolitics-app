@@ -38,6 +38,9 @@ const Box = ({
   ) : null;
 };
 
+const drawFrame = () =>
+  new Promise((resolve) => requestAnimationFrame(resolve));
+
 describe("useAnimatedHeight()", () => {
   let observer: ResizeObserverMock;
   let animations: AnimationStub[];
@@ -45,18 +48,31 @@ describe("useAnimatedHeight()", () => {
 
   const getBox = () => screen.getByTestId("box");
 
-  // Something inside the box is animating these properties of its own.
+  // Something inside the box is animating these properties of its own, until
+  // it is told to end.
   const animateInside = (properties: string[]) => {
-    screen.getByTestId("content").getAnimations = (() => [
-      {
-        playState: "running",
-        effect: {
-          getKeyframes: () => [
-            Object.fromEntries(properties.map((name) => [name, "0px"])),
-          ],
-        },
+    let finish = () => {};
+    const movement = {
+      playState: "running",
+      effect: {
+        getKeyframes: () => [
+          Object.fromEntries(properties.map((name) => [name, "0px"])),
+        ],
       },
-    ]) as never;
+      finished: new Promise<void>((resolve) => {
+        finish = resolve;
+      }),
+    };
+
+    screen.getByTestId("content").getAnimations = (() => [movement]) as never;
+
+    return {
+      end: () =>
+        act(async () => {
+          movement.playState = "finished";
+          finish();
+        }),
+    };
   };
 
   beforeEach(() => {
@@ -348,6 +364,25 @@ describe("useAnimatedHeight()", () => {
       expect(animate).not.toHaveBeenCalled();
       expect(getBox()).not.toHaveAttribute("data-animating");
       expect(getBox().style.height).toBe("");
+    });
+
+    it("takes its last step at once too, and moves again for a change after it", async () => {
+      render(<Box />);
+      const inside = animateInside(["height"]);
+
+      observer.resize(100);
+      observer.resize(163);
+      await inside.end();
+      observer.resize(188);
+
+      expect(animate).not.toHaveBeenCalled();
+      expect(getBox()).not.toHaveAttribute("data-animating");
+
+      await drawFrame();
+      await drawFrame();
+      observer.resize(120);
+
+      expect(animate).toHaveBeenCalledTimes(1);
     });
 
     it("moves when what is animated inside is not a height", () => {

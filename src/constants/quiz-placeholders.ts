@@ -5,7 +5,7 @@
 // The sections above that grid move it when they turn out shorter or taller
 // than their skeletons, so `hero` and `featured` are what the home page has:
 // one quiz tagged for the hero and two featured. They change together with the
-// tags.
+// tags, and so do the texts that size their skeletons.
 export const QUIZ_PLACEHOLDER_COUNTS = {
   hero: 1,
   featured: 2,

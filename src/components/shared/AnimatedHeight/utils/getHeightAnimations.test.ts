@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { isHeightAnimated } from "./isHeightAnimated";
+import { getHeightAnimations } from "./getHeightAnimations";
 
 interface AnimationStub {
   playState: string;
@@ -37,16 +37,16 @@ const createElement = (animations: AnimationStub[]) => {
   return { element, getAnimations };
 };
 
-describe("isHeightAnimated()", () => {
+describe("getHeightAnimations()", () => {
   describe("given an element with nothing moving inside", () => {
-    it("is false", () => {
-      expect(isHeightAnimated(createElement([]).element)).toBe(false);
+    it("finds none", () => {
+      expect(getHeightAnimations(createElement([]).element)).toEqual([]);
     });
 
     it("asks for the animations of everything inside the element", () => {
       const { element, getAnimations } = createElement([]);
 
-      isHeightAnimated(element);
+      getHeightAnimations(element);
 
       expect(getAnimations).toHaveBeenCalledWith({ subtree: true });
     });
@@ -61,24 +61,26 @@ describe("isHeightAnimated()", () => {
       ["minBlockSize"],
       ["maxBlockSize"],
       ["gridTemplateRows"],
-    ])("is true for %s", (property) => {
-      const { element } = createElement([createAnimation([property])]);
+    ])("finds the animation of %s", (property) => {
+      const animation = createAnimation([property]);
+      const { element } = createElement([animation]);
 
-      expect(isHeightAnimated(element)).toBe(true);
+      expect(getHeightAnimations(element)).toEqual([animation]);
     });
 
-    it("is true when it is one of several things that move", () => {
+    it("finds only that one among several things that move", () => {
+      const animation = createAnimation(["opacity", "gridTemplateRows"]);
       const { element } = createElement([
         createAnimation(["opacity", "translate"]),
-        createAnimation(["opacity", "gridTemplateRows"]),
+        animation,
       ]);
 
-      expect(isHeightAnimated(element)).toBe(true);
+      expect(getHeightAnimations(element)).toEqual([animation]);
     });
   });
 
   describe("given something inside that moves, but no height", () => {
-    it("is false for a slide, a fade and a change of colour", () => {
+    it("finds none for a slide, a fade and a change of colour", () => {
       const { element } = createElement([
         createAnimation(["translate", "opacity"]),
         createAnimation(["backgroundColor"]),
@@ -86,37 +88,37 @@ describe("isHeightAnimated()", () => {
         createAnimation(["width"]),
       ]);
 
-      expect(isHeightAnimated(element)).toBe(false);
+      expect(getHeightAnimations(element)).toEqual([]);
     });
   });
 
   describe("given an animation of a height that is not running", () => {
     it.each([["paused"], ["finished"], ["idle"]])(
-      "is false while it is %s",
+      "finds none while it is %s",
       (playState) => {
         const { element } = createElement([
           createAnimation(["height"], playState),
         ]);
 
-        expect(isHeightAnimated(element)).toBe(false);
+        expect(getHeightAnimations(element)).toEqual([]);
       },
     );
   });
 
   describe("given an animation that names no properties", () => {
-    it("is false for one without an effect, and for an effect without keyframes", () => {
+    it("finds none for one without an effect, and for an effect without keyframes", () => {
       const { element } = createElement([
         { playState: "running", effect: null },
         { playState: "running", effect: {} },
       ]);
 
-      expect(isHeightAnimated(element)).toBe(false);
+      expect(getHeightAnimations(element)).toEqual([]);
     });
   });
 
   describe("given a browser that cannot say what it is animating", () => {
-    it("is false", () => {
-      expect(isHeightAnimated(document.createElement("div"))).toBe(false);
+    it("finds none", () => {
+      expect(getHeightAnimations(document.createElement("div"))).toEqual([]);
     });
   });
 });
