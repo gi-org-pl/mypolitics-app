@@ -92,6 +92,9 @@ export const FILL_UNCOVER = {
   to: "inset(0)",
 } as const;
 
+// A point thrown from an answer to what it counts for is in the air this long.
+export const POINT_FLIGHT_DURATION_MS = 480;
+
 // How the browser says that a person wants less movement.
 export const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 

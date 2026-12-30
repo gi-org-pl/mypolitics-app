@@ -1,5 +1,6 @@
 import { Button } from "@gi-org-pl/athena";
 import { Trans } from "@lingui/react/macro";
+import { useMemo } from "react";
 import { Link } from "react-router";
 
 import { ResultsColumns } from "@/components/results/ResultsColumns/ResultsColumns";
@@ -8,16 +9,25 @@ import { TALL_BUTTON_CLASS_NAME } from "@/constants/button";
 import { NOTICE_CARD_CLASS_NAME } from "@/constants/notice";
 import { PATHS } from "@/constants/paths";
 import { RESULTS_SHEET_CLASS_NAME } from "@/constants/results";
+import { ResultSourceContext } from "@/utils/module-scene/resultSourceContext";
+
 import type { PreviewResultProps } from "./PreviewResult.types";
 
 // The result of a run of "Wypróbuj", drawn by the result screen's own header
 // and columns, as a taker would see it - without the comparison tab, which
 // needs a stored result. A quiz with nothing to draw - no header and no
-// module that can be drawn - says so and leads to the Wyniki tab.
+// module that can be drawn - says so and leads to the Wyniki tab. The answers
+// are the ones the author has just given, so the modules show them.
 export const PreviewResult = ({
   draftId,
-  result: { resolved },
+  survey,
+  result: { result, resolved },
 }: PreviewResultProps) => {
+  const source = useMemo(
+    () => ({ survey, result, isOwn: true }),
+    [survey, result],
+  );
+
   if (resolved.header === undefined && resolved.modules.length === 0) {
     return (
       <section className={`${NOTICE_CARD_CLASS_NAME} mx-auto max-w-178`}>
@@ -46,7 +56,9 @@ export const PreviewResult = ({
       {resolved.header && (
         <ResultsHeader {...resolved.header} headingLevel={2} />
       )}
-      <ResultsColumns modules={resolved.modules} />
+      <ResultSourceContext value={source}>
+        <ResultsColumns modules={resolved.modules} />
+      </ResultSourceContext>
     </div>
   );
 };

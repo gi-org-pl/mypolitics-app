@@ -9,7 +9,7 @@ import { EditorLandingAudiences } from "./EditorLandingAudiences";
 
 describe("<EditorLandingAudiences />", () => {
   describe("when it is rendered", () => {
-    it("leads to the page of each kind of author, the whole card with its line the link", () => {
+    it("leads to the page of each kind of author, the whole card with its line and what its report is for the link", () => {
       renderWithI18n(
         <MemoryRouter>
           <EditorLandingAudiences />
@@ -23,18 +23,21 @@ describe("<EditorLandingAudiences />", () => {
           .getAllByRole("link")
           .map((link) => [link.getAttribute("href"), link.textContent]),
       ).toEqual([
-        [PATHS.editorLandingTeachers, "NauczycieleEdukacja poprzez zabawę."],
+        [
+          PATHS.editorLandingTeachers,
+          "NauczycieleEdukacja poprzez zabawę.Raport na życzenie Na początek rozmowy",
+        ],
         [
           PATHS.editorLandingYouthCouncils,
-          "Rady młodzieżowePoznaj głos lokalnej społeczności.",
+          "Rady młodzieżowePoznaj głos lokalnej społeczności.Raport na życzenie Dla gminy i szkoły",
         ],
         [
           PATHS.editorLandingOrganisations,
-          "OrganizacjeZwiększ wpływ kampanii bądź warsztatu.",
+          "OrganizacjeZwiększ wpływ kampanii bądź warsztatu.Raport na życzenie Dla grantodawców",
         ],
         [
           PATHS.editorLandingCreators,
-          "TwórcyQuiz dla widzów, czytelników albo Twojej społeczności.",
+          "TwórcyQuiz dla widzów, czytelników albo Twojej społeczności.Raport na życzenie Dla widzów",
         ],
       ]);
     });

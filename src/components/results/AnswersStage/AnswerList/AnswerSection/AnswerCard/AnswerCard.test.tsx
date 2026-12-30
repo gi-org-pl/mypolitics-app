@@ -1,0 +1,56 @@
+import { screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+
+import { ANSWER_KIND_ICONS } from "@/constants/answer-step-icons";
+import type { AnswerItem } from "@/types/module-scene";
+import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+
+import { AnswerCard } from "./AnswerCard";
+
+const drawCard = (item: Partial<AnswerItem> = {}) =>
+  renderWithI18n(
+    <AnswerCard
+      item={{
+        id: "market",
+        thesis: "Warzywa kupuję na targu.",
+        answer: "Częściowo za",
+        kind: "agree",
+        effect: "0,5 z 1 pkt",
+        ...item,
+      }}
+    />,
+  );
+
+describe("<AnswerCard />", () => {
+  describe("given an answer", () => {
+    it("shows the thesis, the answer with its mark, and what it gave", () => {
+      const { container } = drawCard({ note: "Komplet daje: Zdecydowanie za" });
+
+      expect(screen.getByText("Warzywa kupuję na targu.")).toBeVisible();
+      expect(screen.getByText("Częściowo za")).toBeVisible();
+      expect(container.querySelector("img")).toHaveAttribute(
+        "src",
+        ANSWER_KIND_ICONS.agree,
+      );
+      expect(screen.getByText("Komplet daje: Zdecydowanie za")).toBeVisible();
+    });
+
+    it("marks where its points start their way", () => {
+      drawCard();
+
+      expect(screen.getByText("0,5 z 1 pkt")).toHaveAttribute(
+        "data-effect-of",
+        "market",
+      );
+    });
+  });
+
+  describe("given a skipped question", () => {
+    it("says so, with no mark", () => {
+      const { container } = drawCard({ answer: undefined, kind: undefined });
+
+      expect(screen.getByText("Pominięte pytanie")).toBeVisible();
+      expect(container.querySelector("img")).not.toBeInTheDocument();
+    });
+  });
+});

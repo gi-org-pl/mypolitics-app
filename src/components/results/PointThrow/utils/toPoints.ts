@@ -1,4 +1,6 @@
-import { FLIGHT_GAP_MS, FLIGHT_MS } from "../PointThrow.constants";
+import { POINT_FLIGHT_DURATION_MS } from "@/constants/motion";
+
+import { FLIGHT_GAP_MS } from "../PointThrow.constants";
 import type { Toss } from "../PointThrow.types";
 
 interface TossedPoint {
@@ -18,7 +20,7 @@ export const toPoints = (toss: Toss | null): TossedPoint[] =>
           to,
           color,
           timing: {
-            duration: FLIGHT_MS,
+            duration: POINT_FLIGHT_DURATION_MS,
             delay: index * FLIGHT_GAP_MS,
             easing: "ease-in-out",
           },

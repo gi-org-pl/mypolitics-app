@@ -1,12 +1,7 @@
-import { Button } from "@gi-org-pl/athena";
 import { Plural, Trans } from "@lingui/react/macro";
-import { Link } from "react-router";
 
-import plusIcon from "@/assets/icons/plus.svg";
-import { TALL_BUTTON_CLASS_NAME } from "@/constants/button";
-import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { StartButton } from "@/components/shared/StartButton/StartButton";
 import { PATHS } from "@/constants/paths";
-import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { MyQuizzesHeaderProps } from "./MyQuizzesHeader.types";
 import { MyQuizzesImportButton } from "./MyQuizzesImportButton/MyQuizzesImportButton";
@@ -38,23 +33,14 @@ export const MyQuizzesHeader = ({
       </p>
     </div>
     <div className="flex items-center gap-3 md:flex-row-reverse">
-      <Button
-        asChild
-        type="primary"
-        variant="primary"
-        LeftIcon={
-          <span
-            aria-hidden="true"
-            className={`${BUTTON_ICON_MASK_CLASS_NAME} size-4 mask-contain`}
-            style={getIconMaskStyle(plusIcon)}
-          />
-        }
-        className={`${TALL_BUTTON_CLASS_NAME} min-w-0 flex-1 gap-2 px-5 md:flex-none`}
-      >
-        <Link to={PATHS.editorNew}>
-          <Trans>Nowy quiz</Trans>
-        </Link>
-      </Button>
+      <StartButton
+        shape="pill"
+        tone="primary"
+        label={<Trans>Nowy quiz</Trans>}
+        to={PATHS.editorNew}
+        isCreate
+        className="h-12 min-w-0 flex-1 px-5 text-base md:flex-none"
+      />
       <MyQuizzesImportButton isImporting={isImporting} onImport={onImport} />
     </div>
   </header>

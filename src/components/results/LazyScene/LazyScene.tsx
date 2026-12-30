@@ -21,7 +21,11 @@ export const LazyScene = ({ onFail, children }: LazySceneProps) => (
         />
       }
     >
-      <div className={FADE_IN_CLASS_NAME}>{children}</div>
+      <div
+        className={`max-md:flex max-md:grow max-md:flex-col ${FADE_IN_CLASS_NAME}`}
+      >
+        {children}
+      </div>
     </Suspense>
   </ErrorBoundary>
 );

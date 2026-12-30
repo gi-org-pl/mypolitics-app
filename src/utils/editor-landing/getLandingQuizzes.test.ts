@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import { EDITOR_LANDING_QUIZZES } from "@/constants/editor-landing-quizzes";
+import { CLEAR_LEAD } from "@/constants/editor-landing-quizzes.fixtures";
+import { sortRankedEntries } from "@/utils/result-modules/orientations/sortRankedEntries";
 
 import { getLandingQuizzes } from "./getLandingQuizzes";
 
@@ -35,4 +37,31 @@ describe("getLandingQuizzes()", () => {
       expect(new Set(scales)).toEqual(new Set(["proportional"]));
     });
   });
+
+  describe.each(Object.entries(EDITOR_LANDING_QUIZZES))(
+    "given the quizzes of the %s' page",
+    (_, quizzes) => {
+      it("gives example results with another leader each, clearly ahead of the next one", () => {
+        const { examples } = getLandingQuizzes(quizzes);
+
+        for (const { leader, resolved } of examples) {
+          const [first, second] = sortRankedEntries(
+            resolved.modules.flatMap((module) =>
+              module.type === "horizontal_bar" && "entries" in module
+                ? module.entries
+                : [],
+            ),
+          );
+
+          expect(first.orientation?.id).toBe(leader?.id);
+          expect(first.value).toBeGreaterThanOrEqual(
+            (second.value ?? 0) + CLEAR_LEAD,
+          );
+        }
+        expect(new Set(examples.map(({ leader }) => leader?.id)).size).toBe(
+          examples.length,
+        );
+      });
+    },
+  );
 });

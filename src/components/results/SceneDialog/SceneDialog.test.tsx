@@ -116,6 +116,14 @@ describe("<SceneDialog />", () => {
       expect(dialog.children).toHaveLength(3);
     });
 
+    it("keeps no such room when nothing in it can be changed", () => {
+      renderDialog({ isWide: true, isStill: true });
+
+      expect(screen.getByRole("dialog")).not.toHaveClass(
+        FOOTER_ROOM_CLASS_NAME,
+      );
+    });
+
     it("stays narrow by default", () => {
       renderDialog();
 

@@ -6,12 +6,12 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { TraitToy } from "./TraitToy";
 
-const drawToy = (points: number[]) =>
+const drawToy = (shares: number[]) =>
   renderWithI18n(
     <TraitToy
       orientation={createOrientation("bike", "Rower")}
-      points={points}
-      asked={0}
+      shares={shares}
+      label="Rower"
       partsRef={null}
     />,
   );
@@ -19,7 +19,7 @@ const drawToy = (points: number[]) =>
 describe("<TraitToy />", () => {
   describe("given all the points", () => {
     it("closes the ring and shows the pill of the trait", () => {
-      drawToy([2, 2, 2]);
+      drawToy([1, 1, 1]);
 
       expect(screen.getByTestId("ring-burst")).toBeInTheDocument();
       expect(screen.getByTestId("trait-label")).toHaveAttribute(
@@ -31,7 +31,7 @@ describe("<TraitToy />", () => {
 
   describe("given a point too few", () => {
     it("does neither", () => {
-      drawToy([2, 1, 2]);
+      drawToy([1, 0.5, 1]);
 
       expect(screen.queryByTestId("ring-burst")).not.toBeInTheDocument();
       expect(screen.getByTestId("trait-label")).toHaveAttribute(

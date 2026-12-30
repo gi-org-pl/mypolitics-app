@@ -1,13 +1,17 @@
-import { screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 
-import type { LocalResult } from "@/types/survey";
+import type { LocalResult, Survey } from "@/types/survey";
 import {
   createTestDraft,
   DRAFT_ID,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
 import { resolvedModules } from "@/utils/result-modules/resolvedModules.fixtures";
+import {
+  moduleQuiz,
+  moduleQuizResult,
+} from "@/utils/result-modules/resolveResult.fixtures";
 import { getLocalResult } from "@/utils/survey/result/getLocalResult";
 import { createSession } from "@/utils/survey/session/createSession";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -20,10 +24,10 @@ const NOTICE = "Ten quiz nie ma jeszcze wyników";
 const survey = toPreviewSurvey(createTestDraft());
 const drawn = getLocalResult(survey, createSession(survey));
 
-const renderResult = (result: LocalResult) =>
+const renderResult = (result: LocalResult, quiz: Survey = survey) =>
   renderWithI18n(
     <MemoryRouter>
-      <PreviewResult draftId={DRAFT_ID} result={result} />
+      <PreviewResult draftId={DRAFT_ID} survey={quiz} result={result} />
     </MemoryRouter>,
   );
 
@@ -52,6 +56,30 @@ describe("<PreviewResult />", () => {
         resolvedModules.length,
       );
       expect(screen.queryByRole("heading", { name: NOTICE })).toBeNull();
+    });
+  });
+
+  describe("when a module is asked to explain itself", () => {
+    it("shows the answers the author has just given", async () => {
+      renderResult(
+        {
+          result: { ...drawn.result, ...moduleQuizResult },
+          resolved: { modules: resolvedModules },
+        },
+        moduleQuiz,
+      );
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Informacje: Cechy" }),
+      );
+
+      expect(
+        await screen.findByRole(
+          "region",
+          { name: "Odpowiedzi" },
+          { timeout: 10_000 },
+        ),
+      ).toBeInTheDocument();
     });
   });
 
