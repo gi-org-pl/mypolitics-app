@@ -34,6 +34,7 @@ import { getLeavingCourse } from "./getLeavingCourse";
 import { getSwipeDirection } from "./getSwipeDirection";
 import { getSwipeReach } from "./getSwipeReach";
 import { getSwipeThreshold } from "./getSwipeThreshold";
+import { swipeGlow } from "./glow/swipeGlow";
 import { stepSpring } from "./stepSpring";
 
 const MIDDLE: SwipePoint = { x: 0, y: 0 };
@@ -57,6 +58,7 @@ export const createSwipeMotion = (card: HTMLElement): SwipeMotion => {
   let threshold = 1;
   let lean = 0;
   let direction: SwipeDirection = "right";
+  let finger: SwipePoint = MIDDLE; // on the screen
   let isAway = false; // the card is drawn frame by frame
   let isShowing = false; // the demonstration is under way
 
@@ -68,27 +70,23 @@ export const createSwipeMotion = (card: HTMLElement): SwipeMotion => {
     y = { position: position.y, velocity: velocity.y };
   };
 
-  const settle = () => {
-    loop.stop();
-    place(MIDDLE);
-    isAway = false;
-    isShowing = false;
-    clearSwipeFrame(card);
-    card.removeAttribute(SWIPED_ATTRIBUTE);
-    card.style.willChange = "";
-    card.style.zIndex = "";
+  // The still picture of the demonstration, which any touch ends.
+  const endPicture = () => {
+    if (!root.hasAttribute(SWIPE_STILL_ATTRIBUTE)) return;
+
     root.removeAttribute(SWIPE_STILL_ATTRIBUTE);
-    root.style.overflowX = "";
+    swipeGlow.clear();
   };
 
   const start = () => {
     loop.stop();
-    root.removeAttribute(SWIPE_STILL_ATTRIBUTE);
+    endPicture();
     if (isAway) return;
 
     const { left, top, width, height } = card.getBoundingClientRect();
 
     rest = { x: left, y: top, width, height };
+    finger = { x: left + width / 2, y: top + height / 2 };
     threshold = getSwipeThreshold(width);
     isAway = true;
     card.style.willChange = "transform, opacity";
@@ -106,21 +104,40 @@ export const createSwipeMotion = (card: HTMLElement): SwipeMotion => {
       1,
     );
 
-  // The colour and the fill follow the way the card has gone, unless they are
-  // told what to be.
+  // The fill follows the way the card has gone, unless it is told what to be.
   const draw = (changes: Partial<SwipeFrame> = {}) => {
-    const fill = getFill();
-
     drawSwipeFrame(card, rest, {
       ...getOffset(),
       degrees: (x.position / rest.width) * SWIPE_LEAN_DEG * lean,
       scale: 1,
       opacity: 1,
       direction,
-      glow: fill,
-      fill,
+      fill: getFill(),
       ...changes,
     });
+  };
+
+  const pourColor = (strength = getFill()) =>
+    swipeGlow.follow({
+      direction,
+      strength,
+      point: finger,
+      isArmed: strength >= SWIPE_THRESHOLD_FILL,
+    });
+
+  const settle = () => {
+    loop.stop();
+    place(MIDDLE);
+    if (isAway) draw({ degrees: 0, fill: 0 });
+    swipeGlow.ebb();
+    isAway = false;
+    isShowing = false;
+    clearSwipeFrame(card);
+    card.removeAttribute(SWIPED_ATTRIBUTE);
+    card.style.willChange = "";
+    card.style.zIndex = "";
+    endPicture();
+    root.style.overflowX = "";
   };
 
   const pull = (spring: Spring, target: SwipePoint, seconds: number) => {
@@ -139,6 +156,7 @@ export const createSwipeMotion = (card: HTMLElement): SwipeMotion => {
       settle();
       return;
     }
+    swipeGlow.ebb();
     if (velocity) place(getOffset(), velocity);
 
     loop.run((seconds) => {
@@ -156,6 +174,7 @@ export const createSwipeMotion = (card: HTMLElement): SwipeMotion => {
     let elapsed = 0;
 
     lean = 0;
+    swipeGlow.ebb();
     place({ x: 0, y: isMotionReduced() ? 0 : SWIPE_ARRIVAL_FROM.y });
 
     loop.run((seconds) => {
@@ -169,7 +188,6 @@ export const createSwipeMotion = (card: HTMLElement): SwipeMotion => {
         draw({
           opacity: progress,
           scale: 1 - (1 - SWIPE_ARRIVAL_FROM.scale) * left,
-          glow: (1 - progress) ** 2,
           fill: 0,
         });
         return true;
@@ -185,7 +203,7 @@ export const createSwipeMotion = (card: HTMLElement): SwipeMotion => {
 
     hold: () => {
       loop.stop();
-      root.removeAttribute(SWIPE_STILL_ATTRIBUTE);
+      endPicture();
       card.removeAttribute(SWIPED_ATTRIBUTE);
       if (isAway) draw();
 
@@ -196,12 +214,14 @@ export const createSwipeMotion = (card: HTMLElement): SwipeMotion => {
       return isCaught;
     },
 
-    moveTo: (offset, axis, nextLean) => {
+    moveTo: (offset, axis, nextLean, nextFinger) => {
       start();
+      finger = nextFinger;
       place(offset);
       lean = isMotionReduced() ? 0 : nextLean;
       direction = getSwipeDirection(offset, axis);
       draw();
+      pourColor();
     },
 
     leave: (side, velocity, onGone) => {
@@ -242,11 +262,8 @@ export const createSwipeMotion = (card: HTMLElement): SwipeMotion => {
               ? { x: from.x + way, y: from.y }
               : { x: from.x, y: from.y + way },
           );
-          draw({
-            glow: fill,
-            fill,
-            opacity: isStill ? Math.min(2 - 2 * progress, 1) : 1,
-          });
+          draw({ fill, opacity: isStill ? Math.min(2 - 2 * progress, 1) : 1 });
+          pourColor(fill);
           return true;
         }
 
@@ -265,6 +282,7 @@ export const createSwipeMotion = (card: HTMLElement): SwipeMotion => {
     demonstrate: () => {
       if (isMotionReduced()) {
         root.setAttribute(SWIPE_STILL_ATTRIBUTE, "");
+        swipeGlow.showAll();
         return;
       }
 
@@ -290,6 +308,7 @@ export const createSwipeMotion = (card: HTMLElement): SwipeMotion => {
 
         pull(SWIPE_DEMO_SPRING, isOut ? targets[direction] : MIDDLE, seconds);
         draw();
+        pourColor();
 
         // Back in the middle, the card swings straight on to the next side.
         if (!isOut && getSwipeReach(getOffset(), direction) < 1) {

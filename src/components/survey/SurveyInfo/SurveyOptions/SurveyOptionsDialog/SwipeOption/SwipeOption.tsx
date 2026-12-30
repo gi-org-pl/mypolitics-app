@@ -30,14 +30,14 @@ export const SwipeOption = ({ isOn, onChange }: SwipeOptionProps) => {
           data-testid="swipe-example"
           className={`relative flex w-full justify-center overflow-clip rounded-3xl bg-background p-8 ${TINT_CLASS_NAME} ${isOn ? "" : "opacity-35"}`}
         >
-          <SurveySwipeSides className="[--swipe-glow:1]" />
+          <SurveySwipeSides />
           <span className="relative flex w-28 flex-col gap-1.5 rounded-2xl bg-gi-ash p-4">
             <span className="mb-1 h-6 rounded-lg bg-background" />
             <span className="h-3 rounded-full bg-background" />
             <span className="h-3 rounded-full bg-background" />
             <span className="h-3 rounded-full bg-background" />
             <span className="h-3 rounded-full bg-background" />
-            <SurveySwipeSigns className="size-8" />
+            <SurveySwipeSigns />
           </span>
         </div>
       </div>

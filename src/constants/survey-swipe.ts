@@ -23,11 +23,9 @@ export const SWIPE_DIRECTIONS: readonly SwipeDirection[] = [
 // width of the screen.
 export const SWIPE_MEDIA_QUERY = "(pointer: coarse)";
 
-// The parts moved without drawing anything again: the card, the colour of a
-// side and how strong it is (0-1), and the picture of the screen in the card.
+// The parts moved without drawing anything again: the card, and the picture of
+// the screen in it.
 export const SWIPE_CARD_ATTRIBUTE = "data-swipe-card";
-export const SWIPE_GLOW_ATTRIBUTE = "data-swipe-glow";
-export const SWIPE_GLOW_PROPERTY = "--swipe-glow";
 export const SWIPE_SCREEN_ATTRIBUTE = "data-swipe-screen";
 
 // On the page while the demonstration is a still picture (reduced motion).

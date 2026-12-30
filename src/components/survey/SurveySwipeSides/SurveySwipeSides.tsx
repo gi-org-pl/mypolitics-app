@@ -1,25 +1,17 @@
-import { twMerge } from "tailwind-merge";
+import { SWIPE_DIRECTIONS } from "@/constants/survey-swipe";
+import { drawSwipeGlow } from "@/utils/survey/swipe/glow/drawSwipeGlow";
+import { getStillSwipeGlow } from "@/utils/survey/swipe/glow/getStillSwipeGlow";
 
-import {
-  SWIPE_DIRECTIONS,
-  SWIPE_GLOW_ATTRIBUTE,
-} from "@/constants/survey-swipe";
+const GLOWS = SWIPE_DIRECTIONS.map((direction) =>
+  getStillSwipeGlow(direction, 1),
+);
 
-import { SIDES } from "./SurveySwipeSides.constants";
-import type { SurveySwipeSidesProps } from "./SurveySwipeSides.types";
+const paint = (canvas: HTMLCanvasElement | null) => {
+  if (canvas) drawSwipeGlow([canvas], GLOWS);
+};
 
-// The colour of each side of the place it stands in: green where a swipe
-// agrees, red where it disagrees, the stronger the closer to the edge.
-export const SurveySwipeSides = ({ className }: SurveySwipeSidesProps) =>
-  SWIPE_DIRECTIONS.map((direction) => (
-    <span
-      key={direction}
-      {...{ [SWIPE_GLOW_ATTRIBUTE]: direction }}
-      style={SIDES[direction].style}
-      className={twMerge(
-        "absolute opacity-(--swipe-glow) [--swipe-glow:0]",
-        SIDES[direction].className,
-        className,
-      )}
-    />
-  ));
+// A still picture of the colour of each side of the place it stands in: green
+// where a swipe agrees, red where it disagrees.
+export const SurveySwipeSides = () => (
+  <canvas ref={paint} className="absolute inset-0 size-full" />
+);

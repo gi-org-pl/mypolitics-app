@@ -35,8 +35,7 @@ export interface SwipeFrame {
   degrees: number;
   scale: number;
   opacity: number;
-  direction: SwipeDirection; // the side that is coloured, and whose answer fills
-  glow: number; // 0-1, the colour of that side
+  direction: SwipeDirection; // the side whose answer fills
   fill: number; // 0-1, how much of its answer is filled
 }
 
@@ -45,7 +44,12 @@ export interface SwipeFrame {
 export interface SwipeMotion {
   hold: () => boolean; // stop where it is, under a finger; whether it was caught on its way
   getOffset: () => SwipePoint;
-  moveTo: (offset: SwipePoint, axis: SwipeAxis, lean: number) => void;
+  moveTo: (
+    offset: SwipePoint,
+    axis: SwipeAxis,
+    lean: number,
+    finger: SwipePoint,
+  ) => void;
   springBack: (velocity?: SwipePoint) => void;
   leave: (
     direction: SwipeDirection,

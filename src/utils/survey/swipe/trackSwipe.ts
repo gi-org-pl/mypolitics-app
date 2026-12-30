@@ -141,6 +141,7 @@ export const trackSwipe = (
       },
       grip.axis,
       grip.lean,
+      point,
     );
   };
 

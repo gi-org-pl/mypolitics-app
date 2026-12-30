@@ -1,27 +1,95 @@
 import { describe, expect, it } from "vitest";
 
-import { createSurveyQuestion } from "@/utils/vitest/survey/createSurveyQuestion";
+import type { SurveyAnswerKind } from "@/types/survey";
 
 import { getSwipeAnswers } from "./getSwipeAnswers";
 
-const SCALE = ["Przeciw", "Zdecydowanie przeciw", "Za", "Zdecydowanie za"];
+const createQuestion = (
+  answers: readonly (readonly [text: string, step?: SurveyAnswerKind])[],
+) => ({
+  possibleAnswers: answers.map(([text, step], index) => ({
+    id: `a${index + 1}`,
+    text,
+    step,
+    weight: 1,
+    orientationIds: [],
+  })),
+});
 
 describe("getSwipeAnswers()", () => {
-  it("gives every side its answer, whatever order the API sent", () => {
-    expect(getSwipeAnswers(createSurveyQuestion("q1", SCALE))).toEqual({
-      right: "q1-a3",
-      left: "q1-a1",
-      up: "q1-a4",
-      down: "q1-a2",
+  it("gives every side the answer with its icon, whatever order they come in", () => {
+    const question = createQuestion([
+      ["Przeciw", "disagree"],
+      ["Zdecydowanie przeciw", "strongly-disagree"],
+      ["Za", "agree"],
+      ["Zdecydowanie za", "strongly-agree"],
+    ]);
+
+    expect(getSwipeAnswers(question)).toEqual({
+      right: "a3",
+      left: "a1",
+      up: "a4",
+      down: "a2",
+    });
+  });
+
+  it("goes by the icons when the texts are the quiz's own or say otherwise", () => {
+    const question = createQuestion([
+      ["Uwielbiam", "strongly-agree"],
+      ["Przeciw", "agree"],
+      ["Za", "disagree"],
+      ["Nie znoszę", "strongly-disagree"],
+    ]);
+
+    expect(getSwipeAnswers(question)).toEqual({
+      right: "a2",
+      left: "a3",
+      up: "a1",
+      down: "a4",
     });
   });
 
   it.each([
-    ["one step is missing", SCALE.slice(1)],
-    ["there is one answer more", [...SCALE, "Nie mam zdania"]],
-    ["a step is there twice", [...SCALE.slice(1), "Za"]],
-    ["the answers are its own", ["Tak", "Nie", "Czasem", "Kawa"]],
-  ])("is absent when %s", (_, texts) => {
-    expect(getSwipeAnswers(createSurveyQuestion("q1", texts))).toBeUndefined();
+    [
+      "the texts are the scale but no icon is chosen",
+      [["Zdecydowanie za"], ["Za"], ["Przeciw"], ["Zdecydowanie przeciw"]],
+    ],
+    [
+      "one answer has no icon",
+      [
+        ["Zdecydowanie za", "strongly-agree"],
+        ["Za", "agree"],
+        ["Przeciw", "disagree"],
+        ["Zdecydowanie przeciw"],
+      ],
+    ],
+    [
+      "an icon is there twice",
+      [
+        ["Zdecydowanie za", "agree"],
+        ["Za", "agree"],
+        ["Przeciw", "disagree"],
+        ["Zdecydowanie przeciw", "strongly-disagree"],
+      ],
+    ],
+    [
+      "there is one answer more",
+      [
+        ["Zdecydowanie za", "strongly-agree"],
+        ["Za", "agree"],
+        ["Przeciw", "disagree"],
+        ["Zdecydowanie przeciw", "strongly-disagree"],
+        ["Nie mam zdania"],
+      ],
+    ],
+    [
+      "a step is missing",
+      [
+        ["Za", "agree"],
+        ["Przeciw", "disagree"],
+      ],
+    ],
+  ] as const)("is absent when %s", (_, answers) => {
+    expect(getSwipeAnswers(createQuestion(answers))).toBeUndefined();
   });
 });
