@@ -126,4 +126,44 @@ describe("toQuizListEntry()", () => {
       expect(entry).not.toHaveProperty("publishedAt");
     });
   });
+
+  describe("given the logo of the quiz", () => {
+    it("draws an SVG the quiz names, from the app's own image host", () => {
+      expect(
+        read({
+          slugs: ["new-quiz"],
+          logoUrl:
+            "https://orlow.fra1.cdn.digitaloceanspaces.com/frontend/public/v2/new.svg",
+        }).logoUrl,
+      ).toBe("https://files.mypolitics.pl/frontend/public/v2/new.svg");
+    });
+
+    it("draws no logo for a file that is not an SVG, such as a promotional picture", () => {
+      expect(
+        read({
+          slugs: ["new-quiz"],
+          logoUrl: "https://files.mypolitics.pl/frontend/public/v2/promo.png",
+        }),
+      ).not.toHaveProperty("logoUrl");
+    });
+
+    it("prefers the quiz's own SVG to the logo the app keeps for its slug", () => {
+      expect(
+        read({
+          slugs: ["wyborczy-2023"],
+          logoUrl:
+            "https://assets.mypolitics.pl/assets/library/own.12345678.svg",
+        }).logoUrl,
+      ).toBe("https://assets.mypolitics.pl/assets/library/own.12345678.svg");
+    });
+
+    it("falls back to the logo the app keeps for its slug while the quiz's file is no SVG", () => {
+      expect(
+        read({
+          slugs: ["wyborczy-2023"],
+          logoUrl: "https://files.mypolitics.pl/mypolitics2/public-w23.png",
+        }).logoUrl,
+      ).toEqual(expect.stringContaining("quiz-logo-wyborczy-2023"));
+    });
+  });
 });
