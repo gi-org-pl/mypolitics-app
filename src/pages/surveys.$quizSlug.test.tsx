@@ -17,6 +17,7 @@ import { getResult } from "@/services/api/client/getResult";
 import { getSurvey } from "@/services/api/client/getSurvey";
 import {
   CreateResultOutcome,
+  ResultLoadStatus,
   type SurveyLoadResult,
   SurveyLoadStatus,
 } from "@/types/survey";
@@ -641,6 +642,9 @@ describe("<SurveyPage />", () => {
         true,
       );
       vi.mocked(createResult).mockResolvedValue(CreateResultOutcome.Refused);
+      vi.mocked(getResult).mockResolvedValue({
+        status: ResultLoadStatus.NotFound,
+      });
       vi.mocked(findNewerSurveyId).mockResolvedValue(newerSurvey.id);
       getSurveyMock.mockImplementation(async (address) => ({
         status: SurveyLoadStatus.Ready,

@@ -16,6 +16,7 @@ import {
   CreateResultOutcome,
   ResultLinkOutcome,
   type ResultLoadResult,
+  ResultLoadStatus,
   type Survey,
   type SurveyEmail,
   SurveyResultState,
@@ -53,6 +54,18 @@ const requestResultLinkMock = vi.mocked(requestResultLink);
 
 const toResult = (isCalculated: boolean): ResultLoadResult =>
   createResultLoad({ isCalculated });
+
+// A hand-in the API refuses and does not store.
+const refuseHandIn = () => {
+  createResultMock.mockResolvedValue(CreateResultOutcome.Refused);
+  getResultMock.mockResolvedValue({ status: ResultLoadStatus.NotFound });
+};
+
+// The same for the first hand-in only.
+const refuseFirstHandIn = () => {
+  createResultMock.mockResolvedValueOnce(CreateResultOutcome.Refused);
+  getResultMock.mockResolvedValueOnce({ status: ResultLoadStatus.NotFound });
+};
 
 const wrapper = ({ children }: { children: ReactNode }) => (
   <I18nProvider i18n={i18n}>{children}</I18nProvider>
@@ -170,7 +183,13 @@ describe("useResultsCalculation()", () => {
     });
 
     it("holds the eighth line until the result is there", async () => {
-      getResultMock.mockResolvedValue(toResult(false));
+      let answer: (load: ResultLoadResult) => void = () => undefined;
+
+      getResultMock.mockReturnValue(
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+      );
 
       const { result, onFinish } = renderCalculation();
 
@@ -180,8 +199,8 @@ describe("useResultsCalculation()", () => {
       expect(result.current.lines).toHaveLength(MAX_LINES);
       expect(onFinish).not.toHaveBeenCalled();
 
-      getResultMock.mockResolvedValue(toResult(true));
-      await pass(RESULT_READ_INTERVAL_MS);
+      answer(toResult(true));
+      await settle();
 
       expect(onFinish).toHaveBeenCalledTimes(1);
     });
@@ -324,7 +343,7 @@ describe("useResultsCalculation()", () => {
 
   describe("given a quiz that was replaced by a newer version", () => {
     beforeEach(() => {
-      createResultMock.mockResolvedValue(CreateResultOutcome.Refused);
+      refuseHandIn();
       vi.mocked(findNewerSurveyId).mockResolvedValue("v3");
     });
 
@@ -358,7 +377,7 @@ describe("useResultsCalculation()", () => {
 
   describe("given a run that failed", () => {
     it("shows the failure and does not leave", async () => {
-      createResultMock.mockResolvedValue(CreateResultOutcome.Refused);
+      refuseHandIn();
 
       const { result, onFinish, getSession } = renderCalculation();
 
@@ -373,7 +392,7 @@ describe("useResultsCalculation()", () => {
       expect(onFinish).not.toHaveBeenCalled();
     });
 
-    it("shows that the result is not ready in time", async () => {
+    it("shows that the result is not ready when it cannot be calculated", async () => {
       getResultMock.mockResolvedValue(toResult(false));
 
       const { result, onFinish } = renderCalculation();
@@ -385,7 +404,7 @@ describe("useResultsCalculation()", () => {
     });
 
     it("starts one new run when retry is pressed twice", async () => {
-      createResultMock.mockResolvedValueOnce(CreateResultOutcome.Refused);
+      refuseFirstHandIn();
 
       const { result, session, getSession } = renderCalculation();
       const order = getLoaderLines(
@@ -425,7 +444,7 @@ describe("useResultsCalculation()", () => {
     });
 
     it("leaves as soon as the result is calculated on a run that follows a failure", async () => {
-      createResultMock.mockResolvedValueOnce(CreateResultOutcome.Refused);
+      refuseFirstHandIn();
 
       const { result, onFinish } = renderCalculation();
 
@@ -442,7 +461,7 @@ describe("useResultsCalculation()", () => {
     });
 
     it("fails again the same way, with no limit on retries", async () => {
-      createResultMock.mockResolvedValue(CreateResultOutcome.Refused);
+      refuseHandIn();
 
       const { result, onFinish } = renderCalculation();
 
@@ -489,7 +508,7 @@ describe("useResultsCalculation()", () => {
     });
 
     it("keeps the e-mail for the run that stores the result", async () => {
-      createResultMock.mockResolvedValueOnce(CreateResultOutcome.Refused);
+      refuseFirstHandIn();
 
       const { result, onFinish, getSession } = renderCalculation(EMAIL);
 
@@ -509,7 +528,7 @@ describe("useResultsCalculation()", () => {
 
   describe("in every run", () => {
     it("never calls leave of the session itself", async () => {
-      createResultMock.mockResolvedValueOnce(CreateResultOutcome.Refused);
+      refuseFirstHandIn();
 
       const { result, survey, leave, onFinish } = renderCalculation();
       const storageKey = getSessionStorageKey(survey.id);

@@ -42,20 +42,20 @@ describe("readFriendResult()", () => {
     });
   });
 
-  describe("given a result that is not calculated yet", () => {
+  describe("given a result that is not calculated", () => {
     it("refuses it as one that cannot be read", () => {
       expect(
         readFriendResult(load({ isCalculated: false }), SURVEY_ID),
       ).toEqual({ refusal: FriendRefusal.Unreadable });
     });
 
-    it("refuses it that way whatever survey it is of", () => {
+    it("refuses one of another survey as such", () => {
       expect(
         readFriendResult(
           load({ isCalculated: false, surveyId: "another" }),
           SURVEY_ID,
         ),
-      ).toEqual({ refusal: FriendRefusal.Unreadable });
+      ).toEqual({ refusal: FriendRefusal.OtherSurvey });
     });
   });
 

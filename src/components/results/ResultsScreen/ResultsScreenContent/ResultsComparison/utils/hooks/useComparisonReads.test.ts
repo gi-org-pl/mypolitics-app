@@ -59,6 +59,31 @@ describe("useComparisonReads()", () => {
     });
   });
 
+  describe("given the result of a friend the API stored long ago and never calculated", () => {
+    it("compares with the scores calculated here, after one read", async () => {
+      getResultMock.mockResolvedValue({
+        status: ResultLoadStatus.Ready,
+        result: {
+          ...moduleFriendResult,
+          isCalculated: false,
+          scores: {},
+          createdAt: "2025-01-01T21:36:58Z",
+        },
+      });
+
+      const { result } = renderReads(fetchingFriend);
+
+      await waitFor(() =>
+        expect(result.current.status).toBe(ComparisonStatus.Comparing),
+      );
+      expect(
+        result.current.status === ComparisonStatus.Comparing &&
+          result.current.friends[0].result.isCalculated,
+      ).toBe(true);
+      expect(getResultMock).toHaveBeenCalledTimes(1);
+    });
+  });
+
   describe("given one more friend asked for through the entry", () => {
     it("asks for them and adds them", async () => {
       const { result } = renderReads({

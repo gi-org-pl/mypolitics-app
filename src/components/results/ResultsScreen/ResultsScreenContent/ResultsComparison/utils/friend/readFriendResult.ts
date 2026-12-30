@@ -13,17 +13,23 @@ export type FriendRead =
 
 // What the read of the result of a friend gives the comparison: the result,
 // when it is calculated and was handed in for the survey of the taker, and
-// the refusal otherwise. A result that does not exist, is not calculated yet
-// or could not be read is refused the same way.
+// the refusal otherwise. A result that does not exist, could not be read or
+// could not be calculated is refused the same way. One of another survey is
+// refused as such whether it is calculated or not: only a result of the
+// survey of the taker is calculated here (`loadResult`).
 export const readFriendResult = (
   load: ResultLoadResult,
   surveyId: string,
 ): FriendRead => {
-  if (load.status !== ResultLoadStatus.Ready || !load.result.isCalculated) {
+  if (load.status !== ResultLoadStatus.Ready) {
     return { refusal: FriendRefusal.Unreadable };
   }
 
-  return load.result.surveyId === surveyId
+  if (load.result.surveyId !== surveyId) {
+    return { refusal: FriendRefusal.OtherSurvey };
+  }
+
+  return load.result.isCalculated
     ? { result: load.result }
-    : { refusal: FriendRefusal.OtherSurvey };
+    : { refusal: FriendRefusal.Unreadable };
 };
