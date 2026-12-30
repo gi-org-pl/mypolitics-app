@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import type { MyQuiz, MyQuizLayout } from "@/types/my-quizzes";
 import { createMyQuiz } from "@/utils/my-quizzes/myQuizzes.fixtures";
+import { createMyQuizChoice } from "@/utils/vitest/my-quizzes/createMyQuizChoice";
 import { createMyQuizHandlers } from "@/utils/vitest/my-quizzes/createMyQuizHandlers";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -21,7 +22,7 @@ const RETURNED = createMyQuiz({
 const render = (
   quiz: MyQuiz,
   layout: MyQuizLayout = "card",
-  extra: Partial<Pick<MyQuizItemProps, "busy" | "failure">> = {},
+  extra: Partial<Pick<MyQuizItemProps, "busy" | "failure" | "choice">> = {},
 ) => {
   const handlers = createMyQuizHandlers();
   const onDismissFailure = vi.fn();
@@ -215,6 +216,77 @@ describe("<MyQuizItem />", () => {
         expect(screen.getByRole("alert")).toHaveTextContent(
           "Nie udało się skopiować quizu na to urządzenie.",
         );
+      });
+    },
+  );
+
+  describe.each(["card", "row"] as const)(
+    "while quizzes are chosen for review (%s)",
+    (layout) => {
+      it("is chosen with its checkbox and opens nothing", () => {
+        const choice = createMyQuizChoice();
+        const { handlers } = render(RETURNED, layout, { choice });
+
+        expect(screen.queryByRole("button", { name: "Miasto" })).toBeNull();
+        expect(screen.queryByRole("button", { name: /^Więcej/ })).toBeNull();
+        fireEvent.click(screen.getByRole("checkbox", { name: "Miasto" }));
+
+        expect(choice.onToggle).toHaveBeenCalledTimes(1);
+        expect(handlers.onCopy).not.toHaveBeenCalled();
+      });
+
+      it("shows the note in one line, with 'Popraw' as its own button", () => {
+        const { handlers } = render(RETURNED, layout, {
+          choice: createMyQuizChoice(),
+        });
+
+        expect(screen.queryByText("Uwagi ze sprawdzenia")).toBeNull();
+        expect(screen.getByText("Pytanie 4 podpowiada odpowiedź.")).toHaveClass(
+          "truncate",
+        );
+        fireEvent.click(screen.getByRole("button", { name: "Popraw: Miasto" }));
+
+        expect(handlers.onCopy).toHaveBeenCalledWith("a1");
+      });
+
+      it("says what a draft that is not ready lacks", () => {
+        render(createMyQuiz({ title: "Szkoła" }), layout, {
+          choice: createMyQuizChoice({
+            canChoose: false,
+            check: { blockingCount: 3, needsChoice: false },
+          }),
+        });
+
+        expect(screen.queryByRole("checkbox")).toBeNull();
+        expect(
+          screen.getByText("Uzupełnij 3 rzeczy, aby wysłać"),
+        ).toBeVisible();
+      });
+
+      it("marks the quiz on its way as busy", () => {
+        render(createMyQuiz({ title: "Szkoła" }), layout, {
+          choice: createMyQuizChoice({ isSending: true, isLocked: true }),
+        });
+
+        expect(screen.getByRole("article")).toHaveAttribute(
+          "aria-busy",
+          "true",
+        );
+      });
+
+      it("says why it was not sent, without a retry of its own", () => {
+        render(createMyQuiz({ title: "Szkoła" }), layout, {
+          choice: createMyQuizChoice(),
+          failure: {
+            quizKey: "device-q",
+            kind: "send",
+            reason: "in-use",
+            retry: vi.fn(),
+          },
+        });
+
+        expect(screen.getByRole("alert")).toBeVisible();
+        expect(screen.queryByRole("button", { name: "Ponów" })).toBeNull();
       });
     },
   );

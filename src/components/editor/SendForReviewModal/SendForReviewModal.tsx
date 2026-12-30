@@ -1,5 +1,5 @@
 import { Button, Modal } from "@gi-org-pl/athena";
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Plural, Trans, useLingui } from "@lingui/react/macro";
 
 import { DialogPortal } from "@/components/shared/DialogPortal/DialogPortal";
 import {
@@ -13,10 +13,11 @@ import {
 import { ReviewCheck } from "./ReviewCheck/ReviewCheck";
 import type { SendForReviewModalProps } from "./SendForReviewModal.types";
 
-// "Wysłać quiz do sprawdzenia?": what the review checks, and that the quiz
-// is locked until the decision and can be withdrawn.
+// Asks before a quiz, or several at once, go for review: what the review
+// checks, and that a quiz is locked until the decision and can be withdrawn.
 export const SendForReviewModal = ({
   isOpen,
+  count = 1,
   isSending,
   onConfirm,
   onCancel,
@@ -37,7 +38,17 @@ export const SendForReviewModal = ({
         className={INFO_DIALOG_CLASS_NAME}
         title={
           <span className={INFO_DIALOG_TITLE_CLASS_NAME}>
-            {t`Wysłać quiz do sprawdzenia?`}
+            {count > 1 ? (
+              <Plural
+                value={count}
+                one="Wysłać # quiz do sprawdzenia?"
+                few="Wysłać # quizy do sprawdzenia?"
+                many="Wysłać # quizów do sprawdzenia?"
+                other="Wysłać # quizu do sprawdzenia?"
+              />
+            ) : (
+              <Trans>Wysłać quiz do sprawdzenia?</Trans>
+            )}
           </span>
         }
         actions={

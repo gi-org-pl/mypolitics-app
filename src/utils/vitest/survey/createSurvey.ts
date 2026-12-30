@@ -1,13 +1,6 @@
-import type { Survey } from "@/types/survey";
+import type { Survey, SurveyQuestion } from "@/types/survey";
 
-// A small quiz for tests and stories: two visible categories and a hidden
-// one, mixed in the order of the questions, with scale questions and
-// one-of-many questions.
-//
-//   q1  economy  scale        q4  hidden   scale
-//   q2  ecology  one of many  q5  ecology  one of many
-//   q3  economy  scale
-export const createSurvey = (overrides: Partial<Survey> = {}): Survey => ({
+const createBaseSurvey = (): Survey => ({
   id: "survey",
   name: "Quiz testowy",
   isOfficial: true,
@@ -113,5 +106,60 @@ export const createSurvey = (overrides: Partial<Survey> = {}): Survey => ({
     },
   ],
   resultModules: [],
-  ...overrides,
 });
+
+// A question for a category that the quiz would otherwise ask nothing about.
+const createQuestionFor = (categoryId: string): SurveyQuestion => ({
+  id: `question-of-${categoryId}`,
+  categoryId,
+  text: `Stwierdzenie kategorii ${categoryId}.`,
+  answerType: "agree-or-disagree",
+  possibleAnswers: [
+    {
+      id: `question-of-${categoryId}-agree`,
+      text: "Zgadzam się",
+      weight: 1,
+      orientationIds: [],
+    },
+    {
+      id: `question-of-${categoryId}-disagree`,
+      text: "Nie zgadzam się",
+      weight: 1,
+      orientationIds: [],
+    },
+  ],
+});
+
+// A small quiz for tests and stories: two visible categories and a hidden
+// one, mixed in the order of the questions, with scale questions and
+// one-of-many questions.
+//
+//   q1  economy  scale        q4  hidden   scale
+//   q2  ecology  one of many  q5  ecology  one of many
+//   q3  economy  scale
+//
+// Categories handed in without questions of their own get one question each,
+// so that a category of a test quiz is one the quiz asks about, as the topic
+// choice offers only those. Hand in the questions as well to have a category
+// nothing is asked about.
+export const createSurvey = (overrides: Partial<Survey> = {}): Survey => {
+  const survey = { ...createBaseSurvey(), ...overrides };
+
+  if (overrides.categories === undefined || overrides.questions !== undefined) {
+    return survey;
+  }
+
+  const askedIds = new Set(
+    survey.questions.map(({ categoryId }) => categoryId),
+  );
+
+  return {
+    ...survey,
+    questions: [
+      ...survey.questions,
+      ...survey.categories
+        .filter(({ id }) => !askedIds.has(id))
+        .map(({ id }) => createQuestionFor(id)),
+    ],
+  };
+};

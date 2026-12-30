@@ -19,14 +19,14 @@ msgstr "Publish"
 msgid "Wycofać quiz ze sprawdzania?"
 msgstr "Withdraw the quiz from review?"
 
-msgid "Zanim quiz trafi do publikacji, sprawdzimy, czy:"
-msgstr "Before the quiz is published, we check that:"
+#~ msgid "Zanim quiz trafi do publikacji, sprawdzimy, czy:"
+#~ msgstr "Before the quiz is published, we check that:"
 
 msgid "Zapisz jako nowy quiz"
 msgstr "Save as a new quiz"
 
-msgid "Do czasu decyzji quiz jest zablokowany. Jeśli zechcesz coś poprawić, wycofaj go - wróci do szkicu."
-msgstr "Until the decision the quiz is locked. If you want to change something, withdraw it - it goes back to a draft."
+#~ msgid "Do czasu decyzji quiz jest zablokowany. Jeśli zechcesz coś poprawić, wycofaj go - wróci do szkicu."
+#~ msgstr "Until the decision the quiz is locked. If you want to change something, withdraw it - it goes back to a draft."
 
 msgid "Zamknij okno"
 msgstr "Close dialog"
@@ -40,17 +40,17 @@ msgstr "Withdraw to edit"
 msgid "Sesja wygasła. Zaloguj się ponownie przez Google."
 msgstr "Your session has ended. Sign in with Google again."
 
-msgid "Wysłać quiz do sprawdzenia?"
-msgstr "Send the quiz for review?"
+#~ msgid "Wysłać quiz do sprawdzenia?"
+#~ msgstr "Send the quiz for review?"
 
 msgid "Quiz zmienił się w międzyczasie: nie jest już opublikowany albo ma innego autora."
 msgstr "The quiz changed meanwhile: it is no longer published, or it has another author."
 
-msgid "wyniki da się uczciwie policzyć"
-msgstr "the results can be counted fairly"
+#~ msgid "wyniki da się uczciwie policzyć"
+#~ msgstr "the results can be counted fairly"
 
-msgid "opis i obrazy pasują do tematu"
-msgstr "the description and images fit the topic"
+#~ msgid "opis i obrazy pasują do tematu"
+#~ msgstr "the description and images fit the topic"
 
 msgid "Języka niemieckiego nie da się jeszcze wysłać."
 msgstr "German cannot be sent yet."
@@ -91,8 +91,8 @@ msgstr "Send for review"
 msgid "Opublikować nową wersję?"
 msgstr "Publish a new version?"
 
-msgid "pytania są rzeczowe i nikogo nie obrażają"
-msgstr "the questions are factual and offend no one"
+#~ msgid "pytania są rzeczowe i nikogo nie obrażają"
+#~ msgstr "the questions are factual and offend no one"
 
 #~ msgid "Zamknij"
 #~ msgstr "Close"
