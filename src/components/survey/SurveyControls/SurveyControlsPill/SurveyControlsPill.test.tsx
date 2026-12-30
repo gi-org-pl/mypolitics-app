@@ -9,6 +9,25 @@ const LONG_TEXT = "Really Looong Quiz Name That Does Not Fit";
 const DIVIDER = "survey-controls-pill-divider";
 
 describe("<SurveyControlsPill />", () => {
+  describe("on a phone narrower than 360px", () => {
+    it("leaves the text to screen readers beside a number, and keeps it without one", () => {
+      const { rerender } = renderWithI18n(
+        <SurveyControlsPill
+          quizName="Quiz"
+          categoryName="Gospodarka"
+          questionsLeft={4}
+        />,
+      );
+
+      expect(screen.getByText("Gospodarka")).toHaveClass("max-[359px]:sr-only");
+      expect(screen.getByTestId(DIVIDER)).toHaveClass("max-[359px]:hidden");
+
+      rerender(<SurveyControlsPill quizName="Quiz" />);
+
+      expect(screen.getByText("Quiz")).not.toHaveClass("max-[359px]:sr-only");
+    });
+  });
+
   describe("given only a quiz name", () => {
     it("shows the quiz name without a divider or a number", () => {
       renderWithI18n(<SurveyControlsPill quizName="Quiz Name" />);
