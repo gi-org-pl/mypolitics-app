@@ -187,7 +187,7 @@ export const NoColours: Story = {
   },
 };
 
-// Revealed, with the gap the two values leave in the middle.
+// Revealed: the two sides share the whole bar.
 export const ValuesShortOfHundred: Story = {
   args: {
     card: createCard(
