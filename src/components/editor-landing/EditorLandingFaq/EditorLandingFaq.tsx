@@ -4,6 +4,7 @@ import { useId } from "react";
 import chevronDownIcon from "@/assets/icons/chevron-down.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { LINK_ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { TINT_CLASS_NAME } from "@/constants/motion";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { EditorLandingFaqProps } from "./EditorLandingFaq.types";
@@ -34,7 +35,7 @@ export const EditorLandingFaq = ({ items }: EditorLandingFaqProps) => {
               className="group rounded-3xl border border-gi-primary/12 text-gi-primary"
             >
               <summary
-                className={`flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl px-4 py-4 md:px-8 md:py-5 [&::-webkit-details-marker]:hidden ${FOCUS_CLASS_NAME}`}
+                className={`flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl px-4 py-4 hover:bg-gi-ash md:px-8 md:py-5 [&::-webkit-details-marker]:hidden ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
               >
                 <span className="font-(family-name:--font-family-poppins) text-lg leading-[25px] font-bold md:text-xl md:leading-7">
                   {i18n._(item.question)}

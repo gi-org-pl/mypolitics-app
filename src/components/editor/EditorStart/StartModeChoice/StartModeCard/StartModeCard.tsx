@@ -7,20 +7,21 @@ import type { StartModeCardProps } from "./StartModeCard.types";
 
 // One way to start: its picture, its name and its line, the whole card the
 // label of its radio. The chosen card has a 2 px border; the extra pixel is
-// drawn inside, so nothing moves. On a phone the picture stands beside the
-// text.
+// drawn inside, so nothing moves. On a phone, and as a row at every size,
+// the picture stands beside the text.
 export const StartModeCard = ({
   mode,
   groupName,
   isChecked,
   onSelect,
+  isRow = false,
 }: StartModeCardProps) => {
   const { i18n } = useLingui();
   const { name, line } = START_MODE_TEXTS[mode];
 
   return (
     <label
-      className={`flex cursor-pointer items-center gap-4 rounded-2xl border bg-white p-4 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gi-primary has-focus-visible:outline-solid md:flex-col md:items-start md:gap-3 ${isChecked ? "border-gi-primary ring-1 ring-gi-primary ring-inset" : "border-gi-dark-ash hover:bg-gi-ash"} ${TINT_CLASS_NAME}`}
+      className={`flex cursor-pointer items-center rounded-2xl border bg-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gi-primary has-focus-visible:outline-solid ${isRow ? "gap-3 p-3" : "gap-4 p-4 md:flex-col md:items-start md:gap-3"} ${isChecked ? "border-gi-primary ring-1 ring-gi-primary ring-inset" : "border-gi-dark-ash hover:bg-gi-ash"} ${TINT_CLASS_NAME}`}
     >
       <input
         type="radio"
@@ -29,7 +30,7 @@ export const StartModeCard = ({
         onChange={onSelect}
         className="sr-only"
       />
-      <StartModeIllustration mode={mode} />
+      <StartModeIllustration mode={mode} isSmall={isRow} />
       <span className="flex min-w-0 flex-col gap-1">
         <span className="text-base leading-5 font-bold text-gi-primary">
           {i18n._(name)}

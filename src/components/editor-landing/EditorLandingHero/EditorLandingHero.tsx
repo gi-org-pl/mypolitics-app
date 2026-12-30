@@ -62,7 +62,8 @@ export const EditorLandingHero = ({
             label={<Trans>Stwórz quiz</Trans>}
             to={PATHS.editorNew}
             onClick={onStart}
-            className="h-14 pr-5.5 pl-6 text-lg"
+            isCreate
+            className="h-14 px-6 text-lg"
           />
         </div>
       </div>
