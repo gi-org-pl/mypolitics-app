@@ -32,6 +32,8 @@ export const createEditorDraftValue = (
   requestReview: async () => true,
   withdraw: async () => true,
   publishNewVersion: async () => ({ ok: false, error: "remote" }),
+  replaceContent: () => undefined,
+  swapContent: () => undefined,
   store: createMemoryDraftStore(),
 });
 
