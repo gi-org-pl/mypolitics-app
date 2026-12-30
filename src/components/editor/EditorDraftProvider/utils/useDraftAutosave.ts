@@ -19,9 +19,9 @@ import type {
   QuizDraftStore,
 } from "@/types/draft-store";
 import type {
+  AutosavedDraft,
   DraftOperation,
   DraftSaveStatus,
-  EditorDraftValue,
 } from "@/types/editor";
 import type { QuizDraft } from "@/types/quiz-draft";
 import { AuthSessionContext } from "@/utils/auth/authSessionContext";
@@ -41,7 +41,7 @@ export const useDraftAutosave = (
   store: QuizDraftStore,
   initial: QuizDraft,
   delayMs: number = DEFAULT_AUTOSAVE_DELAY_MS,
-): EditorDraftValue => {
+): AutosavedDraft => {
   const refreshSession = useContext(AuthSessionContext)?.refresh;
   const [draft, setDraft] = useState(initial);
   const [status, setStatus] = useState<DraftSaveStatus>("saved");

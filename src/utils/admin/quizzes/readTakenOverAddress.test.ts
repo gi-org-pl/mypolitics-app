@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { createApiReply } from "@/utils/vitest/api/createApiReply";
 import { createAccountHttp } from "@/utils/vitest/auth/createAccountHttp";
 
-import { readTakesOverAddress } from "./readTakesOverAddress";
+import { readTakenOverAddress } from "./readTakenOverAddress";
 
 // The review state of a fictional published quiz.
 const published = (slugs: string[]) =>
@@ -17,28 +17,28 @@ const published = (slugs: string[]) =>
     createdAt: "2026-12-01T10:00:00.000Z",
   });
 
-describe("readTakesOverAddress()", () => {
+describe("readTakenOverAddress()", () => {
   describe("given no previous version", () => {
     it("takes nothing over, without asking the API", async () => {
       const reply = vi.fn(published(["woda"]));
 
       await expect(
-        readTakesOverAddress(createAccountHttp(reply), undefined),
-      ).resolves.toBe(false);
+        readTakenOverAddress(createAccountHttp(reply), undefined),
+      ).resolves.toBeUndefined();
       expect(reply).not.toHaveBeenCalled();
     });
   });
 
   describe("given a previous version", () => {
     it.each([
-      [["woda"], true],
-      [[], false],
-    ])("with the slugs %j answers %s", async (slugs, expected) => {
+      [["woda", "deszczowka"], { slugs: ["woda", "deszczowka"] }],
+      [[], undefined],
+    ])("with the slugs %j answers %j", async (slugs, expected) => {
       const reply = vi.fn(published(slugs));
 
       await expect(
-        readTakesOverAddress(createAccountHttp(reply), "quiz-1"),
-      ).resolves.toBe(expected);
+        readTakenOverAddress(createAccountHttp(reply), "quiz-1"),
+      ).resolves.toEqual(expected);
       expect(reply.mock.calls[0][0].url).toBe("/v1/survey/quiz-1/review");
     });
   });
@@ -46,11 +46,11 @@ describe("readTakesOverAddress()", () => {
   describe("given a previous version that could not be read", () => {
     it("does not stand in the way of publishing", async () => {
       await expect(
-        readTakesOverAddress(
+        readTakenOverAddress(
           createAccountHttp(createApiReply(500, {})),
           "quiz-1",
         ),
-      ).resolves.toBe(true);
+      ).resolves.toEqual({ slugs: [] });
     });
   });
 });

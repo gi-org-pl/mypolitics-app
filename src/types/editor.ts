@@ -22,7 +22,23 @@ export type DraftSaveStatus =
 
 export type DraftOperation = (draft: QuizDraft) => QuizDraft;
 
-export interface EditorDraftValue {
+// The last replacement of the draft's content with a file's: the other of the
+// two contents, to swap back to.
+export interface DraftReplacement {
+  fileName: string;
+  other: QuizDraft;
+  isUndone: boolean; // the draft has the content from before the file
+}
+
+export interface ContentReplacement {
+  replacement?: DraftReplacement; // none before the first, or once the editor was closed
+  replaceContent: (content: QuizDraft, fileName: string) => void; // the draft keeps its own id, status and source
+  swapContent: () => void;
+}
+
+export type AutosavedDraft = Omit<EditorDraftValue, keyof ContentReplacement>;
+
+export interface EditorDraftValue extends ContentReplacement {
   draft: QuizDraft; // the version in memory, unsaved edits included
   status: DraftSaveStatus;
   error?: DraftStoreError; // why the last save failed

@@ -2,6 +2,8 @@ import type { AdminQuizEntry, AdminQuizProject } from "@/types/admin-quizzes";
 import { findLiveVersionId } from "@/utils/admin/quizzes/quiz-versions/findLiveVersionId";
 import { getProjectKeys } from "@/utils/quiz-versions/getProjectKeys";
 
+import { addTakenOverSlugs } from "./addTakenOverSlugs";
+
 // The quizzes as projects, each with its versions, the newest first. Solves
 // are counted for a whole project, so they are never added up.
 export const groupAdminQuizzes = (
@@ -17,7 +19,7 @@ export const groupAdminQuizzes = (
   }
 
   return [...groups].map(([key, group]) => {
-    const versions = [...group].sort(
+    const versions = addTakenOverSlugs(group).sort(
       (first, second) =>
         Date.parse(second.createdAt) - Date.parse(first.createdAt),
     );

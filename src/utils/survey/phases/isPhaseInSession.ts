@@ -1,4 +1,4 @@
-import { ADULT_AGE } from "@/constants/survey";
+import { ADULT_AGE, DEMOGRAPHICS_AGE_RANGES } from "@/constants/survey";
 import type {
   Survey,
   SurveyPhase,
@@ -14,9 +14,11 @@ export const isPhaseInSession = (
   session: SurveySession,
   config: SurveySessionConfig,
 ): boolean => {
-  // No age picked is not a number, and so is not under the line.
+  // No age picked is no range, and so is not under the line.
   const isMinor =
-    Number.parseInt(session.demographics.age ?? "", 10) < ADULT_AGE;
+    (DEMOGRAPHICS_AGE_RANGES.find(
+      ({ code }) => code === session.demographics.age,
+    )?.oldest ?? ADULT_AGE) < ADULT_AGE;
   const isPhaseIn: Record<SurveyPhase, boolean> = {
     "category-select": getFirstPhase(survey) === "category-select",
     questions: true,

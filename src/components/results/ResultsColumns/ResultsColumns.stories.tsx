@@ -50,3 +50,11 @@ export const Narrow: Story = {
   args: { comparison: MODULES_COMPARISON },
   globals: { viewport: { value: "iphone5" } },
 };
+
+// Modules whose author wrote no title: those that take one are titled with
+// the name of their type, as the editor shows it.
+export const UntitledModules: Story = {
+  args: {
+    modules: resolvedModules.map((module) => ({ ...module, title: undefined })),
+  },
+};

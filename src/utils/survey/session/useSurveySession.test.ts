@@ -18,7 +18,7 @@ import { LocalSessionContext } from "./localSessionContext";
 import { useSurveySession } from "./useSurveySession";
 
 const COMPLETE: DemographicsValues = {
-  age: "42",
+  age: "105",
   gender: "female",
   residenceAreaSize: "village",
   education: "higher",
@@ -200,7 +200,7 @@ describe("useSurveySession()", () => {
         result.current.skip();
         result.current.skip();
         result.current.skip();
-        result.current.setDemographics({ ...COMPLETE, age: "17" });
+        result.current.setDemographics({ ...COMPLETE, age: "102" });
         result.current.leaveDemographics(true);
       });
 

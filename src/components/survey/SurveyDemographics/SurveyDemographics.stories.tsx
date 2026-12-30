@@ -7,12 +7,13 @@ import type { SurveyDemographicsProps } from "./SurveyDemographics.types";
 
 const options: SurveyDemographicsProps["options"] = {
   age: [
-    { value: "under_18", label: "Mniej niż 18" },
-    { value: "18_24", label: "18–24" },
-    { value: "25_34", label: "25–34" },
-    { value: "35_49", label: "35–49" },
-    { value: "50_64", label: "50–64" },
-    { value: "65_plus", label: "65 i więcej" },
+    { value: "101", label: "15 lat lub mniej" },
+    { value: "102", label: "16-17 lat" },
+    { value: "103", label: "18-29 lat" },
+    { value: "104", label: "30-39 lat" },
+    { value: "105", label: "40-49 lat" },
+    { value: "106", label: "50-59 lat" },
+    { value: "107", label: "60 lat lub więcej" },
   ],
   gender: [
     { value: "male", label: "Mężczyzna" },
@@ -78,7 +79,7 @@ export const Default: Story = {};
 export const Filled: Story = {
   args: {
     values: {
-      age: "25_34",
+      age: "104",
       gender: "female",
       residenceAreaSize: "village",
       education: "higher",
@@ -103,7 +104,7 @@ export const DialogOpen: Story = {
 export const PartlyFilled: Story = {
   args: {
     values: {
-      age: "18_24",
+      age: "103",
       education: "secondary",
     },
   },
@@ -112,7 +113,7 @@ export const PartlyFilled: Story = {
 export const Disabled: Story = {
   args: {
     values: {
-      age: "25_34",
+      age: "104",
       gender: "male",
     },
     isDisabled: true,
@@ -159,7 +160,7 @@ export const EmptyOptionList: Story = {
 export const UnknownValue: Story = {
   args: {
     values: {
-      age: "25_34",
+      age: "104",
       gender: "not_on_the_list",
     },
   },
