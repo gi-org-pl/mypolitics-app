@@ -20,9 +20,9 @@ import { toLinkedTaker } from "./toLinkedTaker";
 // of the whole group - the mean of its pairs, the taker included - which for
 // one friend is the score of the two.
 //
-// A comparison opened from a link by someone who is not in it keeps the
-// result of the page with the others: that result is then a person of the
-// link too, by name and tint, and nobody is "you".
+// A comparison the viewer is not in keeps the result of the page with the
+// others: that result is then one of its people too, by name and tint, and
+// nobody is "you".
 export const toFriendsState = (
   results: readonly SurveyResult[],
   stored: StoredComparison,

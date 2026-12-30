@@ -56,7 +56,7 @@ export const LinkedMatches: Story = {
   args: { results: linkedMatchesShortResults },
 };
 
-// The header names nobody: nothing reaches a partial match.
+// The header names nobody: nothing reaches a weak match.
 export const NothingMatches: Story = {
   args: { results: unmatchedShortResults },
 };

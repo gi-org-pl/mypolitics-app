@@ -60,6 +60,10 @@ describe("createSession()", () => {
     it("starts such a quiz as a skipped category select leaves any other", () => {
       const withOne = createSurvey({
         categories: [createSurveyCategory("only")],
+        questions: survey.questions.map((question) => ({
+          ...question,
+          categoryId: "only",
+        })),
       });
       const started = createSession(withOne);
       const skipped = skipSessionCategories(survey, createSession(survey));

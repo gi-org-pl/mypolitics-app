@@ -1,6 +1,10 @@
 import { Plural, Trans } from "@lingui/react/macro";
 
 import { StartButton } from "@/components/shared/StartButton/StartButton";
+import {
+  MY_QUIZZES_COUNT_CLASS_NAME,
+  MY_QUIZZES_TITLE_CLASS_NAME,
+} from "@/constants/my-quizzes";
 import { PATHS } from "@/constants/paths";
 
 import type { MyQuizzesHeaderProps } from "./MyQuizzesHeader.types";
@@ -11,16 +15,17 @@ import { MyQuizzesImportButton } from "./MyQuizzesImportButton/MyQuizzesImportBu
 // on a computer; on a phone the new quiz link takes the width under it, the
 // file button at its end.
 export const MyQuizzesHeader = ({
+  titleRef,
   count,
   isImporting,
   onImport,
 }: MyQuizzesHeaderProps) => (
   <header className="flex w-full flex-col gap-4 md:flex-row md:items-end md:justify-between">
     <div className="flex min-w-0 flex-col gap-1.5">
-      <h1 className="font-(family-name:--font-family-poppins) text-[28px] leading-9 font-bold text-gi-primary md:text-[44px] md:leading-13">
+      <h1 ref={titleRef} tabIndex={-1} className={MY_QUIZZES_TITLE_CLASS_NAME}>
         <Trans>Moje quizy</Trans>
       </h1>
-      <p className="min-h-5.5 text-base leading-5.5 text-gi-dark-gray md:min-h-6 md:text-lg md:leading-6">
+      <p className={MY_QUIZZES_COUNT_CLASS_NAME}>
         {count !== undefined && (
           <Plural
             value={count}

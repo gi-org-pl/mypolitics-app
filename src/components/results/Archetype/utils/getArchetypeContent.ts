@@ -1,24 +1,23 @@
 import type { ResultModuleLowMatch } from "@/types/results";
-import { getMatchBand } from "@/utils/results/getMatchBand";
+import { isNamedMatch } from "@/utils/results/isNamedMatch";
 
 import type { ArchetypeContent, ArchetypeEntry } from "../Archetype.types";
 import { toDescription } from "./toDescription";
 
 // What the card shows around its leader. The leader is named - "matched" -
-// from a partial match up, and below it when the card is set to name it all
-// the same and the leader has a match of its own: with every match absent
-// nobody leads, and the card names nobody, as the header does. A leader that
-// is not named has no descriptions and stands in the ranking with the others.
+// from the match the card is set to, and only with a match of its own: with
+// every match absent nobody leads, and the card names nobody, as the header
+// does. A leader that is not named has no descriptions and stands in the ranking with the others.
 export const getArchetypeContent = (
   leader: ArchetypeEntry | null,
   rest: ArchetypeEntry[],
-  lowMatch: ResultModuleLowMatch = "no_match",
+  lowMatch?: ResultModuleLowMatch,
   isLeaderScored = true,
 ): ArchetypeContent => {
-  const isNamedLowMatch = lowMatch === "named" && isLeaderScored;
   const isMatched =
     leader !== null &&
-    (isNamedLowMatch || getMatchBand(leader.match) !== "none");
+    isLeaderScored &&
+    isNamedMatch(leader.match ?? 0, lowMatch);
   const shortDescription = isMatched
     ? toDescription(leader.orientation?.description)
     : "";

@@ -8,13 +8,12 @@ import { isNamedMatch } from "@/utils/results/isNamedMatch";
 
 // The result the header names: the orientation with its confidence and the
 // band the confidence falls into. There is none - the header then says that
-// nothing matches - without an orientation or a confidence, and below a
-// partial match unless the header is set to name the orientation all the
-// same.
+// nothing matches - without an orientation or a confidence, and below the
+// match its header names an orientation from.
 export const getHeaderResult = (
   orientation?: Pick<Orientation, "name" | "imageUrl" | "avatar" | "color">,
   confidence?: number,
-  lowMatch: ResultModuleLowMatch = "no_match",
+  lowMatch?: ResultModuleLowMatch,
 ): HeaderResult | null => {
   if (
     !orientation ||

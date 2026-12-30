@@ -34,8 +34,9 @@ describe("matchesQuizFilters()", () => {
       expect(matches({ query: " LATA " })).toBe(true);
     });
 
-    it("matches a part of the description", () => {
+    it("matches a part of the description, with diacritics or without", () => {
       expect(matches({ query: "transformacji" })).toBe(true);
+      expect(matches({ query: "wroc do czasow" })).toBe(true);
     });
 
     it("does not match a text the quiz does not have", () => {

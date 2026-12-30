@@ -33,9 +33,9 @@ describe("toRankedEntry()", () => {
   it.each([
     [100, "match"],
     [80, "match"],
-    [79.9, "partial"],
+    [79.4, "partial"],
     [50, "partial"],
-    [49.9, "none"],
+    [49.4, "none"],
     [0, "none"],
   ] as const)("colours a match of %s by the %s band", (match, band) => {
     expect(toRankedEntry(archetype(match)).orientation.color).toBe(

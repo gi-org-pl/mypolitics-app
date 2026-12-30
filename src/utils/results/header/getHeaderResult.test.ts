@@ -21,18 +21,28 @@ describe("getHeaderResult()", () => {
   });
 
   describe("given a confidence from 50 to below 80", () => {
-    it("returns the orientation in the partial band, on the exact value", () => {
+    it("returns the orientation in the partial band", () => {
       expect(getHeaderResult(orientation, 50)?.band).toBe("partial");
-      expect(getHeaderResult(orientation, 79.9)).toMatchObject({
-        confidence: 79.9,
+      expect(getHeaderResult(orientation, 79.4)).toMatchObject({
+        confidence: 79.4,
         band: "partial",
       });
     });
   });
 
-  describe("given a confidence below 50", () => {
+  describe("given a confidence above 25 and below 50", () => {
+    it("returns the orientation in the band of no match", () => {
+      expect(getHeaderResult(orientation, 26)).toMatchObject({
+        name: "Liberalizm",
+        confidence: 26,
+        band: "none",
+      });
+    });
+  });
+
+  describe("given a confidence of 25 or less", () => {
     it("returns null", () => {
-      expect(getHeaderResult(orientation, 49.9)).toBeNull();
+      expect(getHeaderResult(orientation, 25)).toBeNull();
       expect(getHeaderResult(orientation, 0)).toBeNull();
     });
   });
@@ -107,7 +117,7 @@ describe("getHeaderResult()", () => {
   });
 
   describe("given a header set to say that nothing matches", () => {
-    it("returns null below a partial match, as with no setting at all", () => {
+    it("returns null below a partial match", () => {
       expect(getHeaderResult(orientation, 43.67, "no_match")).toBeNull();
     });
   });

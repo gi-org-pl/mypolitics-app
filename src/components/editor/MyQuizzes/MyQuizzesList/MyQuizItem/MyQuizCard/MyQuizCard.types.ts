@@ -1,6 +1,7 @@
 import type {
   MyQuiz,
   MyQuizAction,
+  MyQuizChoice,
   MyQuizHandlers,
   MyQuizPreview,
   MyQuizTaskKind,
@@ -12,5 +13,6 @@ export interface MyQuizCardProps {
   preview?: MyQuizPreview; // none until it is read, or when it cannot be
   action?: MyQuizAction;
   busy?: MyQuizTaskKind; // the task running on this quiz
+  choice?: MyQuizChoice; // while quizzes are chosen for review, in place of the menu
   handlers: MyQuizHandlers;
 }

@@ -11,7 +11,6 @@ import { useWorthGroups } from "@/utils/module-scene/answers/useWorthGroups";
 import { getResultThings } from "@/utils/module-scene/ranking/getResultThings";
 import { useRankedResults } from "@/utils/module-scene/ranking/useRankedResults";
 import { ResultSourceContext } from "@/utils/module-scene/resultSourceContext";
-import { isNamedMatch } from "@/utils/results/isNamedMatch";
 
 import { ArchetypeToy } from "./ArchetypeToy/ArchetypeToy";
 import { useMatchWords } from "./utils/useMatchWords";
@@ -39,11 +38,7 @@ export const ArchetypeScene = ({
   const shownLowMatch = result === results[0] ? lowMatch : "named";
   const answers = getSourceAnswers(source, picked);
   const groups = useWorthGroups(answers);
-  const words = useMatchWords(
-    result,
-    isNamedMatch(value, shownLowMatch),
-    source,
-  );
+  const words = useMatchWords(result, shownLowMatch, source);
   const { tosses, progress, isSettled } = useSourceToss({
     picked,
     answers,

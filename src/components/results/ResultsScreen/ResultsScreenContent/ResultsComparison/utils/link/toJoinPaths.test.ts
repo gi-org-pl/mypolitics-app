@@ -48,6 +48,12 @@ describe("toJoinPaths()", () => {
     });
   });
 
+  describe("given nobody to join, as in a comparison with an orientation", () => {
+    it("returns nothing", () => {
+      expect(toJoinPaths([], TAKER_ID, "mypolitics")).toBeUndefined();
+    });
+  });
+
   describe("given neither", () => {
     it("returns nothing", () => {
       expect(toJoinPaths(PEOPLE)).toBeUndefined();

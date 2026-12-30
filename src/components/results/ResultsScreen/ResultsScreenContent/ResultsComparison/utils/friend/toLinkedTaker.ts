@@ -8,9 +8,9 @@ import { getPersonTint } from "@/utils/comparison/people/getPersonTint";
 
 import type { FriendNamer } from "../../ResultsComparison.types";
 
-// Who the result of the page is in a comparison opened from a link by
-// someone who is not in it: one of the people of the link, kept with the
-// others - a friend by the name given here or their default one, in the tint
+// Who the result of the page is in a comparison the viewer is not in, opened
+// from a link or started on somebody else's result: one of its people, kept
+// with the others - a friend by the name given here or their default one, in the tint
 // of their slot. Nothing when the comparison does not keep that result: it is
 // then the viewer's, "you".
 export const toLinkedTaker = (

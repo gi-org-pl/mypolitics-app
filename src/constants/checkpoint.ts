@@ -72,7 +72,8 @@ export const TWO_SIDED_AXIS_MIN_LEAN = 15;
 // The position puzzle: the archetypes a quiz needs, the points the leader has
 // to be ahead of the runner-up, the archetypes right behind the leader that
 // the distractors are drawn from, and how many are drawn. The closeness the
-// leader needs is `PARTIAL_MATCH_FROM` of the results.
+// leader needs is `PARTIAL_MATCH_FROM` of the results: a weak match is too
+// little to guess at.
 export const POSITION_PUZZLE_MIN_ARCHETYPES = 3;
 export const POSITION_PUZZLE_MIN_SEPARATION = 5;
 export const POSITION_PUZZLE_DISTRACTOR_SOURCES = 4;
