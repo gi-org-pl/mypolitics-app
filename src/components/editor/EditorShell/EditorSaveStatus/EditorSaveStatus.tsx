@@ -20,7 +20,7 @@ import type { EditorSaveStatusProps } from "./EditorSaveStatus.types";
 // saved: the line says it was not sent, and why when the author can act on
 // it (no account, a language the API does not have, an
 // orientation or a category the API copy still uses); a withdrawal it did
-// not take, that the quiz still waits. A signed-in creator's draft counts as
+// not take, that the quiz still waits. A signed-in person's draft counts as
 // saved once it is on the account too, and the line says so; until then it
 // says the draft is saving, kept on this device while the API does not
 // answer, or not saved on the account, with a retry, when the API refused

@@ -42,10 +42,10 @@ const SEND_ERRORS: Partial<Record<RemoteError, DraftStoreError>> = {
 };
 
 // Where a save to the account that did not go through leaves the copy. No
-// account to keep it on - no session, an admin's session, a language the
-// API does not have, a draft without a title - is "off"; no answer is
-// "offline"; a copy another device may have changed is a "conflict"; any
-// other refusal is "failed".
+// account to keep it on - no session, a quiz the save may not go to, a
+// language the API does not have, a draft without a title - is "off"; no
+// answer is "offline"; a copy another device may have changed is a
+// "conflict"; any other refusal is "failed".
 const SYNC_STATES: Partial<Record<RemoteError, AccountSyncState>> = {
   "signed-out": "off",
   forbidden: "off",
@@ -84,7 +84,7 @@ const isSynced = (draft: QuizDraft, link: PublicationLink): boolean =>
 
 // The draft store of the editor once it talks to the API: the browser's
 // store keeps every draft and its edits, and the account of a signed-in
-// creator keeps a copy of the draft, brought up to date as it is edited
+// person keeps a copy of the draft, brought up to date as it is edited
 // (`syncToAccount`) and sent for review from there. A link per draft
 // (`links`) remembers the copy. Opening a sent draft reads the copy's status
 // first, and the list reads the statuses once it has given the drafts: a

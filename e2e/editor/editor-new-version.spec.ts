@@ -3,7 +3,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { ADMIN_ACCOUNT } from "../admin/mockAdminApi";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
-import { DRAFT_TITLE, readyDraft } from "./draft.fixture";
+import { DRAFT_TITLE, fromPublishedQuiz, readyDraft } from "./draft.fixture";
 import {
   LIVE_SURVEY_ID,
   LIVE_TITLE,
@@ -18,17 +18,6 @@ const REASON = "Nowe pytania o wodę.";
 
 const titleField = (page: Page) =>
   page.getByRole("textbox", { name: "Tytuł quizu", exact: true });
-
-// The ready draft as if the admin had opened the published quiz in the
-// editor and changed it: it remembers the quiz it was read from.
-const fromPublishedQuiz = {
-  ...readyDraft,
-  source: {
-    kind: "api",
-    ref: LIVE_SURVEY_ID,
-    importedAt: "2026-12-13T10:00:00.000Z",
-  },
-};
 
 test.describe("Feature: An admin updates a published quiz from the editor", () => {
   test("Scenario: An admin opens a published quiz from the moderation panel in the editor", async ({

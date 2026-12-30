@@ -11,6 +11,7 @@ import { toSavablePayload } from "@/services/draft-store/utils/account-sync/toSa
 import { readSurveyFromApi } from "@/services/draft-store/utils/api-import/readSurveyFromApi";
 import { toSurveyPayload } from "@/services/draft-store/utils/api-publish/toSurveyPayload";
 import { withoutImages } from "@/services/draft-store/utils/api-publish/withoutImages";
+import { findSaveRefusal } from "@/services/draft-store/utils/api-remote/findSaveRefusal";
 import { needsNewSurvey } from "@/services/draft-store/utils/api-remote/needsNewSurvey";
 import { OwnershipError } from "@/services/draft-store/utils/api-remote/OwnershipError";
 import { restoreAnswerOrder } from "@/services/draft-store/utils/api-remote/restoreAnswerOrder";
@@ -67,9 +68,11 @@ const fail = (
 // then read by its id, not from the account's list, and the admin is made its
 // owner (`claimSenderDraft`). The logo and the banner go to the API only from
 // an admin. An admin session can also replace a published quiz with a draft
-// read from it, as its new version (`publishVersion`). Only a creator's
-// session keeps a draft on the account as it is edited (`save`): an admin's
-// draft goes there with its send.
+// read from it, as its new version (`publishVersion`). Both sessions keep a
+// draft on the account as it is edited (`save`), an admin's only what is the
+// admin's own: a copy the admin does not own is left alone, and a draft read
+// from the API never becomes a new survey by a save, as it is there to
+// replace its quiz.
 export const createSurveyApiRemote = (
   http: AxiosInstance,
   createId: () => string = createDraftId,
@@ -98,9 +101,16 @@ export const createSurveyApiRemote = (
     if (!account) return fail("signed-out");
     const isAdmin = hasAdminSession(account);
 
-    if (isSave && isAdmin) return fail("forbidden");
-    if (!isAdmin && known?.accountId && known.accountId !== account.id)
+    if (
+      (isSave || !isAdmin) &&
+      known?.accountId &&
+      known.accountId !== account.id
+    )
       return fail("forbidden");
+
+    const isVersionOnly = isSave && isAdmin && draft.source?.kind === "api";
+
+    if (isVersionOnly && !known) return fail("forbidden");
 
     const accountId = isAdmin ? known?.accountId : account.id;
     const sender = {
@@ -117,6 +127,12 @@ export const createSurveyApiRemote = (
     const isEditable =
       !!known && EDITABLE_PUBLICATION_STATUSES.includes(known.status);
     let link = known;
+
+    if (isSave && isAdmin && known?.sent && isEditable) {
+      const refusal = await findSaveRefusal(http, known.surveyId, account.id);
+
+      if (refusal) return fail(refusal);
+    }
 
     if (known?.attempt && isEditable) {
       const resumed = await resumeSurveyCopy(
@@ -135,6 +151,9 @@ export const createSurveyApiRemote = (
 
     const canUpdate =
       !!link?.sent && isEditable && !needsNewSurvey(link.sent, full);
+
+    if (isVersionOnly && !canUpdate) return fail("forbidden");
+
     const payload: SurveyPayload | undefined = isSave
       ? toSavablePayload(full, canUpdate ? link?.sent : undefined)
       : full;
