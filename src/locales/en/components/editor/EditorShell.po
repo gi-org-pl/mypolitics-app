@@ -40,8 +40,8 @@ msgstr "Close dialog"
 msgid "Nagłówek edytora"
 msgstr "Editor header"
 
-msgid "Nie wysłano: quiz na koncie wciąż używa usuniętej orientacji lub kategorii - wyślij jeszcze raz"
-msgstr "Not sent: the quiz on your account still uses a removed orientation or category - send it again"
+#~ msgid "Nie wysłano: quiz na koncie wciąż używa usuniętej orientacji lub kategorii - wyślij jeszcze raz"
+#~ msgstr "Not sent: the quiz on your account still uses a removed orientation or category - send it again"
 
 msgid "Gotowe do wysłania · zapisano na koncie"
 msgstr "Ready to send · saved to your account"
@@ -90,8 +90,8 @@ msgstr "Try it"
 msgid "Uwaga"
 msgstr "Note"
 
-msgid "Nie wysłano: języka niemieckiego nie da się jeszcze wysłać"
-msgstr "Not sent: a quiz in German cannot be sent yet"
+#~ msgid "Nie wysłano: języka niemieckiego nie da się jeszcze wysłać"
+#~ msgstr "Not sent: a quiz in German cannot be sent yet"
 
 #. placeholder {0}: issues.length
 msgid "{0} do uzupełnienia"

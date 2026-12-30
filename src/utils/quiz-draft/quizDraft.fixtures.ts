@@ -102,3 +102,21 @@ export const createTestDraft = (): QuizDraft => ({
     },
   ],
 });
+
+// The test quiz with enough questions to be sent for review.
+export const createReadyDraft = (): QuizDraft => {
+  const draft = createTestDraft();
+  const [question] = draft.questions;
+
+  draft.questions = [0, 1, 2].map((position) => ({
+    ...question,
+    id: `00000000-0000-4000-8000-00000000070${position}`,
+    position,
+    answers: question.answers.map((answer, index) => ({
+      ...answer,
+      id: `00000000-0000-4000-8000-0000000007${position}${index}`,
+    })),
+  }));
+
+  return draft;
+};

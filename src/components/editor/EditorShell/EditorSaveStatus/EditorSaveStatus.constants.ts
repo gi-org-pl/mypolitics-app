@@ -2,6 +2,10 @@ import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
+import {
+  SEND_IN_USE_MESSAGE,
+  SEND_LANGUAGE_MESSAGE,
+} from "@/constants/send-for-review";
 import type { AccountSyncState, DraftStoreError } from "@/types/draft-store";
 
 // "Ponów" and "Eksportuj" in the status line: bold underlined words in the
@@ -13,9 +17,9 @@ export const ACTION_CLASS_NAME = `rounded-sm font-bold text-gi-primary underline
 export const NOT_SENT_TEXTS: Partial<
   Record<DraftStoreError, MessageDescriptor>
 > = {
-  "unsupported-language": msg`Nie wysłano: języka niemieckiego nie da się jeszcze wysłać`,
+  "unsupported-language": SEND_LANGUAGE_MESSAGE,
   "signed-out": msg`Nie wysłano: zaloguj się, żeby wysłać quiz do sprawdzenia`,
-  "in-use": msg`Nie wysłano: quiz na koncie wciąż używa usuniętej orientacji lub kategorii - wyślij jeszcze raz`,
+  "in-use": SEND_IN_USE_MESSAGE,
   "not-ready": msg`Nie wysłano: quiz ma braki`,
 };
 

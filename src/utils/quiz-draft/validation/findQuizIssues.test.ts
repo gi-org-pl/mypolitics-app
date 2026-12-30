@@ -1,25 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
+import {
+  createReadyDraft,
+  createTestDraft,
+} from "@/utils/quiz-draft/quizDraft.fixtures";
 
 import { findQuizIssues } from "./findQuizIssues";
-
-const createReadyDraft = () => {
-  const draft = createTestDraft();
-  const [question] = draft.questions;
-
-  draft.questions = [0, 1, 2].map((position) => ({
-    ...question,
-    id: `00000000-0000-4000-8000-00000000070${position}`,
-    position,
-    answers: question.answers.map((answer, index) => ({
-      ...answer,
-      id: `00000000-0000-4000-8000-0000000007${position}${index}`,
-    })),
-  }));
-
-  return draft;
-};
 
 const codes = (draft: ReturnType<typeof createTestDraft>) =>
   findQuizIssues(draft).map(({ code }) => code);
