@@ -131,6 +131,7 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
   }) => {
     const errors = collectConsoleErrors(page);
     const main = page.getByRole("main");
+    const list = main.getByRole("region", { name: "Quizy" });
 
     await test.step("Given a visitor opens the home page with a search in its address", async () => {
       await openPage(page, SEARCH_PATH);
@@ -140,13 +141,9 @@ test.describe("Feature: Pages served as HTML to crawlers", () => {
       await expect(main.getByRole("searchbox", { name: "Szukaj" })).toHaveValue(
         "lata",
       );
+      await expect(list.locator('a[href^="/quizzes/"]')).toHaveCount(1);
       await expect(
-        main.getByRole("tabpanel").locator('a[href^="/quizzes/"]'),
-      ).toHaveCount(1);
-      await expect(
-        main
-          .getByRole("tabpanel")
-          .getByRole("link", { name: SEARCH_RESULT, exact: true }),
+        list.getByRole("link", { name: SEARCH_RESULT, exact: true }),
       ).toBeVisible();
       expect(errors.filter((error) => HYDRATION_ERROR.test(error))).toEqual([]);
     });

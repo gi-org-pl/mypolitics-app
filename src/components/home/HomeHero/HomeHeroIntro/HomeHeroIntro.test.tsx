@@ -58,34 +58,7 @@ describe("<HomeHeroIntro />", () => {
     });
   });
 
-  describe("given the identity quiz", () => {
-    it("makes its logo the page's heading, named by the quiz", () => {
-      renderIntro();
-
-      const heading = screen.getByRole("heading", {
-        level: 1,
-        name: "Quiz Tożsamościowy",
-      });
-
-      expect(heading.querySelector("img")).toHaveAttribute(
-        "src",
-        expect.stringContaining("quiz-logo-tozsamosc-colour-on-dark"),
-      );
-    });
-
-    it("says what the quiz is in one paragraph, the first sentence bold", () => {
-      renderIntro();
-
-      const lead = screen.getByText(
-        "Najbardziej zaawansowany test poglądów politycznych.",
-      );
-
-      expect(lead.tagName).toBe("STRONG");
-      expect(lead.parentElement).toHaveTextContent(
-        "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię, partię i porównaj ze znajomymi!",
-      );
-    });
-
+  describe("given a quiz", () => {
     it("lists the facts as chips", () => {
       renderIntro();
 
@@ -117,7 +90,7 @@ describe("<HomeHeroIntro />", () => {
     });
   });
 
-  describe("given another quiz", () => {
+  describe("given the logo and the description of a quiz", () => {
     const renderOther = (logoUrl?: string) =>
       renderWithI18n(
         <MemoryRouter>
@@ -131,7 +104,7 @@ describe("<HomeHeroIntro />", () => {
         </MemoryRouter>,
       );
 
-    it("makes its name the heading, with what it says of itself", () => {
+    it("makes its name the heading, with what it says of itself, when it has no logo", () => {
       renderOther();
 
       const heading = screen.getByRole("heading", {
@@ -144,9 +117,6 @@ describe("<HomeHeroIntro />", () => {
         screen.getByText("Sprawdź, na kogo głosować."),
       ).toBeInTheDocument();
       expect(
-        screen.queryByText(/Najbardziej zaawansowany test/),
-      ).not.toBeInTheDocument();
-      expect(
         screen.getByRole("link", { name: "Rozpocznij quiz" }),
       ).toHaveAttribute("href", "/surveys/prezydencki2025");
     });
@@ -154,9 +124,18 @@ describe("<HomeHeroIntro />", () => {
     it("makes its logo the heading when it has one", () => {
       renderOther("/logo.svg");
 
+      const logo = screen.getByRole("img", {
+        name: "Barometr Prezydencki 2025",
+      });
+
+      expect(logo).toHaveAttribute("src", "/logo.svg");
+      expect(logo).toHaveClass("brightness-0", "invert");
       expect(
-        screen.getByRole("img", { name: "Barometr Prezydencki 2025" }),
-      ).toHaveAttribute("src", "/logo.svg");
+        screen.getByRole("heading", {
+          level: 1,
+          name: "Barometr Prezydencki 2025",
+        }),
+      ).toContainElement(logo);
     });
   });
 

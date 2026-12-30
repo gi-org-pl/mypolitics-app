@@ -3,8 +3,8 @@ import { useId } from "react";
 import { ToggleChip } from "@/components/shared/ToggleChip/ToggleChip";
 import type { QuizFilterGroupProps } from "./QuizFilterGroup.types";
 
-// One question of the filters ("Ile masz czasu") with its options as chips
-// that wrap onto more lines; the heading names the group for assistive
+// One filter of the sheet with its options as chips that wrap onto more
+// lines, 44 px high for a finger; the heading names the group for assistive
 // technology.
 export const QuizFilterGroup = <Value extends string>({
   heading,
@@ -25,7 +25,7 @@ export const QuizFilterGroup = <Value extends string>({
       >
         {heading}
       </h3>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 [&>button]:min-h-11">
         {options.map((option) => (
           <ToggleChip
             key={option.value}

@@ -10,7 +10,6 @@ import { HomePress } from "@/components/home/HomePress/HomePress";
 import { HomeQuizzes } from "@/components/home/HomeQuizzes/HomeQuizzes";
 import { PartnersList } from "@/components/home/PartnersList/PartnersList";
 import { QuizClosingBand } from "@/components/quiz/QuizClosingBand/QuizClosingBand";
-import { QuizFinder } from "@/components/shared/QuizFinder/QuizFinder";
 import {
   HOME_CLOSING_SLUG,
   HOME_HERO_COLORS,
@@ -52,9 +51,8 @@ export const shouldRevalidate = () => false;
 // The spacing around and between the sections belongs to the page: the shell
 // adds none. Every quiz card is a link to the address of its quiz, which
 // opens inside the app without a full page load.
-// The quiz finder comes before the list of quizzes: it is the shorter way to
-// a quiz (the owner's decision, #920). Creating a quiz has a section of its
-// own after the list, which leads to the editor's landing page.
+// Creating a quiz has a section of its own after the list, which leads to
+// the editor's landing page.
 // The closing band is as wide as the window and touches the footer, as on the
 // page of a quiz. With no quiz in the hero the page opens with the next
 // section it has, and its heading is there for assistive technology alone.
@@ -71,8 +69,6 @@ export default function HomePage({ loaderData }: QuizListPageProps) {
         {(home.hero || isLoading) && <HomeHero quiz={home.hero} />}
 
         <HomeFeatured quizzes={home.highlighted} isLoading={isLoading} />
-
-        <QuizFinder catalogue={home.listing} isLoading={isLoading} />
 
         <HomeQuizzes
           quizzes={home.others}

@@ -13,8 +13,8 @@ msgstr "11-20 min"
 msgid "Ideologie"
 msgstr "Ideologies"
 
-msgid "Wyborcze"
-msgstr "Electoral"
+#~ msgid "Wyborcze"
+#~ msgstr "Electoral"
 
 msgid "20+ min"
 msgstr "20+ min"
@@ -22,8 +22,8 @@ msgstr "20+ min"
 msgid "Tożsamość"
 msgstr "Identity"
 
-msgid "Wszystkie"
-msgstr "All"
+#~ msgid "Wszystkie"
+#~ msgstr "All"
 
 msgid "do 10 min"
 msgstr "up to 10 min"
@@ -37,8 +37,8 @@ msgstr "Most popular"
 msgid "Najkrótsze"
 msgstr "Shortest"
 
-msgid "Społecznościowe"
-msgstr "Community"
+#~ msgid "Społecznościowe"
+#~ msgstr "Community"
 
 msgid "Partie"
 msgstr "Parties"

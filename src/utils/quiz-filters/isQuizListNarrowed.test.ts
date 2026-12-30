@@ -17,13 +17,10 @@ describe("isQuizListNarrowed()", () => {
     });
   });
 
-  describe("given a search, a category or a chosen option", () => {
+  describe("given a search or a chosen option", () => {
     it("is narrowed", () => {
       expect(
         isQuizListNarrowed({ ...DEFAULT_QUIZ_FILTERS, query: "lata" }),
-      ).toBe(true);
-      expect(
-        isQuizListNarrowed({ ...DEFAULT_QUIZ_FILTERS, category: "social" }),
       ).toBe(true);
       expect(
         isQuizListNarrowed({ ...DEFAULT_QUIZ_FILTERS, resultKinds: ["party"] }),
