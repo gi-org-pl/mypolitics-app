@@ -31,6 +31,16 @@ describe("<AdminQuizParts />", () => {
     });
   });
 
+  describe("given the width of a phone", () => {
+    it("keeps the tabs in one row", () => {
+      setup();
+
+      expect(screen.getByRole("tablist", { name: "Części quizu" })).toHaveClass(
+        "max-md:[&>[role=tab]]:basis-0",
+      );
+    });
+  });
+
   describe("when another tab is pressed", () => {
     it("asks for its part", () => {
       const onChange = setup();

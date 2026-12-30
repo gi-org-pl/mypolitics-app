@@ -19,6 +19,7 @@ export const AdminQuizParts = ({
     <div className="flex flex-col gap-6">
       <div className="w-full md:w-110">
         <PillTabs
+          isCompact
           label={t`Części quizu`}
           tabs={ADMIN_QUIZ_PARTS.map(({ value, label }) => ({
             value,

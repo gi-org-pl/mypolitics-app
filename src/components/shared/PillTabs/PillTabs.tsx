@@ -1,6 +1,9 @@
 import { Tabs } from "@gi-org-pl/athena";
 
-import { PILL_TABS_CLASS_NAME } from "./PillTabs.constants";
+import {
+  COMPACT_PILL_TABS_CLASS_NAME,
+  PILL_TABS_CLASS_NAME,
+} from "./PillTabs.constants";
 import type { PillTabsProps } from "./PillTabs.types";
 import { toTabValue } from "./utils/toTabValue";
 
@@ -13,6 +16,7 @@ export const PillTabs = <Value extends string>({
   label,
   tabs,
   value,
+  isCompact = false,
   onChange,
 }: PillTabsProps<Value>) => (
   <Tabs
@@ -21,6 +25,10 @@ export const PillTabs = <Value extends string>({
     value={value}
     onValueChange={(chosen) => onChange(toTabValue(tabs, chosen, value))}
     items={tabs}
-    className={PILL_TABS_CLASS_NAME}
+    className={
+      isCompact
+        ? `${PILL_TABS_CLASS_NAME} ${COMPACT_PILL_TABS_CLASS_NAME}`
+        : PILL_TABS_CLASS_NAME
+    }
   />
 );
