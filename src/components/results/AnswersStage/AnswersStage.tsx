@@ -2,7 +2,7 @@ import { useContext } from "react";
 
 import { AuthorNote } from "@/components/results/AuthorNote/AuthorNote";
 import { PointThrow } from "@/components/results/PointThrow/PointThrow";
-import { SceneContext } from "@/utils/module-scene/sceneContext";
+import { SceneNoteContext } from "@/utils/module-scene/sceneNoteContext";
 
 import { AnswerList } from "./AnswerList/AnswerList";
 import type { AnswersStageProps } from "./AnswersStage.types";
@@ -23,7 +23,7 @@ export const AnswersStage = ({
   listRef,
   play: { tosses, isSettled },
 }: AnswersStageProps) => {
-  const note = useContext(SceneContext)?.note;
+  const note = useContext(SceneNoteContext);
   const shown = groups.filter(({ items }) => items.length > 0);
   const hasAnswers = shown.length > 0;
 

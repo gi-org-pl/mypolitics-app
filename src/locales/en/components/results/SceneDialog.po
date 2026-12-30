@@ -7,8 +7,8 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Wróć do wyniku"
-msgstr "Back to the result"
+#~ msgid "Wróć do wyniku"
+#~ msgstr "Back to the result"
 
 msgid "Zamknij okno"
 msgstr "Close dialog"
