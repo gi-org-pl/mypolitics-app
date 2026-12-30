@@ -552,9 +552,10 @@ test.describe("Feature: The landing page of a quiz", () => {
     await test.step("Then its questionnaire opens", async () => {
       await expect(page).toHaveURL(surveyPath);
       await expect(
-        page.getByRole("main").getByText(EUROPEAN_ELECTION_NAME, {
-          exact: true,
-        }),
+        page
+          .getByRole("main")
+          .getByText(EUROPEAN_ELECTION_NAME, { exact: true })
+          .last(),
       ).toBeVisible();
     });
   });
