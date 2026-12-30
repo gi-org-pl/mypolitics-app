@@ -13,7 +13,7 @@ import type { AnswerSceneProps } from "./AnswerScene.types";
 import { ScoreTray } from "./ScoreTray/ScoreTray";
 
 // The example quiz, answered on the card of the questionnaire. The points of
-// an answer fly to the side it counts for and fill its places.
+// an answer fly to the orientation it counts for and fill its places.
 export const AnswerScene = ({
   quiz,
   answers,
@@ -48,7 +48,8 @@ export const AnswerScene = ({
         title={<Trans>Odpowiedź daje punkty</Trans>}
         sentence={
           <Trans>
-            „Zdecydowanie” daje jednej ze stron 2 punkty, a „częściowo” 1 punkt.
+            „Zdecydowanie” daje określonej orientacji/orientacjom 2 punkty, a
+            „częściowo” 1 punkt.
           </Trans>
         }
         control={

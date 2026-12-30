@@ -18,7 +18,7 @@ export const MatchScene = ({ result, isOwn }: MatchSceneProps) => {
       title={<Trans>Najwyższy procent to Twój wynik</Trans>}
       sentence={
         <Trans>
-          Postacie zbierają punkty z tych samych odpowiedzi co strony.
+          Najbliższa orientacja określana jest na podstawie wyniku procentowego.
         </Trans>
       }
     >

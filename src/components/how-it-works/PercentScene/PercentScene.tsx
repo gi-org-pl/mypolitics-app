@@ -22,10 +22,11 @@ export const PercentScene = ({ result, isOwn }: PercentSceneProps) => {
   return (
     <HowItWorksScene
       headingId={headingId}
-      title={<Trans>Z punktów robią się procenty</Trans>}
+      title={<Trans>Z punktów wyliczamy procenty</Trans>}
       sentence={
         <Trans>
-          Procent mówi, ile punktów strona zebrała z tych, które mogła zebrać.
+          Procent mówi, ile punktów orientacja zebrała z tych, które mogła
+          zebrać maksymalnie.
         </Trans>
       }
       control={

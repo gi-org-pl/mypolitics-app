@@ -19,9 +19,11 @@ export const AxisScene = ({ result, isOwn }: AxisSceneProps) => {
   return (
     <HowItWorksScene
       headingId={headingId}
-      title={<Trans>Dwie strony tworzą oś</Trans>}
+      title={<Trans>Dwie orientacje tworzą oś</Trans>}
       sentence={
-        <Trans>Obie strony dzielą się jednym paskiem i razem mają 100%.</Trans>
+        <Trans>
+          Obie orientacje dzielą się jednym paskiem i razem mają 100%.
+        </Trans>
       }
       control={
         <div className="w-full lg:max-w-sm">

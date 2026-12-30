@@ -88,6 +88,7 @@ export const SurveyQuestionnaireSession = ({
 
   return (
     <SurveyQuestionnaireFrame
+      survey={survey}
       quizName={(shownProbe?.survey ?? survey).name ?? ""}
       frame={
         shownProbe

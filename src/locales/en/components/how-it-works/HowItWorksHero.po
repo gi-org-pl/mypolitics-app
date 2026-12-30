@@ -7,8 +7,8 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Odpowiedz na pięć pytań o wakacjach i zobacz, co z nich wyjdzie."
-msgstr "Answer five questions about holidays and see what comes out."
+#~ msgid "Odpowiedz na pięć pytań o wakacjach i zobacz, co z nich wyjdzie."
+#~ msgstr "Answer five questions about holidays and see what comes out."
 
 msgid "Jak działa algorytm myPolitics"
 msgstr "How the myPolitics algorithm works"

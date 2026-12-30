@@ -12,4 +12,9 @@ export const BUTTON_ICON_CLASS_NAME = `${ICON_CLASS_NAME} forced-colors:bg-[colo
 export const FOCUS_CLASS_NAME =
   "focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-gi-primary";
 
-export const BUTTON_CLASS_NAME = `size-12 border-gi-dark-ash hover:bg-gi-primary/10 active:bg-gi-primary/10 data-[disabled=true]:border-gi-dark-ash data-[disabled=true]:text-gi-dark-ash ${FOCUS_CLASS_NAME}`;
+// Athena's own 40px icon button on a phone, 48px from 480px; the tap area stays
+// 44px through a pseudo-element, 2px past the edge, which the 6px gap between
+// the controls keeps from overlapping the next one.
+export const BUTTON_CLASS_NAME = `relative before:absolute before:-inset-0.5 min-[480px]:size-12 min-[480px]:before:hidden border-gi-dark-ash hover:bg-gi-primary/10 active:bg-gi-primary/10 data-[disabled=true]:border-gi-dark-ash data-[disabled=true]:text-gi-dark-ash ${FOCUS_CLASS_NAME}`;
+
+export const ICON_SIZE_CLASS_NAME = "size-5 min-[480px]:size-6";

@@ -1,8 +1,11 @@
 import type { ReactNode, Ref } from "react";
 
+import type { Survey } from "@/types/survey";
+
 import type { SurveyFrame } from "../SurveyQuestionnaireSession.types";
 
 export interface SurveyQuestionnaireFrameProps {
+  survey: Survey;
   quizName: string;
   frame: SurveyFrame;
   isLocked: boolean;

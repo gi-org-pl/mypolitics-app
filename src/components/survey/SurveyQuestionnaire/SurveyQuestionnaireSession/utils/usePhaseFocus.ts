@@ -15,7 +15,9 @@ interface PhaseFocus {
 // visual. The content that is on screen when the screen appears is left
 // alone: nothing changed, and the page keeps its own focus and scroll. The
 // focus is put on the target again when it is on it already, so every change
-// is announced, also after a key that leaves the focus where it was.
+// is announced, also after a key that leaves the focus where it was. A dialog
+// that has the focus keeps it: the dialog of a control of the screen is its
+// child for React, so its effects run before this one.
 export const usePhaseFocus = (contentKey: string): PhaseFocus => {
   const topRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -31,6 +33,8 @@ export const usePhaseFocus = (contentKey: string): PhaseFocus => {
 
     shownKey.current = contentKey;
     topRef.current?.scrollIntoView({ block: "nearest" });
+    if (document.activeElement?.closest("[aria-modal=true]")) return;
+
     // A target that has the focus already gets no focus event from focus(), and
     // a screen reader would say nothing of the new content.
     if (target && document.activeElement === target) target.blur();

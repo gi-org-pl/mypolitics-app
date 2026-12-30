@@ -11,12 +11,12 @@ export const RULES: readonly {
   {
     id: "points",
     question: msg`Ile punktów daje odpowiedź?`,
-    answer: msg`Na skali „zdecydowanie” daje 2 punkty, a „częściowo” 1 punkt. Zgoda liczy się jednej stronie, a sprzeciw drugiej. Gdy odpowiedzi są do wyboru z listy, punkty ustala autor quizu.`,
+    answer: msg`Na skali „zdecydowanie” domyślnie daje 2 punkty, a „częściowo” 1 punkt. Zgoda liczy się jednej orientacji, a sprzeciw drugiej. Gdy odpowiedzi są do wyboru z listy, punkty ustala autor quizu.`,
   },
   {
     id: "skipped",
     question: msg`Co z pominiętym pytaniem?`,
-    answer: msg`Nie daje punktów nikomu, ale dalej liczy się do punktów, które można było zebrać. Im więcej pominiesz, tym niższe procenty.`,
+    answer: msg`Nie daje punktów nikomu, ale dalej liczy się do punktów, które można było zebrać. Im więcej pytań pominiesz, tym niższy otrzymasz wynik procentowy dla każdej orientacji.`,
   },
   {
     id: "topic",
@@ -26,12 +26,12 @@ export const RULES: readonly {
   {
     id: "axis",
     question: msg`Skąd biorą się liczby na osi?`,
-    answer: msg`Dzielimy procent jednej strony przez sumę procentów obu stron. Jeśli strony mają 60% i 20%, oś pokaże 75% i 25%.`,
+    answer: msg`Dzielimy procent jednej orientacji przez sumę procentów obu orientacji. Jeśli mają 60% i 20%, oś pokaże 75% i 25%.`,
   },
   {
     id: "compass",
     question: msg`Jak trafiasz na swoje miejsce na kompasie?`,
-    answer: msg`Na każdej osi odejmujemy procent jednej strony od procentu drugiej. Gdy są równe, punkt stoi pośrodku.`,
+    answer: msg`Na każdej osi odejmujemy procent jednej orientacji od procentu drugiej. Gdy są równe, punkt stoi pośrodku.`,
   },
   {
     id: "match",

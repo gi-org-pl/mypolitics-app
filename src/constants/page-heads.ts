@@ -78,7 +78,7 @@ export const EDU_HEAD: PageHead = {
 
 export const HOW_IT_WORKS_HEAD: PageHead = {
   title: msg`Jak działa algorytm myPolitics`,
-  description: msg`Zobacz krok po kroku, jak z odpowiedzi w quizie powstaje wynik: punkty, procenty, osie i kompas. Na przykładzie pięciu pytań o wakacjach.`,
+  description: msg`Zobacz krok po kroku, jak z odpowiedzi w quizie powstaje wynik: orientacje, wagi tematów, punkty, procenty, osie i kompas. Na przykładzie pięciu pytań o wakacjach.`,
 };
 
 // The landing pages of the quiz editor: the general one and one for each
