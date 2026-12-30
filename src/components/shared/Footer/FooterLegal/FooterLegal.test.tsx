@@ -29,14 +29,20 @@ describe("<FooterLegal />", () => {
       ).toBeInTheDocument();
     });
 
-    it("lists the educational section, terms, privacy and about links in that order", () => {
+    it("lists the educational section, how results are calculated, terms, privacy and about in that order", () => {
       renderLegal();
 
       expect(
         within(screen.getByRole("navigation"))
           .getAllByRole("link")
           .map((link) => link.textContent),
-      ).toEqual(["Edukacja", "Regulamin", "Prywatność", "O nas"]);
+      ).toEqual([
+        "Edukacja",
+        "Jak liczymy wyniki",
+        "Regulamin",
+        "Prywatność",
+        "O nas",
+      ]);
     });
 
     it("links each of them to its page", () => {
@@ -46,6 +52,9 @@ describe("<FooterLegal />", () => {
         "href",
         PATHS.edu,
       );
+      expect(
+        screen.getByRole("link", { name: "Jak liczymy wyniki" }),
+      ).toHaveAttribute("href", PATHS.howItWorks);
       expect(screen.getByRole("link", { name: "Regulamin" })).toHaveAttribute(
         "href",
         PATHS.terms,

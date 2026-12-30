@@ -2,7 +2,7 @@
 import type { ComponentType } from "react";
 import { renderToString } from "react-dom/server";
 import { createRoutesStub } from "react-router";
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it, vi } from "vitest";
 
 import { PATHS } from "@/constants/paths";
 import { LLMS_PATHS, PRERENDER_PATHS } from "@/constants/seo";
@@ -22,6 +22,7 @@ import EduPage from "./edu._index";
 import EduGuidePage from "./edu.guide";
 import EduSurveyPage from "./edu.youth-democracy-2027";
 import GdprPage from "./gdpr";
+import HowItWorksPage from "./how-it-works";
 import SignInPage from "./login";
 import PrivacyPage from "./privacy";
 import QuizListPage from "./quizzes._index";
@@ -68,6 +69,7 @@ const renderPage = (
         { path: "edu", Component: withQuizzes(EduPage, quizzes) },
         { path: "edu/guide", Component: withQuizzes(EduGuidePage, quizzes) },
         { path: "edu/youth-democracy-2027", Component: EduSurveyPage },
+        { path: "how-it-works", Component: HowItWorksPage },
         { path: "create", Component: EditorLandingGeneralPage },
         {
           path: "create/organisations",
@@ -88,6 +90,9 @@ const renderPage = (
 };
 
 describe("prerendered pages", () => {
+  // A page with avatars starts to load their drawings while it renders.
+  afterAll(() => vi.dynamicImportSettled());
+
   it("run in an environment without a DOM", () => {
     expect(typeof window).toBe("undefined");
   });
@@ -151,6 +156,16 @@ describe("prerendered pages", () => {
   describe("given the page of a quiz", () => {
     it("renders the loading state of the quiz, which hydration starts from", () => {
       expect(renderPage("/quizzes/qt-2025")).toContain('role="status"');
+    });
+  });
+
+  describe("given the page about the algorithm", () => {
+    it("tells the whole of it without a script, from the sample answers", () => {
+      const page = renderPage("/how-it-works");
+
+      expect(page).toContain("Odpowiedź daje punkty");
+      expect(page).toContain("Taterniczka");
+      expect(page).toContain("Dla dociekliwych");
     });
   });
 
