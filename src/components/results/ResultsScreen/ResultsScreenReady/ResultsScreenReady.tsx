@@ -14,8 +14,8 @@ import type { ResultsScreenReadyProps } from "./ResultsScreenReady.types";
 
 // A result that is read, in the frame of its quiz. It opens on the comparison
 // tab when it is opened with a comparison link. Its band offers the picture of
-// the short results while the results are shown, also to somebody who follows
-// a link to them, since the picture names nobody; a result the short card has
+// the short results on every tab, the comparison included, also to somebody
+// who follows a link to them, since the picture names nobody; a result the short card has
 // nothing of has none. The quiz is also the one whose words the modules
 // carry, and its answers are what they explain themselves with.
 export const ResultsScreenReady = (props: ResultsScreenReadyProps) => {
@@ -26,8 +26,7 @@ export const ResultsScreenReady = (props: ResultsScreenReadyProps) => {
   const shortResults = useMemo(() => getShortResults(resolved), [resolved]);
   const voice = useMemo(() => toQuizVoice(survey), [survey]);
   const source = useResultSource(survey, result);
-  const hasPicture =
-    activeTab === "results" && !isShortResultsEmpty(shortResults);
+  const hasPicture = !isShortResultsEmpty(shortResults);
 
   return (
     <ResultsScreenFrame
