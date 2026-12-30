@@ -8,6 +8,7 @@ import type { AnswerItem } from "@/types/module-scene";
 
 interface AnswerCardProps {
   item: AnswerItem;
+  isQuiet?: boolean; // drawn as an outline alone. Default false
 }
 
 // One answer: the thesis, what was answered, marked as in the questionnaire,
@@ -15,8 +16,12 @@ interface AnswerCardProps {
 // those words.
 export const AnswerCard = ({
   item: { id, thesis, answer, kind, effect, note },
+  isQuiet = false,
 }: AnswerCardProps) => (
-  <div className="flex flex-col gap-2 rounded-xl bg-gi-ash p-3 text-xs leading-4 text-gi-primary">
+  <div
+    data-quiet={isQuiet}
+    className={`flex flex-col gap-2 rounded-xl border border-gi-ash p-3 text-xs leading-4 text-gi-primary ${isQuiet ? "" : "bg-gi-ash"}`}
+  >
     <p className="text-sm leading-5 wrap-break-word">{thesis}</p>
     <div className="flex items-center justify-between gap-2.5">
       {answer === undefined ? (

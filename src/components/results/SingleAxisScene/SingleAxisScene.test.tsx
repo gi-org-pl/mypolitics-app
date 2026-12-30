@@ -1,88 +1,95 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { act, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import {
+  AXIS_SOURCE,
+  OTHER_AXIS_SOURCE,
+  UNANSWERED_AXIS_SOURCE,
+} from "@/utils/module-scene/axisSource.fixtures";
+import {
+  type ResultSource,
+  ResultSourceContext,
+} from "@/utils/module-scene/resultSourceContext";
 import { SCENE_SINGLE_AXIS } from "@/utils/module-scene/sceneModules.fixtures";
 import { renderScene } from "@/utils/vitest/module-scene/renderScene";
 import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import { SingleAxisScene } from "./SingleAxisScene";
 
-const answer = (name: string) =>
-  fireEvent.click(screen.getByRole("button", { name }));
+const drawScene = (source: ResultSource | null) =>
+  renderScene(
+    <ResultSourceContext value={source}>
+      <SingleAxisScene module={SCENE_SINGLE_AXIS} />
+    </ResultSourceContext>,
+  );
 
-const getLook = () => screen.getByTestId("orientation-chip").dataset.look;
+const getTitles = () =>
+  screen
+    .queryAllByRole("heading", { level: 3 })
+    .map(({ textContent }) => textContent);
+
+const getStatus = () => screen.getByRole("status");
 
 describe("<SingleAxisScene />", () => {
   beforeEach(() => stubReducedMotion(true));
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
   });
 
-  describe("given the person's own bar", () => {
-    it("shows its percent under the title without its colour, and the rule", () => {
-      renderScene(<SingleAxisScene module={SCENE_SINGLE_AXIS} />);
+  describe("given the person's own result", () => {
+    it("shows the bar of the card, its percent in words, and the answers behind it", () => {
+      drawScene(AXIS_SOURCE);
 
       expect(
         screen.getByRole("img", { name: "Życie w zieleni: 44%" }),
       ).toBeInTheDocument();
-      expect(getLook()).toBe("neutral");
-      expect(screen.getByRole("status")).toHaveTextContent(
-        "Pasek pokazuje, jaka część możliwych punktów jest Twoja.",
-      );
+      expect(getStatus()).toHaveTextContent("44% możliwych punktów");
+      expect(getTitles()).toEqual([
+        "Z punktami 3 odpowiedzi",
+        "Bez punktów 2 pytania",
+      ]);
+      expect(screen.getByText("2 z 2 pkt")).toBeVisible();
     });
   });
 
-  describe("when an answer in favour is given", () => {
-    it("fills the bar over the line and colours the title", () => {
-      renderScene(<SingleAxisScene module={SCENE_SINGLE_AXIS} />);
-
-      answer("Zdecydowanie za");
-
-      expect(
-        screen.getByRole("img", { name: "Życie w zieleni: 63%" }),
-      ).toBeInTheDocument();
-      expect(getLook()).toBe("emphasised");
-      expect(screen.getByRole("status")).toHaveTextContent(
-        "Wynik przekracza linię, więc nazwa nabiera koloru.",
-      );
-      expect(screen.getByTestId("point-throw").children).toHaveLength(2);
-    });
-  });
-
-  describe("when the way back is taken", () => {
-    it("shows the result again", () => {
-      const { goBack } = renderScene(
-        <SingleAxisScene module={SCENE_SINGLE_AXIS} />,
-      );
-
-      answer("Zdecydowanie za");
-      goBack();
+  describe("given a result whose answers are not shown", () => {
+    it.each([
+      ["somebody else's", OTHER_AXIS_SOURCE],
+      ["saved without answers", UNANSWERED_AXIS_SOURCE],
+      ["an example", null],
+    ])("draws the bar with its rule and no answer: %s", (_, source) => {
+      drawScene(source);
 
       expect(
         screen.getByRole("img", { name: "Życie w zieleni: 44%" }),
       ).toBeInTheDocument();
+      expect(getStatus()).toHaveTextContent("Tyle dały odpowiedzi.");
+      expect(getTitles()).toEqual([]);
     });
   });
 
-  describe("given an orientation without a name", () => {
-    it("goes under a neutral word", () => {
-      const { orientation } = SCENE_SINGLE_AXIS.entry;
+  describe("given the points still fly", () => {
+    it("fills the bar with them, and says the result once it is full", () => {
+      vi.useFakeTimers();
+      stubReducedMotion(false);
+      drawScene(AXIS_SOURCE);
 
-      renderScene(
-        <SingleAxisScene
-          module={{
-            ...SCENE_SINGLE_AXIS,
-            entry: {
-              ...SCENE_SINGLE_AXIS.entry,
-              orientation: { ...orientation, name: "" },
-            },
-          }}
-        />,
-      );
+      const look = () => [
+        screen
+          .getByRole("img", { name: /^Życie w zieleni: / })
+          .getAttribute("aria-label"),
+        getStatus().dataset.shown,
+      ];
 
-      expect(screen.getByText("44%")).toBeInTheDocument();
-      expect(screen.getByText("„Wynik” to coś dla mnie.")).toBeInTheDocument();
+      expect(look()).toEqual(["Życie w zieleni: 0%", "false"]);
+
+      act(() => vi.advanceTimersByTime(800));
+      expect(look()).toEqual(["Życie w zieleni: 15%", "false"]);
+
+      act(() => vi.advanceTimersByTime(700));
+      expect(look()).toEqual(["Życie w zieleni: 44%", "true"]);
     });
   });
 });

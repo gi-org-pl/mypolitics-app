@@ -3,6 +3,11 @@ import { useState } from "react";
 import { fn, screen, userEvent } from "storybook/test";
 
 import type { ResolvedModule } from "@/types/results";
+import {
+  AXIS_SOURCE,
+  OTHER_AXIS_SOURCE,
+  UNANSWERED_AXIS_SOURCE,
+} from "@/utils/module-scene/axisSource.fixtures";
 import { QuizVoiceContext } from "@/utils/module-scene/quizVoiceContext";
 import {
   type ResultSource,
@@ -106,9 +111,39 @@ export const CompassWithoutDescription: Story = {
 
 export const DoubleAxis: Story = {
   args: { module: describeModule(SCENE_AXIS, DESCRIPTIONS.axis) },
+  render: renderOver(AXIS_SOURCE),
 };
 
-// The poles of an axis can be drawn avatars as well as icons.
+// The answers for the side that has less, picked by hand.
+export const DoubleAxisOtherSide: Story = {
+  ...DoubleAxis,
+  play: async () => {
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Eurosceptycyzm" }),
+    );
+  },
+};
+
+// Each side has its own percent, and the two need not add up to 100.
+export const DoubleAxisSeparate: Story = {
+  ...DoubleAxis,
+  args: {
+    module: describeModule({ ...SCENE_AXIS, axisScale: "separate" }),
+  },
+};
+
+export const DoubleAxisOfSomebodyElse: Story = {
+  ...DoubleAxis,
+  render: renderOver(OTHER_AXIS_SOURCE),
+};
+
+export const DoubleAxisWithoutAnswers: Story = {
+  ...DoubleAxis,
+  render: renderOver(UNANSWERED_AXIS_SOURCE),
+};
+
+// The poles of an axis can be drawn avatars as well as icons. Nobody's
+// result, as on the canvas of the editor: the rule alone.
 export const DoubleAxisAvatars: Story = {
   args: { module: describeModule(SCENE_AVATAR_AXIS, DESCRIPTIONS.characters) },
 };
@@ -160,6 +195,17 @@ export const HorizontalBarWithoutValues: Story = {
 
 export const SingleAxis: Story = {
   args: { module: describeModule(SCENE_SINGLE_AXIS, DESCRIPTIONS.singleAxis) },
+  render: renderOver(AXIS_SOURCE),
+};
+
+export const SingleAxisOfSomebodyElse: Story = {
+  ...SingleAxis,
+  render: renderOver(OTHER_AXIS_SOURCE),
+};
+
+export const SingleAxisWithoutAnswers: Story = {
+  ...SingleAxis,
+  render: renderOver(UNANSWERED_AXIS_SOURCE),
 };
 
 export const SingleAxisAvatar: Story = {
@@ -220,7 +266,7 @@ export const MultiAxisOneGroup: Story = {
 
 // Something in the scene was changed: the way back to the result is there.
 export const Changed: Story = {
-  args: { module: describeModule(SCENE_AXIS, DESCRIPTIONS.axis) },
+  args: { module: describeModule(SCENE_MULTI_AXIS, DESCRIPTIONS.multiAxis) },
   play: async () => {
     await userEvent.click(
       await screen.findByRole("button", { name: "Zdecydowanie przeciw" }),

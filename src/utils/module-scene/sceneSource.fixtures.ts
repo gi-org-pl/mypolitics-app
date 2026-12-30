@@ -1,4 +1,5 @@
-import type { SurveyPossibleAnswer, SurveyQuestion } from "@/types/survey";
+import type { SurveyPossibleAnswer } from "@/types/survey";
+import { createScaleQuestion } from "@/utils/vitest/survey/createScaleQuestion";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import { createSurveyQuestion } from "@/utils/vitest/survey/createSurveyQuestion";
 
@@ -18,22 +19,6 @@ const createAnswers = (
     orientationIds,
   }));
 
-const createScaleQuestion = (
-  id: string,
-  text: string,
-  forIds: string[],
-  againstIds: string[] = [],
-): SurveyQuestion =>
-  createSurveyQuestion(id, [], {
-    text,
-    possibleAnswers: createAnswers(id, [
-      ["Zdecydowanie za", 1, forIds],
-      ["Częściowo za", 0.5, forIds],
-      ["Częściowo przeciw", 0.5, againstIds],
-      ["Zdecydowanie przeciw", 1, againstIds],
-    ]),
-  });
-
 // The quiz and the answers behind the traits of the scenes: the bike has both
 // of its questions full, the market two of three, and the car none, one of
 // them skipped. The other traits of the long list hang on one question.
@@ -43,21 +28,21 @@ export const SCENE_SOURCE: ResultSource = {
     categories: [],
     orientations: MANY_TRAITS.traits,
     questions: [
-      createScaleQuestion(
-        "winter",
-        "Rowerem jeżdżę także zimą.",
-        [bike],
-        [car],
-      ),
+      createScaleQuestion("winter", "Rowerem jeżdżę także zimą.", {
+        forIds: [bike],
+        againstIds: [car],
+      }),
       createScaleQuestion(
         "commute",
         "Kto dojeżdża do pracy rowerem, powinien dostawać za to dodatkowy dzień wolny w roku.",
-        [bike],
+        { forIds: [bike] },
       ),
-      createScaleQuestion("market", "Warzywa kupuję na targu.", [market]),
-      createScaleQuestion("district", "Każda dzielnica potrzebuje rynku.", [
-        market,
-      ]),
+      createScaleQuestion("market", "Warzywa kupuję na targu.", {
+        forIds: [market],
+      }),
+      createScaleQuestion("district", "Każda dzielnica potrzebuje rynku.", {
+        forIds: [market],
+      }),
       createSurveyQuestion("friends", [], {
         text: "Gdzie najczęściej spotykasz się ze znajomymi?",
         answerType: "one-of-many",
@@ -66,12 +51,12 @@ export const SCENE_SOURCE: ResultSource = {
           ["W galerii handlowej", 1, [car]],
         ]),
       }),
-      createScaleQuestion("two-cars", "Rodzina potrzebuje dwóch aut.", [car]),
-      createScaleQuestion(
-        "neighbours",
-        "Znam swoich sąsiadów.",
-        MANY_TRAITS.traits.slice(3).map(({ id }) => id),
-      ),
+      createScaleQuestion("two-cars", "Rodzina potrzebuje dwóch aut.", {
+        forIds: [car],
+      }),
+      createScaleQuestion("neighbours", "Znam swoich sąsiadów.", {
+        forIds: MANY_TRAITS.traits.slice(3).map(({ id }) => id),
+      }),
     ],
   }),
   result: {

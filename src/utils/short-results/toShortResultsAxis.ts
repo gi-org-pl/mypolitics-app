@@ -1,6 +1,6 @@
 import type { ResolvedAxis, ResolvedModuleContent } from "@/types/results";
 import type { ShortResultsAxis } from "@/types/short-results";
-import { getAxisLead } from "@/utils/results/getAxisLead";
+import { getShownAxisLead } from "@/utils/results/getShownAxisLead";
 
 type AxisSettings = Pick<
   Extract<ResolvedModuleContent, { type: "double_axis" }>,
@@ -14,7 +14,7 @@ export const toShortResultsAxis = (
   { marker, axisScale }: AxisSettings,
   name?: string,
 ): ShortResultsAxis => {
-  const lead = getAxisLead(start.value, end.value);
+  const lead = getShownAxisLead(start.value, end.value, axisScale);
 
   return {
     id,

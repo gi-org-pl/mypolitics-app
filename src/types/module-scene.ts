@@ -38,4 +38,5 @@ export interface AnswerGroup {
   id: string;
   title: string;
   items: AnswerItem[];
+  isQuiet?: boolean; // they changed nothing, so they stand behind the others. Default false
 }
