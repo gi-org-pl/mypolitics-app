@@ -43,7 +43,7 @@ export const HomeHeroIntro = ({
           />
         </h1>
       ) : (
-        <h1 className="font-(family-name:--font-family-poppins) text-4xl leading-11 font-bold wrap-break-word md:text-[56px] md:leading-16">
+        <h1 className="font-(family-name:--font-family-poppins) text-[clamp(1.5rem,8vw,2.25rem)] leading-tight font-bold wrap-break-word md:text-[56px] md:leading-16">
           {name}
         </h1>
       )}
