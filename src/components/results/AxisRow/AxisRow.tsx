@@ -14,6 +14,7 @@ export const AxisRow = ({
   leadName,
   start,
   end,
+  scale,
   marker,
   showLabels = false,
   comparison,
@@ -51,6 +52,7 @@ export const AxisRow = ({
       <UniversalAxis
         start={start}
         end={end}
+        scale={scale}
         comparison={comparison}
         group={group}
         marker={marker}

@@ -73,7 +73,7 @@ describe("<NolanSideDialog />", () => {
       renderDialog();
 
       expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
-        "Po tej stronie osi „gospodarczo” masz 21% punktów.",
+        "Po tej stronie osi „gospodarczo” masz 21% możliwych punktów.",
       );
       expect(getRowNames()).toHaveLength(1);
       expect(screen.getByText("Wolny rynek")).toBeInTheDocument();
@@ -95,7 +95,7 @@ describe("<NolanSideDialog />", () => {
       expect(rows[1]).toContain("Wolny rynek");
       expect(rows[2]).toContain("Własność prywatna");
       expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
-        "Po tej stronie osi „gospodarczo” masz 30% punktów. Wpływ poszczególnych orientacji na oś sumuje się do tej liczby.",
+        "Po tej stronie osi „gospodarczo” masz 30% możliwych punktów. Wpływ poszczególnych orientacji na oś sumuje się do tej liczby.",
       );
     });
 
@@ -117,7 +117,7 @@ describe("<NolanSideDialog />", () => {
           .map((badge) => badge.textContent),
       ).toEqual(["Wpływ na oś: 11%", "Wpływ na oś: 10%", "Wpływ na oś: 10%"]);
       expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
-        /masz 31% punktów/,
+        /masz 31% możliwych punktów/,
       );
     });
 
@@ -127,7 +127,7 @@ describe("<NolanSideDialog />", () => {
       });
 
       expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
-        "Po tej stronie osi „gospodarczo” masz 42% punktów.",
+        "Po tej stronie osi „gospodarczo” masz 42% możliwych punktów.",
       );
     });
 
@@ -175,9 +175,17 @@ describe("<NolanSideDialog />", () => {
     it("closes the dialog", () => {
       const { onClose } = renderDialog();
 
-      fireEvent.click(screen.getByRole("button", { name: "Zamknij" }));
+      fireEvent.click(screen.getByRole("button", { name: "Zamknij okno" }));
 
       expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it("is the only way out the dialog draws", () => {
+      renderDialog();
+
+      expect(
+        screen.queryByRole("button", { name: "Zamknij" }),
+      ).not.toBeInTheDocument();
     });
   });
 });

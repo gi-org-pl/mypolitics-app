@@ -1,3 +1,4 @@
+import type { AxisScale } from "@/types/axis";
 import type { Orientation } from "@/types/orientation";
 import type {
   HeaderResult,
@@ -20,6 +21,7 @@ export interface ShortResultsAxis {
   end?: ResultEntry;
   lead: Orientation | null; // null = the two sides are equal
   marker: number | false;
+  scale?: AxisScale; // of a bar with two sides, default proportional
 }
 
 // What the short results card is filled with, slot by slot, in the order the

@@ -23,12 +23,17 @@ const SET = {
     "label.compare": "Z kandydatem",
   },
   single_axis: { description: "Jedna oś.", marker: 20 },
-  double_axis: { description: "Dwie strony osi.", marker: 80 },
+  double_axis: {
+    description: "Dwie strony osi.",
+    marker: 80,
+    axisScale: "separate",
+  },
   multi_axis: {
     title: "Ideologie",
     description: "Wszystkie osie.",
     groupBy: "category",
     marker: 35,
+    axisScale: "separate",
   },
   horizontal_bar: {
     title: "Partie",
@@ -40,6 +45,7 @@ const SET = {
   },
   nolan_chart: {
     description: "Dwie osie na jednej mapie.",
+    axisScale: "separate",
     "label.centre": "Centrum",
     "label.horizontalStartModerate": "Umiarkowany socjalizm",
     "label.horizontalStartExtreme": "Socjalizm",
@@ -83,6 +89,7 @@ const DEFAULTS: Record<string, unknown> = {
   selection: "all",
   groupBy: "none",
   marker: 50,
+  axisScale: "proportional",
   visibleRows: 3,
   lowMatch: "no_match",
 };
@@ -196,8 +203,11 @@ describe("getModuleValues()", () => {
         "label.lowMatch": undefined,
         "label.compare": undefined,
       });
+
+      const { axisScale: _axisScale, ...texts } = readMap({});
+
       expect(
-        Object.values(readMap({})).filter((value) => value !== undefined),
+        Object.values(texts).filter((value) => value !== undefined),
       ).toEqual([]);
     });
 
@@ -488,6 +498,7 @@ describe("getModuleValues()", () => {
         description: string | undefined;
         groupBy: "none" | "category";
         marker: number | false;
+        axisScale: "proportional" | "separate";
       }>();
       expectTypeOf(axis).toEqualTypeOf<{
         description: string | undefined;
@@ -496,6 +507,7 @@ describe("getModuleValues()", () => {
       expectTypeOf(pair).toEqualTypeOf<{
         description: string | undefined;
         marker: number | false;
+        axisScale: "proportional" | "separate";
       }>();
       expectTypeOf(header).toEqualTypeOf<{
         description: string | undefined;

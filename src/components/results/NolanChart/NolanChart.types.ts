@@ -2,6 +2,7 @@ import type {
   CompassMapOther,
   CompassMapPoint,
 } from "@/components/shared/CompassMap/CompassMap.types";
+import type { AxisScale } from "@/types/axis";
 import type { Orientation } from "@/types/orientation";
 import type {
   CompassSideMember,
@@ -75,6 +76,7 @@ export interface NolanChartProps {
   vertical: NolanAxis;
   quadrants: NolanQuadrants;
   centreName?: string;
+  axisScale?: AxisScale; // how the two bars below the map are read, default proportional
   comparison?: NolanComparison;
   comparisons?: NolanComparison[]; // every other of a group, each a mark on the map
   contributions?: ResolvedNolanContributions; // how the answers built the position; given, the header offers the dialog that shows it

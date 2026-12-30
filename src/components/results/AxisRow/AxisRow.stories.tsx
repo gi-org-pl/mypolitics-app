@@ -85,7 +85,7 @@ export const NoLabels: Story = {
 
 export const Comparison: Story = {
   args: {
-    comparison: { orientation: friend, value: 90 },
+    comparison: { orientation: friend, value: 90, endValue: 10 },
   },
 };
 

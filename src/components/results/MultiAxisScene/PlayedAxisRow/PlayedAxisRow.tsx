@@ -1,4 +1,5 @@
 import { AxisRow } from "@/components/results/AxisRow/AxisRow";
+import type { AxisScale } from "@/types/axis";
 import type { PoleValues } from "@/types/module-scene";
 import { useLeadTitle } from "@/utils/results/multi-axis/useLeadTitle";
 
@@ -8,6 +9,7 @@ interface PlayedAxisRowProps {
   axis: PlayedAxis;
   values: PoleValues; // the percents of its sides now
   marker: number | false;
+  axisScale?: AxisScale;
 }
 
 // One axis of the scene, as the card draws it. Its title stays on one line,
@@ -17,6 +19,7 @@ export const PlayedAxisRow = ({
   axis: { id, title, ...axis },
   values,
   marker,
+  axisScale,
 }: PlayedAxisRowProps) => {
   const start = { ...axis.start, value: values.start };
   const end = { ...axis.end, value: values.end };
@@ -29,6 +32,7 @@ export const PlayedAxisRow = ({
         leadName={title && leadTitle}
         start={start}
         end={end}
+        scale={axisScale}
         marker={marker}
         showLabels
         hasDetails={false}

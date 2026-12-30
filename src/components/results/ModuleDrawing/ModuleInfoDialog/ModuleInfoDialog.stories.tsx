@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { fn } from "storybook/test";
+import { fn, screen, userEvent } from "storybook/test";
 
 import type { ResolvedModule } from "@/types/results";
 import { QuizVoiceContext } from "@/utils/module-scene/quizVoiceContext";
@@ -170,6 +170,16 @@ export const MultiAxis: Story = {
 // The axes of a module with one group have no titles, only their sides.
 export const MultiAxisOneGroup: Story = {
   args: { module: describeModule(SCENE_ONE_GROUP) },
+};
+
+// Something in the scene was changed: the way back to the result is there.
+export const Changed: Story = {
+  args: { module: describeModule(SCENE_AXIS, DESCRIPTIONS.axis) },
+  play: async () => {
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Zdecydowanie przeciw" }),
+    );
+  },
 };
 
 // Opened from a button and closed again, as a reader does it.

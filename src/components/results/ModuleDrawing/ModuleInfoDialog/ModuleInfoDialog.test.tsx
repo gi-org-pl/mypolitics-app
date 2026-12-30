@@ -272,21 +272,20 @@ describe("<ModuleInfoDialog />", () => {
   });
 
   describe("given its corner button", () => {
-    it("names it in Polish, apart from the action at its foot", () => {
+    it("is the one way out, named in Polish", () => {
       renderDialog();
 
-      expect(
+      expect(screen.getAllByRole("button", { name: /zamknij/i })).toEqual([
         screen.getByRole("button", { name: "Zamknij okno" }),
-      ).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "Zamknij" })).toBeVisible();
+      ]);
     });
   });
 
-  describe('when "Zamknij" is pressed', () => {
+  describe("when the corner button is pressed", () => {
     it("calls onClose", () => {
       const { onClose } = renderDialog();
 
-      fireEvent.click(screen.getByRole("button", { name: "Zamknij" }));
+      fireEvent.click(screen.getByRole("button", { name: "Zamknij okno" }));
 
       expect(onClose).toHaveBeenCalledTimes(1);
     });

@@ -31,7 +31,8 @@ export interface LandingQuizAxis {
 
 // An example quiz of a landing page, in the shape an AI assistant is asked
 // to write: the cards read its title and orientations; a quiz with
-// questions also gets its example results and the editor's steps.
+// questions also gets its example results and can be made in the ways
+// section.
 export interface LandingQuizSpec {
   slug: string; // seeds its picture; no quiz is published at this address
   title: string;
@@ -52,7 +53,7 @@ export interface EditorLandingPersona {
   text: MessageDescriptor; // the rest of the paragraph
   examplesHeading: MessageDescriptor;
   resultHeading: MessageDescriptor;
-  quizzes: LandingQuizSpec[]; // the first one has questions: the results and steps show it
+  quizzes: LandingQuizSpec[]; // the first one has questions: the results and the ways section show it
   faq: { question: MessageDescriptor; answer: MessageDescriptor }[];
   closing: MessageDescriptor; // the line of the closing band
   contactHeading?: MessageDescriptor; // the question of the contact block; none: no block

@@ -29,7 +29,9 @@ import {
 import type { AxisSide, UniversalAxisProps } from "./UniversalAxis.types";
 import { UniversalAxisDetails } from "./UniversalAxisDetails/UniversalAxisDetails";
 import { UniversalAxisMarkActions } from "./UniversalAxisMarkActions/UniversalAxisMarkActions";
+import { getNarrowFillClassName } from "./utils/getNarrowFillClassName";
 import { getTextClassName } from "./utils/getTextClassName";
+import { placeGroup } from "./utils/placeGroup";
 import { uncoverGroupValues } from "./utils/uncoverGroupValues";
 import { useGroupDescription } from "./utils/useGroupDescription";
 import { useUncoverLateFill } from "./utils/useUncoverLateFill";
@@ -50,19 +52,20 @@ const getBackgroundClassName = (color?: string): string =>
 const renderFill = (
   side: AxisSide,
   entry: AxisSideLayout,
+  hasRoomOutside: boolean,
   ref: (element: HTMLDivElement | null) => void,
 ) => (
   <div
     ref={ref}
     data-testid={`universal-axis-fill-${side}`}
-    className={`absolute inset-y-0 flex items-center bg-linear-to-r from-black/20 to-black/20 ${FILL_CLASS_NAME} ${
+    className={`@container absolute inset-y-0 flex items-center bg-linear-to-r from-black/20 to-black/20 ${FILL_CLASS_NAME} ${
       side === "start" ? "left-0 justify-start" : "right-0 justify-end"
     } ${getBackgroundClassName(entry.color)}`}
     style={{ ...getColorStyle(entry.color), width: toPercent(entry.width) }}
   >
     {entry.valuePlacement === "inside" && (
       <span
-        className={`px-4 ${VALUE_CLASS_NAME} ${isLightColor(entry.color) ? "text-gi-dark-primary" : "text-white"}`}
+        className={`px-4 ${VALUE_CLASS_NAME} ${isLightColor(entry.color) ? "text-gi-dark-primary" : "text-white"} ${getNarrowFillClassName(side, hasRoomOutside, entry.color)}`}
       >
         {entry.displayValue}%
       </span>
@@ -178,6 +181,7 @@ const renderComparison = (
 export const UniversalAxis = ({
   start,
   end,
+  scale,
   comparison,
   marker,
   showValues = true,
@@ -194,23 +198,30 @@ export const UniversalAxis = ({
   const axisLayout = getAxisLayout({
     start,
     end,
+    scale,
     comparison: isGroup ? undefined : comparison,
     marker,
     showValues,
     isMasked,
   });
+  const placedGroup = placeGroup(
+    group,
+    axisLayout.mode === "double-sided",
+    scale,
+  );
   const groupPositions = layoutAxisMarkers(
-    group.map(({ value }) => value ?? 0),
+    placedGroup.map(({ value }) => value),
     { size: GROUP_MARKER_SIZE, gap: GROUP_MARKER_GAP, min: 0, max: 100 },
   );
   const layout = isGroup
     ? uncoverGroupValues(axisLayout, groupPositions)
     : axisLayout;
-  const groupDescription = useGroupDescription(group, showValues);
+  const groupDescription = useGroupDescription(placedGroup, showValues);
 
   const hasStartAnchor = layout.mode === "empty" || layout.start !== null;
   const hasEndAnchor = layout.end !== null;
   const isDoubleSided = layout.mode === "double-sided";
+  const hasRoomOutside = !isDoubleSided && !isGroup && !layout.comparison;
 
   const laneClassName = `${hasStartAnchor ? "left-5" : "left-0"} ${hasEndAnchor ? "right-5" : "right-0"}`;
   const trackShapeClassName = `absolute top-[5px] h-[22px] overflow-hidden border ${laneClassName} ${hasStartAnchor ? "" : "rounded-l-full"} ${hasEndAnchor ? "" : "rounded-r-full"}`;
@@ -257,9 +268,9 @@ export const UniversalAxis = ({
             className={`${trackShapeClassName} border-gi-primary/30 bg-white`}
           >
             {layout.start?.hasValue &&
-              renderFill("start", layout.start, fillRefs.start)}
+              renderFill("start", layout.start, hasRoomOutside, fillRefs.start)}
             {layout.end?.hasValue &&
-              renderFill("end", layout.end, fillRefs.end)}
+              renderFill("end", layout.end, hasRoomOutside, fillRefs.end)}
             {layout.start?.valuePlacement === "outside" &&
               renderOutsideValue("start", layout.start)}
             {layout.end?.valuePlacement === "outside" &&
@@ -308,7 +319,7 @@ export const UniversalAxis = ({
 
           {isGroup && (
             <div className={`absolute inset-y-0 ${laneClassName}`}>
-              {group.map(({ orientation }, index) => (
+              {placedGroup.map(({ orientation }, index) => (
                 <AxisGroupMarker
                   key={orientation.id}
                   orientation={orientation}

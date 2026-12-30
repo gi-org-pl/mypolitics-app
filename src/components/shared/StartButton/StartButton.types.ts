@@ -14,6 +14,7 @@ export interface StartButtonPillProps {
   tone: StartButtonTone;
   label: ReactNode;
   isContinue?: boolean; // true: the taker is partway through the quiz, so the mark is the continue icon instead of the play triangle
+  isCreate?: boolean; // true: the pill starts a quiz of one's own, so the mark is the myPolitics sign with a plus instead of the play triangle
   isCompactOnPhone?: boolean; // true: on a phone the word is hidden and the place draws the pill as a disc; the word stays its name
   to: string; // a route of this app
   viewTransition?: boolean; // the route opens with a view transition

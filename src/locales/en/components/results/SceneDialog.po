@@ -13,5 +13,5 @@ msgstr "Back to the result"
 msgid "Zamknij okno"
 msgstr "Close dialog"
 
-msgid "Zamknij"
-msgstr "Close"
+#~ msgid "Zamknij"
+#~ msgstr "Close"

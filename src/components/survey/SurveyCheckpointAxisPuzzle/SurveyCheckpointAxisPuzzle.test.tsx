@@ -573,13 +573,13 @@ describe("<SurveyCheckpointAxisPuzzle />", () => {
   });
 
   describe("given values that do not reach 100 together", () => {
-    it("leaves the gap in the middle of the uncovered bar", () => {
-      renderCard(createCard(45, 20));
+    it("shares the whole uncovered bar between them", () => {
+      renderCard(createCard(45, 15));
 
       pick(START_NAME);
 
-      expect(getFillWidth("start")).toBe("45%");
-      expect(getFillWidth("end")).toBe("20%");
+      expect(getFillWidth("start")).toBe("75%");
+      expect(getFillWidth("end")).toBe("25%");
       expect(screen.getByTestId("universal-axis-fill-start")).toHaveClass(
         "left-0",
       );

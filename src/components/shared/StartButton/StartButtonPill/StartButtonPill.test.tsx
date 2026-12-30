@@ -114,6 +114,18 @@ describe("<StartButtonPill />", () => {
     });
   });
 
+  describe("given the start of a quiz of one's own", () => {
+    it("draws the sign with a plus in place of the triangle and keeps the word where it is", () => {
+      renderPill({ isCreate: true });
+
+      expect(getLink().lastElementChild).toHaveAttribute("data-start-create");
+      expect(
+        getLink().querySelector("[data-start-bars]"),
+      ).not.toBeInTheDocument();
+      expect(screen.getByText("Rozwiąż quiz")).not.toHaveAttribute("class");
+    });
+  });
+
   describe("given a pill compact on a phone", () => {
     it("keeps the word as its name, hidden on a phone only", () => {
       renderPill({ isCompactOnPhone: true });

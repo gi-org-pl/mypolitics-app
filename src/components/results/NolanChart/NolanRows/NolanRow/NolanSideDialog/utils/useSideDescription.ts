@@ -2,10 +2,10 @@ import { useLingui } from "@lingui/react/macro";
 
 import { isNumber } from "@/utils/number/isNumber";
 
-// The line under the title of a side's dialog: the value of the side, as its
-// bar on the card shows it, and - where several orientations make it up -
-// that their influences on the axis, the tags of the rows, add up to it. A
-// side without a value says so.
+// The line under the title of a side's dialog: the percent of the points the
+// side could get, whatever scale its bar has on the card, and - where several
+// orientations make it up - that their influences on the axis, the tags of the
+// rows, add up to it. A side without a value says so.
 export const useSideDescription = (
   axisName: string,
   value: number | undefined,
@@ -21,8 +21,8 @@ export const useSideDescription = (
 
   const percent = Math.round(value);
   const total = axisName
-    ? t`Po tej stronie osi „${axisName}” masz ${percent}% punktów.`
-    : t`Po tej stronie osi masz ${percent}% punktów.`;
+    ? t`Po tej stronie osi „${axisName}” masz ${percent}% możliwych punktów.`
+    : t`Po tej stronie osi masz ${percent}% możliwych punktów.`;
 
   return isSumOfInfluences
     ? `${total} ${t`Wpływ poszczególnych orientacji na oś sumuje się do tej liczby.`}`

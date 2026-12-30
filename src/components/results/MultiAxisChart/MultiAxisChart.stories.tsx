@@ -264,16 +264,16 @@ const friend: Orientation = {
 const COMPARISON = {
   orientation: friend,
   values: {
-    worldview: 35,
-    force: 80,
-    tolerance: 60,
-    faith: 15,
-    equality: 50,
-    morality: 90,
-    economy: 70,
-    system: 40,
-    foreign: 20,
-    ecology: 55,
+    worldview: { value: 35, endValue: 65 },
+    force: { value: 80, endValue: 20 },
+    tolerance: { value: 60, endValue: 40 },
+    faith: { value: 15, endValue: 85 },
+    equality: { value: 50, endValue: 50 },
+    morality: { value: 90, endValue: 10 },
+    economy: { value: 70, endValue: 30 },
+    system: { value: 40, endValue: 60 },
+    foreign: { value: 20, endValue: 80 },
+    ecology: { value: 55, endValue: 45 },
   },
 };
 
@@ -392,6 +392,23 @@ export const Tie: Story = {
       },
     ],
   },
+};
+
+const SHORT_OF_HUNDRED_GROUPS: AxisGroup[] = EXAMPLE_GROUPS.map((group) => ({
+  ...group,
+  axes: group.axes.map((axis) => ({
+    ...axis,
+    start: { ...axis.start, value: (axis.start.value ?? 0) * 0.8 },
+    end: { ...axis.end, value: (axis.end.value ?? 0) * 0.6 },
+  })),
+}));
+
+export const ValuesBelowHundred: Story = {
+  args: { groups: SHORT_OF_HUNDRED_GROUPS },
+};
+
+export const SeparateSides: Story = {
+  args: { groups: SHORT_OF_HUNDRED_GROUPS, axisScale: "separate" },
 };
 
 export const Comparison: Story = {
