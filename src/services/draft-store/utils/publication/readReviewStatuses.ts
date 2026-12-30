@@ -5,11 +5,11 @@ import { getSurveyReview } from "@/services/admin/client/getSurveyReview";
 import type { RemoteStatus } from "@/types/survey-publish";
 
 // The statuses of the given copies as an admin session reads them, each by
-// its id (GET /v1/survey/:id/review): a copy sent from an admin session has
-// no owner, so no account's list has it. A copy the API does not have or
-// does not show is left out, and its link keeps the status it knew.
-// "signed-out" when the session ended; rejects when the API cannot be
-// reached, so the links keep their statuses.
+// its id (GET /v1/survey/:id/review): the account's list lacks a copy the
+// admin does not own. A copy the API does not have or does not show is left
+// out, and its link keeps the status it knew. "signed-out" when the session
+// ended; rejects when the API cannot be reached, so the links keep their
+// statuses.
 export const readReviewStatuses = async (
   http: AxiosInstance,
   surveyIds: string[],

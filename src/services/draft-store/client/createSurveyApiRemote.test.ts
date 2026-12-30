@@ -131,6 +131,7 @@ const happyRoutes = (): Record<string, AxiosAdapter> => ({
   "POST /v1/survey/api-1/result-sections": createApiReply(200, {
     id: "section-1",
   }),
+  "PUT /v1/survey/api-1/owner": createApiReply(200, {}),
   "PUT /v1/survey/api-1/status": createApiReply(200, READY_FOR_REVIEW),
 });
 
@@ -226,6 +227,45 @@ const readOldCopy = (title: string) =>
     { isDraft: true },
   );
 
+// The survey "api-1" read back as a first send that broke off left it: with
+// the ids it was given, no axis and no section.
+const readBareCopy = (
+  ids: PublicationLink["ids"],
+  questionIds: PublicationLink["questionIds"],
+) =>
+  readSurvey(
+    {
+      title: "Tytuł",
+      type: "COMMUNITY",
+      averageFinishTime: 3,
+      supportedLanguages: ["pl"],
+      defaultLanguage: "pl",
+      categories: [{ id: ids.c1, name: "Kategoria", weight: 1 }],
+      orientations: [{ id: ids.o1, type: "IDEOLOGY", generalName: "Jeden" }],
+      axis: [],
+      questions: [
+        {
+          id: questionIds.q1,
+          categoryId: ids.c1,
+          text: "Pytanie",
+          status: "LIVE",
+          possibleAnswers: [
+            {
+              id: "answer-1",
+              text: "Tak",
+              weight: 1,
+              orientationIds: [ids.o1],
+            },
+          ],
+        },
+      ],
+    },
+    [],
+    "api-1",
+    "pl",
+    { isDraft: true },
+  );
+
 describe("createSurveyApiRemote()", () => {
   beforeEach(() => {
     vi.mocked(toSurveyPayload).mockReset();
@@ -263,8 +303,8 @@ describe("createSurveyApiRemote()", () => {
       },
     };
 
-    // An admin session's new survey has no owner: the API's review read
-    // finds it, the account's list does not.
+    // The API gives an admin session's new survey no owner: its review read
+    // finds the survey, the account's list does not.
     const ownerless = (status = "DRAFT") =>
       createApiReply(200, {
         ...owned("api-1", status),
@@ -274,7 +314,7 @@ describe("createSurveyApiRemote()", () => {
         previousVersionId: null,
       });
 
-    it("sends a draft with no copy as a new survey with no owner, with the logo and the banner", async () => {
+    it("sends a draft with no copy as the admin's own new survey, with the logo and the banner", async () => {
       vi.mocked(toSurveyPayload).mockReturnValue({
         ok: true,
         payload: WITH_IMAGES,
@@ -293,6 +333,7 @@ describe("createSurveyApiRemote()", () => {
         "GET /v1/account/me",
         "POST /v1/survey",
         "GET /v1/survey/api-1/review",
+        "PUT /v1/survey/api-1/owner",
         "POST /v1/survey/api-1/axis",
         "POST /v1/survey/api-1/result-sections",
         "GET /v1/survey/api-1",
@@ -302,6 +343,85 @@ describe("createSurveyApiRemote()", () => {
       expect(
         requests.find(({ route }) => route === "POST /v1/survey")?.body,
       ).toMatchObject({ logoUrl: "https://cdn.example.com/logo.png" });
+      expect(
+        requests.find(({ route }) => route === "PUT /v1/survey/api-1/owner")
+          ?.body,
+      ).toEqual({
+        accountId: "account-1",
+        reason: "Quiz utworzony w edytorze",
+      });
+    });
+
+    it("keeps the new survey whose owner was not set, and gives it one with the next send", async () => {
+      const started = {
+        ...admin,
+        "GET /v1/survey/api-1/review": ownerless(),
+        "GET /v1/survey/api-1": createApiReply(200, { status: "DRAFT" }),
+        "GET /v1/survey/api-1/result-sections": createApiReply(200, []),
+      };
+      const broken = setup({
+        ...started,
+        "PUT /v1/survey/api-1/owner": createApiReply(500),
+      });
+      const failed = await broken.remote.publish(createTestDraft());
+
+      expect(failed).toMatchObject({
+        ok: false,
+        link: { surveyId: "api-1", sent: null, attempt: PAYLOAD },
+      });
+      expect(broken.routesCalled()).not.toContain(
+        "PUT /v1/survey/api-1/status",
+      );
+      if (failed.ok) return;
+
+      const { ids, questionIds } = failed.link ?? sentLink();
+      const { remote, routesCalled } = setup(started, async () =>
+        readBareCopy(ids, questionIds),
+      );
+
+      vi.mocked(toSurveyPayload)
+        .mockReturnValueOnce({ ok: true, payload: PAYLOAD })
+        .mockReturnValueOnce({
+          ok: true,
+          payload: remapIds(
+            { ...PAYLOAD, axes: [], sections: [] },
+            { ...ids, ...questionIds },
+          ),
+        });
+
+      await expect(
+        remote.publish(createTestDraft(), failed.link),
+      ).resolves.toMatchObject({
+        ok: true,
+        value: { surveyId: "api-1", orphanedSurveyIds: [] },
+      });
+      expect(
+        routesCalled().filter((route) => !route.startsWith("GET ")),
+      ).toEqual([
+        "PUT /v1/survey/api-1/owner",
+        "POST /v1/survey/api-1/axis",
+        "POST /v1/survey/api-1/result-sections",
+        "PUT /v1/survey/api-1/status",
+      ]);
+    });
+
+    it("does not become the owner of a survey that replaces another account's copy", async () => {
+      const { remote, routesCalled } = setup({
+        ...admin,
+        "GET /v1/survey/api-1/review": ownerless(),
+      });
+
+      await expect(
+        remote.publish(
+          createTestDraft(),
+          sentLink({ status: "approved", accountId: "account-2" }),
+        ),
+      ).resolves.toMatchObject({
+        ok: true,
+        value: { surveyId: "api-1", accountId: "account-2" },
+      });
+      expect(routesCalled()).toContain("POST /v1/survey");
+      expect(routesCalled()).not.toContain("PUT /v1/survey/api-1/owner");
     });
 
     it("writes nothing more to a new survey that is not a draft", async () => {
@@ -1476,7 +1596,7 @@ describe("createSurveyApiRemote()", () => {
     });
 
     it("sends it from an admin's session and keeps it the creator's", async () => {
-      const { remote } = setup({
+      const { remote, routesCalled } = setup({
         "GET /v1/account/me": createApiReply(200, {
           ...ACCOUNT,
           roles: ["CREATOR", "ADMIN"],
@@ -1490,6 +1610,7 @@ describe("createSurveyApiRemote()", () => {
         ok: true,
         value: { surveyId: "api-old", accountId: "account-2" },
       });
+      expect(routesCalled()).not.toContain("PUT /v1/survey/api-old/owner");
     });
   });
 
@@ -1528,41 +1649,7 @@ describe("createSurveyApiRemote()", () => {
           "GET /v1/survey/api-1": createApiReply(200, { status: "DRAFT" }),
           "GET /v1/survey/api-1/result-sections": createApiReply(200, []),
         },
-        async () =>
-          readSurvey(
-            {
-              title: "Tytuł",
-              type: "COMMUNITY",
-              averageFinishTime: 3,
-              supportedLanguages: ["pl"],
-              defaultLanguage: "pl",
-              categories: [{ id: link.ids.c1, name: "Kategoria", weight: 1 }],
-              orientations: [
-                { id: link.ids.o1, type: "IDEOLOGY", generalName: "Jeden" },
-              ],
-              axis: [],
-              questions: [
-                {
-                  id: link.questionIds.q1,
-                  categoryId: link.ids.c1,
-                  text: "Pytanie",
-                  status: "LIVE",
-                  possibleAnswers: [
-                    {
-                      id: "answer-1",
-                      text: "Tak",
-                      weight: 1,
-                      orientationIds: [link.ids.o1],
-                    },
-                  ],
-                },
-              ],
-            },
-            [],
-            "api-1",
-            "pl",
-            { isDraft: true },
-          ),
+        async () => readBareCopy(link.ids, link.questionIds),
       );
       vi.mocked(toSurveyPayload)
         .mockReturnValueOnce({ ok: true, payload: PAYLOAD })
