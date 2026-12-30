@@ -1,4 +1,4 @@
-import type { DemographicsOption } from "../../SurveyDemographics.types";
+import type { DemographicsOption } from "@/types/survey";
 import type { DemographicsOptionItem } from "../SurveyDemographicsField.types";
 
 export const getOptionItems = (

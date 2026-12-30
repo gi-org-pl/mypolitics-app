@@ -1,0 +1,47 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Kobieta"
+msgstr "Woman"
+
+msgid "Podstawowe"
+msgstr "Primary"
+
+msgid "Inna"
+msgstr "Other"
+
+msgid "Miasto od 200 do 500 tys. mieszkańców"
+msgstr "City of 200,000 to 500,000 residents"
+
+msgid "Wieś"
+msgstr "Village"
+
+msgid "Miasto od 50 do 200 tys. mieszkańców"
+msgstr "City of 50,000 to 200,000 residents"
+
+msgid "Miasto powyżej 500 tys. mieszkańców"
+msgstr "City of over 500,000 residents"
+
+msgid "Wolę nie podawać"
+msgstr "I prefer not to say"
+
+msgid "Mężczyzna"
+msgstr "Man"
+
+msgid "Średnie"
+msgstr "Secondary"
+
+msgid "Miasto do 50 tys. mieszkańców"
+msgstr "Town of up to 50,000 residents"
+
+msgid "Zasadnicze zawodowe"
+msgstr "Basic vocational"
+
+msgid "Wyższe"
+msgstr "Higher"

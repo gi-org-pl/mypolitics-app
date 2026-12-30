@@ -1,6 +1,6 @@
 import type { DemographicsFieldId, DemographicsValues } from "@/types/survey";
 
-import { DEMOGRAPHICS_FIELDS } from "../SurveyDemographics.constants";
+import { DEMOGRAPHICS_FIELDS } from "../SurveyDemographicsFields.constants";
 
 export const getNextValues = (
   values: DemographicsValues,

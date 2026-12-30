@@ -10,7 +10,7 @@ import {
   DEMOGRAPHICS_VALUES,
 } from "@/constants/survey";
 
-import { GENDER_LABELS } from "../SurveyQuestionnaireDemographics.constants";
+import { GENDER_LABELS } from "@/constants/survey-demographics";
 import { useDemographicsOptions } from "./useDemographicsOptions";
 
 const TEST_LOCALE = "test";

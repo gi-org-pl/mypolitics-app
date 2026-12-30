@@ -193,6 +193,10 @@ export const SURVEY_SESSION_VERSION = 1;
 export const SURVEY_HANDED_OVER_ANSWER_STORAGE_KEY =
   "mypolitics:survey-handed-over-answer";
 
+// The demographics a person gave once, for every later quiz taken in this
+// browser: `DemographicsValues` as JSON, always with all four fields.
+export const REMEMBERED_DEMOGRAPHICS_STORAGE_KEY = "mypolitics:demographics";
+
 // How long the record of a quiz is kept after its last change: a quiz left
 // unfinished for longer starts over. Every answer renews it.
 export const SURVEY_SESSION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;

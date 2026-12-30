@@ -1,12 +1,18 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 
+import { forgetDemographics } from "@/utils/survey/remembered-demographics/forgetDemographics";
+import { rememberDemographics } from "@/utils/survey/remembered-demographics/rememberDemographics";
+import { COMPLETE_DEMOGRAPHICS } from "@/utils/vitest/survey/completeDemographics";
+
 import { SurveyOptionsDialog } from "./SurveyOptionsDialog";
 
 const meta = {
   title: "Survey/SurveyInfo/SurveyOptionsDialog",
   component: SurveyOptionsDialog,
   args: {
+    hasCheckpoints: true,
+    hasDemographics: false,
     areCheckpointsOn: true,
     onCheckpointsChange: fn(),
     onClose: fn(),
@@ -15,8 +21,28 @@ const meta = {
 
 export default meta;
 
+const rememberExample = () => {
+  rememberDemographics(COMPLETE_DEMOGRAPHICS);
+
+  return forgetDemographics;
+};
+
 type Story = StoryObj<typeof meta>;
 
 export const CheckpointsOn: Story = {};
 
 export const CheckpointsOff: Story = { args: { areCheckpointsOn: false } };
+
+export const CheckpointsAndDemographics: Story = {
+  args: { hasDemographics: true },
+  beforeEach: rememberExample,
+};
+
+export const DemographicsAlone: Story = {
+  args: { hasCheckpoints: false, hasDemographics: true },
+  beforeEach: rememberExample,
+};
+
+export const DemographicsRemoved: Story = {
+  args: { hasCheckpoints: false, hasDemographics: true },
+};

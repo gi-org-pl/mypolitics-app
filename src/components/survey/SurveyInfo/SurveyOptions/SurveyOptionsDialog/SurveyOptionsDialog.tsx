@@ -10,11 +10,14 @@ import {
 } from "@/constants/dialog";
 
 import { CheckpointsOption } from "./CheckpointsOption/CheckpointsOption";
+import { DemographicsOption } from "./DemographicsOption/DemographicsOption";
 import type { SurveyOptionsDialogProps } from "./SurveyOptionsDialog.types";
 
 // The options of the quiz being taken, one block under another: a new option
 // is a new block. A change counts at once, so there is nothing to confirm.
 export const SurveyOptionsDialog = ({
+  hasCheckpoints,
+  hasDemographics,
   areCheckpointsOn,
   onCheckpointsChange,
   onClose,
@@ -35,10 +38,13 @@ export const SurveyOptionsDialog = ({
         }
       >
         <div className="flex w-full flex-col gap-2">
-          <CheckpointsOption
-            isOn={areCheckpointsOn}
-            onChange={onCheckpointsChange}
-          />
+          {hasCheckpoints && (
+            <CheckpointsOption
+              isOn={areCheckpointsOn}
+              onChange={onCheckpointsChange}
+            />
+          )}
+          {hasDemographics && <DemographicsOption />}
         </div>
       </Modal>
     </DialogPortal>
