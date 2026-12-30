@@ -19,7 +19,7 @@ const EMAIL_ON = { isEmailSendingSetUp: true };
 const EMAIL_OFF = { isEmailSendingSetUp: false };
 
 const COMPLETE: DemographicsValues = {
-  age: "42",
+  age: "105",
   gender: "female",
   residenceAreaSize: "city_below_50k",
   education: "secondary",
@@ -173,7 +173,7 @@ describe("buildResultInput()", () => {
 
       expect(buildResultInput(survey, session).demographics).toEqual({
         gender: "female",
-        age: 42,
+        age: 105,
         residenceAreaSize: "city_below_50k",
         education: "secondary",
       });

@@ -241,6 +241,8 @@ export const createLocalDraftStore = (
       ]);
       await transaction.done;
       notify({ id });
+
+      return undefined;
     },
 
     requestReview: (id, expectedRevision) =>

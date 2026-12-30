@@ -24,6 +24,30 @@ describe("<MyQuizDeleteDescription />", () => {
   });
 
   describe.each([
+    [
+      false,
+      "Szkic zostanie usunięty z tego urządzenia. Zniknie też kopia na Twoim koncie.",
+    ],
+    [
+      true,
+      "Szkic zostanie usunięty z tego urządzenia. Zgłoszenie do sprawdzenia zostanie wycofane, a kopia na Twoim koncie usunięta.",
+    ],
+  ])("given a copy on the account, in review: %s", (isInReview, text) => {
+    it("says the copy goes too", () => {
+      const { container } = renderWithI18n(
+        <MyQuizDeleteDescription
+          questionCount={0}
+          orientationCount={0}
+          hasAccountCopy
+          isInReview={isInReview}
+        />,
+      );
+
+      expect(container).toHaveTextContent(text);
+    });
+  });
+
+  describe.each([
     [0, 0],
     [5, 0],
     [0, 2],

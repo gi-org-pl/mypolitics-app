@@ -4,6 +4,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { readSurvey } from "@/services/api/utils/survey/readSurvey";
 import { toSurveyPayload } from "@/services/draft-store/utils/api-publish/toSurveyPayload";
 import { remapIds } from "@/services/draft-store/utils/api-remote/remapIds";
+import { importDraftFile } from "@/services/draft-store/utils/importDraftFile";
+import type { QuizDraft } from "@/types/quiz-draft";
 import { SurveyLoadStatus } from "@/types/survey";
 import type {
   PublicationLink,
@@ -1073,6 +1075,20 @@ describe("createSurveyApiRemote()", () => {
       });
     });
 
+    it.each([404, 500])(
+      "is refused when the API answers %i",
+      async (status) => {
+        const { remote } = setup({
+          "PUT /v1/survey/api-old/status": createApiReply(status),
+        });
+
+        await expect(remote.withdraw(sentLink())).resolves.toMatchObject({
+          ok: false,
+          error: "refused",
+        });
+      },
+    );
+
     it("is unreachable when the API cannot be reached", async () => {
       const { remote } = setup({
         "PUT /v1/survey/api-old/status": createApiError("ERR_NETWORK"),
@@ -1105,7 +1121,8 @@ describe("createSurveyApiRemote()", () => {
       [401, "signed-out"],
       [403, "forbidden"],
       [409, "not-draft"],
-      [500, "unreachable"],
+      [429, "refused"],
+      [500, "refused"],
     ])("answers %i as %s", async (status, error) => {
       const { remote } = setup({
         "DELETE /v1/survey/api-old": createApiReply(status),
@@ -1114,6 +1131,17 @@ describe("createSurveyApiRemote()", () => {
       await expect(remote.remove(sentLink())).resolves.toMatchObject({
         ok: false,
         error,
+      });
+    });
+
+    it("is unreachable when no answer comes", async () => {
+      const { remote } = setup({
+        "DELETE /v1/survey/api-old": createApiError("ERR_NETWORK"),
+      });
+
+      await expect(remote.remove(sentLink())).resolves.toMatchObject({
+        ok: false,
+        error: "unreachable",
       });
     });
   });
@@ -1533,21 +1561,6 @@ describe("createSurveyApiRemote()", () => {
       });
     });
 
-    it("leaves an admin's draft to its send", async () => {
-      const { remote, routesCalled } = setup({
-        "GET /v1/account/me": createApiReply(200, {
-          ...ACCOUNT,
-          roles: ["CREATOR", "ADMIN"],
-        }),
-      });
-
-      await expect(remote.save(createTestDraft())).resolves.toMatchObject({
-        ok: false,
-        error: "forbidden",
-      });
-      expect(routesCalled()).toEqual(["GET /v1/account/me"]);
-    });
-
     it.each([
       ["cannot be reached", createApiError("ERR_NETWORK")],
       ["breaks", createApiReply(500)],
@@ -1583,6 +1596,152 @@ describe("createSurveyApiRemote()", () => {
         link: { surveyId: "api-1", sent: null, accountId: "account-1" },
       });
     });
+  });
+
+  describe("save() given an admin", () => {
+    const admin = {
+      "GET /v1/account/me": createApiReply(200, {
+        ...ACCOUNT,
+        roles: ["CREATOR", "ADMIN"],
+      }),
+    };
+    const review = (id: string, ownerAccountId: string | null) =>
+      createApiReply(200, {
+        ...owned(id),
+        type: "COMMUNITY",
+        tags: [],
+        ownerAccountId,
+        previousVersionId: null,
+      });
+    const withApiSource = (ref = "live"): QuizDraft => ({
+      ...createTestDraft(),
+      source: { kind: "api", ref, importedAt: "2026-12-13" },
+    });
+    const CHANGED: SurveyPayload = {
+      ...PAYLOAD,
+      fields: { ...PAYLOAD.fields, title: { pl: "Nowy" } },
+    };
+    const inOtherLanguages: SurveyPayload = {
+      ...PAYLOAD,
+      fields: { ...PAYLOAD.fields, supportedLanguages: ["pl", "en"] },
+    };
+    const onlyWrites = (routes: string[]) =>
+      routes.filter((route) => !route.startsWith("GET "));
+
+    it("writes a new draft as the admin's own survey, without asking for the review", async () => {
+      const { remote, routesCalled } = setup({
+        ...admin,
+        "GET /v1/survey/api-1/review": review("api-1", null),
+      });
+
+      await expect(remote.save(createTestDraft())).resolves.toMatchObject({
+        ok: true,
+        value: { surveyId: "api-1", status: "draft" },
+      });
+      expect(onlyWrites(routesCalled())).toEqual([
+        "POST /v1/survey",
+        "PUT /v1/survey/api-1/owner",
+        "POST /v1/survey/api-1/axis",
+        "POST /v1/survey/api-1/result-sections",
+      ]);
+    });
+
+    it("writes nothing of a draft opened from a published quiz", async () => {
+      const { remote, routesCalled } = setup(admin);
+
+      await expect(remote.save(withApiSource())).resolves.toMatchObject({
+        ok: false,
+        error: "forbidden",
+      });
+      expect(routesCalled()).toEqual(["GET /v1/account/me"]);
+    });
+
+    it("writes nothing of an imported file that is a version of a published quiz", async () => {
+      const { remote, routesCalled } = setup(admin);
+      const local = createMemoryDraftStore();
+      const imported = await importDraftFile(
+        JSON.stringify(withApiSource()),
+        local,
+        { fileName: "quiz.json" },
+      );
+
+      if (!imported.ok) throw new Error("not imported");
+
+      expect(imported.draft.source).toMatchObject({ kind: "api", ref: "live" });
+      await expect(remote.save(imported.draft)).resolves.toMatchObject({
+        ok: false,
+        error: "forbidden",
+      });
+      expect(routesCalled()).toEqual(["GET /v1/account/me"]);
+    });
+
+    it.each([
+      ["made here", createTestDraft()],
+      ["opened from the account", withApiSource("api-old")],
+    ])("updates the admin's own copy in place, %s", async (_, draft) => {
+      vi.mocked(toSurveyPayload).mockReturnValue({
+        ok: true,
+        payload: CHANGED,
+      });
+      const { remote, routesCalled } = setup({
+        ...admin,
+        "GET /v1/survey/api-old/review": review("api-old", "account-1"),
+        "PATCH /v1/survey/api-old": createApiReply(200, {}),
+      });
+
+      await expect(remote.save(draft, sentLink())).resolves.toMatchObject({
+        ok: true,
+        value: { surveyId: "api-old" },
+      });
+      expect(onlyWrites(routesCalled())).toEqual(["PATCH /v1/survey/api-old"]);
+    });
+
+    it.each([
+      ["another account owns", "account-2"],
+      ["nobody owns", null],
+    ])("writes nothing to a copy %s", async (_, owner) => {
+      vi.mocked(toSurveyPayload).mockReturnValue({
+        ok: true,
+        payload: CHANGED,
+      });
+      const { remote, routesCalled } = setup({
+        ...admin,
+        "GET /v1/survey/api-old/review": review("api-old", owner),
+      });
+
+      await expect(
+        remote.save(createTestDraft(), sentLink()),
+      ).resolves.toMatchObject({ ok: false, error: "forbidden" });
+      expect(onlyWrites(routesCalled())).toEqual([]);
+    });
+
+    it("writes nothing of a draft another account keeps", async () => {
+      const { remote, routesCalled } = setup(admin);
+
+      await expect(
+        remote.save(createTestDraft(), sentLink({ accountId: "account-2" })),
+      ).resolves.toMatchObject({ ok: false, error: "forbidden" });
+      expect(routesCalled()).toEqual(["GET /v1/account/me"]);
+    });
+
+    it.each([
+      ["has other languages now", inOtherLanguages, sentLink()],
+      ["was rejected", PAYLOAD, sentLink({ status: "rejected" })],
+    ])(
+      "makes no second survey of a quiz read from the API whose copy %s",
+      async (_, payload, link) => {
+        vi.mocked(toSurveyPayload).mockReturnValue({ ok: true, payload });
+        const { remote, routesCalled } = setup({
+          ...admin,
+          "GET /v1/survey/api-old/review": review("api-old", "account-1"),
+        });
+
+        await expect(
+          remote.save(withApiSource("api-old"), link),
+        ).resolves.toMatchObject({ ok: false, error: "forbidden" });
+        expect(onlyWrites(routesCalled())).toEqual([]);
+      },
+    );
   });
 
   describe("publish() given a copy with an account", () => {

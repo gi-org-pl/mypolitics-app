@@ -25,7 +25,7 @@ describe("getContentKey()", () => {
       const session = createStartedSession(survey, survey.questions.length);
 
       expect(
-        getContentKey(setSessionDemographics(survey, session, { age: "30" })),
+        getContentKey(setSessionDemographics(survey, session, { age: "104" })),
       ).toBe(getContentKey(session));
     });
 

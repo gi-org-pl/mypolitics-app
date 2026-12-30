@@ -154,8 +154,8 @@ describe("getFittingPhase()", () => {
     });
 
     it("moves e-mail capture to demographics for an age under 18", () => {
-      const minor = { ...done, demographics: { age: "17" } };
-      const adult = { ...done, demographics: { age: "18" } };
+      const minor = { ...done, demographics: { age: "102" } };
+      const adult = { ...done, demographics: { age: "103" } };
 
       expect(getFittingPhase(survey, minor, "email-capture", EMAIL_ON)).toBe(
         "demographics",

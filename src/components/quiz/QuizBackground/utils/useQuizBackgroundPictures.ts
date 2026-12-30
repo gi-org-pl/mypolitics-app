@@ -6,6 +6,8 @@ import { subscribeToMotion } from "@/utils/motion/subscribeToMotion";
 
 import type { QuizBackgroundFrame } from "../QuizBackground.types";
 
+const FADE_STEPS = "steps(10)";
+
 interface DrawnPicture {
   key: number; // counts the pictures, so that each one is an element of its own
   frame: QuizBackgroundFrame;
@@ -14,10 +16,15 @@ interface DrawnPicture {
 
 // The pictures of a background, from the lowest to the topmost: the one of
 // the frame it is given and, while that one fades in, the one it replaces. The
-// replaced picture stays whole under the new one until the end, so the place
-// is never empty or half empty between the two. The change comes from the size
-// of the place, not from a click on the picture, so it goes at the ambient
-// pace.
+// two mix in opposite shares that add up to a whole one, so the place is never
+// empty or half empty between them. The change comes from the size of the
+// place, not from a click on the picture, so it goes at the ambient pace.
+//
+// The animation moves a number the pictures read, not their opacity: animated
+// opacity gives a picture a compositor layer, and the text above it changes
+// its antialiasing when that layer comes and goes. The number goes in steps,
+// because on every frame of a smooth fade the mix rounds a level up or down,
+// and a large area of one colour shimmers.
 //
 // There are never more than two pictures and one fade: a frame that arrives
 // during a fade waits for its end, and only the last such frame is drawn.
@@ -31,7 +38,7 @@ export const useQuizBackgroundPictures = (
   const [state, setState] = useState<DrawnPicture[]>([
     { key: 0, frame, isInSight },
   ]);
-  const topRef = useRef<HTMLDivElement>(null);
+  const fadeRef = useRef<HTMLDivElement>(null);
   const top = state[state.length - 1];
 
   let pictures = state;
@@ -48,22 +55,28 @@ export const useQuizBackgroundPictures = (
     pictures.length > 1 ? pictures[pictures.length - 1].key : undefined;
 
   useLayoutEffect(() => {
-    const picture = topRef.current;
+    const place = fadeRef.current;
 
-    if (fadingKey === undefined || !picture) return;
+    if (fadingKey === undefined || !place) return;
 
     const settle = () => setState((last) => last.slice(-1));
 
-    if (typeof picture.animate !== "function") {
+    if (typeof place.animate !== "function") {
       settle();
 
       return;
     }
 
-    const fade = picture.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: MOTION_AMBIENT_DURATION_MS,
-      easing: MOTION_EASING,
-    });
+    const fade = place.animate(
+      [
+        { "--quiz-background-fade": 0, easing: FADE_STEPS },
+        { "--quiz-background-fade": 1 },
+      ],
+      {
+        duration: MOTION_AMBIENT_DURATION_MS,
+        easing: MOTION_EASING,
+      },
+    );
     const unsubscribe = subscribeToMotion(() => {
       if (isMotionReduced()) settle();
     });
@@ -76,5 +89,5 @@ export const useQuizBackgroundPictures = (
     };
   }, [fadingKey]);
 
-  return { pictures, topRef };
+  return { pictures, fadeRef };
 };
