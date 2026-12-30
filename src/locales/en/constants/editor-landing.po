@@ -7,6 +7,9 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+msgid "Dla grantodawców"
+msgstr "For grant-makers"
+
 msgid "Ile to kosztuje?"
 msgstr "How much does it cost?"
 
@@ -43,6 +46,9 @@ msgstr "Can the quiz be about our cause?"
 msgid "Tak wynik zobaczy uczeń"
 msgstr "This is the result a student sees"
 
+msgid "Dla gminy i szkoły"
+msgstr "For the municipality and the school"
+
 msgid "Quiz dla młodzieżowej rady"
 msgstr "A quiz for a youth council"
 
@@ -51,6 +57,9 @@ msgstr "Can the council's supervisor see the quiz before it is published?"
 
 msgid "Twórcy"
 msgstr "Creators"
+
+msgid "Przygotujemy go na początek rozmowy w Twojej klasie."
+msgstr "We will prepare it to open the discussion in your class."
 
 #~ msgid "100 000+"
 #~ msgstr "100,000+"
@@ -63,6 +72,9 @@ msgstr "The editor, the scoring and a result page anyone can show their friends.
 
 msgid "Nie mamy w zespole nikogo technicznego. Damy radę?"
 msgstr "We have no one technical on the team. Can we do it?"
+
+msgid "Przygotujemy go do pokazania Twoim widzom."
+msgstr "We will prepare it for you to show to your viewers."
 
 msgid "Tak. Szkic widzicie tylko Wy: możecie go przejść, pokazać opiekunowi i dopiero potem wysłać do sprawdzenia."
 msgstr "Yes. Only you see the draft: you can take it, show it to your supervisor and only then send it for review."
@@ -79,8 +91,8 @@ msgstr "Yes, it can be about your topic. Before it is published we check that th
 msgid "Nasz zespół. Sprawdzamy, czy pytania są rzeczowe i nikogo nie obrażają, a wynik da się uczciwie policzyć. Zwykle trwa to do 3 dni. Do tego czasu możesz przejść swój quiz sam."
 msgstr "Our team. We check that the questions are factual and offend no one, and that the result can be scored fairly. It usually takes up to 3 days. Until then you can take your quiz yourself."
 
-msgid "Napiszcie do nas przed startem quizu - zbiorcze wyniki przygotujemy razem z Wami."
-msgstr "Write to us before the quiz starts - we will prepare the overall results together with you."
+#~ msgid "Napiszcie do nas przed startem quizu - zbiorcze wyniki przygotujemy razem z Wami."
+#~ msgstr "Write to us before the quiz starts - we will prepare the overall results together with you."
 
 #~ msgid "pomagamy ludziom poznać własne poglądy"
 #~ msgstr "helping people get to know their own views"
@@ -97,6 +109,9 @@ msgstr "Can we make a quiz about the council candidates?"
 #~ msgid "Głos młodych mieszkańców przed konsultacjami i wyborami."
 #~ msgstr "The voice of young residents before consultations and elections."
 
+msgid "Tak. Napiszcie do nas przed startem quizu albo później, a przygotujemy dla Was raport z zebranych wyników."
+msgstr "Yes. Write to us before the quiz starts or later, and we will prepare a report on the collected results for you."
+
 msgid "Czy quiz zostaje mój?"
 msgstr "Does the quiz stay mine?"
 
@@ -111,6 +126,9 @@ msgstr "Make a quiz about your cause"
 
 msgid "Ile czasu zajmie to na lekcji?"
 msgstr "How much lesson time does it take?"
+
+msgid "Przygotujemy go dla Waszych partnerów i grantodawców."
+msgstr "We will prepare it for your partners and grant-makers."
 
 #~ msgid "Opisujesz pomysł, a AI układa pytania i wyniki."
 #~ msgstr "You describe your idea, and AI writes the questions and the results."
@@ -169,6 +187,9 @@ msgstr "Does the quiz have to be about politics?"
 msgid "Masz pomysł na quiz? Zrób go dziś"
 msgstr "Have an idea for a quiz? Make it today"
 
+msgid "Przygotujemy go dla Ciebie z odpowiedzi Twojej społeczności."
+msgstr "We will prepare it for you from your community's answers."
+
 msgid "Każdy quiz sprawdzamy przed publikacją: pytania mają być rzeczowe i nikogo nie obrażać."
 msgstr "We check every quiz before it is published: the questions have to be factual and offend no one."
 
@@ -217,6 +238,9 @@ msgstr "This is the result a participant sees"
 #~ msgid "Poprawiasz szczegóły, a quiz rozwiązuje Twoja klasa, rada, organizacja albo znajomi."
 #~ msgstr "You adjust the details, and your class, council, organisation or friends take the quiz."
 
+msgid "Przygotujemy go dla gminy i szkoły, żeby zobaczyły głos młodych."
+msgstr "We will prepare it for the municipality and the school, so that they see what young people think."
+
 msgid "Czy osoby rozwiązujące quiz muszą zakładać konto?"
 msgstr "Do the people taking the quiz need an account?"
 
@@ -235,8 +259,14 @@ msgstr "What it is good for"
 msgid "Podajesz temat lekcji, a AI układa quiz, który uczniowie zrobią na telefonach."
 msgstr "You give the topic of your lesson, and AI writes a quiz your students take on their phones."
 
+msgid "Na początek rozmowy"
+msgstr "To open the discussion"
+
 msgid "Kto sprawdza quiz przed publikacją?"
 msgstr "Who checks the quiz before it is published?"
+
+msgid "Dla widzów"
+msgstr "For viewers"
 
 msgid "Twój quiz na myPolitics"
 msgstr "Your quiz on myPolitics"

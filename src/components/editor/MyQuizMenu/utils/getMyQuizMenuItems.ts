@@ -9,10 +9,9 @@ import playIcon from "@/assets/icons/play.svg";
 import sendIcon from "@/assets/icons/send.svg";
 import trashIcon from "@/assets/icons/trash.svg";
 import undoIcon from "@/assets/icons/undo.svg";
+import type { ActionMenuItem } from "@/components/shared/ActionMenu/ActionMenu.types";
 import { PATHS } from "@/constants/paths";
 import type { MyQuiz, MyQuizHandlers } from "@/types/my-quizzes";
-
-import type { MyQuizMenuItem } from "../MyQuizMenu.types";
 
 // What the "more" menu of a quiz offers besides its main action, by where
 // the quiz is kept and its status. A draft of this browser can be tried,
@@ -28,45 +27,45 @@ export const getMyQuizMenuItems = (
   quiz: MyQuiz,
   i18n: I18n,
   handlers: MyQuizHandlers,
-): MyQuizMenuItem[] => {
-  const tryOut: MyQuizMenuItem = {
+): ActionMenuItem[] => {
+  const tryOut: ActionMenuItem = {
     key: "try",
     icon: playIcon,
     label: i18n._(msg`Wypróbuj`),
     to: PATHS.editorTry(quiz.id),
   };
-  const duplicate: MyQuizMenuItem = {
+  const duplicate: ActionMenuItem = {
     key: "duplicate",
     icon: copyIcon,
     label: i18n._(msg`Duplikuj`),
     onSelect: () => handlers.onDuplicate(quiz.id),
   };
-  const exportFile: MyQuizMenuItem = {
+  const exportFile: ActionMenuItem = {
     key: "export",
     icon: downloadIcon,
     label: i18n._(msg`Eksportuj do pliku`),
     onSelect: () => handlers.onExport(quiz.id),
   };
-  const withdraw: MyQuizMenuItem = {
+  const withdraw: ActionMenuItem = {
     key: "withdraw",
     icon: undoIcon,
     label: i18n._(msg`Wycofaj ze sprawdzania`),
     onSelect: () => handlers.onWithdraw(quiz),
   };
-  const copy: MyQuizMenuItem = {
+  const copy: ActionMenuItem = {
     key: "copy",
     icon: copyIcon,
     label: i18n._(msg`Kopia na tym urządzeniu`),
     onSelect: () => handlers.onCopy(quiz.id),
   };
-  const send = (label: string): MyQuizMenuItem => ({
+  const send = (label: string): ActionMenuItem => ({
     key: "send",
     icon: sendIcon,
     label,
     onSelect: () => handlers.onSend(quiz),
   });
 
-  const remove: MyQuizMenuItem = {
+  const remove: ActionMenuItem = {
     key: "delete",
     icon: trashIcon,
     label: i18n._(msg`Usuń`),
@@ -74,7 +73,7 @@ export const getMyQuizMenuItems = (
     onSelect: () => handlers.onDelete(quiz),
   };
 
-  const published: MyQuizMenuItem[] = [
+  const published: ActionMenuItem[] = [
     ...(quiz.address === undefined
       ? []
       : [

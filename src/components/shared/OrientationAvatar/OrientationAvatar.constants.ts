@@ -26,8 +26,9 @@ export const AVATAR_SIZE_CLASS_NAMES: Record<OrientationAvatarSize, string> = {
   // of the home page): 40 px on a phone, 52 px from the tablet up.
   band: "size-10 md:size-13",
   // The identity of the example result of the home page's hero: 72 px on a
-  // phone, 88 px from the tablet up.
-  sample: "size-18 md:size-22",
+  // phone, 56 px where the card it stands in is narrow (container query), so
+  // that a long name keeps the room it needs, 88 px from the tablet up.
+  sample: "size-18 @max-[17.5rem]:size-14 md:size-22",
   // As large as the box it is put in: the featured quizzes of the home page
   // size their orientations by the width of the picture.
   fill: "size-full",
