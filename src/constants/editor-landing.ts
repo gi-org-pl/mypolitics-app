@@ -46,8 +46,8 @@ export const EDITOR_LANDING_GENERAL: EditorLandingPersona = {
   path: PATHS.editorLanding,
   head: EDITOR_LANDING_HEAD,
   title: msg`Twój quiz na myPolitics`,
-  lead: msg`Opisujesz pomysł, a AI układa pytania i wyniki.`,
-  text: msg`Poprawiasz szczegóły, a quiz rozwiązuje Twoja klasa, rada, organizacja albo znajomi.`,
+  lead: msg`Przekształć swój pomysł w interaktywną zabawę poprzez quiz.`,
+  text: msg`Stworzysz go od zera samemu lub z pomocą AI.`,
   examplesHeading: msg`Przykłady`,
   resultHeading: msg`Tak wygląda wynik`,
   quizzes: GENERAL_LANDING_QUIZZES,
@@ -170,40 +170,21 @@ export const EDITOR_LANDING_AUDIENCES = [
   {
     persona: EDITOR_LANDING_TEACHERS,
     name: msg`Nauczyciele`,
-    text: msg`Quiz na lekcję, który uczniowie robią na telefonach.`,
+    text: msg`Edukacja poprzez zabawę.`,
   },
   {
     persona: EDITOR_LANDING_YOUTH_COUNCILS,
     name: msg`Rady młodzieżowe`,
-    text: msg`Głos młodych mieszkańców przed konsultacjami i wyborami.`,
+    text: msg`Poznaj głos lokalnej społeczności.`,
   },
   {
     persona: EDITOR_LANDING_ORGANISATIONS,
     name: msg`Organizacje`,
-    text: msg`Kampania, rekrutacja albo warsztat o Waszej sprawie.`,
+    text: msg`Zwiększ wpływ kampanii bądź warsztatu.`,
   },
   {
     persona: EDITOR_LANDING_CREATORS,
     name: msg`Twórcy`,
     text: msg`Quiz dla widzów, czytelników albo Twojej społeczności.`,
-  },
-] as const;
-
-// What myPolitics has behind it, from its own numbers.
-export const EDITOR_LANDING_FACTS = [
-  {
-    id: "takers",
-    value: msg`1,5 mln+`,
-    text: msg`osób rozwiązało Quiz Tożsamościowy myPolitics`,
-  },
-  {
-    id: "election-week",
-    value: msg`100 000+`,
-    text: msg`osób w tygodniu przed wyborami w 2019 roku`,
-  },
-  {
-    id: "since",
-    value: msg`Od 2018`,
-    text: msg`pomagamy ludziom poznać własne poglądy`,
   },
 ] as const;

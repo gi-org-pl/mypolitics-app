@@ -149,7 +149,7 @@ const TEACHER_QUIZZES: LandingQuizSpec[] = [
 // Organisations: a local campaign on the energy transition.
 export const ENERGY_QUIZ: LandingQuizSpec = {
   slug: "energia-dla-gminy",
-  title: "Jaka energia dla naszej gminy?",
+  title: "Skąd energia dla naszej gminy?",
   useCase: msg`Kampania lokalna: mieszkańcy sprawdzają, czy bliżej im do szybkiej transformacji, czy do ostrożnych zmian.`,
   orientations: [
     identity("prosument", "Prosument", "#C9A227", "fa-solar-panel"),
