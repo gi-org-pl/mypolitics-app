@@ -4,13 +4,13 @@ import { flushSync } from "react-dom";
 import { SWIPE_CARD_ATTRIBUTE } from "@/constants/survey-swipe";
 import type { Survey, SurveyQuestion } from "@/types/survey";
 import type { SwipeDirection, SwipePoint } from "@/types/survey-swipe";
-import { createSwipeMotion } from "@/utils/survey/swipe/createSwipeMotion";
 import { getSwipeAnswers } from "@/utils/survey/swipe/getSwipeAnswers";
-import { scheduleSwipeDemo } from "@/utils/survey/swipe/scheduleSwipeDemo";
 import { swipeDemoSeenFlag } from "@/utils/survey/swipe/swipeFlags";
 import { trackSwipe } from "@/utils/survey/swipe/trackSwipe";
 import { useCanSwipe } from "@/utils/survey/swipe/useCanSwipe";
 import { useIsSwipeOn } from "@/utils/survey/swipe/useIsSwipeOn";
+import { createSwipeMotion } from "@/utils/survey/swipe-motion/createSwipeMotion";
+import { scheduleSwipeDemo } from "@/utils/survey/swipe-motion/scheduleSwipeDemo";
 
 interface AnswerSwipe {
   survey: Survey;

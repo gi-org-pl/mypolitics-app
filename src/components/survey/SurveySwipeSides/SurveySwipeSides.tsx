@@ -1,6 +1,6 @@
 import { SWIPE_DIRECTIONS } from "@/constants/survey-swipe";
-import { drawSwipeGlow } from "@/utils/survey/swipe/glow/drawSwipeGlow";
-import { getStillSwipeGlow } from "@/utils/survey/swipe/glow/getStillSwipeGlow";
+import { drawSwipeGlow } from "@/utils/survey/swipe-glow/drawSwipeGlow";
+import { getStillSwipeGlow } from "@/utils/survey/swipe-glow/getStillSwipeGlow";
 
 const GLOWS = SWIPE_DIRECTIONS.map((direction) =>
   getStillSwipeGlow(direction, 1),

@@ -26,15 +26,14 @@ import type {
   SwipeRest,
 } from "@/types/survey-swipe";
 import { isMotionReduced } from "@/utils/motion/isMotionReduced";
-
+import { getSwipeDirection } from "@/utils/survey/swipe/getSwipeDirection";
+import { getSwipeReach } from "@/utils/survey/swipe/getSwipeReach";
+import { getSwipeThreshold } from "@/utils/survey/swipe/getSwipeThreshold";
+import { swipeGlow } from "@/utils/survey/swipe-glow/swipeGlow";
 import { clearSwipeFrame } from "./clearSwipeFrame";
 import { createFrameLoop } from "./createFrameLoop";
 import { drawSwipeFrame } from "./drawSwipeFrame";
 import { getLeavingCourse } from "./getLeavingCourse";
-import { getSwipeDirection } from "./getSwipeDirection";
-import { getSwipeReach } from "./getSwipeReach";
-import { getSwipeThreshold } from "./getSwipeThreshold";
-import { swipeGlow } from "./glow/swipeGlow";
 import { stepSpring } from "./stepSpring";
 
 const MIDDLE: SwipePoint = { x: 0, y: 0 };

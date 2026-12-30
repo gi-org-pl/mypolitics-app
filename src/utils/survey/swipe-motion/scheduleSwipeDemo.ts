@@ -2,8 +2,8 @@ import { SWIPE_DEMO_DELAY_MS } from "@/constants/survey-swipe";
 import type { SwipeMotion } from "@/types/survey-swipe";
 import { isBehindDialog } from "@/utils/survey/shortcuts/isBehindDialog";
 
-import { isSwipeLocked } from "./isSwipeLocked";
-import { swipeDemoSeenFlag } from "./swipeFlags";
+import { isSwipeLocked } from "@/utils/survey/swipe/isSwipeLocked";
+import { swipeDemoSeenFlag } from "@/utils/survey/swipe/swipeFlags";
 
 // Shows once, a moment after the question is there, how the card moves to each
 // side. Any press or key ends it, and it gives no answer. It waits for a
