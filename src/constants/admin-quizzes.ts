@@ -1,7 +1,10 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
-import { SURVEY_REVIEW_STATUSES } from "@/constants/admin";
+import {
+  CLOSED_QUIZ_STATUSES,
+  SURVEY_REVIEW_STATUSES,
+} from "@/constants/admin";
 import {
   QUIZ_OPTION_COLORS,
   type QuizFilterOption,
@@ -39,7 +42,7 @@ export const ADMIN_QUIZ_TABS: readonly AdminQuizTabEntry[] = [
   {
     value: "closed",
     label: msg`Zamknięte`,
-    statuses: ["REJECTED", "REMOVED", "NEWER_VERSION_PUBLISHED"],
+    statuses: CLOSED_QUIZ_STATUSES,
   },
   { value: "all", label: msg`Wszystkie`, statuses: SURVEY_REVIEW_STATUSES },
 ];

@@ -5,7 +5,7 @@ import type { DeclaredGender } from "@/types/orientation";
 import type { EducationLevel, ResidenceAreaSize } from "@/types/survey";
 
 // The labels of the options. The values and their order are
-// `DEMOGRAPHICS_VALUES`; an age is labelled with its own number.
+// `DEMOGRAPHICS_VALUES`; the ages are labelled by `DEMOGRAPHICS_AGE_RANGES`.
 export const GENDER_LABELS: Record<DeclaredGender, MessageDescriptor> = {
   female: msg`Kobieta`,
   male: msg`Mężczyzna`,

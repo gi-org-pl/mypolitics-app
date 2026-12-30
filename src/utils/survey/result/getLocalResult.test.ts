@@ -79,7 +79,7 @@ describe("getLocalResult()", () => {
     const withDemographics = leaveSessionDemographics(
       survey,
       setSessionDemographics(survey, answered, {
-        age: "42",
+        age: "105",
         gender: "female",
         residenceAreaSize: "village",
         education: "higher",

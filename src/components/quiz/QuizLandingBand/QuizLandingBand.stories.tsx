@@ -72,7 +72,7 @@ export const WithLogo: Story = {
       name: "Wyborczy 2023",
       questions,
       averageFinishTime: 16,
-      totalSolvedSurveys: 40_512,
+      totalSolvedSurveys: 1,
     }),
   },
 };
@@ -84,7 +84,7 @@ export const LongName: Story = {
       name: "Polskie lata 90. - do której partii transformacji byłoby Ci najbliżej",
       questions: questions.slice(0, 60),
       averageFinishTime: 8,
-      totalSolvedSurveys: 25_400,
+      totalSolvedSurveys: 3,
     }),
   },
 };

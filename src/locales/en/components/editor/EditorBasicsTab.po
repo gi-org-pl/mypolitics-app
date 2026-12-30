@@ -10,6 +10,16 @@ msgstr ""
 msgid "Plik nie został wysłany"
 msgstr "The file was not uploaded"
 
+msgid "Zastąp treść quizu"
+msgstr "Replace the quiz content"
+
+msgid "Wybierz plik"
+msgstr "Choose a file"
+
+#. placeholder {0}: draft.orientations.length
+msgid "{0, plural, one {# orientacja} few {# orientacje} many {# orientacji} other {# orientacji}}"
+msgstr "{0, plural, one {# orientation} other {# orientations}}"
+
 msgid "Obrazy"
 msgstr "Images"
 
@@ -19,8 +29,23 @@ msgstr "Description"
 msgid "Osie"
 msgstr "Axes"
 
+#. placeholder {0}: picked.fileName
+msgid "Z pliku {0}"
+msgstr "From {0}"
+
+#. placeholder {0}: replacement.fileName
+msgid "Quiz ma teraz treść z pliku {0}."
+msgstr "The quiz now has the content of {0}."
+
 msgid "Baner (opcjonalnie)"
 msgstr "Banner (optional)"
+
+#. placeholder {0}: draft.questions.length
+msgid "{0, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}"
+msgstr "{0, plural, one {# question} other {# questions}}"
+
+msgid "Teraz"
+msgstr "Now"
 
 msgid "Nowa oś"
 msgstr "New axis"
@@ -28,14 +53,36 @@ msgstr "New axis"
 msgid "Logo (opcjonalnie)"
 msgstr "Logo (optional)"
 
+msgid "Zmieni się tylko ten szkic, nie quiz, z którego pochodzi plik."
+msgstr "Only this draft changes, not the quiz the file comes from."
+
+msgid "Bez tytułu"
+msgstr "Untitled"
+
 msgid "Logo musi być plikiem SVG"
 msgstr "The logo has to be an SVG file"
 
+msgctxt "redo an edit"
+msgid "Ponów"
+msgstr "Redo"
+
+msgid "Cofnij"
+msgstr "Undo"
+
+msgid "Przesuń, aby zastąpić"
+msgstr "Slide to replace"
+
 msgid "Nie udało się wczytać obrazu z tego adresu"
 msgstr "Could not load an image from this address"
+
+msgid "Zastąpić treść quizu?"
+msgstr "Replace the quiz content?"
 
 msgid "Języki"
 msgstr "Languages"
 
 msgid "Adres musi zaczynać się od https://"
 msgstr "Address must start with https://"
+
+msgid "Wróciła poprzednia treść."
+msgstr "The previous content is back."

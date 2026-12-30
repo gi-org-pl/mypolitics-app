@@ -7,21 +7,19 @@ import type { SurveyInfoProps } from "./SurveyInfo.types";
 import { SurveyOptions } from "./SurveyOptions/SurveyOptions";
 import { SurveySavedNote } from "./SurveySavedNote/SurveySavedNote";
 import { SurveyShortcutNote } from "./SurveyShortcutNote/SurveyShortcutNote";
-import { useSavedNotice } from "./utils/useSavedNotice";
-import { useSavedStatus } from "./utils/useSavedStatus";
+import { useIsProgressSaved } from "./utils/useIsProgressSaved";
 
 // The quiet line under the card of the questionnaire, while questions are
-// asked: whether the answers are saved, the key that shows the shortcuts, and
-// the options of the quiz: the checkpoints where the quiz is long enough for
-// one, and answering by swiping where the quiz and the device have it.
+// asked: that the answers are saved, unless the browser does not keep them,
+// the key that shows the shortcuts, and the options of the quiz: the
+// checkpoints where the quiz is long enough for one, and answering by swiping
+// where the quiz and the device have it.
 //
-// The line is as high as two lines of text from the start, so a longer text
-// of the save moves nothing.
+// The line has a height of its own, so a note that goes moves nothing.
 export const SurveyInfo = ({ survey }: SurveyInfoProps) => {
   const { session, turnCheckpointsOn, turnCheckpointsOff } =
     useSurveySession(survey);
-  const status = useSavedStatus(survey, session);
-  const notice = useSavedNotice(status, session.entries.length);
+  const isSaved = useIsProgressSaved(survey, session);
   const hasCheckpoints = canHaveCheckpoints(survey);
   const canSwipe = useCanSwipe(survey);
   const hasOptions = hasCheckpoints || canSwipe;
@@ -34,7 +32,7 @@ export const SurveyInfo = ({ survey }: SurveyInfoProps) => {
         hasOptions ? "md:pr-2" : "pr-4 md:pr-6"
       }`}
     >
-      <SurveySavedNote status={status} {...notice} />
+      {isSaved && <SurveySavedNote />}
       <div className="ml-auto flex shrink-0 items-center gap-2">
         <SurveyShortcutNote />
         {hasOptions && (

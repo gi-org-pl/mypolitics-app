@@ -100,6 +100,15 @@ body {
   initial-value: 0px;
 }
 
+/* How far the background of a quiz has got from one picture to the next, read
+   by both pictures. Its value at rest is the end, so the new picture is whole
+   from the moment the animation is over. */
+@property --quiz-background-fade {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
 /* What can be pressed shows it, in the whole app at once. Tailwind gives a
    button the arrow of plain text, so without this rule every button would
    need a class of its own; one that is dragged, or is off, keeps the cursor

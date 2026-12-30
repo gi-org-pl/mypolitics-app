@@ -1,3 +1,6 @@
+import type { MessageDescriptor } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
+
 import type { DeclaredGender } from "@/types/orientation";
 import type {
   DemographicsFieldId,
@@ -86,8 +89,32 @@ export const DEMOGRAPHICS_FIELD_IDS: readonly DemographicsFieldId[] = [
   "education",
 ];
 
+// The ages a quiz stored before the age was asked as a range: one per year.
 export const DEMOGRAPHICS_MIN_AGE = 13;
 export const DEMOGRAPHICS_MAX_AGE = 99;
+
+// The age is asked as a range and handed in as its code. The codes start at
+// 101 because the API takes any whole number from 13 to 120 as an age, and
+// the rows stored so far hold the exact ages this app offered, up to 99. A
+// code cannot be taken for one of those. `oldest` is the oldest age of its
+// range.
+export const DEMOGRAPHICS_AGE_RANGES: readonly {
+  code: string;
+  label: MessageDescriptor;
+  oldest: number;
+}[] = [
+  { code: "101", label: msg`15 lat lub mniej`, oldest: 15 },
+  { code: "102", label: msg`16-17 lat`, oldest: 17 },
+  { code: "103", label: msg`18-29 lat`, oldest: 29 },
+  { code: "104", label: msg`30-39 lat`, oldest: 39 },
+  { code: "105", label: msg`40-49 lat`, oldest: 49 },
+  { code: "106", label: msg`50-59 lat`, oldest: 59 },
+  {
+    code: "107",
+    label: msg`60 lat lub więcej`,
+    oldest: Number.POSITIVE_INFINITY,
+  },
+];
 
 export const DEMOGRAPHICS_GENDERS: readonly DeclaredGender[] = [
   "female",
@@ -112,15 +139,11 @@ export const DEMOGRAPHICS_EDUCATION_LEVELS: readonly EducationLevel[] = [
 ];
 
 // The values the API accepts, in the order they are shown, and nothing else.
-// There is no "under 18" value: the age list has one value per year.
 export const DEMOGRAPHICS_VALUES: Record<
   DemographicsFieldId,
   readonly string[]
 > = {
-  age: Array.from(
-    { length: DEMOGRAPHICS_MAX_AGE - DEMOGRAPHICS_MIN_AGE + 1 },
-    (_, index) => String(DEMOGRAPHICS_MIN_AGE + index),
-  ),
+  age: DEMOGRAPHICS_AGE_RANGES.map(({ code }) => code),
   gender: DEMOGRAPHICS_GENDERS,
   residenceAreaSize: DEMOGRAPHICS_RESIDENCE_AREA_SIZES,
   education: DEMOGRAPHICS_EDUCATION_LEVELS,

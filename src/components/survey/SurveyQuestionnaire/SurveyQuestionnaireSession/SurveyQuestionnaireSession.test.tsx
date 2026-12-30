@@ -44,7 +44,7 @@ const EMAIL_HEADING = "Zapisz swoje wyniki!";
 const CONSENT =
   "Wyrażam zgodę na przetwarzanie moich danych osobowych w celu przesyłania mi treści marketingowych przez Fundację Generacja Innowacja.";
 const ADULT: DemographicsValues = {
-  age: "27",
+  age: "103",
   gender: "female",
   residenceAreaSize: "city_below_200k",
   education: "higher",
@@ -789,7 +789,7 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(createResult).not.toHaveBeenCalled();
     });
 
-    it.each([["13"], ["16"], ["17"]])(
+    it.each([["101"], ["102"]])(
       "shows results calculation after demographics for a taker who picked an age under 18: %s",
       (age) => {
         const given = renderScreen(
@@ -816,9 +816,9 @@ describe("<SurveyQuestionnaireSession />", () => {
       },
     );
 
-    it("shows the card for a taker of 18", () => {
+    it("shows the card for a taker of 18 or more", () => {
       const { getSession } = renderScreen(
-        onQuestion(ALL_DONE, { demographics: { ...ADULT, age: "18" } }),
+        onQuestion(ALL_DONE, { demographics: { ...ADULT, age: "103" } }),
       );
 
       fireEvent.click(getResultsButton());
@@ -860,13 +860,13 @@ describe("<SurveyQuestionnaireSession />", () => {
 
       expect(getSession().phase).toBe("demographics");
 
-      chooseAge("17");
+      chooseAge("16-17 lat");
       fireEvent.click(getResultsButton());
 
       expect(getSession()).toMatchObject({
         phase: "results-calculation",
         email: null,
-        demographics: { ...ADULT, age: "17" },
+        demographics: { ...ADULT, age: "102" },
       });
       expect(queryEmailCard()).not.toBeInTheDocument();
       expect(requestResultLink).not.toHaveBeenCalled();
@@ -916,7 +916,7 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(queryEmailCard()).not.toBeInTheDocument();
       expect(
         screen.getByRole("button", { name: "Wiek" }),
-      ).toHaveAccessibleDescription("27");
+      ).toHaveAccessibleDescription("18-29 lat");
 
       finishChange();
       fireEvent.click(getResultsButton());

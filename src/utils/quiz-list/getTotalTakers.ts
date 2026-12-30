@@ -1,16 +1,11 @@
-import { QUIZ_CARD_FACTS } from "@/constants/quiz-card-facts";
+import { LEGACY_QUIZ_TAKERS } from "@/constants/legacy-quiz-takers";
 
-// How many times a quiz was solved in all: what the API counts and what was
-// solved on the old site (`QUIZ_CARD_FACTS`). Nothing when neither is known.
+// How many times a quiz was filled in all: what the API counts and what the
+// old site counted (`LEGACY_QUIZ_TAKERS`). Nothing when neither is known.
 export const getTotalTakers = (
   slug: string,
   countedByApi?: number,
-): number | undefined => {
-  const earlierTakers = Object.hasOwn(QUIZ_CARD_FACTS, slug)
-    ? QUIZ_CARD_FACTS[slug].earlierTakers
-    : undefined;
-
-  if (earlierTakers === undefined) return countedByApi;
-
-  return earlierTakers + (countedByApi ?? 0);
-};
+): number | undefined =>
+  Object.hasOwn(LEGACY_QUIZ_TAKERS, slug)
+    ? LEGACY_QUIZ_TAKERS[slug] + (countedByApi ?? 0)
+    : countedByApi;

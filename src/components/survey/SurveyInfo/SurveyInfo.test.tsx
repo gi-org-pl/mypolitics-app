@@ -15,8 +15,7 @@ import { SurveyInfo } from "./SurveyInfo";
 
 // The dialog is a chunk of its own; its first load in a test takes a while.
 const LAZY_LOAD_MS = 10_000;
-const WAITING = "Zapis w tej przeglądarce";
-const SAVED = "Zapisano w tej przeglądarce";
+const SAVED = "Zapisano lokalnie";
 
 const createLongQuiz = () =>
   createNineQuestionSurvey({ id: crypto.randomUUID() });
@@ -54,22 +53,41 @@ describe("<SurveyInfo />", () => {
   });
 
   afterEach(() => {
+    vi.restoreAllMocks();
     vi.unstubAllGlobals();
     localStorage.clear();
   });
 
-  it("says the quiz is saved only once an answer is", () => {
+  it("says the quiz is saved, and does not change after an answer", () => {
+    const survey = createLongQuiz();
+    const { container, skipNext } = renderInfo(
+      survey,
+      createStartedSession(survey),
+    );
+    const before = container.innerHTML;
+
+    expect(screen.getByText(SAVED)).toBeVisible();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+
+    skipNext();
+
+    expect(container.innerHTML).toBe(before);
+  });
+
+  it("says nothing about saving when the browser refuses it, and keeps the rest", () => {
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("Full", "QuotaExceededError");
+    });
+
     const survey = createLongQuiz();
     const { skipNext } = renderInfo(survey, createStartedSession(survey));
 
-    expect(screen.getByText(WAITING)).toBeVisible();
     expect(screen.queryByText(SAVED)).not.toBeInTheDocument();
 
     skipNext();
 
-    expect(screen.getAllByText(SAVED)[0]).toBeVisible();
-    expect(screen.queryByText(WAITING)).not.toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent(SAVED);
+    expect(screen.queryByText(SAVED)).not.toBeInTheDocument();
+    expect(getOptionsButton()).toBeVisible();
   });
 
   it("shows the key of the shortcuts", () => {
@@ -85,7 +103,7 @@ describe("<SurveyInfo />", () => {
     const { getSession } = renderInfo(survey, createSession(survey));
 
     expect(getSession().phase).toBe("category-select");
-    expect(screen.getByText(WAITING)).toBeVisible();
+    expect(screen.getByText(SAVED)).toBeVisible();
   });
 
   it("is gone after the last question", () => {
@@ -107,7 +125,7 @@ describe("<SurveyInfo />", () => {
 
     renderInfo(survey, createStartedSession(survey));
 
-    expect(screen.getByText(WAITING)).toBeVisible();
+    expect(screen.getByText(SAVED)).toBeVisible();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 

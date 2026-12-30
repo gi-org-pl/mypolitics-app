@@ -10,5 +10,6 @@ export interface PillTabsProps<Value extends string = string> {
   label: string; // the name of the tab list. Passed translated
   tabs: PillTab<Value>[];
   value: Value; // the tab that is chosen
+  isCompact?: boolean; // three short labels, which stay in one row on a phone
   onChange: (value: Value) => void;
 }

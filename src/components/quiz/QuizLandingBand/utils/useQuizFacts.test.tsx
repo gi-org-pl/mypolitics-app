@@ -2,13 +2,18 @@ import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { act, renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { messages as enMessages } from "@/locales/en/messages";
 import { messages as plMessages } from "@/locales/pl/messages";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
 import { useQuizFacts } from "./useQuizFacts";
+
+// Numbers of its own: the ones of the old site are read again before the switch.
+vi.mock("@/constants/legacy-quiz-takers", () => ({
+  LEGACY_QUIZ_TAKERS: { "eurowyborczy-2024": 132_998 },
+}));
 
 const i18n = setupI18n({
   locale: "pl",
@@ -103,7 +108,7 @@ describe("useQuizFacts()", () => {
           }),
           "eurowyborczy-2024",
         ),
-      ).toEqual(["5 pytań", "40 000+ rozwiązań"]);
+      ).toEqual(["5 pytań", "133 000+ rozwiązań"]);
     });
   });
 

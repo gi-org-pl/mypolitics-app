@@ -18,7 +18,7 @@ const FIELD_NAMES = [
   "Wykształcenie",
 ];
 const COMPLETE: DemographicsValues = {
-  age: "27",
+  age: "103",
   gender: "prefer_not_to_share",
   residenceAreaSize: "city_below_200k",
   education: "higher",
@@ -142,7 +142,7 @@ describe("<SurveyQuestionnaireDemographics />", () => {
     it("shows the values the session holds", () => {
       renderPhase(COMPLETE);
 
-      expect(getField("Wiek")).toHaveAccessibleDescription("27");
+      expect(getField("Wiek")).toHaveAccessibleDescription("18-29 lat");
       expect(getField("Płeć")).toHaveAccessibleDescription("Wolę nie podawać");
       expect(
         getField("Wielkość miejsca zamieszkania"),
@@ -155,15 +155,15 @@ describe("<SurveyQuestionnaireDemographics />", () => {
     it("passes a pick to setDemographics", () => {
       const { getSession } = renderPhase();
 
-      choose("Wiek", "13");
+      choose("Wiek", "15 lat lub mniej");
       choose("Wykształcenie", "Zasadnicze zawodowe");
 
       expect(getSession().demographics).toEqual({
-        age: "13",
+        age: "101",
         education: "basic_vocational",
       });
       expect(getSession().phase).toBe("demographics");
-      expect(getField("Wiek")).toHaveAccessibleDescription("13");
+      expect(getField("Wiek")).toHaveAccessibleDescription("15 lat lub mniej");
     });
   });
 
@@ -193,7 +193,7 @@ describe("<SurveyQuestionnaireDemographics />", () => {
     it("turns it on at the fourth pick", () => {
       renderPhase({ ...COMPLETE, age: undefined });
 
-      choose("Wiek", "99");
+      choose("Wiek", "60 lat lub więcej");
 
       expect(getResultsButton()).toBeEnabled();
     });
@@ -216,7 +216,7 @@ describe("<SurveyQuestionnaireDemographics />", () => {
   describe('when "Pomiń" is pressed', () => {
     it.each([
       ["nothing", {}],
-      ["some fields", { age: "40", gender: "male" }],
+      ["some fields", { age: "105", gender: "male" }],
       ["all fields", COMPLETE],
     ] satisfies [string, DemographicsValues][])(
       "leaves as not given with %s picked, and keeps the values",

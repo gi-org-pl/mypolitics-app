@@ -31,7 +31,7 @@ describe("useAdminQuizFilterGroups()", () => {
       ["Temat", 3, true],
     ]);
     expect(topics.find(({ value }) => value === "history")?.count).toBe(1);
-    expect(specialTags).toHaveLength(5);
+    expect(specialTags).toHaveLength(6);
     expect(types.map(({ count }) => count)).toEqual([0, 1]);
   });
 

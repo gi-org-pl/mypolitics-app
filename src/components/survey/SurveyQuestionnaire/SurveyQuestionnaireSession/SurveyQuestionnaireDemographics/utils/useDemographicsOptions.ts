@@ -3,10 +3,10 @@ import { useMemo } from "react";
 
 import type { SurveyDemographicsProps } from "@/components/survey/SurveyDemographics/SurveyDemographics.types";
 import {
+  DEMOGRAPHICS_AGE_RANGES,
   DEMOGRAPHICS_EDUCATION_LEVELS,
   DEMOGRAPHICS_GENDERS,
   DEMOGRAPHICS_RESIDENCE_AREA_SIZES,
-  DEMOGRAPHICS_VALUES,
 } from "@/constants/survey";
 
 import {
@@ -27,7 +27,10 @@ export const useDemographicsOptions =
     // itself is what the lists depend on.
     return useMemo(
       () => ({
-        age: DEMOGRAPHICS_VALUES.age.map((value) => ({ value, label: value })),
+        age: DEMOGRAPHICS_AGE_RANGES.map(({ code, label }) => ({
+          value: code,
+          label: i18n._(label),
+        })),
         gender: DEMOGRAPHICS_GENDERS.map((value) => ({
           value,
           label: i18n._(GENDER_LABELS[value]),

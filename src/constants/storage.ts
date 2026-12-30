@@ -28,3 +28,6 @@ export const STALE_CHUNK_RELOAD_STORAGE_KEY = "mypolitics:stale-chunk-reload";
 // card show how it moves. Both hold for every quiz.
 export const SWIPE_OFF_STORAGE_KEY = "mypolitics:swipe-off";
 export const SWIPE_DEMO_SEEN_STORAGE_KEY = "mypolitics:swipe-demo-seen";
+
+// Written and removed at once, to see whether the browser keeps a write.
+export const STORAGE_PROBE_KEY = "mypolitics:storage-probe";

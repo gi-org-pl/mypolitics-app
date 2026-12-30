@@ -7,9 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Zapis w tej przeglądarce"
-msgstr "Saves in this browser"
-
 msgid "Zamknij okno"
 msgstr "Close dialog"
 
@@ -28,8 +25,5 @@ msgstr "Options"
 msgid "Skróty"
 msgstr "Shortcuts"
 
-msgid "Brak zapisu w przeglądarce"
-msgstr "Not saved in this browser"
-
-msgid "Zapisano w tej przeglądarce"
-msgstr "Saved in this browser"
+msgid "Zapisano lokalnie"
+msgstr "Saved locally"
