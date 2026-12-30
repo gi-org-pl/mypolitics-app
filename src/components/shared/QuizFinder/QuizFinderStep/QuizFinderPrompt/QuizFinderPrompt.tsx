@@ -7,6 +7,10 @@ import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
+import {
+  PROMPT_CLASS_NAME,
+  PROMPT_PLACE_CLASS_NAME,
+} from "../../QuizFinder.constants";
 import { QuizFinderIllustration } from "./QuizFinderIllustration/QuizFinderIllustration";
 import type { QuizFinderPromptProps } from "./QuizFinderPrompt.types";
 
@@ -26,7 +30,7 @@ export const QuizFinderPrompt = ({
   const { t } = useLingui();
 
   return (
-    <div ref={ref} className="flex min-w-0 flex-col gap-3">
+    <div ref={ref} className={PROMPT_CLASS_NAME}>
       <div className="flex items-center gap-3">
         <Button
           type="outlined"
@@ -44,7 +48,7 @@ export const QuizFinderPrompt = ({
             style={getIconMaskStyle(arrowLeftIcon)}
           />
         </Button>
-        <p className="shrink-0 grow text-sm leading-5 whitespace-nowrap text-gi-primary">
+        <p className={`${PROMPT_PLACE_CLASS_NAME} text-gi-primary`}>
           <Trans>
             pytanie {position} z {count}
           </Trans>

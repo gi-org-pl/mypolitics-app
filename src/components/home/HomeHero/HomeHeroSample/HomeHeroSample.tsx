@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 
 import { clamp } from "@/utils/number/clamp";
 
+import { SAMPLE_CARD_CLASS_NAME } from "../HomeHero.constants";
 import type { HomeHeroSampleProps } from "./HomeHeroSample.types";
 import { HomeHeroSampleExample } from "./HomeHeroSampleExample/HomeHeroSampleExample";
 import { HomeHeroSampleSizer } from "./HomeHeroSampleSizer/HomeHeroSampleSizer";
@@ -29,7 +30,7 @@ export const HomeHeroSample = ({
     <figure
       ref={ref}
       aria-label={t`Przykładowy wynik`}
-      className="flex w-full min-w-0 overflow-hidden rounded-3xl border border-white/20 bg-mp-dark-teal/80 p-5 max-[360px]:p-4 lg:w-95 lg:shrink-0"
+      className={SAMPLE_CARD_CLASS_NAME}
     >
       <div aria-hidden="true" className="grid w-full min-w-0 grid-cols-1">
         <HomeHeroSampleSizer

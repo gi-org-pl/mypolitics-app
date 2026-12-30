@@ -3,7 +3,7 @@ import { OrientationAvatar } from "@/components/shared/OrientationAvatar/Orienta
 import {
   SAMPLE_BAR_LINE_CLASS_NAME,
   SAMPLE_NAME_CLASS_NAME,
-} from "../HomeHeroSample.constants";
+} from "../../HomeHero.constants";
 import type { HomeHeroSampleSizerProps } from "./HomeHeroSampleSizer.types";
 
 // The unseen layout that gives the card its height: the first example - the

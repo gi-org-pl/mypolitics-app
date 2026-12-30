@@ -1,6 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
 
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
+import {
+  QUIZ_ABOUT_CLASS_NAME,
+  QUIZ_ABOUT_COLUMNS_CLASS_NAME,
+} from "@/constants/quiz-landing-layout";
 import { getQuizDescription } from "@/utils/survey/getQuizDescription";
 
 import type { QuizAboutProps } from "./QuizAbout.types";
@@ -21,12 +25,9 @@ export const QuizAbout = ({ survey }: QuizAboutProps) => {
   if (!hasDescription && authors.length === 0) return null;
 
   return (
-    <section
-      aria-label={t`O quizie`}
-      className="w-full bg-white py-10 md:py-14"
-    >
+    <section aria-label={t`O quizie`} className={QUIZ_ABOUT_CLASS_NAME}>
       <div className={QUIZ_LANDING_CONTAINER_CLASS_NAME}>
-        <div className="flex flex-col gap-6 md:gap-8 lg:flex-row lg:justify-between lg:gap-12">
+        <div className={QUIZ_ABOUT_COLUMNS_CLASS_NAME}>
           {hasDescription && <QuizAboutDescription text={description} />}
           {authors.length > 0 && (
             <QuizAboutAuthors authors={authors} isBesideText={hasDescription} />

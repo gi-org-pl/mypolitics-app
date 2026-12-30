@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react";
 
+import { QUIZ_BAND_NAME_CLASS_NAME } from "@/constants/quiz-landing-layout";
 import { toTrimmedText } from "@/utils/text/toTrimmedText";
 
 import {
@@ -25,7 +26,7 @@ export const QuizLandingBandTitle = ({
 
   return logo === undefined ? (
     <Element
-      className={`font-(family-name:--font-family-poppins) font-bold wrap-break-word text-white ${TITLE_TEXT_CLASS_NAMES[size]}`}
+      className={`${QUIZ_BAND_NAME_CLASS_NAME} ${TITLE_TEXT_CLASS_NAMES[size]}`}
     >
       {toTrimmedText(name) ?? i18n._(QUIZ_NAME_FALLBACK)}
     </Element>

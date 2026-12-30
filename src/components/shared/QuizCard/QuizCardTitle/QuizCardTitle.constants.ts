@@ -1,13 +1,10 @@
 import type { QuizCardLayout } from "../QuizCard.types";
 
-// The name wraps rather than being cut: 24/32 px on a tile from the tablet
-// up, 20/28 px below, 16/22 px on a phone row, 20/28 px in the brand's
-// colour on a featured card.
-export const TITLE_CLASS_NAMES: Record<QuizCardLayout, string> = {
-  tile: "min-w-0 font-(family-name:--font-family-poppins) text-xl leading-7 font-bold wrap-break-word text-white md:text-2xl md:leading-8",
-  row: "min-w-0 font-(family-name:--font-family-poppins) text-base leading-5.5 font-bold wrap-break-word text-gi-primary",
-  featured:
-    "min-w-0 font-(family-name:--font-family-poppins) text-xl leading-7 font-bold wrap-break-word text-gi-primary",
+// White on a tile's picture, in the brand's colour on a light surface.
+export const TONE_CLASS_NAMES: Record<QuizCardLayout, string> = {
+  tile: "text-white",
+  row: "text-gi-primary",
+  featured: "text-gi-primary",
 };
 
 // The logos are drawn in the brand's colour: white on a tile's picture, as

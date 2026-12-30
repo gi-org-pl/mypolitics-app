@@ -1,10 +1,9 @@
 import { useLingui } from "@lingui/react";
 
 import { QuizThumbnail } from "@/components/shared/QuizThumbnail/QuizThumbnail";
-
 import { readQuizText } from "@/utils/quiz-catalogue/readQuizText";
 
-import { STACK_POSITION_CLASS_NAMES } from "./HomeQuizzesTileStack.constants";
+import { HOME_QUIZZES_STACK_CLASS_NAMES } from "../../../HomeQuizzes.constants";
 import type { HomeQuizzesTileStackProps } from "./HomeQuizzesTileStack.types";
 
 // The picture of the tile's phone row: three pictures of other quizzes laid
@@ -24,7 +23,7 @@ export const HomeQuizzesTileStack = ({
       {pictures.map(({ key, quiz, offset }, index) => (
         <span
           key={key}
-          className={`absolute flex rounded-xl ring-2 ring-gi-ash ${STACK_POSITION_CLASS_NAMES[index] ?? ""}`}
+          className={`absolute flex rounded-xl ring-2 ring-gi-ash ${HOME_QUIZZES_STACK_CLASS_NAMES[index] ?? ""}`}
         >
           <QuizThumbnail
             slug={quiz.slug}

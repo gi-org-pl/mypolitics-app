@@ -12,6 +12,7 @@ import {
 import { HeroAddressRedirect } from "@/components/quiz/HeroAddressRedirect/HeroAddressRedirect";
 import { QuizClientHead } from "@/components/quiz/QuizClientHead/QuizClientHead";
 import { QuizLanding } from "@/components/quiz/QuizLanding/QuizLanding";
+import { QuizLandingContentSkeleton } from "@/components/quiz/QuizLanding/QuizLandingContentSkeleton/QuizLandingContentSkeleton";
 import { QuizLandingLoading } from "@/components/quiz/QuizLanding/QuizLandingLoading/QuizLandingLoading";
 import { Error404 } from "@/components/shared/Error404/Error404";
 import { SITE_NAME } from "@/constants/document";
@@ -103,7 +104,12 @@ export default function QuizLandingPage({
     return (
       <HeroAddressRedirect
         toPath={PATHS.quiz}
-        fallback={<QuizLandingLoading />}
+        fallback={
+          <>
+            <QuizLandingLoading />
+            <QuizLandingContentSkeleton />
+          </>
+        }
       />
     );
   }

@@ -4,20 +4,22 @@ import { useId } from "react";
 import { MotionPauseButton } from "@/components/shared/MotionPauseButton/MotionPauseButton";
 import { QuizEmptyState } from "@/components/shared/QuizEmptyState/QuizEmptyState";
 import { QuizGrid } from "@/components/shared/QuizGrid/QuizGrid";
+import { QuizGridSkeleton } from "@/components/shared/QuizGridSkeleton/QuizGridSkeleton";
 import { QuizListPlaceholder } from "@/components/shared/QuizListPlaceholder/QuizListPlaceholder";
 import { QuizToolbar } from "@/components/shared/QuizToolbar/QuizToolbar";
 import { getTabPanelIdentity } from "@/utils/dom/getTabPanelIdentity";
 import { useQuizCountMessage } from "@/utils/quiz-list/useQuizCountMessage";
 
-import { PLACEHOLDER_COUNT } from "./HomeQuizzes.constants";
+import { HOME_GRID_LENGTH } from "./HomeQuizzes.constants";
 import type { HomeQuizzesProps } from "./HomeQuizzes.types";
 import { HomeQuizzesTile } from "./HomeQuizzesTile/HomeQuizzesTile";
+import { HomeQuizzesTileSkeleton } from "./HomeQuizzesTileSkeleton/HomeQuizzesTileSkeleton";
 import { useHomeQuizzes } from "./utils/useHomeQuizzes";
 
 // The "Quizy" section of the home page: the heading with the button that
 // stops the cards' movement, the toolbar shared with /quizzes, then the grid
 // of five quizzes closed by the tile of all quizzes, or the empty state when
-// the search and filters leave nothing; the grey shapes of the cards while
+// the search and filters leave nothing; the skeletons of the cards while
 // the quizzes are read. The list is the panel of the chosen category tab,
 // and how many quizzes match is announced as it changes. Creating a quiz has
 // a section of its own after this one.
@@ -65,28 +67,30 @@ export const HomeQuizzes = ({
           tabIndex={-1}
           className="outline-none"
         >
-          {status !== "ready" && (
-            <QuizListPlaceholder
-              status={status}
-              count={PLACEHOLDER_COUNT}
-              onRetry={onRetry}
-            />
-          )}
-          {status === "ready" && home.shown.length > 0 && (
-            <QuizGrid quizzes={home.shown}>
-              <HomeQuizzesTile
-                href={home.href}
-                count={home.count}
-                quizzes={home.pictures}
+          <QuizListPlaceholder
+            status={status}
+            onRetry={onRetry}
+            skeleton={
+              <QuizGridSkeleton count={HOME_GRID_LENGTH}>
+                <HomeQuizzesTileSkeleton />
+              </QuizGridSkeleton>
+            }
+          >
+            {home.shown.length > 0 ? (
+              <QuizGrid quizzes={home.shown}>
+                <HomeQuizzesTile
+                  href={home.href}
+                  count={home.count}
+                  quizzes={home.pictures}
+                />
+              </QuizGrid>
+            ) : (
+              <QuizEmptyState
+                query={home.filters.query}
+                onClear={home.clearFilters}
               />
-            </QuizGrid>
-          )}
-          {status === "ready" && home.shown.length === 0 && (
-            <QuizEmptyState
-              query={home.filters.query}
-              onClear={home.clearFilters}
-            />
-          )}
+            )}
+          </QuizListPlaceholder>
         </div>
       </div>
     </section>

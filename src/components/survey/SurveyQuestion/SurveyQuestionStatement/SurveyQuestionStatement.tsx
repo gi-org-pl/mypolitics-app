@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react";
 
+import { SURVEY_STATEMENT_CLASS_NAME } from "@/constants/survey-question";
 import { withKeys } from "@/utils/array/withKeys";
 
 import { EMPHASISED_PHRASES } from "./SurveyQuestionStatement.constants";
@@ -16,7 +17,9 @@ export const SurveyQuestionStatement = ({
   );
 
   return (
-    <p className="w-full rounded-3xl bg-gi-light-primary px-4 py-8 text-left text-lg leading-[21px] font-bold wrap-break-word text-white">
+    <p
+      className={`${SURVEY_STATEMENT_CLASS_NAME} text-left font-bold wrap-break-word text-white`}
+    >
       {withKeys(parts, (part) => part.text).map(({ item, key }) => (
         <span
           key={key}

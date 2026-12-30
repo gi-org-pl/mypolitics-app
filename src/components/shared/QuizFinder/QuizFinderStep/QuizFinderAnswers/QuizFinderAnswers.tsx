@@ -3,6 +3,10 @@ import { useLingui } from "@lingui/react";
 import { QuizOptionPicture } from "@/components/shared/QuizOptionPicture/QuizOptionPicture";
 import { SurveyAnswer } from "@/components/survey/SurveyAnswer/SurveyAnswer";
 
+import {
+  ANSWERS_CLASS_NAME,
+  LAST_ALONE_CLASS_NAME,
+} from "../../QuizFinder.constants";
 import type { QuizFinderAnswersProps } from "./QuizFinderAnswers.types";
 import { useAnswerFocus } from "./utils/useAnswerFocus";
 
@@ -36,14 +40,14 @@ export const QuizFinderAnswers = ({
       aria-label={label}
       onKeyDown={onKeyDown}
       onFocus={onFocus}
-      className="grid w-full grid-cols-1 gap-2 md:grid-cols-2"
+      className={ANSWERS_CLASS_NAME}
     >
       {answers.map((answer, index) => (
         <div
           key={answer.id}
           className={
             isLastAlone && index === answers.length - 1
-              ? "md:col-span-2"
+              ? LAST_ALONE_CLASS_NAME
               : undefined
           }
         >

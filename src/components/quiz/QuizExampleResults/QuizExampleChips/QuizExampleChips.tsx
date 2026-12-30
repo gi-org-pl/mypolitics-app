@@ -1,5 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 
+import { QUIZ_EXAMPLES_PICKER_CLASS_NAME } from "@/constants/quiz-landing-layout";
+
 import { QuizExampleChip } from "./QuizExampleChip/QuizExampleChip";
 import type { QuizExampleChipsProps } from "./QuizExampleChips.types";
 
@@ -17,7 +19,7 @@ export const QuizExampleChips = ({
     <div
       role="group"
       aria-label={t`Przykładowe wyniki`}
-      className="flex flex-wrap justify-center gap-4 py-1 md:gap-3"
+      className={QUIZ_EXAMPLES_PICKER_CLASS_NAME}
     >
       {examples.map(({ seed, leader }, index) => (
         <QuizExampleChip

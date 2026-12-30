@@ -1,41 +1,28 @@
-import { Button } from "@gi-org-pl/athena";
-import { Trans } from "@lingui/react/macro";
-
-import { QuizGridSkeleton } from "@/components/shared/QuizGridSkeleton/QuizGridSkeleton";
-import { TALL_BUTTON_CLASS_NAME } from "@/constants/button";
-import { NOTICE_CARD_CLASS_NAME } from "@/constants/notice";
+import { QuizListLoadError } from "@/components/shared/QuizListLoadError/QuizListLoadError";
+import { SkeletonSwap } from "@/components/shared/SkeletonSwap/SkeletonSwap";
 
 import type { QuizListPlaceholderProps } from "./QuizListPlaceholder.types";
 
-// What stands in place of a list of quizzes that is not there: the shapes of
-// its cards while it is read, and the way to read it again when it could not
-// be.
+// The place of a list of quizzes that is read from the API: the shapes of its
+// cards while it is read, then the list, or the way to read it again when it
+// could not be.
 export const QuizListPlaceholder = ({
   status,
-  count,
+  skeleton,
+  children,
   onRetry,
 }: QuizListPlaceholderProps) => {
-  if (status === "loading") {
-    return (
-      <div aria-busy="true">
-        <QuizGridSkeleton count={count} />
-      </div>
-    );
-  }
+  const isLoading = status === "loading";
 
   return (
-    <div role="alert" className={NOTICE_CARD_CLASS_NAME}>
-      <p className="text-lg leading-[21px] font-bold">
-        <Trans>Nie udało się wczytać quizów</Trans>
-      </p>
-      <Button
-        type="primary"
-        variant="primary"
-        onClick={onRetry}
-        className={TALL_BUTTON_CLASS_NAME}
-      >
-        <Trans>Spróbuj ponownie</Trans>
-      </Button>
+    <div aria-busy={isLoading}>
+      <SkeletonSwap isLoading={isLoading} skeleton={skeleton}>
+        {status === "failed" ? (
+          <QuizListLoadError onRetry={onRetry} />
+        ) : (
+          children
+        )}
+      </SkeletonSwap>
     </div>
   );
 };

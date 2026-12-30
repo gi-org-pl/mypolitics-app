@@ -4,6 +4,12 @@ import { useId } from "react";
 import { QuizBackground } from "@/components/quiz/QuizBackground/QuizBackground";
 import { QuizOrientationRow } from "@/components/shared/QuizOrientationRow/QuizOrientationRow";
 import { PATHS } from "@/constants/paths";
+import {
+  QUIZ_CARD_HEAD_CLASS_NAME,
+  QUIZ_TILE_BODY_CLASS_NAME,
+  QUIZ_TILE_CLASS_NAME,
+  QUIZ_TILE_PEEK_SPACE_CLASS_NAME,
+} from "@/constants/quiz-card";
 import { START_BUTTON_GROUP_CLASS_NAME } from "@/constants/start-button";
 import { useOrientationRowMotion } from "@/utils/orientation-row/useOrientationRowMotion";
 import { useOrientationShift } from "@/utils/orientation-row/useOrientationShift";
@@ -37,17 +43,19 @@ export const QuizCardTile = ({ quiz, headingLevel }: QuizCardTileProps) => {
   return (
     <div
       ref={motion.ref}
-      className={`group ${START_BUTTON_GROUP_CLASS_NAME} relative isolate flex size-full flex-col overflow-hidden rounded-3xl bg-mp-dark-teal text-white transition-shadow duration-200 hover:shadow-[0_12px_24px_-8px_rgb(0_30_36/0.5)] ${CARD_FOCUS_CLASS_NAME}`}
+      className={`group ${START_BUTTON_GROUP_CLASS_NAME} ${QUIZ_TILE_CLASS_NAME} bg-mp-dark-teal text-white transition-shadow duration-200 hover:shadow-[0_12px_24px_-8px_rgb(0_30_36/0.5)] ${CARD_FOCUS_CLASS_NAME}`}
       style={transitionStyle}
       {...motion.handlers}
     >
       <QuizBackground slug={quiz.slug} colors={quiz.colors} mode="dark" />
       <div
-        className={`relative flex flex-1 flex-col gap-3.5 px-5 pt-5 md:gap-4 md:px-6 md:pt-6 ${
-          quiz.orientations.length > 0 ? "pb-2.5 md:pb-3" : "pb-5 md:pb-6"
+        className={`${QUIZ_TILE_BODY_CLASS_NAME} ${
+          quiz.orientations.length > 0
+            ? QUIZ_TILE_PEEK_SPACE_CLASS_NAME
+            : "pb-5 md:pb-6"
         }`}
       >
-        <div className="flex min-h-12 items-center justify-between gap-3">
+        <div className={QUIZ_CARD_HEAD_CLASS_NAME}>
           <QuizCardTitle
             name={readQuizText(quiz.name, i18n)}
             logoUrl={quiz.logoUrl}

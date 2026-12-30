@@ -3,14 +3,17 @@ import { useId } from "react";
 
 import { MotionPauseButton } from "@/components/shared/MotionPauseButton/MotionPauseButton";
 import { QuizCard } from "@/components/shared/QuizCard/QuizCard";
+import { QuizCardSkeleton } from "@/components/shared/QuizCardSkeleton/QuizCardSkeleton";
+import { SkeletonSwap } from "@/components/shared/SkeletonSwap/SkeletonSwap";
+import { QUIZ_FEATURED_GRID_CLASS_NAME } from "@/constants/quiz-card";
+import { QUIZ_PLACEHOLDER_COUNTS } from "@/constants/quiz-placeholders";
 
-import { SHAPE_CLASS_NAME } from "./HomeFeatured.constants";
 import type { HomeFeaturedProps } from "./HomeFeatured.types";
 
 // The "Wyróżnione" section of the home page: the quizzes it puts forward
 // under the hero, as featured cards - one under the other up to the laptop,
 // side by side from there, with the button that stops their movement by the
-// heading, and grey shapes in their places while they are read. Nothing when
+// heading, and their skeletons while they are read. Nothing when
 // there is no quiz to show.
 export const HomeFeatured = ({
   quizzes,
@@ -36,23 +39,27 @@ export const HomeFeatured = ({
         </h2>
         <MotionPauseButton />
       </div>
-      {isLoading ? (
-        <div
-          aria-hidden="true"
-          className="grid grid-cols-1 gap-4 lg:grid-cols-2"
-        >
-          <span className={SHAPE_CLASS_NAME} />
-          <span className={SHAPE_CLASS_NAME} />
-        </div>
-      ) : (
-        <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <SkeletonSwap
+        isLoading={isLoading}
+        skeleton={
+          <div aria-hidden="true" className={QUIZ_FEATURED_GRID_CLASS_NAME}>
+            {Array.from(
+              { length: QUIZ_PLACEHOLDER_COUNTS.featured },
+              (_, index) => (
+                <QuizCardSkeleton key={index} layout="featured" index={index} />
+              ),
+            )}
+          </div>
+        }
+      >
+        <ul className={QUIZ_FEATURED_GRID_CLASS_NAME}>
           {quizzes.map((quiz) => (
             <li key={quiz.slug} className="min-w-0">
               <QuizCard quiz={quiz} layout="featured" />
             </li>
           ))}
         </ul>
-      )}
+      </SkeletonSwap>
     </section>
   );
 };

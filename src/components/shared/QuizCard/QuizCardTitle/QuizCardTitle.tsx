@@ -1,10 +1,11 @@
 import { Link } from "react-router";
 
+import { QUIZ_CARD_TITLE_CLASS_NAMES } from "@/constants/quiz-card";
 import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTransitionAllowed";
 import { useUrlFailure } from "@/utils/url/useUrlFailure";
 
 import { CARD_LINK_CLASS_NAME } from "../QuizCard.constants";
-import { LOGO_CLASS_NAMES, TITLE_CLASS_NAMES } from "./QuizCardTitle.constants";
+import { LOGO_CLASS_NAMES, TONE_CLASS_NAMES } from "./QuizCardTitle.constants";
 import type { QuizCardTitleProps } from "./QuizCardTitle.types";
 
 // The quiz's name as the card's heading, or its logo with the name as the
@@ -37,7 +38,9 @@ export const QuizCardTitle = ({
     );
 
   return (
-    <Heading className={TITLE_CLASS_NAMES[layout]}>
+    <Heading
+      className={`${QUIZ_CARD_TITLE_CLASS_NAMES[layout]} ${TONE_CLASS_NAMES[layout]}`}
+    >
       {to === undefined ? (
         title
       ) : (
