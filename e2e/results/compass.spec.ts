@@ -8,7 +8,6 @@ import { SURVEY_ID } from "../survey/survey.fixture";
 import {
   COMPASS_MAP_DESCRIPTION,
   COMPASS_RESULT_ID,
-  COMPASS_TITLE,
   compassSectionsFixture,
   compassSurveyFixture,
   createCompassResultResponse,
@@ -69,6 +68,10 @@ const getInfoAction = (page: Page) =>
     .last()
     .getByRole("button", { name: /^Informacje/ });
 
+// A compass takes no title from its author, so its dialog has the general one.
+const getInfoDialog = (page: Page) =>
+  page.getByRole("dialog", { name: "Informacje", exact: true });
+
 test.describe("Feature: How you got your place on the compass", () => {
   for (const [name, viewport] of [
     ["desktop", undefined],
@@ -88,7 +91,7 @@ test.describe("Feature: How you got your place on the compass", () => {
       await getInfoAction(page).click();
 
       // Then the dialog shows one arrow per category on the map, in order
-      const dialog = page.getByRole("dialog", { name: COMPASS_TITLE });
+      const dialog = getInfoDialog(page);
       const answers = dialog.getByRole("listitem");
 
       await expect(
@@ -133,7 +136,7 @@ test.describe("Feature: How you got your place on the compass", () => {
     await getInfoAction(page).click();
 
     // Then it shows the way of the point, and no answer
-    const dialog = page.getByRole("dialog", { name: COMPASS_TITLE });
+    const dialog = getInfoDialog(page);
 
     await expect(
       dialog.getByRole("img", { name: COMPASS_MAP_DESCRIPTION }),
