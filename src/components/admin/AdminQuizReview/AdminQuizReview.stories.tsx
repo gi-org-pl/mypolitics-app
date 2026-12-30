@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
-import { fn } from "storybook/test";
+import { fn, userEvent, within } from "storybook/test";
 
 import {
   toReviewedQuiz,
@@ -84,6 +84,16 @@ export const LongTitleManyAuthorsManyVersions: Story = {
         name: "Aleksander Brzęczyszczykiewicz",
       },
     },
+  },
+};
+
+// The list of the versions, the live one named; on a phone it is a sheet.
+export const VersionsOpen: Story = {
+  args: LongTitleManyAuthorsManyVersions.args,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole("button", { name: /^Wersja 12/ }),
+    );
   },
 };
 
