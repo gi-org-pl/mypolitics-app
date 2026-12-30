@@ -24,7 +24,7 @@ export const AdminQuizSlugRow = ({
 
   return (
     <li className="flex min-h-12 flex-wrap items-center gap-x-2.5 gap-y-1 rounded-2xl border border-gi-light-gray-dark py-1.5 ps-4 pe-2">
-      <span className="min-w-0 text-base leading-5 font-bold break-all text-gi-primary">
+      <span className="min-w-0 text-base leading-5 font-bold wrap-anywhere text-gi-primary">
         <span className="max-sm:sr-only">{PATHS.quiz("")}</span>
         {slug}
       </span>
