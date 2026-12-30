@@ -29,7 +29,10 @@ test.describe("Feature: The educational section", () => {
 
     await test.step("Given a user is on the section's landing", async () => {
       await mockSurveyApi(page);
-      await mockQuizBySlug(page, { slug: "przyszlosc-europy", title: PROGRAMME_QUIZ });
+      await mockQuizBySlug(page, {
+        slug: "przyszlosc-europy",
+        title: PROGRAMME_QUIZ,
+      });
       await page.emulateMedia({ reducedMotion: "reduce" });
       await openPage(page, EDU_PATH);
     });
@@ -137,15 +140,16 @@ test.describe("Feature: The educational section", () => {
       await page.getByRole("link", { name: "Dowiedz się więcej" }).click();
     });
 
-    await test.step("Then they see what it studies and how to take part, with no start yet", async () => {
+    await test.step("Then they see what it studies and that it opens soon, with no way to take part yet", async () => {
       await expect(page).toHaveURL(SURVEY_PATH);
       await expect(getTitle(page, "Demokracja Młodych 2027")).toBeVisible();
       await expect(
         page.getByRole("region", { name: "Co badamy" }),
       ).toBeVisible();
+      await expect(page.getByText(/Ankieta rusza wkrótce/)).toBeVisible();
       await expect(
         page.getByRole("region", { name: "Jak wziąć udział" }),
-      ).toBeVisible();
+      ).toHaveCount(0);
       await expect(page.getByRole("link", { name: /Weź udział/ })).toHaveCount(
         0,
       );
