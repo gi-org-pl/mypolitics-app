@@ -1,9 +1,9 @@
 import chevronIcon from "@/assets/icons/chevron-down.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { useFiltersDisclosure } from "@/utils/dom/useFiltersDisclosure";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
-import { useFiltersDisclosure } from "../utils/useFiltersDisclosure";
 import { QuizFilterPopover } from "./QuizFilterPopover/QuizFilterPopover";
 import {
   CHOSEN_MENU_BUTTON_CLASS_NAME,
@@ -21,6 +21,7 @@ import { QuizToolbarMenuOption } from "./QuizToolbarMenuOption/QuizToolbarMenuOp
 export const QuizToolbarMenu = <Value extends string>({
   label,
   options,
+  isAtStart = false,
   onToggle,
 }: QuizToolbarMenuProps<Value>) => {
   const { id, isOpen, buttonRef, toggle, close } = useFiltersDisclosure();
@@ -51,7 +52,7 @@ export const QuizToolbarMenu = <Value extends string>({
         <QuizFilterPopover
           id={id}
           label={label}
-          isStartOnTablet
+          align={isAtStart ? "start" : "start-on-tablet"}
           buttonRef={buttonRef}
           onClose={close}
         >

@@ -1,10 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
 
+import { QuizFilterFooter } from "@/components/shared/QuizFilterFooter/QuizFilterFooter";
+import { QuizFilterGroup } from "@/components/shared/QuizFilterGroup/QuizFilterGroup";
 import { DEFAULT_QUIZ_FILTERS } from "@/constants/quiz-filters";
 import { toggleItem } from "@/utils/array/toggleItem";
 
-import { QuizFilterFooter } from "./QuizFilterFooter/QuizFilterFooter";
-import { QuizFilterGroup } from "./QuizFilterGroup/QuizFilterGroup";
 import type { QuizFilterSetProps } from "./QuizFilterSet.types";
 
 // The filters of a quiz list that a phone keeps in its sheet: what the
