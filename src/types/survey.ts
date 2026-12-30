@@ -182,6 +182,7 @@ export type ResultLoadResult =
 // How a stored result is waited for.
 export interface StoredResultOptions {
   signal: AbortSignal; // aborted = the wait was left
+  surveyId?: string; // the only survey a result is of use for: one of another is not waited for
   isKnownStored?: boolean; // the API said the result is stored: a read that fails, or finds none, is tried again
 }
 

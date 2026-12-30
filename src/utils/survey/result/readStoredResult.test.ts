@@ -160,6 +160,42 @@ describe("readStoredResult()", () => {
     });
   });
 
+  describe("given a survey the result has to be of", () => {
+    const SURVEY_ID = "survey";
+
+    it("answers with a result of another survey after one read", async () => {
+      const other = createResultLoad({
+        ...STORED.result,
+        surveyId: "other-survey",
+      });
+
+      getResultMock.mockResolvedValue(other);
+
+      const outcome = read({ surveyId: SURVEY_ID });
+
+      await pass(0);
+
+      expect(outcome.value).toBe(other);
+      expect(getResultMock).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([
+      ["is of that survey", SURVEY_ID],
+      ["names no survey", undefined],
+    ])("waits for a result that %s", async (_, surveyId) => {
+      getResultMock.mockResolvedValue(
+        createResultLoad({ ...STORED.result, surveyId }),
+      );
+
+      const outcome = read({ surveyId: SURVEY_ID });
+
+      await pass(RESULT_READ_INTERVAL_MS);
+
+      expect(outcome.value).toBe("going on");
+      expect(getResultMock).toHaveBeenCalledTimes(2);
+    });
+  });
+
   describe("given a first read that finds no result, or fails", () => {
     it.each([[ResultLoadStatus.NotFound], [ResultLoadStatus.Failed]] as const)(
       "answers with that read at once: %s",

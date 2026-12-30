@@ -58,6 +58,21 @@ describe("loadResult()", () => {
     });
   });
 
+  describe("given a result of another quiz, just stored", () => {
+    it("answers with it as it is stored after one read", async () => {
+      const other = createResultLoad({
+        ...STORED,
+        surveyId: "other",
+        createdAt: new Date().toISOString(),
+      });
+
+      getResultMock.mockResolvedValue(other);
+
+      expect(await load()).toEqual(other);
+      expect(getResultMock).toHaveBeenCalledTimes(1);
+    });
+  });
+
   describe("given a result that cannot be read", () => {
     it.each([[ResultLoadStatus.NotFound], [ResultLoadStatus.Failed]] as const)(
       "answers with that read: %s",

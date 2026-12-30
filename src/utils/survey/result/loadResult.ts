@@ -14,9 +14,12 @@ import { toCalculatedResult } from "./toCalculatedResult";
 export const loadResult = async (
   resultId: string,
   survey: Survey,
-  options: StoredResultOptions,
+  options: Omit<StoredResultOptions, "surveyId">,
 ): Promise<ResultLoadResult> => {
-  const load = await readStoredResult(resultId, options);
+  const load = await readStoredResult(resultId, {
+    ...options,
+    surveyId: survey.id,
+  });
 
   return load?.status === ResultLoadStatus.Ready
     ? { ...load, result: await toCalculatedResult(load.result, survey) }
