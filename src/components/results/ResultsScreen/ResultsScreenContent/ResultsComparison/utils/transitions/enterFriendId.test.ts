@@ -66,6 +66,17 @@ describe("enterFriendId()", () => {
     });
   });
 
+  describe("given the identifier of the page, whose result is not the viewer's", () => {
+    it("refuses it as a result already in the comparison", () => {
+      expect(enterFriendId(choosingFriend, TAKER_ID, TAKER_ID, false)).toEqual({
+        status: ComparisonStatus.Refused,
+        mode: ComparisonMode.Friend,
+        friendId: TAKER_ID,
+        refusal: FriendRefusal.Added,
+      });
+    });
+  });
+
   describe("given a text that is not an identifier in form", () => {
     it("asks for nothing, and keeps the text", () => {
       expect(enterFriendId(choosingFriend, "5218cde2-beac", TAKER_ID)).toEqual({
