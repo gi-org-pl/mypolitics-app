@@ -47,8 +47,8 @@ describe("<HowItWorksRules />", () => {
         "tym niższy otrzymasz wynik procentowy",
       );
       expect(
-        getHolidayResult(quiz, { ...answers, trail: null }).climber.value,
-      ).toBeLessThan(result.climber.value);
+        getHolidayResult(quiz, { ...answers, trail: null }).hiker.value,
+      ).toBeLessThan(result.hiker.value);
     });
 
     it("weighs an important topic 1.5 times, which can lower a percent", () => {
@@ -57,8 +57,8 @@ describe("<HowItWorksRules />", () => {
       expect(open("O ile więcej waży ważny temat?")).toContain("1,5 raza");
       expect(HOLIDAY_AXES.map(({ weight }) => weight)).toEqual([1.5, 1.5]);
       expect(
-        getHolidayResult(quiz, answers, ["pace"]).climber.value,
-      ).toBeLessThan(result.climber.value);
+        getHolidayResult(quiz, answers, ["pace"]).hiker.value,
+      ).toBeLessThan(result.hiker.value);
     });
 
     it("turns 60% and 20% into 75% and 25% on an axis", () => {

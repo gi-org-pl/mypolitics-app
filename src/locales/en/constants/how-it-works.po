@@ -16,6 +16,9 @@ msgstr "Adventure"
 msgid "Najlepiej odpoczywam nad wodą."
 msgstr "I rest best by the water."
 
+msgid "Górołaz"
+msgstr "Hiker"
+
 msgid "Częściowo przeciw"
 msgstr "Somewhat against"
 
@@ -25,17 +28,14 @@ msgstr "Somewhat for"
 msgid "Wolę szlak niż plażę."
 msgstr "I prefer a trail to a beach."
 
-msgid "Taterniczka"
-msgstr "Climber"
-
 msgid "W wakacje trzeba się wyspać."
 msgstr "Holidays are for sleeping in."
 
-msgid "Żeglarka"
-msgstr "Sailor"
-
 msgid "Góry"
 msgstr "Mountains"
+
+msgid "Żeglarz"
+msgstr "Sailor"
 
 msgid "Plażowicz"
 msgstr "Beachgoer"

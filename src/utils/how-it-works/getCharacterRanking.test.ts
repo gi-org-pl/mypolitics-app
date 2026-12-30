@@ -14,18 +14,13 @@ describe("getCharacterRanking()", () => {
     it("puts the best match first", () => {
       expect(
         getNames({ trail: "strongly-disagree", plan: "disagree" }),
-      ).toEqual(["Plażowicz", "Żeglarka", "Baca", "Taterniczka"]);
+      ).toEqual(["Plażowicz", "Żeglarz", "Baca", "Górołaz"]);
     });
   });
 
   describe("given the same percents", () => {
     it("keeps the order of the quiz", () => {
-      expect(getNames({})).toEqual([
-        "Taterniczka",
-        "Baca",
-        "Żeglarka",
-        "Plażowicz",
-      ]);
+      expect(getNames({})).toEqual(["Górołaz", "Baca", "Żeglarz", "Plażowicz"]);
     });
   });
 });
