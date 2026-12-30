@@ -8,7 +8,7 @@ import { leaveSessionDemographics } from "./leaveSessionDemographics";
 import { setSessionDemographics } from "./setSessionDemographics";
 
 const COMPLETE: DemographicsValues = {
-  age: "42",
+  age: "105",
   gender: "female",
   residenceAreaSize: "village",
   education: "higher",
@@ -38,10 +38,10 @@ describe("setSessionDemographics()", () => {
       const picked = setSessionDemographics(survey, onDemographics, COMPLETE);
       const changed = setSessionDemographics(survey, picked, {
         ...COMPLETE,
-        age: "17",
+        age: "102",
       });
 
-      expect(changed.demographics).toEqual({ ...COMPLETE, age: "17" });
+      expect(changed.demographics).toEqual({ ...COMPLETE, age: "102" });
       expect(picked.demographics).toEqual(COMPLETE);
     });
 
@@ -62,7 +62,7 @@ describe("setSessionDemographics()", () => {
       const back = stepBack(survey, given);
       const session = setSessionDemographics(survey, back, {
         ...COMPLETE,
-        age: "50",
+        age: "106",
       });
 
       expect(back.phase).toBe("demographics");

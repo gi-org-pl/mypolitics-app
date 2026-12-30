@@ -23,7 +23,7 @@ const EMAIL_ON = { isEmailSendingSetUp: true };
 const EMAIL_OFF = { isEmailSendingSetUp: false };
 
 const COMPLETE: DemographicsValues = {
-  age: "42",
+  age: "105",
   gender: "female",
   residenceAreaSize: "village",
   education: "higher",
@@ -281,14 +281,25 @@ describe("restoreSession()", () => {
       expect(session.phase).toBe("demographics");
     });
 
-    it("marks demographics with fewer than four values as not given", () => {
+    it("turns an exact age saved before the ranges into its range and keeps the demographics given", () => {
       const stored = toStored(done, {
-        demographics: { age: "42", gender: "female" },
+        demographics: { ...COMPLETE, age: "17" },
         areDemographicsGiven: true,
       });
       const session = restoreSession(survey, stored, EMAIL_OFF);
 
-      expect(session.demographics).toEqual({ age: "42", gender: "female" });
+      expect(session.demographics).toEqual({ ...COMPLETE, age: "102" });
+      expect(session.areDemographicsGiven).toBe(true);
+    });
+
+    it("marks demographics with fewer than four values as not given", () => {
+      const stored = toStored(done, {
+        demographics: { age: "105", gender: "female" },
+        areDemographicsGiven: true,
+      });
+      const session = restoreSession(survey, stored, EMAIL_OFF);
+
+      expect(session.demographics).toEqual({ age: "105", gender: "female" });
       expect(session.areDemographicsGiven).toBe(false);
     });
 
@@ -500,7 +511,7 @@ describe("restoreSession()", () => {
 
     it("moves a stored e-mail phase to demographics when that phase is not part of the session", () => {
       const onEmail = leaveSessionDemographics(survey, done, false, EMAIL_ON);
-      const minor = toStored(onEmail, { demographics: { age: "17" } });
+      const minor = toStored(onEmail, { demographics: { age: "102" } });
 
       expect(onEmail.phase).toBe("email-capture");
       expect(restoreSession(survey, toStored(onEmail), EMAIL_OFF).phase).toBe(
@@ -513,7 +524,7 @@ describe("restoreSession()", () => {
 
     it("keeps a stored e-mail phase that is part of the session", () => {
       const onEmail = leaveSessionDemographics(survey, done, false, EMAIL_ON);
-      const adult = toStored(onEmail, { demographics: { age: "18" } });
+      const adult = toStored(onEmail, { demographics: { age: "103" } });
 
       expect(restoreSession(survey, toStored(onEmail), EMAIL_ON).phase).toBe(
         "email-capture",

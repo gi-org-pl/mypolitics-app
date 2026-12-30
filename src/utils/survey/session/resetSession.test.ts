@@ -42,7 +42,7 @@ const createFullSession = (survey: Survey): SurveySession => {
   const onEmail = leaveSessionDemographics(
     survey,
     setSessionDemographics(survey, onDemographics, {
-      age: "42",
+      age: "105",
       gender: "female",
       residenceAreaSize: "village",
       education: "higher",
