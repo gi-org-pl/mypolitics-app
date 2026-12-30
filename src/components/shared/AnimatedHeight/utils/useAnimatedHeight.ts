@@ -7,8 +7,8 @@ import {
   HEIGHT_CHANGE_MIN_PX,
 } from "../AnimatedHeight.constants";
 import type { AnimatedHeightRefs } from "../AnimatedHeight.types";
+import { createHeightFollower } from "./createHeightFollower";
 import { getHeightChangeMs } from "./getHeightChangeMs";
-import { isHeightAnimated } from "./isHeightAnimated";
 import { isShown } from "./isShown";
 
 // Moves the height of a box to the height of its content whenever the
@@ -28,7 +28,8 @@ import { isShown } from "./isShown";
 // movement with the stop-motion button, for the first height that is seen -
 // also the first one after the box was hidden (a tab panel shown again) - or
 // for a change of less than a pixel. A movement that something inside is
-// already animating is followed as it is (see `HEIGHT_PROPERTIES`). Where the
+// already animating is followed as it is, to its last step (see
+// `HEIGHT_PROPERTIES` and `createHeightFollower`). Where the
 // browser has no ResizeObserver the box simply has the height of its content.
 export const useAnimatedHeight = (durationMs?: number): AnimatedHeightRefs => {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -40,6 +41,7 @@ export const useAnimatedHeight = (durationMs?: number): AnimatedHeightRefs => {
 
     if (!box || !content || typeof ResizeObserver === "undefined") return;
 
+    const isFollowing = createHeightFollower(content);
     let height: number | undefined;
     let animation: Animation | undefined;
 
@@ -71,13 +73,14 @@ export const useAnimatedHeight = (durationMs?: number): AnimatedHeightRefs => {
 
       if (previous === undefined || previous === next) return;
 
+      const isFollowed = isFollowing();
       const from = animation ? box.getBoundingClientRect().height : previous;
 
       stop();
 
       if (
         Math.abs(next - from) < HEIGHT_CHANGE_MIN_PX ||
-        isHeightAnimated(content) ||
+        isFollowed ||
         isMotionReduced()
       ) {
         return;
