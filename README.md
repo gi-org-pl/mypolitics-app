@@ -262,6 +262,8 @@ Analytics runs only for a person who allowed "Google Analytics 4" or "Ads by Goo
 
 The address analytics sees never holds the identifier of a result (a key to it), a query or a fragment (`toAnalyticsLocation`): the app sets `page_location` and `page_referrer` before the container runs, and reports every page change itself as a `virtual_page_view` event with the cleaned `page_location`. **The container has to be set up for this**: the GA4 Google tag must not send its own page view (`send_page_view` off) nor measure "page changes based on browser history" (enhanced measurement), and must count a page view on the `virtual_page_view` event with `page_location` from the data layer variable of that name.
 
+Two things hold whatever the container is set to. The app tells Google Tag Manager to run only Google's own tags (`GTM_BLOCKLIST` in `src/constants/analytics.ts`), so a Meta Pixel, Hotjar or Amplitude tag left in the container does not start; to add a tag of another company, take its kind off that list. And every page has the referrer policy `strict-origin` (`REFERRER_POLICY` in `src/constants/document.ts`), so a page opened from a result sees only the address of the site as its referrer.
+
 Events are sent with `useTrackEvent` (`src/utils/analytics/`), never straight to `window.dataLayer`. An event carries at most the slug of the quiz or the way a sign-in went - never an answer, a result, its identifier or anything about the person (no address, name, token or account identifier).
 
 | Event                      | When                                                                                                                     | Parameters                                                       | Legacy event    |

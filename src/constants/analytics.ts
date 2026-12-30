@@ -8,6 +8,19 @@ export const GTM_ID: string | undefined = toGtmId(import.meta.env.VITE_GTM_ID);
 // The element that loads Google Tag Manager, so it is added once.
 export const GTM_SCRIPT_ID = "mypolitics-gtm";
 
+// The kinds of tags and variables Google Tag Manager may not run on the site,
+// whatever its container holds: everything that is not Google's own. Such a
+// script can read the address of a result as it is, and need not follow Consent
+// Mode. The names are Google's ("Restrict tag deployment").
+export const GTM_BLOCKLIST: string[] = [
+  "customScripts",
+  "customPixels",
+  "nonGoogleScripts",
+  "nonGooglePixels",
+  "nonGoogleIframes",
+  "sandboxedScripts",
+];
+
 // The cookies of Google Analytics, removed when "Google Analytics 4" is
 // refused.
 export const ANALYTICS_COOKIE_PATTERN = /^(_ga($|_)|_gid$|_gat)/;

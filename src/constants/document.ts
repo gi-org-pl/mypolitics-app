@@ -10,6 +10,10 @@ import { toOrigin } from "../utils/url/toOrigin";
 // absolute: crawlers do not resolve relative ones.
 export const SITE_NAME = "myPolitics";
 
+// What a page tells the next one about where the person came from: the site,
+// never the page, since the address of a result is a key to it.
+export const REFERRER_POLICY = "strict-origin";
+
 // The address of the site when the build names none: production.
 export const DEFAULT_SITE_URL = "https://mypolitics.pl";
 
