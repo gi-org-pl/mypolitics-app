@@ -180,6 +180,7 @@ export const useMyQuizHandlers = ({
 
   return {
     quizzes: statuses.quizzes,
+    record,
     handlers,
     busy,
     failure,

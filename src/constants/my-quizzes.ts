@@ -60,6 +60,28 @@ export const MY_QUIZ_NOTE_STATUSES: readonly MyQuizStatus[] = [
   "removed",
 ];
 
+// The title of the author's list and the count under it, also while quizzes
+// are chosen for review. The title takes the focus when one takes the place
+// of the other, so it is focusable from the code alone.
+export const MY_QUIZZES_TITLE_CLASS_NAME =
+  "font-(family-name:--font-family-poppins) text-[28px] leading-9 font-bold text-gi-primary md:text-[44px] md:leading-13 outline-none";
+export const MY_QUIZZES_COUNT_CLASS_NAME =
+  "min-h-5.5 text-base leading-5.5 text-gi-dark-gray md:min-h-6 md:text-lg md:leading-6";
+
+// The statuses from which the owner may send a quiz for review.
+export const MY_QUIZ_SENDABLE_STATUSES: readonly MyQuizStatus[] = [
+  "returned",
+  "draft",
+];
+
+// Sending several quizzes at once is offered from this many to send.
+export const MY_QUIZZES_SEND_MIN_COUNT = 2;
+
+// The checkboxes of that choice, in a darker outline than Athena's: an empty
+// one stands on white and has to be seen (3:1, WCAG 1.4.11).
+export const MY_QUIZ_CHECKBOX_CLASS_NAME =
+  "border-gi-dark-gray enabled:hover:border-gi-primary";
+
 // The status filters and the sort menu appear from this many quizzes: with
 // fewer, every quiz is in view anyway.
 export const MY_QUIZZES_FILTER_MIN_COUNT = 4;

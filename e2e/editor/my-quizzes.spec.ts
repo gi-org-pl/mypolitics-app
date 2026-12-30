@@ -270,6 +270,104 @@ test.describe("Feature: The author's quizzes", () => {
     });
   });
 
+  test("Scenario: An author on a phone sends several quizzes for review at once", async ({
+    page,
+  }) => {
+    const api = await mockPublishApi(page);
+    const returned = { ...OWNED_QUIZZES[1] };
+    const sentIds: string[] = [];
+
+    // Next to the quiz the publishing mock makes, the account has one sent
+    // back for fixes. Everything else is the publishing mock's.
+    await page.route("**/v1/account/me/surveys**", (route) =>
+      route.request().method() === "OPTIONS"
+        ? answer(route, 204)
+        : answer(route, 200, [
+            returned,
+            ...(api.writes.some(({ path }) => path === "/survey")
+              ? [
+                  {
+                    ...returned,
+                    id: SURVEY_ID,
+                    title: DRAFT_TITLE,
+                    status: sentIds.includes(SURVEY_ID)
+                      ? "READY_FOR_REVIEW"
+                      : "DRAFT",
+                    reviewNote: null,
+                  },
+                ]
+              : []),
+          ]),
+    );
+    await page.route("**/v1/survey/*/status", (route) => {
+      if (route.request().method() !== "PUT") return route.fallback();
+
+      const id = route.request().url().split("/").at(-2) ?? "";
+
+      sentIds.push(id);
+      if (id !== returned.id) return route.fallback();
+
+      returned.status = "READY_FOR_REVIEW";
+
+      return answer(route, 200, {
+        surveyId: id,
+        status: returned.status,
+        reviewNote: null,
+      });
+    });
+
+    const returnedRow = page.getByRole("article", { name: returned.title });
+
+    await test.step("Given a returned quiz, a draft that is ready and one that is not", async () => {
+      await page.setViewportSize({ width: 360, height: 800 });
+      await openListWithDrafts(page);
+      await expect(cards(page)).toHaveCount(3);
+    });
+
+    await test.step('When the author chooses "Wyślij kilka"', async () => {
+      await page.getByRole("button", { name: "Wyślij kilka" }).click();
+    });
+
+    await test.step("Then the quizzes can be ticked, except the one that lacks something", async () => {
+      await expect(
+        page.getByRole("heading", { level: 1, name: "Wyślij do sprawdzenia" }),
+      ).toBeFocused();
+      await expect(cards(page)).toHaveCount(3);
+      await expect(cards(page).getByRole("checkbox")).toHaveCount(2);
+      await expect(page.getByText(/^Uzupełnij \d+ rzecz/)).toBeVisible();
+    });
+
+    await test.step("When they tick all, then the returned quiz by pressing its title", async () => {
+      await page.getByRole("checkbox", { name: "Wszystkie" }).click();
+      await expect(returnedRow.getByRole("checkbox")).not.toBeChecked();
+      await returnedRow.click({ position: { x: 120, y: 20 } });
+      await expect(returnedRow.getByRole("checkbox")).toBeChecked();
+    });
+
+    await test.step("And send them after one question", async () => {
+      await page.getByRole("button", { name: "Wyślij 2" }).click();
+      await page
+        .getByRole("dialog", { name: "Wysłać 2 quizy do sprawdzenia?" })
+        .getByRole("button", { name: "Wyślij do sprawdzenia" })
+        .click();
+    });
+
+    await test.step("Then the list is back with both waiting for review, each sent once", async () => {
+      await expect(
+        page.getByRole("heading", { level: 1, name: "Moje quizy" }),
+      ).toBeVisible();
+      await expect(
+        cards(page).filter({ hasText: "Czeka na sprawdzenie" }),
+      ).toHaveCount(2);
+      expect(sentIds).toEqual([returned.id, SURVEY_ID]);
+      expect(
+        api.writes.filter(
+          ({ method, path }) => method === "POST" && path === "/survey",
+        ),
+      ).toHaveLength(1);
+    });
+  });
+
   test("Scenario: An author imports a quiz from a file into the list", async ({
     page,
   }, testInfo) => {

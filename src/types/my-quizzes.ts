@@ -222,6 +222,16 @@ export interface MyQuizzesSendProgress {
   total: number;
 }
 
+// A quiz of the list while the author chooses which ones to send.
+export interface MyQuizChoice {
+  canChoose: boolean; // not once it is sent, nor while something stands in the way
+  isChosen: boolean;
+  isSending: boolean; // on its way now
+  isLocked: boolean; // the batch runs, the choice is made
+  check?: MyQuizDraftCheck; // of a draft of this browser
+  onToggle: () => void;
+}
+
 // The task running on one quiz.
 export interface MyQuizBusy {
   quizKey: string;

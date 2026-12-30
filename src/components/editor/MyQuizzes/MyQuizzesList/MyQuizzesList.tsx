@@ -25,7 +25,8 @@ export const MyQuizzesList = ({
   account,
   layout,
   busy,
-  failure,
+  failures = [],
+  getChoice,
   loadPreview,
   handlers,
   onDismissFailure,
@@ -60,7 +61,8 @@ export const MyQuizzesList = ({
               quiz={quiz}
               layout={layout}
               busy={busy?.quizKey === key ? busy.kind : undefined}
-              failure={failure?.quizKey === key ? failure : undefined}
+              failure={failures.find(({ quizKey }) => quizKey === key)}
+              choice={getChoice?.(quiz)}
               loadPreview={loadPreview}
               handlers={handlers}
               onDismissFailure={onDismissFailure}

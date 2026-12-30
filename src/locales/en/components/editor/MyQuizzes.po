@@ -10,6 +10,11 @@ msgstr ""
 msgid "Moje quizy"
 msgstr "My quizzes"
 
+#. placeholder {0}: progress.position
+#. placeholder {1}: progress.total
+msgid "Wysyłanie: {0} z {1}"
+msgstr "Sending: {0} of {1}"
+
 msgid "{results, plural, one {# wynik} few {# wyniki} many {# wyników} other {# wyniku}}"
 msgstr "{results, plural, one {# result} other {# results}}"
 
@@ -40,14 +45,43 @@ msgstr "Delete the quiz “{title}”?"
 msgid "Uwagi ze sprawdzenia"
 msgstr "Notes from the review"
 
+msgid "Wybierz: nowy quiz czy nowa wersja"
+msgstr "Choose: a new quiz or a new version"
+
 msgid "Nie udało się wczytać quizów z konta"
 msgstr "The account's quizzes could not be loaded"
+
+msgid "Otwórz w edytorze"
+msgstr "Open in the editor"
+
+msgid "Wyślij kilka"
+msgstr "Send several"
+
+msgid "Wszystkie"
+msgstr "All"
+
+#. placeholder {0}: sent.count
+#. placeholder {1}: sent.total
+msgid "Wysłano: {0} z {1}"
+msgstr "Sent: {0} of {1}"
 
 msgid "Pokaż quizy"
 msgstr "Show quizzes"
 
+msgid "Anuluj"
+msgstr "Cancel"
+
+msgid "Wyślij {chosenCount}"
+msgstr "Send {chosenCount}"
+
 msgid "Bez tytułu"
 msgstr "Untitled"
+
+msgid "Zaznaczone: {chosenCount} z {total}"
+msgstr "Selected: {chosenCount} of {total}"
+
+msgid "{blockingCount, plural, one {Uzupełnij # rzecz, aby wysłać} few {Uzupełnij # rzeczy, aby wysłać} many {Uzupełnij # rzeczy, aby wysłać} other {Uzupełnij # rzeczy, aby wysłać}}"
+msgstr "{blockingCount, plural, one {Complete # thing to send} few {Complete # things to send} many {Complete # things to send} other {Complete # things to send}}"
 
 msgid "Zaloguj się"
 msgstr "Sign in"
@@ -63,6 +97,12 @@ msgstr "The quiz will be deleted from your account. This cannot be undone."
 
 msgid "{count, plural, one {# quiz} few {# quizy} many {# quizów} other {# quizu}}"
 msgstr "{count, plural, one {# quiz} other {# quizzes}}"
+
+msgid "Wyślij do sprawdzenia"
+msgstr "Send for review"
+
+msgid "Wyślij"
+msgstr "Send"
 
 msgid "Zmieniony {changed}"
 msgstr "Changed {changed}"
