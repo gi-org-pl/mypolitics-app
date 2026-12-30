@@ -59,7 +59,7 @@ export default function EduSurveyPage() {
           { key: "report", icon: bookIcon, label: t`Raport w 2027` },
         ]}
         action={
-          isLive && (
+          EDU_SURVEY.state === "live" && (
             <StartButton
               shape="pill"
               tone="white"
