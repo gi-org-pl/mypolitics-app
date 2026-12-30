@@ -1,127 +1,145 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { act, fireEvent, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { SCENE_ARCHETYPE } from "@/utils/module-scene/sceneModules.fixtures";
+import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
+import {
+  ARCHETYPE_SOURCE,
+  OTHER_ARCHETYPE_SOURCE,
+  UNANSWERED_ARCHETYPE_SOURCE,
+} from "@/utils/module-scene/archetypeSource.fixtures";
+import {
+  type ResultSource,
+  ResultSourceContext,
+} from "@/utils/module-scene/resultSourceContext";
+import {
+  SCENE_ARCHETYPE,
+  SCENE_LOW_ARCHETYPE,
+} from "@/utils/module-scene/sceneModules.fixtures";
 import { renderScene } from "@/utils/vitest/module-scene/renderScene";
 import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import { ArchetypeScene } from "./ArchetypeScene";
 
-const answer = (name: string) =>
-  fireEvent.click(screen.getByRole("button", { name }));
+const drawScene = (
+  source: ResultSource | null,
+  module: ResolvedModuleOf<"archetype"> = SCENE_ARCHETYPE,
+) =>
+  renderScene(
+    <ResultSourceContext value={source}>
+      <ArchetypeScene module={module} />
+    </ResultSourceContext>,
+  );
 
-const getBand = () => screen.getByTestId("match-portrait").dataset.band;
+const getTitles = () =>
+  screen
+    .queryAllByRole("heading", { level: 3 })
+    .map(({ textContent }) => textContent);
+
+const getStatus = () => screen.getByRole("status");
+const getName = () => screen.getByTestId("archetype-toy-name");
 
 describe("<ArchetypeScene />", () => {
   beforeEach(() => stubReducedMotion(true));
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
   });
 
   describe("given the person's own result", () => {
-    it("shows the closest identity with its percent, and the rule", () => {
-      renderScene(<ArchetypeScene module={SCENE_ARCHETYPE} />);
+    it("shows the closest character, what its percent makes, and the answers behind it", () => {
+      drawScene(ARCHETYPE_SOURCE);
 
       expect(
         screen.getByRole("img", { name: "Miejski ogrodnik: 68%" }),
       ).toBeInTheDocument();
-      expect(screen.getByTestId("archetype-toy-name")).toHaveTextContent(
-        "Miejski ogrodnik",
+      expect(getName()).toHaveTextContent("Miejski ogrodnik");
+      expect(getStatus()).toHaveTextContent("1. miejsce: Miejski ogrodnik");
+      expect(getStatus()).toHaveTextContent(
+        "Twoje odpowiedzi dały 68% możliwych punktów. Od 50% dopasowanie jest częściowe.",
       );
-      expect(getBand()).toBe("partial");
-      expect(screen.getByRole("status")).toHaveTextContent(
-        "Im więcej wspólnych odpowiedzi, tym bliższe dopasowanie.",
-      );
+      expect(getTitles()).toEqual([
+        "Z punktami 4 odpowiedzi",
+        "Bez punktów 1 odpowiedź",
+      ]);
     });
   });
 
-  describe("when shared answers bring it to a match", () => {
-    it("celebrates and says so", () => {
-      renderScene(<ArchetypeScene module={SCENE_ARCHETYPE} />);
-
-      answer("Zdecydowanie za");
-      expect(getBand()).toBe("partial");
-      answer("Zdecydowanie za");
-
-      expect(getBand()).toBe("match");
-      expect(screen.getByRole("status")).toHaveTextContent(
-        "Od 80% to już pełne dopasowanie.",
+  describe("when another character is picked", () => {
+    it("names it also below a partial match", () => {
+      drawScene(ARCHETYPE_SOURCE);
+      fireEvent.click(
+        screen.getByRole("button", { name: "Kierowca z zasady" }),
       );
+
+      expect(getName()).toHaveTextContent("Kierowca z zasady");
+      expect(getStatus()).toHaveTextContent("3. miejsce: Kierowca z zasady");
+      expect(getStatus()).toHaveTextContent("Dopasowanie zaczyna się od 50%.");
     });
   });
 
-  describe("when other answers take it below a partial match", () => {
-    it("names nobody, and the way back brings the character again", () => {
-      const { goBack } = renderScene(
-        <ArchetypeScene module={SCENE_ARCHETYPE} />,
+  describe("given a result whose answers are not shown", () => {
+    it.each([
+      ["somebody else's", OTHER_ARCHETYPE_SOURCE],
+      ["saved without answers", UNANSWERED_ARCHETYPE_SOURCE],
+      ["an example", null],
+    ])("explains the match, and lists no answer: %s", (_, source) => {
+      drawScene(source);
+
+      expect(getStatus()).toHaveTextContent(
+        "Odpowiedzi dały 68% możliwych punktów.",
       );
+      expect(getTitles()).toEqual([]);
+    });
+  });
 
-      answer("Zdecydowanie przeciw");
+  describe("given nobody close enough", () => {
+    it("names nobody, as the card does, and says who is the closest", () => {
+      drawScene(null, SCENE_LOW_ARCHETYPE);
 
-      expect(getBand()).toBe("none");
-      expect(screen.getByTestId("archetype-toy-name")).toHaveTextContent(
-        "Brak dopasowania",
-      );
-
-      goBack();
-
-      expect(screen.getByTestId("archetype-toy-name")).toHaveTextContent(
-        "Miejski ogrodnik",
+      expect(getName()).toHaveTextContent("Brak dopasowania");
+      expect(getStatus()).toHaveTextContent("Brak dopasowania");
+      expect(getStatus()).toHaveTextContent(
+        "Najbliżej: Miejski ogrodnik, 41% możliwych punktów.",
       );
     });
 
     it("names the closest one all the same where the module is set to", () => {
-      renderScene(
-        <ArchetypeScene module={{ ...SCENE_ARCHETYPE, lowMatch: "named" }} />,
-      );
+      drawScene(null, { ...SCENE_LOW_ARCHETYPE, lowMatch: "named" });
 
-      answer("Zdecydowanie przeciw");
-
-      expect(getBand()).toBe("none");
-      expect(screen.getByTestId("archetype-toy-name")).toHaveTextContent(
-        "Miejski ogrodnik",
-      );
+      expect(getName()).toHaveTextContent("Miejski ogrodnik");
+      expect(getStatus()).toHaveTextContent("1. miejsce: Miejski ogrodnik");
     });
   });
 
-  describe("given a result right under a partial match", () => {
-    it("names nobody, as the card does", () => {
-      const [entry] = SCENE_ARCHETYPE.entries;
+  describe("given a character without a value", () => {
+    it("leaves it out", () => {
+      const [driver, ...others] = SCENE_ARCHETYPE.entries;
 
-      renderScene(
-        <ArchetypeScene
-          module={{
-            ...SCENE_ARCHETYPE,
-            entries: [{ ...entry, value: 49.505 }],
-          }}
-        />,
-      );
-
-      expect(getBand()).toBe("none");
-      expect(screen.getByTestId("archetype-toy-name")).toHaveTextContent(
-        "Brak dopasowania",
-      );
-      expect(screen.queryByText(/49[.,]/)).not.toBeInTheDocument();
-    });
-  });
-
-  describe("given an identity without a name", () => {
-    it("goes under a neutral word", () => {
-      const [{ orientation }] = SCENE_ARCHETYPE.entries;
-
-      renderScene(
-        <ArchetypeScene
-          module={{
-            ...SCENE_ARCHETYPE,
-            entries: [{ orientation: { ...orientation, name: "" }, value: 60 }],
-          }}
-        />,
-      );
+      drawScene(null, {
+        ...SCENE_ARCHETYPE,
+        entries: [{ ...driver, value: undefined }, ...others],
+      });
 
       expect(
-        screen.getByRole("img", { name: "Wynik: 60%" }),
-      ).toBeInTheDocument();
+        screen.queryByRole("button", { name: "Kierowca z zasady" }),
+      ).toBeNull();
+    });
+  });
+
+  describe("given the points still fly", () => {
+    it("closes the ring with them, and says the match once it is closed", () => {
+      vi.useFakeTimers();
+      stubReducedMotion(false);
+      drawScene(ARCHETYPE_SOURCE);
+
+      expect(getName()).toHaveTextContent("");
+      expect(getStatus().dataset.shown).toBe("false");
+
+      act(() => vi.advanceTimersByTime(5000));
+
+      expect(getName()).toHaveTextContent("Miejski ogrodnik");
+      expect(getStatus().dataset.shown).toBe("true");
     });
   });
 });

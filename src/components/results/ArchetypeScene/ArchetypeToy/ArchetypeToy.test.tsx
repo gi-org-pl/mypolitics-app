@@ -7,13 +7,18 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { ArchetypeToy } from "./ArchetypeToy";
 
-const draw = (value: number, lowMatch: ResultModuleLowMatch = "no_match") =>
+const draw = (
+  value: number,
+  lowMatch: ResultModuleLowMatch = "no_match",
+  isSettled = true,
+) =>
   renderWithI18n(
     <ArchetypeToy
       orientation={createOrientation("lew", "Lew")}
       name="Lew"
       value={value}
       lowMatch={lowMatch}
+      isSettled={isSettled}
       portraitRef={null}
     />,
   );
@@ -40,6 +45,14 @@ describe("<ArchetypeToy />", () => {
       draw(49, "named");
 
       expect(getName()).toBe("Lew");
+    });
+  });
+
+  describe("given a value still on its way", () => {
+    it("does not call it a missing match yet", () => {
+      draw(20, "no_match", false);
+
+      expect(getName()).toBe("");
     });
   });
 });

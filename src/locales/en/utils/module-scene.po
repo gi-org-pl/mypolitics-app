@@ -7,8 +7,8 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "„{name}”"
-msgstr "“{name}”"
+#~ msgid "„{name}”"
+#~ msgstr "“{name}”"
 
 msgid "Ten wynik nie ma zapisanych odpowiedzi."
 msgstr "This result has no saved answers."
@@ -16,20 +16,32 @@ msgstr "This result has no saved answers."
 msgid "Wynik"
 msgstr "Result"
 
+msgid "{place}. miejsce ex aequo: {name}"
+msgstr "Place {place}, tied: {name}"
+
 msgid "W tej sprawie rację ma „{name}”."
 msgstr "“{name}” is right on this one."
 
 msgid "Z punktami"
 msgstr "With points"
 
+msgid "{place}. miejsce: {name}"
+msgstr "Place {place}: {name}"
+
 msgid "Częściej przekonuje mnie „{name}”."
 msgstr "“{name}” convinces me more often."
+
+msgid "Odpowiedzi dały {percent}% możliwych punktów."
+msgstr "The answers gave {percent}% of the possible points."
 
 msgid "„{name}” to coś dla mnie."
 msgstr "“{name}” is my kind of thing."
 
 msgid "{points} z {maximum} pkt"
 msgstr "{points} of {maximum} pts"
+
+msgid "Twoje odpowiedzi dały {percent}% możliwych punktów."
+msgstr "Your answers gave {percent}% of the possible points."
 
 msgid "Bez punktów"
 msgstr "Without points"
