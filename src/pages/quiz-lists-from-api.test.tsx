@@ -105,10 +105,9 @@ describe("a quiz published and tagged after the site was built", () => {
       answer(["listing"]);
       openPage(HomePage);
 
-      expect(await findNewQuiz(screen.getByRole("tabpanel"))).toHaveAttribute(
-        "href",
-        "/quizzes/brand-new",
-      );
+      expect(
+        await findNewQuiz(screen.getByRole("tabpanel", { name: "Wszystkie" })),
+      ).toHaveAttribute("href", "/quizzes/brand-new");
     });
 
     it("joins the featured quizzes with that tag", async () => {
@@ -176,7 +175,9 @@ describe("a quiz published and tagged after the site was built", () => {
       openPage(Page, []);
 
       expect(
-        await findNewQuiz(await screen.findByRole("tabpanel")),
+        await findNewQuiz(
+          await screen.findByRole("tabpanel", { name: "Wszystkie" }),
+        ),
       ).toHaveAttribute("href", "/quizzes/brand-new");
     });
 
