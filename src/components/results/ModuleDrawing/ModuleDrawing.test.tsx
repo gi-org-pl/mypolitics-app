@@ -215,7 +215,7 @@ describe("<ModuleDrawing />", () => {
         document.activeElement as HTMLElement,
       );
 
-      await user.click(screen.getByRole("button", { name: "Zamknij" }));
+      await user.click(screen.getByRole("button", { name: "Zamknij okno" }));
 
       expect(action).toHaveFocus();
     });
