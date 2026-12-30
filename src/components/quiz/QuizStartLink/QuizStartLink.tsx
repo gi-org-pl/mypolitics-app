@@ -13,9 +13,8 @@ import {
 import type { QuizStartLinkProps } from "./QuizStartLink.types";
 
 // The primary action of the landing page of a quiz: the pill of the start
-// button, which opens the questionnaire of a migrated quiz in this app, or
-// the quiz in the legacy app. It is a real link, so the address is in the
-// HTML, and the questionnaire comes with a view transition. Every one but
+// button, which opens its questionnaire. It is a real link, so the address is
+// in the HTML, and the questionnaire comes with a view transition. Every one but
 // the sticky bar's own is marked, so the bar gives way while one is on
 // screen. For a quiz the taker has begun, it says to continue and shows the
 // continue icon; the questionnaire restores the stored session. In the slim
@@ -26,11 +25,7 @@ export const QuizStartLink = ({
   isWatched = true,
 }: QuizStartLinkProps) => {
   const isTransitionAllowed = useIsPageTransitionAllowed();
-  const isSurvey = start.type === "survey";
-  const isContinue = useHasStartedSurvey(
-    isSurvey ? start.slug : undefined,
-    isSurvey ? start.projectId : undefined,
-  );
+  const isContinue = useHasStartedSurvey(start.slug, start.projectId);
   const isShort = appearance === "band";
   const continueLabel = isShort ? (
     <Trans>Kontynuuj</Trans>
@@ -51,9 +46,8 @@ export const QuizStartLink = ({
       label={label}
       isContinue={isContinue}
       isCompactOnPhone={isShort}
-      to={isSurvey ? PATHS.survey(start.slug) : start.url}
-      isExternal={!isSurvey}
-      viewTransition={isSurvey ? isTransitionAllowed : undefined}
+      to={PATHS.survey(start.slug)}
+      viewTransition={isTransitionAllowed}
       className={START_LINK_CLASS_NAMES[appearance]}
       dataAttributes={
         isWatched ? { [STICKY_START_YIELD_ATTRIBUTE]: "" } : undefined

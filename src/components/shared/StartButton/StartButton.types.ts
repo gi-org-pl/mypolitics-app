@@ -15,8 +15,7 @@ export interface StartButtonPillProps {
   label: ReactNode;
   isContinue?: boolean; // true: the taker is partway through the quiz, so the mark is the continue icon instead of the play triangle
   isCompactOnPhone?: boolean; // true: on a phone the word is hidden and the place draws the pill as a disc; the word stays its name
-  to: string; // a route of this app, or with `isExternal` an address elsewhere
-  isExternal?: boolean; // true: a plain link out of the app (a quiz of the legacy app)
+  to: string; // a route of this app
   viewTransition?: boolean; // the route opens with a view transition
   className?: string; // the height, padding and type size of the place
   dataAttributes?: Record<`data-${string}`, string>; // marks other code looks for on the link

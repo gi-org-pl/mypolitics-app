@@ -19,10 +19,7 @@ describe("<QuizClosingBand />", () => {
           slug="mypolitics"
           colors={COLORS}
           action={
-            <QuizStartLink
-              start={{ type: "survey", slug: "mypolitics" }}
-              appearance="light"
-            />
+            <QuizStartLink start={{ slug: "mypolitics" }} appearance="light" />
           }
         />
       </MemoryRouter>,

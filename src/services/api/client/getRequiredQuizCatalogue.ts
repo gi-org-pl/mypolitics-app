@@ -1,5 +1,3 @@
-import axios, { type AxiosAdapter } from "axios";
-
 import { toApiFailure } from "@/services/api/utils/error/toApiFailure";
 import type { QuizListEntry } from "@/types/quiz-catalogue";
 import { toQuizListEntry } from "@/utils/quiz-list/toQuizListEntry";
@@ -11,9 +9,7 @@ import { getQuizCatalogueItems } from "./getQuizCatalogueItems";
 const knowNone = async () => undefined;
 
 const getReason = (error: unknown): string => {
-  if (error instanceof Error) {
-    return error.message || (axios.isAxiosError(error) && error.code) || "";
-  }
+  if (error instanceof Error) return error.message;
 
   const failure = toApiFailure(error);
 
@@ -28,42 +24,19 @@ const stopWithReason = (error: unknown): never => {
   );
 };
 
-// Reads the list past the mocks. The failure is taken from the adapter: the
-// client keeps only its kind.
-const readApiList = async (language: string) => {
-  const networkAdapter = axios.getAdapter(axios.defaults.adapter);
-  let failure: unknown;
-
-  const adapter: AxiosAdapter = async (config) => {
-    try {
-      return await networkAdapter(config);
-    } catch (error) {
-      failure = error;
-      throw error;
-    }
-  };
-
-  return getQuizCatalogueItems(language, knowNone, { adapter }).catch(
-    (error: unknown) => stopWithReason(failure ?? error),
-  );
-};
-
 // The quizzes of the lists for a build that is published: it rejects when the
 // API lists fewer than `minimum` quizzes, or when one it lists is missing from
-// the result. The mocks of quizzes stand in for an API that does not answer,
-// so the first reading goes past them, unless the build is not to ask the API
-// at all. A quiz whose details cannot be read stays in the list, and the build
-// names it: its page needs none of them, and its card gets them in the browser.
-// It names a quiz with no address yet too, which stays in the list and gets no
-// page of its own (`listedQuizzesLoader`).
+// the result. A quiz whose details cannot be read stays in the list, and the
+// build names it: its page needs none of them, and its card gets them in the
+// browser. It names a quiz with no address yet too, which stays in the list and
+// gets no page of its own (`listedQuizzesLoader`).
 export const getRequiredQuizCatalogue = async (
   minimum: number,
   language: string,
 ): Promise<QuizListEntry[]> => {
-  const isOffline = import.meta.env.VITE_QUIZ_LIST_OFFLINE === "true";
-  const { items } = await (isOffline
-    ? getQuizCatalogueItems(language, knowNone).catch(stopWithReason)
-    : readApiList(language));
+  const { items } = await getQuizCatalogueItems(language, knowNone).catch(
+    stopWithReason,
+  );
 
   if (items.length < minimum) {
     throw new Error(

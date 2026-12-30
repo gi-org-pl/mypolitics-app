@@ -29,7 +29,7 @@ const toLanding = (load: QuizLandingProps["load"]) => (
         <QuizLanding
           load={load}
           slug="mypolitics"
-          start={{ type: "survey", slug: "mypolitics" }}
+          start={{ slug: "mypolitics" }}
           onRetry={vi.fn()}
         />
       </PageTransition>
@@ -43,7 +43,7 @@ const renderLanding = (load: QuizLandingProps["load"]) =>
       <QuizLanding
         load={load}
         slug="mypolitics"
-        start={{ type: "survey", slug: "mypolitics" }}
+        start={{ slug: "mypolitics" }}
         onRetry={vi.fn()}
       />
     </MemoryRouter>,

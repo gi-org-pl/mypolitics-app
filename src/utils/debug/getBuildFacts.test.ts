@@ -10,29 +10,25 @@ const toRecord = () =>
 describe("getBuildFacts()", () => {
   afterEach(() => vi.unstubAllEnvs());
 
-  describe("given a build with the mocks and an API address", () => {
-    it("says the mocks are on and prints the address", () => {
-      vi.stubEnv("VITE_QUIZ_MOCKS", "true");
+  describe("given a build with an API address and the answer counts", () => {
+    it("prints the address and says the counts are configured", () => {
       vi.stubEnv("VITE_API_URL", " https://api.example.test ");
       vi.stubEnv("VITE_ANSWER_COUNTS_URL", "https://counts.example.test/v1");
 
       expect(toRecord()).toMatchObject({
         api: "https://api.example.test",
-        quizMocks: true,
         answerCounts: true,
       });
     });
   });
 
   describe("given a build without them", () => {
-    it("says the mocks are off, the counts are not configured, and the API is the default one", () => {
-      vi.stubEnv("VITE_QUIZ_MOCKS", "");
+    it("says the counts are not configured, and the API is the default one", () => {
       vi.stubEnv("VITE_API_URL", "");
       vi.stubEnv("VITE_ANSWER_COUNTS_URL", "not an address");
 
       expect(toRecord()).toMatchObject({
         api: DEFAULT_API_URL,
-        quizMocks: false,
         answerCounts: false,
       });
     });
@@ -46,7 +42,6 @@ describe("getBuildFacts()", () => {
     expect(facts.map(({ id }) => id)).toEqual([
       "mode",
       "api",
-      "quizMocks",
       "resultLink",
       "answerCounts",
     ]);

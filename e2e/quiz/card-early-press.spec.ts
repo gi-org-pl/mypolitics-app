@@ -1,7 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
-import { mockMissingQuiz } from "../survey/mockSurveyApi";
+import { mockQuizBySlug } from "../survey/mockQuizBySlug";
 
 startWithDecidedConsent();
 
@@ -32,7 +32,7 @@ test.describe("Feature: The card of a quiz on a page that is still starting", ()
     const startApp = await holdScripts(page);
 
     await test.step("Given a page whose scripts have not arrived yet", async () => {
-      await mockMissingQuiz(page, QUIZ_SLUG);
+      await mockQuizBySlug(page, { slug: QUIZ_SLUG, title: QUIZ });
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(EDU_PATH, { waitUntil: "commit" });
       await expect(page.locator("[data-prehydration]").first()).toBeAttached();

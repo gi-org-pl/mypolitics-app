@@ -8,7 +8,6 @@ import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/Aut
 
 import { HOME_PARTNER_SECTIONS, HOME_PRESS } from "@/constants/home";
 import { PATHS } from "@/constants/paths";
-import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { quizCatalogueStore } from "@/services/api/quizCatalogueStore";
 import type { QuizListEntry } from "@/types/quiz-catalogue";
 import { getSiteMeta } from "@/utils/document/getSiteMeta";
@@ -17,6 +16,7 @@ import { readQuizText } from "@/utils/quiz-catalogue/readQuizText";
 import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 import { getPreparedQuizEntries } from "@/utils/vitest/getPreparedQuizEntries.fixtures";
+import { QUIZ_CATALOGUE } from "@/utils/vitest/quizCatalogue.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import HomePage, { meta } from "./_index";

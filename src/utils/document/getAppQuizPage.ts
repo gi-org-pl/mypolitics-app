@@ -1,7 +1,6 @@
 import { i18n } from "@lingui/core";
 
 import { QUIZ_HEADS } from "@/constants/page-heads";
-import { QUIZ_PROJECT_IDS as QUIZ_PAGE_PROJECT_IDS } from "@/constants/quiz";
 import type { QuizPageText } from "@/types/quiz-catalogue";
 import { findQuizSlug } from "@/utils/survey/findQuizSlug";
 
@@ -11,7 +10,7 @@ import { findQuizSlug } from "@/utils/survey/findQuizSlug";
 export const getAppQuizPage = (
   slug: string | undefined,
 ): QuizPageText | undefined => {
-  const knownSlug = findQuizSlug(slug, QUIZ_PAGE_PROJECT_IDS);
+  const knownSlug = findQuizSlug(slug);
 
   if (knownSlug === undefined) return undefined;
 

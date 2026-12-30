@@ -101,8 +101,8 @@ msgstr "Remaining"
 msgid "Ukończony quiz zapisuje się jak każdy inny wynik i liczy się w statystykach."
 msgstr "A finished quiz is saved like any other result and counts in the statistics."
 
-msgid "Mocki quizów"
-msgstr "Quiz mocks"
+#~ msgid "Mocki quizów"
+#~ msgstr "Quiz mocks"
 
 msgid "Rozwiń"
 msgstr "Expand"
