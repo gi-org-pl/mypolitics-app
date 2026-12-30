@@ -4,7 +4,10 @@ import { describe, expect, it, vi } from "vitest";
 
 import arrowLeftIconUrl from "@/assets/icons/arrow-left.svg";
 import resetIconUrl from "@/assets/icons/reset.svg";
+import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { createNineQuestionSurvey } from "@/utils/vitest/survey/createNineQuestionSurvey";
+import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 
 import { SurveyControls } from "./SurveyControls";
 import type { SurveyControlsProps } from "./SurveyControls.types";
@@ -45,6 +48,30 @@ const finishClosing = () => {
 };
 
 describe("<SurveyControls />", () => {
+  describe("given a quiz with options", () => {
+    it("puts the options button just before the reset button, the same as it", () => {
+      const survey = createNineQuestionSurvey({ id: crypto.randomUUID() });
+      getSurveySessionStore(survey).setState(
+        createStartedSession(survey),
+        true,
+      );
+      renderControls({ survey });
+      const options = screen.getByRole("button", { name: "Opcje" });
+
+      expect(options.nextElementSibling).toBe(getResetButton());
+      expect(options).toHaveClass("min-[480px]:size-12", "border-gi-dark-ash");
+      expect(options).toHaveAttribute("aria-haspopup", "dialog");
+    });
+
+    it("has no options button without a quiz", () => {
+      renderControls();
+
+      expect(
+        screen.queryByRole("button", { name: "Opcje" }),
+      ).not.toBeInTheDocument();
+    });
+  });
+
   describe("given only a quiz name", () => {
     it("shows the quiz name in the pill", () => {
       renderControls();

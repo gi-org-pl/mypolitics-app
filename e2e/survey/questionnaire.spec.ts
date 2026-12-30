@@ -1428,6 +1428,20 @@ test.describe("Feature: Questionnaire checkpoints - halfway through", () => {
       ).toBeVisible();
     });
 
+    await test.step("Then the options button stands just left of the reset button, the same size", async () => {
+      const options = await getButton(page, "Opcje").boundingBox();
+      const reset = await getButton(page, "Zacznij od nowa").boundingBox();
+
+      expect(options).not.toBeNull();
+      expect(reset).not.toBeNull();
+      expect(options?.width).toBe(reset?.width);
+      expect(options?.height).toBe(reset?.height);
+      expect(options?.y).toBe(reset?.y);
+      const gap = (reset?.x ?? 0) - ((options?.x ?? 0) + (options?.width ?? 0));
+      expect(gap).toBeGreaterThan(0);
+      expect(gap).toBeLessThan(16);
+    });
+
     await test.step("When they turn checkpoints off in the options and answer the first five questions", async () => {
       await toggleCheckpoints(false);
       await answerQuestions(

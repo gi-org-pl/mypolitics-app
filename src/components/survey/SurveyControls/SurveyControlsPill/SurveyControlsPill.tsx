@@ -9,7 +9,9 @@ import { getPillTextClassName } from "./utils/getPillTextClassName";
 // is narrower than the one the design draws, and a category is what the taker
 // needs to read. The pill keeps its height; the two lines fit in it. The name
 // of the quiz, which two lines would fill the pill with, stays on one, and is
-// there in full on hover.
+// there in full on hover. Below 360px, where a text beside a count would be cut
+// to a few letters, the count stands alone and the text is left for screen
+// readers.
 export const SurveyControlsPill = (props: SurveyControlsPillProps) => {
   const { text, count, isQuizName } = getPillContent(props);
   const hasText = text !== undefined;
@@ -20,11 +22,11 @@ export const SurveyControlsPill = (props: SurveyControlsPillProps) => {
   }
 
   return (
-    <div className="flex h-12 min-w-0 items-center gap-3 overflow-hidden rounded-full bg-gi-dark-ash px-3 font-(family-name:--font-family-poppins) text-base leading-none font-bold text-gi-primary">
+    <div className="flex h-10 min-w-0 items-center gap-1.5 overflow-hidden rounded-full bg-gi-dark-ash px-2 min-[480px]:h-12 min-[480px]:gap-3 min-[480px]:px-3 font-(family-name:--font-family-poppins) text-sm min-[480px]:text-base leading-none font-bold text-gi-primary">
       {hasText && (
         <span
           title={isQuizName ? text : undefined}
-          className={`min-w-0 ${getPillTextClassName(text, isQuizName)}`}
+          className={`min-w-0 ${getPillTextClassName(text, isQuizName)} ${hasCount ? "max-[359px]:sr-only" : ""}`}
         >
           {text}
         </span>
@@ -33,7 +35,7 @@ export const SurveyControlsPill = (props: SurveyControlsPillProps) => {
         <span
           aria-hidden="true"
           data-testid="survey-controls-pill-divider"
-          className="h-6 w-px shrink-0 bg-gi-primary/25"
+          className="h-6 w-px shrink-0 bg-gi-primary/25 max-[359px]:hidden"
         />
       )}
       {hasCount && <SurveyControlsCount count={count} />}
