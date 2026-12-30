@@ -40,9 +40,10 @@ describe("useQuizOwner()", () => {
     });
 
     it.each([
-      ["a refusal", { kind: "not-found" } as AdminAccountOutcome],
+      ["a refusal", { kind: "forbidden" } as AdminAccountOutcome],
+      ["no such account", { kind: "not-found" } as AdminAccountOutcome],
       ["a failure", new Error("network")],
-    ])("names the account by its id after %s", async (_, outcome) => {
+    ])("does not know the account after %s", async (_, outcome) => {
       const { result } = renderHook(() =>
         useQuizOwner({ ownerAccountId: "acc-1" }, loader(outcome)),
       );
@@ -76,7 +77,7 @@ describe("useQuizOwner()", () => {
     });
   });
 
-  describe("given no quiz, or a session that may not see accounts", () => {
+  describe("given no quiz yet", () => {
     it("is nothing", () => {
       const load = loader({ kind: "read", account: ACCOUNT });
       const { result } = renderHook(() => useQuizOwner(undefined, load));

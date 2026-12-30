@@ -34,14 +34,15 @@ export const meta = ({ matches, params }: MetaArgs) =>
 // The review of one quiz at /admin/quizzes/:surveyId: the quiz in the
 // language of the page, its moves and their dialogs, its tags - with the
 // other quizzes tagged hero, since the home page shows one, and a special tag
-// an admin sets makes the quiz public - its addresses, the way to its
-// content in the editor's view, and for an admin who its author is, with
-// setting the author (an account, or none). A move done changes the
-// status in place; one refused because the quiz changed meanwhile reads the
-// quiz again. A reading or a save of the tags or the addresses the API
-// refuses (the session ended, the role was taken away) goes to the guard of
-// the panel. An admin also sets the type of a quiz that is not published yet:
-// official, or of the community.
+// an admin sets makes the quiz public - its addresses, its authors, the
+// way to its content in the editor's view, and the
+// account it belongs to when the API gives it, which an admin sets (an
+// account, or none).
+// A move done changes the status in place; one refused because the quiz
+// changed meanwhile reads the quiz again. A reading or a save of the tags or
+// the addresses the API refuses (the session ended, the role was taken away)
+// goes to the guard of the panel. An admin also sets the type of a quiz that
+// is not published yet: official, or of the community.
 export default function AdminQuizRoute() {
   const { surveyId = "" } = useParams();
 
@@ -85,7 +86,7 @@ function QuizReviewPage({ surveyId }: { surveyId: string }) {
     onStatusChanged: quiz.applyChange,
   });
   const owner = useQuizOwner(
-    quiz.state.kind === "ready" && canAssignOwner
+    quiz.state.kind === "ready"
       ? { ownerAccountId: quiz.state.ownerAccountId }
       : undefined,
   );
@@ -103,7 +104,6 @@ function QuizReviewPage({ surveyId }: { surveyId: string }) {
       <AdminQuizReview
         state={quiz.state}
         notice={actions.notice}
-        canAssignOwner={canAssignOwner}
         tags={tags.tags}
         tagsFailure={tags.failure}
         heroElsewhere={heroElsewhere}
@@ -128,6 +128,7 @@ function QuizReviewPage({ surveyId }: { surveyId: string }) {
         onRetry={quiz.reload}
         onOpen={actions.open}
         owner={owner}
+        canChangeOwner={canAssignOwner}
         onToggleTag={tags.toggle}
       />
       {dialog && dialog !== "owner" && (

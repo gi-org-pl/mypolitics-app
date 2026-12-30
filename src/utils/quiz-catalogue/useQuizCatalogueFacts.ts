@@ -13,7 +13,7 @@ import { formatCompactCount } from "@/utils/number/formatCompactCount";
 // catalogue does not know is left out, and a quiz that is still on its way
 // has none.
 export const useQuizCatalogueFacts = (
-  quiz?: QuizCardEntry,
+  quiz?: Pick<QuizCardEntry, "questionCount" | "takers" | "minutes">,
 ): QuizCatalogueFact[] => {
   const { t, i18n } = useLingui();
   const { questionCount = 0, takers, minutes } = quiz ?? {};

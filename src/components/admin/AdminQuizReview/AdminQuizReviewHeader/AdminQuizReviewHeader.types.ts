@@ -2,17 +2,18 @@ import type {
   AdminQuizDialog,
   AdminQuizOwnerState,
   SurveyReviewStatus,
+  SurveyType,
 } from "@/types/admin";
+import type { Survey } from "@/types/survey";
 
 export interface AdminQuizReviewHeaderProps {
-  surveyId: string;
-  title?: string; // a quiz without a title gets a placeholder
+  survey: Survey;
+  slugs: string[]; // the main one first
   status: SurveyReviewStatus;
-  isPublic?: boolean; // undefined when the API does not say
-  canAssignOwner?: boolean; // an admin may assign the author; off by default
-  // Leads to the addresses of the quiz; given only when the quiz has none and
-  // so cannot be published yet.
-  onShowAddresses?: () => void;
+  isPublic: boolean;
+  type?: SurveyType;
+  owner?: AdminQuizOwnerState; // the account the quiz belongs to
+  canChangeOwner?: boolean; // an admin: opens the account and changes it
+  onShowAddresses?: () => void; // the quiz lacks an address, set there
   onOpen: (dialog: AdminQuizDialog) => void;
-  owner?: AdminQuizOwnerState; // who the author is; shown to an admin only
 }

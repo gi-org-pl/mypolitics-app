@@ -258,9 +258,9 @@ export type QuizContentState =
   | { kind: "not-found" }
   | { kind: "failed" };
 
-// Who the author (owner) of a quiz is, as its review shows it to an admin:
-// nobody, or an account - while it is read, as read, or one that could not
-// be read, named by its id only.
+// Who the author (owner) of a quiz is, as its review shows it:
+// nobody, or an account - while it is read, as read, or one the API did not
+// give.
 export type AdminQuizOwnerState =
   | { kind: "none" }
   | { kind: "loading"; accountId: string }

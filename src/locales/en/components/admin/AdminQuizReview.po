@@ -10,6 +10,9 @@ msgstr ""
 msgid "Finansowanie"
 msgstr "Funding"
 
+msgid "Przypisz konto"
+msgstr "Assign an account"
+
 msgid "Opublikuj"
 msgstr "Publish"
 
@@ -22,14 +25,20 @@ msgstr "The main quiz is now {links}."
 #~ msgid "Drugi koniec:"
 #~ msgstr "Other end:"
 
-msgid "konto autora"
-msgstr "the author's account"
+msgid "Bez konta"
+msgstr "No account"
+
+#~ msgid "konto autora"
+#~ msgstr "the author's account"
 
 msgid "Adres może mieć najwyżej {QUIZ_SLUG_MAX_LENGTH} znaków."
 msgstr "An address can have at most {QUIZ_SLUG_MAX_LENGTH} characters."
 
 #~ msgid "Oś bez nazwy"
 #~ msgstr "Untitled axis"
+
+msgid "Powód usunięcia"
+msgstr "Reason for removal"
 
 msgid "Ustaw jako główny: {path}"
 msgstr "Make main: {path}"
@@ -49,11 +58,17 @@ msgstr "The addresses could not be saved. Try again."
 msgid "Tego adresu nie można użyć."
 msgstr "This address cannot be used."
 
+msgid "Konto przypisane."
+msgstr "Account assigned."
+
 msgid "Quiz bez tytułu"
 msgstr "Untitled quiz"
 
 msgid "Adres może mieć tylko małe litery bez polskich znaków, cyfry i pojedyncze myślniki."
 msgstr "An address can only have lower-case letters a-z, digits and single hyphens."
+
+msgid "Uwagi ze sprawdzenia"
+msgstr "Notes from the review"
 
 msgid "Społecznościowy"
 msgstr "Community"
@@ -82,6 +97,9 @@ msgstr "The quiz already has this address."
 msgid "Dodaj adres: {path}"
 msgstr "Add address: {path}"
 
+msgid "Powód odrzucenia"
+msgstr "Reason for rejection"
+
 msgid "Ustaw jako główny"
 msgstr "Make main"
 
@@ -94,11 +112,14 @@ msgstr "Open in the editor"
 msgid "Użyj małych liter bez polskich znaków, cyfr i pojedynczych myślników między słowami."
 msgstr "Use lower-case letters a-z, digits and single hyphens between words."
 
-msgid "Quizy do sprawdzenia"
-msgstr "Quizzes to review"
+#~ msgid "Quizy do sprawdzenia"
+#~ msgstr "Quizzes to review"
 
 #~ msgid "Jeden koniec:"
 #~ msgstr "One end:"
+
+msgid "Konto"
+msgstr "Account"
 
 msgid "Nowy adres"
 msgstr "New address"
@@ -106,8 +127,8 @@ msgstr "New address"
 msgid "Status quizu zmienił się w międzyczasie. Pokazujemy aktualny."
 msgstr "The status of the quiz changed in the meantime. This is the current one."
 
-msgid "Ustaw autora"
-msgstr "Set the author"
+#~ msgid "Ustaw autora"
+#~ msgstr "Set the author"
 
 msgid "Quiz jest teraz szkicem. Wyślij go ponownie do sprawdzenia."
 msgstr "The quiz is a draft now. Send it for review again."
@@ -121,8 +142,11 @@ msgstr "Another quiz already has this address: {addresses}. Choose another one."
 msgid "Quiz może mieć najwyżej {MAX_QUIZ_SLUGS} adresów."
 msgstr "A quiz can have at most {MAX_QUIZ_SLUGS} addresses."
 
-msgid "Quiz jest teraz bez autora."
-msgstr "The quiz has no author now."
+msgid "Dodano {day}"
+msgstr "Added {day}"
+
+#~ msgid "Quiz jest teraz bez autora."
+#~ msgstr "The quiz has no author now."
 
 #~ msgid "Nie udało się zapisać tematów. Spróbuj ponownie."
 #~ msgstr "Could not save the topics. Try again."
@@ -132,6 +156,12 @@ msgstr "Loading the quiz"
 
 msgid "Tagi specjalne"
 msgstr "Special tags"
+
+msgid "Quiz jest teraz bez konta."
+msgstr "The quiz has no account now."
+
+msgid "Quizy"
+msgstr "Quizzes"
 
 #. placeholder {0}: survey.axes.length
 #~ msgid "Osie ({0})"
@@ -146,6 +176,12 @@ msgstr "Send for review"
 msgid "Usuń z publikacji"
 msgstr "Remove from publication"
 
+msgid "Decyzja"
+msgstr "Decision"
+
+msgid "Brak autorów"
+msgstr "No authors"
+
 msgid "Quiz usunięty z publikacji. Nie przyjmuje już odpowiedzi."
 msgstr "Quiz removed from publication. It no longer takes answers."
 
@@ -158,11 +194,11 @@ msgstr "Reject"
 #~ msgid "Nie ma takiego quizu"
 #~ msgstr "There is no such quiz"
 
-msgid "Autor:"
-msgstr "Author:"
+#~ msgid "Autor:"
+#~ msgstr "Author:"
 
-msgid "Autor ustawiony."
-msgstr "Author set."
+#~ msgid "Autor ustawiony."
+#~ msgstr "Author set."
 
 msgid "Tego adresu nie można użyć: {addresses}. Wybierz inny."
 msgstr "This address cannot be used: {addresses}. Choose another one."
@@ -183,14 +219,20 @@ msgstr "Official"
 msgid "Adresy"
 msgstr "Addresses"
 
+msgid "Autorzy"
+msgstr "Authors"
+
 msgid "Inny quiz ma już ten adres. Wybierz inny."
 msgstr "Another quiz already has this address. Choose another one."
 
-msgid "Bez autora"
-msgstr "No author"
+#~ msgid "Bez autora"
+#~ msgstr "No author"
 
 msgid "Dodaj adres"
 msgstr "Add address"
+
+msgid "Zmień konto"
+msgstr "Change account"
 
 msgid "Głównym quizem jest też {links}. Strona główna pokaże tylko jeden."
 msgstr "{links} is also the main quiz. The home page shows only one."

@@ -7,26 +7,26 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Opublikowany"
-msgstr "Published"
+#~ msgid "Opublikowany"
+#~ msgstr "Published"
 
-msgid "Usunięty"
-msgstr "Removed"
+#~ msgid "Usunięty"
+#~ msgstr "Removed"
 
-msgid "Zastąpiony nowszą wersją"
-msgstr "Replaced by a newer version"
+#~ msgid "Zastąpiony nowszą wersją"
+#~ msgstr "Replaced by a newer version"
 
-msgid "Tylko z linkiem"
-msgstr "Link only"
+#~ msgid "Tylko z linkiem"
+#~ msgstr "Link only"
 
-msgid "Czeka na sprawdzenie"
-msgstr "Waiting for review"
+#~ msgid "Czeka na sprawdzenie"
+#~ msgstr "Waiting for review"
 
-msgid "Odrzucony"
-msgstr "Rejected"
+#~ msgid "Odrzucony"
+#~ msgstr "Rejected"
 
-msgid "Szkic"
-msgstr "Draft"
+#~ msgid "Szkic"
+#~ msgstr "Draft"
 
-msgid "Do poprawy"
-msgstr "To fix"
+#~ msgid "Do poprawy"
+#~ msgstr "To fix"

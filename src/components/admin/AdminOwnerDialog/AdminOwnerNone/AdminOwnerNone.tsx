@@ -17,7 +17,7 @@ export const AdminOwnerNone = ({
     className={`flex w-full flex-col items-start gap-0.5 rounded-2xl border px-4 py-3 text-left text-gi-primary ${isSelected ? "border-gi-primary bg-gi-primary/8" : "border-gi-dark-ash hover:bg-gi-ash"} ${FOCUS_CLASS_NAME}`}
   >
     <span className="text-base leading-5 font-bold">
-      <Trans>Bez autora</Trans>
+      <Trans>Bez konta</Trans>
     </span>
   </button>
 );
