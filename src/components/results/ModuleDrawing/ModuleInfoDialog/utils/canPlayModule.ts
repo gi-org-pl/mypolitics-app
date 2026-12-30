@@ -18,7 +18,7 @@ const CHECKS: {
   single_axis: ({ entry }) => isNumber(entry.value),
   archetype: ({ entries }) => entries.some(({ value }) => isNumber(value)),
   horizontal_bar: (module) => getRace(module) !== null,
-  traits: ({ traits }) => traits.length > 0,
+  traits: ({ traits, earnedIds }) => traits.length > 0 && Boolean(earnedIds),
 };
 
 // Whether a module has what its scene is played with. One without values,

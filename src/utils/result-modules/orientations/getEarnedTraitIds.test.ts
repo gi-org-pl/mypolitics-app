@@ -14,7 +14,7 @@ const traits = getShownOrientations(["calm", "brave", "party-left"], {
   survey: moduleQuiz,
 });
 
-const getEarned = (answers: ResultAnswer[]): string[] =>
+const getEarned = (answers: ResultAnswer[]): string[] | undefined =>
   getEarnedTraitIds(traits, {
     survey: moduleQuiz,
     result: { scores: {}, answers },
@@ -59,12 +59,26 @@ describe("getEarnedTraitIds()", () => {
     });
   });
 
-  describe("given no traits, or no answers", () => {
+  describe("given no traits", () => {
     it("returns an empty list", () => {
       expect(
         getEarnedTraitIds([], { survey: moduleQuiz, result: moduleQuizResult }),
       ).toEqual([]);
-      expect(getEarned([])).toEqual([]);
+    });
+  });
+
+  describe("given a result without answers", () => {
+    it("returns the traits its scores say are earned", () => {
+      expect(
+        getEarnedTraitIds(traits, {
+          survey: moduleQuiz,
+          result: { ...moduleQuizResult, answers: [] },
+        }),
+      ).toEqual(["brave"]);
+    });
+
+    it("returns nothing, not an empty list, without scores either", () => {
+      expect(getEarned([])).toBeUndefined();
     });
   });
 });
