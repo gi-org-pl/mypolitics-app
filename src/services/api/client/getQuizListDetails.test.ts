@@ -28,6 +28,7 @@ describe("getQuizListDetails()", () => {
           averageFinishTime: 5,
           createdAt: "2026-12-21T10:00:00.000Z",
           orientations: [],
+          logoUrl: "https://example.test/logo.svg",
         }),
       );
 
@@ -35,6 +36,7 @@ describe("getQuizListDetails()", () => {
         averageFinishTime: 5,
         createdAt: "2026-12-21T10:00:00.000Z",
         orientations: [],
+        logoUrl: "https://example.test/logo.svg",
       });
       expect(adapter.mock.calls[0][0]).toMatchObject({
         url: "/v1/survey/a%2Fb",

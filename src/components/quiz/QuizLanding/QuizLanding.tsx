@@ -38,7 +38,8 @@ export const QuizLanding = ({
   const transitionStyle = useQuizTransitionStyle(slug, "landing");
   const isLoading = load.status === SurveyLoadStatus.Loading;
   const known = useKnownQuiz(slug);
-  const isNamedByText = known !== undefined && !getQuizLogo(slug);
+  const isNamedByText =
+    known !== undefined && !getQuizLogo(slug, known?.logoUrl);
 
   useDropStaleSurveyProgress(
     load.status === SurveyLoadStatus.Ready ? load.survey : undefined,

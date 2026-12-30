@@ -5,14 +5,18 @@ import { toMultiAxisProps } from "./toMultiAxisProps";
 
 describe("toMultiAxisProps()", () => {
   describe("given a resolved multi axis", () => {
-    it("hands over the title, the groups with their axes as they are, and the marker", () => {
-      const module = findModule("multi_axis");
+    it("hands over the title, the groups with their axes as they are, the marker, and how the axes are read", () => {
+      const module = {
+        ...findModule("multi_axis"),
+        axisScale: "separate" as const,
+      };
       const props = toMultiAxisProps(module);
 
       expect(props).toEqual({
         title: "Ideologie",
         groups: module.groups,
         marker: 50,
+        axisScale: "separate",
       });
       expect(props.groups.map(({ name }) => name)).toEqual([
         "Gospodarka",
@@ -26,6 +30,7 @@ describe("toMultiAxisProps()", () => {
         "title",
         "groups",
         "marker",
+        "axisScale",
       ]);
     });
   });

@@ -10,7 +10,7 @@ import { QUIZ_IMAGE_FIELDS } from "../BasicsImages.constants";
 import { BasicsImageUrlField } from "./BasicsImageUrlField";
 
 const LOGO = QUIZ_IMAGE_FIELDS[1];
-const ADDRESS = "https://cdn.example.com/logo.png";
+const ADDRESS = "https://cdn.example.com/logo.svg";
 const ASSET_ID = "00000000-0000-4000-8000-000000000301";
 
 const withAsset = (uri: string): QuizDraft => ({
@@ -32,6 +32,18 @@ const setup = (draft: QuizDraft = createTestDraft()) => {
     onChange,
     input: screen.getByRole("textbox", { name: "Logo (opcjonalnie)" }),
   };
+};
+
+const setupBanner = () => {
+  const onChange = vi.fn();
+
+  renderWithI18n(
+    <EditorDraftScene draft={createTestDraft()} onChange={onChange}>
+      <BasicsImageUrlField field={QUIZ_IMAGE_FIELDS[0]} />
+    </EditorDraftScene>,
+  );
+
+  return { onChange };
 };
 
 describe("<BasicsImageUrlField />", () => {
@@ -84,12 +96,57 @@ describe("<BasicsImageUrlField />", () => {
     });
   });
 
+  describe("when the logo is typed as a file that is not an SVG", () => {
+    it("says that the logo has to be an SVG, shows no image and keeps nothing", () => {
+      const { input, onChange } = setup();
+
+      fireEvent.change(input, {
+        target: { value: "https://cdn.example.com/logo.png" },
+      });
+
+      expect(screen.getByText("Logo musi być plikiem SVG")).toBeVisible();
+      expect(screen.queryByRole("img")).not.toBeInTheDocument();
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it("takes a logo that was an SVG away when the address becomes another file", () => {
+      const { input, onChange } = setup(withAsset(ADDRESS));
+
+      fireEvent.change(input, {
+        target: { value: "https://cdn.example.com/logo.webp" },
+      });
+
+      expect(screen.getByText("Logo musi być plikiem SVG")).toBeVisible();
+      expect(onChange).toHaveBeenCalledOnce();
+    });
+  });
+
+  describe("when the banner is typed as a file that is not an SVG", () => {
+    it("takes it: only the logo has to be a vector file", () => {
+      const { onChange } = setupBanner();
+
+      fireEvent.change(
+        screen.getByRole("textbox", { name: "Baner (opcjonalnie)" }),
+        {
+          target: { value: "https://cdn.example.com/banner.png" },
+        },
+      );
+
+      expect(
+        screen.queryByText("Logo musi być plikiem SVG"),
+      ).not.toBeInTheDocument();
+      expect(screen.getByRole("img")).toBeVisible();
+      fireEvent.load(screen.getByRole("img"));
+      expect(onChange).toHaveBeenCalled();
+    });
+  });
+
   describe("when the address shows no image", () => {
     it("says so and takes the image away", () => {
       const { input, onChange } = setup(withAsset(ADDRESS));
 
       fireEvent.change(input, {
-        target: { value: "https://cdn.example.com/missing.png" },
+        target: { value: "https://cdn.example.com/missing.svg" },
       });
       fireEvent.error(screen.getByRole("img"));
 

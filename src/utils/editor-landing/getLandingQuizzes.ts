@@ -11,15 +11,14 @@ import { toLandingDraft, withLandingIcons } from "./toLandingDraft";
 
 export interface LandingQuiz {
   spec: LandingQuizSpec;
-  reply: QuizDraft; // what the editor makes of the assistant's reply
-  draft: QuizDraft; // the same once its author has picked the icons
+  draft: QuizDraft; // what the editor makes of the assistant's reply, once its author has picked the icons
   survey: Survey;
   card: QuizCardEntry;
 }
 
 export interface LandingQuizzes {
   quizzes: LandingQuiz[];
-  lead: LandingQuiz; // the first: the results and the steps show it
+  lead: LandingQuiz; // the first: the results and the ways section show it
   examples: QuizExample[]; // the lead quiz's example results
 }
 
@@ -30,11 +29,10 @@ export const getLandingQuizzes = (
   specs: readonly LandingQuizSpec[],
 ): LandingQuizzes => {
   const quizzes = specs.map((spec, index) => {
-    const reply = toLandingDraft(spec, index);
-    const draft = withLandingIcons(reply, spec);
+    const draft = withLandingIcons(toLandingDraft(spec, index), spec);
     const survey = toAppSurvey(draft, "pl");
 
-    return { spec, reply, draft, survey, card: toLandingCard(spec, survey) };
+    return { spec, draft, survey, card: toLandingCard(spec, survey) };
   });
   const [lead] = quizzes;
 

@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { RANKING_WITHOUT_VALUES_TEXT } from "@/constants/glossary";
+import {
+  RANKING_WITHOUT_VALUES_TEXT,
+  SEPARATE_AXIS_TEXTS,
+} from "@/constants/glossary";
 import type { GlossaryEntryId } from "@/types/glossary";
 import type { ResolvedModule, ResultEntry } from "@/types/results";
 import { findGlossaryEntry } from "@/utils/glossary/findGlossaryEntry";
@@ -9,6 +12,7 @@ import {
   SCENE_COMPASS,
   SCENE_RANKING,
 } from "@/utils/module-scene/sceneModules.fixtures";
+import { findModule } from "@/utils/result-modules/resolvedModules.fixtures";
 
 import { getModuleExplanation } from "./getModuleExplanation";
 
@@ -30,6 +34,22 @@ describe("getModuleExplanation()", () => {
 
       expect(text).toBeDefined();
       expect(getModuleExplanation(module)).toBe(text);
+    });
+  });
+
+  describe("given axes", () => {
+    it.each<["double_axis" | "multi_axis", GlossaryEntryId]>([
+      ["double_axis", "module-two-sided-axis"],
+      ["multi_axis", "module-axis-set"],
+    ])("explains the scale the module uses: %s", (type, entryId) => {
+      const module = findModule(type);
+
+      expect(getModuleExplanation(module)).toBe(
+        findGlossaryEntry(entryId)?.text,
+      );
+      expect(getModuleExplanation({ ...module, axisScale: "separate" })).toBe(
+        SEPARATE_AXIS_TEXTS[type],
+      );
     });
   });
 

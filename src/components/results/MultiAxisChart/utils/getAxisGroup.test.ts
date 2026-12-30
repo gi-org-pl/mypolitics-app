@@ -14,16 +14,25 @@ const friendB = createOrientation("friend-b", "Znajomy B");
 
 describe("getAxisGroup()", () => {
   describe("given a group", () => {
-    it("gives the value of the axis of everyone who has one, in order", () => {
+    it("gives the values of the axis of everyone who has one, in order", () => {
       expect(
         getAxisGroup(axis, [
-          { orientation: friendA, values: { economy: 30 } },
-          { orientation: friendB, values: { other: 50 } },
-          { orientation: friendB, values: { economy: 70 } },
+          {
+            orientation: friendA,
+            values: { economy: { value: 30, endValue: 70 } },
+          },
+          {
+            orientation: friendB,
+            values: { other: { value: 50, endValue: 50 } },
+          },
+          {
+            orientation: friendB,
+            values: { economy: { value: 70, endValue: 10 } },
+          },
         ]),
       ).toEqual([
-        { orientation: friendA, value: 30 },
-        { orientation: friendB, value: 70 },
+        { orientation: friendA, value: 30, endValue: 70 },
+        { orientation: friendB, value: 70, endValue: 10 },
       ]);
     });
   });

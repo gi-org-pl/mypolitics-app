@@ -12,8 +12,8 @@ const group = [
   {
     orientation: createOrientation("a", "Znajomy A"),
     value: 41.6,
+    displayValue: 42,
   },
-  { orientation: createOrientation("b", "Znajomy B") },
 ];
 
 const wrapper = ({ children }: { children: ReactNode }) => (
@@ -26,20 +26,14 @@ const describeGroup = (showValues: boolean) =>
 
 describe("useGroupDescription()", () => {
   describe("given a bar that shows numbers", () => {
-    it("names every friend with their rounded value, or alone without one", () => {
-      expect(describeGroup(true)).toEqual([
-        "porównanie z Znajomy A: 42%",
-        "porównanie z Znajomy B",
-      ]);
+    it("names every friend with the number the bar shows for them", () => {
+      expect(describeGroup(true)).toEqual(["porównanie z Znajomy A: 42%"]);
     });
   });
 
   describe("given a bar without numbers", () => {
     it("names every friend alone", () => {
-      expect(describeGroup(false)).toEqual([
-        "porównanie z Znajomy A",
-        "porównanie z Znajomy B",
-      ]);
+      expect(describeGroup(false)).toEqual(["porównanie z Znajomy A"]);
     });
   });
 });

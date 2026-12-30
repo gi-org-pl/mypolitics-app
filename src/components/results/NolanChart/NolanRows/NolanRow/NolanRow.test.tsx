@@ -298,7 +298,7 @@ describe("<NolanRow />", () => {
       expect(
         screen.getByRole("dialog", { name: "Co przesuwa Cię w prawo" }),
       ).toHaveAccessibleDescription(
-        "Po tej stronie osi „Gospodarka” masz 23% punktów.",
+        "Po tej stronie osi „Gospodarka” masz 23% możliwych punktów.",
       );
       expect(screen.getByText("Prawica")).toBeInTheDocument();
     });
@@ -315,7 +315,7 @@ describe("<NolanRow />", () => {
       expect(
         screen.getByRole("dialog", { name: "Co przesuwa Cię w dół" }),
       ).toHaveAccessibleDescription(
-        "Po tej stronie osi „Gospodarka” masz 77% punktów.",
+        "Po tej stronie osi „Gospodarka” masz 77% możliwych punktów.",
       );
     });
   });

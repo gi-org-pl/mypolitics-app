@@ -38,7 +38,8 @@ const PAGES = [
 ];
 const CREATE = "Stwórz quiz";
 const SIGN_IN_DIALOG = "Najpierw zaloguj się";
-const STEPS = "Quiz w czterech krokach";
+const WAYS = "Z pomocą AI albo od zera";
+const REPORT = /^Raport z\szebranych wyników$/;
 const NARROW_WINDOW = { width: 360, height: 740 };
 
 const getTitle = (page: Page, name: string) =>
@@ -63,13 +64,13 @@ test.describe("Feature: The landing pages of the quiz editor", () => {
         await openPage(page, landing.path);
       });
 
-      await test.step("Then they see the page's band with the start, the steps of a quiz, and no side scroll", async () => {
+      await test.step("Then they see the page's band with the start, the ways to make a quiz, and no side scroll", async () => {
         await expect(page).toHaveTitle(landing.title);
         await expect(getTitle(page, landing.heading)).toBeVisible();
         await expect(
           page.getByRole("main").getByRole("link", { name: CREATE }).first(),
         ).toBeVisible();
-        await expect(page.getByRole("region", { name: STEPS })).toBeAttached();
+        await expect(page.getByRole("region", { name: WAYS })).toBeAttached();
         await expectNoSideScroll(page);
       });
     });
@@ -112,6 +113,81 @@ test.describe("Feature: The landing pages of the quiz editor", () => {
       await expect(
         page.getByRole("dialog", { name: SIGN_IN_DIALOG }),
       ).toBeVisible();
+    });
+  });
+
+  test("Scenario: A visitor makes the example quiz on the page in both ways", async ({
+    page,
+  }) => {
+    const section = page.getByRole("region", { name: WAYS });
+    const send = section.getByRole("button", { name: "Wyślij do sprawdzenia" });
+
+    await test.step("Given a visitor on a phone reaches the ways to make a quiz", async () => {
+      await page.setViewportSize(NARROW_WINDOW);
+      await openPage(page, "/create");
+      await section.scrollIntoViewIfNeeded();
+      await expect(
+        section.getByRole("radio", { name: /^Z pomocą AI/ }),
+      ).toBeChecked();
+      await expect(send).toBeDisabled();
+    });
+
+    await test.step("When they paste the reply of the AI assistant", async () => {
+      await section.getByRole("button", { name: "Wklej odpowiedź AI" }).click();
+    });
+
+    await test.step("Then the whole quiz is there and can be sent", async () => {
+      await expect(section.getByText("Przykładowy wynik")).toBeVisible();
+      await expect(send).toBeEnabled();
+      await expectNoSideScroll(page);
+    });
+
+    await test.step("When they start from an empty quiz and add its pieces one by one", async () => {
+      await section.getByText("Samodzielnie").click();
+      await expect(send).toBeDisabled();
+
+      for (const piece of [
+        "Tytuł",
+        "Możliwe wyniki",
+        "Pytania",
+        "Strona wyniku",
+      ]) {
+        await section.getByRole("button", { name: `Dodaj: ${piece}` }).click();
+      }
+    });
+
+    await test.step("And they send it", async () => {
+      await send.click();
+    });
+
+    await test.step("Then the section starts a quiz of their own", async () => {
+      await expect(section.getByRole("link", { name: CREATE })).toBeVisible();
+      await expectNoSideScroll(page);
+    });
+  });
+
+  test("Scenario: An organisation finds how to ask for the report of the results", async ({
+    page,
+  }) => {
+    const report = page.getByRole("region", { name: REPORT });
+
+    await test.step("Given a visitor on the organisations' page on a phone", async () => {
+      await page.setViewportSize(NARROW_WINDOW);
+      await openPage(page, "/create/organisations");
+    });
+
+    await test.step("When they reach the report", async () => {
+      await report.scrollIntoViewIfNeeded();
+    });
+
+    await test.step("Then a sample of it stands by the way to the foundation's contact", async () => {
+      await expect(
+        report.getByRole("figure", { name: "Przykładowy raport" }),
+      ).toBeVisible();
+      await expect(
+        report.getByRole("link", { name: /^Napisz do nas/ }),
+      ).toHaveAttribute("href", "https://gi.org.pl/#kontakt");
+      await expectNoSideScroll(page);
     });
   });
 

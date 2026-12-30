@@ -8,8 +8,9 @@ import { useQuizImageUrl } from "./utils/useQuizImageUrl";
 
 // The field of one image of the quiz for an admin: the https address of the
 // image, with the image shown under it once it loads. An address the API
-// refuses, or one that shows no image, is named under the field and leaves
-// the quiz without that image.
+// refuses, a logo that is not an SVG (the pages draw a logo in white, which
+// only a vector file allows), or an address that shows no image, is named
+// under the field and leaves the quiz without that image.
 export const BasicsImageUrlField = ({ field }: BasicsImageUrlFieldProps) => {
   const { t, i18n } = useLingui();
   const image = useQuizImageUrl(field.key);
@@ -17,9 +18,11 @@ export const BasicsImageUrlField = ({ field }: BasicsImageUrlFieldProps) => {
   const errorText =
     image.problem === "not-https"
       ? t`Adres musi zaczynać się od https://`
-      : image.problem === "unloadable"
-        ? t`Nie udało się wczytać obrazu z tego adresu`
-        : undefined;
+      : image.problem === "not-svg"
+        ? t`Logo musi być plikiem SVG`
+        : image.problem === "unloadable"
+          ? t`Nie udało się wczytać obrazu z tego adresu`
+          : undefined;
 
   return (
     <div className="flex w-full flex-col gap-2">

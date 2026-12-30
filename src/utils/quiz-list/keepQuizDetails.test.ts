@@ -40,6 +40,17 @@ describe("keepQuizDetails()", () => {
     });
   });
 
+  describe("given a known quiz with a logo", () => {
+    it("keeps the logo", () => {
+      expect(
+        keepQuizDetails(listed, {
+          ...known,
+          logoUrl: "https://assets.mypolitics.pl/assets/library/a.12345678.svg",
+        }).logoUrl,
+      ).toBe("https://assets.mypolitics.pl/assets/library/a.12345678.svg");
+    });
+  });
+
   describe("given details without a time or a day", () => {
     it("leaves those out", () => {
       const untimed: QuizListEntry = {

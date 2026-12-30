@@ -1,0 +1,60 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Zwykle do 3 dni. Potem wysyłasz link."
+msgstr "Usually up to 3 days. Then you send the link."
+
+msgid "Quiz jest gotowy"
+msgstr "The quiz is ready"
+
+msgid "Pytania"
+msgstr "Questions"
+
+msgid "Tytuł"
+msgstr "Title"
+
+msgid "Quiz czeka na sprawdzenie"
+msgstr "The quiz is waiting for review"
+
+msgid "Możliwe wyniki"
+msgstr "Possible results"
+
+msgid "{resultCount, plural, one {# wynik} few {# wyniki} many {# wyników} other {# wyniku}}"
+msgstr "{resultCount, plural, one {# result} other {# results}}"
+
+msgid "Stwórz quiz"
+msgstr "Create a quiz"
+
+#. placeholder {0}: questions.length
+msgid "{0, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}"
+msgstr "{0, plural, one {# question} other {# questions}}"
+
+msgid "Wklej odpowiedź AI"
+msgstr "Paste the AI's reply"
+
+msgid "Pytanie 1 z {total}"
+msgstr "Question 1 of {total}"
+
+msgid "Zrób quiz: <0>{title}</0>"
+msgstr "Make a quiz: <0>{title}</0>"
+
+msgid "Jak chcesz zacząć?"
+msgstr "How do you want to start?"
+
+msgid "Z pomocą AI albo od zera"
+msgstr "With the help of AI or from scratch"
+
+msgid "Przykładowy wynik"
+msgstr "Sample result"
+
+msgid "Strona wyniku"
+msgstr "Result page"
+
+msgid "Dodaj: {label}"
+msgstr "Add: {label}"

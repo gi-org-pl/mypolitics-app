@@ -3,6 +3,7 @@ import { QuizBackground } from "@/components/quiz/QuizBackground/QuizBackground"
 import { getQuizLogo } from "@/components/quiz/QuizLandingBand/utils/getQuizLogo";
 import { QUIZ_BACKGROUND_LIGHT_BASE } from "@/constants/quiz-background";
 import { getSurveyBackground } from "@/utils/quiz-background/getSurveyBackground";
+import { readQuizLogoUrl } from "@/utils/quiz-logo/readQuizLogoUrl";
 import { getQuizAddress } from "@/utils/quiz-slugs/getQuizAddress";
 import { getCardFileName } from "@/utils/short-results/getCardFileName";
 import { ResultsQuizBand } from "./ResultsQuizBand/ResultsQuizBand";
@@ -56,7 +57,7 @@ export const ResultsScreenFrame = ({
   }
 
   const address = getQuizAddress(survey);
-  const logo = getQuizLogo(address);
+  const logo = getQuizLogo(address, readQuizLogoUrl(survey.logoUrl));
 
   return (
     <>

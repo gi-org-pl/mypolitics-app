@@ -9,12 +9,12 @@ import { toShortResultsAxis } from "./toShortResultsAxis";
 export const getModuleAxes = (module: ResolvedModule): ShortResultsAxis[] => {
   if (module.type === "multi_axis") {
     return module.groups.flatMap(({ name, axes: [headline] }) =>
-      headline ? [toShortResultsAxis(headline, module.marker, name)] : [],
+      headline ? [toShortResultsAxis(headline, module, name)] : [],
     );
   }
 
   if (module.type === "double_axis") {
-    return [toShortResultsAxis(module.axis, module.marker)];
+    return [toShortResultsAxis(module.axis, module)];
   }
 
   if (module.type === "single_axis") {

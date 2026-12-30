@@ -9,7 +9,7 @@ import type {
 // The example quizzes of the editor's landing pages. None of them is
 // published: they show what each kind of author can make. Every persona's
 // first quiz is written whole - questions, matching and axes - so that its
-// results are computed by the app and its draft fills the editor's steps;
+// results are computed by the app and its draft can be made in the ways section;
 // the others are written as far as their cards need.
 
 const identity = (
@@ -61,7 +61,7 @@ export const LALKA_QUIZ: LandingQuizSpec = {
     },
     {
       text: "Nauka może zmienić świat bardziej niż polityka.",
-      agree: ["ochocki", "rozum", "marzenia"],
+      agree: ["ochocki", "rozum", "marzenia", "wokulski"],
       disagree: ["rzecki"],
     },
     {
@@ -77,12 +77,12 @@ export const LALKA_QUIZ: LandingQuizSpec = {
     {
       text: "Pieniądze są po to, żeby spełniać marzenia.",
       agree: ["wokulski", "marzenia"],
-      disagree: ["izabela"],
+      disagree: ["izabela", "rzecki"],
     },
     {
       text: "Ważne decyzje podejmuję raczej sercem niż głową.",
       agree: ["serce", "wokulski", "rzecki"],
-      disagree: ["rozum", "ochocki"],
+      disagree: ["rozum", "ochocki", "izabela"],
     },
     {
       text: "Najważniejsze, żeby żyło się wygodnie i pięknie.",
@@ -169,7 +169,7 @@ export const ENERGY_QUIZ: LandingQuizSpec = {
     },
     {
       text: "Wiatraki mogą stać bliżej domów, jeśli prąd będzie tańszy.",
-      agree: ["innowator", "szybko"],
+      agree: ["innowator", "szybko", "prosument"],
       disagree: ["straznik", "ostroznie"],
     },
     {
@@ -190,7 +190,7 @@ export const ENERGY_QUIZ: LandingQuizSpec = {
     {
       text: "Zasady transformacji powinny być takie same w całym kraju.",
       agree: ["panstwo"],
-      disagree: ["gmina"],
+      disagree: ["gmina", "straznik"],
     },
     {
       text: "Warto zapłacić więcej dziś, żeby za dziesięć lat rachunki były niższe.",
@@ -268,7 +268,7 @@ export const EPOCHS_QUIZ: LandingQuizSpec = {
     {
       text: "Wielkie czyny zaczynają się od marzeń, a nie od planu.",
       agree: ["romantyk", "serce"],
-      disagree: ["pozytywista", "rozum"],
+      disagree: ["pozytywista", "rozum", "oswiecenie"],
     },
     {
       text: "Praca u podstaw zmienia więcej niż zrywy i manifesty.",
@@ -288,7 +288,7 @@ export const EPOCHS_QUIZ: LandingQuizSpec = {
     {
       text: "Honor jest ważniejszy niż wygoda.",
       agree: ["sarmata", "romantyk", "serce"],
-      disagree: ["pozytywista"],
+      disagree: [],
     },
     {
       text: "Kolej i fabryki to dobra wiadomość dla wszystkich.",
@@ -297,7 +297,7 @@ export const EPOCHS_QUIZ: LandingQuizSpec = {
     },
     {
       text: "Rozum powinien mieć ostatnie słowo także w sprawach obyczaju.",
-      agree: ["oswiecenie", "rozum"],
+      agree: ["oswiecenie", "rozum", "pozytywista"],
       disagree: ["sarmata", "tradycja"],
     },
     {

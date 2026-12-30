@@ -94,7 +94,7 @@ export const Example: Story = {};
 
 export const Comparison: Story = {
   args: {
-    comparison: { orientation: friend, value: 90 },
+    comparison: { orientation: friend, value: 90, endValue: 10 },
   },
 };
 
@@ -132,10 +132,21 @@ export const NarrowLead: Story = {
   },
 };
 
-export const GapInTheMiddle: Story = {
+export const ValuesBelowHundred: Story = {
   args: {
     start: { orientation: euroscepticism, value: 47 },
     end: { orientation: federalism, value: 31 },
+  },
+};
+
+export const SeparateSides: Story = {
+  args: { ...ValuesBelowHundred.args, axisScale: "separate" },
+};
+
+export const NoPoints: Story = {
+  args: {
+    start: { orientation: euroscepticism, value: 0 },
+    end: { orientation: federalism, value: 0 },
   },
 };
 

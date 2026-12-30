@@ -8,6 +8,7 @@ export const DoubleAxisChart = ({
   start,
   end,
   marker,
+  axisScale,
   comparison,
   comparisons,
   onStatsClick,
@@ -25,6 +26,7 @@ export const DoubleAxisChart = ({
       <UniversalAxis
         start={start}
         end={end}
+        scale={axisScale}
         comparison={comparison}
         group={comparisons}
         marker={marker}

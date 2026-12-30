@@ -51,6 +51,24 @@ export const AnotherQuiz: Story = {
   },
 };
 
+// The longest names a quiz has for an identity, as the only example of the
+// card, on the narrowest phone: the name wraps between words and never inside
+// one.
+const withOnlyName = (name: string) => ({
+  ...IDENTITY,
+  orientations: [{ ...IDENTITY.orientations[0], name }],
+});
+
+export const SampleLongWord: Story = {
+  args: { quiz: withOnlyName("Socjaldemokrata") },
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+};
+
+export const SampleLongTwoWords: Story = {
+  args: { quiz: withOnlyName("Chrześcijański demokrata") },
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+};
+
 // The real titles from the API: the identity quiz, whose longest word is the
 // widest a name has, and the longest title of all, at the width of a phone.
 export const RealIdentityTitle: Story = {

@@ -34,6 +34,7 @@ export const ShortResultsAxisHero = ({
       <UniversalAxis
         start={axis.start}
         end={axis.end}
+        scale={axis.scale}
         marker={axis.marker}
         hasDetails={false}
       />

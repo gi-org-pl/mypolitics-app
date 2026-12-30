@@ -164,6 +164,19 @@ describe("resolveNolanChart()", () => {
     });
   });
 
+  describe("given how the axes are read", () => {
+    it.each([
+      [{ axisScale: "separate" }, "separate"],
+      [{ axisScale: "proportional" }, "proportional"],
+      [{ axisScale: "halves" }, "proportional"],
+      [{}, "proportional"],
+    ])("returns %j as %s", (config, axisScale) => {
+      expect(
+        resolve({ axisIds: ["compass-x", "compass-y"], config })?.axisScale,
+      ).toBe(axisScale);
+    });
+  });
+
   describe("given a record that does not list both compass axes", () => {
     it("returns nothing", () => {
       expect(resolve({ axisIds: [] })).toBeUndefined();

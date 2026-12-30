@@ -70,6 +70,27 @@ body {
   initial-value: 0px;
 }
 
+/* What can be pressed shows it, in the whole app at once. Tailwind gives a
+   button the arrow of plain text, so without this rule every button would
+   need a class of its own; one that is dragged, or is off, keeps the cursor
+   its own classes give it. An underlined link or button gets a thicker line
+   under the pointer: it needs no colour of its own, so it also works on a
+   dark surface and in the text of the legal documents. */
+@layer base {
+  button:enabled:not([aria-disabled="true"]),
+  summary,
+  input:is([type="checkbox"], [type="radio"]):enabled,
+  label:has(input:is([type="checkbox"], [type="radio"]):enabled) {
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    :is(a[href], button:enabled):hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+}
+
 /* The page keeps the room of the scrollbar at every height, so that a page
    that grows or shrinks past the height of the window - a longer question, a
    shorter answer - does not move its centred column sideways where the

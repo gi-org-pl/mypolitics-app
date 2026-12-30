@@ -117,7 +117,10 @@ describe("<OpenGroup />", () => {
       renderGroup({
         comparison: {
           orientation: friend,
-          values: { worldview: 90, faith: 20 },
+          values: {
+            worldview: { value: 90, endValue: 10 },
+            faith: { value: 20, endValue: 80 },
+          },
         },
       });
 
