@@ -1,6 +1,16 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { act, fireEvent, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
+import {
+  OTHER_RANKING_SOURCE,
+  RANKING_SOURCE,
+  UNANSWERED_RANKING_SOURCE,
+} from "@/utils/module-scene/rankingSource.fixtures";
+import {
+  type ResultSource,
+  ResultSourceContext,
+} from "@/utils/module-scene/resultSourceContext";
 import {
   SCENE_CATEGORY_RANKING,
   SCENE_RANKING,
@@ -10,13 +20,30 @@ import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import { HorizontalBarScene } from "./HorizontalBarScene";
 
-const answer = (name: string) =>
+const drawScene = (
+  source: ResultSource | null,
+  module: ResolvedModuleOf<"horizontal_bar"> = SCENE_RANKING,
+) =>
+  renderScene(
+    <ResultSourceContext value={source}>
+      <HorizontalBarScene module={module} />
+    </ResultSourceContext>,
+  );
+
+const pick = (name: string) =>
   fireEvent.click(screen.getByRole("button", { name }));
 
 const getBars = () =>
   screen
-    .getAllByRole("listitem")
-    .map((row) => row.querySelector("[role=img]")?.getAttribute("aria-label"));
+    .getAllByRole("img", { name: /: \d+%$/ })
+    .map((bar) => bar.getAttribute("aria-label"));
+
+const getTitles = () =>
+  screen
+    .queryAllByRole("heading", { level: 3 })
+    .map(({ textContent }) => textContent);
+
+const getStatus = () => screen.getByRole("status");
 
 const OWN_BARS = [
   "Rowerzyści: 71%",
@@ -29,107 +56,124 @@ describe("<HorizontalBarScene />", () => {
   beforeEach(() => stubReducedMotion(true));
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
   });
 
   describe("given the person's own ranking", () => {
-    it("shows its first results as the card does", () => {
-      renderScene(<HorizontalBarScene module={SCENE_RANKING} />);
+    it("explains the first result by its place, its percent and the answers behind it", () => {
+      drawScene(RANKING_SOURCE);
 
       expect(getBars()).toEqual(OWN_BARS);
+      expect(getStatus()).toHaveTextContent("1. miejsce: Rowerzyści");
+      expect(getStatus()).toHaveTextContent(
+        "Twoje odpowiedzi dały 71% możliwych punktów.",
+      );
+      expect(getTitles()).toEqual([
+        "Z punktami 3 odpowiedzi",
+        "Bez punktów 1 odpowiedź",
+      ]);
     });
   });
 
-  describe("when one answer speaks for two results", () => {
-    it("moves both, and the rows change places", () => {
-      renderScene(<HorizontalBarScene module={SCENE_RANKING} />);
+  describe("when a result below the first rows is picked", () => {
+    it("brings its row and explains it", () => {
+      drawScene(RANKING_SOURCE);
+      pick("Turyści");
 
-      answer("Zdecydowanie za");
-
-      expect(getBars()).toEqual([
-        "Piesi: 76%",
-        "Pasażerowie: 68%",
-        "Rowerzyści: 47%",
-        "Kierowcy: 25%",
-      ]);
-      expect(screen.getByRole("status")).toHaveTextContent(
-        "„Piesi” wychodzi na prowadzenie.",
-      );
+      expect(getBars()).toEqual([...OWN_BARS.slice(0, 3), "Turyści: 22%"]);
+      expect(getStatus()).toHaveTextContent("5. miejsce: Turyści");
+      expect(getTitles()[0]).toBe("Z punktami 1 odpowiedź");
     });
+  });
 
-    it("puts everyone back on the way back", () => {
-      const { goBack } = renderScene(
-        <HorizontalBarScene module={SCENE_RANKING} />,
+  describe("given a result whose answers are not shown", () => {
+    it.each([
+      ["somebody else's", OTHER_RANKING_SOURCE],
+      ["saved without answers", UNANSWERED_RANKING_SOURCE],
+      ["an example", null],
+    ])("explains the places, and lists no answer: %s", (_, source) => {
+      drawScene(source);
+      pick("Piesi");
+
+      expect(getStatus()).toHaveTextContent("2. miejsce: Piesi");
+      expect(getStatus()).toHaveTextContent(
+        "Odpowiedzi dały 64% możliwych punktów.",
       );
-
-      answer("Częściowo przeciw");
-      expect(getBars()).not.toEqual(OWN_BARS);
-      goBack();
-
-      expect(getBars()).toEqual(OWN_BARS);
+      expect(getTitles()).toEqual([]);
     });
   });
 
   describe("given a ranking by categories", () => {
-    it("races one of them, under its name", () => {
-      renderScene(<HorizontalBarScene module={SCENE_CATEGORY_RANKING} />);
+    it("explains the first one, by the answers of that category alone", () => {
+      drawScene(RANKING_SOURCE, {
+        ...SCENE_CATEGORY_RANKING,
+        categories: [
+          {
+            id: "greenery",
+            name: "Zieleń",
+            entries: SCENE_RANKING.entries.map((entry) =>
+              entry.orientation.name === "Piesi"
+                ? { ...entry, value: 100 }
+                : { ...entry, value: 0 },
+            ),
+          },
+        ],
+      });
 
-      expect(screen.getByText("Transport")).toBeInTheDocument();
-      expect(getBars()).toHaveLength(3);
+      expect(screen.getByText("Zieleń")).toBeInTheDocument();
+      expect(getStatus()).toHaveTextContent(
+        "Tu liczą się tylko pytania z kategorii „Zieleń”.",
+      );
+      expect(getTitles()).toEqual(["Z punktami 4 odpowiedzi"]);
     });
   });
 
-  describe("given a result with no name, or a blank one", () => {
-    it.each([
-      ["none", undefined],
-      ["only spaces", "  "],
-    ])(
-      "calls it by the neutral name in its row and in what is said: %s",
-      (_, name) => {
-        renderScene(
-          <HorizontalBarScene
-            module={{
-              ...SCENE_RANKING,
-              entries: SCENE_RANKING.entries.map((entry) =>
-                entry.orientation.name === "Piesi"
-                  ? { ...entry, orientation: { ...entry.orientation, name } }
-                  : entry,
-              ),
-            }}
-          />,
-        );
+  describe("given a result with no name", () => {
+    it("calls it by the neutral name everywhere", () => {
+      const [entry] = SCENE_RANKING.entries;
 
-        expect(screen.getAllByRole("listitem")[1]).toHaveTextContent("Wynik");
-        expect(getBars()[1]).toBe("Wynik: 64%");
+      drawScene(null, {
+        ...SCENE_RANKING,
+        entries: [
+          { ...entry, orientation: { ...entry.orientation, name: "  " } },
+        ],
+      });
 
-        answer("Zdecydowanie za");
-
-        expect(screen.getByRole("status")).toHaveTextContent(
-          "„Wynik” wychodzi na prowadzenie.",
-        );
-      },
-    );
+      expect(getBars()).toEqual(["Wynik: 38%"]);
+      expect(getStatus()).toHaveTextContent("1. miejsce: Wynik");
+    });
   });
 
-  describe("given results without a value", () => {
-    it("races the others, and makes no percent up", () => {
-      renderScene(
-        <HorizontalBarScene
-          module={{
-            ...SCENE_RANKING,
-            entries: SCENE_RANKING.entries.map((entry, index) =>
-              index === 1 ? { ...entry, value: undefined } : entry,
-            ),
-          }}
-        />,
-      );
+  describe("given one result alone", () => {
+    it("has nothing to pick from", () => {
+      drawScene(null, {
+        ...SCENE_RANKING,
+        entries: SCENE_RANKING.entries.slice(0, 1),
+      });
 
-      expect(getBars()).toEqual([
-        "Piesi: 64%",
-        "Pasażerowie: 52%",
-        "Kierowcy: 38%",
-        "Turyści: 22%",
-      ]);
+      expect(screen.queryByRole("button", { name: "Kierowcy" })).toBeNull();
+    });
+  });
+
+  describe("given the points still fly", () => {
+    it("fills the bars once, and says the place once they are full", () => {
+      vi.useFakeTimers();
+      stubReducedMotion(false);
+      drawScene(RANKING_SOURCE);
+
+      expect(getBars()[0]).toBe("Rowerzyści: 0%");
+      expect(getStatus().dataset.shown).toBe("false");
+
+      act(() => vi.advanceTimersByTime(5000));
+
+      expect(getBars()).toEqual(OWN_BARS);
+      expect(getStatus().dataset.shown).toBe("true");
+
+      pick("Piesi");
+
+      expect(getBars()).toEqual(OWN_BARS);
+      expect(getStatus().dataset.shown).toBe("true");
     });
   });
 });

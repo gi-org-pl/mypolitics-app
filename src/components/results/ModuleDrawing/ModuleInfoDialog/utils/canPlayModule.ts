@@ -1,5 +1,5 @@
 import type { DrawnModuleType, ResolvedModule } from "@/types/results";
-import { getRace } from "@/utils/module-scene/getRace";
+import { getSceneRanking } from "@/utils/module-scene/ranking/getSceneRanking";
 import { isNumber } from "@/utils/number/isNumber";
 import { getModulePosition } from "@/utils/results/compass/getModulePosition";
 import { hasBothValues } from "@/utils/results/hasBothValues";
@@ -17,7 +17,7 @@ const CHECKS: {
     groups.some(({ axes }) => axes.some(hasBothValues)),
   single_axis: ({ entry }) => isNumber(entry.value),
   archetype: ({ entries }) => entries.some(({ value }) => isNumber(value)),
-  horizontal_bar: (module) => getRace(module) !== null,
+  horizontal_bar: (module) => getSceneRanking(module) !== null,
   traits: ({ traits, earnedIds }) => traits.length > 0 && Boolean(earnedIds),
 };
 

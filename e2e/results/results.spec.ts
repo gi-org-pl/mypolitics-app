@@ -242,28 +242,27 @@ test.describe("Feature: Results", () => {
       await getButton(page, "Informacje: Tożsamość").click();
     });
 
-    await test.step("Then the dialog shows how an archetype is found, in words that fit any quiz", async () => {
+    await test.step("Then the dialog shows whom they are the closest to, and what the percent makes", async () => {
       const dialog = page.getByRole("dialog", { name: "Tożsamość" });
 
       await expect(dialog).toBeVisible();
-      await expect(dialog.getByRole("status")).toHaveText(
-        "Im więcej wspólnych odpowiedzi, tym bliższe dopasowanie.",
+      await expect(
+        dialog.getByRole("img", { name: `${LEADER_NAME}: 90%` }),
+      ).toBeVisible();
+      await expect(dialog.getByRole("status")).toContainText(
+        `1. miejsce: ${LEADER_NAME}`,
+      );
+      await expect(dialog.getByRole("status")).toContainText(
+        "Od 80% dopasowanie jest pełne.",
       );
     });
 
-    await test.step("And a sample answer moves the match in the dialog, until they go back to their result", async () => {
-      const dialog = page.getByRole("dialog", { name: "Tożsamość" });
-      const ownMatch = dialog.getByRole("img", { name: `${LEADER_NAME}: 90%` });
-
-      await expect(ownMatch).toBeVisible();
-      await dialog
-        .getByRole("button", { name: "Zdecydowanie przeciw" })
-        .click();
+    await test.step("And it asks for no sample answers", async () => {
       await expect(
-        dialog.getByRole("img", { name: `${LEADER_NAME}: 60%` }),
-      ).toBeVisible();
-      await dialog.getByRole("button", { name: "Wróć do wyniku" }).click();
-      await expect(ownMatch).toBeVisible();
+        page
+          .getByRole("dialog", { name: "Tożsamość" })
+          .getByRole("button", { name: "Zdecydowanie przeciw" }),
+      ).toHaveCount(0);
     });
 
     await test.step("When they close it, the dialog is gone", async () => {
