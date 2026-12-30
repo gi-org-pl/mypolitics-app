@@ -5,6 +5,7 @@ import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 import { createMessage } from "@/utils/vitest/createMessage";
+import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
 import type { SurveyFrame } from "../SurveyQuestionnaireSession.types";
 import { SurveyQuestionnaireFrame } from "./SurveyQuestionnaireFrame";
@@ -26,6 +27,7 @@ const CLOSING_FRAME: SurveyFrame = {
 const getFrameElement = (props: Partial<SurveyQuestionnaireFrameProps>) => (
   <I18nProvider i18n={i18n}>
     <SurveyQuestionnaireFrame
+      survey={createSurvey({ id: "frame-test" })}
       quizName="Quiz testowy"
       frame={QUESTION_FRAME}
       isLocked={false}
@@ -121,7 +123,9 @@ describe("<SurveyQuestionnaireFrame />", () => {
         frame: { canStepBack: false, canReset: false },
       });
 
-      expect(getBackButton().nextElementSibling).toBe(getResetButton());
+      expect(getBackButton().nextElementSibling).toBe(
+        getResetButton().parentElement,
+      );
     });
   });
 

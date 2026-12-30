@@ -1,4 +1,7 @@
+import type { Survey } from "@/types/survey";
+
 export interface SurveyControlsProps {
+  survey?: Survey; // the quiz, for its options; there are none without it
   quizName: string;
   label?: string;
   categoryName?: string;
@@ -8,6 +11,10 @@ export interface SurveyControlsProps {
   previousLabel?: string; // accessible name of the back control, passed translated. Default: the label for the previous question
   onPrevious: () => void;
   onReset: () => void;
+}
+
+export interface SurveyControlsOptionsProps {
+  survey: Survey;
 }
 
 export type SurveyControlsPillProps = Pick<

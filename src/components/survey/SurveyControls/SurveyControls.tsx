@@ -11,11 +11,13 @@ import {
   BUTTON_ICON_CLASS_NAME,
 } from "./SurveyControls.constants";
 import type { SurveyControlsProps } from "./SurveyControls.types";
+import { SurveyControlsOptions } from "./SurveyControlsOptions/SurveyControlsOptions";
 import { SurveyControlsPill } from "./SurveyControlsPill/SurveyControlsPill";
 import { SurveyControlsResetModal } from "./SurveyControlsResetModal/SurveyControlsResetModal";
 import { useResetDialog } from "./utils/useResetDialog";
 
 export const SurveyControls = ({
+  survey,
   quizName,
   label,
   categoryName,
@@ -54,23 +56,26 @@ export const SurveyControls = ({
         categoryName={categoryName}
         questionsLeft={questionsLeft}
       />
-      <SurveyShortcutButton
-        shortcut="Backspace"
-        hintPlacement="below"
-        type="outlined"
-        variant="primary"
-        isIconButton
-        aria-label={t`Zacznij od nowa`}
-        disabled={isResetDisabled}
-        onClick={resetDialog.open}
-        className={BUTTON_CLASS_NAME}
-      >
-        <span
-          aria-hidden="true"
-          className={`${BUTTON_ICON_CLASS_NAME} size-6`}
-          style={getIconMaskStyle(resetIcon)}
-        />
-      </SurveyShortcutButton>
+      <div className="flex shrink-0 items-center gap-2.5">
+        {survey && <SurveyControlsOptions survey={survey} />}
+        <SurveyShortcutButton
+          shortcut="Backspace"
+          hintPlacement="below"
+          type="outlined"
+          variant="primary"
+          isIconButton
+          aria-label={t`Zacznij od nowa`}
+          disabled={isResetDisabled}
+          onClick={resetDialog.open}
+          className={BUTTON_CLASS_NAME}
+        >
+          <span
+            aria-hidden="true"
+            className={`${BUTTON_ICON_CLASS_NAME} size-6`}
+            style={getIconMaskStyle(resetIcon)}
+          />
+        </SurveyShortcutButton>
+      </div>
       <SurveyControlsResetModal
         quizName={quizName}
         isOpen={resetDialog.isOpen}

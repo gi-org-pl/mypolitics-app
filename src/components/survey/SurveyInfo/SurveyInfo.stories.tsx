@@ -2,13 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { spyOn } from "storybook/test";
 
 import type { Survey, SurveySession } from "@/types/survey";
-import { forgetDemographics } from "@/utils/survey/remembered-demographics/forgetDemographics";
-import { rememberDemographics } from "@/utils/survey/remembered-demographics/rememberDemographics";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
-import { COMPLETE_DEMOGRAPHICS } from "@/utils/vitest/survey/completeDemographics";
 import { createNineQuestionSurvey } from "@/utils/vitest/survey/createNineQuestionSurvey";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
-import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
 import { SurveyInfo } from "./SurveyInfo";
 
@@ -23,7 +19,6 @@ const toStory = (survey: Survey, session: SurveySession): Story => ({
 
 const startedQuiz = createNineQuestionSurvey({ id: "story-info-started" });
 const refusedQuiz = createNineQuestionSurvey({ id: "story-info-refused" });
-const shortQuiz = createSurvey({ id: "story-info-short" });
 
 const meta = {
   title: "Survey/SurveyInfo",
@@ -53,23 +48,5 @@ export const StorageRefused: Story = {
     );
 
     return () => write.mockRestore();
-  },
-};
-
-export const WithoutCheckpoints: Story = toStory(
-  shortQuiz,
-  createStartedSession(shortQuiz, 3),
-);
-
-export const WithRememberedDemographics: Story = {
-  args: { survey: shortQuiz },
-  beforeEach: () => {
-    getSurveySessionStore(shortQuiz).setState(
-      createStartedSession(shortQuiz, 3),
-      true,
-    );
-    rememberDemographics(COMPLETE_DEMOGRAPHICS);
-
-    return forgetDemographics;
   },
 };
