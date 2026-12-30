@@ -21,6 +21,7 @@ export const toSurveyResult = (
     id: resultId,
     isCalculated: data?.results !== undefined,
     surveyId: data?.surveyId,
+    createdAt: data?.createdAt,
     scores: readResultScores(data?.results?.orientations),
     answers: parseItems(data?.answers, resultAnswerResponseSchema),
     prioritizedCategoryIds: readPrioritizedCategoryIds(

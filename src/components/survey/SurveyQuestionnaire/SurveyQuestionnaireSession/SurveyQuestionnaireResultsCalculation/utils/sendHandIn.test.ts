@@ -1,12 +1,20 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createResult } from "@/services/api/client/createResult";
-import { CreateResultOutcome, type ResultInput } from "@/types/survey";
+import { getResult } from "@/services/api/client/getResult";
+import {
+  CreateResultOutcome,
+  type ResultInput,
+  ResultLoadStatus,
+} from "@/types/survey";
+import { createResultLoad } from "@/utils/vitest/survey/createResultLoad";
 import { CREATE_RESULT_TIMEOUT_MS } from "../SurveyQuestionnaireResultsCalculation.constants";
 import { sendHandIn } from "./sendHandIn";
 
 vi.mock("@/services/api/client/createResult");
+vi.mock("@/services/api/client/getResult");
 
 const createResultMock = vi.mocked(createResult);
+const getResultMock = vi.mocked(getResult);
 
 const INPUT: ResultInput = {
   surveyId: "survey",
@@ -16,6 +24,10 @@ const INPUT: ResultInput = {
 };
 
 describe("sendHandIn()", () => {
+  beforeEach(() => {
+    getResultMock.mockResolvedValue({ status: ResultLoadStatus.NotFound });
+  });
+
   afterEach(() => {
     vi.resetAllMocks();
   });
@@ -35,6 +47,7 @@ describe("sendHandIn()", () => {
         signal,
         timeoutMs: CREATE_RESULT_TIMEOUT_MS,
       });
+      expect(getResultMock).not.toHaveBeenCalled();
     });
   });
 
@@ -83,6 +96,31 @@ describe("sendHandIn()", () => {
       ).resolves.toBe(CreateResultOutcome.Refused);
       expect(createResultMock).toHaveBeenCalledTimes(1);
     });
+
+    it("ends stored when the API has the result, calculated or not", async () => {
+      const { signal } = new AbortController();
+
+      createResultMock.mockResolvedValue(CreateResultOutcome.Refused);
+      getResultMock.mockResolvedValue(createResultLoad());
+
+      await expect(sendHandIn(INPUT, signal)).resolves.toBe(
+        CreateResultOutcome.Stored,
+      );
+      expect(getResultMock).toHaveBeenCalledTimes(1);
+      expect(getResultMock).toHaveBeenCalledWith(INPUT.sessionId, {
+        signal,
+        timeoutMs: CREATE_RESULT_TIMEOUT_MS,
+      });
+    });
+
+    it("ends refused when the API cannot say whether it has the result", async () => {
+      createResultMock.mockResolvedValue(CreateResultOutcome.Refused);
+      getResultMock.mockResolvedValue({ status: ResultLoadStatus.Failed });
+
+      await expect(
+        sendHandIn(INPUT, new AbortController().signal),
+      ).resolves.toBe(CreateResultOutcome.Refused);
+    });
   });
 
   describe("when the run is left while the hand-in is on its way", () => {
@@ -100,6 +138,19 @@ describe("sendHandIn()", () => {
         CreateResultOutcome.Unreachable,
       );
       expect(createResultMock).toHaveBeenCalledTimes(1);
+    });
+
+    it("does not look for the result of a refused one", async () => {
+      const controller = new AbortController();
+
+      createResultMock.mockImplementationOnce(async () => {
+        controller.abort();
+
+        return CreateResultOutcome.Refused;
+      });
+      await sendHandIn(INPUT, controller.signal);
+
+      expect(getResultMock).not.toHaveBeenCalled();
     });
   });
 });

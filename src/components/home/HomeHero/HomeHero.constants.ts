@@ -3,6 +3,11 @@ import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
 // While the quiz is on its way.
 export const NO_ORIENTATIONS: QuizCatalogueEntry["orientations"] = [];
 
+// The quiz's name as the page's heading, when it has no logo, and the lines
+// that hold its place.
+export const HERO_NAME_CLASS_NAME =
+  "font-(family-name:--font-family-poppins) text-[clamp(1.5rem,8vw,2.25rem)] leading-tight font-bold wrap-break-word md:text-[56px] md:leading-16";
+
 // The example result beside the start: a real identity of the quiz and the
 // confidence the result screen would give it (the design of #617). It is
 // the first example drawn - also in the prerender - and the one assistive

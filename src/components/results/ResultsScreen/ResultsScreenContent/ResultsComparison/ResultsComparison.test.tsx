@@ -183,15 +183,20 @@ describe("<ResultsComparison />", () => {
       });
     });
 
-    describe("when the result does not exist, is not calculated, or cannot be read", () => {
+    describe("when the result does not exist, cannot be calculated, or cannot be read", () => {
       it.each([
         ["does not exist", { status: ResultLoadStatus.NotFound }],
         ["cannot be read", { status: ResultLoadStatus.Failed }],
         [
-          "is not calculated",
+          "cannot be calculated",
           {
             status: ResultLoadStatus.Ready,
-            result: { ...moduleFriendResult, isCalculated: false },
+            result: {
+              ...moduleFriendResult,
+              isCalculated: false,
+              createdAt: "2025-01-01T21:36:58Z",
+              answers: [{ questionId: "unknown", answerId: "unknown" }],
+            },
           },
         ],
       ] as [string, ResultLoadResult][])(
@@ -1018,6 +1023,39 @@ describe("<ResultsComparison />", () => {
 
       expect(
         screen.getByRole("region", { name: "Tu się zgadzają" }),
+      ).toBeVisible();
+    });
+
+    it("names the identifier to hand over as the one of this result, not the viewer's", async () => {
+      renderOthers();
+
+      expect(
+        screen.getByRole("group", { name: "Identyfikator tego wyniku" }),
+      ).toHaveTextContent(TAKER_ID);
+
+      await compareWithFriend();
+      fireEvent.click(screen.getByRole("button", { name: "Dodaj osobę" }));
+
+      expect(
+        screen.getByRole("group", { name: "Identyfikator tego wyniku" }),
+      ).toHaveTextContent(TAKER_ID);
+    });
+
+    it("refuses the identifier of the page as a result already in the comparison, before one starts and in it", async () => {
+      renderOthers();
+      enterId(TAKER_ID);
+
+      expect(
+        screen.getByText("Ten wynik jest już w porównaniu."),
+      ).toBeVisible();
+      expect(getResultMock).not.toHaveBeenCalled();
+
+      await compareWithFriend();
+      fireEvent.click(screen.getByRole("button", { name: "Dodaj osobę" }));
+      enterId(TAKER_ID);
+
+      expect(
+        screen.getByText("Ten wynik jest już w porównaniu."),
       ).toBeVisible();
     });
 

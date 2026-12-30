@@ -149,6 +149,17 @@ export const SURVEY_SESSION_CONFIG: SurveySessionConfig = {
 export const RESULT_READ_INTERVAL_MS = 1000;
 export const RESULT_WAIT_MS = 30_000;
 
+// How many reads may find a result stored and not calculated before the app
+// calculates it itself: about ten seconds. The API takes under one (17 results
+// measured on 2026-12-30), and the numbers are the same either way.
+export const RESULT_WAIT_TRIES = 10;
+
+// How old a stored result is when it is not waited for any more: the pauses
+// of one whole wait. So a taker who waited while handing in does not wait
+// again on the result page.
+export const RESULT_OVERDUE_MS =
+  (RESULT_WAIT_TRIES - 1) * RESULT_READ_INTERVAL_MS;
+
 // The record of a quiz is kept under `${key}:${surveyId}`.
 export const SURVEY_SESSION_STORAGE_KEY = "mypolitics:survey-session";
 export const SURVEY_SESSION_VERSION = 1;

@@ -237,6 +237,9 @@ msgstr "You agree on {score}%"
 msgid "Tryb porównania"
 msgstr "Comparison mode"
 
+msgid "Identyfikator tego wyniku"
+msgstr "Identifier of this result"
+
 msgid "Ten wynik jest już w porównaniu."
 msgstr "This result is already in the comparison."
 

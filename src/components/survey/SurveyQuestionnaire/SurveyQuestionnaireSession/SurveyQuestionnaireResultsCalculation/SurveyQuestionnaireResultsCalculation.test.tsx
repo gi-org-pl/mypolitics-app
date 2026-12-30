@@ -9,6 +9,7 @@ import { requestResultLink } from "@/services/api/client/requestResultLink";
 import {
   CreateResultOutcome,
   ResultLinkOutcome,
+  ResultLoadStatus,
   type Survey,
   SurveyResultState,
   type SurveySession,
@@ -242,6 +243,9 @@ describe("<SurveyQuestionnaireResultsCalculation />", () => {
   describe("when the hand-in fails", () => {
     it("shows the failure in place of the lines, and starts a new run on retry", async () => {
       createResultMock.mockResolvedValueOnce(CreateResultOutcome.Refused);
+      getResultMock.mockResolvedValueOnce({
+        status: ResultLoadStatus.NotFound,
+      });
 
       const { order, onFinish, getSession } = renderPhase();
 

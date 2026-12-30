@@ -1,54 +1,47 @@
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { ReviewQueueOutcome } from "@/types/admin";
-import { useReviewQueue } from "@/utils/admin/quizzes/useReviewQueue";
-import { useWaitingQuizCount } from "@/utils/admin/quizzes/useWaitingQuizCount";
+import type { AdminQuizProjectsOutcome } from "@/types/admin-quizzes";
+import { createAdminQuiz } from "@/utils/admin/quiz-list/createAdminQuiz.fixtures";
+import { groupAdminQuizzes } from "@/utils/admin/quiz-list/quiz-project/groupAdminQuizzes";
+import { useAdminQuizProjects } from "@/utils/admin/quiz-list/useAdminQuizProjects";
+import { useAdminQuizSenders } from "@/utils/admin/quiz-list/useAdminQuizSenders";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import AdminQuizzesRoute, { meta } from "./admin.quizzes._index";
 
-vi.mock("@/utils/admin/quizzes/useReviewQueue");
-vi.mock("@/utils/admin/quizzes/useWaitingQuizCount");
+vi.mock("@/utils/admin/quiz-list/useAdminQuizProjects");
+vi.mock("@/utils/admin/quiz-list/useAdminQuizSenders");
 
-// A fictional page of the queue: the first of two.
-const listed = (page = 1, totalPages = 2): ReviewQueueOutcome => ({
+// The number of a quiz is its day, so the last one is the newest.
+const createQuizzes = (count: number) =>
+  Array.from({ length: count }, (_, index) =>
+    createAdminQuiz({
+      id: `quiz-${index + 1}`,
+      title: `Quiz ${index + 1}`,
+      ownerAccountId: "account-1",
+      createdAt: `2026-12-${String(index + 1).padStart(2, "0")}T10:00:00.000Z`,
+    }),
+  );
+
+const listed = (count: number, hasCards = true): AdminQuizProjectsOutcome => ({
   kind: "listed",
-  page: {
-    items: [
-      {
-        id: "a",
-        title: "Quiz o klimacie",
-        status: "READY_FOR_REVIEW",
-        isPublic: true,
-        tags: [],
-        slugs: [],
-        createdAt: "2026-12-01T10:00:00.000Z",
-      },
-      {
-        id: "b",
-        title: "Quiz o podatkach",
-        status: "READY_FOR_REVIEW",
-        isPublic: true,
-        tags: [],
-        slugs: [],
-        createdAt: "2026-12-02T10:00:00.000Z",
-      },
-    ],
-    page,
-    pageSize: 100,
-    totalCount: 102,
-    totalPages,
-  },
+  projects: groupAdminQuizzes(createQuizzes(count)),
+  hasCards,
 });
 
-const answer = (outcome: ReviewQueueOutcome) =>
-  vi.mocked(useReviewQueue).mockReturnValue({
-    outcome,
-    isUpdating: false,
-    retry: vi.fn(),
-  });
+const answer = (outcome?: AdminQuizProjectsOutcome) => {
+  const retry = vi.fn();
+  vi.mocked(useAdminQuizProjects).mockReturnValue({ outcome, retry });
+
+  return retry;
+};
+
+const answerSenders = (names: [string, string][], isRefused = false) =>
+  vi
+    .mocked(useAdminQuizSenders)
+    .mockReturnValue({ names: new Map(names), isRefused });
 
 const renderAt = (address: string) => {
   const router = createMemoryRouter(
@@ -62,138 +55,78 @@ const renderAt = (address: string) => {
 
 describe("the /admin/quizzes page", () => {
   beforeEach(() => {
-    answer(listed());
-    vi.mocked(useWaitingQuizCount).mockReturnValue(102);
+    answer(listed(3));
+    answerSenders([]);
   });
 
   describe("given no query", () => {
-    it("reads the first page of what waits, in the language of the page, with its count", () => {
+    it("lists what waits from the newest", () => {
       renderAt("/admin/quizzes");
 
-      expect(useReviewQueue).toHaveBeenCalledWith(
-        { filter: "in-review", search: "", page: 1 },
-        "pl",
-      );
-      expect(useWaitingQuizCount).toHaveBeenCalledWith({
-        filter: "in-review",
-        search: "",
-        outcome: listed(),
-        isUpdating: false,
-      });
       expect(
-        screen.getByRole("tab", { name: "Do sprawdzenia (102)" }),
-      ).toBeInTheDocument();
-      expect(screen.getAllByRole("link")).toHaveLength(2);
-    });
-  });
-
-  describe("given a filter, a search and a page in the address", () => {
-    it("reads that page of the filter and the search", () => {
-      answer(listed(2));
-      renderAt("/admin/quizzes?status=all&q=podatk&page=2");
-
-      expect(useReviewQueue).toHaveBeenCalledWith(
-        { filter: "all", search: "podatk", page: 2 },
-        "pl",
-      );
-      expect(screen.getAllByRole("link")).toHaveLength(2);
+        screen.getByRole("button", { name: "Do sprawdzenia 3" }),
+      ).toHaveAttribute("aria-pressed", "true");
       expect(
-        screen.getByRole("searchbox", { name: "Szukaj quizu" }),
-      ).toHaveValue("podatk");
+        screen.getAllByRole("link").map(({ textContent }) => textContent),
+      ).toEqual(["Quiz 3", "Quiz 2", "Quiz 1"]);
     });
   });
 
-  describe("given a page past the last one", () => {
-    it("moves to the last page in place", async () => {
-      answer(listed(9, 2));
-      const router = renderAt("/admin/quizzes?page=9");
+  describe("given a status, a search and an order in the address", () => {
+    it("lists what they ask for", () => {
+      answer(listed(12));
+      renderAt("/admin/quizzes?status=all&q=quiz 1&sort=oldest");
 
-      await waitFor(() => expect(router.state.location.search).toBe("?page=2"));
-      expect(router.state.historyAction).toBe("REPLACE");
-    });
-  });
-
-  describe("when a filter is chosen", () => {
-    it("puts it in the address, from the first page", () => {
-      const router = renderAt("/admin/quizzes?q=quiz&page=2");
-
-      fireEvent.mouseDown(screen.getByRole("tab", { name: "Opublikowane" }));
-      fireEvent.click(screen.getByRole("tab", { name: "Opublikowane" }));
-
-      expect(router.state.location.search).toBe("?status=approved&q=quiz");
-    });
-  });
-
-  describe("given a topic in the address", () => {
-    it("reads the quizzes of that topic and counts what waits apart", () => {
-      renderAt("/admin/quizzes?topic=history");
-
-      expect(useReviewQueue).toHaveBeenCalledWith(
-        { filter: "in-review", tag: "history", search: "", page: 1 },
-        "pl",
-      );
-      expect(useWaitingQuizCount).toHaveBeenCalledWith({
-        filter: "in-review",
-        tag: "history",
-        search: "",
-        outcome: listed(),
-        isUpdating: false,
-      });
-      expect(screen.getByRole("button", { name: "Historia" })).toHaveAttribute(
-        "aria-pressed",
-        "true",
-      );
-    });
-  });
-
-  describe("when a topic is chosen", () => {
-    it("puts it in the address, from the first page", () => {
-      const router = renderAt("/admin/quizzes?page=2");
-
-      fireEvent.click(screen.getByRole("button", { name: "Wybory" }));
-
-      expect(router.state.location.search).toBe("?topic=elections");
-      expect(router.state.historyAction).toBe("PUSH");
+      expect(
+        screen.getAllByRole("link").map(({ textContent }) => textContent),
+      ).toEqual(["Quiz 1", "Quiz 10", "Quiz 11", "Quiz 12"]);
+      expect(
+        screen.getByRole("searchbox", { name: "Tytuł lub adres" }),
+      ).toHaveValue("quiz 1");
     });
   });
 
   describe("when a page is chosen", () => {
-    it("puts it in the address", () => {
+    it("puts it in the address and shows it", () => {
+      answer(listed(21));
       const router = renderAt("/admin/quizzes");
 
       fireEvent.click(screen.getByRole("button", { name: "2" }));
 
       expect(router.state.location.search).toBe("?page=2");
-      expect(router.state.historyAction).toBe("PUSH");
+      expect(screen.getAllByRole("link")).toHaveLength(1);
     });
   });
 
-  describe("when a search is typed", () => {
-    it("replaces the address with it", () => {
-      const router = renderAt("/admin/quizzes");
+  describe("given account data the API gives", () => {
+    it("names who sent the quizzes, to a reviewer without the cards too", () => {
+      answer(listed(1, false));
+      answerSenders([["account-1", "Alicja Nowak"]]);
+      renderAt("/admin/quizzes");
 
-      fireEvent.change(
-        screen.getByRole("searchbox", { name: "Szukaj quizu" }),
-        {
-          target: { value: "klimat" },
-        },
-      );
-
-      expect(router.state.location.search).toBe("?q=klimat");
-      expect(router.state.historyAction).toBe("REPLACE");
+      expect(useAdminQuizSenders).toHaveBeenCalledWith(["account-1"]);
+      expect(screen.getByText("Alicja Nowak")).toBeInTheDocument();
     });
+  });
 
-    it("starts again from the first page", () => {
-      const router = renderAt("/admin/quizzes?page=2");
+  describe("given account data the API refuses", () => {
+    it("leaves the senders out quietly", () => {
+      answerSenders([], true);
+      renderAt("/admin/quizzes");
 
-      fireEvent.change(
-        screen.getByRole("searchbox", { name: "Szukaj quizu" }),
-        {
-          target: { value: "klimat" },
-        },
-      );
+      expect(screen.getAllByRole("link")).toHaveLength(3);
+      expect(screen.queryByText("Wysłane przez")).not.toBeInTheDocument();
+    });
+  });
 
-      expect(router.state.location.search).toBe("?q=klimat");
+  describe("given quizzes that could not be read", () => {
+    it("offers to read them again", () => {
+      const retry = answer({ kind: "failed" });
+      renderAt("/admin/quizzes");
+
+      fireEvent.click(screen.getByRole("button", { name: /ponownie/ }));
+
+      expect(retry).toHaveBeenCalledTimes(1);
     });
   });
 

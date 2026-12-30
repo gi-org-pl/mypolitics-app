@@ -24,7 +24,7 @@ describe("resultResponseSchema", () => {
   });
 
   describe("given a result that is not calculated yet", () => {
-    it("reads results that are null as absent, and keeps the survey, the answers and the prioritised categories", () => {
+    it("reads results that are null as absent, and keeps the survey, the answers, the prioritised categories and when it was stored", () => {
       expect(
         resultResponseSchema.parse({
           id: "3f0c2a52",
@@ -39,6 +39,7 @@ describe("resultResponseSchema", () => {
         surveyId: "60beb898",
         answers: [{ questionId: "30eb37ca", answerId: "c1646132" }],
         prioritizedCategories: [],
+        createdAt: "2026-10-08T10:00:00.000Z",
       });
     });
 
@@ -119,6 +120,15 @@ describe("resultResponseSchema", () => {
       "reads a surveyId of %j as absent",
       (surveyId) => {
         expect(resultResponseSchema.parse({ surveyId })).toEqual({});
+      },
+    );
+  });
+
+  describe("given when the result was stored", () => {
+    it.each([[null], [""], [7], [{}]])(
+      "reads a createdAt of %j as absent",
+      (createdAt) => {
+        expect(resultResponseSchema.parse({ createdAt })).toEqual({});
       },
     );
   });

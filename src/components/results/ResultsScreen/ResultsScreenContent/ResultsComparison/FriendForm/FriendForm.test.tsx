@@ -1,9 +1,14 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { ResultSourceContext } from "@/utils/module-scene/resultSourceContext";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import { FRIEND_ID, TAKER_ID } from "../ResultsComparison.fixtures";
+import {
+  FRIEND_ID,
+  moduleTaker,
+  TAKER_ID,
+} from "../ResultsComparison.fixtures";
 import { FriendForm } from "./FriendForm";
 import { FRIEND_ID_PLACEHOLDER, IS_NOTICE_ERROR } from "./FriendForm.constants";
 import { type FriendFormProps, FriendNotice } from "./FriendForm.types";
@@ -66,6 +71,26 @@ describe("<FriendForm />", () => {
       expect(getField()).toHaveAttribute("autocomplete", "off");
       expect(getField()).toHaveAttribute("autocapitalize", "none");
       expect(getField()).toHaveAttribute("spellcheck", "false");
+    });
+  });
+
+  describe("given the result of somebody else", () => {
+    it("names the identifier as the one of this result", () => {
+      renderWithI18n(
+        <ResultSourceContext value={{ ...moduleTaker, isOwn: false }}>
+          <FriendForm
+            resultId={TAKER_ID}
+            friendId=""
+            notice={FriendNotice.Hint}
+            onFriendIdChange={vi.fn()}
+          />
+        </ResultSourceContext>,
+      );
+
+      expect(
+        screen.getByRole("group", { name: "Identyfikator tego wyniku" }),
+      ).toHaveTextContent(TAKER_ID);
+      expect(screen.queryByText(OWN_LABEL)).not.toBeInTheDocument();
     });
   });
 
