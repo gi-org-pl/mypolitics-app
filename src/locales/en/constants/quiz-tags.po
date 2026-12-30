@@ -64,5 +64,8 @@ msgstr "Listed"
 #~ msgid "Filozofia"
 #~ msgstr "Philosophy"
 
+msgid "Bez sondy badawczej"
+msgstr "No research survey"
+
 msgid "Wybory"
 msgstr "Elections"

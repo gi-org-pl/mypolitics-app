@@ -19,9 +19,10 @@ const MISSING: ProbeLookup = { status: ProbeLookupStatus.Missing };
 // answer means no offer. What was found stays for as long as the screen does,
 // in the language it was read in.
 //
-// There is none in the survey of a study itself, for a browser that has handed
-// it in, for a person already known to be too young for it, and in a local run
-// (`LocalSessionContext`), which reads nothing.
+// There is none in the survey of a study itself and in a quiz tagged to go
+// without it, for a browser that has handed it in, for a person already known
+// to be too young for it, and in a local run (`LocalSessionContext`), which
+// reads nothing.
 export const useResearchProbe = (
   survey: Survey,
   session: SurveySession,

@@ -4,6 +4,7 @@ import { act, renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { NO_RESEARCH_PROBE_TAG } from "@/constants/research-probe";
 import { getResearchProbe } from "@/services/api/client/getResearchProbe";
 import { ProbeLookupStatus } from "@/types/research-probe";
 import type { Survey, SurveySession } from "@/types/survey";
@@ -120,6 +121,16 @@ describe("useResearchProbe()", () => {
     it("asks for nothing in the survey of a study itself", () => {
       const { result } = renderLookup(createStartedSession(PROBE, 1), {
         survey: PROBE,
+      });
+
+      expect(getProbeMock).not.toHaveBeenCalled();
+      expect(result.current.status).toBe(ProbeLookupStatus.Missing);
+    });
+
+    it("asks for nothing in a quiz tagged to go without one", () => {
+      const survey = { ...QUIZ, tags: [NO_RESEARCH_PROBE_TAG] };
+      const { result } = renderLookup(createStartedSession(survey, 5), {
+        survey,
       });
 
       expect(getProbeMock).not.toHaveBeenCalled();
