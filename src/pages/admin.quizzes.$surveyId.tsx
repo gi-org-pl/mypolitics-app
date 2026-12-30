@@ -12,6 +12,7 @@ import { canManageAccounts } from "@/utils/admin/access/canManageAccounts";
 import { toAdminRefusal } from "@/utils/admin/access/toAdminRefusal";
 import { useAdminRefusal } from "@/utils/admin/access/useAdminRefusal";
 import { useAdminQuizType } from "@/utils/admin/quizzes/quiz-type/useAdminQuizType";
+import { useQuizVersions } from "@/utils/admin/quizzes/quiz-versions/useQuizVersions";
 import { useAdminQuiz } from "@/utils/admin/quizzes/useAdminQuiz";
 import { useAdminQuizActions } from "@/utils/admin/quizzes/useAdminQuizActions";
 import { useAdminQuizSlugs } from "@/utils/admin/quizzes/useAdminQuizSlugs";
@@ -35,7 +36,7 @@ export const meta = ({ matches, params }: MetaArgs) =>
 // language of the page, its moves and their dialogs, its tags - with the
 // other quizzes tagged hero, since the home page shows one, and a special tag
 // an admin sets makes the quiz public - its addresses, its authors, the
-// way to its content in the editor's view, and the
+// other versions of it, the way to its content in the editor's view, and the
 // account it belongs to when the API gives it, which an admin sets (an
 // account, or none).
 // A move done changes the status in place; one refused because the quiz
@@ -90,6 +91,12 @@ function QuizReviewPage({ surveyId }: { surveyId: string }) {
       ? { ownerAccountId: quiz.state.ownerAccountId }
       : undefined,
   );
+  const versions = useQuizVersions(
+    quiz.state.kind === "ready"
+      ? quiz.state.details.survey.projectId
+      : undefined,
+    quiz.state.kind === "ready" ? quiz.state.status : undefined,
+  );
   const { dialog } = actions;
 
   useAdminRefusal(
@@ -104,6 +111,7 @@ function QuizReviewPage({ surveyId }: { surveyId: string }) {
       <AdminQuizReview
         state={quiz.state}
         notice={actions.notice}
+        versions={versions}
         tags={tags.tags}
         tagsFailure={tags.failure}
         heroElsewhere={heroElsewhere}

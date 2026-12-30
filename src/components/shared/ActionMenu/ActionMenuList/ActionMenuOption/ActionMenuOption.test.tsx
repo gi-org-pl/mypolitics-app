@@ -24,6 +24,30 @@ describe("<ActionMenuOption />", () => {
     });
   });
 
+  describe("given the link of the page it stands on", () => {
+    it("is the current one and stands out", () => {
+      renderWithI18n(
+        <MemoryRouter>
+          <ActionMenuOption
+            item={{
+              key: "2",
+              icon: "clock.svg",
+              label: "Wersja 2",
+              to: "/2",
+              isCurrent: true,
+            }}
+            onClose={vi.fn()}
+          />
+        </MemoryRouter>,
+      );
+
+      const item = screen.getByRole("menuitem", { name: "Wersja 2" });
+
+      expect(item).toHaveAttribute("aria-current", "page");
+      expect(item).toHaveClass("aria-[current=page]:bg-gi-ash");
+    });
+  });
+
   describe("given an item that acts", () => {
     it("closes the menu, then acts", () => {
       const calls: string[] = [];

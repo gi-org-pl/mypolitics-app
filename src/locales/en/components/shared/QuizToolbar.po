@@ -7,20 +7,20 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Wyczyść"
-msgstr "Clear"
+#~ msgid "Wyczyść"
+#~ msgstr "Clear"
 
 msgid "Szukaj"
 msgstr "Search"
 
-msgid "Sortuj:"
-msgstr "Sort:"
+#~ msgid "Sortuj:"
+#~ msgstr "Sort:"
 
 #~ msgid "Rodzaje quizów"
 #~ msgstr "Kinds of quizzes"
 
-msgid "Filtry"
-msgstr "Filters"
+#~ msgid "Filtry"
+#~ msgstr "Filters"
 
 msgid "Wynik"
 msgstr "Result"
@@ -31,11 +31,11 @@ msgstr "Result"
 msgid "Czas"
 msgstr "Time"
 
-msgid ", wybrane: {count}"
-msgstr ", chosen: {count}"
+#~ msgid ", wybrane: {count}"
+#~ msgstr ", chosen: {count}"
 
-msgid "Sortuj: {label}"
-msgstr "Sort: {label}"
+#~ msgid "Sortuj: {label}"
+#~ msgstr "Sort: {label}"
 
 #~ msgid "Czego chcesz się dowiedzieć"
 #~ msgstr "What do you want to find out"
@@ -43,8 +43,8 @@ msgstr "Sort: {label}"
 msgid "Wszystkie"
 msgstr "All"
 
-msgid "{count, plural, one {(# quiz)} few {(# quizy)} many {(# quizów)} other {(# quizu)}}"
-msgstr "{count, plural, one {(# quiz)} other {(# quizzes)}}"
+#~ msgid "{count, plural, one {(# quiz)} few {(# quizy)} many {(# quizów)} other {(# quizu)}}"
+#~ msgstr "{count, plural, one {(# quiz)} other {(# quizzes)}}"
 
 msgid "Szukaj quizów"
 msgstr "Search the quizzes"
@@ -52,8 +52,8 @@ msgstr "Search the quizzes"
 #~ msgid "Jaki temat Cię interesuje"
 #~ msgstr "Which topic interests you"
 
-msgid "{resultCount, plural, one {Pokaż # quiz} few {Pokaż # quizy} many {Pokaż # quizów} other {Pokaż # quizu}}"
-msgstr "{resultCount, plural, one {Show # quiz} other {Show # quizzes}}"
+#~ msgid "{resultCount, plural, one {Pokaż # quiz} few {Pokaż # quizy} many {Pokaż # quizów} other {Pokaż # quizu}}"
+#~ msgstr "{resultCount, plural, one {Show # quiz} other {Show # quizzes}}"
 
 msgid "Temat"
 msgstr "Topic"
@@ -61,5 +61,5 @@ msgstr "Topic"
 msgid "Sortuj"
 msgstr "Sort"
 
-msgid "Zamknij"
-msgstr "Close"
+#~ msgid "Zamknij"
+#~ msgstr "Close"

@@ -22,6 +22,7 @@ export const AdminQuizReview = ({
   heroElsewhere,
   slugs,
   type,
+  versions,
   owner,
   canChangeOwner,
   onRetry,
@@ -60,6 +61,7 @@ export const AdminQuizReview = ({
         status={state.status}
         isPublic={isPublic !== false}
         type={state.type}
+        versions={versions}
         owner={owner}
         canChangeOwner={canChangeOwner}
         onShowAddresses={hasAddress ? undefined : showAddresses}

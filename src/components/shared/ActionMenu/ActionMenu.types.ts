@@ -9,7 +9,7 @@ export interface ActionMenuItem {
   label: string;
   detail?: string; // a second, smaller line
   to?: string;
-  isCurrent?: boolean; // the link of the page it stands on: ticked
+  isCurrent?: boolean; // the link of the page it stands on: filled
   isDanger?: boolean; // it deletes or turns down: drawn in red
   onSelect?: () => void;
 }

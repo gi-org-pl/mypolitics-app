@@ -8,18 +8,20 @@ import { useQuizCatalogueFacts } from "@/utils/quiz-catalogue/useQuizCatalogueFa
 
 import { AdminQuizAddress } from "../../../AdminQuizAddress/AdminQuizAddress";
 import { QuizStatusPill } from "../../../QuizStatusPill/QuizStatusPill";
+import { AdminQuizVersions } from "../AdminQuizVersions/AdminQuizVersions";
 import { AdminQuizFact } from "./AdminQuizFact/AdminQuizFact";
 import type { AdminQuizFactsProps } from "./AdminQuizFacts.types";
 
 // What the head of a quiz tells beside its title: the status, the day it
-// was made, the address - a link once the quiz is published, and none when
+// was made, the switch between its versions, the address - a link once the quiz is published, and none when
 // there is none, as the moves tell it - and the questions. In this order they
 // fill two whole rows on a phone.
 export const AdminQuizFacts = ({
-  survey: { questions, createdAt },
+  survey: { id, questions, createdAt },
   slugs,
   status,
   isPublic,
+  versions,
 }: AdminQuizFactsProps) => {
   const { t, i18n } = useLingui();
   const [slug] = slugs;
@@ -40,6 +42,7 @@ export const AdminQuizFacts = ({
           {day}
         </time>
       )}
+      <AdminQuizVersions surveyId={id} versions={versions} />
       {slug !== undefined &&
         (status === "PUBLISHED" ? (
           <Link
