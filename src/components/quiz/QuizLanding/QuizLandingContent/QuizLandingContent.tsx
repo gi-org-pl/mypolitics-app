@@ -1,16 +1,11 @@
 import { useMemo } from "react";
 
-import { FundingMarks } from "@/components/shared/FundingMarks/FundingMarks";
-import {
-  QUIZ_LANDING_CONTAINER_CLASS_NAME,
-  STICKY_START_YIELD_ATTRIBUTE,
-} from "@/constants/quiz-landing";
 import { getQuizExamples } from "@/utils/quiz-example/getQuizExamples";
-import { getQuizFunding } from "@/utils/survey/getQuizFunding";
 
 import { QuizAbout } from "../../QuizAbout/QuizAbout";
 import { QuizClosingBand } from "../../QuizClosingBand/QuizClosingBand";
 import { QuizExampleResults } from "../../QuizExampleResults/QuizExampleResults";
+import { QuizFunding } from "../../QuizFunding/QuizFunding";
 import { QuizHowItWorks } from "../../QuizHowItWorks/QuizHowItWorks";
 import { QuizLearnSection } from "../../QuizLearnSection/QuizLearnSection";
 import { QuizOrientations } from "../../QuizOrientations/QuizOrientations";
@@ -45,8 +40,6 @@ export const QuizLandingContent = ({
     [survey.orientations],
   );
 
-  const funding = getQuizFunding(survey.tags);
-
   return (
     <>
       <QuizAbout survey={survey} />
@@ -74,17 +67,7 @@ export const QuizLandingContent = ({
           <QuizStickyStart start={start} />
         </>
       )}
-      {funding.length > 0 && (
-        <div {...{ [STICKY_START_YIELD_ATTRIBUTE]: "" }} className="bg-white">
-          <div
-            className={`${QUIZ_LANDING_CONTAINER_CLASS_NAME} flex flex-col gap-8 py-8 md:py-10`}
-          >
-            {funding.map((marks) => (
-              <FundingMarks key={marks.signs.at(-1)} marks={marks} />
-            ))}
-          </div>
-        </div>
-      )}
+      <QuizFunding tags={survey.tags} />
     </>
   );
 };
