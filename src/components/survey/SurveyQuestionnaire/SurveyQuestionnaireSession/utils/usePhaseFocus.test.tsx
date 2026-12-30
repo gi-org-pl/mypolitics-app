@@ -65,6 +65,29 @@ describe("usePhaseFocus()", () => {
       expect(focus).toHaveBeenCalledWith({ preventScroll: true });
     });
 
+    it("leaves the focus where it is while it is in a dialog", () => {
+      const { rerender } = render(
+        <>
+          <Screen contentKey="first" />
+          <div role="dialog" aria-modal="true">
+            <button type="button">W oknie</button>
+          </div>
+        </>,
+      );
+
+      screen.getByRole("button", { name: "W oknie" }).focus();
+      rerender(
+        <>
+          <Screen contentKey="second" />
+          <div role="dialog" aria-modal="true">
+            <button type="button">W oknie</button>
+          </div>
+        </>,
+      );
+
+      expect(screen.getByRole("button", { name: "W oknie" })).toHaveFocus();
+    });
+
     it("moves the focus again when it is on the top of the content already", () => {
       const { rerender } = render(<Screen contentKey="first" />);
       const onFocus = vi.fn();

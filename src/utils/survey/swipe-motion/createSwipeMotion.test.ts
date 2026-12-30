@@ -4,9 +4,9 @@ import {
   SWIPE_DIRECTIONS,
   SWIPE_LEAVE_MS,
   SWIPE_STILL_ATTRIBUTE,
-  SWIPE_THRESHOLD_FILL,
   SWIPED_ATTRIBUTE,
 } from "@/constants/survey-swipe";
+import { SWIPE_GLOW_WAY } from "@/constants/survey-swipe-glow";
 import type { SwipeMotion } from "@/types/survey-swipe";
 import { swipeGlow } from "@/utils/survey/swipe-glow/swipeGlow";
 import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
@@ -23,8 +23,8 @@ vi.mock("@/utils/survey/swipe-glow/swipeGlow", () => ({
   },
 }));
 
-// The card of the tests gives its answer after 90 px.
-const THRESHOLD_PX = 90;
+// The card of the tests gives its answer after 72 px.
+const THRESHOLD_PX = 72;
 const FINGER = { x: 250, y: 300 };
 const STILL = { x: 0, y: 0 };
 const LONG_MS = 4000;
@@ -38,7 +38,13 @@ const createCard = () => {
 };
 
 const dragRight = (motion: SwipeMotion, way = THRESHOLD_PX) =>
-  motion.moveTo({ x: way, y: 0 }, "x", 1, FINGER);
+  motion.moveTo({
+    offset: { x: way, y: 0 },
+    axis: "x",
+    lean: 1,
+    finger: FINGER,
+    hasColor: true,
+  });
 
 const expectAtRest = (card: HTMLElement) => {
   expect(card.style.transform).toBe("");
@@ -71,16 +77,50 @@ describe("createSwipeMotion()", () => {
       dragRight(motion);
 
       expect(motion.getOffset()).toEqual({ x: THRESHOLD_PX, y: 0 });
-      expect(card.style.transform).toContain("translate3d(90px, 0px, 0)");
-      expect(card.style.transform).toContain("rotate(2.25deg)");
+      expect(card.style.transform).toContain("translate3d(72px, 0px, 0)");
+      expect(card.style.transform).toContain("rotate(1.8deg)");
       expect(card.style.zIndex).toBe("1");
       expect(getAnswer("right")).toHaveAttribute("data-armed");
       expect(swipeGlow.follow).toHaveBeenLastCalledWith({
         direction: "right",
-        strength: SWIPE_THRESHOLD_FILL,
+        strength: 1 / SWIPE_GLOW_WAY,
         point: FINGER,
+        tilt: 0,
         isArmed: true,
       });
+    });
+
+    it("tells the colour how slanted the way is", () => {
+      const { motion } = createCard();
+
+      motion.moveTo({
+        offset: { x: 60, y: -9 },
+        axis: "x",
+        lean: 1,
+        finger: FINGER,
+        hasColor: true,
+      });
+
+      expect(vi.mocked(swipeGlow.follow).mock.lastCall?.[0].tilt).toBeCloseTo(
+        -0.5,
+      );
+    });
+
+    it("pours no colour for a card that has none to give", () => {
+      const { card, motion } = createCard();
+
+      motion.moveTo({
+        offset: { x: THRESHOLD_PX, y: 0 },
+        axis: "x",
+        lean: 1,
+        finger: FINGER,
+        hasColor: false,
+      });
+      motion.leave("right", STILL, vi.fn());
+      vi.advanceTimersByTime(SWIPE_LEAVE_MS + 50);
+
+      expect(card.style.transform).not.toBe("");
+      expect(swipeGlow.follow).not.toHaveBeenCalled();
     });
 
     it("changes the answer when it crosses the middle", () => {
@@ -131,10 +171,10 @@ describe("createSwipeMotion()", () => {
 
   describe("given its answer", () => {
     it.each([
-      ["right", { x: 90, y: 0 }],
-      ["left", { x: -90, y: 0 }],
-      ["up", { x: 0, y: -90 }],
-      ["down", { x: 0, y: 90 }],
+      ["right", { x: 72, y: 0 }],
+      ["left", { x: -72, y: 0 }],
+      ["up", { x: 0, y: -72 }],
+      ["down", { x: 0, y: 72 }],
     ] as const)(
       "leaves the screen %s, and comes with the next question",
       (direction, offset) => {
@@ -142,7 +182,13 @@ describe("createSwipeMotion()", () => {
         const axis = offset.x === 0 ? "y" : "x";
         let onScreen: string | undefined;
 
-        motion.moveTo(offset, axis, 1, FINGER);
+        motion.moveTo({
+          offset,
+          axis,
+          lean: 1,
+          finger: FINGER,
+          hasColor: true,
+        });
         motion.leave(direction, STILL, () => {
           onScreen = card.style.opacity;
           expect(card).toHaveAttribute(SWIPED_ATTRIBUTE);
@@ -151,12 +197,14 @@ describe("createSwipeMotion()", () => {
 
         vi.advanceTimersByTime(SWIPE_LEAVE_MS / 2);
         expect(onScreen).toBeUndefined();
+        expect(motion.isLeaving()).toBe(true);
         expect(
           motion.getOffset()[axis] * (offset[axis] > 0 ? 1 : -1),
         ).toBeGreaterThan(THRESHOLD_PX);
 
         vi.advanceTimersByTime(SWIPE_LEAVE_MS);
         expect(onScreen).toBe("0");
+        expect(motion.isLeaving()).toBe(false);
         expect(card.style.transform).toContain("scale(");
 
         vi.advanceTimersByTime(LONG_MS);

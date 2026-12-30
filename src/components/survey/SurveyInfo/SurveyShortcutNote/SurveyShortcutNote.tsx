@@ -20,8 +20,8 @@ export const SurveyShortcutNote = () => {
   if (!useHasKeyboard()) return null;
 
   return (
-    <p ref={ref} className="hidden items-center gap-2 md:flex">
-      <Trans>Skróty</Trans>
+    <p ref={ref} className="hidden items-center gap-2 font-bold md:flex">
+      <Trans>Pokaż skróty</Trans>
       <kbd
         data-held={isHeld}
         className={`flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md border px-1 font-sans text-xs leading-none font-bold ${TINT_CLASS_NAME} ${

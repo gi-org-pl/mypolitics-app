@@ -22,6 +22,7 @@ import {
   QUESTIONS,
   QUIZ_NAME,
   SURVEY_ID,
+  surveyFixture,
 } from "./survey.fixture";
 import {
   ARCHETYPE_NAMES,
@@ -1428,6 +1429,20 @@ test.describe("Feature: Questionnaire checkpoints - halfway through", () => {
       ).toBeVisible();
     });
 
+    await test.step("Then the options button stands just left of the reset button, the same size", async () => {
+      const options = await getButton(page, "Opcje").boundingBox();
+      const reset = await getButton(page, "Zacznij od nowa").boundingBox();
+
+      expect(options).not.toBeNull();
+      expect(reset).not.toBeNull();
+      expect(options?.width).toBe(reset?.width);
+      expect(options?.height).toBe(reset?.height);
+      expect(options?.y).toBe(reset?.y);
+      const gap = (reset?.x ?? 0) - ((options?.x ?? 0) + (options?.width ?? 0));
+      expect(gap).toBeGreaterThan(0);
+      expect(gap).toBeLessThan(16);
+    });
+
     await test.step("When they turn checkpoints off in the options and answer the first five questions", async () => {
       await toggleCheckpoints(false);
       await answerQuestions(
@@ -1982,6 +1997,52 @@ test.describe("Feature: Questionnaire checkpoints - the double axis puzzle", () 
         page.getByText(SIXTH_QUESTION.text, { exact: true }),
       ).toBeVisible();
       await expect(getCheckpoint(page)).toHaveCount(0);
+    });
+  });
+});
+
+test.describe("Feature: Questionnaire - the funding of a quiz", () => {
+  const FUNDING = /^Sfinansowano/;
+
+  test("Scenario: A quiz with a funding tag shows the marking above the footer, one without does not", async ({
+    page,
+  }) => {
+    await test.step("Given a quiz that a programme paid for", async () => {
+      await mockSurveyApi(page, {
+        ...surveyFixture,
+        tags: ["world", "funding-fm"],
+      });
+    });
+
+    await test.step("When a user opens its questionnaire", async () => {
+      await openPage(page, QUIZ_PATH);
+    });
+
+    await test.step("Then the marking of the programme ends the page, directly above the footer", async () => {
+      const marking = page.getByText(FUNDING);
+
+      await expect(marking).toBeVisible();
+
+      const markingBox = await marking.boundingBox();
+      const footerBox = await page.getByRole("contentinfo").boundingBox();
+
+      expect(markingBox).not.toBeNull();
+      expect(footerBox).not.toBeNull();
+      expect(markingBox?.y).toBeLessThan(footerBox?.y ?? 0);
+    });
+
+    await test.step("When the same quiz has no funding tag", async () => {
+      await mockSurveyApi(page, { ...surveyFixture, tags: ["world"] });
+      await openPage(page, QUIZ_PATH);
+    });
+
+    await test.step("Then the page shows no marking", async () => {
+      await expect(
+        page.getByRole("group", {
+          name: "Wybierz 1 najważniejszy dla Ciebie temat.",
+        }),
+      ).toBeVisible();
+      await expect(page.getByText(FUNDING)).toHaveCount(0);
     });
   });
 });

@@ -27,20 +27,17 @@ export const SurveyQuestionnaire = ({
   onRetry,
   onFinish,
   onResultOpen,
+  onFundingChange,
   onNewerVersionOpen,
 }: SurveyQuestionnaireProps) => (
   <>
-    {load.status === SurveyLoadStatus.Ready && (
-      <SurveySwipeGlow survey={load.survey} />
-    )}
+    {load.status === SurveyLoadStatus.Ready && <SurveySwipeGlow />}
     <div className="@container relative w-full">
       <div
         data-swipe-card=""
         className="relative w-full overflow-x-clip rounded-4xl bg-gi-ash p-3 outline-2 outline-transparent data-swipe-glass:bg-transparent @xs:p-4 @sm:p-6"
       >
-        {load.status === SurveyLoadStatus.Ready && (
-          <SurveySwipeSurface survey={load.survey} />
-        )}
+        {load.status === SurveyLoadStatus.Ready && <SurveySwipeSurface />}
         {load.status === SurveyLoadStatus.Loading && (
           <SurveyQuestionnaireLoading />
         )}
@@ -53,13 +50,12 @@ export const SurveyQuestionnaire = ({
             survey={load.survey}
             onFinish={onFinish}
             onResultOpen={onResultOpen}
+            onFundingChange={onFundingChange}
             onNewerVersionOpen={onNewerVersionOpen}
           />
         )}
       </div>
-      {load.status === SurveyLoadStatus.Ready && (
-        <SurveySwipePicture survey={load.survey} />
-      )}
+      {load.status === SurveyLoadStatus.Ready && <SurveySwipePicture />}
     </div>
   </>
 );

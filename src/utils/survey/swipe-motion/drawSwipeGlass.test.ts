@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { SWIPE_THRESHOLD_FILL } from "@/constants/survey-swipe";
 import {
   createSwipeCard,
   SWIPE_CARD_REST,
@@ -22,19 +21,13 @@ describe("drawSwipeGlass()", () => {
 
   afterEach(() => document.body.replaceChildren());
 
-  it.each([
-    [SWIPE_THRESHOLD_FILL / 2, "0.5"],
-    [SWIPE_THRESHOLD_FILL, "1"],
-    [1, "1"],
-  ])("is as clear as the card is far: filled to %f", (fill, glass) => {
+  it.each([0.5, 1])("is as clear as the answer is full: %f", (fill) => {
     const { card, surface } = createSwipeCard();
 
     draw(card, fill);
 
     expect(card).toHaveAttribute("data-swipe-glass");
-    expect(Number(surface.style.getPropertyValue("--swipe-glass"))).toBeCloseTo(
-      Number(glass),
-    );
+    expect(surface.style.getPropertyValue("--swipe-glass")).toBe(String(fill));
     expect(surface.style.getPropertyValue("--swipe-light-x")).toBe("100%");
     expect(surface.style.getPropertyValue("--swipe-light-y")).toBe("50%");
   });

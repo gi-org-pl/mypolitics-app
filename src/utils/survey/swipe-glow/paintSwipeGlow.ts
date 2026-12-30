@@ -17,6 +17,10 @@ const NOISE_SHARE = 0.44;
 // from the finger, and at it.
 const BULGE = { least: 0.4, more: 0.8 };
 
+// How much farther the colour comes on the side a slanted way heads to, and
+// how much less on the other. Its own side stays the strongest.
+const TILT = 0.85;
+
 // How uneven the edges are.
 const EDGE_NOISE = 0.5;
 
@@ -30,8 +34,8 @@ const ease = (share: number) => share * share * (3 - 2 * share);
 
 // Paints the colour spilt from the sides of the screen, on pixels as
 // `ImageData` has them. From its side the colour comes the farthest where the
-// finger is. Noise bends it, and moves the edge of each layer on its own, so
-// nothing in it is straight.
+// finger is, and leans to where the finger is heading. Noise bends it, and
+// moves the edge of each layer on its own, so nothing in it is straight.
 export const paintSwipeGlow = (
   { data, width, height }: Pick<ImageData, "data" | "width" | "height">,
   glows: readonly SwipeGlow[],
@@ -78,7 +82,10 @@ export const paintSwipeGlow = (
         noiseY * 1.3 + 7 + drift * 0.25,
       );
       const off = (across - side.middle + sway * noiseSize * 0.4) / side.spread;
-      const bulge = BULGE.least + BULGE.more * Math.exp(-off * off);
+      const turn = Math.tanh((across - side.middle) / side.spread);
+      const bulge =
+        (BULGE.least + BULGE.more * Math.exp(-off * off)) *
+        (1 + TILT * side.tilt * turn);
       const bentDepth = depth + bend * noiseSize * 0.2 * side.reach;
 
       for (const { color, density, reach, seed } of side.layers) {

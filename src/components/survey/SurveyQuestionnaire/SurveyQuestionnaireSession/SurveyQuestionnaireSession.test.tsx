@@ -291,7 +291,7 @@ describe("<SurveyQuestionnaireSession />", () => {
     it("passes an empty quiz name for a quiz without one", () => {
       renderScreen(createSession, createQuiz({ name: undefined }));
 
-      expect(getBackButton().nextElementSibling).toBe(getResetButton());
+      expect(getBackButton().nextElementSibling).toBe(getResetButton().parentElement);
     });
   });
 
@@ -1065,7 +1065,9 @@ describe("<SurveyQuestionnaireSession />", () => {
 
     const takePart = () => {
       reachOffer();
-      fireEvent.click(screen.getByRole("button", { name: "Biorę udział" }));
+      fireEvent.click(
+        screen.getByRole("button", { name: "Mam 1 min, wypełniam" }),
+      );
       finishChange();
     };
 
@@ -1094,19 +1096,53 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(getSession().phase).toBe("probe-offer");
       expect(
         screen.getByRole("heading", {
-          name: /tym badaniu brakuje Twojego głosu/,
+          name: /jak żyje się w\sTwojej okolicy/,
         }),
       ).toBeInTheDocument();
       expect(getBar()).toHaveAttribute("aria-valuenow", "100");
+    });
+
+    it("names the funding of the quiz answered now: its own, none at the offer, the study's in the study", async () => {
+      const quiz = createQuiz({ tags: ["funding-fm"] });
+      const probe = createProbeSurvey({
+        id: crypto.randomUUID(),
+        tags: ["funding-proo"],
+      });
+      const onFundingChange = vi.fn();
+
+      vi.mocked(getResearchProbe).mockResolvedValue(probe);
+      getSurveySessionStore(quiz).setState(
+        createStartedSession(quiz, ALL_DONE - 1),
+        true,
+      );
+      renderWithI18n(
+        <SurveyQuestionnaireSession
+          survey={quiz}
+          onResultOpen={onResultOpen}
+          onFundingChange={onFundingChange}
+        />,
+      );
+      await finishRequests();
+
+      expect(onFundingChange).toHaveBeenLastCalledWith(["funding-fm"]);
+
+      reachOffer();
+
+      expect(onFundingChange).toHaveBeenLastCalledWith(undefined);
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Mam 1 min, wypełniam" }),
+      );
+      finishChange();
+
+      expect(onFundingChange).toHaveBeenLastCalledWith(["funding-proo"]);
     });
 
     it("goes on to the demographics when it is passed, and back to the offer", async () => {
       const { getSession } = await renderLastQuestion();
 
       reachOffer();
-      fireEvent.click(
-        screen.getByRole("button", { name: "Przejdź do wyniku" }),
-      );
+      fireEvent.click(screen.getByRole("button", { name: "Pomiń" }));
       finishChange();
       expect(getSession().phase).toBe("demographics");
       expect(getSkipButton()).toBeEnabled();

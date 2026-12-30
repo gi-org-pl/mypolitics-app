@@ -164,7 +164,7 @@ describe("prerendered pages", () => {
       const page = renderPage("/how-it-works");
 
       expect(page).toContain("Odpowiedź daje punkty");
-      expect(page).toContain("Taterniczka");
+      expect(page).toContain("Górołaz");
       expect(page).toContain("Dla dociekliwych");
     });
   });

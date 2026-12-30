@@ -344,6 +344,10 @@ describe("<SurveyPage />", () => {
       };
 
       const openOptions = async () => {
+        // The frame takes no press while its content changes.
+        await waitFor(() =>
+          expect(document.querySelector("[data-locked=false]")).not.toBeNull(),
+        );
         fireEvent.click(screen.getByRole("button", { name: "Opcje" }));
 
         return screen.findByRole(
@@ -570,6 +574,35 @@ describe("<SurveyPage />", () => {
         await screen.findByRole("button", { name: "Zobacz pełne wyniki" }),
       ).toBeInTheDocument();
       expect(store.getState().id).toBe(id);
+    });
+  });
+
+  describe("given a quiz with a funding tag", () => {
+    const FUNDING = /^Sfinansowano/;
+
+    it("marks the funding directly above the footer, as on the landing page", async () => {
+      getSurveyMock.mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: { ...createMigratedSurvey(), tags: ["funding-fm"] },
+      });
+
+      renderPage("/surveys/qt-2025");
+
+      await screen.findByRole("group", { name: PROMPT });
+
+      expect(screen.getAllByText(FUNDING)).toHaveLength(1);
+    });
+
+    it("draws no marking for a quiz without one", async () => {
+      getSurveyMock.mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: { ...createMigratedSurvey(), tags: ["world"] },
+      });
+
+      renderPage("/surveys/qt-2025");
+      await screen.findByRole("group", { name: PROMPT });
+
+      expect(screen.queryByText(FUNDING)).not.toBeInTheDocument();
     });
   });
 

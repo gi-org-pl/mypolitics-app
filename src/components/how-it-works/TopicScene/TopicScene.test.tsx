@@ -28,18 +28,18 @@ describe("<TopicScene />", () => {
       pick("Miejsce");
 
       expect(getRows()).toEqual([
-        "Taterniczka60%po wyborze tematu62%",
+        "Górołaz60%po wyborze tematu62%",
         "Baca50%po wyborze tematu54%",
-        "Żeglarka30%po wyborze tematu27%",
+        "Żeglarz30%po wyborze tematu27%",
         "Plażowicz20%po wyborze tematu19%",
       ]);
 
       pick("Tempo");
 
       expect(getRows()).toEqual([
-        "Taterniczka60%po wyborze tematu58%",
+        "Górołaz60%po wyborze tematu58%",
         "Baca50%po wyborze tematu46%",
-        "Żeglarka30%po wyborze tematu33%",
+        "Żeglarz30%po wyborze tematu33%",
         "Plażowicz20%po wyborze tematu21%",
       ]);
     });
@@ -53,9 +53,9 @@ describe("<TopicScene />", () => {
       pick("Żaden");
 
       expect(getRows()).toEqual([
-        "Taterniczka60%",
+        "Górołaz60%",
         "Baca50%",
-        "Żeglarka30%",
+        "Żeglarz30%",
         "Plażowicz20%",
       ]);
     });

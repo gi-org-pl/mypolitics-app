@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
+import { userEvent, within } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import {
@@ -72,6 +73,15 @@ export const LongNames: Story = {
 
 export const OneColumn: Story = {
   args: oneColumnResults,
+};
+
+// The comparison tab, with the download of the picture still in the band.
+export const Comparison: Story = {
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole("tab", { name: "Tryb porównania" }),
+    );
+  },
 };
 
 export const Narrow: Story = {

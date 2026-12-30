@@ -1,23 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import {
-  SWIPE_GLOW_ATTRIBUTE,
-  SWIPE_GLOW_CARD_COVER,
-  SWIPE_GLOW_IN_CARD,
-} from "@/constants/survey-swipe-glow";
-
 import { drawSwipeGlow } from "./drawSwipeGlow";
 import { getStillSwipeGlow } from "./getStillSwipeGlow";
-import { limitSwipeGlow } from "./limitSwipeGlow";
 import { paintSwipeGlow } from "./paintSwipeGlow";
 
 vi.mock("./paintSwipeGlow");
-vi.mock("./limitSwipeGlow");
 
 const GLOWS = [getStillSwipeGlow("right", 1)];
 
 // A canvas 390 px by 844 px of the screen, painted in cells of 10 px.
-const createCanvas = (place = "", hasContext = true) => {
+const createCanvas = (hasContext = true) => {
   const canvas = document.createElement("canvas");
   const context = {
     createImageData: vi.fn((width: number, height: number) => ({
@@ -27,7 +19,6 @@ const createCanvas = (place = "", hasContext = true) => {
     putImageData: vi.fn(),
   };
 
-  canvas.setAttribute(SWIPE_GLOW_ATTRIBUTE, place);
   Object.defineProperties(canvas, {
     clientWidth: { value: 390 },
     clientHeight: { value: 844 },
@@ -42,40 +33,31 @@ describe("drawSwipeGlow()", () => {
     vi.clearAllMocks();
   });
 
-  it("puts one painting on the page and, paler, in the card", () => {
-    const page = createCanvas();
-    const card = createCanvas(SWIPE_GLOW_IN_CARD);
+  it("puts the painting on the canvas", () => {
+    const { canvas, context } = createCanvas();
 
-    drawSwipeGlow([page.canvas, card.canvas], GLOWS);
+    drawSwipeGlow(canvas, GLOWS);
 
-    const [[painting]] = page.context.putImageData.mock.calls;
+    const [[painting]] = context.putImageData.mock.calls;
 
     expect(painting).toEqual({ width: 39, height: 85 });
-    expect(page.canvas).toMatchObject({ width: 39, height: 85, hidden: false });
-    expect(card.canvas).toMatchObject({ width: 39, height: 85, hidden: false });
+    expect(canvas).toMatchObject({ width: 39, height: 85, hidden: false });
     expect(paintSwipeGlow).toHaveBeenCalledExactlyOnceWith(painting, GLOWS);
-    expect(limitSwipeGlow).toHaveBeenCalledExactlyOnceWith(
-      painting,
-      SWIPE_GLOW_CARD_COVER,
-    );
-    expect(limitSwipeGlow).toHaveBeenCalledAfter(page.context.putImageData);
-    expect(card.context.putImageData).toHaveBeenCalledWith(painting, 0, 0);
   });
 
   it("takes the canvas away when there is nothing on it", () => {
     const { canvas, context } = createCanvas();
 
-    drawSwipeGlow([canvas], []);
+    drawSwipeGlow(canvas, []);
 
     expect(canvas.hidden).toBe(true);
     expect(context.putImageData).not.toHaveBeenCalled();
   });
 
-  it("paints the rest when one canvas cannot be painted on", () => {
-    const { canvas, context } = createCanvas();
+  it("paints nothing where there is no canvas, or none to paint on", () => {
+    drawSwipeGlow(null, GLOWS);
+    drawSwipeGlow(createCanvas(false).canvas, GLOWS);
 
-    drawSwipeGlow([createCanvas("", false).canvas, canvas], GLOWS);
-
-    expect(context.putImageData).toHaveBeenCalledOnce();
+    expect(paintSwipeGlow).not.toHaveBeenCalled();
   });
 });

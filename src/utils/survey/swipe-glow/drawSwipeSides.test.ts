@@ -19,7 +19,7 @@ describe("drawSwipeSides()", () => {
     drawSwipeSides(canvas);
 
     expect(drawSwipeGlow).toHaveBeenCalledExactlyOnceWith(
-      [canvas],
+      canvas,
       SWIPE_DIRECTIONS.map((direction) => getStillSwipeGlow(direction, 1)),
     );
   });
