@@ -6,6 +6,7 @@ import { SurveyQuestionnaireLoading } from "./SurveyQuestionnaireLoading/SurveyQ
 import { SurveyQuestionnaireSession } from "./SurveyQuestionnaireSession/SurveyQuestionnaireSession";
 import { SurveySwipeGlow } from "./SurveySwipeGlow/SurveySwipeGlow";
 import { SurveySwipePicture } from "./SurveySwipePicture/SurveySwipePicture";
+import { SurveySwipeSurface } from "./SurveySwipeSurface/SurveySwipeSurface";
 
 // The questionnaire screen: one ash card at every width, with the quiz on its
 // way, the quiz that could not be read, or the session of the quiz in it.
@@ -35,10 +36,10 @@ export const SurveyQuestionnaire = ({
     <div className="@container relative w-full">
       <div
         data-swipe-card=""
-        className="relative w-full overflow-x-clip rounded-4xl bg-gi-ash p-3 outline-2 outline-transparent @xs:p-4 @sm:p-6"
+        className="relative w-full overflow-x-clip rounded-4xl bg-gi-ash p-3 outline-2 outline-transparent data-swipe-glass:bg-transparent @xs:p-4 @sm:p-6"
       >
         {load.status === SurveyLoadStatus.Ready && (
-          <SurveySwipeGlow survey={load.survey} isInCard />
+          <SurveySwipeSurface survey={load.survey} />
         )}
         {load.status === SurveyLoadStatus.Loading && (
           <SurveyQuestionnaireLoading />

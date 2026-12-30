@@ -1,6 +1,5 @@
 import { SurveySwipeSigns } from "@/components/survey/SurveySwipeSigns/SurveySwipeSigns";
-import { useCanSwipe } from "@/utils/survey/swipe/useCanSwipe";
-import { useIsSwipeOn } from "@/utils/survey/swipe/useIsSwipeOn";
+import { useIsSwipeReady } from "@/utils/survey/swipe/useIsSwipeReady";
 
 import type { SurveySwipePictureProps } from "./SurveySwipePicture.types";
 
@@ -8,10 +7,9 @@ import type { SurveySwipePictureProps } from "./SurveySwipePicture.types";
 // coloured, with the icons of their answers on the edges of the card. They
 // stand over the card and not in it, for it cuts off what crosses its sides.
 export const SurveySwipePicture = ({ survey }: SurveySwipePictureProps) => {
-  const canSwipe = useCanSwipe(survey);
-  const isSwipeOn = useIsSwipeOn();
+  const isSwipeReady = useIsSwipeReady(survey);
 
-  if (!canSwipe || !isSwipeOn) return null;
+  if (!isSwipeReady) return null;
 
   return (
     <span

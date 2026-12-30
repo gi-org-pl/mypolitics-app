@@ -88,7 +88,9 @@ export const createSwipeMotion = (card: HTMLElement): SwipeMotion => {
     finger = { x: left + width / 2, y: top + height / 2 };
     threshold = getSwipeThreshold(width);
     isAway = true;
-    card.style.willChange = "transform, opacity";
+    // Not the opacity too: said to change, it would cut the glass of the card
+    // off from what is behind it.
+    card.style.willChange = "transform";
     card.style.zIndex = "1"; // over the strip below it
     // The card goes off the sides of the screen, which must not get wider.
     root.style.overflowX = "clip";
@@ -111,6 +113,7 @@ export const createSwipeMotion = (card: HTMLElement): SwipeMotion => {
       scale: 1,
       opacity: 1,
       direction,
+      finger,
       fill: getFill(),
       ...changes,
     });

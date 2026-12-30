@@ -7,8 +7,7 @@ import type { SwipeDirection, SwipePoint } from "@/types/survey-swipe";
 import { getSwipeAnswers } from "@/utils/survey/swipe/getSwipeAnswers";
 import { swipeDemoSeenFlag } from "@/utils/survey/swipe/swipeFlags";
 import { trackSwipe } from "@/utils/survey/swipe/trackSwipe";
-import { useCanSwipe } from "@/utils/survey/swipe/useCanSwipe";
-import { useIsSwipeOn } from "@/utils/survey/swipe/useIsSwipeOn";
+import { useIsSwipeReady } from "@/utils/survey/swipe/useIsSwipeReady";
 import { createSwipeMotion } from "@/utils/survey/swipe-motion/createSwipeMotion";
 import { scheduleSwipeDemo } from "@/utils/survey/swipe-motion/scheduleSwipeDemo";
 
@@ -29,10 +28,9 @@ export const useAnswerSwipe = ({
   lock,
   onAnswer,
 }: AnswerSwipe) => {
-  const canSwipe = useCanSwipe(survey);
-  const isSwipeOn = useIsSwipeOn();
+  const isSwipeReady = useIsSwipeReady(survey);
   const answers = question && getSwipeAnswers(question);
-  const isActive = canSwipe && isSwipeOn && answers !== undefined;
+  const isActive = isSwipeReady && answers !== undefined;
 
   const getAnswerId = useEffectEvent(
     (direction: SwipeDirection) => answers?.[direction],

@@ -8,16 +8,22 @@ import {
 } from "@/constants/survey-swipe";
 import type { SwipeFrame, SwipeRest } from "@/types/survey-swipe";
 
-// Puts one frame on the screen, straight on the elements: the card, the picture
-// of the screen in it, which stays in place while the card moves, and the fill
-// of the answer.
+import { drawSwipeGlass } from "./drawSwipeGlass";
+
+// Puts one frame on the screen, straight on the elements: the card and what it
+// is made of, the picture of the screen in it, which stays in place while the
+// card moves, and the fill of the answer.
 export const drawSwipeFrame = (
   card: HTMLElement,
   rest: SwipeRest,
-  { x, y, degrees, scale, opacity, direction, fill }: SwipeFrame,
+  frame: SwipeFrame,
 ) => {
+  const { x, y, degrees, scale, opacity, direction, fill } = frame;
+
   card.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${degrees}deg) scale(${scale})`;
   card.style.opacity = String(opacity);
+
+  drawSwipeGlass(card, rest, frame);
 
   const screen = card.querySelector<HTMLElement>(`[${SWIPE_SCREEN_ATTRIBUTE}]`);
 

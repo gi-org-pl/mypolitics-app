@@ -36,6 +36,7 @@ export interface SwipeFrame {
   scale: number;
   opacity: number;
   direction: SwipeDirection; // the side whose answer fills
+  finger: SwipePoint; // on the screen (px), or the middle of the card at rest without one
   fill: number; // 0-1, how much of its answer is filled
 }
 
