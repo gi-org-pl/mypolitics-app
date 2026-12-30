@@ -1,5 +1,5 @@
 import {
-  SWIPE_BACK_GESTURE_PX,
+  SWIPE_CLOSED_SHARE,
   SWIPE_CROSS_SHARE,
   SWIPE_SLOP_PX,
 } from "@/constants/survey-swipe";
@@ -7,16 +7,19 @@ import type {
   SwipeAxis,
   SwipeDirection,
   SwipeMotion,
+  SwipeOffer,
   SwipePoint,
   SwipeSample,
 } from "@/types/survey-swipe";
 
-import { canSwipeVertically } from "./canSwipeVertically";
 import { getSwipeAxis } from "./getSwipeAxis";
 import { getSwipeDirection } from "./getSwipeDirection";
 import { getSwipeReach } from "./getSwipeReach";
 import { getSwipeThreshold } from "./getSwipeThreshold";
 import { getSwipeVelocity } from "./getSwipeVelocity";
+import { holdPageScroll } from "./holdPageScroll";
+import { isOnScreenSide } from "./isOnScreenSide";
+import { isPageZoomed } from "./isPageZoomed";
 import { isSwipeGiven } from "./isSwipeGiven";
 import { isSwipeLocked } from "./isSwipeLocked";
 
@@ -36,36 +39,42 @@ const toPoint = ({ clientX, clientY }: Touch): SwipePoint => ({
 
 // Follows a finger on the card. The card takes the finger only once it knows
 // where it goes: a press stays a press, a drag the page has to scroll for
-// stays a scroll, and a second finger ends the swipe.
+// stays a scroll, and a second finger ends the swipe. Towards a side it is not
+// offered the card gives way a little, and comes back.
 export const trackSwipe = (
   card: HTMLElement,
   motion: SwipeMotion,
+  { directions, hasColor }: SwipeOffer,
   onGiven: (direction: SwipeDirection, velocity: SwipePoint) => void,
 ): (() => void) => {
   const listeners = new AbortController();
   const { signal } = listeners;
+  const pageScroll = holdPageScroll(
+    card,
+    directions.some((direction) => direction === "up" || direction === "down"),
+  );
   let grip: Grip | undefined;
+
+  const isOpen = (offset: SwipePoint, axis: SwipeAxis) =>
+    directions.includes(getSwipeDirection(offset, axis));
+
+  const isBusy = () => isSwipeLocked(card) || motion.isLeaving();
 
   const letGo = (velocity?: SwipePoint) => {
     grip = undefined;
-    if (!isSwipeLocked(card)) motion.springBack(velocity);
+    if (!isBusy()) motion.springBack(velocity);
   };
 
   const onStart = (event: TouchEvent) => {
     const [touch] = event.touches;
-    const isZoomed = (window.visualViewport?.scale ?? 1) > 1.01;
 
     if (event.touches.length > 1) {
       if (grip) letGo();
       return;
     }
-    const isCaught = !isSwipeLocked(card) && motion.hold();
+    const isCaught = !isBusy() && motion.hold();
 
-    const isOnSide =
-      touch.clientX < SWIPE_BACK_GESTURE_PX ||
-      touch.clientX > window.innerWidth - SWIPE_BACK_GESTURE_PX;
-
-    if (isOnSide || isZoomed) {
+    if (isOnScreenSide(touch.clientX) || isPageZoomed()) {
       letGo();
       return;
     }
@@ -90,7 +99,7 @@ export const trackSwipe = (
 
     if (!grip.axis) {
       // A finger already down when the new card is there starts from then.
-      if (isSwipeLocked(card)) {
+      if (isBusy()) {
         grip.origin = point;
         grip.samples = [{ ...point, time: event.timeStamp }];
         return;
@@ -101,15 +110,8 @@ export const trackSwipe = (
       if (!axis) return;
 
       const direction = getSwipeDirection(way, axis);
-      const isScroll =
-        axis === "y" &&
-        !canSwipeVertically(
-          direction,
-          card.getBoundingClientRect(),
-          window.visualViewport?.height ?? window.innerHeight,
-        );
 
-      if (!event.cancelable || isScroll) {
+      if (!event.cancelable || (axis === "y" && !pageScroll.isHeld())) {
         letGo();
         return;
       }
@@ -123,6 +125,7 @@ export const trackSwipe = (
         y: grip.origin.y + (axis === "y" ? slop : 0),
       };
       grip.base = motion.getOffset();
+      if (!isOpen(grip.base, axis)) grip.base[axis] /= SWIPE_CLOSED_SHARE;
     }
 
     event.preventDefault();
@@ -133,16 +136,21 @@ export const trackSwipe = (
 
     const x = point.x - grip.origin.x;
     const y = point.y - grip.origin.y;
+    const { axis, base, lean } = grip;
+    const offset = {
+      x: base.x + x * (axis === "x" ? 1 : SWIPE_CROSS_SHARE),
+      y: base.y + y * (axis === "y" ? 1 : SWIPE_CROSS_SHARE),
+    };
 
-    motion.moveTo(
-      {
-        x: grip.base.x + x * (grip.axis === "x" ? 1 : SWIPE_CROSS_SHARE),
-        y: grip.base.y + y * (grip.axis === "y" ? 1 : SWIPE_CROSS_SHARE),
-      },
-      grip.axis,
-      grip.lean,
-      point,
-    );
+    if (!isOpen(offset, axis)) offset[axis] *= SWIPE_CLOSED_SHARE;
+
+    motion.moveTo({
+      offset,
+      axis,
+      lean,
+      finger: point,
+      hasColor,
+    });
   };
 
   const onEnd = (event: TouchEvent) => {
@@ -159,10 +167,14 @@ export const trackSwipe = (
     const offset = motion.getOffset();
     const velocity = getSwipeVelocity(samples, event.timeStamp);
     const threshold = getSwipeThreshold(card.offsetWidth);
+    const direction = getSwipeDirection(offset, axis);
 
-    if (isSwipeGiven({ offset, velocity, axis, threshold })) {
+    if (
+      isOpen(offset, axis) &&
+      isSwipeGiven({ offset, velocity, axis, threshold })
+    ) {
       grip = undefined;
-      onGiven(getSwipeDirection(offset, axis), velocity);
+      onGiven(direction, velocity);
     } else {
       letGo(velocity);
     }
@@ -173,5 +185,8 @@ export const trackSwipe = (
   card.addEventListener("touchend", onEnd, { signal });
   card.addEventListener("touchcancel", () => letGo(), { signal });
 
-  return () => listeners.abort();
+  return () => {
+    listeners.abort();
+    pageScroll.release();
+  };
 };

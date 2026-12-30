@@ -1,13 +1,13 @@
-import type { Survey } from "@/types/survey";
+import { SWIPE_MEDIA_QUERY } from "@/constants/survey-swipe";
+import { useMediaQuery } from "@/utils/dom/useMediaQuery";
 
-import { useCanSwipe } from "./useCanSwipe";
 import { useIsSwipeOn } from "./useIsSwipeOn";
 
-// Whether the quiz is answered by swiping now: it can be on this device, and
-// the person has not switched it off.
-export const useIsSwipeReady = (survey: Survey): boolean => {
-  const canSwipe = useCanSwipe(survey);
+// Whether cards are swiped now: the device is one to do it on, and the person
+// has not switched it off. What a card is swiped for is up to the step on it.
+export const useIsSwipeReady = (): boolean => {
+  const isHeldInHands = useMediaQuery(SWIPE_MEDIA_QUERY);
   const isSwipeOn = useIsSwipeOn();
 
-  return canSwipe && isSwipeOn;
+  return isHeldInHands && isSwipeOn;
 };

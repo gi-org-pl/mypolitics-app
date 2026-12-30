@@ -58,7 +58,7 @@ describe("getHolidayResult()", () => {
         sea: 17,
         calm: 25,
         adventure: 50,
-        climber: 60,
+        hiker: 60,
         shepherd: 50,
         sailor: 30,
         sunbather: 20,
@@ -69,13 +69,13 @@ describe("getHolidayResult()", () => {
   describe("given an important topic", () => {
     it("raises the percents of some and lowers those of others", () => {
       expect(getPercents(answers, ["place"])).toMatchObject({
-        climber: 62,
+        hiker: 62,
         shepherd: 54,
         sailor: 27,
         sunbather: 19,
       });
       expect(getPercents(answers, ["pace"])).toMatchObject({
-        climber: 58,
+        hiker: 58,
         shepherd: 46,
         sailor: 33,
         sunbather: 21,

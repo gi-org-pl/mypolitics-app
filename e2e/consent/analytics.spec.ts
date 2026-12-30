@@ -134,6 +134,29 @@ test.describe("Feature: Analytics behind cookie consent", () => {
     });
   });
 
+  test("Scenario: A page opened from a result is not told which result", async ({
+    page,
+  }) => {
+    await mockAnalytics(page);
+
+    await test.step("Given a visitor opens a shared result", async () => {
+      await mockResultsApi(page);
+      await openPage(page, `/results/${RESULT_ID}`);
+    });
+
+    await test.step("When they load another page of the site from it", async () => {
+      await page.evaluate(() => window.location.assign("/terms"));
+      await expect(page).toHaveURL(/\/terms$/);
+      await expect(page.getByRole("contentinfo")).toBeVisible();
+    });
+
+    await test.step("Then that page sees the site as its referrer, without the result", async () => {
+      expect(await page.evaluate(() => document.referrer)).toBe(
+        `${new URL(page.url()).origin}/`,
+      );
+    });
+  });
+
   test("Scenario: A finished sign-in is measured", async ({ page }) => {
     await mockAnalytics(page);
     await mockAuthApi(page);

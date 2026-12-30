@@ -6,6 +6,7 @@ export interface SurveyQuestionnaireSessionProps {
   survey: Survey;
   onFinish?: () => void; // the result is calculated: the taker has finished the quiz
   onResultOpen: (resultId: string) => void; // the taker asked for the full result: show it
+  onFundingChange?: (tags: string[] | undefined) => void; // the funding tags of the quiz being answered now
   onNewerVersionOpen?: (surveyId: string) => void; // the quiz was replaced while it was taken: open its newer version
 }
 

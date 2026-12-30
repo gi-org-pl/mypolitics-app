@@ -23,8 +23,8 @@ const FRAME = createSwipeFrame({
 describe("drawSwipeFrame()", () => {
   afterEach(() => document.body.replaceChildren());
 
-  it("moves the card, and the picture of the screen in it just as far back", () => {
-    const { card, screen } = createSwipeCard();
+  it("moves the card, and draws its glass", () => {
+    const { card } = createSwipeCard();
 
     drawSwipeFrame(card, SWIPE_CARD_REST, FRAME);
 
@@ -32,8 +32,6 @@ describe("drawSwipeFrame()", () => {
       "translate3d(50px, 10px, 0) rotate(2deg) scale(0.5)",
     );
     expect(card.style.opacity).toBe("0.8");
-    expect(screen.style.transform).toContain("scale(2)");
-    expect(screen.style.transform).toContain("rotate(-2deg)");
     expect(drawSwipeGlass).toHaveBeenCalledWith(card, SWIPE_CARD_REST, FRAME);
   });
 
@@ -49,21 +47,14 @@ describe("drawSwipeFrame()", () => {
     expect(getAnswer("right")).not.toHaveAttribute("data-armed");
   });
 
-  it("marks the answer from the threshold on", () => {
+  it("marks the answer once it is full, and not before", () => {
     const { card, getAnswer } = createSwipeCard();
 
-    drawSwipeFrame(card, SWIPE_CARD_REST, { ...FRAME, fill: 0.7 });
+    drawSwipeFrame(card, SWIPE_CARD_REST, { ...FRAME, fill: 0.99 });
+    expect(getAnswer("right")).not.toHaveAttribute("data-armed");
 
+    drawSwipeFrame(card, SWIPE_CARD_REST, { ...FRAME, fill: 1 });
     expect(getAnswer("right")).toHaveAttribute("data-armed");
     expect(getAnswer("left")).not.toHaveAttribute("data-armed");
-  });
-
-  it("moves a card that has no picture of the screen", () => {
-    const { card, screen } = createSwipeCard();
-
-    screen.remove();
-    drawSwipeFrame(card, SWIPE_CARD_REST, FRAME);
-
-    expect(card.style.transform).toContain("50px");
   });
 });
