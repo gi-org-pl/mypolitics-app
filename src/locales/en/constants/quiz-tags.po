@@ -13,6 +13,9 @@ msgstr ""
 msgid "Historia"
 msgstr "History"
 
+msgid "Sonda badawcza"
+msgstr "Research survey"
+
 msgid "Rozrywka"
 msgstr "Entertainment"
 

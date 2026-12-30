@@ -62,6 +62,7 @@ describe("toAdminSpecialTags()", () => {
         ["listing", true, false],
         ["edu-programme", false, true],
         ["edu-partner", false, true],
+        ["research-probe", false, true],
       ]);
     });
   });

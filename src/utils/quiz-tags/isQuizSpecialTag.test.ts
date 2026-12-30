@@ -4,12 +4,16 @@ import { isQuizSpecialTag } from "./isQuizSpecialTag";
 
 describe("isQuizSpecialTag()", () => {
   describe("given a special tag of the app", () => {
-    it.each(["listing", "hero", "featured", "edu-programme", "edu-partner"])(
-      "knows %s",
-      (tag) => {
-        expect(isQuizSpecialTag(tag)).toBe(true);
-      },
-    );
+    it.each([
+      "listing",
+      "hero",
+      "featured",
+      "edu-programme",
+      "edu-partner",
+      "research-probe",
+    ])("knows %s", (tag) => {
+      expect(isQuizSpecialTag(tag)).toBe(true);
+    });
   });
 
   describe("given anything else", () => {
