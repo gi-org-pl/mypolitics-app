@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { MOCK_ACCOUNT } from "../account/mockAuthApi";
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import {
@@ -219,7 +220,7 @@ test.describe("Feature: Sending a draft to the API for review", () => {
     });
   });
 
-  test("Scenario: An admin sends a draft that gets no owner and finds it in the moderation panel", async ({
+  test("Scenario: An admin sends a draft as its owner and finds it in the moderation panel", async ({
     page,
   }) => {
     const api = await mockPublishApi(page, { roles: ["CREATOR", "ADMIN"] });
@@ -240,6 +241,13 @@ test.describe("Feature: Sending a draft to the API for review", () => {
           ({ body }) => body,
         ),
       ).toEqual([{ status: "READY_FOR_REVIEW" }]);
+      expect(
+        writesTo(api.writes, "PUT", `/survey/${SURVEY_ID}/owner`).map(
+          ({ body }) => body,
+        ),
+      ).toEqual([
+        { accountId: MOCK_ACCOUNT.id, reason: "Quiz utworzony w edytorze" },
+      ]);
       await expect(
         page.getByRole("link", { name: "Otwórz w panelu moderacji" }),
       ).toHaveAttribute("href", `/admin/quizzes/${SURVEY_ID}`);
@@ -250,7 +258,7 @@ test.describe("Feature: Sending a draft to the API for review", () => {
       await page.reload();
     });
 
-    await test.step("Then the draft reads the status of a quiz no account owns and shows the note", async () => {
+    await test.step("Then the draft shows the reviewer's note and can be edited", async () => {
       await expect(page.getByText(REVIEW_NOTE)).toBeVisible();
       await expect(titleField(page)).not.toHaveAttribute("readonly", "");
     });

@@ -4,9 +4,10 @@ import { MOCK_ACCOUNT } from "../account/mockAuthApi";
 
 // The API as the editor's send for review and its saves to the account meet
 // it, answered in the browser: the session, the account's list of quizzes,
-// the review read of a survey, and the survey writes. A survey the editor makes is the person's draft, as
-// the API makes a creator's new survey - or, from an admin session, a draft
-// with no owner, which the account's list leaves out - and takes the writes
+// the review read of a survey, and the survey writes. A survey the editor
+// makes is the person's draft, as the API makes a creator's new survey - or,
+// from an admin session, a draft with no owner, which the account's list
+// leaves out until the admin becomes its owner - and takes the writes
 // that update it in place (orientations, categories, questions, their
 // order). Every write is recorded. Fictional account.
 export const SURVEY_ID = "5a0e7c1b-3d2f-4e6a-9b8c-0000000000f1";
@@ -147,6 +148,12 @@ export const mockPublishApi = async (
         status,
         reviewNote: null,
       });
+    }
+    if (method === "PUT" && path === `/survey/${SURVEY_ID}/owner` && survey) {
+      const { accountId } = request.postDataJSON() as { accountId: string };
+      survey = { ...survey, ownerAccountId: accountId };
+
+      return answer(route, 200, { id: SURVEY_ID, ownerAccountId: accountId });
     }
     // The writes that bring the survey up to date: they answer as the API
     // does, the new or changed item, or nothing.
