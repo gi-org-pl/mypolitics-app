@@ -35,6 +35,41 @@ describe("<PressableStops />", () => {
     });
   });
 
+  describe("given a question that already has an answer", () => {
+    it("draws that answer pressed, and the others not", () => {
+      render(
+        <PressableStops
+          stops={
+            toScaleDrawing(QUESTION, [[QUESTION.possibleAnswers[1]]]).stops
+          }
+          onAnswer={vi.fn()}
+        />,
+      );
+
+      expect(
+        screen.getByRole("button", { name: "Nie", pressed: true }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "Tak", pressed: false }),
+      ).toBeInTheDocument();
+    });
+  });
+
+  describe("given a question without an answer yet", () => {
+    it("has buttons that are not switches", () => {
+      render(
+        <PressableStops
+          stops={toScaleDrawing(QUESTION, [[]]).stops}
+          onAnswer={vi.fn()}
+        />,
+      );
+
+      for (const button of screen.getAllByRole("button")) {
+        expect(button).not.toHaveAttribute("aria-pressed");
+      }
+    });
+  });
+
   describe("when an answer is pressed", () => {
     it("says which stop it is, and which element was pressed", () => {
       const onAnswer = vi.fn();

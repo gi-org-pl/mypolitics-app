@@ -1,0 +1,17 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Kompas"
+msgstr "Compass"
+
+msgid "Dwie osie tworzą kompas"
+msgstr "Two axes make a compass"
+
+msgid "Jedna oś przesuwa punkt w bok, a druga w górę albo w dół."
+msgstr "One axis moves the point sideways, the other one up or down."

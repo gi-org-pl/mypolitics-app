@@ -57,6 +57,8 @@ export const PATHS = {
   edu: "/edu",
   eduGuide: "/edu/guide",
   eduSurvey: "/edu/youth-democracy-2027",
+  // How a result is calculated, on an example quiz.
+  howItWorks: "/how-it-works",
   // The landing pages of the quiz editor: the general one and one for each
   // kind of author.
   editorLanding: "/create",

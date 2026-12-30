@@ -1,0 +1,17 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Odpowiedź daje punkty"
+msgstr "An answer gives points"
+
+msgid "Punkty: {points} z {maximum}"
+msgstr "Points: {points} of {maximum}"
+
+msgid "„Zdecydowanie” daje jednej ze stron 2 punkty, a „częściowo” 1 punkt."
+msgstr "“Strongly” gives one of the sides 2 points, and “somewhat” gives it 1 point."

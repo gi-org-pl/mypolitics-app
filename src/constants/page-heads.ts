@@ -76,6 +76,11 @@ export const EDU_HEAD: PageHead = {
   description: msg`Quizy obywatelskie myPolitics, które uczą przez zabawę - na lekcję WOS, do samorządu uczniowskiego i dla siebie. Z poradnikiem i scenariuszami lekcji.`,
 };
 
+export const HOW_IT_WORKS_HEAD: PageHead = {
+  title: msg`Jak działa algorytm myPolitics`,
+  description: msg`Zobacz krok po kroku, jak z odpowiedzi w quizie powstaje wynik: punkty, procenty, osie i kompas. Na przykładzie pięciu pytań o wakacjach.`,
+};
+
 // The landing pages of the quiz editor: the general one and one for each
 // kind of author.
 export const EDITOR_LANDING_HEAD: PageHead = {
