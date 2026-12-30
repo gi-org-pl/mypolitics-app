@@ -93,7 +93,7 @@ describe("<SurveyDebugAnswers />", () => {
   it("shows the hand-in the session would send", () => {
     renderAnswers();
 
-    expect(screen.getByText("Dane do wysłania")).toBeInTheDocument();
+    expect(screen.getByText("Dane do wysłania")).toHaveClass("hover:underline");
     expect(screen.getByText(/"surveyId": "debug-survey"/)).toBeInTheDocument();
   });
 });

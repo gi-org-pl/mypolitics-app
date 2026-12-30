@@ -34,7 +34,7 @@ export const OrientationSlotCompact = ({
       onClick={onAdd}
       aria-label={label}
       title={label}
-      className={`flex size-10 shrink-0 items-center justify-center rounded-full ${orientation ? (isDropTarget ? "outline-2 outline-offset-2 outline-dashed outline-gi-primary" : "") : `border-dashed text-gi-primary ${isDropTarget ? "border-2 border-gi-primary bg-gi-ash" : "border-[1.5px] border-gi-gray bg-white"}`} ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
+      className={`flex size-10 shrink-0 items-center justify-center rounded-full ${orientation ? `hover:brightness-90 ${isDropTarget ? "outline-2 outline-offset-2 outline-dashed outline-gi-primary" : ""}` : `border-dashed text-gi-primary ${isDropTarget ? "border-2 border-gi-primary bg-gi-ash" : "border-[1.5px] border-gi-gray bg-white hover:bg-gi-ash"}`} ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
     >
       {orientation ? (
         <OrientationAvatar

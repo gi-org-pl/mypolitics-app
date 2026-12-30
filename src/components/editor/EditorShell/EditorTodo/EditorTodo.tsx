@@ -38,7 +38,7 @@ export const EditorTodo = ({
         aria-expanded={popover.isOpen}
         aria-controls={popover.isOpen ? listId : undefined}
         onClick={popover.toggle}
-        className={`flex items-center gap-1.5 rounded-full text-sm leading-4.5 font-bold text-gi-primary md:h-10 md:gap-2 md:border md:border-gi-dark-ash md:px-3.5 md:text-base md:leading-4.75 md:hover:bg-gi-ash ${popover.isOpen ? "md:bg-gi-ash" : "md:bg-white"} ${FOCUS_CLASS_NAME}`}
+        className={`flex items-center gap-1.5 rounded-full text-sm leading-4.5 font-bold text-gi-primary underline-offset-2 max-md:hover:underline md:h-10 md:gap-2 md:border md:border-gi-dark-ash md:px-3.5 md:text-base md:leading-4.75 md:hover:bg-gi-ash ${popover.isOpen ? "md:bg-gi-ash" : "md:bg-white"} ${FOCUS_CLASS_NAME}`}
       >
         <Trans>Do uzupełnienia</Trans>{" "}
         <EditorCount

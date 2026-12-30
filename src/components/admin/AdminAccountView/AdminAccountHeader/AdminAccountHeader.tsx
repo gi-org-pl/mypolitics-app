@@ -25,7 +25,7 @@ export const AdminAccountHeader = ({
   <header className="flex flex-col gap-4">
     <Link
       to={PATHS.adminAccounts}
-      className={`flex w-fit items-center gap-2 rounded-lg text-sm leading-5 font-bold ${FOCUS_CLASS_NAME}`}
+      className={`flex w-fit items-center gap-2 rounded-lg text-sm leading-5 font-bold underline-offset-2 hover:underline ${FOCUS_CLASS_NAME}`}
     >
       <span
         aria-hidden

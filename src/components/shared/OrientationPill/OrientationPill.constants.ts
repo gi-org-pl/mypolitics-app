@@ -26,11 +26,11 @@ export const VARIANTS_WITH_GRIP: ReadonlySet<OrientationPillVariant> = new Set([
 ]);
 
 // A pill the drag layer has made draggable: the whole pill is what is taken.
-// A hand over all of it, closed while it is pressed; a finger's press that
-// lasts is a pick-up, not a text selection or the page's own menu, and a
-// swipe that starts on it still scrolls the page.
+// A hand and the hover grey over all of it, the hand closed while it is
+// pressed; a finger's press that lasts is a pick-up, not a text selection or
+// the page's own menu, and a swipe that starts on it still scrolls the page.
 export const DRAG_SOURCE_CLASS_NAME =
-  "cursor-grab touch-manipulation select-none [-webkit-touch-callout:none] active:cursor-grabbing";
+  "cursor-grab hover:bg-gi-ash touch-manipulation select-none [-webkit-touch-callout:none] active:cursor-grabbing";
 
 // How each variant moves: a pill placed on a target, and the pill lifted
 // under the pointer, pop in; a pill of the pool turns into its trace and back
