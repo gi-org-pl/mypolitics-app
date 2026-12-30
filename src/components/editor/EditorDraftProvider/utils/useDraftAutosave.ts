@@ -25,6 +25,7 @@ import type {
 } from "@/types/editor";
 import type { QuizDraft } from "@/types/quiz-draft";
 import { AuthSessionContext } from "@/utils/auth/authSessionContext";
+import { useBeforePageLeave } from "@/utils/dom/useBeforePageLeave";
 
 import { useAccountAutosave } from "./useAccountAutosave";
 
@@ -185,20 +186,21 @@ export const useDraftAutosave = (
     [changeStatus, store],
   );
 
-  // Leaving the editor - a link to another page or another draft - saves an
-  // edit still waiting for its delay at once, and tries again to save one
-  // the browser refused. A draft waiting for review has no edits: there a
-  // withdrawal failed, not a save.
-  useEffect(
-    () => () => {
-      const isRefused =
-        statusRef.current === "failed" && draftRef.current.status === "draft";
+  // Saves at once an edit still waiting for its delay or for a save on its
+  // way, and tries again to save one the browser refused. A draft waiting for
+  // review has no edits: there a withdrawal failed, not a save.
+  const saveWaitingEdit = useCallback(() => {
+    const isRefused =
+      statusRef.current === "failed" && draftRef.current.status === "draft";
 
-      if (statusRef.current === "unsaved" || isRefused)
-        void saveNowRef.current();
-    },
-    [],
-  );
+    if (["unsaved", "saving"].includes(statusRef.current) || isRefused)
+      void saveNowRef.current();
+  }, []);
+
+  // Leaving the editor by a link to another page or another draft, and
+  // reloading, closing or hiding the page.
+  useEffect(() => saveWaitingEdit, [saveWaitingEdit]);
+  useBeforePageLeave(saveWaitingEdit);
 
   // After another device's change, the draft in memory becomes the account's
   // version; after another tab's, the one stored in this browser.

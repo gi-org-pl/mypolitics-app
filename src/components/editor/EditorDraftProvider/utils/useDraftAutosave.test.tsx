@@ -125,6 +125,34 @@ describe("useDraftAutosave()", () => {
     });
   });
 
+  describe("when the page is reloaded with an edit still waiting", () => {
+    it("saves it at once", async () => {
+      const { store, hook } = await setup();
+
+      act(() => hook.result.current.apply(retitle("Miasto dla ludzi")));
+      await act(async () => {
+        globalThis.dispatchEvent(new Event("beforeunload"));
+        await vi.advanceTimersByTimeAsync(0);
+      });
+
+      expect(await storedTitle(store)).toBe("Miasto dla ludzi");
+    });
+
+    it("saves an edit made while a save is running right after it", async () => {
+      const { store, hook } = await setup();
+
+      act(() => hook.result.current.apply(retitle("A")));
+      await act(async () => {
+        void hook.result.current.saveNow();
+        hook.result.current.apply(retitle("B"));
+        globalThis.dispatchEvent(new Event("beforeunload"));
+        await vi.advanceTimersByTimeAsync(0);
+      });
+
+      expect(await storedTitle(store)).toBe("B");
+    });
+  });
+
   describe("when the editor is left with everything saved", () => {
     it("writes nothing", async () => {
       const { store, hook } = await setup();
