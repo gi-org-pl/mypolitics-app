@@ -1100,6 +1100,40 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(getBar()).toHaveAttribute("aria-valuenow", "100");
     });
 
+    it("names the funding of the quiz answered now: its own, none at the offer, the study's in the study", async () => {
+      const quiz = createQuiz({ tags: ["funding-fm"] });
+      const probe = createProbeSurvey({
+        id: crypto.randomUUID(),
+        tags: ["funding-proo"],
+      });
+      const onFundingChange = vi.fn();
+
+      vi.mocked(getResearchProbe).mockResolvedValue(probe);
+      getSurveySessionStore(quiz).setState(
+        createStartedSession(quiz, ALL_DONE - 1),
+        true,
+      );
+      renderWithI18n(
+        <SurveyQuestionnaireSession
+          survey={quiz}
+          onResultOpen={onResultOpen}
+          onFundingChange={onFundingChange}
+        />,
+      );
+      await finishRequests();
+
+      expect(onFundingChange).toHaveBeenLastCalledWith(["funding-fm"]);
+
+      reachOffer();
+
+      expect(onFundingChange).toHaveBeenLastCalledWith(undefined);
+
+      fireEvent.click(screen.getByRole("button", { name: "Biorę udział" }));
+      finishChange();
+
+      expect(onFundingChange).toHaveBeenLastCalledWith(["funding-proo"]);
+    });
+
     it("goes on to the demographics when it is passed, and back to the offer", async () => {
       const { getSession } = await renderLastQuestion();
 

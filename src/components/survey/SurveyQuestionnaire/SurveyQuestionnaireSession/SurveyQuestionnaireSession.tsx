@@ -15,6 +15,7 @@ import { getProbeFrame } from "./utils/getProbeFrame";
 import { getSurveyFrame } from "./utils/getSurveyFrame";
 import { useContentChange } from "./utils/useContentChange";
 import { useFinish } from "./utils/useFinish";
+import { useFundingReport } from "./utils/useFundingReport";
 import { useLeave } from "./utils/useLeave";
 import { usePhaseFocus } from "./utils/usePhaseFocus";
 import { useProbe } from "./utils/useProbe";
@@ -35,11 +36,18 @@ export const SurveyQuestionnaireSession = ({
   survey,
   onFinish,
   onResultOpen,
+  onFundingChange,
   onNewerVersionOpen,
 }: SurveyQuestionnaireSessionProps) => {
   const session = useSurveySession(survey);
   const probe = useProbe(survey, session);
   const shownProbe = session.session.phase === "probe" ? probe : undefined;
+  useFundingReport(
+    session.session.phase === "probe-offer"
+      ? undefined
+      : (shownProbe?.survey ?? survey).tags,
+    onFundingChange,
+  );
   const { contentKey, direction } = useContentChange(
     session.session,
     shownProbe?.session.session,
