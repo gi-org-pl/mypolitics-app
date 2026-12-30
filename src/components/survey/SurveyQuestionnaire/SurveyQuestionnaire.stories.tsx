@@ -51,6 +51,12 @@ const toSwipeStory = (
   { isMotionReduced = false, isDemoSeen = true } = {},
 ): Story => ({
   ...toStory(fixture),
+  // A card held past the edge of the screen does not make the page wider.
+  decorators: (Story) => (
+    <div className="overflow-x-clip">
+      <Story />
+    </div>
+  ),
   beforeEach: () => {
     const matchMedia = window.matchMedia.bind(window);
     const answers = new Map([
@@ -74,9 +80,14 @@ const toSwipeStory = (
 
 // The card held by a finger that has gone so far (px), and is not let go of.
 const holdCard = async (canvasElement: HTMLElement, { x, y }: SwipePoint) => {
-  const card = canvasElement.querySelector(`[${SWIPE_CARD_ATTRIBUTE}]`);
+  const card = canvasElement.querySelector<HTMLElement>(
+    `[${SWIPE_CARD_ATTRIBUTE}]`,
+  );
 
   if (!card) throw new Error("There is no card to swipe");
+
+  // The card follows a finger only from its first effects on.
+  await waitFor(() => expect(card.style.touchAction).not.toBe(""));
 
   const { left, top, width, height } = card.getBoundingClientRect();
   const finger = { x: left + width / 2, y: top + height / 3 };
