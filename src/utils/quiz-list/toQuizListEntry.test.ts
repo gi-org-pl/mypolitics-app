@@ -59,6 +59,26 @@ describe("toQuizListEntry()", () => {
     });
   });
 
+  describe("given a completion rate and a rating of its project", () => {
+    it("carries both for the score", () => {
+      expect(
+        read({
+          project: { id: "a", completionRate: 0.7, averageRating: 8.5 },
+        }),
+      ).toMatchObject({ completionRate: 0.7, rating: 8.5 });
+    });
+
+    it("leaves out what is not one", () => {
+      const entry = read({
+        project: { id: "a", completionRate: 70, averageRating: null },
+      });
+
+      expect(entry).toMatchObject({ projectId: "a" });
+      expect(entry).not.toHaveProperty("completionRate");
+      expect(entry).not.toHaveProperty("rating");
+    });
+  });
+
   describe("given the bare minimum", () => {
     it("is addressed by its identifier and leaves out what is not known", () => {
       expect(read({})).toEqual({

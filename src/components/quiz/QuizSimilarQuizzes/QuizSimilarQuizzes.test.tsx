@@ -3,6 +3,8 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { quizCatalogueStore } from "@/services/api/quizCatalogueStore";
+import { rememberOwnResult } from "@/utils/comparison/own-results/rememberOwnResult";
+import { getComparisonStorage } from "@/utils/comparison/people/getComparisonStorage";
 import { getPreparedQuizEntries } from "@/utils/vitest/getPreparedQuizEntries.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -51,15 +53,36 @@ const getCardTitles = () =>
 describe("<QuizSimilarQuizzes />", () => {
   afterEach(() => {
     vi.mocked(quizCatalogueStore.peek).mockReset();
+    localStorage.clear();
   });
 
   describe("given the identity quiz", () => {
-    it("offers the three most popular other quizzes of its category", () => {
+    it("offers the first three other quizzes of its category in the recommended order", () => {
       renderKnown("qt-2025");
 
       expect(
         screen.getByRole("heading", { level: 2, name: "Podobne quizy" }),
       ).toBeInTheDocument();
+      expect(getCardTitles()).toEqual([
+        "Polskie Lata 90.",
+        "Orientacja seksualna",
+        "Filozoficzny",
+      ]);
+    });
+  });
+
+  describe("given a quiz finished in this browser", () => {
+    it("offers another one in its place", () => {
+      const finished = getPreparedQuizEntries().find(
+        ({ slug }) => slug === "test-polityczny-lat-90",
+      );
+
+      rememberOwnResult(getComparisonStorage(), {
+        surveyId: finished?.surveyId ?? "",
+        resultId: "0b9f3c1e-5a7d-4e2b-9c41-7f6a2d8e1b35",
+      });
+      renderKnown("qt-2025");
+
       expect(getCardTitles()).toEqual([
         "Orientacja seksualna",
         "Filozoficzny",
@@ -119,7 +142,7 @@ describe("<QuizSimilarQuizzes />", () => {
       fireEvent.click(within(getCards()[0] as HTMLElement).getByRole("link"));
 
       expect(router.state.location.pathname).toBe(
-        "/quizzes/test-na-orientacje-seksualna",
+        "/quizzes/test-polityczny-lat-90",
       );
     });
   });

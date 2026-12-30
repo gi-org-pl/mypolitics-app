@@ -31,6 +31,7 @@ export const toQuizListEntry = (item: QuizListItem): QuizListEntry => {
     .flatMap((tag) => toQuizTag(tag) ?? []);
   const fundingTags = (item.tags ?? []).filter(isFundingTag);
   const takers = getTotalTakers(slug, item.project?.totalSolvedSurveys);
+  const { completionRate, averageRating: rating } = item.project ?? {};
   const logoUrl = readQuizLogoUrl(item.logoUrl) ?? facts.logoUrl;
 
   return {
@@ -50,6 +51,8 @@ export const toQuizListEntry = (item: QuizListItem): QuizListEntry => {
     questionCount: item.questionCount ?? 0,
     ...(item.averageFinishTime ? { minutes: item.averageFinishTime } : {}),
     ...(takers === undefined ? {} : { takers }),
+    ...(completionRate === undefined ? {} : { completionRate }),
+    ...(rating === undefined ? {} : { rating }),
     ...(item.createdAt ? { publishedAt: item.createdAt } : {}),
     colors: getQuizColors(orientations.map(({ color }) => color)),
     resultKinds: item.resultKinds ?? getQuizResultKinds(orientations),

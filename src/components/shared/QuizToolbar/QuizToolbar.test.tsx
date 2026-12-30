@@ -59,7 +59,7 @@ describe("<QuizToolbar />", () => {
       ).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Czas" })).toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: "Sortuj: Najpopularniejsze" }),
+        screen.getByRole("button", { name: "Sortuj: Polecane" }),
       ).toBeInTheDocument();
     });
   });
@@ -146,7 +146,7 @@ describe("<QuizToolbar />", () => {
       const onChange = renderToolbar();
 
       fireEvent.keyDown(
-        screen.getByRole("button", { name: "Sortuj: Najpopularniejsze" }),
+        screen.getByRole("button", { name: "Sortuj: Polecane" }),
         { key: "Enter" },
       );
       fireEvent.click(screen.getByRole("menuitemradio", { name: "Najnowsze" }));

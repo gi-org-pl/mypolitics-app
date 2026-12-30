@@ -1,11 +1,13 @@
 import { Trans } from "@lingui/react/macro";
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 
 import { QuizCard } from "@/components/shared/QuizCard/QuizCard";
 import { QuizGridSkeleton } from "@/components/shared/QuizGridSkeleton/QuizGridSkeleton";
 import { SkeletonSwap } from "@/components/shared/SkeletonSwap/SkeletonSwap";
 import { QUIZ_GRID_CLASS_NAME } from "@/constants/quiz-card";
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
+import { getFinishedQuizIds } from "@/utils/comparison/own-results/getFinishedQuizIds";
+import { getComparisonStorage } from "@/utils/comparison/people/getComparisonStorage";
 import { getQuizzesWithSpecialTag } from "@/utils/quiz-catalogue/getQuizzesWithSpecialTag";
 import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
 import { useQuizCatalogue } from "@/utils/quiz-list/useQuizCatalogue";
@@ -14,6 +16,8 @@ import { QuizBackground } from "../QuizBackground/QuizBackground";
 import { SIMILAR_QUIZ_COUNT } from "./QuizSimilarQuizzes.constants";
 import type { QuizSimilarQuizzesProps } from "./QuizSimilarQuizzes.types";
 import { getSimilarQuizzes } from "./utils/getSimilarQuizzes";
+
+const NONE_FINISHED: ReadonlySet<string> = new Set();
 
 // Other quizzes, so a person who decides not to take this one stays on the
 // site: the quiz cards of the lists, three columns on desktop, two on a
@@ -27,12 +31,18 @@ export const QuizSimilarQuizzes = ({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const catalogue = useQuizCatalogue();
   const isLoading = catalogue.status === "loading";
+  const finishedIds = useMemo(
+    () =>
+      isLoading ? NONE_FINISHED : getFinishedQuizIds(getComparisonStorage()),
+    [isLoading],
+  );
   const quizzes = getSimilarQuizzes(
     sortQuizzes(
       getQuizzesWithSpecialTag(catalogue.quizzes, "listing"),
-      "popular",
+      "recommended",
     ),
     slug,
+    finishedIds,
   );
 
   if (quizzes.length === 0 && !isLoading) return null;

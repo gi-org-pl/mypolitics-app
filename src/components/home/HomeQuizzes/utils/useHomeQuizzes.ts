@@ -10,9 +10,9 @@ import { useQuizListing } from "@/utils/quiz-list/useQuizListing";
 import { HOME_GRID_LENGTH } from "../HomeQuizzes.constants";
 
 // What the "Quizy" section of the home page shows for the filters in the
-// address. Left alone, the grid holds the most popular of the quizzes the
+// address. Left alone, the grid holds the best scored of the quizzes the
 // page does not show above it, so each quiz is on the page once - or, when
-// every quiz is above it, the most popular of them all, as the empty state
+// every quiz is above it, the best scored of them all, as the empty state
 // belongs to a search; a search or a filter looks through every quiz, as the
 // person asked for one. The tile leads to the list of all quizzes with the
 // same filters, and shows pictures of those the grid does not.

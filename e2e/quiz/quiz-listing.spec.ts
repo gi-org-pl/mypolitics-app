@@ -11,6 +11,8 @@ import { mockEmptyQuizList } from "./mockEmptyQuizList";
 import {
   ALL_TOPICS,
   chooseInMenu,
+  chooseSort,
+  expectChosenSort,
   expectChosenTopic,
   expectListedQuizzes as expectQuizzesOfList,
   expectToolbarShowsNarrowing,
@@ -30,8 +32,28 @@ const LIST_PATH = "/quizzes";
 const HEADING = "Quizy";
 const EMPTY_HEADING = "Nie ma tu jeszcze żadnego quizu";
 const QUIZ_COUNT = "Pasuje 14 quizów";
-// Every quiz of the catalogue, the most popular first.
+// Every quiz of the catalogue in the recommended order: the quiz of the hero,
+// the featured ones, then the others.
 const ALL_QUIZZES = [
+  "Quiz Tożsamościowy",
+  "Quiz Prezydencki 2025",
+  "Polskie Lata 90.",
+  "Wyborczy 2023",
+  "Orientacja seksualna",
+  "Eurowyborczy 2024",
+  "Filozoficzny",
+  "600+ pytań",
+  "Test preferencji muzycznych",
+  "Test męskości",
+  "2137values",
+  "Warszawski Radar Wyborczy",
+  "Kraje starożytne",
+  "Polityka USA",
+];
+const RECOMMENDED = "Polecane";
+const POPULAR = "Najpopularniejsze";
+// The same quizzes, the most popular first.
+const POPULAR_QUIZZES = [
   "Wyborczy 2023",
   "Quiz Prezydencki 2025",
   "Orientacja seksualna",
@@ -56,8 +78,8 @@ const WORLD = "Świat";
 const WORLD_QUIZZES = ["Polityka USA"];
 const ELECTIONS = "Wybory";
 const ELECTION_QUIZZES = [
-  "Wyborczy 2023",
   "Quiz Prezydencki 2025",
+  "Wyborczy 2023",
   "Eurowyborczy 2024",
   "Warszawski Radar Wyborczy",
 ];
@@ -144,7 +166,7 @@ test.describe("Feature: The list of all quizzes", () => {
       await openPage(page, LIST_PATH);
     });
 
-    await test.step("Then every quiz is listed, the most popular first, and a screen reader hears how many", async () => {
+    await test.step("Then every quiz is listed in the recommended order, and a screen reader hears how many", async () => {
       await expect(main.getByRole("status")).toHaveText(QUIZ_COUNT);
       await expectListedQuizzes(page, ALL_QUIZZES);
     });
@@ -164,6 +186,41 @@ test.describe("Feature: The list of all quizzes", () => {
     });
 
     await test.step("Then the address is plain again and every quiz is listed", async () => {
+      await expect(page).toHaveURL(LIST_PATH);
+      await expectListedQuizzes(page, ALL_QUIZZES);
+    });
+  });
+
+  test("Scenario: A visitor orders all quizzes by popularity and goes back to the recommended order", async ({
+    page,
+  }) => {
+    await test.step("Given a user opens the list of all quizzes", async () => {
+      await page.setViewportSize(LAPTOP_WINDOW.size);
+      await openPage(page, LIST_PATH);
+      await expectChosenSort(
+        page,
+        LAPTOP_WINDOW,
+        RECOMMENDED,
+        `Sortuj: ${RECOMMENDED}`,
+      );
+    });
+
+    await test.step("When they order it by popularity", async () => {
+      await chooseSort(page, LAPTOP_WINDOW, POPULAR);
+    });
+
+    await test.step("Then the address holds the order and the most popular quizzes come first, also after a reload", async () => {
+      await expect(page).toHaveURL(`${LIST_PATH}?sort=popular`);
+      await expectListedQuizzes(page, POPULAR_QUIZZES);
+      await page.reload();
+      await expectListedQuizzes(page, POPULAR_QUIZZES);
+    });
+
+    await test.step("When they choose the recommended order", async () => {
+      await chooseSort(page, LAPTOP_WINDOW, RECOMMENDED);
+    });
+
+    await test.step("Then the address is plain again and the quizzes put forward come first", async () => {
       await expect(page).toHaveURL(LIST_PATH);
       await expectListedQuizzes(page, ALL_QUIZZES);
     });

@@ -33,7 +33,7 @@ export const shouldRevalidate = () => false;
 export const meta = ({ matches, loaderData }: MetaArgs<typeof loader>) => {
   const listed = sortQuizzes(
     getQuizzesWithSpecialTag(loaderData ?? [], "listing"),
-    "popular",
+    "recommended",
   );
   const name = i18n._(QUIZ_LIST_HEAD.title);
   const description = i18n._(QUIZ_LIST_HEAD.description);
