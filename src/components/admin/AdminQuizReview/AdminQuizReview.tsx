@@ -1,19 +1,23 @@
 import { useLingui } from "@lingui/react/macro";
-import { useRef } from "react";
 
 import { AdminLoadError } from "../AdminLoadError/AdminLoadError";
 import { AdminQuizMissing } from "../AdminQuizMissing/AdminQuizMissing";
 import { AdminQuizNotice } from "./AdminQuizNotice/AdminQuizNotice";
+import { AdminQuizParts } from "./AdminQuizParts/AdminQuizParts";
+import { AdminQuizResults } from "./AdminQuizResults/AdminQuizResults";
 import type { AdminQuizReviewProps } from "./AdminQuizReview.types";
 import { AdminQuizReviewHeader } from "./AdminQuizReviewHeader/AdminQuizReviewHeader";
 import { AdminQuizReviewNote } from "./AdminQuizReviewNote/AdminQuizReviewNote";
 import { AdminQuizSettings } from "./AdminQuizSettings/AdminQuizSettings";
+import { useAddressFocus } from "./utils/useAddressFocus";
+import { useAdminQuizPart } from "./utils/useAdminQuizPart";
 
 // One quiz of the panel (/admin/quizzes/:id): its head with the moves its
-// status allows, what the last step did, what was written with it, and what a
-// moderator sets. What the quiz is made of stays in the editor's view, one
-// link away. Grey blocks while it is read, a retry when it could not be, a
-// way back when there is no such quiz.
+// status allows, what the last step did, what was written with it, and its
+// parts: what a moderator sets, and an example of its results. What the quiz
+// is made of stays in the editor's view, one link away. Grey blocks while it
+// is read, a retry when it could not be, a way back when there is no such
+// quiz.
 export const AdminQuizReview = ({
   state,
   notice,
@@ -30,7 +34,8 @@ export const AdminQuizReview = ({
   onToggleTag,
 }: AdminQuizReviewProps) => {
   const { t } = useLingui();
-  const addressesRef = useRef<HTMLDivElement>(null);
+  const [part, setPart] = useAdminQuizPart();
+  const { addressesRef, showAddresses } = useAddressFocus(part, setPart);
 
   if (state.kind === "loading")
     return (
@@ -50,8 +55,12 @@ export const AdminQuizReview = ({
 
   const { survey, isPublic } = state.details;
   const hasAddress = slugs.slugs.length > 0 || state.takesOverAddress === true;
-  const showAddresses = () =>
-    addressesRef.current?.querySelector("input")?.focus();
+  const tagSettings = {
+    tags,
+    failure: tagsFailure,
+    heroElsewhere,
+    onToggle: onToggleTag,
+  };
 
   return (
     <article className="flex w-full flex-col gap-6 text-gi-primary">
@@ -69,18 +78,19 @@ export const AdminQuizReview = ({
       />
       {notice && <AdminQuizNotice notice={notice} />}
       <AdminQuizReviewNote status={state.status} note={state.reviewNote} />
-      <AdminQuizSettings
-        slugs={{ ...slugs, title: survey.name }}
-        addressesRef={addressesRef}
-        type={type}
-        authors={survey.authors ?? []}
-        tags={{
-          tags,
-          failure: tagsFailure,
-          heroElsewhere,
-          onToggle: onToggleTag,
-        }}
-      />
+      <AdminQuizParts part={part} onChange={setPart}>
+        {part === "results" ? (
+          <AdminQuizResults survey={survey} />
+        ) : (
+          <AdminQuizSettings
+            slugs={{ ...slugs, title: survey.name }}
+            addressesRef={addressesRef}
+            type={type}
+            authors={survey.authors ?? []}
+            tags={tagSettings}
+          />
+        )}
+      </AdminQuizParts>
     </article>
   );
 };
