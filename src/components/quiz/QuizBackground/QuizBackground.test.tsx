@@ -246,7 +246,7 @@ describe("<QuizBackground />", () => {
       Reflect.deleteProperty(Element.prototype, "animate");
     });
 
-    it("fades the new picture in over the old one", () => {
+    it("fades from the old picture to the new one", () => {
       stubReducedMotion(false);
 
       const { container, first } = renderResized();
@@ -257,6 +257,33 @@ describe("<QuizBackground />", () => {
       act(() => FADE.onfinish());
 
       expect(getViewBoxes(container)).toEqual(["0 0 900 400"]);
+    });
+
+    it("keeps the base colour out of the fade: only the band has it, and the pictures mix in a group of their own", () => {
+      stubReducedMotion(false);
+
+      const { container } = renderResized();
+      const band = container.firstElementChild as HTMLElement;
+      const group = band.firstElementChild;
+      const pictures = [...(group?.children ?? [])] as HTMLElement[];
+
+      expect(band.style.backgroundColor).not.toBe("");
+      expect(group).toHaveClass("isolate");
+      expect(pictures.map(({ style }) => style.backgroundColor)).toEqual([
+        "",
+        "",
+      ]);
+      expect(pictures[0]).toHaveClass(
+        "opacity-[calc(1-var(--quiz-background-fade))]",
+      );
+      expect(pictures[1]).toHaveClass("opacity-(--quiz-background-fade)");
+
+      act(() => FADE.onfinish());
+
+      expect(group?.children).toHaveLength(1);
+      expect(group?.firstElementChild).not.toHaveClass(
+        "opacity-(--quiz-background-fade)",
+      );
     });
 
     it("draws only the new picture under reduced motion", () => {
