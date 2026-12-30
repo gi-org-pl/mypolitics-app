@@ -15,6 +15,7 @@ vi.mock("./ModuleInfoDialog.constants", async () => {
     MODULE_SCENES: {
       nolan_chart: lazy(() => Promise.reject(new TypeError("Failed to fetch"))),
     },
+    STILL_SCENE_TYPES: new Set(),
   };
 });
 

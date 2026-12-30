@@ -5,6 +5,11 @@ import { fn, screen, userEvent } from "storybook/test";
 import type { ResolvedModule } from "@/types/results";
 import { QuizVoiceContext } from "@/utils/module-scene/quizVoiceContext";
 import {
+  type ResultSource,
+  ResultSourceContext,
+} from "@/utils/module-scene/resultSourceContext";
+import {
+  MANY_TRAITS,
   SCENE_ARCHETYPE,
   SCENE_AVATAR_ARCHETYPE,
   SCENE_AVATAR_AXIS,
@@ -19,6 +24,11 @@ import {
   SCENE_SINGLE_AXIS,
   SCENE_TRAITS,
 } from "@/utils/module-scene/sceneModules.fixtures";
+import {
+  OTHER_SOURCE,
+  SCENE_SOURCE,
+  UNANSWERED_SOURCE,
+} from "@/utils/module-scene/sceneSource.fixtures";
 import { ModuleInfoDialog } from "./ModuleInfoDialog";
 
 // What the authors of the quizzes write about their modules.
@@ -47,6 +57,15 @@ const describeModule = (
   module: ResolvedModule,
   description?: string,
 ): ResolvedModule => ({ ...module, description });
+
+// The dialog over the result the module was counted from.
+const renderOver =
+  (source: ResultSource): Story["render"] =>
+  (args) => (
+    <ResultSourceContext value={source}>
+      <ModuleInfoDialog {...args} />
+    </ResultSourceContext>
+  );
 
 const meta = {
   title: "Results/ModuleInfoDialog",
@@ -151,9 +170,36 @@ export const SingleAxisAvatar: Story = {
 
 export const Traits: Story = {
   args: { module: describeModule(SCENE_TRAITS, DESCRIPTIONS.traits) },
+  render: renderOver(SCENE_SOURCE),
 };
 
-// With no trait of the person the scene is about the first of the quiz.
+// A trait the person does not have, with the answers that keep it away.
+export const TraitsMissing: Story = {
+  ...Traits,
+  play: async () => {
+    await userEvent.click(
+      await screen.findByRole("button", { name: /^Bywalec rynku/ }),
+    );
+  },
+};
+
+export const TraitsMany: Story = {
+  args: { module: describeModule(MANY_TRAITS) },
+  render: renderOver(SCENE_SOURCE),
+};
+
+// Of somebody else's result the points are shown, and no answer.
+export const TraitsOfSomebodyElse: Story = {
+  ...Traits,
+  render: renderOver(OTHER_SOURCE),
+};
+
+export const TraitsWithoutAnswers: Story = {
+  ...Traits,
+  render: renderOver(UNANSWERED_SOURCE),
+};
+
+// Nobody's result, as on the canvas of the editor: the rule alone.
 export const TraitsNoneEarned: Story = {
   args: {
     module: describeModule(

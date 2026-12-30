@@ -33,6 +33,7 @@ export const SceneDialog = ({
   descriptionId,
   note,
   isWide = false,
+  isStill = false,
   isOpen,
   onClose,
   children,
@@ -41,7 +42,7 @@ export const SceneDialog = ({
   const bodyRef = useRef<HTMLDivElement>(null);
   const { value, change } = useSceneState(isOpen);
   const isMoved = value !== undefined;
-  const footerRoomClassName = isWide ? FOOTER_ROOM_CLASS_NAME : "";
+  const footerRoomClassName = isWide && !isStill ? FOOTER_ROOM_CLASS_NAME : "";
   const scene = useMemo(() => ({ value, change, note }), [value, change, note]);
 
   const handleReset = () => {
@@ -79,7 +80,11 @@ export const SceneDialog = ({
           )
         }
       >
-        <div ref={bodyRef} tabIndex={-1} className="outline-none">
+        <div
+          ref={bodyRef}
+          tabIndex={-1}
+          className="outline-none max-md:flex max-md:grow max-md:flex-col"
+        >
           <SceneContext value={scene}>{children}</SceneContext>
         </div>
       </Modal>
