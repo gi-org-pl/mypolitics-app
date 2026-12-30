@@ -24,6 +24,8 @@ describe("<PartnerLogo />", () => {
       expect(link).toHaveAttribute("target", "_blank");
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
       expect(link).toHaveClass("size-full");
+      // The mark takes its colour while its group is hovered.
+      expect(link).toHaveClass("group");
       expect(
         screen.getByRole("img", { name: "Stowarzyszenie Demagog" }),
       ).toBeInTheDocument();
@@ -31,8 +33,8 @@ describe("<PartnerLogo />", () => {
   });
 
   describe("given a partner without a page", () => {
-    it("shows its mark alone, without a link", () => {
-      renderWithI18n(
+    it("shows its mark alone, without a link, and keeps it grey", () => {
+      const { container } = renderWithI18n(
         <PartnerLogo
           partner={{ title: "Polskie Radio", logoUrl: "/pr.svg" }}
         />,
@@ -42,6 +44,7 @@ describe("<PartnerLogo />", () => {
       expect(
         screen.getByRole("img", { name: "Polskie Radio" }),
       ).toBeInTheDocument();
+      expect(container.querySelector(".group")).toBeNull();
     });
   });
 
