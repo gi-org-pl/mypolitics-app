@@ -15,7 +15,13 @@ describe("<RankingToy />", () => {
   describe("given a ranking", () => {
     it("draws its rows in their order, and marks the picked one", () => {
       renderWithI18n(
-        <RankingToy rows={ROWS} pickedId="orzel" listRef={null} />,
+        <RankingToy
+          rows={ROWS}
+          pickedId="orzel"
+          isCut={false}
+          isApart={false}
+          listRef={null}
+        />,
       );
 
       expect(
@@ -39,6 +45,8 @@ describe("<RankingToy />", () => {
           rows={ROWS}
           category="Transport"
           pickedId="lew"
+          isCut={false}
+          isApart={false}
           listRef={null}
         />,
       );
