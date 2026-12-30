@@ -46,7 +46,7 @@ describe("<ResultsHeaderTabs />", () => {
       renderTabs("comparison");
 
       expect(screen.getByRole("tablist")).toHaveClass(
-        "[&>[role=tab][aria-selected=false]:hover]:bg-gi-ash/50!",
+        "[&>[role=tab][aria-selected=false]]:hover:bg-gi-ash/50!",
       );
     });
   });
