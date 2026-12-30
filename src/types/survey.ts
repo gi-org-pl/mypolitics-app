@@ -4,9 +4,7 @@ import type { DeclaredGender, QuizOrientation } from "@/types/orientation";
 import type { QuizResult, ResolvedResult, ResultModule } from "@/types/results";
 
 export type SurveyQuestionAnswerType =
-  | "agree-or-disagree"
-  | "one-of-many"
-  | "other"; // missing or unknown
+  "agree-or-disagree" | "one-of-many" | "other"; // missing or unknown
 
 export interface SurveyPossibleAnswer {
   id: string; // what an answer is recorded and sent as
@@ -101,8 +99,7 @@ export type SurveyLoadResult =
 // What a screen that reads a quiz is told: the result, or that it is on
 // its way.
 export type SurveyLoadState =
-  | { status: typeof SurveyLoadStatus.Loading }
-  | SurveyLoadResult;
+  { status: typeof SurveyLoadStatus.Loading } | SurveyLoadResult;
 
 export type ResidenceAreaSize =
   | "village"
@@ -112,10 +109,7 @@ export type ResidenceAreaSize =
   | "city_over_500k";
 
 export type EducationLevel =
-  | "primary"
-  | "basic_vocational"
-  | "secondary"
-  | "higher";
+  "primary" | "basic_vocational" | "secondary" | "higher";
 
 export interface ResultInputDemographics {
   gender: DeclaredGender;
@@ -225,11 +219,7 @@ export interface SurveyAnswerEntry {
 // The five kinds a question can produce. Each is also a valid
 // `SurveyAnswerType` of the answer button.
 export type SurveyAnswerKind =
-  | "strongly-agree"
-  | "agree"
-  | "disagree"
-  | "strongly-disagree"
-  | "custom";
+  "strongly-agree" | "agree" | "disagree" | "strongly-disagree" | "custom";
 
 export interface SurveyAnswerToDraw {
   id: string; // identifier of the possible answer
@@ -238,12 +228,19 @@ export interface SurveyAnswerToDraw {
 }
 
 export type DemographicsFieldId =
-  | "age"
-  | "gender"
-  | "residenceAreaSize"
-  | "education";
+  "age" | "gender" | "residenceAreaSize" | "education";
 
 export type DemographicsValues = Partial<Record<DemographicsFieldId, string>>;
+
+export interface DemographicsOption {
+  value: string;
+  label: string;
+}
+
+export type DemographicsOptions = Record<
+  DemographicsFieldId,
+  DemographicsOption[]
+>;
 
 export interface SurveyEmail {
   address: string;

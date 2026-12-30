@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { quizCatalogueStore } from "@/services/api/quizCatalogueStore";
 import type { QuizCatalogueState, QuizListEntry } from "@/types/quiz-catalogue";
+import { keepShownRankings } from "@/utils/quiz-score/keepShownRankings";
 
 const NO_QUIZZES: QuizListEntry[] = [];
 
@@ -12,7 +13,8 @@ const NO_QUIZZES: QuizListEntry[] = [];
 // page of the visit read, or the ones the build had: only with none of them
 // is the list loading, or failed. A page that came with an empty list knows
 // nothing: quizzes may have been tagged since the build, so there are none
-// only when the API says so.
+// only when the API says so. What the API answers does not move the quizzes
+// already on the page (`keepShownRankings`).
 export const useQuizCatalogue = (
   seed?: QuizListEntry[] | null,
 ): QuizCatalogueState => {
@@ -34,7 +36,9 @@ export const useQuizCatalogue = (
     });
     quizCatalogueStore.read(language).then(
       (read) => {
-        if (!isLeft) setQuizzes(read);
+        if (!isLeft) {
+          setQuizzes((current) => keepShownRankings(read, current));
+        }
       },
       () => {
         if (!isLeft) setHasFailed(true);

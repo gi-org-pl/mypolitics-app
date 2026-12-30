@@ -30,11 +30,8 @@ export const NARROWING = {
   quizzes: ["Warszawski Radar Wyborczy", "Eurowyborczy 2024"],
 };
 
-// The same quizzes before the order is chosen: the most popular first.
-const NARROWED_POPULAR_QUIZZES = [
-  "Eurowyborczy 2024",
-  "Warszawski Radar Wyborczy",
-];
+// The same quizzes before the order is chosen, in the recommended one.
+const NARROWED_QUIZZES = ["Eurowyborczy 2024", "Warszawski Radar Wyborczy"];
 
 export const getSearchField = (page: Page) =>
   page.getByRole("main").getByRole("searchbox", { name: SEARCH_LABEL });
@@ -243,11 +240,11 @@ export const narrowQuizList = async (
     await chooseInMenu(page, LENGTH_MENU, NARROWING.length);
   });
 
-  await test.step("Then the address holds both and the matching quizzes are listed, the most popular first", async () => {
+  await test.step("Then the address holds both and the matching quizzes are listed in the recommended order", async () => {
     await expect(page).toHaveURL(
       `${path}?q=${NARROWING.search}&result=party&topic=elections&length=short`,
     );
-    await expectListedQuizzes(list, NARROWED_POPULAR_QUIZZES);
+    await expectListedQuizzes(list, NARROWED_QUIZZES);
   });
 
   await test.step(`When they order the list "${NARROWING.sort}"`, async () => {

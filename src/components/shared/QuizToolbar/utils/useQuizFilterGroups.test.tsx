@@ -64,6 +64,7 @@ describe("useQuizFilterGroups()", () => {
       expect(
         result.current.sorts.map(({ value, isChosen }) => [value, isChosen]),
       ).toEqual([
+        ["recommended", false],
         ["popular", false],
         ["newest", true],
         ["shortest", false],

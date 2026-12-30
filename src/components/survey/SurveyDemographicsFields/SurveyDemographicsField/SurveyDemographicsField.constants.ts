@@ -1,4 +1,4 @@
-import type { DemographicsFieldWidth } from "../SurveyDemographics.types";
+import type { DemographicsFieldWidth } from "../SurveyDemographicsFields.types";
 
 // The name of a field, and the option chosen in it, wrap onto more lines
 // instead of being cut: Athena's select keeps its text on one line.

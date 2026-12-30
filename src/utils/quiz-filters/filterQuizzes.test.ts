@@ -29,7 +29,7 @@ const slugs = (filters: Partial<typeof DEFAULT_QUIZ_FILTERS>) =>
 
 describe("filterQuizzes()", () => {
   describe("given nothing narrowed", () => {
-    it("gives every quiz, the most popular first", () => {
+    it("gives every quiz in the recommended order", () => {
       expect(slugs({})).toEqual(["b", "c", "a"]);
     });
   });

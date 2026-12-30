@@ -16,7 +16,7 @@ const ON_TOP = [
 ].map((quiz) => quiz.slug);
 const REST = sortQuizzes(
   QUIZ_CATALOGUE.filter((quiz) => !ON_TOP.includes(quiz.slug)),
-  "popular",
+  "recommended",
 );
 
 const meta = {

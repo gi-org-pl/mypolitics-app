@@ -45,7 +45,24 @@ describe("useQuizCatalogue()", () => {
 
       expect(result.current).toMatchObject({ status: "ready", quizzes: SEED });
       expect(store.keep).toHaveBeenCalledWith(i18n.locale, SEED);
-      await waitFor(() => expect(result.current.quizzes).toBe(FRESH));
+      await waitFor(() => expect(result.current.quizzes).toEqual(FRESH));
+    });
+
+    it("keeps their places when the API answers with other scores", async () => {
+      const place = { score: 50, completions: 10 };
+      const seed = [{ ...SEED[0], ranking: place }];
+
+      store.read.mockResolvedValueOnce([
+        { ...SEED[0], takers: 12, ranking: { score: 80, completions: 12 } },
+        ...FRESH,
+      ]);
+      const result = render(seed);
+
+      await waitFor(() => expect(result.current.quizzes).toHaveLength(2));
+      expect(result.current.quizzes[0]).toMatchObject({
+        takers: 12,
+        ranking: place,
+      });
     });
 
     it("keeps them when the API fails", async () => {

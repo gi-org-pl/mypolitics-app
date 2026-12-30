@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { DemographicsOption } from "../../SurveyDemographics.types";
+import type { DemographicsOption } from "@/types/survey";
 import { getOptionItems } from "./getOptionItems";
 
 const options: DemographicsOption[] = [

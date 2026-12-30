@@ -22,6 +22,8 @@ import { setSessionEmail } from "@/utils/survey/email-capture/setSessionEmail";
 import { stepBack } from "@/utils/survey/phases/stepBack";
 import { answerQuestion } from "@/utils/survey/questions/answerQuestion";
 import { skipQuestion } from "@/utils/survey/questions/skipQuestion";
+import { rememberDemographics } from "@/utils/survey/remembered-demographics/rememberDemographics";
+import { withRememberedDemographics } from "@/utils/survey/remembered-demographics/withRememberedDemographics";
 import { setSessionResultState } from "@/utils/survey/result/setSessionResultState";
 import { showSessionShortResults } from "@/utils/survey/result/showSessionShortResults";
 import { bindSessionAction } from "./bindSessionAction";
@@ -53,8 +55,12 @@ import { resetSession } from "./resetSession";
 // that no longer fit are left out, by the rules of a restore. The actions stay
 // the same functions for as long as the quiz object does.
 //
+// The demographics given once are remembered in the browser, and a later quiz
+// goes past them with the remembered values.
+//
 // In a local run (`LocalSessionContext`) the session is the one of the store
-// the run was given, which is never written to the storage of the tab.
+// the run was given, which is never written to the storage of the tab. It
+// neither uses the remembered demographics nor remembers any.
 export const useSurveySession = (survey: Survey): SurveySessionApi => {
   // The Zustand store of this quiz, and a subscription to the whole session.
   const localStore = use(LocalSessionContext);
@@ -73,8 +79,18 @@ export const useSurveySession = (survey: Survey): SurveySessionApi => {
         confirmSessionCategories,
       ),
       skipCategories: bindSessionAction(store, survey, skipSessionCategories),
-      answer: bindSessionAction(store, survey, answerQuestion),
-      skip: bindSessionAction(store, survey, skipQuestion),
+      answer: bindSessionAction(
+        store,
+        survey,
+        localStore
+          ? answerQuestion
+          : withRememberedDemographics(answerQuestion),
+      ),
+      skip: bindSessionAction(
+        store,
+        survey,
+        localStore ? skipQuestion : withRememberedDemographics(skipQuestion),
+      ),
       back: bindSessionAction(store, survey, stepBack),
       showCheckpoint: bindSessionAction(store, survey, showSessionCheckpoint),
       closeCheckpoint: bindSessionAction(store, survey, closeSessionCheckpoint),
@@ -94,11 +110,15 @@ export const useSurveySession = (survey: Survey): SurveySessionApi => {
         setSessionCheckpointRecord,
       ),
       setDemographics: bindSessionAction(store, survey, setSessionDemographics),
-      leaveDemographics: bindSessionAction(
-        store,
-        survey,
-        leaveSessionDemographics,
-      ),
+      leaveDemographics: (isGiven) => {
+        bindSessionAction(store, survey, leaveSessionDemographics)(isGiven);
+
+        const { areDemographicsGiven, demographics } = store.getState();
+
+        if (!localStore && areDemographicsGiven) {
+          rememberDemographics(demographics);
+        }
+      },
       setEmail: bindSessionAction(store, survey, setSessionEmail),
       leaveEmailCapture: bindSessionAction(
         store,

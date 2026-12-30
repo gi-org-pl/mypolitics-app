@@ -1,6 +1,8 @@
 export interface SurveyOptionsProps {
-  hasCheckpoints: boolean; // the quiz can have them
+  // Which options the quiz has; the dialog shows a block for each.
+  hasCheckpoints: boolean;
+  canSwipe: boolean; // the device has it too
+  hasDemographics: boolean;
   areCheckpointsOn: boolean;
   onCheckpointsChange: (areOn: boolean) => void;
-  canSwipe: boolean; // the quiz and the device have answering by swiping
 }

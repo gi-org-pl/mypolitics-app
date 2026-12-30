@@ -13,6 +13,14 @@ describe("readQuizFilters()", () => {
     });
   });
 
+  describe("given an address with the order by popularity", () => {
+    it("keeps that order", () => {
+      expect(readQuizFilters(new URLSearchParams("sort=popular")).sort).toBe(
+        "popular",
+      );
+    });
+  });
+
   describe("given every filter", () => {
     it("reads each of them", () => {
       expect(

@@ -5,8 +5,7 @@ import { SurveyDemographics } from "@/components/survey/SurveyDemographics/Surve
 import { SurveyPhaseActions } from "@/components/survey/SurveyPhaseActions/SurveyPhaseActions";
 import type { SurveyPhaseContentProps } from "@/types/survey";
 import { toResultDemographics } from "@/utils/survey/demographics/toResultDemographics";
-
-import { useDemographicsOptions } from "./utils/useDemographicsOptions";
+import { useDemographicsOptions } from "@/utils/survey/demographics/useDemographicsOptions";
 
 // The fourth phase: the four fields. The see-results button takes all four -
 // by the very rule the session leaves the phase by - and the skip button

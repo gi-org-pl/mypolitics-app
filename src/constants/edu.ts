@@ -121,9 +121,9 @@ export const EDU_SCENARIOS: EduScenario[] = [
   },
 ];
 
-// The survey has no questionnaire yet: its page informs and offers no
-// start. It becomes `{ state: "live", startPath }` once the questionnaire is
-// published.
+// The survey has no questionnaire yet: its page announces it and offers no
+// start. It becomes `{ state: "live", startPath: PATHS.quiz(slug) }` (the
+// address of the survey's quiz) once that quiz is published.
 export const EDU_SURVEY: EduSurveyState = { state: "info" };
 
 // Who the guide is for, from its introduction.

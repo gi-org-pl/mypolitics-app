@@ -6,14 +6,18 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { SurveyOptionsDialog } from "./SurveyOptionsDialog";
 
-const renderDialog = (areCheckpointsOn = true, canSwipe = false) => {
+const renderDialog = (
+  areCheckpointsOn = true,
+  { hasCheckpoints = true, canSwipe = false, hasDemographics = false } = {},
+) => {
   const props = { onCheckpointsChange: vi.fn(), onClose: vi.fn() };
 
   renderWithI18n(
     <SurveyOptionsDialog
-      hasCheckpoints
-      areCheckpointsOn={areCheckpointsOn}
+      hasCheckpoints={hasCheckpoints}
       canSwipe={canSwipe}
+      hasDemographics={hasDemographics}
+      areCheckpointsOn={areCheckpointsOn}
       {...props}
     />,
   );
@@ -31,6 +35,31 @@ describe("<SurveyOptionsDialog />", () => {
     ).not.toBeChecked();
   });
 
+  it.each([
+    ["checkpoints", { hasCheckpoints: true }],
+    ["swiping", { canSwipe: true }],
+    ["demographics", { hasDemographics: true }],
+    ["all", { hasCheckpoints: true, canSwipe: true, hasDemographics: true }],
+  ])("shows the blocks of the options there are: %s", (_, options) => {
+    const blocks = {
+      hasCheckpoints: false,
+      canSwipe: false,
+      hasDemographics: false,
+      ...options,
+    };
+
+    renderDialog(true, blocks);
+
+    expect(screen.queryAllByRole("switch")).toHaveLength(
+      Number(blocks.hasCheckpoints) + Number(blocks.canSwipe),
+    );
+    expect(
+      screen.queryAllByRole("heading", {
+        name: "Twoje dane w tej przeglądarce",
+      }),
+    ).toHaveLength(Number(blocks.hasDemographics));
+  });
+
   it("hands a change on and stays open", () => {
     const { onCheckpointsChange, onClose } = renderDialog();
 
@@ -41,7 +70,7 @@ describe("<SurveyOptionsDialog />", () => {
   });
 
   it("switches answering by swiping off, for good", () => {
-    renderDialog(true, true);
+    renderDialog(true, { canSwipe: true });
 
     const swipe = screen.getByRole("switch", {
       name: "Odpowiadanie przesunięciem",

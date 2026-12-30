@@ -172,13 +172,17 @@ const typeAddress = async (page: Page, address: string) => {
 const getConsentBox = (page: Page) =>
   page.getByRole("main").getByRole("checkbox", { name: /^Wyrażam zgodę/ });
 
-const answerEveryQuestion = async (page: Page) => {
+const takeQuiz = async (page: Page) => {
   await openQuiz(page);
   await getButton(page, "Pomiń").click();
   await answer(page, FIRST_QUESTION, "Zdecydowanie za");
   await answer(page, SECOND_QUESTION, "Ze źródeł odnawialnych");
   await answer(page, THIRD_QUESTION, "Zdecydowanie przeciw");
   await answer(page, FOURTH_QUESTION, "Częściowo przeciw");
+};
+
+const answerEveryQuestion = async (page: Page) => {
+  await takeQuiz(page);
   await expectDemographics(page);
 };
 
@@ -586,6 +590,39 @@ test.describe("Feature: Questionnaire", () => {
 
     await test.step("And nothing of the session is left in the storage of the browser", async () => {
       await expectNoStoredSession(page);
+    });
+  });
+
+  test("Scenario: The demographics are asked once", async ({ page }) => {
+    await test.step("Given a user gave the demographics at the end of a quiz, with an age range under 18", async () => {
+      await answerEveryQuestion(page);
+      await chooseAllFields(page, "16-17 lat");
+      await getButton(page, "Zobacz wyniki").click();
+      await expect.poll(() => api.results).toHaveLength(1);
+      await expectResultsPage(page, getSessionId(api.results[0]));
+    });
+
+    await test.step("When they answer every question of a quiz again", async () => {
+      await takeQuiz(page);
+    });
+
+    await test.step("Then the answers are sent with the same demographics, and the questions about them do not come", async () => {
+      await expectLoader(page);
+      await expect(
+        page.getByRole("heading", { name: "Twoja tożsamość" }),
+      ).toHaveCount(0);
+      await expect.poll(() => api.results).toHaveLength(2);
+      expect(api.results[1]).toMatchObject({
+        demographics: {
+          gender: "prefer_not_to_share",
+          age: 102,
+          residenceAreaSize: "city_below_200k",
+          education: "higher",
+        },
+      });
+      expect(getSessionId(api.results[1])).not.toBe(
+        getSessionId(api.results[0]),
+      );
     });
   });
 
