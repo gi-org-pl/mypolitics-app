@@ -137,6 +137,7 @@ export const useMyQuizzes = (
         toMyQuizFromDraft(
           summary,
           copies.get(summary.publication?.surveyId ?? ""),
+          copies.get(summary.source?.surveyId ?? ""),
         ),
       ),
       ...account.quizzes.filter(({ id }) => !copyIds.has(id)),

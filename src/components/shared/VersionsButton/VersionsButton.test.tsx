@@ -27,6 +27,23 @@ describe("VersionsButton", () => {
     expect(onClick).toHaveBeenCalledOnce();
   });
 
+  it.each([
+    ["white", "bg-gi-ash"],
+    ["ash", "bg-white"],
+  ] as const)("shows on %s", (surface, className) => {
+    renderWithI18n(
+      <VersionsButton
+        count={2}
+        isOpen={false}
+        controls="versions"
+        surface={surface}
+        onClick={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByRole("button")).toHaveClass(className);
+  });
+
   describe("given open versions", () => {
     it("points at them", () => {
       renderWithI18n(

@@ -1,9 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 
 import { MyQuizAlert } from "@/components/editor/MyQuizAlert/MyQuizAlert";
-import {
-  MY_QUIZ_NOTE_STATUSES,
-} from "@/constants/my-quizzes";
+import { MY_QUIZ_NOTE_STATUSES } from "@/constants/my-quizzes";
 import { getMyQuizFailureMessage } from "@/utils/my-quizzes/getMyQuizFailureMessage";
 
 import { MyQuizNote } from "../MyQuizNote/MyQuizNote";

@@ -27,6 +27,9 @@ msgstr "{questionCount, plural, one {# question} other {# questions}} and {orien
 msgid "Szkic zostanie usunięty z tego urządzenia."
 msgstr "The draft will be deleted from this device."
 
+msgid "{title}, wersja {number}"
+msgstr "{title}, version {number}"
+
 msgid "Popraw"
 msgstr "Fix"
 
@@ -85,6 +88,9 @@ msgstr "{blockingCount, plural, one {Complete # thing to send} few {Complete # t
 
 msgid "Zaloguj się"
 msgstr "Sign in"
+
+msgid "Wersja {number}"
+msgstr "Version {number}"
 
 msgid "Nowy quiz"
 msgstr "New quiz"

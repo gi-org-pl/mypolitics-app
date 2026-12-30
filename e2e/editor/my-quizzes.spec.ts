@@ -483,6 +483,50 @@ test.describe("Feature: The author's quizzes", () => {
     });
   });
 
+  test("Scenario: A signed-in author opens the earlier version of a quiz from its newest one", async ({
+    page,
+  }) => {
+    const [live, returned] = OWNED_QUIZZES;
+    const newer = {
+      ...returned,
+      createdAt: "2026-12-09T09:00:00.000Z",
+      title: "Samorząd od nowa",
+      previousVersionId: live.id,
+    };
+    const entry = cards(page).filter({ hasText: newer.title });
+    const versions = page.getByRole("list", { name: newer.title });
+
+    await mockAuthApi(page, { signedIn: true });
+    await mockDeletableQuizzes(page, [live, newer]);
+
+    await test.step("Given a published quiz with a newer version sent back for fixes", async () => {
+      await page.setViewportSize({ width: 360, height: 800 });
+      await openPage(page, "/editor");
+    });
+
+    await test.step("Then the list has one entry, the newer version, and says which one people take", async () => {
+      await expect(entry).toBeVisible();
+      await expect(cards(page)).toHaveCount(1);
+      await expect(page.getByText("1 quiz", { exact: true })).toBeVisible();
+      await expect(page.getByText("Wersja 1", { exact: true })).toBeVisible();
+      await expect(versions).toBeHidden();
+    });
+
+    await test.step("When the author opens the versions with the keyboard", async () => {
+      await page.getByRole("button", { name: "Wersje: 2" }).press("Enter");
+    });
+
+    await test.step("Then the published one is under it, marked as the current one, and its menu leads to its own page", async () => {
+      await expect(versions.getByText("Aktualna")).toBeVisible();
+      await versions
+        .getByRole("button", { name: `Więcej: ${newer.title}, wersja 1` })
+        .click();
+      await expect(
+        page.getByRole("menuitem", { name: "Otwórz stronę quizu" }),
+      ).toHaveAttribute("href", "/quizzes/samorzad-od-podszewki");
+    });
+  });
+
   test("Scenario: An author whose session ended signs in again from the list", async ({
     page,
   }) => {

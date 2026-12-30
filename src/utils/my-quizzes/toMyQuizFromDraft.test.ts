@@ -3,6 +3,11 @@ import { describe, expect, it } from "vitest";
 import { createMyQuiz, DRAFT_SUMMARY } from "./myQuizzes.fixtures";
 import { toMyQuizFromDraft } from "./toMyQuizFromDraft";
 
+const READ_DRAFT = {
+  ...DRAFT_SUMMARY,
+  source: { surveyId: "s1", importedAt: "2026-12-05T10:00:00.000Z" },
+};
+
 describe("toMyQuizFromDraft()", () => {
   describe("given a draft of this browser", () => {
     it("keeps where it is, its counts and its last change", () => {
@@ -137,6 +142,62 @@ describe("toMyQuizFromDraft()", () => {
           publication: { surveyId: "s1", isPublic: false, status: "rejected" },
         }).status,
       ).toBe("in-review");
+    });
+  });
+
+  describe("given a draft with a copy on the account", () => {
+    it("is the version its copy is", () => {
+      const version = {
+        id: "s2",
+        previousVersionId: "s1",
+        createdAt: "2026-12-05T10:00:00.000Z",
+      };
+
+      expect(
+        toMyQuizFromDraft(
+          READ_DRAFT,
+          createMyQuiz({ id: "s2", source: "account", version }),
+          createMyQuiz({ id: "s1", source: "account", status: "published" }),
+        ).version,
+      ).toEqual(version);
+    });
+  });
+
+  describe("given a draft read from a quiz of the account", () => {
+    it.each(["published", "unlisted", "replaced"] as const)(
+      "is the next version of a quiz that is %s",
+      (status) => {
+        expect(
+          toMyQuizFromDraft(
+            READ_DRAFT,
+            undefined,
+            createMyQuiz({ id: "s1", source: "account", status }),
+          ).version,
+        ).toEqual({
+          id: "device-d1",
+          previousVersionId: "s1",
+          createdAt: "2026-12-05T10:00:00.000Z",
+        });
+      },
+    );
+
+    it.each(["draft", "returned", "in-review", "rejected", "removed"] as const)(
+      "is a quiz of its own next to one that is %s",
+      (status) => {
+        expect(
+          toMyQuizFromDraft(
+            READ_DRAFT,
+            undefined,
+            createMyQuiz({ id: "s1", source: "account", status }),
+          ),
+        ).not.toHaveProperty("version");
+      },
+    );
+  });
+
+  describe("given a draft read from a quiz the account does not list", () => {
+    it("is a quiz of its own", () => {
+      expect(toMyQuizFromDraft(READ_DRAFT)).not.toHaveProperty("version");
     });
   });
 });

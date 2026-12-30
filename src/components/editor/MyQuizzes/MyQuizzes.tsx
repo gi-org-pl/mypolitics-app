@@ -32,12 +32,12 @@ import { useSendModeFocus } from "./utils/useSendModeFocus";
 // "Moje quizy" (/editor): every quiz of the author in one list - the drafts
 // of this browser and the quizzes of the account - each as the quiz card it
 // will become, with its status and its "more" menu. The versions of one
-// quiz are one entry, the newest in front. What needs the author comes first. On a phone the cards are rows. Quiz files read from the
-// title row join the list as drafts of this browser. A deleted quiz leaves
-// the focus to the quiz beside it, the last one to the list. With at least
-// two quizzes to send, the list can turn into the choice of those that go
-// for review together, each version for itself, and comes back once they are
-// sent.
+// quiz are one entry, the newest in front. What needs the author comes first.
+// On a phone the cards are rows. Quiz files read from the title row join the
+// list as drafts of this browser. A deleted quiz leaves the focus to the quiz
+// beside it, the last one to the list. With at least two quizzes to send, the
+// list can turn into the choice of those that go for review together, each
+// version for itself, and comes back once they are sent.
 export const MyQuizzes = ({
   state,
   loadPreview,

@@ -38,7 +38,7 @@ export type MyQuizSource = "device" | "account";
 
 // Which version of which quiz of the account an entry is.
 export interface MyQuizVersion {
-  id: string; // of the account's quiz, also of the one a draft of this browser became
+  id: string; // of the account's quiz, also of the one a draft of this browser became; the entry's key of a draft that has none
   previousVersionId?: string; // the version it was made from
   createdAt: string; // ISO 8601
 }
@@ -53,7 +53,7 @@ export interface MyQuiz {
   address?: string; // of the page of a published quiz of the account: its main slug, or its identifier while it has none
   publishedId?: string; // of the account's published quiz a draft of this browser became, once the account's list has it
   changedAt: string; // ISO 8601
-  version?: MyQuizVersion; // none for a draft the account does not list: a quiz of its own
+  version?: MyQuizVersion; // none for a draft that is a quiz of its own
   questionCount?: number;
   orientationCount?: number;
 }

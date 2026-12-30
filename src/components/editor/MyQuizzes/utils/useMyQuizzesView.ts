@@ -13,9 +13,9 @@ import { countMyQuizzes } from "./countMyQuizzes";
 import { filterMyQuizzes } from "./filterMyQuizzes";
 
 // The list as the author chose to see it: the versions of one quiz together,
-// the status filter and the order.
-// The filters exist from four quizzes on; a filter whose last quiz is gone
-// (sent, deleted, approved meanwhile) falls back to all of them.
+// the status filter and the order. The filters exist from four quizzes on; a
+// filter whose last quiz is gone (sent, deleted, approved meanwhile) falls
+// back to all of them.
 export const useMyQuizzesView = (quizzes: readonly MyQuiz[]) => {
   const [chosenFilter, setFilter] = useState<MyQuizzesFilter>("all");
   const [sort, setSort] = useState<MyQuizzesSort>("status");
