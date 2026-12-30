@@ -22,6 +22,7 @@ test.describe("Feature: The review of a quiz", () => {
     await test.step("Given an admin with the reviewer role signed in with Google and a quiz in review", async () => {
       await mockAdminApi(page);
       moves = await mockAdminQuizApi(page, WAITING.id);
+      await mockAdminQuizSlugsApi(page, WAITING.id);
     });
 
     await test.step("When they open the quiz from the list", async () => {
@@ -40,6 +41,19 @@ test.describe("Feature: The review of a quiz", () => {
           "Miasto powinno zbierać deszczówkę z dachów budynków publicznych.",
         ),
       ).toBeVisible();
+    });
+
+    await test.step("When they give it the address it needs to be published", async () => {
+      await expect(
+        page.getByRole("button", { name: "Opublikuj" }),
+      ).toBeDisabled();
+      await page.getByRole("button", { name: "Ustaw adres" }).click();
+
+      const field = page.getByRole("textbox", { name: "Nowy adres" });
+
+      await expect(field).toBeFocused();
+      await field.fill("woda-w-miescie");
+      await field.press("Enter");
     });
 
     await test.step("When they publish it with the usual reason", async () => {

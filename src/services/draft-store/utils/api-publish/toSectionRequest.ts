@@ -13,8 +13,7 @@ import { readFilledText } from "./readFilledText";
 import { toApiColor } from "./toApiColor";
 import { toTranslatableText } from "./toTranslatableText";
 
-// The API refuses this key on a header; the app adds its own name of the
-// comparison when reading (`addCompareLabel`).
+// The API refuses this key on a header.
 const HEADER_REFUSED_KEY = "label.compare";
 
 // The API does not know this key yet and would refuse the whole quiz over it.

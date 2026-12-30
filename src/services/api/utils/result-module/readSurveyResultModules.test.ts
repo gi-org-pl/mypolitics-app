@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { QUIZ_COMPARE_LABELS } from "@/constants/result-modules";
 import { TEMPORARY_RESULT_MODULE_LISTS } from "@/services/api/temporary-quiz-data";
 import {
   IDENTITY_SLUG,
@@ -10,13 +9,11 @@ import {
   PRESIDENTIAL_SLUG,
   PRESIDENTIAL_SURVEY_ID,
 } from "@/services/api/temporary-quiz-data/result-modules.fixtures";
-import { addCompareLabel } from "./addCompareLabel";
 import { getOwnResultModules } from "./getOwnResultModules";
 import { readResultModules } from "./readResultModules";
 import { readSurveyResultModules } from "./readSurveyResultModules";
 
 const OTHER_SURVEY_ID = "96032c50-f243-4d2c-86a5-9088dd077417";
-const OTHER_SLUG = "jak-oszczedzac-wode";
 
 const toKnown = (slug: string) => ({
   orientationIds: new Set(LIVE_QUIZ_IDS[slug].orientationIds),
@@ -40,7 +37,7 @@ describe("readSurveyResultModules()", () => {
       [IDENTITY_SLUG, IDENTITY_SURVEY_ID, 5],
       [PRESIDENTIAL_SLUG, PRESIDENTIAL_SURVEY_ID, 4],
     ])(
-      "holds the app's own list of %s, read with readResultModules, with the quiz's name of the comparison on its header",
+      "holds the app's own list of %s, read with readResultModules",
       (slug, surveyId, count) => {
         const modules = readSurveyResultModules(
           undefined,
@@ -50,28 +47,8 @@ describe("readSurveyResultModules()", () => {
 
         expect(modules).toHaveLength(count);
         expect(modules).toEqual(
-          addCompareLabel(
-            readResultModules(getOwnResultModules(slug, "pl"), toKnown(slug)),
-            QUIZ_COMPARE_LABELS[slug].pl,
-          ),
+          readResultModules(getOwnResultModules(slug, "pl"), toKnown(slug)),
         );
-      },
-    );
-
-    it.each([
-      ["pl", "Z kandydatem"],
-      ["en", "With a candidate"],
-      ["de", "Z kandydatem"],
-    ])(
-      "names the comparison of the presidential quiz in the language asked for, or in Polish: %s",
-      (language, label) => {
-        const [header] = readSurveyResultModules(
-          undefined,
-          { surveyId: PRESIDENTIAL_SURVEY_ID, language },
-          toKnown(PRESIDENTIAL_SLUG),
-        );
-
-        expect(header.copies["label.compare"]).toBe(label);
       },
     );
 
@@ -142,16 +119,14 @@ describe("readSurveyResultModules()", () => {
   });
 
   describe("given a survey the app keeps a list for, and a list from the API", () => {
-    it("holds the API's list, and nothing of the app's own but the name of the comparison on its header", () => {
+    it("holds the API's list, and nothing of the app's own", () => {
       const modules = readSurveyResultModules(
         apiList,
         { surveyId: IDENTITY_SURVEY_ID, language: "pl" },
         known,
       );
 
-      expect(modules).toEqual(
-        addCompareLabel(readResultModules(apiList, known), "Z tożsamością"),
-      );
+      expect(modules).toEqual(readResultModules(apiList, known));
       expect(modules.map(({ id }) => id)).toEqual(["api-header", "api-traits"]);
     });
 
@@ -173,7 +148,7 @@ describe("readSurveyResultModules()", () => {
         expect(
           readSurveyResultModules(
             [],
-            { surveyId: OTHER_SURVEY_ID, slug, language: "pl" },
+            { surveyId: OTHER_SURVEY_ID, language: "pl" },
             toKnown(slug),
           ),
         ).toEqual([]);
@@ -186,7 +161,7 @@ describe("readSurveyResultModules()", () => {
       expect(
         readSurveyResultModules(
           apiList,
-          { surveyId: OTHER_SURVEY_ID, slug: OTHER_SLUG, language: "pl" },
+          { surveyId: OTHER_SURVEY_ID, language: "pl" },
           known,
         ),
       ).toEqual(readResultModules(apiList, known));
@@ -198,7 +173,7 @@ describe("readSurveyResultModules()", () => {
         expect(
           readSurveyResultModules(
             response,
-            { surveyId: OTHER_SURVEY_ID, slug: OTHER_SLUG, language: "pl" },
+            { surveyId: OTHER_SURVEY_ID, language: "pl" },
             known,
           ),
         ).toEqual([]);

@@ -1191,8 +1191,8 @@ test.describe("Feature: Results", () => {
         .click();
     });
 
-    await test.step('When they choose "Z tożsamością", the comparison with an orientation the identity quiz names that way', async () => {
-      await getModeTab(page, "Z tożsamością").click();
+    await test.step('When they choose "Z orientacją", the comparison with an orientation', async () => {
+      await getModeTab(page, "Z orientacją").click();
     });
 
     await test.step("Then the list offers the identities of the quiz, which its header is pointed at, and no ideology", async () => {
@@ -1255,7 +1255,7 @@ test.describe("Feature: Results", () => {
     });
 
     await test.step("Then they see the mode selector again, on the orientation mode", async () => {
-      await expect(getModeTab(page, "Z tożsamością")).toHaveAttribute(
+      await expect(getModeTab(page, "Z orientacją")).toHaveAttribute(
         "aria-selected",
         "true",
       );
@@ -1276,7 +1276,7 @@ test.describe("Feature: Results", () => {
       await page
         .getByRole("tab", { name: "Tryb porównania", exact: true })
         .click();
-      await getModeTab(page, "Z tożsamością").click();
+      await getModeTab(page, "Z orientacją").click();
       // It answers one question of two, and the picker says so.
       await expect(
         getButton(page, PARTIAL_IDENTITY_NAME).getByText(
@@ -1317,7 +1317,7 @@ test.describe("Feature: Results", () => {
       await page
         .getByRole("tab", { name: "Tryb porównania", exact: true })
         .click();
-      await getModeTab(page, "Z tożsamością").click();
+      await getModeTab(page, "Z orientacją").click();
       await getButton(page, "Pragmatyczny centrysta").click();
       // An orientation that answers enough of the quiz opens on the results;
       // the questions are the other view.

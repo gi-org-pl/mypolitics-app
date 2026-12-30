@@ -23,6 +23,7 @@ const listed = (page = 1, totalPages = 2): ReviewQueueOutcome => ({
         status: "READY_FOR_REVIEW",
         isPublic: true,
         tags: [],
+        slugs: [],
         createdAt: "2026-12-01T10:00:00.000Z",
       },
       {
@@ -31,6 +32,7 @@ const listed = (page = 1, totalPages = 2): ReviewQueueOutcome => ({
         status: "READY_FOR_REVIEW",
         isPublic: true,
         tags: [],
+        slugs: [],
         createdAt: "2026-12-02T10:00:00.000Z",
       },
     ],

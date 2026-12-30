@@ -246,9 +246,8 @@ export const RESULT_MODULE_VALUE_DEFINITIONS = {
   "label.link": LOCALIZED_TEXT,
   // What the header says under a leader it names below a partial match.
   "label.lowMatch": LOCALIZED_TEXT,
-  // The name of the comparison with the header's orientations, on its tab -
-  // one that says "with a candidate" in a quiz of candidates. Without it the
-  // tab says that it compares with an orientation.
+  // The name of the comparison with the header's orientations. Kept so that an
+  // existing draft still reads; the comparison tab does not use it.
   "label.compare": LOCALIZED_TEXT,
   // What a ranking says when its selection leaves nothing to rank. With it
   // the card is drawn; without it there is no card.

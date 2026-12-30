@@ -9,6 +9,14 @@ const optionalText = z
   .nullish()
   .transform((text) => text?.trim() || undefined);
 
+// The texts of a list; anything else in it, or no list, is left out.
+const textList = z
+  .array(z.unknown())
+  .catch([])
+  .transform((texts) =>
+    texts.filter((text): text is string => typeof text === "string"),
+  );
+
 // One quiz of GET /v1/survey/review-queue. A type the app does not know is
 // no type; a status it does not know keeps the quiz out of the page.
 const reviewQueueItemSchema = z.object({
@@ -17,12 +25,8 @@ const reviewQueueItemSchema = z.object({
   type: z.enum(["OFFICIAL", "COMMUNITY"]).optional().catch(undefined),
   status: z.enum(SURVEY_REVIEW_STATUSES).optional().catch(undefined),
   isPublic: z.boolean(),
-  tags: z
-    .array(z.unknown())
-    .catch([])
-    .transform((tags) =>
-      tags.filter((tag): tag is string => typeof tag === "string"),
-    ),
+  tags: textList,
+  slugs: textList,
   ownerAccountId: optionalText,
   previousVersionId: optionalText,
   reviewNote: optionalText,

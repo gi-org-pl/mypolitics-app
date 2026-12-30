@@ -68,6 +68,29 @@ describe("<AdminQuizReview />", () => {
     });
   });
 
+  describe("given a quiz in review without an address", () => {
+    const withoutAddress = {
+      slugs: { slugs: [], isSaving: false, onChange: vi.fn() },
+    };
+
+    it("keeps it from being published and leads to the address field", () => {
+      setup(withoutAddress);
+
+      expect(screen.getByRole("button", { name: "Opublikuj" })).toBeDisabled();
+
+      fireEvent.click(screen.getByRole("button", { name: "Ustaw adres" }));
+
+      expect(screen.getByRole("textbox", { name: "Nowy adres" })).toHaveFocus();
+    });
+
+    it("lets a new version that takes over an address be published", () => {
+      setup({ ...withoutAddress, state: { ...READY, takesOverAddress: true } });
+
+      expect(screen.getByRole("button", { name: "Opublikuj" })).toBeEnabled();
+      expect(screen.queryByText("Brak adresu")).not.toBeInTheDocument();
+    });
+  });
+
   describe("given a quiz that could not be read", () => {
     it("offers a retry", () => {
       const { onRetry } = setup({ state: { kind: "failed" } });
