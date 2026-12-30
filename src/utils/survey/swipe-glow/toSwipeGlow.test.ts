@@ -10,6 +10,7 @@ const createState = (
 ): SwipeGlowState => ({
   strength: { position: strength, velocity },
   place: { position: 0.4, velocity: 0 },
+  tilt: { position: -0.5, velocity: 0 },
   surge: { position: surge, velocity: 0 },
   drift: 2,
 });
@@ -20,7 +21,12 @@ describe("toSwipeGlow()", () => {
       toSwipeGlow("right", createState(strength)),
     );
 
-    expect(glows[0]).toMatchObject({ density: 0, reach: 0, place: 0.4 });
+    expect(glows[0]).toMatchObject({
+      density: 0,
+      reach: 0,
+      place: 0.4,
+      tilt: -0.5,
+    });
     for (const [index, glow] of glows.slice(1).entries()) {
       expect(glow.density).toBeGreaterThan(glows[index].density);
       expect(glow.reach).toBeGreaterThan(glows[index].reach);

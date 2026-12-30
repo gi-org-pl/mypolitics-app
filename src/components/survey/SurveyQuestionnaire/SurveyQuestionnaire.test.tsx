@@ -19,6 +19,7 @@ import {
 } from "@/types/survey";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
 import { swipeDemoSeenFlag } from "@/utils/survey/swipe/swipeFlags";
+import { mockResizeObserver } from "@/utils/vitest/mockResizeObserver";
 import { createResultModule } from "@/utils/vitest/results/createResultModule";
 import { stubPointer } from "@/utils/vitest/stubPointer";
 import { createProbeSurvey } from "@/utils/vitest/survey/createProbeSurvey";
@@ -296,16 +297,18 @@ describe("<SurveyQuestionnaire />", () => {
 
     // The last question of the quiz on a phone. The answers of the survey read
     // as the four steps of a scale, and have no icons that say so.
-    const renderLastQuestion = async () => {
+    const renderLastQuestion = async (
+      probeQuestions = [
+        createSurveyQuestion("p1", SCALE),
+        createSurveyQuestion("p2", SCALE),
+      ],
+    ) => {
       const survey = createQuiz({
         questions: [createSwipeQuestion("s1"), createSwipeQuestion("s2")],
       });
       const probe = createProbeSurvey({
         id: crypto.randomUUID(),
-        questions: [
-          createSurveyQuestion("p1", SCALE),
-          createSurveyQuestion("p2", SCALE),
-        ],
+        questions: probeQuestions,
       });
 
       vi.mocked(getResearchProbe).mockResolvedValue(probe);
@@ -332,6 +335,9 @@ describe("<SurveyQuestionnaire />", () => {
       };
     };
 
+    // Where the shake of a card that cannot be swiped is seen.
+    const animate = vi.fn();
+
     const wait = (ms: number) =>
       act(() => vi.advanceTimersByTimeAsync(ms).then(() => undefined));
 
@@ -351,10 +357,13 @@ describe("<SurveyQuestionnaire />", () => {
     beforeEach(() => {
       vi.useFakeTimers();
       stubPointer("coarse");
+      mockResizeObserver();
+      Element.prototype.animate = animate;
       swipeDemoSeenFlag.set(true);
     });
 
     afterEach(() => {
+      Reflect.deleteProperty(Element.prototype, "animate");
       vi.unstubAllGlobals();
       localStorage.clear();
     });
@@ -374,7 +383,37 @@ describe("<SurveyQuestionnaire />", () => {
       expect(card.style.opacity).toBe("");
     });
 
-    it("answers no question of the survey by swiping, and shows no way to", async () => {
+    it("takes no part in the study for a swipe on the offer: the card shakes", async () => {
+      const { card, getSession, getProbeSession } = await renderLastQuestion();
+
+      await swipeRight(card);
+      expect(animate).not.toHaveBeenCalled();
+
+      await swipeRight(card);
+
+      expect(animate).toHaveBeenCalledOnce();
+      expect(card.style.transform).toBe("");
+      expect(getSession().phase).toBe("probe-offer");
+      expect(getProbeSession().entries).toEqual([]);
+    });
+
+    it("answers a question of the survey with the four icons as any other", async () => {
+      const { card, getProbeSession } = await renderLastQuestion([
+        createSwipeQuestion("p1"),
+        createSwipeQuestion("p2"),
+      ]);
+
+      await swipeRight(card);
+      await press("Biorę udział");
+      await swipeRight(card);
+
+      expect(getProbeSession().entries).toMatchObject([
+        { questionId: "p1", answerId: "p1-a2" },
+      ]);
+      expect(animate).not.toHaveBeenCalled();
+    });
+
+    it("answers no question of the survey without the icons by swiping, and shows no way to", async () => {
       const { card, getProbeSession } = await renderLastQuestion();
 
       await swipeRight(card);
@@ -390,6 +429,7 @@ describe("<SurveyQuestionnaire />", () => {
       dispatchTouch(card, "touchend");
       await wait(SWIPE_LEAVE_MS + 1000);
       expect(getProbeSession().entries).toEqual([]);
+      expect(animate).toHaveBeenCalledOnce();
 
       await press("Pomiń");
       await wait(SWIPE_DEMO_DELAY_MS + 100);
@@ -411,7 +451,7 @@ describe("<SurveyQuestionnaire />", () => {
 
       expect(getSession().phase).toBe("questions");
       expect(screen.getByText("Stwierdzenie s2.")).toBeInTheDocument();
-      expect(card.style.touchAction).toBe("pan-y pinch-zoom");
+      expect(card.style.touchAction).toBe("pinch-zoom");
 
       await swipeRight(card);
 

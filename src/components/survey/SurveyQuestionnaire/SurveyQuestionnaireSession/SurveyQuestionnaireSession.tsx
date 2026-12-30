@@ -4,6 +4,7 @@ import { AnimatedHeight } from "@/components/shared/AnimatedHeight/AnimatedHeigh
 import { forgetProbeAnswers } from "@/utils/survey/probe-hand-in/forgetProbeAnswers";
 import { LocalSessionContext } from "@/utils/survey/session/localSessionContext";
 import { useSurveySession } from "@/utils/survey/session/useSurveySession";
+import { useSwipeRefusal } from "@/utils/survey/swipe/useSwipeRefusal";
 import { SurveyQuestionnaireFrame } from "./SurveyQuestionnaireFrame/SurveyQuestionnaireFrame";
 import { SurveyQuestionnaireProbeNote } from "./SurveyQuestionnaireProbeNote/SurveyQuestionnaireProbeNote";
 import { CONTENT_CHANGE_MS } from "./SurveyQuestionnaireSession.constants";
@@ -91,6 +92,7 @@ export const SurveyQuestionnaireSession = ({
   }, [offerProbe, probeSurvey, fillDemographics]);
 
   useUndrawnPhase(session, Content !== undefined);
+  useSwipeRefusal();
 
   return (
     <SurveyQuestionnaireFrame
