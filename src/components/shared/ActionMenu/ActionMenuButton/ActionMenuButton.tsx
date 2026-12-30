@@ -10,10 +10,10 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { ActionMenuButtonProps } from "./ActionMenuButton.types";
 
-const ROUND_CLASS_NAME = "size-10 justify-center";
+const ROUND_CLASS_NAME = "size-10 justify-center hover:bg-gi-ash";
 
 const LABELLED_CLASS_NAME =
-  "h-7 gap-1.5 pr-2 pl-2.5 text-[13px] leading-4 font-bold whitespace-nowrap forced-colors:border";
+  "h-7 gap-1.5 pr-2 pl-2.5 text-[13px] leading-4 font-bold whitespace-nowrap hover:bg-gi-primary/10 forced-colors:border";
 
 // The button of a menu: round with dots, outlined over a phone's sheet, or a
 // pill with its own words and a chevron, as tall as the pills beside it.
@@ -34,7 +34,7 @@ export const ActionMenuButton = ({
       aria-label={isRound ? t`Więcej: ${title}` : undefined}
       aria-busy={isBusy}
       disabled={isBusy}
-      className={`flex cursor-pointer items-center rounded-full bg-white text-gi-primary hover:bg-gi-ash disabled:cursor-progress ${isRound ? ROUND_CLASS_NAME : LABELLED_CLASS_NAME} ${isRound && layout === "sheet" ? "border border-gi-primary/20" : ""} ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
+      className={`flex cursor-pointer items-center rounded-full bg-white text-gi-primary disabled:cursor-progress ${isRound ? ROUND_CLASS_NAME : LABELLED_CLASS_NAME} ${isRound && layout === "sheet" ? "border border-gi-primary/20" : ""} ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
     >
       {label}
       {isBusy ? (

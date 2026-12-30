@@ -95,6 +95,21 @@ export const FILL_UNCOVER = {
 // A point thrown from an answer to what it counts for is in the air this long.
 export const POINT_FLIGHT_DURATION_MS = 480;
 
-// Where the choice of the stop-motion button is kept, so the rows that
-// move by themselves stay still on the next visit too (WCAG 2.2.2).
+// How the browser says that a person wants less movement.
+export const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+// Where the choice of the stop-motion button is kept - "true" for stopped,
+// "false" for moving, nothing while the person has not chosen - so it holds
+// on every page and on the next visit too (WCAG 2.2.2).
 export const MOTION_PAUSE_STORAGE_KEY = "mypolitics:motion-paused";
+
+// The attribute of the root element that tells the stylesheet whether
+// anything may move: "on" or "off" (`isMotionReduced`).
+export const MOTION_ATTRIBUTE = "data-motion";
+
+// The answer of `isMotionReduced` as an inline script for the head of the
+// document: it marks the root element before the first paint, so a
+// prerendered page does not move while the app loads for a person who does
+// not want it to. It cannot import anything, so it repeats that rule; a unit
+// test holds the two equal.
+export const MOTION_SCRIPT = `(function(){var c=null;try{c=localStorage.getItem("${MOTION_PAUSE_STORAGE_KEY}")}catch(e){}var off=c==="true"||(c!=="false"&&(!window.matchMedia||matchMedia("${REDUCED_MOTION_QUERY}").matches));document.documentElement.setAttribute("${MOTION_ATTRIBUTE}",off?"off":"on")})()`;

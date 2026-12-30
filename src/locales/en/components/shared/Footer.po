@@ -16,6 +16,9 @@ msgstr "Visit our LinkedIn profile"
 msgid "Edukacja"
 msgstr "Education"
 
+msgid "Wznów ruch"
+msgstr "Resume motion"
+
 msgid "Odwiedź nasz profil na Instagramie"
 msgstr "Visit our Instagram profile"
 
@@ -33,6 +36,9 @@ msgstr "myPolitics"
 
 msgid "Regulamin"
 msgstr "Terms"
+
+msgid "Zatrzymaj ruch"
+msgstr "Stop motion"
 
 msgid "Odwiedź nasz profil na Facebooku"
 msgstr "Visit our Facebook profile"

@@ -169,8 +169,6 @@ describe("useRandomStep()", () => {
   });
 
   describe("given the visitor stopped the movement", () => {
-    afterEach(() => setMotionPaused(false));
-
     it("stands still until it is started again, then goes on", () => {
       setMotionPaused(true);
       const { result } = renderHook(() =>

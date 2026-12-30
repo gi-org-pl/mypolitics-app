@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 
+import { useLoopingMotion } from "@/utils/looping-motion/useLoopingMotion";
 import { useIsMotionReduced } from "@/utils/motion/useIsMotionReduced";
 
 // The example shown, which moves on to the next one by itself every
 // `intervalMs` and back to the first after the last, until the person picks
 // one: from then on it stays where they put it. It holds still while `isHeld`
-// (the pointer or the focus is on the examples), under reduced motion, while
-// the visitor has stopped the movement with the stop-motion button, and with
+// (the pointer or the focus is on the examples), under reduced motion and with
 // fewer than two examples.
 export const useExampleAdvance = (
   count: number,
@@ -16,6 +16,8 @@ export const useExampleAdvance = (
   const [index, setIndex] = useState(0);
   const [isPicked, setIsPicked] = useState(false);
   const isStill = useIsMotionReduced();
+
+  useLoopingMotion(count > 1 && !isPicked);
 
   useEffect(() => {
     if (isPicked || isHeld || isStill || count < 2) return;

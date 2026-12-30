@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
 import type { AdminQuizState } from "@/types/admin";
+import { toReviewedVersions } from "@/utils/admin/quizzes/reviewedQuizzes.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
@@ -23,6 +24,14 @@ const READY = {
   tags: ["history"],
 } satisfies AdminQuizState;
 
+const WAITING_VERSION: AdminQuizState = {
+  ...READY,
+  details: {
+    ...READY.details,
+    survey: { ...READY.details.survey, id: "waiting-2" },
+  },
+};
+
 const setup = (props: Partial<AdminQuizReviewProps> = {}) => {
   const handlers = {
     onRetry: vi.fn(),
@@ -41,6 +50,7 @@ const setup = (props: Partial<AdminQuizReviewProps> = {}) => {
           isSaving: false,
           onChange: onSlugsChange,
         }}
+        versions={[]}
         {...handlers}
         {...props}
       />
@@ -254,6 +264,16 @@ describe("<AdminQuizReview />", () => {
       expect(screen.getByText("Bez konta")).toBeInTheDocument();
       expect(screen.getByText("Ala Nowak")).toBeInTheDocument();
       expect(screen.getByText("Koło Naukowe Socjologii")).toBeInTheDocument();
+    });
+  });
+
+  describe("given a quiz with more versions", () => {
+    it("tells which one this is", () => {
+      setup({ versions: toReviewedVersions(3), state: WAITING_VERSION });
+
+      expect(
+        screen.getByRole("button", { name: "Wersja 3 z 3" }),
+      ).toBeInTheDocument();
     });
   });
 

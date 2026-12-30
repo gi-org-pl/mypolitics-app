@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 
 import {
-  ADMIN_QUIZ_PAGE_SIZE,
   ADMIN_QUIZ_SEARCH_DELAY_MS,
+  REVIEW_QUEUE_PAGE_SIZE,
 } from "@/constants/admin";
 import { getAdminHttpClient } from "@/services/admin/client/getAdminHttpClient";
 import { listReviewQueue } from "@/services/admin/client/listReviewQueue";
@@ -75,7 +75,7 @@ export const useReviewQueue = (
         search: asked,
         language,
         page,
-        pageSize: ADMIN_QUIZ_PAGE_SIZE,
+        pageSize: REVIEW_QUEUE_PAGE_SIZE,
       },
       controller.signal,
     ).then((outcome) => {

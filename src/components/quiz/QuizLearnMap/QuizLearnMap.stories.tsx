@@ -1,22 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
+import { chooseMotion } from "@/utils/storybook/chooseMotion";
+
 import { QuizLearnMap } from "./QuizLearnMap";
 
 // Under reduced motion an illustration rests on its last frame at once.
-const reduceMotion = () => {
-  const original = window.matchMedia;
-
-  window.matchMedia = (query: string) =>
-    ({
-      ...original(query),
-      matches: query.includes("reduce"),
-    }) as MediaQueryList;
-
-  return () => {
-    window.matchMedia = original;
-  };
-};
+const reduceMotion = () => chooseMotion(true);
 
 const meta = {
   title: "Quiz/QuizLearnMap",

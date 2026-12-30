@@ -1,0 +1,53 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Zamknięte"
+msgstr "Closed"
+
+msgid "Najmniej rozwiązań"
+msgstr "Least solved"
+
+msgid "Tytuł A-Z"
+msgstr "Title A-Z"
+
+msgid "Najwięcej rozwiązań"
+msgstr "Most solved"
+
+msgid "Szkice"
+msgstr "Drafts"
+
+msgid "Adres"
+msgstr "Address"
+
+msgid "Tytuł Z-A"
+msgstr "Title Z-A"
+
+msgid "Opublikowane"
+msgstr "Published"
+
+msgid "Wszystkie"
+msgstr "All"
+
+msgid "Najnowsze"
+msgstr "Newest"
+
+msgid "Oficjalne"
+msgstr "Official"
+
+msgid "Do sprawdzenia"
+msgstr "To review"
+
+msgid "Temat"
+msgstr "Topic"
+
+msgid "Społecznościowe"
+msgstr "Community"
+
+msgid "Najstarsze"
+msgstr "Oldest"

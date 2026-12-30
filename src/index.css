@@ -13,6 +13,36 @@
 @import "@fontsource/poppins/700.css";
 @import "@gi-org-pl/athena/athena.css";
 
+/* Movement has one state for the whole app: what the person chose with the
+   stop-motion button of the footer, and the setting of their browser as long
+   as they have not chosen (`isMotionReduced`). The root element carries it,
+   so these two take the place of Tailwind's variants of the same names, which
+   know the browser's setting only - in the classes of Athena too. Where no
+   script has set the attribute, the browser's setting counts. */
+@custom-variant motion-reduce {
+  &:where([data-motion="off"], [data-motion="off"] *) {
+    @slot;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:where(:root:not([data-motion]), :root:not([data-motion]) *) {
+      @slot;
+    }
+  }
+}
+
+@custom-variant motion-safe {
+  &:where([data-motion="on"], [data-motion="on"] *) {
+    @slot;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(:root:not([data-motion]), :root:not([data-motion]) *) {
+      @slot;
+    }
+  }
+}
+
 :root {
   --font-family:
     "Roboto Variable", "Roboto", ui-sans-serif, system-ui, sans-serif;
@@ -238,12 +268,4 @@ html {
 :root[data-page-transition="off"]::view-transition-old(*),
 :root[data-page-transition="off"]::view-transition-new(*) {
   animation: none !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
 }

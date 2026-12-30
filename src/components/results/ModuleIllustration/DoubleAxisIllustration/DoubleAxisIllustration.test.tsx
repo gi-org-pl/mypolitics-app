@@ -2,14 +2,11 @@ import { act, fireEvent, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import { DoubleAxisIllustration } from "./DoubleAxisIllustration";
 
-const allowMotion = () =>
-  vi.stubGlobal(
-    "matchMedia",
-    vi.fn(() => ({ matches: false })),
-  );
+const allowMotion = () => stubReducedMotion(false);
 
 const advance = (ms: number) =>
   act(() => {

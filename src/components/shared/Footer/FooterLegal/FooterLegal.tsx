@@ -5,6 +5,7 @@ import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { FOOTER_LINK_CLASS_NAME } from "@/constants/layout";
 import { FooterConsentButton } from "./FooterConsentButton/FooterConsentButton";
 import { LEGAL_LINKS } from "./FooterLegal.constants";
+import { FooterMotionButton } from "./FooterMotionButton/FooterMotionButton";
 
 export const FooterLegal = () => {
   const { i18n } = useLingui();
@@ -24,6 +25,7 @@ export const FooterLegal = () => {
         </Link>
       ))}
       <FooterConsentButton />
+      <FooterMotionButton />
     </nav>
   );
 };
