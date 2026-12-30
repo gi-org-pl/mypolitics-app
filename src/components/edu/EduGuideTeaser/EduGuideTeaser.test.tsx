@@ -1,20 +1,23 @@
+import { msg } from "@lingui/core/macro";
 import { screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
-
 import { EDU_SCENARIOS } from "@/constants/edu";
 import { PATHS } from "@/constants/paths";
+import type { EduDownload } from "@/types/edu";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { EduGuideTeaser } from "./EduGuideTeaser";
 
-const renderTeaser = (guideUrl?: string) =>
+const GUIDE_URL = "https://assets.mypolitics.pl/assets/library/edu/guide.pdf";
+
+const renderTeaser = (guideFile?: EduDownload) =>
   renderWithI18n(
     <MemoryRouter>
       <EduGuideTeaser
         scenarios={EDU_SCENARIOS.slice(0, 3)}
         guidePath={PATHS.eduGuide}
-        guideUrl={guideUrl}
+        guideFile={guideFile}
       />
     </MemoryRouter>,
   );
@@ -42,15 +45,19 @@ describe("<EduGuideTeaser />", () => {
 
   describe("given the guide's file", () => {
     it("offers its download", () => {
-      renderTeaser("https://assets.mypolitics.pl/mypolitics/edu/poradnik.pdf");
+      renderTeaser({
+        id: "guide",
+        name: msg`Poradnik`,
+        format: "PDF",
+        sizeBytes: 22_453_008,
+        url: GUIDE_URL,
+      });
 
       const link = screen.getByRole("link", { name: "Pobierz poradnik" });
 
-      expect(link).toHaveAttribute(
-        "href",
-        "https://assets.mypolitics.pl/mypolitics/edu/poradnik.pdf",
-      );
+      expect(link).toHaveAttribute("href", GUIDE_URL);
       expect(link).toHaveAttribute("download");
+      expect(link).toHaveTextContent(/PDF, 21[,.]4 MB/);
     });
   });
 

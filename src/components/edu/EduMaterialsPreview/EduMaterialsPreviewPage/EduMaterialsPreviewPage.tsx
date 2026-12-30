@@ -9,7 +9,8 @@ export const EduMaterialsPreviewPage = ({
   <img
     src={src}
     alt={alt}
-    decoding="async"
+    width={800}
+    height={1131}
     className="aspect-[210/297] w-full max-w-90 rounded-md bg-white object-cover object-top shadow-lg ring-1 ring-gi-primary/10"
   />
 );

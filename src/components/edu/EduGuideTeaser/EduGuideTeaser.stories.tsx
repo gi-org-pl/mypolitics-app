@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
@@ -25,17 +26,25 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+const GUIDE_FILE = {
+  id: "guide",
+  name: msg`Poradnik`,
+  format: "PDF" as const,
+  sizeBytes: 22_453_008,
+  url: "https://assets.mypolitics.pl/assets/library/edu/guide.pdf",
+};
+
 export const WithoutFile: Story = {};
 
 export const WithFile: Story = {
   args: {
-    guideUrl: "https://assets.mypolitics.pl/mypolitics/edu/poradnik.pdf",
+    guideFile: GUIDE_FILE,
   },
 };
 
 export const Phone: Story = {
   args: {
-    guideUrl: "https://assets.mypolitics.pl/mypolitics/edu/poradnik.pdf",
+    guideFile: GUIDE_FILE,
   },
   globals: { viewport: { value: "iphone6" } },
 };

@@ -7,6 +7,7 @@ import downloadIcon from "@/assets/icons/download.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { FORCED_COLORS_BORDER_CLASS_NAME } from "@/constants/forced-colors";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { getEduFileLabel } from "@/utils/edu/getEduFileLabel";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { EduGuideTeaserProps } from "./EduGuideTeaser.types";
@@ -20,9 +21,9 @@ import { EduGuideTeaserScenario } from "./EduGuideTeaserScenario/EduGuideTeaserS
 export const EduGuideTeaser = ({
   scenarios,
   guidePath,
-  guideUrl,
+  guideFile,
 }: EduGuideTeaserProps) => {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
   const headingId = useId();
 
   return (
@@ -55,15 +56,18 @@ export const EduGuideTeaser = ({
           <EduGuideTeaserScenario key={scenario.id} scenario={scenario} />
         ))}
       </ul>
-      {guideUrl && (
+      {guideFile?.url && (
         <Button
           asChild
           type="primary"
           variant="primary"
           className={`h-13 w-full gap-3 pr-5.5 pl-6 text-base leading-none font-bold lg:w-auto lg:self-start lg:justify-self-start ${FORCED_COLORS_BORDER_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
         >
-          <a href={guideUrl} download>
+          <a href={guideFile.url} download>
             <Trans>Pobierz poradnik</Trans>
+            <span className="font-normal">
+              {getEduFileLabel(guideFile, i18n.locale)}
+            </span>
             <span
               aria-hidden="true"
               className={`${BUTTON_ICON_MASK_CLASS_NAME} h-4 w-3.75 mask-contain`}
