@@ -54,7 +54,10 @@ export type MyQuizzesSort = "status" | "changed" | "title";
 
 // What the account part of the list is doing.
 export type MyQuizzesAccountState =
-  "signed-out" | "loading" | "ready" | "failed";
+  | "signed-out"
+  | "loading"
+  | "ready"
+  | "failed";
 
 export interface MyQuizzesState {
   isLoading: boolean; // until the drafts of this browser are read
@@ -123,7 +126,8 @@ export interface MyQuizPreview {
 // A quiz with neither (waiting for review or approved, on the account) is
 // only a card, with its menu.
 export type MyQuizAction =
-  { kind: "open"; to: string } | { kind: "copy"; quizId: string };
+  | { kind: "open"; to: string }
+  | { kind: "copy"; quizId: string };
 
 // A list entry as the grid's card or as the phone's row.
 export type MyQuizLayout = "card" | "row";
