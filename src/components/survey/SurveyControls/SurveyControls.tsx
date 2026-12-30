@@ -9,6 +9,7 @@ import { toTrimmedText } from "@/utils/text/toTrimmedText";
 import {
   BUTTON_CLASS_NAME,
   BUTTON_ICON_CLASS_NAME,
+  ICON_SIZE_CLASS_NAME,
 } from "./SurveyControls.constants";
 import type { SurveyControlsProps } from "./SurveyControls.types";
 import { SurveyControlsOptions } from "./SurveyControlsOptions/SurveyControlsOptions";
@@ -32,7 +33,7 @@ export const SurveyControls = ({
   const resetDialog = useResetDialog(onReset, isResetDisabled);
 
   return (
-    <div className="@container flex w-full items-center justify-between gap-2.5">
+    <div className="@container flex w-full items-center justify-between gap-1.5 min-[480px]:gap-2.5">
       <SurveyShortcutButton
         shortcut="ArrowLeft"
         hintPlacement="below"
@@ -46,7 +47,7 @@ export const SurveyControls = ({
       >
         <span
           aria-hidden="true"
-          className={`${BUTTON_ICON_CLASS_NAME} h-6 w-5.25`}
+          className={`${BUTTON_ICON_CLASS_NAME} h-5 w-4.5 min-[480px]:h-6 min-[480px]:w-5.25`}
           style={getIconMaskStyle(arrowLeftIcon)}
         />
       </SurveyShortcutButton>
@@ -56,7 +57,7 @@ export const SurveyControls = ({
         categoryName={categoryName}
         questionsLeft={questionsLeft}
       />
-      <div className="flex shrink-0 items-center gap-2.5">
+      <div className="flex shrink-0 items-center gap-1.5 min-[480px]:gap-2.5">
         {survey && <SurveyControlsOptions survey={survey} />}
         <SurveyShortcutButton
           shortcut="Backspace"
@@ -71,7 +72,7 @@ export const SurveyControls = ({
         >
           <span
             aria-hidden="true"
-            className={`${BUTTON_ICON_CLASS_NAME} size-6`}
+            className={`${BUTTON_ICON_CLASS_NAME} ${ICON_SIZE_CLASS_NAME}`}
             style={getIconMaskStyle(resetIcon)}
           />
         </SurveyShortcutButton>

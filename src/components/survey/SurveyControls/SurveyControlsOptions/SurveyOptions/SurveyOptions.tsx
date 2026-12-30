@@ -9,6 +9,7 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import {
   BUTTON_CLASS_NAME,
   BUTTON_ICON_CLASS_NAME,
+  ICON_SIZE_CLASS_NAME,
 } from "../../SurveyControls.constants";
 import type { SurveyOptionsProps } from "./SurveyOptions.types";
 import { isOptionsDialogLoadError } from "./utils/isOptionsDialogLoadError";
@@ -51,7 +52,7 @@ export const SurveyOptions = (options: SurveyOptionsProps) => {
       >
         <span
           aria-hidden="true"
-          className={`${BUTTON_ICON_CLASS_NAME} size-6`}
+          className={`${BUTTON_ICON_CLASS_NAME} ${ICON_SIZE_CLASS_NAME}`}
           style={getIconMaskStyle(cogIcon)}
         />
       </Button>

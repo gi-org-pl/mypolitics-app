@@ -59,7 +59,7 @@ describe("<SurveyControls />", () => {
       const options = screen.getByRole("button", { name: "Opcje" });
 
       expect(options.nextElementSibling).toBe(getResetButton());
-      expect(options).toHaveClass("size-12", "border-gi-dark-ash");
+      expect(options).toHaveClass("min-[480px]:size-12", "border-gi-dark-ash");
       expect(options).toHaveAttribute("aria-haspopup", "dialog");
     });
 
