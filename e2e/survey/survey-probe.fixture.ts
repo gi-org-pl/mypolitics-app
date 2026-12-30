@@ -1,16 +1,17 @@
 // A made-up survey of a study in the shape the API sends it: tagged, with no
 // orientations and no categories, so nothing can be calculated from its
-// answers. The study does not exist.
+// answers. Its answers are no steps of a scale, whatever they say. The study
+// does not exist.
 
 export const PROBE_ID = "7c1f0a52-3d84-4b6e-9f27-5a0e8d6b1c43";
 export const PROBE_NAME = "Przykładowe badanie";
 export const PROBE_TAG = "research-probe";
 
-const SCALE = [
-  { text: "Zdecydowanie tak", type: "STRONGLY_AGREE" },
-  { text: "Raczej tak", type: "AGREE" },
-  { text: "Raczej nie", type: "DISAGREE" },
-  { text: "Zdecydowanie nie", type: "STRONGLY_DISAGREE" },
+const ANSWERS = [
+  "Zdecydowanie tak",
+  "Raczej tak",
+  "Raczej nie",
+  "Zdecydowanie nie",
 ];
 
 const toQuestion = (id: string, text: string) => ({
@@ -18,11 +19,12 @@ const toQuestion = (id: string, text: string) => ({
   surveyId: PROBE_ID,
   text,
   explanation: null,
-  answerType: "AGREE_OR_DISAGREE",
+  answerType: "ONE_OF_MANY",
   status: "LIVE",
-  possibleAnswers: SCALE.map((answer, index) => ({
-    ...answer,
+  possibleAnswers: ANSWERS.map((answer, index) => ({
     id: `${id}-a${index + 1}`,
+    text: answer,
+    type: "CUSTOM",
     weight: 1,
     questionId: id,
     orientationIds: [] as string[],
