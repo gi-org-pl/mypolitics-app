@@ -46,6 +46,22 @@ describe("<AnswerCard />", () => {
     });
   });
 
+  describe("given an answer that moved the result on a map", () => {
+    it("points the way beside the words", () => {
+      drawCard({ effect: "w dół", effectAngle: 90 });
+
+      expect(screen.getByText("w dół")).toContainElement(
+        screen.getByTestId("effect-arrow"),
+      );
+    });
+
+    it("has no arrow where the effect has no direction", () => {
+      drawCard();
+
+      expect(screen.queryByTestId("effect-arrow")).toBeNull();
+    });
+  });
+
   describe("given a skipped question", () => {
     it("says so, with no mark", () => {
       const { container } = drawCard({ answer: undefined, kind: undefined });

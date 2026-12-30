@@ -6,7 +6,6 @@ import type {
   ResolvedNolanContributions,
 } from "@/types/results";
 
-import { getPathWindow } from "./getPathWindow";
 import { getZoomWindow } from "./getZoomWindow";
 
 // How the answers of a real result of the identity quiz built its position
@@ -82,66 +81,12 @@ export const RESULT_POSITION = { x: -0.1084, y: -0.1773 };
 
 export const RESULT_CONTRIBUTIONS: ResolvedNolanContributions = {
   arrows: RESULT_ARROWS,
-  window: getPathWindow({
-    arrows: RESULT_ARROWS,
-    position: RESULT_POSITION,
-  }),
+  window: getZoomWindow([
+    { x: 0, y: 0 },
+    ...RESULT_ARROWS.map(({ to }) => to),
+    RESULT_POSITION,
+  ]),
   position: RESULT_POSITION,
-  horizontal: {
-    answers: [
-      {
-        questionNumber: 79,
-        categoryId: "Gospodarka",
-        thesis:
-          "Państwo powinno zapewnić każdemu wszystko, co jest potrzebne do godnego życia.",
-        answer: "Zdecydowanie za",
-        move: -0.0896,
-      },
-      {
-        questionNumber: 75,
-        categoryId: "Gospodarka",
-        thesis: "Polska powinna finansować publiczną ochronę zdrowia.",
-        answer: "Częściowo przeciw",
-        move: 0.0882,
-      },
-      {
-        questionNumber: 67,
-        categoryId: "Gospodarka",
-        thesis:
-          "Ulgi podatkowe są lepszym rozwiązaniem niż wspieranie zasiłkami socjalnymi.",
-        answer: "Zdecydowanie przeciw",
-        move: -0.0597,
-      },
-    ],
-    tiedCount: 0,
-  },
-  vertical: {
-    answers: [
-      {
-        questionNumber: 18,
-        categoryId: "Światopogląd",
-        thesis: "Związki zawodowe powinny zostać zlikwidowane.",
-        answer: "Zdecydowanie za",
-        move: 0.0297,
-      },
-      {
-        questionNumber: 19,
-        categoryId: "Światopogląd",
-        thesis:
-          "Ludzie pełniący ważne funkcje społeczne (np. lekarze, prawnicy) zasługują na lepsze traktowanie lub przywileje.",
-        answer: "Zdecydowanie za",
-        move: 0.0297,
-      },
-      {
-        questionNumber: 26,
-        categoryId: "Światopogląd",
-        thesis: "Polska jest miejscem tylko dla polskiej kultury.",
-        answer: "Zdecydowanie za",
-        move: 0.0297,
-      },
-    ],
-    tiedCount: 1,
-  },
 };
 
 // A result whose compass questions were all skipped: nothing moved.
@@ -157,8 +102,6 @@ export const NOTHING_MOVED: ResolvedNolanContributions = {
   })),
   window: getZoomWindow([{ x: 0, y: 0 }]),
   position: { x: 0, y: 0 },
-  horizontal: { answers: [], tiedCount: 0 },
-  vertical: { answers: [], tiedCount: 0 },
 };
 
 // A result at an extreme of the map, reached by one category's arrow from
@@ -183,29 +126,7 @@ const atAnExtreme = (
   ],
   window: getZoomWindow([{ x: 0, y: 0 }, position]),
   position,
-  horizontal: { answers: [], tiedCount: 0 },
-  vertical: { answers: [], tiedCount: 0 },
 });
 
 export const AT_THE_TOP_RIGHT = atAnExtreme({ x: 1, y: 1 });
 export const AT_THE_BOTTOM_LEFT = atAnExtreme({ x: -1, y: -1 });
-
-// The uncertainty region of that result: a smooth ring of 12 points around
-// the position, wider across than up and down, as a spread result gives.
-export const RESULT_REGION: CompassPlanePoint[] = Array.from(
-  { length: 12 },
-  (_, index) => {
-    const angle = (index / 12) * 2 * Math.PI;
-
-    return {
-      x: Number((RESULT_POSITION.x + 0.24 * Math.cos(angle)).toFixed(4)),
-      y: Number((RESULT_POSITION.y + 0.17 * Math.sin(angle)).toFixed(4)),
-    };
-  },
-);
-
-// The result with its region: the zoom window holds the region too.
-export const RESULT_WITH_REGION: ResolvedNolanContributions = {
-  ...RESULT_CONTRIBUTIONS,
-  window: getPathWindow(RESULT_CONTRIBUTIONS, RESULT_REGION),
-};

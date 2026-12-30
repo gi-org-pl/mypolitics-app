@@ -1,6 +1,10 @@
 import { expect, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
+import {
+  europeanElectionSectionsFixture,
+  europeanElectionSurveyFixture,
+} from "../survey/survey-european-election.fixture";
 import { ADMIN_SURVEYS, mockAdminApi } from "./mockAdminApi";
 import {
   mockAdminQuizApi,
@@ -105,6 +109,52 @@ test.describe("Feature: The review of a quiz", () => {
       await expect(
         page.getByRole("heading", { name: "Nie ma takiego quizu" }),
       ).toBeVisible();
+    });
+  });
+
+  test("Scenario: A reviewer draws example results of a quiz", async ({
+    page,
+  }) => {
+    const sent: string[] = [];
+    const panel = page.getByRole("tabpanel", { name: "Wyniki" });
+    const readResult = () => panel.innerText();
+
+    await test.step("Given a quiz with results open in the panel", async () => {
+      await mockAdminApi(page);
+      await mockAdminQuizApi(page, WAITING.id, {
+        quiz: europeanElectionSurveyFixture,
+        sections: europeanElectionSectionsFixture,
+      });
+      await page.goto(`/admin/quizzes/${WAITING.id}`);
+      await expect(
+        page.getByRole("tabpanel", { name: "Ustawienia" }),
+      ).toBeVisible();
+      page.on("request", (request) => {
+        if (/\/v1\/(result|survey)/.test(request.url()))
+          sent.push(request.url());
+      });
+    });
+
+    await test.step("When they open its results", async () => {
+      await page.getByRole("tab", { name: "Wyniki" }).click();
+    });
+
+    await test.step("Then they see a whole result, at an address of its own", async () => {
+      await expect(panel.getByRole("heading").first()).toBeVisible();
+      await expect(page).toHaveURL(/\?view=results$/);
+    });
+
+    await test.step("When they draw until the result is another one", async () => {
+      const first = await readResult();
+
+      await expect(async () => {
+        await panel.getByRole("button", { name: "Losuj wynik" }).click();
+        expect(await readResult()).not.toBe(first);
+      }).toPass();
+    });
+
+    await test.step("Then nothing was asked of the API", () => {
+      expect(sent).toEqual([]);
     });
   });
 

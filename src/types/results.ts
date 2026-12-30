@@ -88,13 +88,6 @@ export interface CategoryArrow {
   vertical: CompassAxisMove | null;
 }
 
-// The answers that moved the taker most along one axis, and how many more
-// moved it exactly as much as the last of them.
-export interface TopAnswers {
-  steps: ContributionStep[];
-  tiedCount: number;
-}
-
 // The part of the map a zoomed view shows: a square around a centre, half
 // as wide as `half`, magnified `scale` times.
 export interface CompassZoomWindow {
@@ -103,36 +96,19 @@ export interface CompassZoomWindow {
   scale: number;
 }
 
-// A category's arrow as the dialog draws it: with the category's name and
+// A category's arrow as the scene draws it: with the category's name and
 // its colour.
 export interface ResolvedCategoryArrow extends CategoryArrow {
   categoryName: string;
   color: string; // a CSS colour, the category's place in the quiz picks it
 }
 
-// An answer that moved the taker along an axis, as the dialog lists it.
-export interface ResolvedContributionAnswer {
-  questionNumber: number;
-  categoryId?: string; // the question's category; absent for a question without one
-  thesis: string; // the question's text
-  answer: string; // the text of the taker's answer
-  move: number; // signed: below 0 towards the axis's start pole
-}
-
-export interface ResolvedTopAnswers {
-  answers: ResolvedContributionAnswer[];
-  tiedCount: number;
-}
-
 // How the answers of a result built its compass position: the arrows of the
-// categories, the window of the zoomed map, where the path ends, and the
-// answers that moved the taker most along each axis.
+// categories, the window of the zoomed map, and where the path ends.
 export interface ResolvedNolanContributions {
   arrows: ResolvedCategoryArrow[];
   window: CompassZoomWindow;
   position: CompassPlanePoint;
-  horizontal: ResolvedTopAnswers;
-  vertical: ResolvedTopAnswers;
 }
 
 export type ResultModuleType =

@@ -49,6 +49,21 @@ export const Two: Story = {
   args: { things: toThings(SCENE_TRAITS).slice(0, 2) },
 };
 
+// Numbered in their colours, with the whole before them and an empty place
+// last.
+export const Numbered: Story = {
+  args: {
+    label: "Kategorie pytań",
+    things: [
+      { id: "all", name: "Cały wynik", hasPicture: false },
+      { id: "transport", name: "Transport", number: 1, color: "#ad3f73" },
+      { id: "buildings", name: "Zabudowa", number: 2, color: "#0b7285" },
+      { id: "past", name: "Zabytki", hasPicture: false, isMissing: true },
+    ],
+    picked: "transport",
+  },
+};
+
 // More than the rows show at once: from the tablet up they scroll.
 export const Many: Story = {
   args: { things: toThings(MANY_TRAITS) },

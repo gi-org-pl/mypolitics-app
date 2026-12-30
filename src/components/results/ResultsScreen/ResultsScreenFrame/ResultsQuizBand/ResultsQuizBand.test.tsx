@@ -67,6 +67,18 @@ describe("<ResultsQuizBand />", () => {
       expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     });
 
+    it("draws the card with the tags of the quiz", async () => {
+      vi.mocked(drawShortResultsCard).mockResolvedValue(new Blob());
+      renderBand({ ...picture, tags: ["funding-fm"] });
+      await pressDownload();
+
+      await vi.waitFor(() =>
+        expect(drawShortResultsCard).toHaveBeenCalledWith(
+          expect.objectContaining({ tags: ["funding-fm"] }),
+        ),
+      );
+    });
+
     it("cannot be pressed again while the picture is made", async () => {
       vi.mocked(drawShortResultsCard).mockReturnValue(
         new Promise(() => undefined),

@@ -1,118 +1,90 @@
-import { useLingui } from "@lingui/react";
+import { useLingui } from "@lingui/react/macro";
+import { useContext, useRef, useState } from "react";
 
+import { AnswersStage } from "@/components/results/AnswersStage/AnswersStage";
 import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
-import { NolanMap } from "@/components/results/NolanMap/NolanMap";
-import { NolanSceneTitle } from "@/components/results/NolanSceneTitle/NolanSceneTitle";
-import { OwnPlace } from "@/components/results/OwnPlace/OwnPlace";
-import { SceneStage } from "@/components/results/SceneStage/SceneStage";
+import { ThingPicker } from "@/components/results/ThingPicker/ThingPicker";
+import { ResultSourceContext } from "@/utils/module-scene/resultSourceContext";
 import { getAxisValues } from "@/utils/results/compass/getAxisValues";
-import { getMapPoint } from "@/utils/results/compass/getMapPoint";
-import { getQuadrantColor } from "@/utils/results/compass/getQuadrantColor";
 import { toNolanChartProps } from "@/utils/results/compass/toNolanChartProps";
-import { hasPlaceNames } from "@/utils/results/compass-title/hasPlaceNames";
-import { useMapDescription } from "@/utils/results/compass-title/useMapDescription";
 import { useNolanTitle } from "@/utils/results/compass-title/useNolanTitle";
 import { getNolanPosition } from "@/utils/results/getNolanPosition";
-import { toSingleLine } from "@/utils/text/toSingleLine";
-import { LEVEL_LINES, REST_LINE } from "./NolanScene.constants";
-import { NolanSceneRow } from "./NolanSceneRow/NolanSceneRow";
-import { PointHandle } from "./PointHandle/PointHandle";
-import { moveAxis } from "./utils/moveAxis";
-import { stepPoint } from "./utils/stepPoint";
-import { useScenePoint } from "./utils/useScenePoint";
+
+import { CompassToy } from "./CompassToy/CompassToy";
+import { WHOLE_RESULT_ID } from "./NolanScene.constants";
+import { getCategoryThings } from "./utils/getCategoryThings";
+import { getCompassAnswers } from "./utils/getCompassAnswers";
+import { useCompassWords } from "./utils/useCompassWords";
+import { useMoveGroups } from "./utils/useMoveGroups";
+import { useWalk } from "./utils/useWalk";
 
 interface NolanSceneProps {
   module: ResolvedModuleOf<"nolan_chart">;
 }
 
-// The compass to play with: the person's own point can be moved over the
-// map, and the quadrant, its name and the two axes follow by the rule of the
-// result. A dotted line leads back to where the result was.
+// The place on the compass and the way to it in one: the point walks from the
+// centre to the result, category by category, and beside it are the answers
+// that moved it. A picked category keeps its arrow, and the others step back.
 export const NolanScene = ({ module }: NolanSceneProps) => {
-  const { i18n } = useLingui();
+  const { t } = useLingui();
+  const source = useContext(ResultSourceContext);
+  const listRef = useRef<HTMLElement>(null);
+  const [picked, setPicked] = useState<string>(WHOLE_RESULT_ID);
+  const { contributions } = module;
   const chart = toNolanChartProps(module);
-  const own = getNolanPosition(
+  const position = getNolanPosition(
     getAxisValues(chart.horizontal),
     getAxisValues(chart.vertical),
   );
-  const { point, isMoved, isAtOwn, move, setIsHeld, paceStyle } = useScenePoint(
-    own ?? undefined,
-  );
-  // An axis along which the point was not moved keeps the percents of the card.
-  const horizontal =
-    point.x === own?.x ? chart.horizontal : moveAxis(chart.horizontal, point.x);
-  const vertical =
-    point.y === own?.y ? chart.vertical : moveAxis(chart.vertical, point.y);
-  const position = getNolanPosition(
-    getAxisValues(horizontal),
-    getAxisValues(vertical),
-  );
-  const title = useNolanTitle(position, chart.quadrants, chart.centreName);
-  const horizontalName = toSingleLine(horizontal.name);
-  const verticalName = toSingleLine(vertical.name);
-  const description = useMapDescription({
-    title: title.name,
-    horizontalName,
-    verticalName,
+  const { name: place } = useNolanTitle(
     position,
-  });
+    chart.quadrants,
+    chart.centreName,
+  );
+  const arrows = contributions?.arrows ?? [];
+  const category = arrows.find(({ categoryId }) => categoryId === picked);
+  const walk = useWalk(arrows);
+  const groups = useMoveGroups(
+    getCompassAnswers(source, module).filter(
+      ({ categoryId }) => !category || categoryId === picked,
+    ),
+    contributions?.position ?? { x: 0, y: 0 },
+  );
+  const words = useCompassWords({ place, arrows, category, source });
+  const hasList = source?.isOwn && source.result.answers.length > 0;
 
-  if (!own || !position) return null;
-
-  const color = getQuadrantColor(chart.quadrants, position);
+  if (!position) return null;
 
   return (
-    <div style={paceStyle}>
-      <SceneStage
-        toy={
-          <div className="mx-auto flex w-full max-w-md min-w-0 flex-col gap-4 px-2 md:px-0">
-            {hasPlaceNames(chart.quadrants, chart.centreName) && (
-              <NolanSceneTitle {...title} />
-            )}
-            <NolanMap
-              description={description}
-              horizontalName={horizontalName}
-              verticalName={verticalName}
-              quadrants={chart.quadrants}
-              position={position}
-              trail={isMoved ? [own, point] : undefined}
-              region={isAtOwn ? chart.region : undefined}
-              otherPosition={null}
-            >
-              {isMoved && <OwnPlace place={getMapPoint(own)} />}
-              <PointHandle
-                point={point}
-                description={description}
-                onMove={move}
-                onHoldChange={setIsHeld}
-              />
-            </NolanMap>
-          </div>
-        }
-        controls={
-          <>
-            <NolanSceneRow
-              axis={horizontal}
-              direction="horizontal"
-              coordinate={position.x}
-              lean={position.poles.horizontal}
-              color={color}
-              axisScale={module.axisScale}
-              onStep={(x) => move(stepPoint(point, { x }))}
-            />
-            <NolanSceneRow
-              axis={vertical}
-              direction="vertical"
-              coordinate={position.y}
-              lean={position.poles.vertical}
-              color={color}
-              axisScale={module.axisScale}
-              onStep={(y) => move(stepPoint(point, { y }))}
-            />
-          </>
-        }
-        line={i18n._(isMoved ? LEVEL_LINES[position.level] : REST_LINE)}
-      />
-    </div>
+    <AnswersStage
+      picker={
+        hasList && (
+          <ThingPicker
+            label={t`Kategorie pytań`}
+            things={[
+              { id: WHOLE_RESULT_ID, name: t`Cały wynik`, hasPicture: false },
+              ...getCategoryThings(arrows),
+            ]}
+            picked={picked}
+            onPick={setPicked}
+          />
+        )
+      }
+      toy={
+        <CompassToy
+          chart={chart}
+          title={place}
+          position={position}
+          contributions={contributions}
+          pickedId={category?.categoryId}
+          walk={walk}
+        />
+      }
+      picked={picked}
+      {...words}
+      groups={hasList ? groups : []}
+      listRef={listRef}
+      play={{ tosses: [], isSettled: !walk.isWalking }}
+    />
   );
 };

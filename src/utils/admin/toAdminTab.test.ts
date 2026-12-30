@@ -6,6 +6,7 @@ describe("toAdminTab()", () => {
   it.each([
     ["/admin/accounts", "accounts"],
     ["/admin/accounts/abc", "accounts"],
+    ["/admin/statistics", "statistics"],
     ["/admin/quizzes", "quizzes"],
     ["/admin/quizzes/abc", "quizzes"],
     ["/admin", "quizzes"],

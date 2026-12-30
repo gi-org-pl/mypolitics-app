@@ -1365,6 +1365,79 @@ test.describe("Feature: Questionnaire checkpoints - halfway through", () => {
     });
   });
 
+  test("Scenario: The options of the quiz turn checkpoints off and on again", async ({
+    page,
+  }) => {
+    const toggleCheckpoints = async (areOn: boolean) => {
+      await getButton(page, "Opcje").click();
+
+      const dialog = page.getByRole("dialog", { name: "Opcje quizu" });
+      const option = dialog.getByRole("switch", {
+        name: "Checkpointy między pytaniami",
+      });
+
+      await expect(option).toBeChecked({ checked: !areOn });
+      await option.click();
+      await expect(option).toBeChecked({ checked: areOn });
+      await page.keyboard.press("Escape");
+      await expect(dialog).toHaveCount(0);
+      await expect(getButton(page, "Opcje")).toBeFocused();
+    };
+
+    await test.step("Given a user opened the nine-question quiz, with nothing saved yet", async () => {
+      await openCheckpointQuiz(page);
+      await expect(
+        page.getByText("Zapis w tej przeglądarce", { exact: true }),
+      ).toBeVisible();
+    });
+
+    await test.step("When they turn checkpoints off in the options and answer the first five questions", async () => {
+      await toggleCheckpoints(false);
+      await answerQuestions(
+        page,
+        CHECKPOINT_QUESTIONS,
+        midpoint,
+        "Częściowo za",
+      );
+    });
+
+    await test.step("Then no checkpoint stops them and the answers are said to be saved", async () => {
+      await expectQuestion(page, sixthQuestion);
+      await expect(getCheckpoint(page)).toHaveCount(0);
+      await expect(
+        page.getByText("Zapisano w tej przeglądarce", { exact: true }).first(),
+      ).toBeVisible();
+    });
+
+    await test.step("When they turn checkpoints on again", async () => {
+      await toggleCheckpoints(true);
+    });
+
+    await test.step("Then they stay on the question", async () => {
+      await expectQuestion(page, sixthQuestion);
+      await expect(getCheckpoint(page)).toHaveCount(0);
+    });
+
+    await test.step("When they start over and answer the first five questions", async () => {
+      await getButton(page, "Zacznij od nowa").click();
+      await page
+        .getByRole("dialog", { name: "Rozpocząć od nowa?" })
+        .getByRole("button", { name: "Resetuj quiz" })
+        .click();
+      await expectQuestion(page, CHECKPOINT_QUESTIONS[0]);
+      await answerQuestions(
+        page,
+        CHECKPOINT_QUESTIONS,
+        midpoint,
+        "Częściowo za",
+      );
+    });
+
+    await test.step("Then the checkpoint is back", async () => {
+      await expect(getCheckpoint(page)).toBeVisible();
+    });
+  });
+
   test("Scenario: Turning checkpoints off holds for the session and after a reset", async ({
     page,
   }) => {

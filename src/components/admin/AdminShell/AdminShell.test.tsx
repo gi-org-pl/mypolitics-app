@@ -19,13 +19,14 @@ describe("<AdminShell />", () => {
       ).toBeInTheDocument();
       expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual([
         "Quizy",
+        "Statystyki",
         "Konta",
       ]);
       expect(screen.getByRole("tabpanel")).toHaveTextContent("Lista");
     });
   });
 
-  describe("given a reviewer, with the quizzes only", () => {
+  describe("given one part only", () => {
     it("shows the heading and the part, without tabs", () => {
       renderWithI18n(
         <AdminShell tab="quizzes" tabs={["quizzes"]} onTabChange={vi.fn()}>

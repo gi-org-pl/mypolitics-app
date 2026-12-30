@@ -13,6 +13,15 @@ export const SHARE_IMAGE_TYPE = "image/png";
 export const SHARE_IMAGE_NAME_MAX_LINES = 2;
 export const SHARE_IMAGE_DESCRIPTION_MAX_LINES = 3;
 
+// The same for a quiz that several programmes paid for: their signs take the
+// place of a line.
+export const SHARE_IMAGE_DESCRIPTION_SHORT_MAX_LINES = 2;
+
+// The height of the signs of a programme that paid for the quiz, in px, alone
+// and one above another; NIW-CRSO wants 70 at least.
+export const SHARE_IMAGE_FUNDING_HEIGHT = 80;
+export const SHARE_IMAGE_FUNDING_STACKED_HEIGHT = 72;
+
 // The myPolitics brand colours the image uses (`--color-mp-*` of
 // `src/index.css`): the image is drawn outside the browser, so it cannot read
 // the CSS tokens.
@@ -21,6 +30,7 @@ export const SHARE_IMAGE_COLORS = {
   darkBlue: "#00718f",
   lightBlue: "#00b3db",
   background: "#f2f8fa",
+  white: "#ffffff",
 } as const;
 
 // Poppins, in two faces: its Latin subset, and its Latin Extended subset for

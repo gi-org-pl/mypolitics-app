@@ -98,6 +98,13 @@ describe("toQuizListEntry()", () => {
       expect(entry.specialTags).toEqual([]);
     });
 
+    it("carries them apart, for the share image of the quiz", () => {
+      expect(
+        read({ tags: ["history", "funding-fm", "funding-proo"] }).fundingTags,
+      ).toEqual(["funding-fm", "funding-proo"]);
+      expect(read({ tags: ["history"] })).not.toHaveProperty("fundingTags");
+    });
+
     it("keeps its other tags", () => {
       const entry = read({ tags: ["funding-fm", "edu-programme", "history"] });
 

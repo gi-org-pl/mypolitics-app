@@ -36,6 +36,25 @@ describe("<ThingChip />", () => {
     });
   });
 
+  describe("given a numbered thing", () => {
+    it("has the number in place of the picture, and keeps its name", () => {
+      const { chip } = drawChip({ number: 3, color: "#c0632b" });
+
+      expect(screen.getByTestId("category-number")).toHaveTextContent("3");
+      expect(chip).toHaveAccessibleName("Rower");
+      expect(chip.querySelector("svg, img")).toBeNull();
+    });
+  });
+
+  describe("given a thing with no picture", () => {
+    it("is its name alone", () => {
+      const { chip } = drawChip({ hasPicture: false });
+
+      expect(chip.children).toHaveLength(1);
+      expect(chip).toHaveTextContent("Rower");
+    });
+  });
+
   describe("given the picked thing", () => {
     it("says so", () => {
       expect(drawChip({}, true).chip).toHaveAttribute("aria-pressed", "true");

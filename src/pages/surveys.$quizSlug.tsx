@@ -8,6 +8,7 @@ import {
 import { HeroAddressRedirect } from "@/components/quiz/HeroAddressRedirect/HeroAddressRedirect";
 import { Error404 } from "@/components/shared/Error404/Error404";
 import { SurveyDebug } from "@/components/survey/SurveyDebug/SurveyDebug";
+import { SurveyInfo } from "@/components/survey/SurveyInfo/SurveyInfo";
 import { SurveyQuestionnaire } from "@/components/survey/SurveyQuestionnaire/SurveyQuestionnaire";
 import { SITE_NAME } from "@/constants/document";
 import { PATHS } from "@/constants/paths";
@@ -141,6 +142,13 @@ export default function SurveyPage() {
           navigate(PATHS.survey(surveyId, searchParams), { replace: true })
         }
       />
+      {/* The line stands in the space the column keeps at its end, so a page
+          that fitted a desktop screen still does. */}
+      {load.status === SurveyLoadStatus.Ready && (
+        <div className="mt-2 empty:hidden md:last:-mb-13">
+          <SurveyInfo survey={load.survey} />
+        </div>
+      )}
       {load.status === SurveyLoadStatus.Ready && (
         <SurveyDebug survey={load.survey} />
       )}

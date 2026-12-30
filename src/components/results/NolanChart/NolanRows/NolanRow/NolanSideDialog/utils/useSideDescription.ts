@@ -21,8 +21,8 @@ export const useSideDescription = (
 
   const percent = Math.round(value);
   const total = axisName
-    ? t`Po tej stronie osi „${axisName}” masz ${percent}% możliwych punktów.`
-    : t`Po tej stronie osi masz ${percent}% możliwych punktów.`;
+    ? t`Po tej stronie osi „${axisName}” wynik to ${percent}% możliwych punktów.`
+    : t`Po tej stronie osi wynik to ${percent}% możliwych punktów.`;
 
   return isSumOfInfluences
     ? `${total} ${t`Wpływ poszczególnych orientacji na oś sumuje się do tej liczby.`}`

@@ -45,6 +45,11 @@ export const LongNames: Story = {
   args: { results: longNamesShortResults },
 };
 
+// A quiz of the Youth Fund: the signs are on the card, so in its picture too.
+export const YouthFund: Story = {
+  args: { tags: ["world", "funding-fm"] },
+};
+
 // The result is still being read.
 export const Loading: Story = {
   args: { results: undefined },

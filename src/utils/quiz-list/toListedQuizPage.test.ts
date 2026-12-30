@@ -36,6 +36,14 @@ describe("toListedQuizPage()", () => {
     });
   });
 
+  describe("given a quiz a programme paid for", () => {
+    it("carries its funding tags", () => {
+      expect(
+        toListedQuizPage({ ...QUIZ, fundingTags: ["funding-fm"] }).fundingTags,
+      ).toEqual(["funding-fm"]);
+    });
+  });
+
   describe("given a quiz without one", () => {
     it.each([undefined, " "])("names the quiz in a sentence (%j)", (text) => {
       const { description } = toListedQuizPage({ ...QUIZ, description: text });

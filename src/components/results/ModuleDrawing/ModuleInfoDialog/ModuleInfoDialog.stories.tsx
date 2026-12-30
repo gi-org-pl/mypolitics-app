@@ -13,6 +13,18 @@ import {
   OTHER_AXIS_SOURCE,
   UNANSWERED_AXIS_SOURCE,
 } from "@/utils/module-scene/axisSource.fixtures";
+import {
+  COMPASS_SOURCE,
+  OTHER_COMPASS_SOURCE,
+  SOURCE_COMPASS,
+} from "@/utils/module-scene/compassSource.fixtures";
+import {
+  MULTI_AXIS_SOURCE,
+  OTHER_MULTI_AXIS_SOURCE,
+  SOURCE_MANY_AXES,
+  SOURCE_MULTI_AXIS,
+  SOURCE_ONE_GROUP,
+} from "@/utils/module-scene/multiAxisSource.fixtures";
 import { QuizVoiceContext } from "@/utils/module-scene/quizVoiceContext";
 import {
   OTHER_RANKING_SOURCE,
@@ -33,8 +45,6 @@ import {
   SCENE_CATEGORY_RANKING,
   SCENE_COMPASS,
   SCENE_LOW_ARCHETYPE,
-  SCENE_MULTI_AXIS,
-  SCENE_ONE_GROUP,
   SCENE_RANKING,
   SCENE_SINGLE_AXIS,
   SCENE_TRAITS,
@@ -87,7 +97,7 @@ const meta = {
   title: "Results/ModuleInfoDialog",
   component: ModuleInfoDialog,
   args: {
-    module: describeModule(SCENE_COMPASS, DESCRIPTIONS.compass),
+    module: describeModule(SOURCE_COMPASS, DESCRIPTIONS.compass),
     isOpen: true,
     onClose: fn(),
   },
@@ -97,27 +107,52 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Compass: Story = {};
+export const Compass: Story = { render: renderOver(COMPASS_SOURCE) };
+
+// One category of questions: its arrow and its answers alone.
+export const CompassCategory: Story = {
+  ...Compass,
+  play: async () => {
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Transport" }),
+    );
+  },
+};
+
+// Somebody else's result shows the way of the point, never the answers.
+export const CompassOfSomebodyElse: Story = {
+  render: renderOver(OTHER_COMPASS_SOURCE),
+};
+
+// The place alone: nobody knows which answers led to it.
+export const CompassWithoutAnswers: Story = {
+  args: { module: describeModule(SCENE_COMPASS, DESCRIPTIONS.compass) },
+};
 
 export const CompassShortDescription: Story = {
-  args: { module: describeModule(SCENE_COMPASS, DESCRIPTIONS.short) },
+  ...Compass,
+  args: { module: describeModule(SOURCE_COMPASS, DESCRIPTIONS.short) },
 };
 
 export const CompassLongDescription: Story = {
-  args: { module: describeModule(SCENE_COMPASS, DESCRIPTIONS.long) },
+  ...Compass,
+  args: { module: describeModule(SOURCE_COMPASS, DESCRIPTIONS.long) },
 };
 
 // On the results of a quiz the words are its author's, under their name.
 export const CompassNamedAuthor: Story = {
   render: (args) => (
-    <QuizVoiceContext value={{ name: "Miasto dla ludzi" }}>
-      <ModuleInfoDialog {...args} />
-    </QuizVoiceContext>
+    <ResultSourceContext value={COMPASS_SOURCE}>
+      <QuizVoiceContext value={{ name: "Miasto dla ludzi" }}>
+        <ModuleInfoDialog {...args} />
+      </QuizVoiceContext>
+    </ResultSourceContext>
   ),
 };
 
 export const CompassWithoutDescription: Story = {
-  args: { module: describeModule(SCENE_COMPASS) },
+  ...Compass,
+  args: { module: describeModule(SOURCE_COMPASS) },
 };
 
 export const DoubleAxis: Story = {
@@ -314,22 +349,30 @@ export const TraitsNoneEarned: Story = {
 };
 
 export const MultiAxis: Story = {
-  args: { module: describeModule(SCENE_MULTI_AXIS, DESCRIPTIONS.multiAxis) },
+  args: { module: describeModule(SOURCE_MULTI_AXIS, DESCRIPTIONS.multiAxis) },
+  render: renderOver(MULTI_AXIS_SOURCE),
 };
 
 // The axes of a module with one group have no titles, only their sides.
 export const MultiAxisOneGroup: Story = {
-  args: { module: describeModule(SCENE_ONE_GROUP) },
+  args: { module: describeModule(SOURCE_ONE_GROUP) },
+  render: renderOver(MULTI_AXIS_SOURCE),
 };
 
-// Something in the scene was changed: the way back to the result is there.
-export const Changed: Story = {
-  args: { module: describeModule(SCENE_MULTI_AXIS, DESCRIPTIONS.multiAxis) },
+// More axes than a phone shows at once, with one far in the row picked.
+export const MultiAxisMany: Story = {
+  args: { module: describeModule(SOURCE_MANY_AXES, DESCRIPTIONS.multiAxis) },
+  render: renderOver(MULTI_AXIS_SOURCE),
   play: async () => {
     await userEvent.click(
-      await screen.findByRole("button", { name: "Zdecydowanie przeciw" }),
+      await screen.findByRole("button", { name: "Kamienice / Wieżowce" }),
     );
   },
+};
+
+export const MultiAxisOfSomebodyElse: Story = {
+  ...MultiAxis,
+  render: renderOver(OTHER_MULTI_AXIS_SOURCE),
 };
 
 // Opened from a button and closed again, as a reader does it.

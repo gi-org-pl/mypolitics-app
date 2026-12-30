@@ -17,7 +17,7 @@ export const SingleAxisIllustration = () => {
   return (
     <div
       role="img"
-      aria-label={t`Pasek wypełnia się do Twojego wyniku na osi.`}
+      aria-label={t`Pasek wypełnia się do wyniku na osi.`}
       className="w-full min-w-0"
     >
       <UniversalAxis

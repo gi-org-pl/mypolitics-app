@@ -5,13 +5,12 @@ import { SceneDialog } from "@/components/results/SceneDialog/SceneDialog";
 import { useOpeningCount } from "@/utils/module-scene/useOpeningCount";
 import { toTrimmedText } from "@/utils/text/toTrimmedText";
 import { ModuleExplanation } from "./ModuleExplanation/ModuleExplanation";
-import { STILL_SCENE_TYPES } from "./ModuleInfoDialog.constants";
 import type { ModuleInfoDialogProps } from "./ModuleInfoDialog.types";
 import { getModuleExplanation } from "./utils/getModuleExplanation";
 import { useModuleScene } from "./utils/useModuleScene";
 
-// The explanation of a module: a scene in which the person's own module can
-// be played with and the quiz's author says their words, or - for a module
+// The explanation of a module: a scene that shows how the answers made the
+// person's own result and where the quiz's author says their words, or - for a module
 // without a scene or without values, and when the script could not be loaded -
 // an illustration with the texts under it. Beside a scene the explanation of
 // the type stays for assistive technology alone. The body is drawn anew every
@@ -37,7 +36,6 @@ export const ModuleInfoDialog = ({
       descriptionId={descriptionId}
       note={description}
       isWide={Boolean(Scene)}
-      isStill={STILL_SCENE_TYPES.has(module.type)}
       isOpen={isOpen}
       onClose={onClose}
     >
