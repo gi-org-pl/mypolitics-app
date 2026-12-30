@@ -5,7 +5,7 @@ import { getSurveyReview } from "@/services/admin/client/getSurveyReview";
 import type { AdminQuizState } from "@/types/admin";
 import { toAdminRefusal } from "@/utils/admin/access/toAdminRefusal";
 
-import { readTakesOverAddress } from "./readTakesOverAddress";
+import { readTakenOverAddress } from "./readTakenOverAddress";
 
 // A quiz for its review: its status, its type, the last note of a reviewer,
 // its tags and its owner from its review state (the quiz itself does not carry them), and its
@@ -39,7 +39,7 @@ export const readAdminQuiz = async (
     reviewNote: review.item.reviewNote,
     tags: review.item.tags,
     ownerAccountId: review.item.ownerAccountId,
-    takesOverAddress: await readTakesOverAddress(
+    takenOverAddress: await readTakenOverAddress(
       http,
       quiz.details.slugs.length === 0
         ? review.item.previousVersionId

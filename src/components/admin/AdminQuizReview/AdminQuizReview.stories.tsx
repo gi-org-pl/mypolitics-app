@@ -101,11 +101,14 @@ export const VersionsOpen: Story = {
 export const WithoutAddress: Story = { args: toArgs("waiting-1") };
 
 // A new version without an address of its own gets the one of the published
-// version, so it can be published.
+// version, so it shows it and can be published.
 export const NewVersion: Story = {
   args: {
     ...toArgs("waiting-1"),
-    state: { ...toReviewedQuiz("waiting-1"), takesOverAddress: true },
+    state: {
+      ...toReviewedQuiz("waiting-1"),
+      takenOverAddress: { slugs: ["quiz-przed-zmiana"] },
+    },
     versions: toReviewedVersions(2).map((version, index) =>
       index === 0 ? { ...version, id: "waiting-1" } : version,
     ),

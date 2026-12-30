@@ -204,9 +204,13 @@ test.describe("Feature: The quizzes of the moderation panel", () => {
       await page.goto("/admin/quizzes?status=all");
     });
 
-    await test.step("Then the versions take one row, marked with the new one", async () => {
+    await test.step("Then the versions take one row, marked with the new one, with the address it takes over", async () => {
       await expect(getListedQuizzes(page)).toHaveCount(1);
       await expect(page.getByText("Nowa wersja")).toBeVisible();
+      await expect(
+        page.getByText("kompas-wartosci", { exact: true }),
+      ).toBeVisible();
+      await expect(page.getByText("Brak adresu")).toHaveCount(0);
     });
 
     await test.step("When they open the versions and choose the one people take", async () => {

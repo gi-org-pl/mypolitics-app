@@ -30,6 +30,19 @@ describe("matchesAdminQuizFilters()", () => {
     });
   });
 
+  describe("given a new version", () => {
+    it("is found by the address it takes over", () => {
+      const quiz = createAdminQuiz({ slugs: [], takenOverSlugs: ["miasto"] });
+
+      expect(
+        matchesAdminQuizFilters(quiz, {
+          ...DEFAULT_ADMIN_QUIZ_FILTERS,
+          query: "miasto",
+        }),
+      ).toBe(true);
+    });
+  });
+
   describe("given one group it does not meet", () => {
     it.each<Partial<AdminQuizFilters>>([
       { tab: "approved" },

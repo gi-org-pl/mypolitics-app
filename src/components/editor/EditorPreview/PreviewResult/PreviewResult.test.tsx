@@ -19,7 +19,7 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { toPreviewSurvey } from "../utils/toPreviewSurvey";
 import { PreviewResult } from "./PreviewResult";
 
-const NOTICE = "Ten quiz nie ma jeszcze wyników";
+const NOTICE = "Wygląd wyników nie jest jeszcze ustawiony";
 
 const survey = toPreviewSurvey(createTestDraft());
 const drawn = getLocalResult(survey, createSession(survey));
