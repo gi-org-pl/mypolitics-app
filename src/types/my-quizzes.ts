@@ -139,6 +139,9 @@ export interface MyQuizOperations {
   exportFile: (quizId: string) => Promise<boolean>; // saved as a `.json` file
   remove: (quizId: string) => Promise<boolean>; // a draft of this browser
   withdrawDraft: (quizId: string) => Promise<boolean>; // a draft of this browser, back from review
+  checkDraft: (quizId: string) => Promise<MyQuizDraftCheck | undefined>; // a draft of this browser, before a send
+  sendDraft: (quizId: string) => Promise<MyQuizTaskOutcome>; // a draft of this browser, for review
+  checkAccount: () => Promise<MyQuizAccountCheck>;
   changeStatus: (
     quizId: string,
     status: OwnerQuizMove,
@@ -183,6 +186,10 @@ export type MyQuizFailureReason =
   | "conflict" // the quiz got answers or changed meanwhile
   | "forbidden" // not theirs to change
   | "not-ready" // incomplete for review
+  | "in-use" // the account's copy still uses what the draft removed
+  | "unsupported-language" // a language the API does not have
+  | "changed-elsewhere" // another device changed the account's copy
+  | "unreachable" // the API does not answer
   | "signed-out"; // the session has ended
 
 // A task on one quiz that did not work, and the way to try it again.
@@ -195,6 +202,25 @@ export interface MyQuizFailure {
 
 // How a task on one quiz ended: done, not done, or refused with a reason.
 export type MyQuizTaskOutcome = boolean | MyQuizFailureReason;
+
+// What stands between a draft of this browser and a send from the list.
+export interface MyQuizDraftCheck {
+  blockingCount: number; // the things to complete first
+  needsChoice: boolean; // a new quiz, or a new version of a published one: chosen in the editor
+}
+
+// Whether the API answers, and to whom.
+export type MyQuizAccountCheck = "signed-in" | "signed-out" | "unreachable";
+
+// Why a batch of sends stopped before its end.
+export type MyQuizzesSendStop = Exclude<MyQuizAccountCheck, "signed-in">;
+
+// How far a batch of sends is: the quiz on its way and its place, from 1.
+export interface MyQuizzesSendProgress {
+  quizKey: string;
+  position: number;
+  total: number;
+}
 
 // The task running on one quiz.
 export interface MyQuizBusy {

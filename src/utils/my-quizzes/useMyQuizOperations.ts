@@ -13,6 +13,10 @@ import type { MyQuizOperations } from "@/types/my-quizzes";
 import { downloadTextFile } from "@/utils/file/downloadTextFile";
 import { readFileText } from "@/utils/file/readFileText";
 
+import { checkAccount } from "./review/checkAccount";
+import { checkDraftForReview } from "./review/checkDraftForReview";
+import { sendDraftForReview } from "./review/sendDraftForReview";
+
 const succeeds = (task: () => Promise<unknown>) =>
   task().then(
     () => true,
@@ -21,8 +25,9 @@ const succeeds = (task: () => Promise<unknown>) =>
 
 // What the author's list does with one quiz, wired to the given store and
 // to the API: the drafts of this browser are duplicated, saved as files,
-// deleted and taken back from review here; a quiz of the account changes
-// its status on the API, and a draft of the account is deleted there. A copy is named in the language of the page.
+// deleted, sent for review and taken back from it here; a quiz of the
+// account changes its status on the API, and a draft of the account is
+// deleted there. A copy is named in the language of the page.
 export const useMyQuizOperations = (
   store: QuizDraftStore,
 ): MyQuizOperations => {
@@ -65,6 +70,9 @@ export const useMyQuizOperations = (
           (withdrawn.ok || withdrawn.error === "not-in-review")
         );
       },
+      checkDraft: (quizId) => checkDraftForReview(store, quizId),
+      sendDraft: (quizId) => sendDraftForReview(store, quizId),
+      checkAccount: () => checkAccount(getOwnerQuizzesHttp()),
       changeStatus: (quizId, status) =>
         changeQuizStatus(getOwnerQuizzesHttp(), quizId, status),
       deleteQuiz: (quizId) => deleteQuiz(getOwnerQuizzesHttp(), quizId),
