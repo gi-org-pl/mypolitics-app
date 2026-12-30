@@ -51,6 +51,8 @@ interface MockSurvey {
   title: string;
   status: string;
   tags?: string[];
+  slugs?: string[];
+  previousVersionId?: string; // the quiz it is a new version of
 }
 
 // Fictional quizzes in every status, oldest first.
@@ -89,10 +91,27 @@ const toReviewItem = (survey: MockSurvey, index: number) => ({
   type: "COMMUNITY",
   isPublic: true,
   tags: survey.tags ?? [],
+  slugs: survey.slugs ?? [],
   ownerAccountId: null,
-  previousVersionId: null,
+  previousVersionId: survey.previousVersionId ?? null,
   reviewNote: null,
-  createdAt: `2026-12-0${(index % 9) + 1}T10:00:00.000Z`,
+  createdAt: new Date(Date.UTC(2026, 10, 1 + index, 10)).toISOString(),
+});
+
+// A quiz as the list of every quiz gives it (GET /v1/survey/all): the solves
+// are those of its project, which a new version shares with the one before.
+const toListItem = (survey: MockSurvey) => ({
+  id: survey.id,
+  title: survey.title,
+  status: survey.status,
+  tags: survey.tags ?? [],
+  slugs: survey.slugs ?? [],
+  questionCount: 12,
+  orientations: [],
+  project: {
+    id: `project-${survey.previousVersionId ?? survey.id}`,
+    totalSolvedSurveys: 340,
+  },
 });
 
 // A text as the API compares titles: without diacritics (the stroked l
@@ -118,18 +137,17 @@ const answerReviewQueue = (route: Route, surveys: MockSurvey[]) => {
   const pageSize = Number(query.get("pageSize") ?? 100);
   const tags = query.get("tags")?.split(",") ?? [];
   const search = toSearchText(query.get("search") ?? "");
-  const matching = surveys.filter(
-    (survey) =>
-      statuses.includes(survey.status) &&
-      toSearchText(survey.title).includes(search) &&
-      (tags.length === 0 ||
-        tags.some((tag) => survey.tags?.includes(tag) ?? false)),
-  );
+  const matching = surveys
+    .map(toReviewItem)
+    .filter(
+      (survey) =>
+        statuses.includes(survey.status) &&
+        toSearchText(survey.title).includes(search) &&
+        (tags.length === 0 || tags.some((tag) => survey.tags.includes(tag))),
+    );
 
   return answer(route, 200, {
-    data: matching
-      .slice((page - 1) * pageSize, page * pageSize)
-      .map(toReviewItem),
+    data: matching.slice((page - 1) * pageSize, page * pageSize),
     meta: {
       page,
       pageSize,
@@ -150,10 +168,17 @@ const answerReview = (route: Route, surveys: MockSurvey[]) => {
     : answer(route, 200, toReviewItem(surveys[index], index));
 };
 
+const isAdmin = (account: unknown) =>
+  typeof account === "object" &&
+  account !== null &&
+  "roles" in account &&
+  Array.isArray(account.roles) &&
+  account.roles.includes("ADMIN");
+
 // The session of the API (GET /v1/account/me), the review queue
 // (GET /v1/survey/review-queue), the review state of one quiz
-// (GET /v1/survey/:id/review) and the list of every quiz the history of an
-// account reads titles from (GET /v1/survey/all).
+// (GET /v1/survey/:id/review) and the list of every quiz with its questions
+// and solves (GET /v1/survey/all), which only an admin may read.
 export const mockAdminApi = async (
   page: Page,
   account: unknown = ADMIN_ACCOUNT,
@@ -169,7 +194,9 @@ export const mockAdminApi = async (
     answerReview(route, surveys),
   );
   await page.route("**/v1/survey/all**", (route) =>
-    answer(route, 200, surveys),
+    isAdmin(account)
+      ? answer(route, 200, surveys.map(toListItem))
+      : answer(route, 403, {}),
   );
 };
 

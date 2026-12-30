@@ -167,10 +167,15 @@ describe("useResultsComparison()", () => {
       ["does not exist", { status: ResultLoadStatus.NotFound }],
       ["cannot be read", { status: ResultLoadStatus.Failed }],
       [
-        "is not calculated",
+        "cannot be calculated",
         {
           status: ResultLoadStatus.Ready,
-          result: { ...moduleFriendResult, isCalculated: false },
+          result: {
+            ...moduleFriendResult,
+            isCalculated: false,
+            createdAt: "2025-01-01T21:36:58Z",
+            answers: [{ questionId: "unknown", answerId: "unknown" }],
+          },
         },
       ],
     ] as [string, ResultLoadResult][])(

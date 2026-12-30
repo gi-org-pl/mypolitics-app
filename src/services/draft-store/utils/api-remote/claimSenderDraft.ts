@@ -63,6 +63,9 @@ export const claimSenderDraft = async (
     i18n._(NEW_QUIZ_OWNER_REASON),
   );
 
-  if (assigned.kind !== "assigned" && assigned.kind !== "invalid")
+  // A refused account comes with no field; a refused request names its fields.
+  const mayNotOwn = assigned.kind === "invalid" && assigned.fields.length === 0;
+
+  if (assigned.kind !== "assigned" && !mayNotOwn)
     throw new Error("The new survey did not get its owner");
 };

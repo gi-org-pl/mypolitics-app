@@ -8,6 +8,7 @@ import {
   CreateResultOutcome,
   type DemographicsValues,
   ResultLinkOutcome,
+  ResultLoadStatus,
   type Survey,
   SurveyResultState,
   type SurveySession,
@@ -1158,6 +1159,9 @@ describe("<SurveyQuestionnaireSession />", () => {
 
     it("turns reset on when the run has failed, and starts a new session when it is confirmed", async () => {
       vi.mocked(createResult).mockResolvedValue(CreateResultOutcome.Refused);
+      vi.mocked(getResult).mockResolvedValue({
+        status: ResultLoadStatus.NotFound,
+      });
 
       const { getSession } = renderScreen(onQuestion(ALL_DONE));
       const { id } = getSession();

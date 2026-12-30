@@ -54,7 +54,7 @@ describe("<HomeFeatured />", () => {
   });
 
   describe("while the quizzes are read", () => {
-    it("keeps its heading over the shape of the one card that follows", () => {
+    it("keeps its heading over the shapes of the two cards that follow", () => {
       renderWithI18n(
         <MemoryRouter>
           <HomeFeatured quizzes={[]} isLoading />
@@ -64,7 +64,7 @@ describe("<HomeFeatured />", () => {
       expect(
         screen.getByRole("region", { name: "Wyróżnione" }),
       ).toHaveAttribute("aria-busy", "true");
-      expect(screen.getAllByTestId("quiz-card-skeleton")).toHaveLength(1);
+      expect(screen.getAllByTestId("quiz-card-skeleton")).toHaveLength(2);
       expect(screen.queryByRole("link")).not.toBeInTheDocument();
     });
   });

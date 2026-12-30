@@ -60,6 +60,7 @@ export interface SurveyApiMock {
   calls: SurveyApiCall[]; // every result that was sent and every link that was asked for, in the order they arrived
   setReachable: (isReachable: boolean) => void; // false: the API does not answer
   setResultRefused: (isRefused: boolean) => void; // true: the API refuses every result that is sent
+  setStoredWithError: (isWithError: boolean) => void; // true: the API stores a result that is sent, and still answers with an error
   setResultCalculated: (isCalculated: boolean) => void; // false: a stored result stays not calculated; true: it is calculated at the next read
   setLinkAvailable: (isAvailable: boolean) => void; // false: the link endpoint answers "unavailable"
   setAnswerCounts: (counts: unknown) => void; // what the source of answer counts replies with; without it the source does not answer
@@ -114,8 +115,8 @@ const getSessionId = (result: unknown): string =>
 // other slug is a quiz the API does not have (404). Its result sections are
 // the list that is handed in (none by default). A result is created with 201, and with 409 when one with its
 // identifier exists already; it is read as not calculated the first time and
-// as calculated from then on, and it names the survey and holds the answers
-// it was created with. It has no scores unless `scoreAnswers` is handed in,
+// as calculated from then on, and it names the survey, holds the answers it
+// was created with and says when it was stored. It has no scores unless `scoreAnswers` is handed in,
 // which counts them from its answers. A link is accepted with 202, and every other request
 // to the API but the lists of quizzes is aborted. The source of answer counts does not answer unless a
 // test hands it counts, so the questionnaire goes on as without one. Routes
@@ -128,10 +129,12 @@ export const mockSurveyApi = async (
 ): Promise<SurveyApiMock> => {
   let isApiReachable = true;
   let isResultRefused = false;
+  let isStoredWithError = false;
   let isResultCalculated: boolean | undefined;
   let isLinkAvailable = true;
   let answerCounts: unknown;
   const readResultIds = new Set<string>();
+  const storedAt = new Map<string, string>();
   const mock: SurveyApiMock = {
     projectRequests: [],
     results: [],
@@ -146,6 +149,9 @@ export const mockSurveyApi = async (
     },
     setResultRefused: (isRefused) => {
       isResultRefused = isRefused;
+    },
+    setStoredWithError: (isWithError) => {
+      isStoredWithError = isWithError;
     },
     setResultCalculated: (isCalculated) => {
       isResultCalculated = isCalculated;
@@ -220,6 +226,14 @@ export const mockSurveyApi = async (
 
     (isStored ? mock.repeatedResults : mock.results).push(result);
 
+    if (!isStored) {
+      storedAt.set(getSessionId(result), new Date().toISOString());
+
+      if (isStoredWithError) {
+        return route.fulfill({ status: 500, json: {}, headers: CORS_HEADERS });
+      }
+    }
+
     return route.fulfill({
       status: isStored ? 409 : 201,
       json: {},
@@ -257,6 +271,7 @@ export const mockSurveyApi = async (
           ? { orientations: scoreAnswers(storedResult.answers) }
           : null,
         answers: storedResult.answers,
+        createdAt: storedAt.get(resultId),
       },
       headers: CORS_HEADERS,
     });

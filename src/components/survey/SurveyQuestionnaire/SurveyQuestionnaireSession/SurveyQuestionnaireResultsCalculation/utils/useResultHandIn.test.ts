@@ -1,13 +1,19 @@
 import { act, renderHook } from "@testing-library/react";
 import { createElement, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { RESULT_READ_INTERVAL_MS, RESULT_WAIT_MS } from "@/constants/survey";
+import {
+  RESULT_OVERDUE_MS,
+  RESULT_READ_INTERVAL_MS,
+  RESULT_WAIT_MS,
+  RESULT_WAIT_TRIES,
+} from "@/constants/survey";
 import { createResult } from "@/services/api/client/createResult";
 import { findNewerSurveyId } from "@/services/api/client/findNewerSurveyId";
 import { getResult } from "@/services/api/client/getResult";
 import {
   CreateResultOutcome,
   type ResultLoadResult,
+  ResultLoadStatus,
   type Survey,
   SurveyResultState,
 } from "@/types/survey";
@@ -32,8 +38,21 @@ const createResultMock = vi.mocked(createResult);
 const findNewerSurveyIdMock = vi.mocked(findNewerSurveyId);
 const getResultMock = vi.mocked(getResult);
 
+// It names no survey, so the app cannot calculate it either.
 const toResult = (isCalculated: boolean): ResultLoadResult =>
   createResultLoad({ isCalculated });
+
+// A hand-in the API refuses and does not store.
+const refuseHandIn = () => {
+  createResultMock.mockResolvedValue(CreateResultOutcome.Refused);
+  getResultMock.mockResolvedValue({ status: ResultLoadStatus.NotFound });
+};
+
+// The same for the first hand-in only.
+const refuseFirstHandIn = () => {
+  createResultMock.mockResolvedValueOnce(CreateResultOutcome.Refused);
+  getResultMock.mockResolvedValueOnce({ status: ResultLoadStatus.NotFound });
+};
 
 // A hand-in that the test answers by hand.
 const holdHandIn = () => {
@@ -263,7 +282,7 @@ describe("useResultHandIn()", () => {
 
   describe("given a refused hand-in", () => {
     it("ends not-saved with no second try", async () => {
-      createResultMock.mockResolvedValue(CreateResultOutcome.Refused);
+      refuseHandIn();
 
       const { result } = renderHandIn();
 
@@ -272,13 +291,25 @@ describe("useResultHandIn()", () => {
       expect(createResultMock).toHaveBeenCalledTimes(1);
       expect(result.current.handIn).toBe(HandInState.NotSaved);
       expect(result.current.session.resultState).toBe(SurveyResultState.Failed);
-      expect(getResultMock).not.toHaveBeenCalled();
+      expect(getResultMock).toHaveBeenCalledTimes(1);
+    });
+
+    it("carries on when the API has the result all the same", async () => {
+      createResultMock.mockResolvedValue(CreateResultOutcome.Refused);
+      getResultMock.mockResolvedValue(toResult(true));
+
+      const { result } = renderHandIn();
+
+      await pass(0);
+
+      expect(result.current.handIn).toBe(HandInState.Calculated);
+      expect(findNewerSurveyIdMock).not.toHaveBeenCalled();
     });
   });
 
   describe("given a refused hand-in to a quiz with a newer version", () => {
     beforeEach(() => {
-      createResultMock.mockResolvedValue(CreateResultOutcome.Refused);
+      refuseHandIn();
       findNewerSurveyIdMock.mockResolvedValue("v3");
     });
 
@@ -291,7 +322,6 @@ describe("useResultHandIn()", () => {
       expect(result.current.newerSurveyId).toBe("v3");
       expect(canReset(result.current.session)).toBe(false);
       expect(createResultMock).toHaveBeenCalledTimes(1);
-      expect(getResultMock).not.toHaveBeenCalled();
       expect(findNewerSurveyIdMock).toHaveBeenCalledTimes(1);
       expect(findNewerSurveyIdMock).toHaveBeenCalledWith(
         {
@@ -331,32 +361,56 @@ describe("useResultHandIn()", () => {
     });
   });
 
-  describe("given a result that is not calculated within RESULT_WAIT_MS", () => {
+  describe("given a stored result the API does not calculate", () => {
+    it("is calculated in the app after the last try, and stops reading", async () => {
+      const { result, survey } = renderHandIn();
+
+      getResultMock.mockResolvedValue(
+        createResultLoad({ surveyId: survey.id }),
+      );
+
+      await pass(RESULT_OVERDUE_MS - 1);
+
+      expect(result.current.handIn).toBe(HandInState.Created);
+
+      await pass(1);
+      await act(() => vi.dynamicImportSettled());
+
+      expect(result.current.handIn).toBe(HandInState.Calculated);
+      expect(result.current.session.resultState).toBe(
+        SurveyResultState.Calculated,
+      );
+      expect(vi.getTimerCount()).toBe(0);
+
+      await pass(RESULT_WAIT_MS);
+
+      expect(getResultMock).toHaveBeenCalledTimes(RESULT_WAIT_TRIES);
+    });
+  });
+
+  describe("given a stored result that cannot be calculated", () => {
     it("ends not-ready, sets the result state to failed and stops reading", async () => {
       const { result } = renderHandIn();
 
-      await pass(RESULT_WAIT_MS - 1);
+      await pass(RESULT_OVERDUE_MS - 1);
 
       expect(result.current.handIn).toBe(HandInState.Created);
 
       await pass(1);
 
-      const reads = getResultMock.mock.calls.length;
-
-      expect(RESULT_WAIT_MS).toBe(30_000);
       expect(result.current.handIn).toBe(HandInState.NotReady);
       expect(result.current.session.resultState).toBe(SurveyResultState.Failed);
       expect(vi.getTimerCount()).toBe(0);
 
       await pass(RESULT_WAIT_MS);
 
-      expect(getResultMock).toHaveBeenCalledTimes(reads);
+      expect(getResultMock).toHaveBeenCalledTimes(RESULT_WAIT_TRIES);
     });
   });
 
   describe("when a new run starts after a failure", () => {
     it("is sending from the render that starts it", async () => {
-      createResultMock.mockResolvedValueOnce(CreateResultOutcome.Refused);
+      refuseFirstHandIn();
 
       const { result, rerender } = renderHandIn();
 
@@ -379,7 +433,7 @@ describe("useResultHandIn()", () => {
     });
 
     it("sends the same hand-in again", async () => {
-      createResultMock.mockResolvedValueOnce(CreateResultOutcome.Refused);
+      refuseFirstHandIn();
 
       const { result, input, rerender } = renderHandIn();
 
@@ -395,15 +449,15 @@ describe("useResultHandIn()", () => {
       expect(result.current.handIn).toBe(HandInState.Created);
     });
 
-    it("waits another RESULT_WAIT_MS", async () => {
+    it("waits for the result as long again", async () => {
       const { result, rerender } = renderHandIn();
 
-      await pass(RESULT_WAIT_MS);
+      await pass(RESULT_OVERDUE_MS);
 
       expect(result.current.handIn).toBe(HandInState.NotReady);
 
       rerender({ run: 1 });
-      await pass(RESULT_WAIT_MS - 1);
+      await pass(RESULT_OVERDUE_MS - 1);
 
       // The result exists already: the hand-in is answered "stored" again.
       expect(createResultMock).toHaveBeenCalledTimes(2);

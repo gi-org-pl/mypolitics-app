@@ -15,11 +15,11 @@ import {
 } from "@/constants/quiz-card";
 import { START_BUTTON_ROUND_SIZE_CLASS_NAMES } from "@/constants/start-button";
 
-import { CHIP_WIDTHS } from "../QuizCardSkeleton.constants";
 import type { QuizCardSkeletonLayoutProps } from "../QuizCardSkeleton.types";
 import { getTitleLines } from "../utils/getTitleLines";
 import {
   DESCRIPTION_LINES,
+  FACT_WIDTHS,
   PICTURE_CIRCLES_CLASS_NAME,
 } from "./QuizCardFeaturedSkeleton.constants";
 
@@ -63,7 +63,7 @@ export const QuizCardFeaturedSkeleton = ({
         </div>
         <SkeletonChips
           tone="light"
-          widths={CHIP_WIDTHS.slice(0, chipCount)}
+          widths={FACT_WIDTHS.slice(0, chipCount)}
           className={QUIZ_CARD_FACTS_CLASS_NAMES.featured}
         />
       </div>

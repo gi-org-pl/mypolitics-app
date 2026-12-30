@@ -20,6 +20,12 @@ const DETAILS_ADDRESS = /\/v1\/survey\/[^/?]+(?:\?|$)/;
 const CORS_HEADERS = { "access-control-allow-origin": "*" };
 const FEATURED_SECTION = "Wyróżnione";
 const LIST_SECTION = "Quizy";
+const HERO_PLACE = "home-hero-intro-skeleton";
+const HERO_QUIZ = "myPolitics Quiz Tożsamościowy";
+const PRESIDENTIAL_ID = "270f6c12-6551-4661-bfcf-52635a703928";
+const PRESIDENTIAL_LOGO = "https://cdn.example.com/prezydencki2025.svg";
+const LOGO_FILE =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="355" height="97"/>';
 const FEATURED_QUIZ = "Test polityczny lat 90.";
 const WINDOWS = [
   { width: 320, height: 740 },
@@ -33,22 +39,45 @@ const LINE_PX = 24;
 // How long the home page may take to open after the press.
 const OPENING_MS = 3000;
 
-// The quizzes as the home page has them: none tagged for the hero and one
-// featured, with the name, the description and the facts it has in the API.
+// The quizzes as the home page has them: one tagged for the hero and two
+// featured, with the names, the descriptions and the facts they have in the
+// API.
+const PUBLISHED: Record<
+  string,
+  { title: string; description: string; solved: number }
+> = {
+  "qt-2025": {
+    title: HERO_QUIZ,
+    description:
+      "Najbardziej zaawansowany test poglądów politycznych. Poznaj najbliższą ideologię, partię i porównaj ze znajomymi!",
+    solved: 405_261,
+  },
+  prezydencki2025: {
+    title: "Barometr Prezydencki 2025",
+    description:
+      "Głosuj świadomie. Poznaj najbliższego sobie kandydata na prezydenta w 2025!",
+    solved: 543_753,
+  },
+  "test-polityczny-lat-90": {
+    title: FEATURED_QUIZ,
+    description:
+      "To test polityczny lat 90, z tamtejszymi partiami i problemami.",
+    solved: 25_002,
+  },
+};
 const quizzes = readQuizList("https://api.test/v1/survey?tags=listing").map(
   (quiz) => {
-    const tags = quiz.tags.filter((tag: string) => tag !== "hero");
+    const published = PUBLISHED[quiz.slugs[0]];
 
-    return quiz.title === "Polskie Lata 90."
-      ? {
-          ...quiz,
-          tags,
-          title: FEATURED_QUIZ,
-          description:
-            "To test polityczny lat 90, z tamtejszymi partiami i problemami.",
-          project: { ...quiz.project, totalSolvedSurveys: 25_002 },
-        }
-      : { ...quiz, tags: tags.filter((tag: string) => tag !== "featured") };
+    if (!published) return quiz;
+
+    const { solved, ...texts } = published;
+
+    return {
+      ...quiz,
+      ...texts,
+      project: { ...quiz.project, totalSolvedSurveys: solved },
+    };
   },
 );
 
@@ -65,11 +94,21 @@ const holdQuizList = async (page: Page) => {
     await isLetGo;
     await route.fulfill({ json: quizzes, headers: CORS_HEADERS });
   });
-  // The time a quiz takes is one of the facts on its card.
+  await page.route(PRESIDENTIAL_LOGO, (route) =>
+    route.fulfill({ contentType: "image/svg+xml", body: LOGO_FILE }),
+  );
+  // Only the quiz itself says how long it takes, one of the facts on its card,
+  // and which logo stands there for its name.
   await page.route(DETAILS_ADDRESS, (route) => {
     const id = new URL(route.request().url()).pathname.split("/").at(-1) ?? "";
 
-    return route.fulfill({ json: readQuizDetails(id), headers: CORS_HEADERS });
+    return route.fulfill({
+      json: {
+        ...readQuizDetails(id),
+        ...(id === PRESIDENTIAL_ID ? { logoUrl: PRESIDENTIAL_LOGO } : {}),
+      },
+      headers: CORS_HEADERS,
+    });
   });
 
   return answer;
@@ -83,7 +122,7 @@ const getHeadingTop = (page: Page, name: string) =>
 
 test.describe("Feature: What holds the places of the quizzes on the home page", () => {
   for (const window of WINDOWS) {
-    test(`Scenario: The list of quizzes stays where it is when the quizzes arrive (${window.width} px)`, async ({
+    test(`Scenario: The hero and the featured quizzes take the places held for them (${window.width} px)`, async ({
       page,
     }) => {
       const answer = await holdQuizList(page);
@@ -104,6 +143,7 @@ test.describe("Feature: What holds the places of the quizzes on the home page", 
           await expect(featured).toHaveAttribute("aria-busy", "true", {
             timeout: OPENING_MS,
           });
+          await expect(page.getByTestId(HERO_PLACE)).toBeVisible();
         }).toPass();
         featuredTop = await getHeadingTop(page, FEATURED_SECTION);
         listTop = await getHeadingTop(page, LIST_SECTION);
@@ -111,6 +151,9 @@ test.describe("Feature: What holds the places of the quizzes on the home page", 
 
       await test.step("When the quizzes arrive", async () => {
         answer();
+        await expect(
+          page.getByRole("heading", { level: 1, name: HERO_QUIZ }),
+        ).toBeVisible();
         await expect(
           featured.getByRole("link", { name: FEATURED_QUIZ }),
         ).toBeVisible();

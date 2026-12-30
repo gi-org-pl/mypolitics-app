@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { getResult } from "@/services/api/client/getResult";
+import { loadResult } from "@/utils/survey/result/loadResult";
 
 import {
   type ComparisonReads,
@@ -36,13 +36,21 @@ export const useComparisonReads = ({
 
     const controller = new AbortController();
 
-    getResult(requestedId, { signal: controller.signal }).then((load) => {
-      if (!controller.signal.aborted) {
-        setState((current) =>
-          receiveFriendResult(current, requestedId, load, context, nameFriend),
-        );
-      }
-    });
+    loadResult(requestedId, context.survey, { signal: controller.signal }).then(
+      (load) => {
+        if (!controller.signal.aborted) {
+          setState((current) =>
+            receiveFriendResult(
+              current,
+              requestedId,
+              load,
+              context,
+              nameFriend,
+            ),
+          );
+        }
+      },
+    );
 
     return () => controller.abort();
   }, [requestedId, setState, context, nameFriend]);
@@ -52,13 +60,15 @@ export const useComparisonReads = ({
 
     const controller = new AbortController();
 
-    getResult(entryId, { signal: controller.signal }).then((load) => {
-      if (!controller.signal.aborted) {
-        setState((current) =>
-          receiveAnotherFriend(current, entryId, load, context, nameFriend),
-        );
-      }
-    });
+    loadResult(entryId, context.survey, { signal: controller.signal }).then(
+      (load) => {
+        if (!controller.signal.aborted) {
+          setState((current) =>
+            receiveAnotherFriend(current, entryId, load, context, nameFriend),
+          );
+        }
+      },
+    );
 
     return () => controller.abort();
   }, [entryId, setState, context, nameFriend]);
@@ -70,7 +80,7 @@ export const useComparisonReads = ({
 
     Promise.all(
       toStoredFriends(stored, context.result.id).map(({ resultId }) =>
-        getResult(resultId, { signal: controller.signal }),
+        loadResult(resultId, context.survey, { signal: controller.signal }),
       ),
     ).then((loads) => {
       if (!controller.signal.aborted) {
