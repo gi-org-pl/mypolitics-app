@@ -286,7 +286,7 @@ describe("<SurveyQuestionnaire />", () => {
   });
 
   describe("given a quiz answered by swiping, and the survey of a study to offer", () => {
-    const OFFER = /tym badaniu brakuje Twojego głosu/;
+    const OFFER = /jak żyje się w\sTwojej okolicy/;
     const SCALE = [
       "Zdecydowanie tak",
       "Raczej tak",
@@ -378,7 +378,7 @@ describe("<SurveyQuestionnaire />", () => {
       const { card, getProbeSession } = await renderLastQuestion();
 
       await swipeRight(card);
-      await press("Biorę udział");
+      await press("Mam 1 min, wypełniam");
       swipeDemoSeenFlag.set(false);
 
       expect(screen.getByText("Stwierdzenie p1.")).toBeInTheDocument();
@@ -405,7 +405,7 @@ describe("<SurveyQuestionnaire />", () => {
       const { card, getSession } = await renderLastQuestion();
 
       await swipeRight(card);
-      await press("Biorę udział");
+      await press("Mam 1 min, wypełniam");
       await press("Wróć");
       await press("Poprzednie pytanie");
 
