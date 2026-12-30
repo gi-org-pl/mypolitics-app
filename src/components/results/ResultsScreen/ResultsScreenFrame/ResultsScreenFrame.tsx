@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { QuizBackground } from "@/components/quiz/QuizBackground/QuizBackground";
+import { QuizFunding } from "@/components/quiz/QuizFunding/QuizFunding";
 import { getQuizLogo } from "@/components/quiz/QuizLandingBand/utils/getQuizLogo";
 import { QUIZ_BACKGROUND_LIGHT_BASE } from "@/constants/quiz-background";
 import { getSurveyBackground } from "@/utils/quiz-background/getSurveyBackground";
@@ -19,7 +20,9 @@ import type { ResultsScreenFrameProps } from "./ResultsScreenFrame.types";
 // the result on the light background of the quiz - the same picture the
 // example results of the landing page stand on, much fainter, a glow of the
 // quiz's colours. A quiz of myPolitics with a logo shows its logo in place of
-// its name. The quiz can be taken again from the band.
+// its name. The quiz can be taken again from the band. As on the landing page,
+// the marking of the programme that paid for the quiz is the last thing before
+// the footer.
 //
 // While the result is on its way, the band stands empty and the section has
 // the plain light base, both at their final size, so nothing jumps when the
@@ -80,6 +83,7 @@ export const ResultsScreenFrame = ({
         />
         <div className={RESULTS_COLUMN_CLASS_NAME}>{children}</div>
       </div>
+      <QuizFunding tags={survey.tags} />
     </>
   );
 };
