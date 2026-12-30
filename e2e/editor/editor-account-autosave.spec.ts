@@ -111,13 +111,17 @@ test.describe("Feature: A draft is kept on the account as it is edited", () => {
       await expect(titleField(page)).toHaveValue(DRAFT_TITLE);
     });
 
-    await test.step("When the admin renames it and the save to the account has asked who is signed in", async () => {
+    await test.step("When the admin renames it, it is saved in the browser, and the save to the account has asked who is signed in", async () => {
+      await titleField(page).fill(NEW_TITLE);
+      await titleField(page).press("Enter");
+      await expect(page.getByRole("status").first()).toHaveText(/zapisano$/);
+
+      // The page asks the same while it opens. The save to the account asks
+      // seconds after the save in the browser, so the wait starts only here.
       const asked = page.waitForResponse(/\/v1\/account\/me$/, {
         timeout: 15_000,
       });
 
-      await titleField(page).fill(NEW_TITLE);
-      await titleField(page).press("Enter");
       await asked;
     });
 
