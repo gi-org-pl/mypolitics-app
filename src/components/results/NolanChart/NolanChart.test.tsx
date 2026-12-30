@@ -627,12 +627,15 @@ describe("<NolanChart />", () => {
       expect(getFilledQuadrants()).toEqual(["nolan-chart-quadrant-bottomLeft"]);
     });
 
-    it("renders no title when the centre name is missing", () => {
+    it("titles the card with the name of its type when the centre name is missing", () => {
       renderChart(CENTRE, { centreName: undefined });
 
       expect(
-        screen.queryByRole("heading", { level: 2 }),
-      ).not.toBeInTheDocument();
+        screen.getByRole("heading", { level: 2, name: "Kompas" }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("region", { name: "Kompas" }),
+      ).toBeInTheDocument();
       expect(getMapDescription()).toBe("Gospodarka: 0.0, Światopogląd: 0.0");
     });
 

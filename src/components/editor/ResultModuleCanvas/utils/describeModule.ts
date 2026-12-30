@@ -1,9 +1,8 @@
 import type { I18n } from "@lingui/core";
 
-import { RESULT_MODULE_GLOSSARY_ENTRY } from "@/constants/glossary";
-import { RESULT_MODULE_KEYS } from "@/constants/results";
 import type { ResultModule } from "@/types/results";
-import { findGlossaryEntry } from "@/utils/glossary/findGlossaryEntry";
+import { getModuleTypeName } from "@/utils/result-modules/getModuleTypeName";
+import { takesModuleTitle } from "@/utils/result-modules/takesModuleTitle";
 
 import { MISSING_TEXTS } from "../ResultModuleCanvas.constants";
 import type { ModuleDescription } from "../ResultModuleCanvas.types";
@@ -16,18 +15,13 @@ export const describeModule = (
   module: ResultModule,
   i18n: I18n,
 ): ModuleDescription => {
-  const term = findGlossaryEntry(
-    RESULT_MODULE_GLOSSARY_ENTRY[module.type],
-  )?.term;
-  const typeName = term ? i18n._(term) : module.type;
+  const typeName = getModuleTypeName(module.type, i18n);
   const texts = MISSING_TEXTS[getMissingKind(module.type)];
 
   return {
     typeName,
     name: module.copies.title?.trim() || typeName,
-    hasTitleField:
-      Object.hasOwn(RESULT_MODULE_KEYS, module.type) &&
-      (RESULT_MODULE_KEYS[module.type] as readonly string[]).includes("title"),
+    hasTitleField: takesModuleTitle(module.type),
     notice: i18n._(texts.notice),
     emptyText: i18n._(texts.empty),
   };
