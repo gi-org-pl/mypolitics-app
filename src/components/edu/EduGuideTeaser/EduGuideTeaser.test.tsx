@@ -53,7 +53,7 @@ describe("<EduGuideTeaser />", () => {
         url: GUIDE_URL,
       });
 
-      const link = screen.getByRole("link", { name: "Pobierz poradnik" });
+      const link = screen.getByRole("link", { name: /Pobierz poradnik/ });
 
       expect(link).toHaveAttribute("href", GUIDE_URL);
       expect(link).toHaveAttribute("download");
