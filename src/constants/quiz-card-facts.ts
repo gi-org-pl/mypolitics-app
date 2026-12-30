@@ -7,7 +7,7 @@ import type { QuizCardFacts } from "@/types/quiz-catalogue";
 // the quiz. A quiz without an entry - every new one - needs none.
 export const QUIZ_CARD_FACTS: Readonly<Record<string, QuizCardFacts>> = {
   // Its candidates are parties in its data.
-  prezydencki2025: { orientationType: "party", resultKinds: ["candidate"] },
+  prezydencki2025: { orientationType: "party" },
   "test-polityczny-lat-90": { earlierTakers: 25_000 },
   "eurowyborczy-2024": { logoUrl: eurowyborczyLogo, earlierTakers: 40_000 },
   "warszawski-radar-wyborczy": { logoUrl: radarLogo, earlierTakers: 40_000 },
