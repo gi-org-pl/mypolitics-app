@@ -21,7 +21,8 @@ import {
 } from "./QuizLandingExamplesSkeleton.constants";
 
 // The place of `QuizExampleResults`: the heading and the picker over the
-// sheet of an example, with the header of a result and the first module of each of its columns.
+// sheet of an example, with the header of a result and the first module of each
+// of its columns.
 export const QuizLandingExamplesSkeleton = () => (
   <div
     className={QUIZ_EXAMPLES_CLASS_NAME}

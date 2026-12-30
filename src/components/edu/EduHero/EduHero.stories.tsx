@@ -25,3 +25,10 @@ export const NoQuizYet: Story = { args: { quizzes: [] } };
 export const Phone: Story = {
   globals: { viewport: { value: "iphone6" } },
 };
+
+export const Loading: Story = { args: { quizzes: [], isLoading: true } };
+
+export const LoadingPhone: Story = {
+  ...Loading,
+  globals: { viewport: { value: "iphone6" } },
+};

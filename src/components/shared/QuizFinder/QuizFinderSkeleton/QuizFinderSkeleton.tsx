@@ -48,7 +48,7 @@ export const QuizFinderSkeleton = () => (
         <div
           key={index}
           data-testid="quiz-finder-skeleton-answer"
-          className={`relative flex min-h-14 items-center gap-3 overflow-hidden rounded-3xl border border-gi-dark-ash bg-background p-[15px] text-base leading-[19px]`}
+          className="relative flex min-h-14 items-center gap-3 overflow-hidden rounded-3xl border border-gi-dark-ash bg-background p-[15px] text-base leading-[19px]"
         >
           <SkeletonShape tone="light" className="-my-1 size-8 rounded-full" />
           <SkeletonText tone="light" lines={[width]} />
