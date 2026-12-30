@@ -97,6 +97,7 @@ export const NolanScene = ({ module }: NolanSceneProps) => {
               coordinate={position.x}
               lean={position.poles.horizontal}
               color={color}
+              axisScale={module.axisScale}
               onStep={(x) => move(stepPoint(point, { x }))}
             />
             <NolanSceneRow
@@ -105,6 +106,7 @@ export const NolanScene = ({ module }: NolanSceneProps) => {
               coordinate={position.y}
               lean={position.poles.vertical}
               color={color}
+              axisScale={module.axisScale}
               onStep={(y) => move(stepPoint(point, { y }))}
             />
           </>

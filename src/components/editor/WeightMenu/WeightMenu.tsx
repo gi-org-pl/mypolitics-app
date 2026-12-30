@@ -8,6 +8,7 @@ import {
   TINT_CLASS_NAME,
   TURN_CLASS_NAME,
 } from "@/constants/motion";
+import { EDIT_ONLY_CLASS_NAME } from "@/constants/read-only";
 import { useMenuPopover } from "@/utils/menu/useMenuPopover";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import { WEIGHT_PRESETS } from "./WeightMenu.constants";
@@ -42,7 +43,7 @@ export const WeightMenu = ({ value, onChange }: WeightMenuProps) => {
           ×{shown}
         </span>
         <span
-          className={`${BUTTON_ICON_MASK_CLASS_NAME} size-3 mask-contain ${TURN_CLASS_NAME} ${menu.isOpen ? "rotate-180" : ""}`}
+          className={`${BUTTON_ICON_MASK_CLASS_NAME} size-3 mask-contain ${TURN_CLASS_NAME} ${menu.isOpen ? "rotate-180" : ""} ${EDIT_ONLY_CLASS_NAME}`}
           style={getIconMaskStyle(chevronIcon)}
         />
       </button>

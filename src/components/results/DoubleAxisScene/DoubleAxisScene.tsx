@@ -20,10 +20,9 @@ interface DoubleAxisSceneProps {
 
 // The axis as a tug between its two sides: every answer to a sample
 // statement throws its points to the side it speaks for, that side grows and
-// the marker moves. Both percents are counted as in the result, so both can
-// be high at once.
+// the marker moves. Both are counted and shown as in the result.
 export const DoubleAxisScene = ({
-  module: { axis, marker },
+  module: { axis, marker, axisScale },
 }: DoubleAxisSceneProps) => {
   const { answers, toss, addAnswer } = useSampleAnswers();
   const startRef = useRef<HTMLDivElement>(null);
@@ -36,7 +35,7 @@ export const DoubleAxisScene = ({
   };
   const names = usePoleNames(axis);
   const statements = useStatements(names, own);
-  const line = useAnswerLine(own, answers, names);
+  const line = useAnswerLine(own, answers, names, axisScale);
   const values = hasArrived ? answerValues(own, answers) : UNTOUCHED_VALUES;
 
   const handleAnswer: PressAnswer = (answer, from) => {
@@ -52,6 +51,7 @@ export const DoubleAxisScene = ({
         <DoubleAxisToy
           axis={axis}
           marker={marker}
+          axisScale={axisScale}
           values={values}
           portraitRefs={portraitRefs}
         />

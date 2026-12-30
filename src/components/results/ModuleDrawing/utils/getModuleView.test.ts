@@ -116,23 +116,27 @@ describe("getModuleView()", () => {
       });
     });
 
-    it("hands a double axis the start-side value of the other side for the same axis", () => {
+    it("hands a double axis the values of the other side at both ends of the same axis", () => {
       expect(getComparison("double_axis")).toEqual(
         toDoubleAxisComparison(findFriendModule("double_axis"), FRIEND),
       );
       expect(getComparison("double_axis")).toEqual({
         orientation: FRIEND,
         value: 0,
+        endValue: 100,
       });
     });
 
-    it("hands a multi axis the start-side value of the other side for every axis, by axis", () => {
+    it("hands a multi axis the values of the other side at both ends of every axis, by axis", () => {
       expect(getComparison("multi_axis")).toEqual(
         toMultiAxisComparison(findFriendModule("multi_axis"), FRIEND),
       );
       expect(getComparison("multi_axis")).toEqual({
         orientation: FRIEND,
-        values: { "society-axis": 50, "economy-axis": 0 },
+        values: {
+          "society-axis": { value: 50, endValue: 50 },
+          "economy-axis": { value: 0, endValue: 100 },
+        },
       });
     });
 

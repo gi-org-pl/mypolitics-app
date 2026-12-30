@@ -19,8 +19,8 @@ msgstr "The main quiz is now {links}."
 #~ msgid "Pod tym adresem jest już quiz myPolitics."
 #~ msgstr "A myPolitics quiz already uses this address."
 
-msgid "Drugi koniec:"
-msgstr "Other end:"
+#~ msgid "Drugi koniec:"
+#~ msgstr "Other end:"
 
 msgid "konto autora"
 msgstr "the author's account"
@@ -28,8 +28,8 @@ msgstr "the author's account"
 msgid "Adres może mieć najwyżej {QUIZ_SLUG_MAX_LENGTH} znaków."
 msgstr "An address can have at most {QUIZ_SLUG_MAX_LENGTH} characters."
 
-msgid "Oś bez nazwy"
-msgstr "Untitled axis"
+#~ msgid "Oś bez nazwy"
+#~ msgstr "Untitled axis"
 
 msgid "Ustaw jako główny: {path}"
 msgstr "Make main: {path}"
@@ -64,8 +64,8 @@ msgstr "main"
 #~ msgid "Autor przypisany."
 #~ msgstr "Author assigned."
 
-msgid "Wróć do listy quizów"
-msgstr "Back to the quiz list"
+#~ msgid "Wróć do listy quizów"
+#~ msgstr "Back to the quiz list"
 
 msgid "Rodzaj quizu"
 msgstr "Quiz type"
@@ -73,8 +73,8 @@ msgstr "Quiz type"
 msgid "Brak adresu"
 msgstr "No address"
 
-msgid "Nie udało się otworzyć quizu w edytorze. Spróbuj za chwilę."
-msgstr "The quiz could not be opened in the editor. Try again in a moment."
+#~ msgid "Nie udało się otworzyć quizu w edytorze. Spróbuj za chwilę."
+#~ msgstr "The quiz could not be opened in the editor. Try again in a moment."
 
 msgid "Quiz ma już ten adres."
 msgstr "The quiz already has this address."
@@ -97,8 +97,8 @@ msgstr "Use lower-case letters a-z, digits and single hyphens between words."
 msgid "Quizy do sprawdzenia"
 msgstr "Quizzes to review"
 
-msgid "Jeden koniec:"
-msgstr "One end:"
+#~ msgid "Jeden koniec:"
+#~ msgstr "One end:"
 
 msgid "Nowy adres"
 msgstr "New address"
@@ -134,8 +134,8 @@ msgid "Tagi specjalne"
 msgstr "Special tags"
 
 #. placeholder {0}: survey.axes.length
-msgid "Osie ({0})"
-msgstr "Axes ({0})"
+#~ msgid "Osie ({0})"
+#~ msgstr "Axes ({0})"
 
 msgid "Nie udało się zapisać tagów. Spróbuj ponownie."
 msgstr "The tags could not be saved. Try again."
@@ -155,8 +155,8 @@ msgstr "Send back for changes"
 msgid "Odrzuć"
 msgstr "Reject"
 
-msgid "Nie ma takiego quizu"
-msgstr "There is no such quiz"
+#~ msgid "Nie ma takiego quizu"
+#~ msgstr "There is no such quiz"
 
 msgid "Autor:"
 msgstr "Author:"
@@ -174,8 +174,8 @@ msgid "Quiz odrzucony. Autor zobaczy powód."
 msgstr "Quiz rejected. The author will see the reason."
 
 #. placeholder {0}: survey.questions.length
-msgid "Pytania ({0})"
-msgstr "Questions ({0})"
+#~ msgid "Pytania ({0})"
+#~ msgstr "Questions ({0})"
 
 msgid "Oficjalny"
 msgstr "Official"

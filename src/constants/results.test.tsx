@@ -197,7 +197,7 @@ const DEFINITIONS: Record<string, { kind: string }> =
   RESULT_MODULE_VALUE_DEFINITIONS;
 
 describe("RESULT_MODULE_VALUE_DEFINITIONS", () => {
-  it("defines the title, the description, the four settings and the label of the header's link, each with what it may hold and its default", () => {
+  it("defines the title, the description, the five settings and the label of the header's link, each with what it may hold and its default", () => {
     expect(RESULT_MODULE_VALUE_DEFINITIONS).toMatchObject({
       title: LOCALIZED_TEXT,
       description: LOCALIZED_TEXT,
@@ -217,6 +217,11 @@ describe("RESULT_MODULE_VALUE_DEFINITIONS", () => {
         max: 100,
         off: { word: "none", reads: false },
         fallback: 50,
+      },
+      axisScale: {
+        kind: "choice",
+        choices: ["proportional", "separate"],
+        fallback: "proportional",
       },
       visibleRows: {
         kind: "number",
@@ -266,6 +271,7 @@ describe("RESULT_MODULE_VALUE_DEFINITIONS", () => {
     expect(Object.keys(RESULT_MODULE_VALUE_DEFINITIONS).sort()).toEqual(
       [
         "title",
+        "axisScale",
         "description",
         "selection",
         "groupBy",
@@ -334,8 +340,8 @@ describe("RESULT_MODULE_KEYS", () => {
         "label.compare",
       ],
       single_axis: ["description", "marker"],
-      double_axis: ["description", "marker"],
-      multi_axis: ["title", "description", "groupBy", "marker"],
+      double_axis: ["description", "marker", "axisScale"],
+      multi_axis: ["title", "description", "groupBy", "marker", "axisScale"],
       horizontal_bar: [
         "title",
         "description",
@@ -351,6 +357,7 @@ describe("RESULT_MODULE_KEYS", () => {
     expect([...RESULT_MODULE_KEYS.nolan_chart].sort()).toEqual(
       [
         "description",
+        "axisScale",
         ...NOLAN_CHART_LABEL_KEYS,
         ...NOLAN_CHART_COLOR_KEYS,
       ].sort(),

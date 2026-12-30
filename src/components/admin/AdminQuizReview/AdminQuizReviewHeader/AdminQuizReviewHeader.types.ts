@@ -5,6 +5,7 @@ import type {
 } from "@/types/admin";
 
 export interface AdminQuizReviewHeaderProps {
+  surveyId: string;
   title?: string; // a quiz without a title gets a placeholder
   status: SurveyReviewStatus;
   isPublic?: boolean; // undefined when the API does not say
@@ -13,8 +14,5 @@ export interface AdminQuizReviewHeaderProps {
   // so cannot be published yet.
   onShowAddresses?: () => void;
   onOpen: (dialog: AdminQuizDialog) => void;
-  // Opens the quiz in the editor; without it there is no such button.
-  onOpenInEditor?: () => void;
-  isOpeningInEditor?: boolean;
   owner?: AdminQuizOwnerState; // who the author is; shown to an admin only
 }

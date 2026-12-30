@@ -23,7 +23,7 @@ interface MultiAxisSceneProps {
 // about one axis after another, and an answer moves only the bar it is
 // about while the others stand still.
 export const MultiAxisScene = ({
-  module: { groups, marker },
+  module: { groups, marker, axisScale },
 }: MultiAxisSceneProps) => {
   const { answers, toss, addAnswer } = useSampleAnswers();
   const listRef = useRef<HTMLUListElement>(null);
@@ -63,6 +63,7 @@ export const MultiAxisScene = ({
           axes={axes}
           values={values}
           marker={marker}
+          axisScale={axisScale}
           listRef={listRef}
         />
       }

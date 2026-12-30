@@ -3,33 +3,8 @@ import { MemoryRouter } from "react-router";
 import { fn } from "storybook/test";
 
 import type { AdminQuizState } from "@/types/admin";
-import type { SurveyQuestion } from "@/types/survey";
 
 import { AdminQuizReview } from "./AdminQuizReview";
-
-const SCALE = [
-  "Zdecydowanie tak",
-  "Raczej tak",
-  "Raczej nie",
-  "Zdecydowanie nie",
-];
-
-const question = (
-  id: string,
-  text: string,
-  explanation?: string,
-): SurveyQuestion => ({
-  id,
-  text,
-  explanation,
-  answerType: "agree-or-disagree",
-  possibleAnswers: SCALE.map((answer, index) => ({
-    id: `${id}-${index}`,
-    text: answer,
-    weight: 1 - index / 2,
-    orientationIds: [],
-  })),
-});
 
 // A fictional quiz waiting for its review.
 const READY: AdminQuizState = {
@@ -38,8 +13,6 @@ const READY: AdminQuizState = {
   details: {
     isPublic: true,
     slugs: ["oszczedzanie-wody", "woda-w-miescie"],
-    description:
-      "Pięć pytań o to, jak miasto może oszczędzać wodę: deszczówka, zieleń i opłaty.",
     survey: {
       id: "quiz-water",
       name: "Jak oszczędzać wodę w mieście?",
@@ -47,42 +20,9 @@ const READY: AdminQuizState = {
       supportedLanguages: ["pl"],
       categories: [],
       resultModules: [],
-      orientations: [
-        { id: "o1", type: "ideology", name: "Miasto zielone" },
-        { id: "o2", type: "ideology", name: "Miasto betonowe" },
-        { id: "o3", type: "ideology", name: "Opłaty za zużycie" },
-        { id: "o4", type: "ideology", name: "Woda bez opłat" },
-      ],
-      axes: [
-        {
-          id: "a1",
-          name: "Zieleń i retencja",
-          type: "axis",
-          negativeOrientationIds: ["o2"],
-          positiveOrientationIds: ["o1"],
-          isMain: true,
-        },
-        {
-          id: "a2",
-          name: "Kto płaci za wodę",
-          type: "axis",
-          negativeOrientationIds: ["o4"],
-          positiveOrientationIds: ["o3"],
-          isMain: false,
-        },
-      ],
-      questions: [
-        question(
-          "q1",
-          "Miasto powinno zbierać deszczówkę z dachów budynków publicznych.",
-        ),
-        question(
-          "q2",
-          "Każdy nowy parking powinien mieć nawierzchnię, która przepuszcza wodę.",
-          "Chodzi o płyty ażurowe i żwir zamiast asfaltu.",
-        ),
-        question("q3", "Opłata za wodę powinna rosnąć razem z jej zużyciem."),
-      ],
+      orientations: [],
+      axes: [],
+      questions: [],
     },
   },
   tags: ["ecology", "local-government"],
@@ -136,8 +76,6 @@ export const Approved: Story = {
   args: { state: { ...READY, status: "PUBLISHED" }, notice: "approve" },
 };
 
-// An admin on a published quiz in a build with the editor: the quiz can be
-// opened there, to be saved as a new quiz or published as a new version.
 // An admin sees who the author is, with a link to the account. Fictional.
 export const WithAuthor: Story = {
   args: {
@@ -158,21 +96,6 @@ export const WithoutAuthor: Story = {
     state: { ...READY, status: "PUBLISHED" },
     owner: { kind: "none" },
     notice: "owner-cleared",
-  },
-};
-
-export const ApprovedOpensInEditor: Story = {
-  args: {
-    state: { ...READY, status: "PUBLISHED" },
-    onOpenInEditor: fn(),
-  },
-};
-
-export const OpeningInEditorFailed: Story = {
-  args: {
-    state: { ...READY, status: "PUBLISHED" },
-    notice: "editor-failed",
-    onOpenInEditor: fn(),
   },
 };
 

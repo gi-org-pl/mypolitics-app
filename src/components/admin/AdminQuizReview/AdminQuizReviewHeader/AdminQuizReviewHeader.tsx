@@ -15,18 +15,17 @@ import { AdminQuizReviewTools } from "./AdminQuizReviewTools/AdminQuizReviewTool
 
 // The head of the review: the way back to the list, the title (it wraps),
 // the status in the words of the author, for an admin who the author is, and
-// the buttons: the moves the status allows on the right, the tools of an
-// admin apart on the left. On a phone they take the full width, one under
+// the buttons: the moves the status allows on the right, the other steps
+// apart on the left. On a phone they take the full width, one under
 // another, the tools at the end.
 export const AdminQuizReviewHeader = ({
+  surveyId,
   title,
   status,
   isPublic,
   canAssignOwner = false,
   onShowAddresses,
   onOpen,
-  onOpenInEditor,
-  isOpeningInEditor,
   owner,
 }: AdminQuizReviewHeaderProps) => {
   const { t } = useLingui();
@@ -58,10 +57,9 @@ export const AdminQuizReviewHeader = ({
           onOpen={onOpen}
         />
         <AdminQuizReviewTools
+          surveyId={surveyId}
           canAssignOwner={canAssignOwner}
           onOpen={onOpen}
-          onOpenInEditor={onOpenInEditor}
-          isOpeningInEditor={isOpeningInEditor}
         />
       </div>
     </header>

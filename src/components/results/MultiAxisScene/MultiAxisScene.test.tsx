@@ -14,9 +14,9 @@ const getBars = () =>
   screen.getAllByRole("img").map((bar) => bar.getAttribute("aria-label"));
 
 const OWN_BARS = [
-  "Autobus: 38%, Samochód: 69%",
-  "Parki: 72%, Parkingi: 24%",
-  "Kamienice: 55%, Wieżowce: 41%",
+  "Autobus: 36%, Samochód: 64%",
+  "Parki: 75%, Parkingi: 25%",
+  "Kamienice: 57%, Wieżowce: 43%",
 ];
 
 describe("<MultiAxisScene />", () => {
@@ -37,6 +37,18 @@ describe("<MultiAxisScene />", () => {
     });
   });
 
+  describe("given axes read separately", () => {
+    it("draws each side with its own percent", () => {
+      renderScene(
+        <MultiAxisScene
+          module={{ ...SCENE_MULTI_AXIS, axisScale: "separate" }}
+        />,
+      );
+
+      expect(getBars()[0]).toBe("Autobus: 38%, Samochód: 69%");
+    });
+  });
+
   describe("when statements are answered", () => {
     it("moves one axis at a time and says which", () => {
       renderScene(<MultiAxisScene module={SCENE_MULTI_AXIS} />);
@@ -44,7 +56,7 @@ describe("<MultiAxisScene />", () => {
       answer("Zdecydowanie za");
 
       expect(getBars()).toEqual([
-        "Autobus: 59%, Samochód: 69%",
+        "Autobus: 46%, Samochód: 54%",
         ...OWN_BARS.slice(1),
       ]);
       expect(screen.getByRole("status")).toHaveTextContent(
@@ -55,8 +67,8 @@ describe("<MultiAxisScene />", () => {
       answer("Zdecydowanie za");
 
       expect(getBars()).toEqual([
-        "Autobus: 59%, Samochód: 69%",
-        "Parki: 72%, Parkingi: 49%",
+        "Autobus: 46%, Samochód: 54%",
+        "Parki: 60%, Parkingi: 40%",
         OWN_BARS[2],
       ]);
       expect(screen.getByRole("status")).toHaveTextContent(

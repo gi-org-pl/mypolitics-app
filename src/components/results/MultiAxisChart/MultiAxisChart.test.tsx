@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { AXIS_LINE_BACKGROUND_CLASS_NAME } from "@/constants/axis";
 import type { Orientation } from "@/types/orientation";
+import { createAxisPair } from "@/utils/vitest/createAxisPair";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { MultiAxisChart } from "./MultiAxisChart";
@@ -501,7 +502,11 @@ describe("<MultiAxisChart />", () => {
   describe("given a comparison", () => {
     const comparison = {
       orientation: friend,
-      values: { worldview: 90, force: 20, missing: 10 },
+      values: {
+        worldview: { value: 90, endValue: 10 },
+        force: { value: 20, endValue: 80 },
+        missing: { value: 10, endValue: 90 },
+      },
     };
 
     it("passes each axis value to its bar, closed and open", () => {
@@ -534,8 +539,8 @@ describe("<MultiAxisChart />", () => {
       renderChart({
         comparison: {
           orientation: friend,
-          values: { worldview: "90" } as unknown as Record<string, number>,
-        },
+          values: { worldview: { value: "90" } },
+        } as unknown as AxisComparison,
       });
 
       expect(
@@ -546,10 +551,16 @@ describe("<MultiAxisChart />", () => {
 
   describe("given every other of a group", () => {
     const comparisons: AxisComparison[] = [
-      { orientation: friend, values: { worldview: 90, force: 20 } },
+      {
+        orientation: friend,
+        values: {
+          worldview: { value: 90, endValue: 10 },
+          force: { value: 20, endValue: 80 },
+        },
+      },
       {
         orientation: { ...friend, id: "second", name: "Bartek" },
-        values: { worldview: 10 },
+        values: { worldview: { value: 10, endValue: 90 } },
       },
     ];
 
@@ -571,6 +582,55 @@ describe("<MultiAxisChart />", () => {
       expect(
         screen.queryByTestId("universal-axis-comparison-image"),
       ).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given how its axes are read", () => {
+    const groups = [
+      {
+        name: "Gospodarka",
+        axes: [
+          createAxisPair("economy", "Lewica", "Prawica", 30, 10),
+          createAxisPair("taxes", "Wyższe", "Niższe", 10, 40),
+        ],
+      },
+      {
+        name: "Kultura",
+        axes: [createAxisPair("culture", "Otwarta", "Zamknięta", 20, 60)],
+      },
+    ];
+    const getNames = () =>
+      getBars().map((bar) => bar.getAttribute("aria-label"));
+
+    it("shares every bar between its sides, closed and open, unless told to keep them separate", () => {
+      const { unmount } = renderChart({ groups });
+
+      expect(getNames()).toEqual([
+        "Lewica: 75%, Prawica: 25%",
+        "Otwarta: 25%, Zamknięta: 75%",
+      ]);
+
+      fireEvent.click(getOpenControl("Gospodarka"));
+
+      expect(getNames()).toEqual([
+        "Lewica: 75%, Prawica: 25%",
+        "Wyższe: 20%, Niższe: 80%",
+      ]);
+
+      unmount();
+      renderChart({ groups, axisScale: "separate" });
+
+      expect(getNames()).toEqual([
+        "Lewica: 30%, Prawica: 10%",
+        "Otwarta: 20%, Zamknięta: 60%",
+      ]);
+
+      fireEvent.click(getOpenControl("Gospodarka"));
+
+      expect(getNames()).toEqual([
+        "Lewica: 30%, Prawica: 10%",
+        "Wyższe: 10%, Niższe: 40%",
+      ]);
     });
   });
 

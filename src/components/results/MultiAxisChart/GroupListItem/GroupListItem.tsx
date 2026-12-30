@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 
 import chevronDownIcon from "@/assets/icons/chevron-down.svg";
 import { AxisRow } from "@/components/results/AxisRow/AxisRow";
+import type { AxisScale } from "@/types/axis";
 import { useLeadTitle } from "@/utils/results/multi-axis/useLeadTitle";
 import { GROUP_CONTROL_CLASS_NAME } from "../MultiAxisChart.constants";
 import type { AxisComparison, AxisGroup } from "../MultiAxisChart.types";
@@ -14,6 +15,7 @@ import { PreviewIcons } from "./PreviewIcons/PreviewIcons";
 interface GroupListItemProps {
   group: AxisGroup;
   marker?: number | false;
+  axisScale?: AxisScale;
   comparison?: AxisComparison;
   comparisons?: AxisComparison[]; // every other of a group
   onOpen: (groupId: string) => void;
@@ -24,6 +26,7 @@ const FOOT_CLASS_NAME = "border-x border-b border-gi-ash";
 export const GroupListItem = ({
   group,
   marker,
+  axisScale,
   comparison,
   comparisons,
   onOpen,
@@ -43,6 +46,7 @@ export const GroupListItem = ({
             leadName={leadTitle}
             start={headline.start}
             end={headline.end}
+            scale={axisScale}
             marker={marker}
             comparison={getAxisComparison(headline, comparison)}
             group={getAxisGroup(headline, comparisons)}

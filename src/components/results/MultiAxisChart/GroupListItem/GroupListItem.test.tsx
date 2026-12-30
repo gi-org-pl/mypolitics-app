@@ -70,7 +70,10 @@ describe("<GroupListItem />", () => {
       renderItem(worldview, {
         comparison: {
           orientation: friend,
-          values: { worldview: 90, force: 20 },
+          values: {
+            worldview: { value: 90, endValue: 10 },
+            force: { value: 20, endValue: 80 },
+          },
         },
       });
 

@@ -57,6 +57,7 @@ const renderAt = (address: string) => {
         element: <AdminLayout />,
         children: [
           { path: "quizzes", element: <p>Lista quizów</p> },
+          { path: "quizzes/:surveyId/editor", element: <p>Treść quizu</p> },
           { path: "accounts", element: <p>Lista kont</p> },
           { path: "refused", element: <RefusedPart /> },
           { path: "own", element: <OwnPart /> },
@@ -141,6 +142,15 @@ describe("the /admin layout", () => {
       expect(await screen.findByText("Lista quizów")).toBeInTheDocument();
       expect(screen.queryByText("Lista kont")).not.toBeInTheDocument();
       expect(router.state.location.pathname).toBe("/admin/quizzes");
+    });
+
+    it("shows the content of a quiz without the frame of the panel", () => {
+      renderAt("/admin/quizzes/s1/editor");
+
+      expect(screen.getByText("Treść quizu")).toBeInTheDocument();
+      expect(
+        screen.queryByRole("heading", { name: "Moderacja" }),
+      ).not.toBeInTheDocument();
     });
 
     it("tells the part who the reviewer is", () => {

@@ -125,6 +125,14 @@ describe("<QuizCardFeatured />", () => {
       );
     });
 
+    it("lifts under the pointer", () => {
+      renderCard();
+
+      expect(screen.getByRole("link").closest(".group")?.className).toContain(
+        "hover:shadow-",
+      );
+    });
+
     it("draws the orientations in the picture, hidden from assistive technology", () => {
       renderCard();
 
@@ -216,6 +224,14 @@ describe("<QuizCardFeatured />", () => {
       expect(
         document.querySelector("[data-start-bars]"),
       ).not.toBeInTheDocument();
+    });
+
+    it("stays flat under the pointer, as it cannot be pressed", () => {
+      renderCard({ ...QUIZ, isExample: true });
+
+      expect(
+        screen.getByRole("heading").closest(".group")?.className,
+      ).not.toContain("hover:");
     });
   });
 });

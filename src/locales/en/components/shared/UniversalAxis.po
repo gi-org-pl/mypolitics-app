@@ -18,8 +18,8 @@ msgid "Szczegóły: {0}"
 msgstr "Details: {0}"
 
 #. placeholder {0}: Math.round(value)
-msgid "porównanie z {name}: {0}%"
-msgstr "compared with {name}: {0}%"
+#~ msgid "porównanie z {name}: {0}%"
+#~ msgstr "compared with {name}: {0}%"
 
 msgid "{name}: brak wyniku"
 msgstr "{name}: no result"

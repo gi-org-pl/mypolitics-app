@@ -39,6 +39,16 @@ describe("<EditorLandingFaq />", () => {
     });
   });
 
+  describe("while a question is pointed at", () => {
+    it("tints the whole row, which is what can be pressed", () => {
+      renderWithI18n(<EditorLandingFaq items={ITEMS} />);
+
+      expect(screen.getByText("Kto sprawdza quiz?").parentElement).toHaveClass(
+        "hover:bg-gi-ash",
+      );
+    });
+  });
+
   describe("when a closed question is pressed", () => {
     it("opens its answer", () => {
       renderWithI18n(<EditorLandingFaq items={ITEMS} />);

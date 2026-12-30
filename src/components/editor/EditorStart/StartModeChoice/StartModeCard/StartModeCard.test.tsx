@@ -59,6 +59,16 @@ describe("<StartModeCard />", () => {
     });
   });
 
+  describe("given a card laid out as a row", () => {
+    it("keeps the picture beside the text at every size", () => {
+      renderCard({ isRow: true });
+
+      expect(screen.getByRole("radio").closest("label")).not.toHaveClass(
+        "md:flex-col",
+      );
+    });
+  });
+
   describe("when the card is clicked", () => {
     it("selects it", () => {
       const onSelect = renderCard();

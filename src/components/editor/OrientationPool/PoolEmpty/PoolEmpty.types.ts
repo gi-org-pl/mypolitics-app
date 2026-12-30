@@ -1,3 +1,3 @@
 export interface PoolEmptyProps {
-  onCreate: () => void; // opens the orientation form
+  onCreate?: () => void; // opens the orientation form
 }

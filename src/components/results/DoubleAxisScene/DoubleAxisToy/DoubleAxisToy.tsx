@@ -2,6 +2,7 @@ import type { Ref } from "react";
 
 import { OrientationChip } from "@/components/shared/OrientationChip/OrientationChip";
 import { UniversalAxis } from "@/components/shared/UniversalAxis/UniversalAxis";
+import type { AxisScale } from "@/types/axis";
 import type { PoleSide, PoleValues } from "@/types/module-scene";
 import type { ResolvedAxis } from "@/types/results";
 import { useDoubleAxisTitle } from "@/utils/results/useDoubleAxisTitle";
@@ -10,6 +11,7 @@ import { PolePortrait } from "../PolePortrait/PolePortrait";
 interface DoubleAxisToyProps {
   axis: ResolvedAxis;
   marker: number | false;
+  axisScale?: AxisScale;
   values: PoleValues;
   portraitRefs: Record<PoleSide, Ref<HTMLDivElement>>;
 }
@@ -20,6 +22,7 @@ interface DoubleAxisToyProps {
 export const DoubleAxisToy = ({
   axis,
   marker,
+  axisScale,
   values,
   portraitRefs,
 }: DoubleAxisToyProps) => {
@@ -44,6 +47,7 @@ export const DoubleAxisToy = ({
       <UniversalAxis
         start={start}
         end={end}
+        scale={axisScale}
         marker={marker}
         showLabels
         hasDetails={false}

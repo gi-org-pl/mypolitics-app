@@ -153,6 +153,7 @@ describe("resolveResult()", () => {
           },
         },
         marker: false,
+        axisScale: "proportional",
       });
     });
 

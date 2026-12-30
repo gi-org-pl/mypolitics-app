@@ -5,6 +5,7 @@ import alignLeftIcon from "@/assets/icons/align-left.svg";
 import linkIcon from "@/assets/icons/link.svg";
 import { AnimatedHeight } from "@/components/shared/AnimatedHeight/AnimatedHeight";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { EDIT_ONLY_CLASS_NAME } from "@/constants/read-only";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import { RichTextLinkForm } from "./RichTextLinkForm/RichTextLinkForm";
@@ -25,7 +26,7 @@ export const RichTextToolbar = ({ editor }: RichTextToolbarProps) => {
       <div
         role="toolbar"
         aria-label={t`Formatowanie`}
-        className="flex items-center gap-1 border-b border-gi-ash px-2 py-1"
+        className={`${EDIT_ONLY_CLASS_NAME} flex items-center gap-1 border-b border-gi-ash px-2 py-1`}
       >
         <button
           type="button"

@@ -5,4 +5,5 @@ export interface StartModeCardProps {
   groupName: string; // the radio group of the cards
   isChecked: boolean;
   onSelect: () => void;
+  isRow?: boolean; // the picture stays beside the text at every size
 }

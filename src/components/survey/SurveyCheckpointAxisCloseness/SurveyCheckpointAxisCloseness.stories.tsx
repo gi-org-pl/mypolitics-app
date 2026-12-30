@@ -122,7 +122,7 @@ export const DoubleEndLeading: Story = {
   },
 };
 
-export const DoubleWithGap: Story = {
+export const DoubleBelowHundred: Story = {
   args: {
     card: createDoubleCard(
       { orientation: euroscepticism, value: 45 },

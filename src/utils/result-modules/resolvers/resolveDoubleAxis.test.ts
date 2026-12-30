@@ -37,6 +37,19 @@ describe("resolveDoubleAxis()", () => {
     });
   });
 
+  describe("given how the axes are read", () => {
+    it.each([
+      [{ axisScale: "separate" }, "separate"],
+      [{ axisScale: "proportional" }, "proportional"],
+      [{ axisScale: "halves" }, "proportional"],
+      [{}, "proportional"],
+    ])("returns %j as %s", (config, axisScale) => {
+      expect(resolve({ axisIds: ["economy-axis"], config })?.axisScale).toBe(
+        axisScale,
+      );
+    });
+  });
+
   describe("given a record that lists several axes", () => {
     it("returns the first one", () => {
       expect(
@@ -76,7 +89,12 @@ describe("resolveDoubleAxis()", () => {
           axisIds: ["economy-axis"],
           config: { marker: 40, groupBy: "category", sortBy: "name" },
         }),
-      ).toEqual({ type: "double_axis", axis: expect.anything(), marker: 40 });
+      ).toEqual({
+        type: "double_axis",
+        axis: expect.anything(),
+        marker: 40,
+        axisScale: "proportional",
+      });
     });
   });
 });

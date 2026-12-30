@@ -16,7 +16,8 @@ import { useQuestionsTab } from "./utils/useQuestionsTab";
 // their pills dragged onto the answers of the open card, and "Kategorie"
 // opens the categories in their place; on a phone there is no pool (an
 // answer's "+" picks orientations) and the categories open full screen.
-// While the quiz waits for review its questions are read, not changed.
+// While the quiz waits for review its questions are read, not changed, and
+// take the whole width: there is nothing to drag.
 export const EditorQuestionsTab = () => {
   const { t } = useLingui();
   const tab = useQuestionsTab();
@@ -37,7 +38,9 @@ export const EditorQuestionsTab = () => {
         ) : null
       }
     >
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_23rem] md:items-start md:gap-x-6">
+      <div
+        className={`grid grid-cols-1 gap-4 md:items-start md:gap-x-6 ${tab.isReadOnly ? "" : "md:grid-cols-[minmax(0,1fr)_23rem]"}`}
+      >
         <div className="flex min-w-0 flex-col gap-3">
           <QuestionsFilter
             filter={tab.view.filter}
@@ -76,10 +79,9 @@ export const EditorQuestionsTab = () => {
         {tab.view.isCategoriesOpen && !tab.isReadOnly ? (
           <QuestionsCategories onClose={tab.view.closeCategories} />
         ) : (
-          !tab.isPhone && (
-            <div inert={tab.isReadOnly}>
-              <EditorOrientationPool groups={tab.groups} isPhone={false} />
-            </div>
+          !tab.isPhone &&
+          !tab.isReadOnly && (
+            <EditorOrientationPool groups={tab.groups} isPhone={false} />
           )
         )}
       </div>

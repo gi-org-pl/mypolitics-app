@@ -17,6 +17,7 @@ export const toNolanChartProps = ({
   contributions,
   region,
   description,
+  axisScale,
 }: ResolvedModuleOf<"nolan_chart">): NolanChartProps => ({
   horizontal: toNolanAxis(horizontal, "horizontal", labels),
   vertical: toNolanAxis(vertical, "vertical", labels),
@@ -30,4 +31,5 @@ export const toNolanChartProps = ({
   ...(contributions ? { contributions } : {}),
   ...(region ? { region } : {}),
   note: toTrimmedText(description),
+  axisScale,
 });

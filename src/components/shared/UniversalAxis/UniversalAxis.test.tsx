@@ -8,7 +8,7 @@ import {
 } from "@/constants/axis";
 import { GLYPH_ADDRESS, PORTRAIT_ADDRESS } from "@/constants/image.fixtures";
 import { FILL_CLASS_NAME, MOVE_CLASS_NAME } from "@/constants/motion";
-import type { AxisEntry } from "@/types/axis";
+import type { AxisComparisonEntry, AxisEntry } from "@/types/axis";
 import type { Orientation } from "@/types/orientation";
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -48,9 +48,13 @@ const entryB = (value: number): AxisEntry => ({
   value,
 });
 
-const friendEntry = (value: number): AxisEntry => ({
+const friendEntry = (
+  value: number,
+  endValue = 100 - value,
+): AxisComparisonEntry => ({
   orientation: friend,
   value,
+  endValue,
 });
 
 describe("<UniversalAxis />", () => {
@@ -633,6 +637,38 @@ describe("<UniversalAxis />", () => {
       expect(screen.getByTestId("universal-axis-fill-end")).toHaveClass(
         "from-black/20",
       );
+    });
+  });
+
+  describe("given a value that its fill has no room for on a short bar", () => {
+    const NARROW_HIDDEN = "@max-[2.5rem]:hidden";
+
+    it("moves the value of a one-sided bar beside the fill", () => {
+      renderWithI18n(<UniversalAxis start={entryA(17)} />);
+
+      expect(screen.getByTestId("universal-axis-fill-start")).toHaveClass(
+        "@container",
+      );
+      expect(screen.getByText("17%")).toHaveClass("@max-[2.5rem]:left-full");
+      expect(screen.getByText("17%")).not.toHaveClass(NARROW_HIDDEN);
+    });
+
+    it("leaves out the value next to the other side or the other party", () => {
+      const { unmount } = renderWithI18n(
+        <UniversalAxis start={entryA(20)} end={entryB(80)} />,
+      );
+
+      expect(screen.getByText("20%")).toHaveClass(NARROW_HIDDEN);
+
+      unmount();
+      renderWithI18n(
+        <UniversalAxis
+          start={entryA(20)}
+          comparison={{ orientation: orientationB, value: 80 }}
+        />,
+      );
+
+      expect(screen.getByText("20%")).toHaveClass(NARROW_HIDDEN);
     });
   });
 
@@ -1759,6 +1795,68 @@ describe("<UniversalAxis /> - motion", () => {
   });
 });
 
+describe("<UniversalAxis /> - scale", () => {
+  const group: AxisComparisonEntry[] = [
+    { ...friendEntry(20, 60), orientation: { ...friend, id: "a", name: "A" } },
+    { ...friendEntry(80, 20), orientation: { ...friend, id: "b", name: "B" } },
+    { ...friendEntry(0, 0), orientation: { ...friend, id: "c", name: "C" } },
+  ];
+  const getGroupPositions = () =>
+    screen
+      .getAllByTestId("universal-axis-group-marker")
+      .map((marker) => marker.style.getPropertyValue("--axis-position"));
+
+  describe("given a bar with two sides and no scale", () => {
+    it("fills the whole bar, and writes and says the same numbers", () => {
+      renderWithI18n(<UniversalAxis start={entryA(30)} end={entryB(10)} />);
+
+      expect(screen.getByTestId("universal-axis-fill-start")).toHaveStyle({
+        width: "75%",
+      });
+      expect(screen.getByTestId("universal-axis-fill-end")).toHaveStyle({
+        width: "25%",
+      });
+      expect(screen.getByText("75%")).toBeInTheDocument();
+      expect(screen.getByText("25%")).toBeInTheDocument();
+      expect(screen.getByRole("img")).toHaveAccessibleName(
+        "Orientation A: 75%, Orientation B: 25%",
+      );
+    });
+
+    it("puts everybody of a group on the same scale, and leaves out who has no place on it", () => {
+      renderWithI18n(
+        <UniversalAxis start={entryA(30)} end={entryB(10)} group={group} />,
+      );
+
+      expect(getGroupPositions()).toEqual(["25%", "80%"]);
+      expect(screen.getByRole("img")).toHaveAccessibleName(
+        "Orientation A: 75%, Orientation B: 25%, porównanie z A: 25%, porównanie z B: 80%",
+      );
+    });
+  });
+
+  describe("given a separate scale", () => {
+    it("draws and says each side's own percent, and everybody's of a group", () => {
+      renderWithI18n(
+        <UniversalAxis
+          start={entryA(30)}
+          end={entryB(10)}
+          scale="separate"
+          group={group.slice(0, 2)}
+        />,
+      );
+
+      expect(screen.getByTestId("universal-axis-fill-start")).toHaveStyle({
+        width: "30%",
+      });
+      expect(getGroupPositions()).toEqual(["20%", "80%"]);
+      expect(screen.getByRole("img")).toHaveAccessibleName(
+        "Orientation A: 30%, Orientation B: 10%, porównanie z A: 20%, porównanie z B: 80%",
+      );
+    });
+  });
+});
+
 describe("<UniversalAxis /> - the details of an orientation", () => {
   const described = (value: number): AxisEntry => ({
     orientation: { ...orientationA, description: "Opis orientacji A." },
@@ -1862,7 +1960,11 @@ describe("<UniversalAxis /> - the details of an orientation", () => {
         <UniversalAxis
           start={{ orientation: { ...orientationA, avatar }, value: 60 }}
           end={{ orientation: { ...orientationB, avatar }, value: 40 }}
-          comparison={{ orientation: { ...orientationB, avatar }, value: 30 }}
+          comparison={{
+            orientation: { ...orientationB, avatar },
+            value: 30,
+            endValue: 70,
+          }}
         />,
       );
 

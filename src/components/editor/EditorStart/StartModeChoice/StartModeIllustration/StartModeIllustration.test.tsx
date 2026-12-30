@@ -23,13 +23,29 @@ describe("<StartModeIllustration />", () => {
   );
 
   describe("given the blank way", () => {
-    it("draws an empty dashed page", () => {
+    it("draws an empty dashed page with a plus", () => {
       const { container } = renderWithI18n(
         <StartModeIllustration mode="blank" />,
       );
 
-      expect(container.querySelector(".border-dashed")).toBeInTheDocument();
-      expect(container.querySelector("svg")).not.toBeInTheDocument();
+      expect(
+        container.querySelector("rect[stroke-dasharray]"),
+      ).toBeInTheDocument();
+      expect(container.querySelectorAll("path")).toHaveLength(1);
+    });
+  });
+
+  describe("given a small picture", () => {
+    it("stands on a 56 px tile instead of the 72 px one", () => {
+      const { container, rerender } = renderWithI18n(
+        <StartModeIllustration mode="ai" isSmall />,
+      );
+
+      expect(container.firstElementChild).toHaveClass("size-14");
+
+      rerender(<StartModeIllustration mode="ai" />);
+
+      expect(container.firstElementChild).toHaveClass("size-18");
     });
   });
 
@@ -39,7 +55,6 @@ describe("<StartModeIllustration />", () => {
         <StartModeIllustration mode="copy" />,
       );
 
-      expect(container.querySelector(".border-dashed")).not.toBeInTheDocument();
       expect(container.querySelector("svg")).not.toBeInTheDocument();
       expect(container.querySelectorAll(".absolute")).toHaveLength(4);
     });

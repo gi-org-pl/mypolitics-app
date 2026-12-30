@@ -21,7 +21,8 @@ import { QuestionTextField } from "./QuestionTextField/QuestionTextField";
 // the explanation for the taker is the card's own. Only the open card
 // renders them, so a quiz of 500 questions stays light. A card with an
 // item of its own in "Do uzupełnienia" has a red edge while it is closed.
-// A quiz in review is shown dimmed: its cards open, nothing changes.
+// A quiz in review is shown dimmed: its cards open, nothing changes. A view
+// that is all read-only shows them plain, with the variable of the opacity.
 export const QuestionCard = ({
   question,
   categories,
@@ -55,7 +56,7 @@ export const QuestionCard = ({
       role="group"
       aria-label={t`Pytanie ${question.number}`}
       {...{ [EDITOR_ENTITY_ATTRIBUTE]: question.id }}
-      className={`flex w-full flex-col rounded-2xl border bg-white ${edge} ${controls?.isDragging ? "opacity-40" : ""} ${isReadOnly ? "opacity-55" : ""} ${TINT_CLASS_NAME}`}
+      className={`flex w-full flex-col rounded-2xl border bg-white ${edge} ${controls?.isDragging ? "opacity-40" : ""} ${isReadOnly ? "opacity-[var(--editor-read-only-opacity,0.55)]" : ""} ${TINT_CLASS_NAME}`}
     >
       <QuestionCardHead
         number={question.number}

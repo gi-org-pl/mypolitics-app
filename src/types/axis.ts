@@ -6,10 +6,27 @@ export interface AxisEntry {
   value?: number;
 }
 
+// Somebody else on a bar: their value at its start and, on a bar with two
+// sides, the one at its end.
+export interface AxisComparisonEntry extends AxisEntry {
+  endValue?: number;
+}
+
+// How a bar with two sides is read. Proportional: the sides share the whole
+// bar and add up to 100%. Separate: each side has its own percent, and what
+// is left stays empty between them.
+export type AxisScale = "proportional" | "separate";
+
+export interface AxisShare {
+  value: number; // the exact place on the bar
+  displayValue: number; // the whole percent written for it
+}
+
 export interface AxisLayoutInput {
   start?: AxisEntry;
   end?: AxisEntry;
-  comparison?: AxisEntry;
+  scale?: AxisScale; // default proportional. Says nothing of a bar with one side
+  comparison?: AxisComparisonEntry;
   marker?: number | false;
   showValues?: boolean; // default true. false = no number is drawn on or next to any fill
   isMasked?: boolean; // default false. true = the whole track is hatched and nothing else is drawn on it

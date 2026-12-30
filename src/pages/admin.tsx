@@ -4,6 +4,7 @@ import {
   Navigate,
   Outlet,
   useLocation,
+  useMatch,
   useNavigate,
 } from "react-router";
 
@@ -19,6 +20,9 @@ import { useAdminGoogleSignIn } from "@/utils/admin/access/useAdminGoogleSignIn"
 import { toAdminTab } from "@/utils/admin/toAdminTab";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 
+// The content of a quiz, in the editor's view.
+const QUIZ_CONTENT_PATTERN = "/admin/quizzes/:surveyId/editor";
+
 // The panel is for its moderators only: never indexed.
 export const meta = ({ matches }: MetaArgs) =>
   getPageMeta({ head: ADMIN_HEAD, path: PATHS.admin, noIndex: true }, matches);
@@ -31,7 +35,8 @@ export const meta = ({ matches }: MetaArgs) =>
 // same page of the panel. The part reports the answers of its requests, so
 // a refusal later in the visit leads to the same place, and learns who the
 // moderator is, so it can hold back steps on an admin's own account and
-// those that need the ADMIN role.
+// those that need the ADMIN role. The content of a quiz has the whole page,
+// as the editor does: its view brings its own heading and the way back.
 export default function AdminLayout() {
   const { access, retry, refuse } = useAdminAccess();
   const { pathname, search } = useLocation();
@@ -40,13 +45,16 @@ export default function AdminLayout() {
   const account = access.status === "granted" ? access.account : undefined;
   const isAdmin = canManageAccounts(account);
   const tab = toAdminTab(pathname);
+  const isQuizContent = useMatch(QUIZ_CONTENT_PATTERN) !== null;
   const context = useMemo<AdminOutletContext>(
     () => ({ onRefusal: refuse, account }),
     [refuse, account],
   );
 
   return (
-    <div className="mx-auto box-content max-w-300 px-4 pt-4 pb-8 md:pt-8 md:pb-16">
+    <div
+      className={`mx-auto box-content max-w-300 md:px-4 md:pt-8 md:pb-16 ${isQuizContent && account ? "" : "px-4 pt-4 pb-8"}`}
+    >
       <AdminAccessGate
         access={access}
         signInPath={PATHS.signIn(`${pathname}${search}`)}
@@ -56,6 +64,8 @@ export default function AdminLayout() {
       >
         {tab === "accounts" && !isAdmin ? (
           <Navigate to={PATHS.adminQuizzes()} replace />
+        ) : isQuizContent ? (
+          <Outlet context={context} />
         ) : (
           <AdminShell
             tab={tab}

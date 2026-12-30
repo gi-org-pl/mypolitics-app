@@ -23,7 +23,11 @@ export const QuestionPanel = ({
   if (!question) return null;
 
   return (
-    <div inert={isReadOnly} className="w-full">
+    <div
+      inert={isReadOnly}
+      data-read-only={isReadOnly || undefined}
+      className="w-full"
+    >
       {panel === "answers" ? (
         <AnswerList
           questionId={questionId}

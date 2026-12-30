@@ -112,11 +112,37 @@ export const RoundSmallContinue: Story = {
   args: { shape: "round", tone: "primary", size: "sm", isContinue: true },
 };
 
+// The start of a quiz of one's own: the myPolitics sign with a plus.
+export const PillCreate: Story = {
+  args: { label: "Stwórz quiz", isCreate: true },
+};
+
+export const PillCreateFocused: Story = {
+  args: { label: "Stwórz quiz", isCreate: true },
+  play: tabToButton,
+};
+
+export const PillWhiteCreate: Story = {
+  args: { tone: "white", label: "Stwórz quiz", isCreate: true },
+  globals: { backgrounds: { value: "dark" } },
+};
+
+export const PillWhiteCreateFocused: Story = {
+  args: { tone: "white", label: "Stwórz quiz", isCreate: true },
+  globals: { backgrounds: { value: "dark" } },
+  play: tabToButton,
+};
+
 // Under reduced motion or after the stop-motion button: the plain triangle,
 // only the colour changes.
 export const Still: Story = { beforeEach: stopMotion };
 
 export const StillContinue: Story = {
   args: { label: "Kontynuuj quiz", isContinue: true },
+  beforeEach: stopMotion,
+};
+
+export const StillCreate: Story = {
+  args: { label: "Stwórz quiz", isCreate: true },
   beforeEach: stopMotion,
 };
