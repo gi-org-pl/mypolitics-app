@@ -14,17 +14,13 @@ describe("<QuizFilterGroup />", () => {
   describe("given options", () => {
     it("is a group named by its heading with a chip per option", () => {
       renderWithI18n(
-        <QuizFilterGroup
-          heading="Ile masz czasu"
-          options={OPTIONS}
-          onToggle={vi.fn()}
-        />,
+        <QuizFilterGroup heading="Czas" options={OPTIONS} onToggle={vi.fn()} />,
       );
 
-      const group = screen.getByRole("group", { name: "Ile masz czasu" });
+      const group = screen.getByRole("group", { name: "Czas" });
 
       expect(
-        screen.getByRole("heading", { level: 3, name: "Ile masz czasu" }),
+        screen.getByRole("heading", { level: 3, name: "Czas" }),
       ).toBeInTheDocument();
       expect(
         Array.from(group.querySelectorAll("button")).map((chip) =>
@@ -40,7 +36,7 @@ describe("<QuizFilterGroup />", () => {
 
       renderWithI18n(
         <QuizFilterGroup
-          heading="Ile masz czasu"
+          heading="Czas"
           options={OPTIONS}
           onToggle={onToggle}
         />,

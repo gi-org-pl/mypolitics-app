@@ -27,7 +27,7 @@ const REST = [
     slug: `quiz-${index}`,
     name,
     takers: 100 - index,
-    category: index === 0 ? "electoral" : "social",
+    tags: index === 0 ? ["elections"] : ["politics"],
   }),
 );
 
@@ -51,8 +51,8 @@ const renderSection = (
 };
 
 // The cards of the grid: the links to a quiz's page.
-const quizLinksOf = (panel: HTMLElement) =>
-  within(panel)
+const quizLinks = () =>
+  screen
     .getAllByRole("link")
     .filter((link) => link.getAttribute("href")?.startsWith("/quizzes/"));
 
@@ -64,16 +64,13 @@ describe("<HomeQuizzes />", () => {
       renderSection();
 
       const section = screen.getByRole("region", { name: "Quizy" });
-      const panel = within(section).getByRole("tabpanel", {
-        name: "Wszystkie",
-      });
 
       expect(
         within(section).getByRole("search", { name: "Szukaj quizów" }),
       ).toBeInTheDocument();
-      expect(quizLinksOf(panel)).toHaveLength(5);
+      expect(quizLinks()).toHaveLength(5);
       expect(
-        within(panel).queryByRole("link", { name: "Polskie Lata 90." }),
+        screen.queryByRole("link", { name: "Polskie Lata 90." }),
       ).toBeNull();
       expect(tile()).toHaveAttribute("href", "/quizzes");
       expect(tile()).toHaveTextContent("7 quizów");
@@ -89,12 +86,10 @@ describe("<HomeQuizzes />", () => {
         target: { value: "lata" },
       });
 
-      const panel = screen.getByRole("tabpanel");
-
       expect(
-        within(panel).getByRole("link", { name: "Polskie Lata 90." }),
+        screen.getByRole("link", { name: "Polskie Lata 90." }),
       ).toHaveAttribute("href", "/quizzes/polskie-lata-90");
-      expect(quizLinksOf(panel)).toHaveLength(1);
+      expect(quizLinks()).toHaveLength(1);
       expect(tile()).toHaveAttribute("href", "/quizzes?q=lata");
       expect(screen.getByRole("status")).toHaveTextContent("Pasuje 1 quiz");
     });
@@ -113,27 +108,23 @@ describe("<HomeQuizzes />", () => {
 
       expect(screen.getByRole("searchbox")).toHaveValue("polskie lata");
       expect(
-        within(screen.getByRole("tabpanel")).getByRole("link", {
-          name: "Polskie Lata 90.",
-        }),
+        screen.getByRole("link", { name: "Polskie Lata 90." }),
       ).toBeInTheDocument();
       expect(tile()).toHaveAttribute("href", "/quizzes?q=polskie+lata");
     });
   });
 
-  describe("when a category tab is chosen", () => {
-    it("is the panel of that tab with its quizzes", () => {
+  describe("when a topic is chosen", () => {
+    it("lists its quizzes and the tile carries the topic", () => {
       renderSection();
 
-      fireEvent.click(screen.getByRole("tab", { name: "Wyborcze" }));
-
-      const panel = screen.getByRole("tabpanel", { name: "Wyborcze" });
+      fireEvent.click(screen.getByRole("button", { name: "Wybory" }));
 
       expect(
-        within(panel).getByRole("link", { name: "Filozoficzny" }),
+        screen.getByRole("link", { name: "Filozoficzny" }),
       ).toBeInTheDocument();
-      expect(quizLinksOf(panel)).toHaveLength(1);
-      expect(tile()).toHaveAttribute("href", "/quizzes?category=electoral");
+      expect(quizLinks()).toHaveLength(1);
+      expect(tile()).toHaveAttribute("href", "/quizzes?topic=elections");
     });
   });
 
@@ -146,7 +137,6 @@ describe("<HomeQuizzes />", () => {
           name: "Nie znaleźliśmy quizu „kompas”",
         }),
       ).toBeInTheDocument();
-      expect(screen.queryByRole("list")).toBeNull();
 
       fireEvent.click(
         screen.getByRole("button", { name: "Wyczyść wyszukiwanie i filtry" }),
@@ -154,7 +144,7 @@ describe("<HomeQuizzes />", () => {
 
       expect(screen.getByRole("searchbox")).toHaveValue("");
       expect(tile()).toHaveAttribute("href", "/quizzes");
-      expect(screen.getByRole("tabpanel")).toHaveFocus();
+      expect(document.activeElement).toContainElement(tile());
     });
   });
 
@@ -166,7 +156,9 @@ describe("<HomeQuizzes />", () => {
         "Wczytywanie quizów…",
       );
       expect(
-        screen.getByRole("tabpanel").querySelector("[aria-busy='true']"),
+        screen
+          .getByRole("region", { name: "Quizy" })
+          .querySelector("[aria-busy='true']"),
       ).not.toBeNull();
       expect(screen.queryByText("Nie znaleźliśmy takiego quizu")).toBeNull();
       // Five places, each a row for a phone and a tile from the tablet up.

@@ -14,8 +14,6 @@ export const toQuizFilterParams = (filters: QuizFilters): URLSearchParams => {
   const params = new URLSearchParams();
 
   if (filters.query.trim()) params.set(QUIZ_FILTER_PARAMS.query, filters.query);
-  if (filters.category !== DEFAULT_QUIZ_FILTERS.category)
-    params.set(QUIZ_FILTER_PARAMS.category, filters.category);
   if (filters.resultKinds.length > 0)
     params.set(QUIZ_FILTER_PARAMS.resultKinds, filters.resultKinds.join(","));
   if (filters.tags.length > 0)

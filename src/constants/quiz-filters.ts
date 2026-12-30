@@ -4,7 +4,6 @@ import { msg } from "@lingui/core/macro";
 import { QUERY_PARAMS } from "@/constants/query-params";
 import type { QuizResultKind, QuizSort } from "@/types/quiz-catalogue";
 import type {
-  QuizCategoryTab,
   QuizFilters,
   QuizLength,
   QuizOptionIcon,
@@ -15,7 +14,6 @@ import type {
 // keeps them. A list holds several values separated by commas.
 export const QUIZ_FILTER_PARAMS = {
   query: QUERY_PARAMS.quizSearch,
-  category: QUERY_PARAMS.quizCategory,
   resultKinds: QUERY_PARAMS.quizResultKinds,
   tags: QUERY_PARAMS.quizTopics,
   lengths: QUERY_PARAMS.quizLengths,
@@ -25,7 +23,6 @@ export const QUIZ_FILTER_PARAMS = {
 // A list with nothing narrowed: every quiz, the most popular first.
 export const DEFAULT_QUIZ_FILTERS: QuizFilters = {
   query: "",
-  category: "all",
   resultKinds: [],
   tags: [],
   lengths: [],
@@ -63,12 +60,7 @@ export const QUIZ_OPTION_COLORS = {
   greyBlue: "#4E8EAC",
 } as const;
 
-// The options in the order they are drawn.
-export const QUIZ_CATEGORY_TABS: QuizFilterOption<QuizCategoryTab>[] = [
-  { value: "all", label: msg`Wszystkie` },
-  { value: "electoral", label: msg`Wyborcze` },
-  { value: "social", label: msg`Społecznościowe` },
-];
+// The options of each group are in the order they are drawn.
 
 // Each kind of result with the mark of what the result shows: the person
 // (identity), the compass of views (ideologies), the building of a party,

@@ -24,3 +24,7 @@ export const QUIZ_LIST_DETAILS_TIMEOUT_MS = 5000;
 // How long the file of the build is waited for: it only fills the time until
 // the API answers.
 export const QUIZ_LIST_SNAPSHOT_TIMEOUT_MS = 5000;
+
+// The heading of a quiz list, the same on the home page and on /quizzes.
+export const QUIZ_LIST_HEADING_CLASS_NAME =
+  "font-(family-name:--font-family-poppins) text-[28px] leading-9 font-bold text-gi-primary md:text-[40px] md:leading-12";

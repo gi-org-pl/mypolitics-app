@@ -198,7 +198,7 @@ describe("prerendered pages", () => {
       const html = renderPage("/quizzes");
       const links = html.match(/href="\/quizzes\/[^"/]+"/g) ?? [];
 
-      expect(html).toContain("Wszystkie quizy</h1>");
+      expect(html).toContain("Quizy</h1>");
       expect(html).toContain('href="/quizzes/wyborczy-2023"');
       expect(new Set(links).size).toBe(QUIZ_CATALOGUE.length);
       expect(links).toHaveLength(QUIZ_CATALOGUE.length * 2);
