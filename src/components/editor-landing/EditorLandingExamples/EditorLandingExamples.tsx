@@ -1,6 +1,5 @@
 import { useId } from "react";
 
-import { MotionPauseButton } from "@/components/shared/MotionPauseButton/MotionPauseButton";
 import { QuizCard } from "@/components/shared/QuizCard/QuizCard";
 
 import type { EditorLandingExamplesProps } from "./EditorLandingExamples.types";
@@ -20,15 +19,12 @@ export const EditorLandingExamples = ({
       aria-labelledby={headingId}
       className="flex w-full flex-col gap-4 md:gap-6"
     >
-      <div className="flex items-center justify-between gap-3">
-        <h2
-          id={headingId}
-          className="font-(family-name:--font-family-poppins) text-[28px] leading-9 font-bold text-gi-primary md:text-[40px] md:leading-12"
-        >
-          {heading}
-        </h2>
-        <MotionPauseButton />
-      </div>
+      <h2
+        id={headingId}
+        className="font-(family-name:--font-family-poppins) text-[28px] leading-9 font-bold text-gi-primary md:text-[40px] md:leading-12"
+      >
+        {heading}
+      </h2>
       <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {quizzes.map((quiz) => (
           <li key={quiz.slug} className="min-w-0">

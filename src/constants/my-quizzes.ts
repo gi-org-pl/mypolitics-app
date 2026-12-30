@@ -9,6 +9,10 @@ import linkIcon from "@/assets/icons/link.svg";
 import pencilIcon from "@/assets/icons/pencil.svg";
 import resetIcon from "@/assets/icons/reset.svg";
 import warningIcon from "@/assets/icons/warning.svg";
+import {
+  SEND_IN_USE_MESSAGE,
+  SEND_LANGUAGE_MESSAGE,
+} from "@/constants/send-for-review";
 import type {
   MyQuizFailureReason,
   MyQuizStatus,
@@ -211,6 +215,10 @@ export const MY_QUIZ_FAILURE_REASON_MESSAGES: Partial<
   send: {
     forbidden: msg`Nie możesz wysłać tego quizu do sprawdzenia.`,
     "not-ready": msg`Nie wysłano: quiz ma braki.`,
+    "in-use": SEND_IN_USE_MESSAGE,
+    "unsupported-language": SEND_LANGUAGE_MESSAGE,
+    "changed-elsewhere": msg`Quiz zmienił się na innym urządzeniu`,
+    unreachable: msg`Sprawdź połączenie z internetem i spróbuj ponownie.`,
     "signed-out": SESSION_ENDED_MESSAGE,
   },
   withdraw: {

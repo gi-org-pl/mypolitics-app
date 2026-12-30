@@ -1,42 +1,30 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
+
 import { isMotionReduced } from "./isMotionReduced";
 import { setMotionPaused } from "./setMotionPaused";
 
-const stubReducedMotion = (matches: boolean) =>
-  vi.stubGlobal(
-    "matchMedia",
-    vi.fn(() => ({ matches })),
-  );
-
 describe("isMotionReduced()", () => {
-  afterEach(() => {
-    vi.unstubAllGlobals();
-    window.localStorage.clear();
-  });
+  afterEach(() => vi.unstubAllGlobals());
 
-  describe("given motion allowed and nothing stopped", () => {
-    it("is false", () => {
-      stubReducedMotion(false);
+  describe("given a person who has not chosen", () => {
+    it.each([true, false])("is the setting of their browser, %s", (matches) => {
+      stubReducedMotion(matches);
 
-      expect(isMotionReduced()).toBe(false);
+      expect(isMotionReduced()).toBe(matches);
     });
   });
 
-  describe("given the visitor asked the system for less motion", () => {
-    it("is true", () => {
-      stubReducedMotion(true);
+  describe.each([true, false])(
+    "given a browser that answers %s to reduced motion",
+    (matches) => {
+      it.each([true, false])("is what the person chose, %s", (isPaused) => {
+        stubReducedMotion(matches);
+        setMotionPaused(isPaused);
 
-      expect(isMotionReduced()).toBe(true);
-    });
-  });
-
-  describe("given the visitor stopped the movement on the site", () => {
-    it("is true", () => {
-      stubReducedMotion(false);
-      setMotionPaused(true);
-
-      expect(isMotionReduced()).toBe(true);
-    });
-  });
+        expect(isMotionReduced()).toBe(isPaused);
+      });
+    },
+  );
 });

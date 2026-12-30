@@ -2,7 +2,10 @@ import { screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 
-import { toReviewedQuiz } from "@/utils/admin/quizzes/reviewedQuizzes.fixtures";
+import {
+  toReviewedQuiz,
+  toReviewedVersions,
+} from "@/utils/admin/quizzes/reviewedQuizzes.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { AdminQuizFacts } from "./AdminQuizFacts";
@@ -18,6 +21,7 @@ const setup = (props: Partial<AdminQuizFactsProps> = {}) =>
         slugs={["transport", "autobusy"]}
         status="READY_FOR_REVIEW"
         isPublic
+        versions={[]}
         {...props}
       />
     </MemoryRouter>,
@@ -58,6 +62,16 @@ describe("<AdminQuizFacts />", () => {
 
       expect(screen.queryByText("Brak adresu")).toBeNull();
       expect(container.querySelector("time")).toBeNull();
+    });
+  });
+
+  describe("given a quiz with versions", () => {
+    it("has the switch between them", () => {
+      setup({ versions: toReviewedVersions(3) });
+
+      expect(
+        screen.getByRole("button", { name: "Wersja 3 z 3" }),
+      ).toBeEnabled();
     });
   });
 });

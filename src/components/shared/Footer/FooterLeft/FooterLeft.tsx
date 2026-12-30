@@ -10,13 +10,14 @@ import { useIsHydrated } from "@/utils/router/useIsHydrated";
 // allows on screen (below that the logomark is used instead), and the
 // myPolitics logo is matched to it. Their width and height in the markup are
 // that size, in the proportion of each file, so the footer keeps their place
-// before they arrive.
+// before they arrive. The row does not shrink: beside the long row of links
+// on a tablet the logos would give up their width.
 export const FooterLeft = () => {
   const isHydrated = useIsHydrated();
   const currentYear = new Date().getFullYear();
 
   return (
-    <div className="flex items-center justify-center gap-2 md:justify-start">
+    <div className="flex shrink-0 items-center justify-center gap-2 md:justify-start">
       {/* Prerendered pages carry the year of the build; the browser may be
           in a later one, which is not a hydration error. Hydration leaves
           the text of the page as it is, so the key puts a new element, with

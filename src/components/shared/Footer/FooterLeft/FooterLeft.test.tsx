@@ -32,6 +32,12 @@ describe("<FooterLeft />", () => {
       ).toHaveClass("h-5");
     });
 
+    it("keeps its width beside the links of the footer", () => {
+      const { container } = renderWithI18n(<FooterLeft />);
+
+      expect(container.firstElementChild).toHaveClass("shrink-0");
+    });
+
     it("renders the Generacja Innowacja logo as a link named after it", () => {
       renderWithI18n(<FooterLeft />);
 

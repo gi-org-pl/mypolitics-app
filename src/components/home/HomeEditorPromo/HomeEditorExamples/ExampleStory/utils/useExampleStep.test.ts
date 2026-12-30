@@ -32,7 +32,6 @@ describe("useExampleStep()", () => {
   });
 
   afterEach(() => {
-    act(() => setMotionPaused(false));
     vi.useRealTimers();
     vi.unstubAllGlobals();
     window.localStorage.clear();
