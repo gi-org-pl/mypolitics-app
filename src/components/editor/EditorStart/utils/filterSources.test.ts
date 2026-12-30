@@ -26,6 +26,12 @@ describe("filterSources()", () => {
     });
   });
 
+  describe("given text without its diacritics", () => {
+    it("keeps the sources whose title holds it", () => {
+      expect(keys(filterSources(SOURCES, "pogladow"))).toEqual(["b"]);
+    });
+  });
+
   describe("given text no title holds", () => {
     it("keeps none", () => {
       expect(filterSources(SOURCES, "xyz")).toEqual([]);
