@@ -10,7 +10,7 @@ import { AuthorNoteMark } from "./AuthorNoteMark/AuthorNoteMark";
 import { useIsClipped } from "./utils/useIsClipped";
 
 // What the author of the quiz says of a module, as something they say: a
-// speech bubble under their mark and name. The line breaks are kept, a long
+// speech bubble under a mark and their name. The line breaks are kept, a long
 // text is folded to its first lines, and without a text there is nothing.
 export const AuthorNote = ({ text }: AuthorNoteProps) => {
   const { t } = useLingui();
@@ -26,7 +26,7 @@ export const AuthorNote = ({ text }: AuthorNoteProps) => {
   return (
     <figure className="flex min-w-0 flex-col gap-2">
       <figcaption className="flex min-w-0 items-center gap-2 text-sm leading-5 font-bold text-gi-primary">
-        <AuthorNoteMark imageUrl={voice?.imageUrl} />
+        <AuthorNoteMark />
         <span className="min-w-0 truncate">
           {voice?.name ?? t`Od twórców quizu`}
         </span>
