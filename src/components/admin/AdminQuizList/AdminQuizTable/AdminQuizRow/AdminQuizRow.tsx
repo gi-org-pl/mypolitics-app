@@ -1,0 +1,89 @@
+import { useLingui } from "@lingui/react/macro";
+import { useId, useState } from "react";
+
+import { toNumericDate } from "@/utils/date/toNumericDate";
+
+import { AdminQuizNumbers } from "./AdminQuizNumbers/AdminQuizNumbers";
+import { AdminQuizPeople } from "./AdminQuizPeople/AdminQuizPeople";
+import {
+  LAST_ROW_CLASS_NAME,
+  ROW_CLASS_NAME,
+} from "./AdminQuizRow.constants";
+import type { AdminQuizRowProps } from "./AdminQuizRow.types";
+import { AdminQuizState } from "./AdminQuizState/AdminQuizState";
+import { AdminQuizTags } from "./AdminQuizTags/AdminQuizTags";
+import { AdminQuizTitle } from "./AdminQuizTitle/AdminQuizTitle";
+import { AdminQuizVersions } from "./AdminQuizVersions/AdminQuizVersions";
+import { AdminQuizVersionsButton } from "./AdminQuizVersionsButton/AdminQuizVersionsButton";
+import { toAdminQuizPeople } from "./utils/toAdminQuizPeople";
+
+// A project of the list. Up to three lines - what it is, where it stands,
+// who sent it and its numbers - whose cells take their columns on a wide
+// screen. The title opens the quiz and covers the row; a project with more
+// versions opens them under it.
+export const AdminQuizRow = ({
+  row: { project, front },
+  isStatusShown,
+  senders,
+}: AdminQuizRowProps) => {
+  const { i18n } = useLingui();
+  const versionsId = useId();
+  const [isOpen, setIsOpen] = useState(false);
+  const { versions, liveId, hasNewVersion, takers } = project;
+  const people = toAdminQuizPeople(front, senders);
+  const hasTags = front.topics.length + front.specialTags.length > 0;
+
+  return (
+    <li className="group/row border-b border-gi-dark-ash text-[13px] leading-4.5 text-gi-dark-gray last:border-0">
+      <div
+        className={`${ROW_CLASS_NAME} ${isOpen ? "" : LAST_ROW_CLASS_NAME}`}
+      >
+        <div className="flex min-w-0 items-center gap-3 xl:contents">
+          <AdminQuizTitle quiz={front} />
+          {versions.length > 1 && (
+            <AdminQuizVersionsButton
+              count={versions.length}
+              isOpen={isOpen}
+              controls={versionsId}
+              onClick={() => setIsOpen(!isOpen)}
+            />
+          )}
+        </div>
+        {(isStatusShown || hasNewVersion || hasTags) && (
+          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 xl:contents">
+            <AdminQuizState
+              quiz={front}
+              isStatusShown={isStatusShown}
+              hasNewVersion={hasNewVersion}
+            />
+            <AdminQuizTags
+              topics={front.topics}
+              specialTags={front.specialTags}
+              isAfterState={isStatusShown || hasNewVersion}
+            />
+          </div>
+        )}
+        <div className="flex min-w-0 items-center justify-between gap-3 xl:contents">
+          <div className="flex min-w-0 items-center gap-2.5 xl:contents">
+            {people && <AdminQuizPeople {...people} />}
+            <span className="shrink-0 tabular-nums xl:col-start-[date] xl:row-start-1 xl:text-right">
+              {toNumericDate(front.createdAt.slice(0, 10), i18n.locale)}
+            </span>
+          </div>
+          <AdminQuizNumbers
+            questionCount={front.card?.questionCount}
+            takers={takers}
+          />
+        </div>
+      </div>
+      {isOpen && (
+        <AdminQuizVersions
+          id={versionsId}
+          versions={versions}
+          liveId={liveId}
+          title={front.title}
+        />
+      )}
+    </li>
+  );
+};
