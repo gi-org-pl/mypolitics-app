@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { QUIZ_COMPARE_LABELS } from "@/constants/result-modules";
 import {
   IDENTITY_PROJECT_ID,
   IDENTITY_SLUG,
@@ -11,7 +10,6 @@ import {
   PRESIDENTIAL_SURVEY_ID,
 } from "@/services/api/temporary-quiz-data/result-modules.fixtures";
 import { readQuizOrientations } from "@/services/api/utils/orientation/readQuizOrientations";
-import { addCompareLabel } from "@/services/api/utils/result-module/addCompareLabel";
 import { getOwnResultModules } from "@/services/api/utils/result-module/getOwnResultModules";
 import { readResultModules } from "@/services/api/utils/result-module/readResultModules";
 import { type Survey, SurveyLoadStatus } from "@/types/survey";
@@ -455,24 +453,13 @@ describe("readSurvey()", () => {
           orientationIds: new Set(LIVE_QUIZ_IDS[slug].orientationIds),
           axisIds: new Set(LIVE_QUIZ_IDS[slug].axisIds),
         };
-        const withCompareLabel = (
-          modules: ReturnType<typeof readResultModules>,
-          language: string,
-        ) =>
-          addCompareLabel(
-            modules,
-            QUIZ_COMPARE_LABELS[slug][language] ?? QUIZ_COMPARE_LABELS[slug].pl,
-          );
 
-        it("holds the app's own list when the reply has none, read with readResultModules, with the quiz's name of the comparison", () => {
+        it("holds the app's own list when the reply has none, read with readResultModules", () => {
           const { resultModules } = read(liveQuiz, surveyId);
 
           expect(resultModules).toHaveLength(count);
           expect(resultModules).toEqual(
-            withCompareLabel(
-              readResultModules(getOwnResultModules(slug, LANGUAGE), known),
-              LANGUAGE,
-            ),
+            readResultModules(getOwnResultModules(slug, LANGUAGE), known),
           );
         });
 
@@ -511,10 +498,9 @@ describe("readSurvey()", () => {
           );
 
           expect(english).toEqual(
-            withCompareLabel(
-              readResultModules(getOwnResultModules(slug, "en"), known),
-              "en",
-            ).map(({ copies }) => copies),
+            readResultModules(getOwnResultModules(slug, "en"), known).map(
+              ({ copies }) => copies,
+            ),
           );
           expect(english).not.toEqual(polish);
         });
@@ -535,20 +521,6 @@ describe("readSurvey()", () => {
           ).toEqual(readResultModules(resultModules, known));
         });
 
-        it("names the comparison on a header of the reply too", () => {
-          const resultModules = [
-            { id: "api-header", type: "header", position: 0 },
-          ];
-          const [header] = read(
-            { ...liveQuiz, resultModules },
-            surveyId,
-          ).resultModules;
-
-          expect(header.copies["label.compare"]).toBe(
-            QUIZ_COMPARE_LABELS[slug].pl,
-          );
-        });
-
         it("keeps only the orientations and axes that were read", () => {
           const [header] = getOwnResultModules(slug, LANGUAGE);
           const [orientationId] = header.orientationIds ?? [];
@@ -567,17 +539,6 @@ describe("readSurvey()", () => {
         });
       },
     );
-
-    it("names the comparison on a header by the quiz's own slug, for a survey the app keeps no list for", () => {
-      const [header] = read({
-        slugs: ["wyborczy-2023"],
-        resultModules: [{ id: "api-header", type: "header", position: 0 }],
-      }).resultModules;
-
-      expect(header.copies["label.compare"]).toBe(
-        QUIZ_COMPARE_LABELS["wyborczy-2023"].pl,
-      );
-    });
   });
 
   describe("categories", () => {

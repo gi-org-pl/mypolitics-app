@@ -101,7 +101,7 @@ export const readSurvey = (
       tags: parseItems(data.tags, trimmedTextSchema),
       resultModules: readSurveyResultModules(
         sections,
-        { surveyId, slug: slugs[0], language },
+        { surveyId, language },
         { orientationIds, axisIds },
         orientations,
       ),

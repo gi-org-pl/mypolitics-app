@@ -166,7 +166,6 @@ export const ResultsComparison = ({
             orientations={orientations}
             choices={orientationChoices}
             groupLabels={orientationGroupLabels}
-            orientationLabel={resolved.header?.compareLabel}
             onModeChange={chooseMode}
             onFriendIdChange={enterFriendId}
             onOrientationPick={pickOrientation}

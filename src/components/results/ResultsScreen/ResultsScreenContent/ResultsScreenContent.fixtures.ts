@@ -268,7 +268,7 @@ const candidateQuiz: Survey = createSurvey({
   resultModules: [
     createResultModule("candidate-header", "header", {
       orientationIds: candidateIds,
-      copies: { "label.link": "Program", "label.compare": "Z kandydatem" },
+      copies: { "label.link": "Program" },
     }),
     createResultModule("candidate-ranking", "horizontal_bar", {
       position: 1,

@@ -13,8 +13,7 @@ import { readFilledText } from "./readFilledText";
 import { toApiColor } from "./toApiColor";
 import { toTranslatableText } from "./toTranslatableText";
 
-// The API refuses this key on a header; the app adds its own name of the
-// comparison when reading (`addCompareLabel`).
+// The API refuses this key on a header.
 const HEADER_REFUSED_KEY = "label.compare";
 
 // A result module as the API's result section, at `position`. Its values are
