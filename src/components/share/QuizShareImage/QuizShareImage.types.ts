@@ -8,4 +8,7 @@ export interface QuizShareImageProps {
   logoSrc: string;
   // The host of the site, shown at the bottom (`mypolitics.pl`).
   host: string;
+  // The short set of signs of each programme that paid for the quiz, as data
+  // addresses like the logo.
+  fundingSets?: string[];
 }

@@ -26,6 +26,14 @@ describe("getCardLayout", () => {
     expect(getCardLayout(manyAxesShortResults, "Quiz")).toEqual(smallest);
   });
 
+  it("leaves room for the signs of the programmes that paid for the quiz", () => {
+    const getIdentity = (programmes?: number) =>
+      getCardLayout(identityShortResults, "Quiz", programmes).identity;
+
+    expect(getIdentity(1)).toBe("huge");
+    expect(getIdentity(2)).toBe("large");
+  });
+
   it("keeps the compass at its one size", () => {
     const { identity, position } = fullShortResults;
 

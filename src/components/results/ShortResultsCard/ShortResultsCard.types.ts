@@ -7,6 +7,7 @@ export interface ShortResultsCardProps {
   results: ShortResults;
   quizName: string;
   background: QuizBackgroundSource; // of the quiz; keep it stable between renders
+  tags?: readonly string[]; // of the quiz; a funding tag draws the signs of its programme
   ref?: Ref<HTMLDivElement>;
 }
 

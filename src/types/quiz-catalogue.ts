@@ -69,15 +69,17 @@ export interface QuizCardEntry extends QuizCatalogueData {
 // A quiz of the lists as the API gives it (`getQuizCatalogue`).
 export interface QuizListEntry extends QuizCatalogueEntry {
   surveyId: string;
+  fundingTags?: string[]; // of the programmes that paid for it, for its share image
   hasDetails: boolean; // whether what only the quiz itself says is known: its time, its day, its types and colours
 }
 
 // The page of a quiz where only plain text goes: its head, its share image
-// and its line of `/llms.txt`.
+// and its line of `/llms.txt`. The share image also shows who paid for the quiz.
 export interface QuizPageText {
   slug: string;
   name: string;
   description: string;
+  fundingTags?: string[];
 }
 
 // Where the list of quizzes is: `failed` only with nothing to show instead.

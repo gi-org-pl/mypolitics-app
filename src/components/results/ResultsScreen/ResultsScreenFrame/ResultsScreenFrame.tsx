@@ -71,6 +71,7 @@ export const ResultsScreenFrame = ({
         start={{ slug: address, projectId: survey.projectId }}
         shortResults={shortResults}
         fileName={getCardFileName(survey)}
+        tags={survey.tags}
       />
       <div
         data-fills-main
