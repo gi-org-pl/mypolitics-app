@@ -19,12 +19,12 @@ const setup = () => {
 
 describe("<AdminQuizParts />", () => {
   describe("given an open part", () => {
-    it("shows it as the panel of its tab, beside the tab of the other", () => {
+    it("shows it as the panel of its tab, beside the tabs of the others", () => {
       setup();
 
       expect(
         screen.getAllByRole("tab").map(({ textContent }) => textContent),
-      ).toEqual(["Ustawienia", "Wyniki"]);
+      ).toEqual(["Ustawienia", "Wyniki", "Statystyki"]);
       expect(
         screen.getByRole("tabpanel", { name: "Ustawienia" }),
       ).toHaveTextContent("Adresy");

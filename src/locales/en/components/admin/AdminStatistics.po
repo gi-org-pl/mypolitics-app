@@ -10,8 +10,8 @@ msgstr ""
 msgid "Typ"
 msgstr "Type"
 
-msgid "Wczytujemy statystyki"
-msgstr "Loading statistics"
+#~ msgid "Wczytujemy statystyki"
+#~ msgstr "Loading statistics"
 
 msgid "Najczęściej rozwiązywane"
 msgstr "Most solved"

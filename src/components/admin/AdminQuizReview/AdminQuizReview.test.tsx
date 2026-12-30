@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import type { AdminQuizState } from "@/types/admin";
 import { toReviewedVersions } from "@/utils/admin/quizzes/reviewedQuizzes.fixtures";
+import { createProjectStatistics } from "@/utils/admin/statistics/statistics.fixtures";
 import { identityResultQuiz } from "@/utils/result-modules/identityQuizResult.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
@@ -55,6 +56,7 @@ const setup = (
           onChange: onSlugsChange,
         }}
         versions={[]}
+        statistics={{ state: { kind: "loading" }, onRetry: vi.fn() }}
         {...handlers}
         {...props}
       />
@@ -121,6 +123,22 @@ describe("<AdminQuizReview />", () => {
   });
 
   describe("given the parts of the quiz", () => {
+    it("shows how much it is solved in a tab of its own", () => {
+      setup(
+        {
+          statistics: {
+            state: { kind: "ready", statistics: createProjectStatistics(1240) },
+            onRetry: vi.fn(),
+          },
+        },
+        "/admin/quizzes/s1?view=statistics",
+      );
+
+      expect(
+        screen.getByRole("tabpanel", { name: "Statystyki" }),
+      ).toHaveTextContent(/1\s?240/);
+    });
+
     it("opens the settings first and the results in their place", () => {
       setup({
         state: {

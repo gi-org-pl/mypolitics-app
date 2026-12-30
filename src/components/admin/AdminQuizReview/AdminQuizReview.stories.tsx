@@ -6,6 +6,7 @@ import {
   toReviewedQuiz,
   toReviewedVersions,
 } from "@/utils/admin/quizzes/reviewedQuizzes.fixtures";
+import { createProjectStatistics } from "@/utils/admin/statistics/statistics.fixtures";
 
 import { AdminQuizReview } from "./AdminQuizReview";
 import type { AdminQuizReviewProps } from "./AdminQuizReview.types";
@@ -57,6 +58,10 @@ const meta: Meta<typeof AdminQuizReview> = {
       },
     },
     canChangeOwner: true,
+    statistics: {
+      state: { kind: "ready", statistics: createProjectStatistics(48_213) },
+      onRetry: fn(),
+    },
     onRetry: fn(),
     onOpen: fn(),
     onToggleTag: fn(),
@@ -225,3 +230,55 @@ export const Loading: Story = { args: { state: { kind: "loading" } } };
 export const Failed: Story = { args: { state: { kind: "failed" } } };
 
 export const NotFound: Story = { args: { state: { kind: "not-found" } } };
+
+// How much the quiz is solved, all its versions together.
+export const Statistics: Story = {
+  args: toArgs("published-1"),
+  parameters: { address: "/?view=statistics" },
+};
+
+// The versions could not all be counted, so nothing is said of all time.
+export const StatisticsWithoutTotal: Story = {
+  ...Statistics,
+  args: {
+    ...Statistics.args,
+    statistics: {
+      state: { kind: "ready", statistics: createProjectStatistics() },
+      onRetry: fn(),
+    },
+  },
+};
+
+// A quiz nobody solved yet.
+export const StatisticsEmpty: Story = {
+  ...Statistics,
+  args: {
+    ...toArgs("waiting-3"),
+    statistics: {
+      state: {
+        kind: "ready",
+        statistics: {
+          counts: { total: 0, month: 0, week: 0, day: 0 },
+          daily: { to: "2026-12-30T10:00:00.000Z", counts: [0, 0, 0] },
+        },
+      },
+      onRetry: fn(),
+    },
+  },
+};
+
+export const StatisticsLoading: Story = {
+  ...Statistics,
+  args: {
+    ...Statistics.args,
+    statistics: { state: { kind: "loading" }, onRetry: fn() },
+  },
+};
+
+export const StatisticsFailed: Story = {
+  ...Statistics,
+  args: {
+    ...Statistics.args,
+    statistics: { state: { kind: "failed" }, onRetry: fn() },
+  },
+};

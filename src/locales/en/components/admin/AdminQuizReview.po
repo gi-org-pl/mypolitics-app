@@ -88,6 +88,9 @@ msgstr "Community"
 msgid "główny"
 msgstr "main"
 
+msgid "Brak rozwiązań"
+msgstr "No solves"
+
 #~ msgid "Autor przypisany."
 #~ msgstr "Author assigned."
 

@@ -1,5 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 
+import { useAdminQuizPart } from "@/utils/admin/quizzes/quiz-part/useAdminQuizPart";
+
 import { AdminLoadError } from "../AdminLoadError/AdminLoadError";
 import { AdminQuizMissing } from "../AdminQuizMissing/AdminQuizMissing";
 import { AdminQuizNotice } from "./AdminQuizNotice/AdminQuizNotice";
@@ -9,15 +11,15 @@ import type { AdminQuizReviewProps } from "./AdminQuizReview.types";
 import { AdminQuizReviewHeader } from "./AdminQuizReviewHeader/AdminQuizReviewHeader";
 import { AdminQuizReviewNote } from "./AdminQuizReviewNote/AdminQuizReviewNote";
 import { AdminQuizSettings } from "./AdminQuizSettings/AdminQuizSettings";
+import { AdminQuizStatistics } from "./AdminQuizStatistics/AdminQuizStatistics";
 import { useAddressFocus } from "./utils/useAddressFocus";
-import { useAdminQuizPart } from "./utils/useAdminQuizPart";
 
 // One quiz of the panel (/admin/quizzes/:id): its head with the moves its
 // status allows, what the last step did, what was written with it, and its
-// parts: what a moderator sets, and an example of its results. What the quiz
-// is made of stays in the editor's view, one link away. Grey blocks while it
-// is read, a retry when it could not be, a way back when there is no such
-// quiz.
+// parts: what a moderator sets, an example of its results, and how much it is
+// solved. What the quiz is made of stays in the editor's view, one link away.
+// Grey blocks while it is read, a retry when it could not be, a way back when
+// there is no such quiz.
 export const AdminQuizReview = ({
   state,
   notice,
@@ -29,6 +31,7 @@ export const AdminQuizReview = ({
   versions,
   owner,
   canChangeOwner,
+  statistics,
   onRetry,
   onOpen,
   onToggleTag,
@@ -79,9 +82,9 @@ export const AdminQuizReview = ({
       {notice && <AdminQuizNotice notice={notice} />}
       <AdminQuizReviewNote status={state.status} note={state.reviewNote} />
       <AdminQuizParts part={part} onChange={setPart}>
-        {part === "results" ? (
-          <AdminQuizResults survey={survey} />
-        ) : (
+        {part === "results" && <AdminQuizResults survey={survey} />}
+        {part === "statistics" && <AdminQuizStatistics {...statistics} />}
+        {part === "settings" && (
           <AdminQuizSettings
             slugs={{ ...slugs, title: survey.name }}
             addressesRef={addressesRef}
