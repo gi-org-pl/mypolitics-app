@@ -27,6 +27,7 @@ export const SurveyQuestionnaire = ({
   onRetry,
   onFinish,
   onResultOpen,
+  onFundingChange,
   onNewerVersionOpen,
 }: SurveyQuestionnaireProps) => (
   <>
@@ -53,6 +54,7 @@ export const SurveyQuestionnaire = ({
             survey={load.survey}
             onFinish={onFinish}
             onResultOpen={onResultOpen}
+            onFundingChange={onFundingChange}
             onNewerVersionOpen={onNewerVersionOpen}
           />
         )}

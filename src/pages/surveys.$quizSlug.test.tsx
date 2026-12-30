@@ -577,6 +577,35 @@ describe("<SurveyPage />", () => {
     });
   });
 
+  describe("given a quiz with a funding tag", () => {
+    const FUNDING = /^Sfinansowano/;
+
+    it("marks the funding directly above the footer, as on the landing page", async () => {
+      getSurveyMock.mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: { ...createMigratedSurvey(), tags: ["funding-fm"] },
+      });
+
+      renderPage("/surveys/qt-2025");
+
+      await screen.findByRole("group", { name: PROMPT });
+
+      expect(screen.getAllByText(FUNDING)).toHaveLength(1);
+    });
+
+    it("draws no marking for a quiz without one", async () => {
+      getSurveyMock.mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: { ...createMigratedSurvey(), tags: ["world"] },
+      });
+
+      renderPage("/surveys/qt-2025");
+      await screen.findByRole("group", { name: PROMPT });
+
+      expect(screen.queryByText(FUNDING)).not.toBeInTheDocument();
+    });
+  });
+
   describe("given a taker partway through the quiz who opens it from a link", () => {
     it("continues where they were", async () => {
       const survey = createMigratedSurvey();
