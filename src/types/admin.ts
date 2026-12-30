@@ -65,6 +65,7 @@ export interface ReviewQueueItem extends AdminSurvey {
   type?: SurveyType; // undefined: a type the app does not know yet
   isPublic: boolean; // whether the public list shows it once published
   tags: string[];
+  slugs: string[]; // the addresses of the quiz, the main one first
   ownerAccountId?: string; // none: the quiz has no author
   previousVersionId?: string; // the published quiz this one is a new version of
   reviewNote?: string; // the last reason of a reviewer
@@ -246,6 +247,7 @@ export type AdminQuizState =
       reviewNote?: string;
       tags: string[]; // as the API keeps them, those the app does not know included
       ownerAccountId?: string; // none when the quiz has no owner
+      takesOverAddress?: boolean; // a new version gets the published one's
     };
 
 // Who the author (owner) of a quiz is, as its review shows it to an admin:

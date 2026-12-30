@@ -10,6 +10,7 @@ const ITEM = {
   status: "READY_FOR_REVIEW",
   isPublic: true,
   tags: ["ekologia"],
+  slugs: ["woda", "deszczowka"],
   ownerAccountId: "a1b2c3d4-0001-4000-8000-000000000001",
   previousVersionId: null,
   reviewNote: null,
@@ -31,6 +32,7 @@ describe("reviewQueuePageSchema", () => {
               status: "READY_FOR_REVIEW",
               isPublic: true,
               tags: ["ekologia"],
+              slugs: ["woda", "deszczowka"],
               ownerAccountId: ITEM.ownerAccountId,
               previousVersionId: undefined,
               reviewNote: undefined,
@@ -60,6 +62,17 @@ describe("reviewQueuePageSchema", () => {
         previousVersionId: "1d4c6b8a-0009-4e2f-9a3b-5c7d9e1f2a3b",
         reviewNote: "Popraw pytanie 3.",
       });
+    });
+  });
+
+  describe("given a quiz without slugs, or an API that does not send them", () => {
+    it.each([[[]], [undefined]])("has no slugs for %j", (slugs) => {
+      const [item] = reviewQueuePageSchema.parse({
+        data: [{ ...ITEM, slugs }],
+        meta: META,
+      }).items;
+
+      expect(item.slugs).toEqual([]);
     });
   });
 

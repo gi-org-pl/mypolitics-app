@@ -242,10 +242,19 @@ export const TwoHeroes: Story = {
   },
 };
 
-// No address yet: the field proposes the title as a slug.
+// No address yet: the quiz cannot be published until it has one.
 export const WithoutSlugs: Story = {
   args: {
     slugs: { slugs: [], isSaving: false, onChange: fn(async () => true) },
+  },
+};
+
+// A new version without an address of its own gets the one of the published
+// version, so it can be published.
+export const NewVersion: Story = {
+  args: {
+    ...WithoutSlugs.args,
+    state: { ...READY, takesOverAddress: true },
   },
 };
 

@@ -70,6 +70,9 @@ msgstr "Back to the quiz list"
 msgid "Rodzaj quizu"
 msgstr "Quiz type"
 
+msgid "Brak adresu"
+msgstr "No address"
+
 msgid "Nie udało się otworzyć quizu w edytorze. Spróbuj za chwilę."
 msgstr "The quiz could not be opened in the editor. Try again in a moment."
 
@@ -78,6 +81,9 @@ msgstr "The quiz already has this address."
 
 msgid "Ustaw jako główny"
 msgstr "Make main"
+
+msgid "Ustaw adres"
+msgstr "Set an address"
 
 msgid "Otwórz w edytorze"
 msgstr "Open in the editor"

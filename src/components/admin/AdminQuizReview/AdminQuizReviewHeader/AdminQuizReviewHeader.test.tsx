@@ -115,8 +115,37 @@ describe("<AdminQuizReviewHeader />", () => {
     });
   });
 
+  describe("given a quiz in review without an address", () => {
+    it("does not publish it, says what is missing and leads to it", () => {
+      const onShowAddresses = vi.fn();
+      const onOpen = setup({ onShowAddresses });
+      const publish = screen.getByRole("button", { name: "Opublikuj" });
+
+      expect(publish).toBeDisabled();
+      expect(publish).toHaveAccessibleDescription("Brak adresu");
+      expect(screen.getByRole("button", { name: "Odrzuć" })).toBeEnabled();
+
+      fireEvent.click(publish);
+      fireEvent.click(screen.getByRole("button", { name: "Ustaw adres" }));
+
+      expect(onOpen).not.toHaveBeenCalled();
+      expect(onShowAddresses).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("given a quiz without an address that cannot be published now", () => {
+    it.each<SurveyReviewStatus>(["DRAFT", "PUBLISHED"])(
+      "says nothing about it in %s",
+      (status) => {
+        setup({ status, onShowAddresses: vi.fn() });
+
+        expect(screen.queryByText("Brak adresu")).not.toBeInTheDocument();
+      },
+    );
+  });
+
   describe("given a way to open the quiz in the editor", () => {
-    it("offers it as a quiet button beside assigning the author", () => {
+    it("offers it beside assigning the author", () => {
       const onOpenInEditor = vi.fn();
 
       setup({ onOpenInEditor });
