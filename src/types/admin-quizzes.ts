@@ -18,6 +18,7 @@ export interface AdminQuizEntry {
   topics: QuizTag[];
   specialTags: QuizSpecialTag[];
   slugs: string[]; // the main one first
+  takenOverSlugs?: string[]; // without its own: what it gets from its previous version once published
   ownerAccountId?: string; // the account that sent it
   previousVersionId?: string;
   createdAt: string; // ISO timestamp

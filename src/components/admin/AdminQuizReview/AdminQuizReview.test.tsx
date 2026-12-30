@@ -115,10 +115,14 @@ describe("<AdminQuizReview />", () => {
     });
 
     it("lets a new version that takes over an address be published", () => {
-      setup({ ...withoutAddress, state: { ...READY, takesOverAddress: true } });
+      setup({
+        ...withoutAddress,
+        state: { ...READY, takenOverAddress: { slugs: ["woda"] } },
+      });
 
       expect(screen.getByRole("button", { name: "Opublikuj" })).toBeEnabled();
       expect(screen.queryByText("Brak adresu")).not.toBeInTheDocument();
+      expect(screen.getByText("woda")).toBeInTheDocument();
     });
   });
 

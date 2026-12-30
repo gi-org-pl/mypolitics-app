@@ -10,6 +10,9 @@ msgstr ""
 #~ msgid "Droga do wyniku"
 #~ msgstr "The way to your result"
 
+msgid "Po tej stronie osi wynik to {percent}% możliwych punktów."
+msgstr "The result on this side of the axis is {percent}% of the possible points."
+
 msgid "Wpływ na oś: {influence}%"
 msgstr "Influence on the axis: {influence}%"
 
@@ -65,8 +68,8 @@ msgstr "Show axes"
 #~ msgid "{none}: nie wpływa na kompas."
 #~ msgstr "{none}: no effect on the compass."
 
-msgid "Po tej stronie osi masz {percent}% możliwych punktów."
-msgstr "You have {percent}% of the possible points on this side of the axis."
+#~ msgid "Po tej stronie osi masz {percent}% możliwych punktów."
+#~ msgstr "You have {percent}% of the possible points on this side of the axis."
 
 #~ msgid "{title}. {xAxis}: {x}, {yAxis}: {y}"
 #~ msgstr "{title}. {xAxis}: {x}, {yAxis}: {y}"
@@ -90,6 +93,9 @@ msgstr "There is no result on this side of the axis yet."
 #~ msgid " i "
 #~ msgstr " and "
 
+msgid "Po tej stronie osi „{axisName}” wynik to {percent}% możliwych punktów."
+msgstr "The result on this side of the “{axisName}” axis is {percent}% of the possible points."
+
 #~ msgid "Odpowiedzi prawie nie przesunęły pozycji."
 #~ msgstr "The answers hardly moved the position."
 
@@ -99,8 +105,8 @@ msgstr "There is no result on this side of the “{axisName}” axis yet."
 #~ msgid "Jak doszedłeś do wyniku"
 #~ msgstr "How you got your result"
 
-msgid "Po tej stronie osi „{axisName}” masz {percent}% możliwych punktów."
-msgstr "You have {percent}% of the possible points on this side of the “{axisName}” axis."
+#~ msgid "Po tej stronie osi „{axisName}” masz {percent}% możliwych punktów."
+#~ msgstr "You have {percent}% of the possible points on this side of the “{axisName}” axis."
 
 #~ msgid "w górę"
 #~ msgstr "up"

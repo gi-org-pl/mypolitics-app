@@ -26,8 +26,13 @@ export const deleteQuiz = async (
     return { ok: true };
   } catch (error) {
     const failure = readAccountFailure(error);
-    const known = failure.kind === "reply" ? ERRORS[failure.status] : undefined;
 
-    return { ok: false, error: known ?? "failed" };
+    return {
+      ok: false,
+      error:
+        failure.kind === "reply"
+          ? (ERRORS[failure.status] ?? "failed")
+          : "unreachable",
+    };
   }
 };

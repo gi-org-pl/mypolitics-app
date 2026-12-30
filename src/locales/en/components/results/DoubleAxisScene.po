@@ -81,14 +81,14 @@ msgstr "Sides of the axis"
 msgid "Punkty dla: {name}"
 msgstr "Points for: {name}"
 
-msgid "Prawa strona"
-msgstr "Right side"
+#~ msgid "Prawa strona"
+#~ msgstr "Right side"
 
 msgid "Twoje odpowiedzi nie dały punktów żadnej stronie."
 msgstr "Your answers gave points to neither side."
 
-msgid "Lewa strona"
-msgstr "Left side"
+#~ msgid "Lewa strona"
+#~ msgstr "Left side"
 
 msgid "Bez punktów"
 msgstr "Without points"

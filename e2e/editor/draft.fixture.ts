@@ -1,3 +1,5 @@
+import { LIVE_SURVEY_ID } from "./mockNewVersionApi";
+
 // Drafts the editor's scenarios start from, in the shape the browser's draft
 // store keeps (schema version 1).
 
@@ -123,3 +125,14 @@ export const draftWithLongTexts = {
 
 // Nothing blocks sending.
 export const readyDraft = createDraft(READY_DRAFT_ID, QUESTION_TEXTS);
+
+// The ready draft as if the admin had opened the published quiz in the
+// editor and changed it: it remembers the quiz it was read from.
+export const fromPublishedQuiz = {
+  ...readyDraft,
+  source: {
+    kind: "api",
+    ref: LIVE_SURVEY_ID,
+    importedAt: "2026-12-13T10:00:00.000Z",
+  },
+};

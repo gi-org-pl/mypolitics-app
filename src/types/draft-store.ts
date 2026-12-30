@@ -53,9 +53,10 @@ export type DraftStoreResult =
 
 // Where the account's copy of a draft stands against the draft stored in
 // this browser:
-// - "off": the draft is not kept on the account - no creator is signed in,
-//   it has a language the API does not have, it is not a draft, or it has
-//   not changed since it was made here;
+// - "off": the draft is not kept on the account - nobody is signed in, an
+//   admin edits a quiz the admin does not own or the next version of a
+//   published one, it has a language the API does not have, it is not a
+//   draft, or it has not changed since it was made here;
 // - "saved": the account has the draft as it is stored here;
 // - "pending": the account lacks some of its changes;
 // - "offline": the API did not answer; the account gets the changes later;
@@ -69,6 +70,13 @@ export type AccountSyncState =
   | "offline"
   | "failed"
   | "conflict";
+
+// Why the account keeps the copy of a draft deleted here.
+export type KeptCopyReason =
+  | "signed-out" // no session to delete it with
+  | "forbidden" // the copy is not this account's
+  | "not-draft" // it has answers, or its status changed meanwhile
+  | "refused"; // the API did not delete it for another reason
 
 // The published quiz a draft read from the API would replace, and what the
 // session does on the way: become its owner first when it has none, and
@@ -151,7 +159,11 @@ export interface QuizDraftStore {
     id: string,
     isForced?: boolean,
   ): Promise<QuizDraft | undefined>;
-  remove(id: string): Promise<void>; // removes the draft's assets too
+  // Removes the draft's assets too, and the copy the account keeps of it.
+  // Answers why the account still has that copy, or nothing when it has
+  // none; rejects, with the draft kept, when the browser or the account
+  // could not be asked.
+  remove(id: string): Promise<KeptCopyReason | undefined>;
   requestReview(
     id: string,
     expectedRevision: number,

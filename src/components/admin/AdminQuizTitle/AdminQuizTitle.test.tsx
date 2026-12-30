@@ -53,6 +53,13 @@ describe("AdminQuizTitle", () => {
   });
 
   describe("given no address", () => {
+    it("shows the one it takes over", () => {
+      renderTitle({ slugs: [], takenOverSlugs: ["klimat"] });
+
+      expect(screen.getByText("klimat")).toBeInTheDocument();
+      expect(screen.queryByText("Brak adresu")).not.toBeInTheDocument();
+    });
+
     it("says so while the quiz can still be published", () => {
       renderTitle({ slugs: [], status: "READY_FOR_REVIEW" });
 

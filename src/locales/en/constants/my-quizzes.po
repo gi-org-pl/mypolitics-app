@@ -13,6 +13,12 @@ msgstr "Published"
 msgid "Nie udało się wysłać quizu do sprawdzenia."
 msgstr "The quiz could not be sent for review."
 
+msgid "Szkic „{title}” usunięto, ale quiz na koncie został: ma już odpowiedzi albo zmienił status."
+msgstr "The draft “{title}” is deleted, but the quiz on your account stays: it already has answers or its status changed."
+
+msgid "Nie usunięto: sprawdź połączenie z internetem i spróbuj ponownie."
+msgstr "Not deleted: check your internet connection and try again."
+
 msgid "Nie udało się zduplikować quizu."
 msgstr "The quiz could not be duplicated."
 
@@ -24,6 +30,9 @@ msgstr "Removed"
 
 msgid "Ten plik zapisała nowsza wersja edytora. Odśwież stronę i spróbuj jeszcze raz."
 msgstr "This file was saved by a newer version of the editor. Refresh the page and try again."
+
+msgid "Szkic „{title}” usunięto, ale quiz na koncie został: zaloguj się, aby go usunąć."
+msgstr "The draft “{title}” is deleted, but the quiz on your account stays: sign in to delete it."
 
 msgid "Sprawdź połączenie z internetem i spróbuj ponownie."
 msgstr "Check your internet connection and try again."
@@ -76,6 +85,9 @@ msgstr "Could not start a new version of the quiz."
 msgid "Wszystkie"
 msgstr "All"
 
+msgid "Szkic „{title}” usunięto, ale quiz na koncie został: serwis nie przyjął usunięcia."
+msgstr "The draft “{title}” is deleted, but the quiz on your account stays: the service did not accept the deletion."
+
 msgid "Nie wysłano: quiz ma braki."
 msgstr "Not sent: the quiz is incomplete."
 
@@ -123,3 +135,6 @@ msgstr "These are not quizzes from the editor: {names}"
 
 msgid "Starsza wersja"
 msgstr "Older version"
+
+msgid "Szkic „{title}” usunięto, ale wysłany quiz został: nie należy do Twojego konta."
+msgstr "The draft “{title}” is deleted, but the quiz you sent stays: it does not belong to your account."

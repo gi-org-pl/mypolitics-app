@@ -334,6 +334,7 @@ export interface SurveySessionApi {
   showCheckpoint: (card: unknown) => void;
   closeCheckpoint: () => void; // the continue button of a card
   turnCheckpointsOff: () => void; // the opt-out button of a card
+  turnCheckpointsOn: () => void; // the switch of the options, back on
   setCheckpointRecord: (record: SurveyCheckpointRecord) => void; // the record with a puzzle's reveal line in it
   setDemographics: (values: DemographicsValues) => void;
   leaveDemographics: (isGiven: boolean) => void; // true = the see-results button, false = the skip button

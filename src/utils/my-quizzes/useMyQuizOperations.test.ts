@@ -6,6 +6,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import { exportDraft } from "@/services/draft-store/utils/exportDraft";
+import { AccountUnreachableError } from "@/services/draft-store/utils/publication/AccountUnreachableError";
 import { changeQuizStatus } from "@/services/owner-quizzes/client/changeQuizStatus";
 import { deleteQuiz } from "@/services/owner-quizzes/client/deleteQuiz";
 import { downloadTextFile } from "@/utils/file/downloadTextFile";
@@ -123,6 +124,24 @@ describe("useMyQuizOperations()", () => {
       vi.spyOn(store, "remove").mockRejectedValue(new Error("blocked"));
 
       expect(await render(store).remove(DRAFT_ID)).toBe(false);
+    });
+
+    it("says when the account did not answer about its copy", async () => {
+      const store = await storeWithDraft();
+      vi.spyOn(store, "remove").mockRejectedValue(
+        new AccountUnreachableError(),
+      );
+
+      expect(await render(store).remove(DRAFT_ID)).toBe("unreachable");
+    });
+
+    it("says why the account kept its copy", async () => {
+      const store = await storeWithDraft();
+      vi.spyOn(store, "remove").mockResolvedValue("forbidden");
+
+      expect(await render(store).remove(DRAFT_ID)).toEqual({
+        keptCopy: "forbidden",
+      });
     });
   });
 

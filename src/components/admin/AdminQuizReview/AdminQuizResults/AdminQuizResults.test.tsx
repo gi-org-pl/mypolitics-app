@@ -43,7 +43,7 @@ describe("<AdminQuizResults />", () => {
       );
 
       expect(
-        screen.getByText("Ten quiz nie ma jeszcze wyników"),
+        screen.getByText("Wygląd wyników nie jest jeszcze ustawiony"),
       ).toBeInTheDocument();
       expect(screen.queryByRole("button", { name: "Losuj wynik" })).toBeNull();
     });

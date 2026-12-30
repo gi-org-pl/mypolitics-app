@@ -70,8 +70,8 @@ msgstr "This address cannot be used."
 msgid "Konto przypisane."
 msgstr "Account assigned."
 
-msgid "Ten quiz nie ma jeszcze wyników"
-msgstr "This quiz has no results yet"
+#~ msgid "Ten quiz nie ma jeszcze wyników"
+#~ msgstr "This quiz has no results yet"
 
 msgid "Quiz bez tytułu"
 msgstr "Untitled quiz"
@@ -157,6 +157,9 @@ msgstr "The quiz is a draft now. Send it for review again."
 
 msgid "Tematy"
 msgstr "Topics"
+
+msgid "Wygląd wyników nie jest jeszcze ustawiony"
+msgstr "The look of the results is not set yet"
 
 msgid "Inny quiz ma już ten adres: {addresses}. Wybierz inny."
 msgstr "Another quiz already has this address: {addresses}. Choose another one."

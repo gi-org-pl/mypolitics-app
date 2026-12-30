@@ -245,8 +245,8 @@ export const FromAPublishedQuizPublishing: Story = {
   },
 };
 
-// An admin signed in with Google sent the quiz: it has no owner, and the
-// banner leads to it in the moderation panel. Fictional account and survey.
+// An admin signed in with Google sent the quiz: the banner leads to it
+// in the moderation panel. Fictional account and survey.
 export const InReviewSentByAnAdmin: Story = {
   decorators: [
     (Story) => {

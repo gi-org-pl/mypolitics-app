@@ -27,7 +27,7 @@ export const AdminQuizResults = ({ survey }: AdminQuizResultsProps) => {
   if (header === undefined && modules.length === 0)
     return (
       <p className={`${NOTICE_CARD_CLASS_NAME} font-bold`}>
-        <Trans>Ten quiz nie ma jeszcze wyników</Trans>
+        <Trans>Wygląd wyników nie jest jeszcze ustawiony</Trans>
       </p>
     );
 

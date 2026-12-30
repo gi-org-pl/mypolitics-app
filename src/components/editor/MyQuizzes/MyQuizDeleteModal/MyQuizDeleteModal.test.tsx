@@ -54,6 +54,26 @@ describe("<MyQuizDeleteModal />", () => {
     });
   });
 
+  describe("given a draft whose account keeps a copy", () => {
+    it.each([
+      [false, true],
+      [true, false],
+    ])("names the copy unless signed out (%s)", (isSignedOut, isNamed) => {
+      renderWithI18n(
+        <MyQuizDeleteModal
+          quiz={createMyQuiz({ title: "Miasto", hasAccountCopy: true })}
+          isSignedOut={isSignedOut}
+          onConfirm={vi.fn()}
+          onCancel={vi.fn()}
+        />,
+      );
+
+      expect(
+        screen.queryByText(/Zniknie też kopia na Twoim koncie/) !== null,
+      ).toBe(isNamed);
+    });
+  });
+
   describe("given a draft of the account", () => {
     it("says it leaves the account for good", () => {
       renderWithI18n(

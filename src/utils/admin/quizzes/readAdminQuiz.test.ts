@@ -123,13 +123,14 @@ describe("readAdminQuiz()", () => {
 
     it("takes over the address of that quiz when it has none", async () => {
       await expect(reading([])).resolves.toMatchObject({
-        takesOverAddress: true,
+        takenOverAddress: { slugs: ["woda"] },
       });
     });
 
     it("needs none when it has its own", async () => {
       await expect(reading(["deszczowka"])).resolves.toMatchObject({
-        takesOverAddress: false,
+        kind: "ready",
+        takenOverAddress: undefined,
       });
     });
   });

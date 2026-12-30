@@ -6,7 +6,7 @@ import {
   ACCOUNT_RETRY_DELAYS_MS,
 } from "@/constants/editor";
 import type { AccountSyncState, QuizDraftStore } from "@/types/draft-store";
-import { useIsCreatorSession } from "@/utils/auth/useIsCreatorSession";
+import { useIsSignedIn } from "@/utils/auth/useIsSignedIn";
 
 interface AccountAutosaveOptions {
   onConflict: () => void; // another device changed the copy, and this one has changes
@@ -22,21 +22,22 @@ export interface AccountAutosave {
 }
 
 // Keeps the account's copy of the open draft up to date for a signed-in
-// creator: every save in the browser is followed by a save to the account
+// person: every save in the browser is followed by a save to the account
 // `delayMs` after the last one, and never more than
 // ACCOUNT_AUTOSAVE_MAX_WAIT_MS after the first one waiting. A draft the
 // account lacks changes of when it opens is saved at once. No answer: tried
 // again later, longer after each try, and at once when the browser is back
 // online. A refusal stops the saving until `retry`, so the same refusal is
-// not asked for on every edit. Leaving the editor saves what is still
-// waiting. The store does the saving: it goes on when the editor is gone.
+// not asked for on every edit. A draft the account does not keep stays "off"
+// while it is asked again. Leaving the editor saves what is still waiting.
+// The store does the saving: it goes on when the editor is gone.
 export const useAccountAutosave = (
   store: QuizDraftStore,
   draftId: string,
   { onConflict, delayMs = ACCOUNT_AUTOSAVE_DELAY_MS }: AccountAutosaveOptions,
 ): AccountAutosave => {
-  const isCreator = useIsCreatorSession();
-  const isEnabled = isCreator && store.syncToAccount !== undefined;
+  const isSignedIn = useIsSignedIn();
+  const isEnabled = isSignedIn && store.syncToAccount !== undefined;
   const [status, setStatus] = useState<AccountSyncState>("off");
   const statusRef = useRef<AccountSyncState>("off");
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -45,13 +46,16 @@ export const useAccountAutosave = (
   const isRunningRef = useRef(false);
   const isAgainRef = useRef(false);
   const isMountedRef = useRef(true);
+  const isKeptOffRef = useRef(false); // the last save was not kept
   const onConflictRef = useRef(onConflict);
 
   onConflictRef.current = onConflict;
 
   const change = useCallback((next: AccountSyncState) => {
     statusRef.current = next;
-    if (isMountedRef.current) setStatus(next);
+    if (next !== "pending") isKeptOffRef.current = next === "off";
+    if (isMountedRef.current)
+      setStatus(next === "pending" && isKeptOffRef.current ? "off" : next);
   }, []);
 
   const runRef = useRef<() => Promise<void>>(async () => undefined);
@@ -143,6 +147,7 @@ export const useAccountAutosave = (
 
     void store.readAccountSync(draftId).then(
       (next) => {
+        isKeptOffRef.current = false;
         change(next);
         if (next === "pending") void runRef.current();
       },
@@ -156,7 +161,7 @@ export const useAccountAutosave = (
     waitingSinceRef.current = undefined;
   }, []);
 
-  // Where the copy stands when the editor opens, and again once a creator
+  // Where the copy stands when the editor opens, and again once a person
   // has signed in.
   useEffect(() => {
     refresh();

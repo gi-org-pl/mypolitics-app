@@ -39,6 +39,9 @@ msgstr "Sort:"
 msgid "Importuj z pliku"
 msgstr "Import from a file"
 
+msgid "Zniknie też kopia na Twoim koncie."
+msgstr "The copy on your account goes too."
+
 msgid "Usunąć quiz „{title}”?"
 msgstr "Delete the quiz “{title}”?"
 
@@ -97,6 +100,9 @@ msgstr "The quiz will be deleted from your account. This cannot be undone."
 
 msgid "{count, plural, one {# quiz} few {# quizy} many {# quizów} other {# quizu}}"
 msgstr "{count, plural, one {# quiz} other {# quizzes}}"
+
+msgid "Zgłoszenie do sprawdzenia zostanie wycofane, a kopia na Twoim koncie usunięta."
+msgstr "It will be withdrawn from review and its copy on your account deleted."
 
 msgid "Wyślij do sprawdzenia"
 msgstr "Send for review"

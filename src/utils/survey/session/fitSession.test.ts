@@ -25,7 +25,7 @@ const EMAIL_ON = { isEmailSendingSetUp: true };
 const EMAIL_OFF = { isEmailSendingSetUp: false };
 
 const COMPLETE: DemographicsValues = {
-  age: "42",
+  age: "105",
   gender: "female",
   residenceAreaSize: "village",
   education: "higher",

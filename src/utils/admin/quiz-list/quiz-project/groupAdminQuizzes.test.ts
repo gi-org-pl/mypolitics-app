@@ -22,6 +22,7 @@ describe("groupAdminQuizzes()", () => {
         createAdminQuiz({
           id: "new",
           previousVersionId: "old",
+          slugs: [],
           createdAt: "2026-12-01T10:00:00.000Z",
           card: cardOf(300),
         }),
@@ -34,6 +35,7 @@ describe("groupAdminQuizzes()", () => {
         takers: 300,
       });
       expect(project.versions.map(({ id }) => id)).toEqual(["new", "old"]);
+      expect(project.versions[0].takenOverSlugs).toEqual(["budzet"]);
       expect(other).toMatchObject({ key: "other", hasNewVersion: false });
       expect(other.liveId).toBeUndefined();
       expect(other.takers).toBeUndefined();

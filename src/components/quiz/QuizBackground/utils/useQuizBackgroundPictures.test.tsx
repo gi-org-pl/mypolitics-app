@@ -25,18 +25,24 @@ const Pictures = ({
   frame: QuizBackgroundFrame;
   isInSight?: boolean;
 }) => {
-  const { pictures, topRef } = useQuizBackgroundPictures(frame, isInSight);
+  const { pictures, fadeRef } = useQuizBackgroundPictures(frame, isInSight);
 
-  return pictures.map((picture, index) => (
-    <div key={picture.key} ref={index === pictures.length - 1 ? topRef : null}>
-      {picture.frame.width}
+  return (
+    <div ref={fadeRef}>
+      {pictures.map((picture) => (
+        <div key={picture.key}>{picture.frame.width}</div>
+      ))}
     </div>
-  ));
+  );
 };
+
+const getPictures = (container: Element) => [
+  ...(container.firstElementChild?.children ?? []),
+];
 
 // The widths of the drawn pictures, from the lowest to the topmost.
 const getWidths = (container: Element) =>
-  [...container.children].map(({ textContent }) => Number(textContent));
+  getPictures(container).map(({ textContent }) => Number(textContent));
 
 describe("useQuizBackgroundPictures()", () => {
   let fades: FadeStub[];
@@ -78,31 +84,41 @@ describe("useQuizBackgroundPictures()", () => {
       const { container, rerender } = render(
         <Pictures frame={FIRST} isInSight={false} />,
       );
-      const picture = container.firstElementChild;
+      const [picture] = getPictures(container);
 
       rerender(<Pictures frame={SECOND} />);
 
       expect(getWidths(container)).toEqual([700]);
-      expect(container.firstElementChild).toBe(picture);
+      expect(getPictures(container)[0]).toBe(picture);
       expect(animate).not.toHaveBeenCalled();
     });
   });
 
   describe("given a new frame", () => {
-    it("fades the new picture in over the old one, which stays as it was", () => {
+    it("fades from the old picture, which stays the same element, to the new one", () => {
       const { container, rerender } = render(<Pictures frame={FIRST} />);
-      const old = container.firstElementChild;
+      const [old] = getPictures(container);
 
       rerender(<Pictures frame={SECOND} />);
 
       expect(getWidths(container)).toEqual([1000, 700]);
-      expect(container.firstElementChild).toBe(old);
+      expect(getPictures(container)[0]).toBe(old);
       expect(animate).toHaveBeenCalledTimes(1);
-      expect(animate).toHaveBeenCalledWith([{ opacity: 0 }, { opacity: 1 }], {
-        duration: 800,
-        easing: "ease-in-out",
-      });
-      expect(fades[0].element).toBe(container.lastElementChild);
+      expect(fades[0].element).toBe(container.firstElementChild);
+    });
+
+    it("animates in steps a number the pictures read, and no opacity of an element", () => {
+      const { rerender } = render(<Pictures frame={FIRST} />);
+
+      rerender(<Pictures frame={SECOND} />);
+
+      expect(animate).toHaveBeenCalledWith(
+        [
+          { "--quiz-background-fade": 0, easing: "steps(10)" },
+          { "--quiz-background-fade": 1 },
+        ],
+        { duration: 800, easing: "ease-in-out" },
+      );
     });
 
     it("removes the old picture when the fade ends", () => {
@@ -110,12 +126,12 @@ describe("useQuizBackgroundPictures()", () => {
 
       rerender(<Pictures frame={SECOND} />);
 
-      const next = container.lastElementChild;
+      const [, next] = getPictures(container);
 
       act(() => fades[0].onfinish?.());
 
       expect(getWidths(container)).toEqual([700]);
-      expect(container.firstElementChild).toBe(next);
+      expect(getPictures(container)[0]).toBe(next);
       expect(animate).toHaveBeenCalledTimes(1);
     });
   });

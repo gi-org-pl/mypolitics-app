@@ -114,7 +114,7 @@ describe("stepBack()", () => {
     it("returns from demographics to the last question and keeps the picked values", () => {
       const done = skipQuestion(survey, createStartedSession(survey, 4), 6);
       const picked = setSessionDemographics(survey, done, {
-        age: "30",
+        age: "104",
         gender: "male",
       });
       const session = stepBack(survey, picked);
@@ -122,14 +122,14 @@ describe("stepBack()", () => {
       expect(session.phase).toBe("questions");
       expect(session.entries).toHaveLength(4);
       expect(session.checkpointRecord.timeSamples).toEqual([]);
-      expect(session.demographics).toEqual({ age: "30", gender: "male" });
+      expect(session.demographics).toEqual({ age: "104", gender: "male" });
     });
 
     it("brings the taker back with the same values after the question is answered again", () => {
       const picked = setSessionDemographics(
         survey,
         createStartedSession(survey, 5),
-        { age: "30" },
+        { age: "104" },
       );
       const session = answerQuestion(
         survey,
@@ -138,7 +138,7 @@ describe("stepBack()", () => {
       );
 
       expect(session.phase).toBe("demographics");
-      expect(session.demographics).toEqual({ age: "30" });
+      expect(session.demographics).toEqual({ age: "104" });
     });
   });
 
@@ -147,7 +147,7 @@ describe("stepBack()", () => {
       const picked = setSessionDemographics(
         survey,
         createStartedSession(survey, 5),
-        { age: "30" },
+        { age: "104" },
       );
       const onEmail = setSessionEmail(
         survey,
@@ -161,7 +161,7 @@ describe("stepBack()", () => {
         address: "jan@example.com",
         hasConsent: true,
       });
-      expect(session.demographics).toEqual({ age: "30" });
+      expect(session.demographics).toEqual({ age: "104" });
       expect(session.entries).toHaveLength(5);
     });
   });

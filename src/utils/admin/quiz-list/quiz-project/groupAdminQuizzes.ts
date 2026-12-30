@@ -1,6 +1,7 @@
 import type { AdminQuizEntry, AdminQuizProject } from "@/types/admin-quizzes";
 import { findLiveVersionId } from "@/utils/admin/quizzes/quiz-versions/findLiveVersionId";
 
+import { addTakenOverSlugs } from "./addTakenOverSlugs";
 import { getProjectKeys } from "./getProjectKeys";
 
 // The quizzes as projects, each with its versions, the newest first. Solves
@@ -18,7 +19,7 @@ export const groupAdminQuizzes = (
   }
 
   return [...groups].map(([key, group]) => {
-    const versions = [...group].sort(
+    const versions = addTakenOverSlugs(group).sort(
       (first, second) =>
         Date.parse(second.createdAt) - Date.parse(first.createdAt),
     );

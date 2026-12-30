@@ -9,7 +9,7 @@ import type { Survey } from "@/types/survey";
 
 export interface AdminQuizReviewHeaderProps {
   survey: Survey;
-  slugs: string[]; // the main one first
+  slugs: string[]; // its own or those it takes over, the main one first
   status: SurveyReviewStatus;
   isPublic: boolean;
   type?: SurveyType;

@@ -14,7 +14,7 @@ let shared: { store: QuizDraftStore; isPersistent: boolean } | undefined;
 // lives in memory only. `isPersistent` false: nothing outlives the tab.
 //
 // This is the only place that picks the store: the drafts are kept in the
-// browser, and a signed-in creator's account keeps a copy of each as it is
+// browser, and a signed-in person's account keeps a copy of each as it is
 // edited and when it is sent for review, through the account's client.
 export const getDraftStore = (): {
   store: QuizDraftStore;
