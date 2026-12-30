@@ -1,10 +1,9 @@
-import { msg } from "@lingui/core/macro";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
-
 import { EDU_SCENARIOS } from "@/constants/edu";
 import { PATHS } from "@/constants/paths";
+import { createMessage } from "@/utils/vitest/createMessage";
 
 import { EduGuideTeaser } from "./EduGuideTeaser";
 
@@ -28,7 +27,7 @@ type Story = StoryObj<typeof meta>;
 
 const GUIDE_FILE = {
   id: "guide",
-  name: msg`Poradnik`,
+  name: createMessage("Poradnik"),
   format: "PDF" as const,
   sizeBytes: 22_453_008,
   url: "https://assets.mypolitics.pl/assets/library/edu/guide.pdf",

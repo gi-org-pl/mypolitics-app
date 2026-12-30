@@ -1,10 +1,10 @@
-import { msg } from "@lingui/core/macro";
 import { screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import { EDU_SCENARIOS } from "@/constants/edu";
 import { PATHS } from "@/constants/paths";
 import type { EduDownload } from "@/types/edu";
+import { createMessage } from "@/utils/vitest/createMessage";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { EduGuideTeaser } from "./EduGuideTeaser";
@@ -47,7 +47,7 @@ describe("<EduGuideTeaser />", () => {
     it("offers its download", () => {
       renderTeaser({
         id: "guide",
-        name: msg`Poradnik`,
+        name: createMessage("Poradnik"),
         format: "PDF",
         sizeBytes: 22_453_008,
         url: GUIDE_URL,

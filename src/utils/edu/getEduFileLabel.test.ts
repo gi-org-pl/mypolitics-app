@@ -1,9 +1,13 @@
-import { msg } from "@lingui/core/macro";
 import { describe, expect, it } from "vitest";
+import { createMessage } from "@/utils/vitest/createMessage";
 
 import { getEduFileLabel } from "./getEduFileLabel";
 
-const FILE = { id: "guide", name: msg`Poradnik`, format: "PDF" as const };
+const FILE = {
+  id: "guide",
+  name: createMessage("Poradnik"),
+  format: "PDF" as const,
+};
 
 describe("getEduFileLabel()", () => {
   describe("given a file with a size", () => {
