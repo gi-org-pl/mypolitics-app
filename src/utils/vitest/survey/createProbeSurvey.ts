@@ -12,8 +12,8 @@ const SCALE = ["Tak", "Nie"];
 export const createProbeSurvey = (overrides: Partial<Survey> = {}): Survey =>
   createSurvey({
     id: "probe",
-    name: "Przykładowe badanie",
-    description: "Powiedz, jak żyje się w Twojej okolicy",
+    name: "Powiedz, jak żyje się w Twojej okolicy",
+    description: "Współtwórz z nami przykładowe badanie.",
     averageFinishTime: 1,
     tags: [RESEARCH_PROBE_TAG],
     categories: [],

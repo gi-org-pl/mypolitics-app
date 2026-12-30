@@ -6,11 +6,7 @@ import { mockProbe } from "./mockProbe";
 import { mockSurveyApi, type SurveyApiMock } from "./mockSurveyApi";
 import { openFullResult } from "./openFullResult";
 import { QUESTIONS, SURVEY_ID } from "./survey.fixture";
-import {
-  PROBE_ID,
-  PROBE_QUESTIONS,
-  probeSurveyFixture,
-} from "./survey-probe.fixture";
+import { PROBE_ID, PROBE_NAME, PROBE_QUESTIONS } from "./survey-probe.fixture";
 
 startWithDecidedConsent();
 
@@ -39,9 +35,7 @@ const answerQuiz = async (page: Page) => {
     await getAnswer(page, text, QUIZ_ANSWERS[index]).click();
   }
 
-  await expect(
-    page.getByRole("heading", { name: probeSurveyFixture.description }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: PROBE_NAME })).toBeVisible();
 };
 
 // Answers the first question of the study and skips the others.

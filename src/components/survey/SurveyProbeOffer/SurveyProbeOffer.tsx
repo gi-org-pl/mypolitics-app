@@ -6,23 +6,25 @@ import { getFinishMinutes } from "@/utils/quiz-facts/getFinishMinutes";
 import { getQuizDescription } from "@/utils/survey/getQuizDescription";
 import { getQuizFunding } from "@/utils/survey/getQuizFunding";
 import { bindShortWords } from "@/utils/text/bindShortWords";
+import { toSentence } from "@/utils/text/toSentence";
+import { toTrimmedText } from "@/utils/text/toTrimmedText";
 
 import type { SurveyProbeOfferProps } from "./SurveyProbeOffer.types";
 import { SurveyProbeOfferFunding } from "./SurveyProbeOfferFunding/SurveyProbeOfferFunding";
 import { SurveyProbeOfferPicture } from "./SurveyProbeOfferPicture/SurveyProbeOfferPicture";
 
-// The whole invitation to the survey of a study: the picture, a heading in the
-// words of the study's authors, what the study is called and what it takes,
-// what happens to the answers, and the two ways on. Everything about the study
-// comes from its survey, so another study needs no change here. No result is
-// promised, since the survey gives none.
+// The whole invitation to the survey of a study: the picture, the title and the
+// description of the survey, what it takes, what happens to the answers, and
+// the two ways on. Everything about the study comes from its survey, so another
+// study needs no change here. No result is promised, since the survey gives
+// none.
 export const SurveyProbeOffer = ({
   survey,
   onTake,
   onPass,
 }: SurveyProbeOfferProps) => {
-  const { name } = survey;
-  const heading = getQuizDescription(survey);
+  const heading = toTrimmedText(survey.name);
+  const description = toSentence(getQuizDescription(survey));
   const minutes = getFinishMinutes(survey.averageFinishTime);
   const questionCount = survey.questions.length;
   const funding = getQuizFunding(survey.tags);
@@ -39,13 +41,7 @@ export const SurveyProbeOffer = ({
           )}
         </h2>
         <p>
-          {name && (
-            <>
-              <Trans>
-                Współtwórz z&nbsp;nami badanie „{bindShortWords(name)}”.
-              </Trans>{" "}
-            </>
-          )}
+          {description && <>{bindShortWords(description)} </>}
           {questionCount > 0 && minutes !== undefined && (
             <>
               <Trans>
@@ -68,6 +64,23 @@ export const SurveyProbeOffer = ({
                   other="zajmą"
                 />{" "}
                 Ci maks. <strong>{minutes}&nbsp;min</strong>.
+              </Trans>{" "}
+            </>
+          )}
+          {questionCount > 0 && minutes === undefined && (
+            <>
+              <Trans>
+                Mamy dla Ciebie{" "}
+                <strong>
+                  <Plural
+                    value={questionCount}
+                    one="#&nbsp;pytanie"
+                    few="#&nbsp;pytania"
+                    many="#&nbsp;pytań"
+                    other="#&nbsp;pytania"
+                  />
+                </strong>
+                .
               </Trans>{" "}
             </>
           )}

@@ -38,7 +38,7 @@ describe("<SurveyProbeOffer />", () => {
         "Powiedz, jak żyje się w Twojej okolicy",
       );
       expect(getText()).toHaveTextContent(
-        `Współtwórz z nami badanie „Przykładowe badanie”. Mamy dla Ciebie 3 pytania, które zajmą Ci maks. 1 min. ${PROMISE}`,
+        `Współtwórz z nami przykładowe badanie. Mamy dla Ciebie 3 pytania, które zajmą Ci maks. 1 min. ${PROMISE}`,
       );
       expect(screen.queryByRole("img")).not.toBeInTheDocument();
     });
@@ -59,7 +59,7 @@ describe("<SurveyProbeOffer />", () => {
     });
 
     it("leaves no one-letter word at the end of a line of its heading", () => {
-      renderOffer({ description: "Jak żyje się w Polsce" });
+      renderOffer({ name: "Jak żyje się w Polsce" });
 
       expect(screen.getByRole("heading").textContent).toBe(
         "Jak żyje się w Polsce",
@@ -94,29 +94,40 @@ describe("<SurveyProbeOffer />", () => {
   describe("given a survey that says little about itself", () => {
     it.each([
       ["it has no description", undefined],
-      ["its description repeats its name", "Przykładowe badanie"],
-    ])("has a heading that fits any study when %s", (_, description) => {
+      [
+        "its description repeats its name",
+        "Powiedz, jak żyje się w Twojej okolicy",
+      ],
+    ])("says only what it takes when %s", (_, description) => {
       renderOffer({ description });
 
-      expect(screen.getByRole("heading")).toHaveTextContent(NEUTRAL_HEADING);
-      expect(getText()).toHaveTextContent("„Przykładowe badanie”");
+      expect(getText().textContent).toMatch(/^Mamy dla Ciebie/);
     });
 
-    it("says nothing about its size when the time is not known", () => {
+    it("closes a description left without a full stop", () => {
+      renderOffer({ description: "Badamy sąsiedztwo" });
+
+      expect(getText()).toHaveTextContent(
+        /^Badamy sąsiedztwo\. Mamy dla Ciebie/,
+      );
+    });
+
+    it("says only how many questions it has when the time is not known", () => {
       renderOffer({ averageFinishTime: undefined });
 
       expect(getText()).toHaveTextContent(
-        `Współtwórz z nami badanie „Przykładowe badanie”. ${PROMISE}`,
+        `Współtwórz z nami przykładowe badanie. Mamy dla Ciebie 3 pytania. ${PROMISE}`,
       );
       expect(
         screen.getByRole("button", { name: "Wypełniam" }),
       ).toBeInTheDocument();
     });
 
-    it("leaves its name out when it has none", () => {
-      renderOffer({ name: undefined, averageFinishTime: undefined });
+    it("has a heading that fits any study when it has no name", () => {
+      renderOffer({ name: undefined });
 
-      expect(getText().textContent).toBe(PROMISE);
+      expect(screen.getByRole("heading")).toHaveTextContent(NEUTRAL_HEADING);
+      expect(getText()).toHaveTextContent(/^Współtwórz z nami/);
     });
   });
 });
