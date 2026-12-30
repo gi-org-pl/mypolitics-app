@@ -39,6 +39,20 @@ describe("toDraftSummary()", () => {
     });
   });
 
+  describe("given a draft read from a quiz on the API", () => {
+    it("names that quiz and when it was read", () => {
+      const source = {
+        kind: "api" as const,
+        ref: "s1",
+        importedAt: "2026-12-05T10:00:00.000Z",
+      };
+
+      expect(
+        toDraftSummary({ ...createTestDraft(), source }, "x").source,
+      ).toEqual({ surveyId: "s1", importedAt: "2026-12-05T10:00:00.000Z" });
+    });
+  });
+
   describe("given a draft without a note, or with an empty one", () => {
     it.each([
       ["no review", undefined],

@@ -146,6 +146,76 @@ export const STORY_SEND_QUIZZES: MyQuiz[] = [
   },
 ];
 
+// An earlier or later version of a quiz of the account, by its number.
+const storyVersion = (
+  quiz: Pick<MyQuiz, "id" | "title" | "status"> & Partial<MyQuiz>,
+  number: number,
+  hours: number,
+): MyQuiz => ({
+  source: "account",
+  changedAt: ago(hours),
+  ...quiz,
+  id: `${quiz.id}-v${number}`,
+  version: {
+    id: `${quiz.id}-v${number}`,
+    ...(number > 1 && { previousVersionId: `${quiz.id}-v${number - 1}` }),
+    createdAt: ago(hours),
+  },
+});
+
+const LONG_TITLE =
+  "Międzypokoleniowe dziedzictwo Konstantynopolitańczykowianeczek w gminie";
+
+// Quizzes with versions: a draft in front of the published one, a published
+// one in front of those it replaced, one that waits in front of an unlisted
+// one, one never published with nothing else, and a long name.
+export const STORY_VERSION_QUIZZES: MyQuiz[] = [
+  storyVersion(
+    {
+      id: "mq-samorzad",
+      source: "device",
+      title: "Samorząd od podszewki",
+      status: "draft",
+      questionCount: 32,
+      orientationCount: 5,
+    },
+    3,
+    3,
+  ),
+  storyVersion(
+    { id: "mq-samorzad", title: "Samorząd od podszewki", status: "published" },
+    2,
+    12 * 24,
+  ),
+  storyVersion(
+    { id: "mq-samorzad", title: "Samorząd bez tajemnic", status: "replaced" },
+    1,
+    50 * 24,
+  ),
+  ...[4, 3, 2, 1].map((number) =>
+    storyVersion(
+      {
+        id: "mq-klimat",
+        title: "Klimat i Ty",
+        status: number === 4 ? "published" : "replaced",
+      },
+      number,
+      (6 - number) * 9 * 24,
+    ),
+  ),
+  storyVersion(
+    { id: "mq-dziedzictwo", title: LONG_TITLE, status: "in-review" },
+    2,
+    30,
+  ),
+  storyVersion(
+    { id: "mq-dziedzictwo", title: LONG_TITLE, status: "unlisted" },
+    1,
+    20 * 24,
+  ),
+  ...STORY_QUIZZES.filter(({ id }) => id === "mq-szkola"),
+];
+
 export const STORY_PREVIEWS: Record<string, MyQuizPreview> = {
   "mq-miasto": preview(
     [
@@ -249,7 +319,8 @@ export const STORY_PREVIEWS: Record<string, MyQuizPreview> = {
 
 export const loadStoryPreview = async (
   quiz: MyQuiz,
-): Promise<MyQuizPreview | undefined> => STORY_PREVIEWS[quiz.id];
+): Promise<MyQuizPreview | undefined> =>
+  STORY_PREVIEWS[quiz.id.replace(/-v\d+$/, "")];
 
 export const createStoryState = (
   overrides: Partial<MyQuizzesState> = {},
