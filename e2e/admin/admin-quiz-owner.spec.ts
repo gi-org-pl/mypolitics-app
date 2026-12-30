@@ -8,7 +8,7 @@ import {
   mockAdminApi,
   REVIEWER_ACCOUNT,
 } from "./mockAdminApi";
-import { mockAdminQuizApi } from "./mockAdminQuizApi";
+import { mockAdminQuizApi, REVIEWED_QUIZ } from "./mockAdminQuizApi";
 
 startWithDecidedConsent();
 
@@ -192,8 +192,11 @@ test.describe("Feature: The account of a quiz", () => {
 
     await test.step("Then the quiz is there, with no trace of the account", async () => {
       await expect(
-        page.getByRole("heading", { level: 2, name: PUBLISHED.title }),
+        page.getByRole("heading", { level: 2, name: REVIEWED_QUIZ.title }),
       ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "Usuń z publikacji" }),
+      ).toBeEnabled();
       await expect(page.getByRole("region", { name: "Konto" })).toHaveCount(0);
       await expect(page.getByRole("alert")).toHaveCount(0);
     });
