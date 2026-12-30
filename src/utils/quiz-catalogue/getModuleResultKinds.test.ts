@@ -16,7 +16,7 @@ const module = (
   id: `${type}-${orientationIds.join("")}-${title ?? ""}`,
   type,
   position: 0,
-  column: "main",
+  column: "start",
   orientationIds,
   axisIds: [],
   config: {},
