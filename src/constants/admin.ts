@@ -53,9 +53,9 @@ export const SURVEY_REVIEW_STATUSES = [
   "NEWER_VERSION_PUBLISHED",
 ] as const satisfies readonly SurveyReviewStatus[];
 
-// How many quizzes one page of the quiz list shows: the most the review
-// queue of the API gives at once.
-export const ADMIN_QUIZ_PAGE_SIZE = 100;
+// How many quizzes one page of the review queue has: the most the API gives
+// at once.
+export const REVIEW_QUEUE_PAGE_SIZE = 100;
 
 // The status whose quizzes the tab of what waits for a review counts.
 export const WAITING_QUIZ_STATUS: SurveyReviewStatus = "READY_FOR_REVIEW";

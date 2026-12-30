@@ -21,6 +21,10 @@ export const QUERY_PARAMS = {
   adminTopic: "topic",
   adminSearch: "q",
   adminPage: "page",
+  adminMark: "mark",
+  adminType: "type",
+  adminGap: "missing",
+  adminSort: "sort",
 } as const;
 
 // The keys of earlier versions, still read from links that were shared, and
