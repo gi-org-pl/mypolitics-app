@@ -472,10 +472,14 @@ assumptions about the frame it was drawn in.
   units by itself (`src/utils/i18n/getCatalogueUnits.ts`), so a new folder with texts needs no
   configuration. A message used in two units is in both files, with the same English.
   `yarn i18n:compile` merges the catalogues of a language into one `src/locales/{locale}/messages.ts`
-  (generated — never edit by hand), the module `src/root.tsx` imports.
+  (generated — never edit by hand), which Storybook and the tests of the translations load.
   `src/locales/pl/` is **not committed**: `pl` is the source locale, so its catalogues only repeat the
   message ids. `yarn i18n:compile` (and so `build`, `dev`, `test`, `storybook`) generates them with
   `lingui extract --locale pl` before compiling; the folder is in `.gitignore`. Only `en` is translated by hand.
+- **The app loads no Polish catalogue.** The build keeps the Polish text of a message where the message
+  is used, compiled (`compileMessagesPlugin` in `vite.config.ts`), so a text ships in the chunk of the
+  code that shows it and needs no step of its own. Never import a `messages.ts` into the app: it holds
+  the texts of every screen and would put them all into the shell (the JavaScript budget, #295).
 - Workflow when adding/changing strings:
   1. Write the macro in source.
   2. `yarn i18n:extract` — updates the `.po` files, creates the catalogue of a new unit and removes the

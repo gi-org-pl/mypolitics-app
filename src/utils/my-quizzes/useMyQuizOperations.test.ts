@@ -10,6 +10,7 @@ import { changeQuizStatus } from "@/services/owner-quizzes/client/changeQuizStat
 import { deleteQuiz } from "@/services/owner-quizzes/client/deleteQuiz";
 import { downloadTextFile } from "@/utils/file/downloadTextFile";
 import {
+  createReadyDraft,
   createTestDraft,
   DRAFT_ID,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
@@ -201,6 +202,21 @@ describe("useMyQuizOperations()", () => {
         ok: true,
       });
       expect(deleteQuiz).toHaveBeenCalledWith(expect.anything(), "a1");
+    });
+  });
+
+  describe("when a draft is sent for review", () => {
+    it("then waits for review in the store", async () => {
+      const store = createMemoryDraftStore();
+      await store.create(createReadyDraft());
+      const { checkDraft, sendDraft } = render(store);
+
+      expect(await checkDraft(DRAFT_ID)).toEqual({
+        blockingCount: 0,
+        needsChoice: false,
+      });
+      expect(await sendDraft(DRAFT_ID)).toBe(true);
+      expect((await store.list())[0].status).toBe("in_review");
     });
   });
 

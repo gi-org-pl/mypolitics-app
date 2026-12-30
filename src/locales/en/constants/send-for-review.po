@@ -1,0 +1,14 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Nie wysłano: quiz na koncie wciąż używa usuniętej orientacji lub kategorii - wyślij jeszcze raz"
+msgstr "Not sent: the quiz on your account still uses a removed orientation or category - send it again"
+
+msgid "Nie wysłano: języka niemieckiego nie da się jeszcze wysłać"
+msgstr "Not sent: a quiz in German cannot be sent yet"
