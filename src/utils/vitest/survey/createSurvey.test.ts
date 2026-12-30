@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { createSurvey } from "./createSurvey";
+import { createSurveyCategory } from "./createSurveyCategory";
 
 describe("createSurvey()", () => {
   it("builds a quiz with two visible categories and a hidden one", () => {
@@ -73,5 +74,26 @@ describe("createSurvey()", () => {
 
     expect(first).toEqual(second);
     expect(first.questions).not.toBe(second.questions);
+  });
+
+  it("asks about every category handed in, one question each", () => {
+    const { questions } = createSurvey({
+      categories: [createSurveyCategory("a"), createSurveyCategory("b")],
+    });
+
+    expect(
+      questions
+        .filter(({ id }) => id.startsWith("question-of-"))
+        .map(({ categoryId }) => categoryId),
+    ).toEqual(["a", "b"]);
+  });
+
+  it("asks nothing more of a category that has questions handed in", () => {
+    const survey = createSurvey({
+      categories: [createSurveyCategory("a")],
+      questions: [],
+    });
+
+    expect(survey.questions).toEqual([]);
   });
 });
