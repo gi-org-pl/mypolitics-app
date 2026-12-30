@@ -18,7 +18,7 @@ export const HomeHeroSampleSkeleton = () => (
     data-testid="home-hero-sample-skeleton"
     className={`relative ${SAMPLE_CARD_CLASS_NAME}`}
   >
-    <div className="flex w-full min-w-0 items-center gap-4 max-[360px]:gap-2">
+    <div className="flex w-full min-w-0 items-center gap-4 max-[360px]:flex-col max-[360px]:items-start max-[360px]:gap-2">
       <SkeletonShape
         tone="dark"
         className="size-18 rounded-full max-[360px]:size-14 md:size-22"

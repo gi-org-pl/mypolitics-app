@@ -25,7 +25,7 @@ const getExample = () => screen.getByTestId("home-hero-sample-example");
 
 describe("<HomeHeroSampleExample />", () => {
   describe("given an identity and a confidence", () => {
-    it("sets the name smaller on the narrowest phones, so that a long word fits beside the smaller symbol", () => {
+    it("sets the name smaller on the narrowest phones, and puts the symbol over it, so that a long word fits", () => {
       renderExample();
 
       expect(screen.getByTestId("home-hero-sample-name")).toHaveClass(
