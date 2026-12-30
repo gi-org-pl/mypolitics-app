@@ -94,7 +94,7 @@ export const SurveyProbeOffer = ({
           type="primary"
           variant="primary"
           onClick={onTake}
-          className={`${TALL_BUTTON_CLASS_NAME} grow whitespace-nowrap max-[359px]:px-2.75`}
+          className={`${TALL_BUTTON_CLASS_NAME} grow whitespace-nowrap max-[359px]:px-2`}
         >
           {minutes === undefined ? (
             <Trans>Wypełniam</Trans>
@@ -106,7 +106,7 @@ export const SurveyProbeOffer = ({
           type="ghost"
           variant="primary"
           onClick={onPass}
-          className={`${TALL_BUTTON_CLASS_NAME} grow bg-gi-dark-ash whitespace-nowrap max-[359px]:px-2.75 text-gi-primary hover:bg-gi-ash-hover`}
+          className={`${TALL_BUTTON_CLASS_NAME} grow bg-gi-dark-ash whitespace-nowrap max-[359px]:px-2 text-gi-primary hover:bg-gi-ash-hover`}
         >
           <Trans>Pomiń</Trans>
         </Button>
