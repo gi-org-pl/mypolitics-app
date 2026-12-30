@@ -24,7 +24,7 @@ summary: rights | Twoje prawa | Możesz żądać dostępu do danych, ich poprawi
 
 _myPolitics_ jest inicjatywą, która dba o transparentność funkcjonowania, bezpieczeństwo danych i społeczną odpowiedzialność przetwarzania informacji. Bez zaufania osób korzystających z platformy, nie moglibyśmy tworzyć badań, które pomagają w podejmowaniu trafniejszych decyzji i odpowiadają na pytania dotyczące m.in. trendów społecznych.
 
-_myPolitics_ to marka, należąca do [Fundacji Generacja Innowacja](https://generacjainnowacja.pl/).
+_myPolitics_ to marka, należąca do [Fundacji Generacja Innowacja](https://gi.org.pl/).
 
 W przypadku użytkowników, którzy dokonali rejestracji na terenie Polski, administratorem danych osobowych jest Fundacja Generacja Innowacja, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229, NIP 5214023308. Informacje przekazane przez użytkownika nie są przetwarzane w ramach organizacji poza Europejski Obszar Gospodarczy.
 
