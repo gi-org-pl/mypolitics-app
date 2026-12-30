@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { QUIZ_COMPARE_LABELS } from "@/constants/result-modules";
 import {
   RESULT_MODULE_KEYS,
   RESULT_MODULE_TYPES,
@@ -488,7 +487,7 @@ describe("the lists as input of the API", () => {
         expect(new Set(ids).size).toBe(ids.length);
       });
 
-      it("holds no name of the comparison: the app adds it, the API does not take it", () => {
+      it("holds no name of the comparison: the API does not take it", () => {
         expect(
           records.flatMap(({ copies = [] }) =>
             copies.filter(({ key }) => key === "label.compare"),
@@ -559,16 +558,5 @@ describe("the lists as input of the API", () => {
         }),
       ).toEqual([]);
     });
-  });
-});
-
-describe("the comparison names of the lists", () => {
-  it("names the comparison of each quiz whose list has a header (QUIZ_COMPARE_LABELS)", () => {
-    for (const [slug, records] of Object.entries(
-      TEMPORARY_RESULT_MODULE_LISTS,
-    )) {
-      expect(records.some(({ type }) => type === "header")).toBe(true);
-      expect(QUIZ_COMPARE_LABELS).toHaveProperty([slug]);
-    }
   });
 });
