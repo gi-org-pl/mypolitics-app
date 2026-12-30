@@ -20,6 +20,7 @@ export const SurveyShortResults = ({
   hasFailed = false,
   quizName,
   background,
+  tags,
   fileName,
   onRetry,
   onSeeResults,
@@ -63,6 +64,7 @@ export const SurveyShortResults = ({
               results={results}
               quizName={quizName}
               background={background}
+              tags={tags}
             />
           </ShortResultsPicture>
         </ErrorBoundary>

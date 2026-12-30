@@ -65,6 +65,16 @@ describe("<SurveyShortResults />", () => {
     });
   });
 
+  describe("given a quiz that a programme paid for", () => {
+    it("has the signs of the programme on the card that is downloaded", () => {
+      renderPhase({ tags: ["funding-fm"] });
+
+      expect(screen.getByTestId("short-results-card")).toContainElement(
+        screen.getByTestId("short-results-funding"),
+      );
+    });
+  });
+
   describe("when the card is downloaded", () => {
     it("saves the picture of the very card that is shown", async () => {
       const blob = new Blob();

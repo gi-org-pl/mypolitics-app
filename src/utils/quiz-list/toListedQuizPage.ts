@@ -26,5 +26,6 @@ export const toListedQuizPage = (quiz: QuizListEntry): QuizPageText => {
         t`Rozwiąż quiz „${name}” na myPolitics i zobacz swój wynik.`,
       PAGE_DESCRIPTION_MAX_LENGTH,
     ),
+    ...(quiz.fundingTags && { fundingTags: quiz.fundingTags }),
   };
 };

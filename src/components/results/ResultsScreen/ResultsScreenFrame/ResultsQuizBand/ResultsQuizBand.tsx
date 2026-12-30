@@ -28,10 +28,11 @@ export const ResultsQuizBand = ({
   start,
   shortResults,
   fileName = "",
+  tags,
 }: ResultsQuizBandProps) => {
   const textRef = useRef<HTMLDivElement>(null);
   const { isDownloading, hasDownloadFailed, download } = useBandDownload(
-    { results: shortResults, quizName: name, background },
+    { results: shortResults, quizName: name, background, tags },
     fileName,
   );
 

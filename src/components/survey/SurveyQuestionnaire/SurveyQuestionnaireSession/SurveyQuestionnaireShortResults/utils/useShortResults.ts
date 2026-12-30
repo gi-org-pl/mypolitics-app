@@ -45,6 +45,7 @@ export const useShortResults = ({
     hasFailed: stored.hasFailed,
     quizName: survey.name ?? "",
     background,
+    tags: survey.tags,
     fileName: getCardFileName(survey),
     onRetry: stored.retry,
     onSeeResults: onLeave,
