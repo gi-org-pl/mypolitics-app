@@ -137,18 +137,17 @@ const answerReviewQueue = (route: Route, surveys: MockSurvey[]) => {
   const pageSize = Number(query.get("pageSize") ?? 100);
   const tags = query.get("tags")?.split(",") ?? [];
   const search = toSearchText(query.get("search") ?? "");
-  const matching = surveys.filter(
-    (survey) =>
-      statuses.includes(survey.status) &&
-      toSearchText(survey.title).includes(search) &&
-      (tags.length === 0 ||
-        tags.some((tag) => survey.tags?.includes(tag) ?? false)),
-  );
+  const matching = surveys
+    .map(toReviewItem)
+    .filter(
+      (survey) =>
+        statuses.includes(survey.status) &&
+        toSearchText(survey.title).includes(search) &&
+        (tags.length === 0 || tags.some((tag) => survey.tags.includes(tag))),
+    );
 
   return answer(route, 200, {
-    data: matching
-      .slice((page - 1) * pageSize, page * pageSize)
-      .map(toReviewItem),
+    data: matching.slice((page - 1) * pageSize, page * pageSize),
     meta: {
       page,
       pageSize,
