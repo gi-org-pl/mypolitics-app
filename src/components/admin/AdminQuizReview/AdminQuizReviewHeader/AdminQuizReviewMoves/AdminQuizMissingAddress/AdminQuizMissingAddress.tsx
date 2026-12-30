@@ -12,7 +12,7 @@ export const AdminQuizMissingAddress = ({
   id,
   onShow,
 }: AdminQuizMissingAddressProps) => (
-  <div className="flex flex-wrap items-center justify-center gap-x-2 text-sm leading-5 font-bold">
+  <div className="flex flex-wrap items-center gap-x-2 max-sm:justify-center text-sm leading-5 font-bold">
     <p id={id} className="flex items-center gap-2 text-gi-red">
       <span
         aria-hidden
@@ -24,7 +24,7 @@ export const AdminQuizMissingAddress = ({
     <button
       type="button"
       onClick={onShow}
-      className={`cursor-pointer rounded-sm py-2 underline underline-offset-2 ${FOCUS_CLASS_NAME}`}
+      className={`cursor-pointer rounded-sm py-0.5 underline underline-offset-2 ${FOCUS_CLASS_NAME}`}
     >
       <Trans>Ustaw adres</Trans>
     </button>

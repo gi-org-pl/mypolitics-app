@@ -59,6 +59,20 @@ describe("<AdminQuizSpecialTagRow />", () => {
 
       expect(onToggle).toHaveBeenCalledOnce();
     });
+
+    it("answers the pointer on its name, and a press on it", () => {
+      const { onToggle } = renderRow();
+      const name = screen.getByText("Główny quiz");
+
+      expect(name).toHaveClass("cursor-pointer");
+      expect(screen.getByRole("listitem")).toHaveClass(
+        "has-[label:hover]:bg-gi-ash",
+      );
+
+      fireEvent.click(name);
+
+      expect(onToggle).toHaveBeenCalledOnce();
+    });
   });
 
   describe("given a tag that cannot be set now", () => {
@@ -66,6 +80,10 @@ describe("<AdminQuizSpecialTagRow />", () => {
       const { toggle } = renderRow({ ...HERO, isDisabled: true });
 
       expect(toggle).toBeDisabled();
+      expect(screen.getByText("Główny quiz")).not.toHaveClass("cursor-pointer");
+      expect(screen.getByRole("listitem")).not.toHaveClass(
+        "has-[label:hover]:bg-gi-ash",
+      );
     });
   });
 

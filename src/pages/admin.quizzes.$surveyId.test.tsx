@@ -142,13 +142,13 @@ describe("the /admin/quizzes/:surveyId page", () => {
 
       expect(current.open).toHaveBeenCalledWith("approve");
       expect(
-        screen.getByRole("button", { name: "Ustaw autora" }),
+        screen.getByRole("button", { name: "Zmień konto" }),
       ).toBeInTheDocument();
     });
   });
 
   describe("given an admin", () => {
-    it("shows who the author is, with a link to the account", () => {
+    it("shows the account of the quiz, with a link to it", () => {
       vi.mocked(useAdminQuizActions).mockReturnValue(actions());
       renderAt("/admin/quizzes/s1");
 
@@ -156,7 +156,7 @@ describe("the /admin/quizzes/:surveyId page", () => {
         ownerAccountId: "acc-1",
       });
       expect(
-        screen.getByRole("link", { name: "Jan Kowalski" }),
+        screen.getByRole("link", { name: /Jan Kowalski/ }),
       ).toHaveAttribute("href", "/admin/accounts/acc-1");
     });
   });
@@ -332,15 +332,36 @@ describe("the /admin/quizzes/:surveyId page", () => {
   });
 
   describe("given a reviewer who is not an admin", () => {
-    it("offers the moves without assigning an author, nor its dialog", () => {
-      vi.mocked(useAdminQuizActions).mockReturnValue(actions("owner"));
+    it("shows the account the API gives them, only to see", () => {
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions());
       renderAt("/admin/quizzes/s1", REVIEWER);
 
+      expect(useQuizOwner).toHaveBeenLastCalledWith({
+        ownerAccountId: "acc-1",
+      });
+      expect(screen.getByRole("region", { name: "Konto" })).toHaveTextContent(
+        "Jan Kowalski",
+      );
+      expect(screen.queryByRole("link", { name: /Jan Kowalski/ })).toBeNull();
+      expect(screen.queryByRole("button", { name: /konto$/ })).toBeNull();
+    });
+
+    it("offers the moves alone when the API refuses the account, without its dialog", () => {
+      const onRefusal = vi.fn();
+
+      vi.mocked(useAdminQuizActions).mockReturnValue(actions("owner"));
+      vi.mocked(useQuizOwner).mockReturnValue({
+        kind: "unknown",
+        accountId: "acc-1",
+      });
+      renderAt("/admin/quizzes/s1", REVIEWER, onRefusal);
+
+      expect(onRefusal).not.toHaveBeenCalled();
+      expect(screen.queryByRole("region", { name: "Konto" })).toBeNull();
       expect(screen.getByRole("button", { name: "Opublikuj" })).toBeTruthy();
       expect(screen.queryByRole("radio", { name: "Oficjalny" })).toBeNull();
-      expect(useQuizOwner).toHaveBeenLastCalledWith(undefined);
       expect(
-        screen.queryByRole("button", { name: "Ustaw autora" }),
+        screen.queryByRole("button", { name: /konto$/ }),
       ).not.toBeInTheDocument();
       expect(
         screen.queryByText("Ustaw", { selector: "button" }),
@@ -366,7 +387,7 @@ describe("the /admin/quizzes/:surveyId page", () => {
   });
 
   describe("given the owner dialog open", () => {
-    it("shows it, with no author as a choice for a quiz that has one, and sends that choice", () => {
+    it("shows it, with no account as a choice for a quiz that has one, and sends that choice", () => {
       const current = actions("owner");
 
       vi.mocked(useAdminQuizActions).mockReturnValue(current);
@@ -374,7 +395,7 @@ describe("the /admin/quizzes/:surveyId page", () => {
 
       expect(screen.getByText("Ustaw", { selector: "button" })).toBeTruthy();
       fireEvent.click(
-        screen.getAllByRole("button", { name: "Bez autora" }).at(-1) as Element,
+        screen.getAllByRole("button", { name: "Bez konta" }).at(-1) as Element,
       );
       fireEvent.change(screen.getByRole("textbox", { name: "Powód" }), {
         target: { value: "Zwrot autorowi." },

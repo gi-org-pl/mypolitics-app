@@ -7,8 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+msgid "Przypisz konto"
+msgstr "Assign an account"
+
 msgid "Niepotwierdzony e-mail"
 msgstr "Unconfirmed e-mail"
+
+msgid "Bez konta"
+msgstr "No account"
 
 msgid "Zamknij okno"
 msgstr "Close dialog"
@@ -34,8 +40,8 @@ msgstr "Accounts found"
 msgid "Anuluj"
 msgstr "Cancel"
 
-msgid "Ustaw autora"
-msgstr "Set the author"
+#~ msgid "Ustaw autora"
+#~ msgstr "Set the author"
 
 msgid "Nie udało się wyszukać. Spróbuj jeszcze raz."
 msgstr "The search did not work. Try again."
@@ -46,8 +52,8 @@ msgstr "Set"
 #~ msgid "Przypisz autora"
 #~ msgstr "Assign an author"
 
-msgid "Bez autora"
-msgstr "No author"
+#~ msgid "Bez autora"
+#~ msgstr "No author"
 
 #~ msgid "Zamknij"
 #~ msgstr "Close"

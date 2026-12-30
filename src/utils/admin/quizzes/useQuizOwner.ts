@@ -12,10 +12,10 @@ type AccountLoader = (
 const readAccount: AccountLoader = (accountId, signal) =>
   getAdminAccount(getAdminHttpClient(), accountId, signal);
 
-// Who the author of a quiz is, for its review: nobody, or its account read
-// by id (GET /v1/account/:id, ADMIN) for its name and e-mail. An account
-// that cannot be read is named by its id. Nothing while the quiz is not
-// read, or for a session that may not see accounts (`quiz` undefined).
+// Whose account a quiz is on, for its review: nobody's, or the account read
+// by id (GET /v1/account/:id) for its name and e-mail. The API decides who
+// may read it: a refusal is an account that is not known, like one that is
+// missing. Nothing while the quiz is not read (`quiz` undefined).
 export const useQuizOwner = (
   quiz: { ownerAccountId?: string } | undefined,
   load: AccountLoader = readAccount,

@@ -1,4 +1,4 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Trans } from "@lingui/react/macro";
 import { Link } from "react-router";
 
 import arrowLeftIcon from "@/assets/icons/arrow-left.svg";
@@ -7,61 +7,58 @@ import { LINK_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { PATHS } from "@/constants/paths";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
-import { QuizStatusPill } from "../../QuizStatusPill/QuizStatusPill";
-import { AdminQuizOwner } from "../AdminQuizOwner/AdminQuizOwner";
+import { AdminQuizHeadline } from "./AdminQuizHeadline/AdminQuizHeadline";
+import { AdminQuizOwner } from "./AdminQuizOwner/AdminQuizOwner";
 import type { AdminQuizReviewHeaderProps } from "./AdminQuizReviewHeader.types";
 import { AdminQuizReviewMoves } from "./AdminQuizReviewMoves/AdminQuizReviewMoves";
-import { AdminQuizReviewTools } from "./AdminQuizReviewTools/AdminQuizReviewTools";
 
-// The head of the review: the way back to the list, the title (it wraps),
-// the status in the words of the author, for an admin who the author is, and
-// the buttons: the moves the status allows on the right, the other steps
-// apart on the left. On a phone they take the full width, one under
-// another, the tools at the end.
+// The head of one quiz: the way back, then a card with what the quiz is, and
+// under it whose account it is and the moves its status allows. The second
+// row is left out when it would be empty.
 export const AdminQuizReviewHeader = ({
-  surveyId,
-  title,
+  survey,
+  slugs,
   status,
   isPublic,
-  canAssignOwner = false,
+  type,
+  owner,
+  canChangeOwner = false,
   onShowAddresses,
   onOpen,
-  owner,
-}: AdminQuizReviewHeaderProps) => {
-  const { t } = useLingui();
-
-  return (
-    <header className="flex flex-col gap-4">
-      <Link
-        to={PATHS.adminQuizzes()}
-        className={`flex w-fit items-center gap-2 rounded-lg text-sm leading-5 font-bold ${FOCUS_CLASS_NAME}`}
-      >
-        <span
-          aria-hidden
-          className={`${LINK_ICON_MASK_CLASS_NAME} size-4 shrink-0 bg-gi-primary mask-contain`}
-          style={getIconMaskStyle(arrowLeftIcon)}
-        />
-        <Trans>Quizy do sprawdzenia</Trans>
-      </Link>
-      <div className="flex flex-col items-start gap-2">
-        <h2 className="text-xl leading-tight font-bold wrap-break-word md:text-2xl">
-          {title ?? t`Quiz bez tytułu`}
-        </h2>
-        <QuizStatusPill status={status} isPublic={isPublic} />
-        {owner && <AdminQuizOwner owner={owner} />}
-      </div>
-      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-start">
+}: AdminQuizReviewHeaderProps) => (
+  <header className="flex flex-col gap-3">
+    <Link
+      to={PATHS.adminQuizzes()}
+      className={`flex w-fit items-center gap-2 rounded-lg text-sm leading-5 font-bold underline-offset-2 hover:underline ${FOCUS_CLASS_NAME}`}
+    >
+      <span
+        aria-hidden="true"
+        className={`${LINK_ICON_MASK_CLASS_NAME} size-4 mask-contain`}
+        style={getIconMaskStyle(arrowLeftIcon)}
+      />
+      <Trans>Quizy</Trans>
+    </Link>
+    <div className="flex flex-col rounded-[20px] bg-gi-ash">
+      <AdminQuizHeadline
+        survey={survey}
+        slugs={slugs}
+        status={status}
+        isPublic={isPublic}
+        type={type}
+      />
+      <div className="flex flex-col gap-3 border-t border-gi-primary/10 px-4 py-3 empty:hidden md:flex-row md:items-center md:justify-between md:px-5">
+        {owner && (
+          <AdminQuizOwner
+            owner={owner}
+            onChange={canChangeOwner ? () => onOpen("owner") : undefined}
+          />
+        )}
         <AdminQuizReviewMoves
           status={status}
           onShowAddresses={onShowAddresses}
           onOpen={onOpen}
         />
-        <AdminQuizReviewTools
-          surveyId={surveyId}
-          canAssignOwner={canAssignOwner}
-          onOpen={onOpen}
-        />
       </div>
-    </header>
-  );
-};
+    </div>
+  </header>
+);

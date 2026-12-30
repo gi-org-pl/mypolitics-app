@@ -21,7 +21,7 @@ export const AdminQuizSpecialTags = ({
       <h3 id={headingId} className="text-lg leading-6 font-bold">
         {heading}
       </h3>
-      <ul aria-labelledby={headingId} className="flex flex-col gap-2">
+      <ul aria-labelledby={headingId} className="grid gap-2 sm:grid-cols-2">
         {specialTags.map((specialTag) => (
           <AdminQuizSpecialTagRow
             key={specialTag.value}

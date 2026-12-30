@@ -2,30 +2,34 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
 import { fn } from "storybook/test";
 
-import type { AdminQuizState } from "@/types/admin";
+import { toReviewedQuiz } from "@/utils/admin/quizzes/reviewedQuizzes.fixtures";
 
 import { AdminQuizReview } from "./AdminQuizReview";
+import type { AdminQuizReviewProps } from "./AdminQuizReview.types";
 
-// A fictional quiz waiting for its review.
-const READY: AdminQuizState = {
-  kind: "ready",
-  status: "READY_FOR_REVIEW",
-  details: {
-    isPublic: true,
-    slugs: ["oszczedzanie-wody", "woda-w-miescie"],
-    survey: {
-      id: "quiz-water",
-      name: "Jak oszczędzać wodę w mieście?",
-      isOfficial: false,
-      supportedLanguages: ["pl"],
-      categories: [],
-      resultModules: [],
-      orientations: [],
-      axes: [],
-      questions: [],
+// What the page gives the view for a fictional quiz.
+const toArgs = (
+  quizId: string,
+  authorCount?: number,
+): Partial<AdminQuizReviewProps> => {
+  const state = toReviewedQuiz(quizId, authorCount);
+
+  return {
+    state,
+    tags: state.tags,
+    slugs: {
+      slugs: state.details.slugs,
+      isSaving: false,
+      onChange: fn(async () => true),
     },
-  },
-  tags: ["ecology", "local-government"],
+    type: {
+      type: state.type,
+      isLocked: state.status === "PUBLISHED",
+      isSaving: false,
+      onChange: fn(),
+      onSendAgain: fn(),
+    },
+  };
 };
 
 const meta: Meta<typeof AdminQuizReview> = {
@@ -39,21 +43,16 @@ const meta: Meta<typeof AdminQuizReview> = {
     ),
   ],
   args: {
-    state: READY,
-    canAssignOwner: true,
-    tags: ["ecology", "local-government"],
-    slugs: {
-      slugs: ["oszczedzanie-wody", "woda-w-miescie"],
-      isSaving: false,
-      onChange: fn(async () => true),
+    ...toArgs("waiting-3"),
+    owner: {
+      kind: "account",
+      account: {
+        id: "account-2",
+        email: "ala.nowak@example.com",
+        name: "Alicja Nowak",
+      },
     },
-    type: {
-      type: "COMMUNITY",
-      isLocked: false,
-      isSaving: false,
-      onChange: fn(),
-      onSendAgain: fn(),
-    },
+    canChangeOwner: true,
     onRetry: fn(),
     onOpen: fn(),
     onToggleTag: fn(),
@@ -64,120 +63,96 @@ export default meta;
 
 type Story = StoryObj<typeof AdminQuizReview>;
 
+// A quiz without a picture, sent by a person who is also its author.
 export const InReview: Story = {};
 
-// A reviewer who is not an admin: the moves without assigning an author, and
-// no type.
-export const Reviewer: Story = {
-  args: { canAssignOwner: false, type: undefined },
-};
-
-export const Approved: Story = {
-  args: { state: { ...READY, status: "PUBLISHED" }, notice: "approve" },
-};
-
-// An admin sees who the author is, with a link to the account. Fictional.
-export const WithAuthor: Story = {
+// Everything at its longest: a title of three lines, several authors and
+// a long account.
+export const LongTitleManyAuthors: Story = {
   args: {
-    state: { ...READY, status: "PUBLISHED" },
+    ...toArgs("waiting-2", 5),
     owner: {
       kind: "account",
       account: {
-        id: "7c1e3a5b-0001-4d2f-8a6b-1c3e5a7b9d0f",
-        email: "ala.nowak@example.com",
-        name: "Ala Nowak",
+        id: "account-3",
+        email: "aleksander.brzeczyszczykiewicz@transport-publiczny.example.com",
+        name: "Aleksander Brzęczyszczykiewicz",
       },
     },
   },
 };
 
-export const WithoutAuthor: Story = {
+// No address yet: the quiz cannot be published until it has one.
+export const WithoutAddress: Story = { args: toArgs("waiting-1") };
+
+// A new version without an address of its own gets the one of the published
+// version, so it can be published.
+export const NewVersion: Story = {
   args: {
-    state: { ...READY, status: "PUBLISHED" },
-    owner: { kind: "none" },
-    notice: "owner-cleared",
+    ...toArgs("waiting-1"),
+    state: { ...toReviewedQuiz("waiting-1"), takesOverAddress: true },
   },
 };
 
-export const LinkOnly: Story = {
+export const WithoutAuthors: Story = {
+  args: { ...toArgs("waiting-3", 0), owner: { kind: "none" } },
+};
+
+export const TwoAuthors: Story = { args: toArgs("waiting-3", 2) };
+
+// A reviewer who is not an admin: no type to set, and the account only to
+// see.
+export const Reviewer: Story = {
+  args: { canChangeOwner: false, type: undefined },
+};
+
+// The same reviewer when the API does not give them the account.
+export const ReviewerWithoutAccount: Story = {
   args: {
-    state: {
-      ...READY,
-      status: "PUBLISHED",
-      details: { ...READY.details, isPublic: false },
-    },
+    ...Reviewer.args,
+    owner: { kind: "unknown", accountId: "account-2" },
   },
 };
+
+export const Published: Story = {
+  args: { ...toArgs("published-1"), notice: "approve" },
+};
+
+export const LinkOnly: Story = { args: toArgs("unlisted-1") };
 
 export const SentBack: Story = {
-  args: {
-    state: { ...READY, status: "DRAFT", reviewNote: "Popraw pytanie 3." },
-    notice: "send-back",
-  },
+  args: { ...toArgs("returned-1"), notice: "send-back" },
 };
 
-// No topic yet: every chip of the dictionary waits to be pressed.
-export const WithoutTags: Story = { args: { tags: [] } };
+export const Rejected: Story = { args: toArgs("rejected-1") };
+
+export const Removed: Story = { args: toArgs("removed-1") };
+
+export const Replaced: Story = { args: toArgs("replaced-1") };
 
 // A tag set in the API by hand, which the dictionary does not know, and a
 // save that failed.
 export const UnknownTagAndFailedSave: Story = {
-  args: { tags: ["ecology", "retencja"], tagsFailure: { kind: "failed" } },
-};
-
-// A published quiz that is listed and featured: its special tags are on,
-// apart from its topics.
-export const WithSpecialTags: Story = {
-  args: {
-    state: { ...READY, status: "PUBLISHED" },
-    tags: ["ecology", "featured", "listing"],
-  },
+  args: { tags: ["politics", "retencja"], tagsFailure: { kind: "failed" } },
 };
 
 // A published quiz a programme paid for: its funding tag is on, in the group
 // of the funders.
 export const WithFundingTag: Story = {
   args: {
-    state: { ...READY, status: "PUBLISHED" },
-    tags: ["ecology", "listing", "funding-fm"],
-  },
-};
-
-// Another published quiz is the hero of the home page: the hero row names it.
-export const HeroElsewhere: Story = {
-  args: {
-    state: { ...READY, status: "PUBLISHED" },
-    tags: ["ecology", "listing"],
-    heroElsewhere: [
-      { id: "quiz-identity", title: "Quiz Tożsamościowy", status: "PUBLISHED" },
-    ],
+    ...toArgs("published-1"),
+    tags: ["history", "listing", "funding-fm"],
   },
 };
 
 // This quiz and another one are both tagged hero: the home page shows one.
 export const TwoHeroes: Story = {
   args: {
-    state: { ...READY, status: "PUBLISHED" },
-    tags: ["ecology", "hero", "listing"],
+    ...toArgs("published-1"),
+    tags: ["history", "hero", "listing"],
     heroElsewhere: [
       { id: "quiz-identity", title: "Quiz Tożsamościowy", status: "PUBLISHED" },
     ],
-  },
-};
-
-// No address yet: the quiz cannot be published until it has one.
-export const WithoutSlugs: Story = {
-  args: {
-    slugs: { slugs: [], isSaving: false, onChange: fn(async () => true) },
-  },
-};
-
-// A new version without an address of its own gets the one of the published
-// version, so it can be published.
-export const NewVersion: Story = {
-  args: {
-    ...WithoutSlugs.args,
-    state: { ...READY, takesOverAddress: true },
   },
 };
 
@@ -185,17 +160,15 @@ export const NewVersion: Story = {
 export const SlugTaken: Story = {
   args: {
     slugs: {
-      slugs: ["oszczedzanie-wody"],
+      slugs: ["budzet-obywatelski"],
       isSaving: false,
-      failure: { kind: "taken", slugs: ["woda"] },
+      failure: { kind: "taken", slugs: ["budzet"] },
       onChange: fn(async () => false),
     },
   },
 };
 
-export const ChangedMeanwhile: Story = {
-  args: { notice: "conflict" },
-};
+export const ChangedMeanwhile: Story = { args: { notice: "conflict" } };
 
 export const Loading: Story = { args: { state: { kind: "loading" } } };
 

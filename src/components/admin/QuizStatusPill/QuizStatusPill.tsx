@@ -1,28 +1,27 @@
-import { Badge } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
 
-import {
-  STATUS_BADGE_TYPES,
-  STATUS_LABEL_TEXTS,
-} from "./QuizStatusPill.constants";
-import type { QuizStatusPillProps } from "./QuizStatusPill.types";
-import { toQuizStatusLabel } from "./utils/toQuizStatusLabel";
+import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { MY_QUIZ_STATUS_LOOK } from "@/constants/my-quizzes";
+import { toQuizStatusLabel } from "@/utils/admin/quizzes/quiz-status/toQuizStatusLabel";
+import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
-// The review status of a quiz in the words of the author's own list. The
-// list of the panel knows the status only; the review view adds the
-// visibility ("Tylko z linkiem").
+import type { QuizStatusPillProps } from "./QuizStatusPill.types";
+
+// The review status of a quiz as the author's own list draws it: a white
+// pill with the status's icon in its colour and its name.
 export const QuizStatusPill = ({ status, isPublic }: QuizStatusPillProps) => {
   const { i18n } = useLingui();
-  const label = toQuizStatusLabel(status, isPublic);
+  const { icon, colorClassName, label } =
+    MY_QUIZ_STATUS_LOOK[toQuizStatusLabel(status, isPublic)];
 
   return (
-    <Badge
-      size="small"
-      variant="secondary"
-      type={STATUS_BADGE_TYPES[label]}
-      className="shrink-0 whitespace-nowrap"
-    >
-      {i18n._(STATUS_LABEL_TEXTS[label])}
-    </Badge>
+    <span className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full bg-white pr-2.5 pl-2 text-[13px] leading-4 font-bold whitespace-nowrap text-gi-primary forced-colors:border">
+      <span
+        aria-hidden="true"
+        className={`${ICON_MASK_CLASS_NAME} size-3.5 mask-contain forced-colors:bg-[color:CanvasText] ${colorClassName}`}
+        style={getIconMaskStyle(icon)}
+      />
+      {i18n._(label)}
+    </span>
   );
 };

@@ -9,7 +9,7 @@ import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import { AdminQuizReview } from "./AdminQuizReview";
 import type { AdminQuizReviewProps } from "./AdminQuizReview.types";
 
-const READY: AdminQuizState = {
+const READY = {
   kind: "ready",
   status: "READY_FOR_REVIEW",
   details: {
@@ -21,7 +21,7 @@ const READY: AdminQuizState = {
     slugs: ["woda"],
   },
   tags: ["history"],
-};
+} satisfies AdminQuizState;
 
 const setup = (props: Partial<AdminQuizReviewProps> = {}) => {
   const handlers = {
@@ -41,7 +41,6 @@ const setup = (props: Partial<AdminQuizReviewProps> = {}) => {
           isSaving: false,
           onChange: onSlugsChange,
         }}
-        canAssignOwner
         {...handlers}
         {...props}
       />
@@ -212,23 +211,54 @@ describe("<AdminQuizReview />", () => {
   });
 
   describe("given an admin and a reviewer who is not one", () => {
-    it.each([
-      [true, 1],
-      [false, 0],
-    ])(
-      "passes on whether the author may be assigned (%s)",
-      (canAssignOwner, count) => {
-        setup({ canAssignOwner });
+    it("lets the admin change the account of the quiz", () => {
+      const { onOpen } = setup({
+        owner: { kind: "none" },
+        canChangeOwner: true,
+      });
 
-        expect(
-          screen.queryAllByRole("button", { name: "Ustaw autora" }),
-        ).toHaveLength(count);
-      },
-    );
+      fireEvent.click(screen.getByRole("button", { name: "Przypisz konto" }));
+
+      expect(onOpen).toHaveBeenCalledWith("owner");
+    });
+
+    it("shows no account to the reviewer", () => {
+      setup();
+
+      expect(screen.queryByRole("region", { name: "Konto" })).toBeNull();
+    });
+  });
+
+  describe("given a quiz with several authors on somebody's account", () => {
+    it("keeps all the authors when the account changes", () => {
+      const { survey } = READY.details;
+
+      setup({
+        state: {
+          ...READY,
+          details: {
+            ...READY.details,
+            survey: {
+              ...survey,
+              authors: [
+                { id: "a1", name: "Ala Nowak" },
+                { id: "a2", name: "Koło Naukowe Socjologii" },
+              ],
+            },
+          },
+        },
+        owner: { kind: "none" },
+        canChangeOwner: true,
+      });
+
+      expect(screen.getByText("Bez konta")).toBeInTheDocument();
+      expect(screen.getByText("Ala Nowak")).toBeInTheDocument();
+      expect(screen.getByText("Koło Naukowe Socjologii")).toBeInTheDocument();
+    });
   });
 
   describe("given a quiz sent back in this visit", () => {
-    it("names it Do poprawy", () => {
+    it("names it Do poprawy and shows the note", () => {
       setup({
         state: {
           ...READY,
@@ -238,6 +268,7 @@ describe("<AdminQuizReview />", () => {
       } as Partial<AdminQuizReviewProps>);
 
       expect(screen.getByText("Do poprawy")).toBeTruthy();
+      expect(screen.getByText("Popraw pytanie 4.")).toBeInTheDocument();
     });
   });
 });

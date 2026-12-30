@@ -3,13 +3,13 @@ import { describe, expect, it } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import { QuizAboutAuthor } from "./QuizAboutAuthor";
+import { QuizAuthorRow } from "./QuizAuthorRow";
 
-describe("<QuizAboutAuthor />", () => {
+describe("<QuizAuthorRow />", () => {
   describe("given an author with a picture and a line", () => {
     it("shows both with the name", () => {
       const { container } = renderWithI18n(
-        <QuizAboutAuthor
+        <QuizAuthorRow
           author={{
             id: "gi",
             name: "Fundacja Generacja Innowacja",
@@ -31,7 +31,7 @@ describe("<QuizAboutAuthor />", () => {
   describe("given an author with a name alone", () => {
     it("shows its initials in place of the picture, hidden from readers", () => {
       const { container } = renderWithI18n(
-        <QuizAboutAuthor author={{ id: "test", name: "Autor testowy" }} />,
+        <QuizAuthorRow author={{ id: "test", name: "Autor testowy" }} />,
       );
 
       expect(container.querySelector("img")).toBeNull();

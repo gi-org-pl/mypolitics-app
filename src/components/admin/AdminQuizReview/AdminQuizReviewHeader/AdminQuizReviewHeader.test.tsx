@@ -2,11 +2,13 @@ import { fireEvent, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
-import type { SurveyReviewStatus } from "@/types/admin";
+import { toReviewedQuiz } from "@/utils/admin/quizzes/reviewedQuizzes.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { AdminQuizReviewHeader } from "./AdminQuizReviewHeader";
 import type { AdminQuizReviewHeaderProps } from "./AdminQuizReviewHeader.types";
+
+const { survey } = toReviewedQuiz("waiting-1").details;
 
 const setup = (props: Partial<AdminQuizReviewHeaderProps> = {}) => {
   const onOpen = vi.fn();
@@ -14,11 +16,12 @@ const setup = (props: Partial<AdminQuizReviewHeaderProps> = {}) => {
   renderWithI18n(
     <MemoryRouter>
       <AdminQuizReviewHeader
-        surveyId="s1"
-        title="Jak oszczędzać wodę w mieście?"
+        survey={survey}
+        slugs={["woda"]}
         status="READY_FOR_REVIEW"
         isPublic
-        canAssignOwner
+        owner={{ kind: "none" }}
+        canChangeOwner
         onOpen={onOpen}
         {...props}
       />
@@ -28,128 +31,83 @@ const setup = (props: Partial<AdminQuizReviewHeaderProps> = {}) => {
   return onOpen;
 };
 
-const buttonNames = () =>
-  screen.getAllByRole("button").map((button) => button.textContent);
-
 describe("<AdminQuizReviewHeader />", () => {
   describe("given a quiz in review", () => {
-    it("shows the way back, the title, the status and its moves", () => {
+    it("shows the way back, the title, and the way to its content", () => {
       setup();
 
-      expect(
-        screen
-          .getByRole("link", { name: "Quizy do sprawdzenia" })
-          .getAttribute("href"),
-      ).toBe("/admin/quizzes");
+      const back = screen.getByRole("link", { name: "Quizy" });
+
+      expect(back).toHaveAttribute("href", "/admin/quizzes");
+      expect(back).toHaveClass("hover:underline");
       expect(
         screen.getByRole("heading", { name: "Jak oszczędzać wodę w mieście?" }),
-      ).toBeTruthy();
-      expect(screen.getByText("Czeka na sprawdzenie")).toBeTruthy();
-      expect(buttonNames()).toEqual([
-        "Odrzuć",
-        "Odeślij do poprawy",
-        "Opublikuj",
-        "Ustaw autora",
-      ]);
-    });
-  });
-
-  describe.each<[SurveyReviewStatus, string[]]>([
-    ["DRAFT", ["Ustaw autora"]],
-    ["BACK_FOR_FIXES", ["Ustaw autora"]],
-    ["PUBLISHED", ["Usuń z publikacji", "Ustaw autora"]],
-    ["NEWER_VERSION_PUBLISHED", ["Ustaw autora"]],
-    ["REJECTED", ["Ustaw autora"]],
-    ["REMOVED", ["Ustaw autora"]],
-  ])("given a quiz in %s", (status, buttons) => {
-    it("offers the moves of that status", () => {
-      setup({ status });
-
-      expect(buttonNames()).toEqual(buttons);
-    });
-  });
-
-  describe("given a reviewer who is not an admin", () => {
-    it("offers the moves and the content without assigning an author", () => {
-      setup({ canAssignOwner: false });
-
+      ).toBeVisible();
       expect(
         screen.getByRole("link", { name: "Otwórz w edytorze" }),
-      ).toHaveAttribute("href", "/admin/quizzes/s1/editor");
-
-      expect(buttonNames()).toEqual([
-        "Odrzuć",
-        "Odeślij do poprawy",
-        "Opublikuj",
-      ]);
+      ).toHaveAttribute("href", "/admin/quizzes/waiting-1/editor");
+      expect(screen.queryByRole("img", { name: "Oficjalny quiz" })).toBeNull();
     });
   });
 
-  describe("given no word on who may assign an author", () => {
-    it("does not offer it", () => {
-      renderWithI18n(
-        <MemoryRouter>
-          <AdminQuizReviewHeader
-            surveyId="s1"
-            status="DRAFT"
-            onOpen={vi.fn()}
-          />
-        </MemoryRouter>,
-      );
+  describe("given an official quiz", () => {
+    it("is marked as one", () => {
+      setup({ type: "OFFICIAL" });
 
-      expect(screen.queryByRole("button")).not.toBeInTheDocument();
+      expect(screen.getByRole("img", { name: "Oficjalny quiz" })).toBeVisible();
     });
   });
 
   describe("given a published quiz that is not listed, without a title", () => {
     it("says so and names the quiz as untitled", () => {
-      setup({ status: "PUBLISHED", isPublic: false, title: undefined });
+      setup({
+        status: "PUBLISHED",
+        isPublic: false,
+        survey: { ...survey, name: undefined },
+      });
 
-      expect(screen.getByText("Tylko z linkiem")).toBeTruthy();
+      expect(screen.getByText("Tylko z linkiem")).toBeVisible();
       expect(
         screen.getByRole("heading", { name: "Quiz bez tytułu" }),
-      ).toBeTruthy();
+      ).toBeVisible();
     });
   });
 
-  describe("when a move or the author button is pressed", () => {
+  describe("given a reviewer who is not an admin", () => {
+    it("shows the account the API gave, without its change", () => {
+      setup({
+        canChangeOwner: false,
+        owner: {
+          kind: "account",
+          account: { id: "a1", email: "ala@example.com", name: "Ala Nowak" },
+        },
+      });
+
+      expect(screen.getByRole("region", { name: "Konto" })).toHaveTextContent(
+        "Ala Nowak",
+      );
+      expect(screen.queryByRole("button", { name: /konto$/ })).toBeNull();
+    });
+
+    it("offers the moves alone when the API refused the account", () => {
+      setup({
+        canChangeOwner: false,
+        owner: { kind: "unknown", accountId: "a1" },
+      });
+
+      expect(screen.queryByRole("region", { name: "Konto" })).toBeNull();
+      expect(screen.getByRole("button", { name: "Opublikuj" })).toBeEnabled();
+    });
+  });
+
+  describe("when a move or the account's button is pressed", () => {
     it("opens its dialog", () => {
       const onOpen = setup();
 
       fireEvent.click(screen.getByRole("button", { name: "Opublikuj" }));
-      fireEvent.click(screen.getByRole("button", { name: "Odrzuć" }));
-      fireEvent.click(screen.getByRole("button", { name: "Ustaw autora" }));
+      fireEvent.click(screen.getByRole("button", { name: "Przypisz konto" }));
 
-      expect(onOpen.mock.calls).toEqual([["approve"], ["reject"], ["owner"]]);
+      expect(onOpen.mock.calls).toEqual([["approve"], ["owner"]]);
     });
-  });
-
-  describe("given a quiz in review without an address", () => {
-    it("does not publish it, says what is missing and leads to it", () => {
-      const onShowAddresses = vi.fn();
-      const onOpen = setup({ onShowAddresses });
-      const publish = screen.getByRole("button", { name: "Opublikuj" });
-
-      expect(publish).toBeDisabled();
-      expect(publish).toHaveAccessibleDescription("Brak adresu");
-      expect(screen.getByRole("button", { name: "Odrzuć" })).toBeEnabled();
-
-      fireEvent.click(publish);
-      fireEvent.click(screen.getByRole("button", { name: "Ustaw adres" }));
-
-      expect(onOpen).not.toHaveBeenCalled();
-      expect(onShowAddresses).toHaveBeenCalledTimes(1);
-    });
-  });
-
-  describe("given a quiz without an address that cannot be published now", () => {
-    it.each<SurveyReviewStatus>(["DRAFT", "PUBLISHED"])(
-      "says nothing about it in %s",
-      (status) => {
-        setup({ status, onShowAddresses: vi.fn() });
-
-        expect(screen.queryByText("Brak adresu")).not.toBeInTheDocument();
-      },
-    );
   });
 });

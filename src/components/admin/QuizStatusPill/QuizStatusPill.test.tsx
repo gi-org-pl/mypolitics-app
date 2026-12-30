@@ -11,7 +11,7 @@ describe("<QuizStatusPill />", () => {
     ["BACK_FOR_FIXES", "Do poprawy"],
     ["READY_FOR_REVIEW", "Czeka na sprawdzenie"],
     ["PUBLISHED", "Opublikowany"],
-    ["NEWER_VERSION_PUBLISHED", "Zastąpiony nowszą wersją"],
+    ["NEWER_VERSION_PUBLISHED", "Starsza wersja"],
     ["REJECTED", "Odrzucony"],
     ["REMOVED", "Usunięty"],
   ])("names %s as %s", (status, label) => {
