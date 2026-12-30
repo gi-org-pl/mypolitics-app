@@ -39,7 +39,7 @@ describe("<GlossaryButton />", () => {
       );
 
       const button = screen.getByRole("button", { name: "Słowniczek" });
-      expect(button).toHaveClass("w-10", "md:w-auto");
+      expect(button).toHaveClass("w-10", "max-md:hover:bg-gi-ash", "md:w-auto");
       expect(screen.getByText("Słowniczek")).toHaveClass(
         "sr-only",
         "md:not-sr-only",
