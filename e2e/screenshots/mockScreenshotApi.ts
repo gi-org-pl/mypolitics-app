@@ -51,7 +51,7 @@ const mockScreenshotApi = async (
     await mockSurveyApi(page);
   }
 
-  if (/[?&]empty/.test(shot.target)) await mockEmptyQuizList(page);
+  if (/[?&]empty\b/.test(shot.target)) await mockEmptyQuizList(page);
 };
 
 export default mockScreenshotApi;
