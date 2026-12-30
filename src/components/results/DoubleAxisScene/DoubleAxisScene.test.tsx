@@ -76,6 +76,22 @@ describe("<DoubleAxisScene />", () => {
     });
   });
 
+  describe("given a picker of the axis itself", () => {
+    it("draws it in place of the sides, and explains the side that leads", () => {
+      renderScene(
+        <ResultSourceContext value={AXIS_SOURCE}>
+          <DoubleAxisScene module={SCENE_AXIS} picker={<p>Wybór osi</p>} />
+        </ResultSourceContext>,
+      );
+
+      expect(screen.getByText("Wybór osi")).toBeVisible();
+      expect(
+        screen.queryByRole("group", { name: "Strony osi" }),
+      ).not.toBeInTheDocument();
+      expect(getTitles()[0]).toBe("Punkty dla: Federalizm 5 odpowiedzi");
+    });
+  });
+
   describe("given a bar whose sides are read separately", () => {
     it("shows the percent of each, and says how to read them", () => {
       drawScene(AXIS_SOURCE, { ...SCENE_AXIS, axisScale: "separate" });
@@ -102,7 +118,9 @@ describe("<DoubleAxisScene />", () => {
           "Odpowiedzi dały punkty obu stronom.",
         );
         expect(getTitles()).toEqual([]);
-        expect(screen.queryByText("Strony osi")).not.toBeInTheDocument();
+        expect(
+          screen.queryByRole("group", { name: "Strony osi" }),
+        ).not.toBeInTheDocument();
       },
     );
   });

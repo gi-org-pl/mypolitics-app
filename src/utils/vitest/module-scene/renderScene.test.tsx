@@ -1,30 +1,27 @@
 import { fireEvent, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { useContext } from "react";
+import { describe, expect, it, vi } from "vitest";
 
-import { useSceneValue } from "@/utils/module-scene/useSceneValue";
+import { SceneNoteContext } from "@/utils/module-scene/sceneNoteContext";
 
 import { renderScene } from "./renderScene";
 
-const Counter = () => {
-  const [value, change] = useSceneValue(0);
+const Note = () => <p>{useContext(SceneNoteContext)}</p>;
 
-  return (
-    <button type="button" onClick={() => change(value + 1)}>
-      {value}
-    </button>
-  );
-};
+describe("renderScene()", () => {
+  describe("given a scene, the words of the author and a way out", () => {
+    it("draws the scene in the dialog, with all of them", () => {
+      const handleClose = vi.fn();
 
-describe("renderScene", () => {
-  describe("given a scene whose value was changed", () => {
-    it("keeps the value, and goes back to the untouched one", () => {
-      const { goBack } = renderScene(<Counter />);
+      renderScene(<Note />, "Słowa autora.", handleClose);
 
-      fireEvent.click(screen.getByRole("button", { name: "0" }));
-      expect(screen.getByRole("button", { name: "1" })).toBeInTheDocument();
+      expect(screen.getByRole("dialog", { name: "Scena" })).toContainElement(
+        screen.getByText("Słowa autora."),
+      );
 
-      goBack();
-      expect(screen.getByRole("button", { name: "0" })).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "Zamknij okno" }));
+
+      expect(handleClose).toHaveBeenCalledOnce();
     });
   });
 });

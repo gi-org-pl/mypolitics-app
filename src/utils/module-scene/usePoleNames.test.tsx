@@ -7,7 +7,7 @@ import { usePoleNames } from "./usePoleNames";
 
 const getNames = (start: string, end: string) =>
   renderHookWithI18n(() =>
-    usePoleNames({
+    usePoleNames()({
       start: { orientation: createOrientation("start", start) },
       end: { orientation: createOrientation("end", end) },
     }),

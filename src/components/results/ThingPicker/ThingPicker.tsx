@@ -1,6 +1,6 @@
 import { ThingChip } from "./ThingChip/ThingChip";
-import { MAX_SHOWN_THINGS } from "./ThingPicker.constants";
 import type { ThingPickerProps } from "./ThingPicker.types";
+import { useHasMoreRows } from "./utils/useHasMoreRows";
 import { useShownPick } from "./utils/useShownPick";
 
 // What the dialog can explain, when there is more than one: over the picture
@@ -15,10 +15,9 @@ export const ThingPicker = ({
 }: ThingPickerProps) => {
   const rowRef = useShownPick(picked);
   const isPair = things.length === 2;
-  const longClassName =
-    things.length > MAX_SHOWN_THINGS
-      ? "md:mask-b-from-[calc(100%-1.75rem)] md:pb-7"
-      : "";
+  const longClassName = useHasMoreRows(rowRef, things.length)
+    ? "md:mask-b-from-[calc(100%-1.75rem)] md:pb-7"
+    : "";
 
   if (things.length < 2) return null;
 
@@ -28,7 +27,7 @@ export const ThingPicker = ({
         ref={rowRef}
         role="group"
         aria-label={label}
-        className={`relative flex gap-2 [scrollbar-width:none] max-md:overflow-x-auto max-md:px-4 max-md:py-2 md:max-h-31 md:flex-wrap md:overflow-y-auto md:[scrollbar-width:thin] ${longClassName}`}
+        className={`relative flex gap-2 [scrollbar-width:none] max-md:overflow-x-auto max-md:px-4 max-md:py-2 md:-m-1 md:max-h-38 md:flex-wrap md:overflow-y-auto md:p-1 md:[scrollbar-width:thin] ${longClassName}`}
       >
         {things.map((thing) => (
           <ThingChip

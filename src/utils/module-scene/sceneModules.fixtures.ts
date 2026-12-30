@@ -304,3 +304,70 @@ export const SCENE_ONE_GROUP: ResolvedModuleOf<"multi_axis"> = {
   id: "scene-one-group",
   groups: [{ axes: SCENE_MULTI_AXIS.groups.flatMap(({ axes }) => axes) }],
 };
+
+// More axes than a phone shows names of: groups of several, whose axes are
+// called by their sides, and one group with a single axis.
+export const SCENE_MANY_AXES: ResolvedModuleOf<"multi_axis"> = {
+  ...SCENE_MULTI_AXIS,
+  id: "scene-many-axes",
+  groups: [
+    {
+      name: "Transport",
+      axes: [
+        ...SCENE_MULTI_AXIS.groups[0].axes,
+        {
+          id: "cycling",
+          start: createEntry("Drogi rowerowe", 50, "#2f9e44", "fa-feather"),
+          end: createEntry("Szersze jezdnie", 50, "#c0632b", "fa-gears"),
+        },
+        {
+          id: "fares",
+          start: createEntry("Darmowe przejazdy", 50, "#2f9e44", "fa-crown"),
+          end: createEntry("Droższe bilety", 50, "#c0632b", "fa-church"),
+        },
+      ],
+    },
+    {
+      name: "Zieleń",
+      axes: [
+        ...SCENE_MULTI_AXIS.groups[1].axes,
+        {
+          id: "river",
+          start: createEntry("Dzikie brzegi", 50, "#1976be", "fa-feather"),
+          end: createEntry("Bulwary", 50, "#b57459", "fa-crown"),
+        },
+      ],
+    },
+    {
+      name: "Zabudowa",
+      axes: [
+        ...SCENE_MULTI_AXIS.groups[2].axes,
+        {
+          id: "housing",
+          start: createEntry(
+            "Mieszkania komunalne",
+            50,
+            "#8443e9",
+            "fa-check-to-slot",
+          ),
+          end: createEntry(
+            "Mieszkania własnościowe",
+            50,
+            "#2f80ed",
+            "fa-crown",
+          ),
+        },
+      ],
+    },
+    {
+      name: "Kultura",
+      axes: [
+        {
+          id: "culture",
+          start: createEntry("Festyny osiedlowe", 50, "#ad3f73", "fa-feather"),
+          end: createEntry("Wielkie koncerty", 50, "#0b7285", "fa-crown"),
+        },
+      ],
+    },
+  ],
+};

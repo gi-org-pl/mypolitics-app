@@ -47,6 +47,47 @@ describe("useShownPick()", () => {
     });
   });
 
+  describe("given rows that scroll", () => {
+    const standPickAt = (top: number) =>
+      vi.spyOn(HTMLElement.prototype, "offsetTop", "get").mockReturnValue(top);
+
+    beforeEach(() => {
+      vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(
+        40,
+      );
+      vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(152);
+    });
+
+    it("brings a thing below their edge over the faded part", () => {
+      standPickAt(160);
+      render(<Row picked="car" />);
+
+      expect(screen.getByRole("group").scrollTop).toBe(160 + 40 + 28 - 152);
+    });
+
+    it("brings a thing above their edge back", () => {
+      standPickAt(4);
+      const { rerender } = render(<Row picked="bike" />);
+      const row = screen.getByRole("group");
+
+      row.scrollTop = 60;
+      rerender(<Row picked="car" />);
+
+      expect(row.scrollTop).toBe(0);
+    });
+
+    it("leaves them where they are when it is in sight", () => {
+      standPickAt(54);
+      const { rerender } = render(<Row picked="bike" />);
+      const row = screen.getByRole("group");
+
+      row.scrollTop = 10;
+      rerender(<Row picked="car" />);
+
+      expect(row.scrollTop).toBe(10);
+    });
+  });
+
   describe("given nothing of the row is picked", () => {
     it("leaves it where it is", () => {
       render(<Row picked="train" />);
