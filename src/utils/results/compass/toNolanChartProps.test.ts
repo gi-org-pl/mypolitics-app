@@ -77,42 +77,6 @@ describe("toNolanChartProps()", () => {
     });
   });
 
-  describe("given a module with how the answers built the position", () => {
-    it("hands it over", () => {
-      const module = findModule("nolan_chart");
-      const contributions = {
-        arrows: [],
-        window: { centre: { x: 0, y: 0 }, half: 1, scale: 1 },
-        position: { x: 0, y: 0 },
-        horizontal: { answers: [], tiedCount: 0 },
-        vertical: { answers: [], tiedCount: 0 },
-      };
-
-      expect(
-        toNolanChartProps({ ...module, contributions }).contributions,
-      ).toBe(contributions);
-    });
-  });
-
-  describe("given a module without it", () => {
-    it("hands over nothing about it", () => {
-      const { contributions: _, ...module } = findModule("nolan_chart");
-
-      expect(toNolanChartProps(module)).not.toHaveProperty("contributions");
-    });
-  });
-
-  describe("given a module its author describes", () => {
-    it("hands over the words", () => {
-      expect(
-        toNolanChartProps({
-          ...findModule("nolan_chart"),
-          description: " Dwie osie miasta. ",
-        }).note,
-      ).toBe("Dwie osie miasta.");
-    });
-  });
-
   describe("given a resolved Nolan chart with a region", () => {
     it("hands the region to the map", () => {
       const region = [

@@ -1,7 +1,3 @@
-import { useLingui } from "@lingui/react/macro";
-import { useCallback, useState } from "react";
-
-import pathIcon from "@/assets/icons/path.svg";
 import { ModuleWrapper } from "@/components/shared/ModuleWrapper/ModuleWrapper";
 import { MotionSwap } from "@/components/shared/MotionSwap/MotionSwap";
 import { getAxisValues } from "@/utils/results/compass/getAxisValues";
@@ -12,7 +8,6 @@ import { getNolanPosition } from "@/utils/results/getNolanPosition";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 import { NolanMap } from "../NolanMap/NolanMap";
 import { QuadrantTitle } from "../QuadrantTitle/QuadrantTitle";
-import { ContributionsDialog } from "./ContributionsDialog/ContributionsDialog";
 import type { NolanChartProps } from "./NolanChart.types";
 import { NolanRows } from "./NolanRows/NolanRows";
 import { OpenControl } from "./OpenControl/OpenControl";
@@ -27,20 +22,11 @@ export const NolanChart = ({
   axisScale,
   comparison,
   comparisons,
-  contributions,
   region,
-  note,
   onStatsClick,
   onInfoClick,
 }: NolanChartProps) => {
-  const { t } = useLingui();
   const { isOpen, rowsId, controlRef, toggle } = useOpenRows();
-  const [isHowOpen, setIsHowOpen] = useState(false);
-  const openHow = useCallback(() => setIsHowOpen(true), []);
-  // Athena's Modal re-runs its focus handling whenever onClose changes, so
-  // the function it gets has to stay the same between renders.
-  const closeHow = useCallback(() => setIsHowOpen(false), []);
-
   const position = getNolanPosition(
     getAxisValues(horizontal),
     getAxisValues(vertical),
@@ -76,19 +62,6 @@ export const NolanChart = ({
         )
       }
       ariaLabel={title.name}
-      actions={
-        contributions
-          ? [
-              {
-                name: title.name
-                  ? t`Droga do wyniku: ${title.name}`
-                  : t`Droga do wyniku`,
-                icon: pathIcon,
-                onClick: openHow,
-              },
-            ]
-          : undefined
-      }
       onStatsClick={onStatsClick}
       onInfoClick={onInfoClick}
     >
@@ -126,20 +99,6 @@ export const NolanChart = ({
           onToggle={toggle}
         />
       </div>
-      {contributions && (
-        <ContributionsDialog
-          contributions={contributions}
-          horizontalName={horizontalName}
-          verticalName={verticalName}
-          position={position}
-          quadrants={quadrants}
-          centreName={centreName}
-          region={region ?? undefined}
-          note={note}
-          isOpen={isHowOpen}
-          onClose={closeHow}
-        />
-      )}
     </ModuleWrapper>
   );
 };

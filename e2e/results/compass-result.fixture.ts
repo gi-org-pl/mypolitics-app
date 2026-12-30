@@ -28,7 +28,7 @@ export const COMPASS_AXIS_NAMES = {
   horizontal: "gospodarczo",
   vertical: "światopoglądowo",
 };
-// What the zoomed map of the dialog says, arrow by arrow.
+// What the map of the dialog says, arrow by arrow.
 export const COMPASS_MAP_DESCRIPTION =
   "1. Gospodarka: wyraźnie w lewo. 2. Światopogląd: wyraźnie w dół.";
 

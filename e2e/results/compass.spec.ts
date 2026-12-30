@@ -4,6 +4,7 @@ import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { expectFocusInside } from "../layout/expectFocusInside";
 import { openPage } from "../layout/openPage";
 import { CORS_HEADERS } from "../survey/mockSurveyApi";
+import { SURVEY_ID } from "../survey/survey.fixture";
 import {
   COMPASS_MAP_DESCRIPTION,
   COMPASS_RESULT_ID,
@@ -47,12 +48,31 @@ const mockCompassApi = async (page: Page) => {
   });
 };
 
-const getHowAction = (page: Page) =>
-  page.getByRole("main").getByRole("button", {
-    name: /^Droga do wyniku/,
-  });
+// This browser handed the result in, so it is the person's own.
+const rememberAsOwn = (page: Page) =>
+  page.addInitScript(
+    ([key, value]) => localStorage.setItem(key, value),
+    [
+      "mypolitics:own-results",
+      JSON.stringify([{ surveyId: SURVEY_ID, resultId: COMPASS_RESULT_ID }]),
+    ],
+  );
 
-test.describe("Feature: How you got your result", () => {
+// The card of the compass has no name of its own here: it is the one whose
+// axes can be opened.
+const getInfoAction = (page: Page) =>
+  page
+    .getByRole("main")
+    .locator("section")
+    .filter({ has: page.getByRole("button", { name: "Pokaż osie" }) })
+    .last()
+    .getByRole("button", { name: /^Informacje/ });
+
+// A compass takes no title from its author, so its dialog has the general one.
+const getInfoDialog = (page: Page) =>
+  page.getByRole("dialog", { name: "Informacje", exact: true });
+
+test.describe("Feature: How you got your place on the compass", () => {
   for (const [name, viewport] of [
     ["desktop", undefined],
     ["phone", NARROW_VIEWPORT],
@@ -62,41 +82,67 @@ test.describe("Feature: How you got your result", () => {
     }) => {
       if (viewport) await page.setViewportSize(viewport);
       await mockCompassApi(page);
+      await rememberAsOwn(page);
 
-      // Given a user on their result, which has a compass
+      // Given a user on their own result, which has a compass
       await openPage(page, COMPASS_PATH);
-      await expect(getHowAction(page)).toBeVisible();
 
-      // When they open how they got their result
-      await getHowAction(page).click();
+      // When they open its information
+      await getInfoAction(page).click();
 
       // Then the dialog shows one arrow per category on the map, in order
-      const dialog = page.getByRole("dialog", {
-        name: "Droga do wyniku",
-      });
+      const dialog = getInfoDialog(page);
+      const answers = dialog.getByRole("listitem");
 
-      await expect(dialog).toBeVisible();
       await expect(
         dialog.getByRole("img", { name: COMPASS_MAP_DESCRIPTION }),
       ).toBeVisible();
 
-      // And the answers that moved them most along each axis, under the axis
+      // And every answer that moved the point
       await expect(
-        dialog.getByRole("heading", { level: 4, name: "Gospodarczo" }),
+        dialog.getByRole("heading", { level: 3, name: /^W stronę wyniku/ }),
       ).toBeVisible();
-      await expect(
-        dialog.getByRole("heading", { level: 4, name: "Światopoglądowo" }),
-      ).toBeVisible();
-      await expect(dialog.getByRole("listitem")).toHaveCount(6);
+      await expect(answers).toHaveCount(6);
+
+      // When they pick a category
+      await dialog
+        .getByRole("button", { name: "Gospodarka", exact: true })
+        .click();
+
+      // Then it says how that category moved the point, with its answers alone
+      await expect(dialog.getByRole("status")).toContainText(
+        "Pytania z tej kategorii przesunęły punkt wyraźnie w lewo.",
+      );
+      await expect(answers).toHaveCount(3);
 
       // When they close it
       await dialog.getByRole("button", { name: "Zamknij okno" }).click();
 
       // Then the dialog is gone and the focus is back on the action
       await expect(dialog).toBeHidden();
-      await expect(getHowAction(page)).toBeFocused();
+      await expect(getInfoAction(page)).toBeFocused();
     });
   }
+
+  test("Scenario: A user opens the compass of somebody else", async ({
+    page,
+  }) => {
+    await mockCompassApi(page);
+
+    // Given a result this browser did not hand in
+    await openPage(page, COMPASS_PATH);
+
+    // When the user opens the information of its compass
+    await getInfoAction(page).click();
+
+    // Then it shows the way of the point, and no answer
+    const dialog = getInfoDialog(page);
+
+    await expect(
+      dialog.getByRole("img", { name: COMPASS_MAP_DESCRIPTION }),
+    ).toBeVisible();
+    await expect(dialog.getByRole("listitem")).toHaveCount(0);
+  });
 
   test("Scenario: A result whose answers are spread shows its region", async ({
     page,
@@ -110,14 +156,6 @@ test.describe("Feature: How you got your result", () => {
     // Then the compass draws the region of the position in place of the halo
     await expect(page.getByTestId("nolan-chart-region")).toBeVisible();
     await expect(page.getByTestId("nolan-chart-halo")).toHaveCount(0);
-
-    // And the zoomed map of "Droga do wyniku" draws it too
-    await getHowAction(page).click();
-    await expect(
-      page
-        .getByRole("dialog", { name: "Droga do wyniku" })
-        .getByTestId("contributions-region"),
-    ).toBeVisible();
   });
 
   test("Scenario: The same result opened twice draws the same region", async ({

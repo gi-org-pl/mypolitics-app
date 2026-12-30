@@ -11,7 +11,6 @@ import type {
   NolanPoleSide,
   NolanPosition,
   NolanQuadrantKey,
-  ResolvedNolanContributions,
   ResultEntry,
 } from "@/types/results";
 
@@ -79,9 +78,7 @@ export interface NolanChartProps {
   axisScale?: AxisScale; // how the two bars below the map are read, default proportional
   comparison?: NolanComparison;
   comparisons?: NolanComparison[]; // every other of a group, each a mark on the map
-  contributions?: ResolvedNolanContributions; // how the answers built the position; given, the header offers the dialog that shows it
   region?: CompassMapPoint[] | null; // the uncertainty region of the taker's position (getCompassRegion); absent or null = the standard halo
-  note?: string; // what the author of the quiz says of the module, repeated where the way to the result is shown
   onStatsClick?: () => void;
   onInfoClick?: () => void;
 }

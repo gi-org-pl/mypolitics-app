@@ -14,7 +14,6 @@ export interface NolanMapProps {
   verticalName: string;
   quadrants?: Partial<NolanQuadrants>;
   position: NolanPosition | null;
-  trail?: CompassMapPoint[]; // the way to the position, as a dotted line
   region?: CompassMapPoint[] | null;
   otherOrientation?: Orientation;
   otherPosition: NolanPosition | null;

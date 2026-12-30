@@ -85,6 +85,20 @@ describe("<HorizontalBarScene />", () => {
       expect(getStatus()).toHaveTextContent("5. miejsce: Turyści");
       expect(getTitles()[0]).toBe("Z punktami 1 odpowiedź");
     });
+
+    it("sets it apart from the rows above, as a place between them is left out", () => {
+      drawScene(RANKING_SOURCE);
+
+      const getApart = () => document.querySelector("ol[data-apart=true]");
+
+      pick("Kierowcy");
+      expect(getApart()).toBeNull();
+
+      pick("Turyści");
+      expect(getApart()).toContainElement(
+        screen.getByRole("img", { name: "Turyści: 22%" }),
+      );
+    });
   });
 
   describe("given a result whose answers are not shown", () => {

@@ -35,27 +35,6 @@ describe("toNolanContributions()", () => {
       expect(contributions?.position).toEqual({ x: 0, y: 1 });
     });
 
-    it("lists the answers that moved each axis with the texts of their questions and answers", () => {
-      expect(contributions?.horizontal.answers).toEqual([
-        {
-          questionNumber: 1,
-          categoryId: "a",
-          thesis: blockQuiz.questions[0].text,
-          answer: blockQuiz.questions[0].possibleAnswers[0].text,
-          move: 0.5,
-        },
-        {
-          questionNumber: 3,
-          categoryId: "b",
-          thesis: blockQuiz.questions[2].text,
-          answer: blockQuiz.questions[2].possibleAnswers[1].text,
-          move: -0.5,
-        },
-      ]);
-      expect(contributions?.vertical.answers).toHaveLength(1);
-      expect(contributions?.vertical.answers[0].move).toBe(1);
-    });
-
     it("zooms the map to the arrows, the start and the result", () => {
       expect(contributions?.window.half).toBeGreaterThan(0.5);
       expect(contributions?.window.half).toBeLessThanOrEqual(1);

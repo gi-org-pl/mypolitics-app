@@ -4,6 +4,7 @@ import { useContext, useRef, useState } from "react";
 import { AnswersStage } from "@/components/results/AnswersStage/AnswersStage";
 import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
 import { ThingPicker } from "@/components/results/ThingPicker/ThingPicker";
+import { MAX_RANKING_ROWS } from "@/constants/module-scene";
 import type { SceneRanking } from "@/types/module-scene";
 import { getSourceAnswers } from "@/utils/module-scene/answers/getSourceAnswers";
 import { useOnceTrue } from "@/utils/module-scene/answers/useOnceTrue";
@@ -68,6 +69,8 @@ export const HorizontalBarScene = ({ module }: HorizontalBarSceneProps) => {
           rows={getShownRows(results, picked, hasArrived ? 1 : progress)}
           category={categoryName}
           pickedId={picked}
+          isCut={results.length > MAX_RANKING_ROWS}
+          isApart={results.indexOf(result) >= MAX_RANKING_ROWS}
           listRef={rowsRef}
         />
       }
