@@ -7,5 +7,8 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+msgid "Nie wiadomo, jakie cechy ma ten wynik. Brakuje w nim zapisanych odpowiedzi."
+msgstr "It is not known which traits this result has. Its answers were not saved."
+
 msgid "Brak zdobytych cech"
 msgstr "No traits earned"
