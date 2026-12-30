@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
 
+import { ConsentProvider } from "@/components/consent/ConsentProvider/ConsentProvider";
+import { createMemoryStorage } from "@/utils/storage/createMemoryStorage";
 import { chooseMotion } from "@/utils/storybook/chooseMotion";
 
 import { Footer } from "./Footer";
@@ -11,9 +13,11 @@ const meta: Meta<typeof Footer> = {
   component: Footer,
   decorators: [
     (Story) => (
-      <MemoryRouter>
-        <Story />
-      </MemoryRouter>
+      <ConsentProvider storage={createMemoryStorage()}>
+        <MemoryRouter>
+          <Story />
+        </MemoryRouter>
+      </ConsentProvider>
     ),
   ],
   parameters: {
