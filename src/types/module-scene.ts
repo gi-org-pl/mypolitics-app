@@ -1,15 +1,24 @@
+import type { Orientation } from "./orientation";
 import type { ResultEntry } from "./results";
-import type { SurveyAnswerKind } from "./survey";
+import type { SurveyAnswerKind, SurveyCategory } from "./survey";
 
 export type PoleSide = "start" | "end";
 
 export type PoleValues = Record<PoleSide, number>;
 
-// The results that race in the scene of a ranking, the highest first, each
-// with its own value.
-export interface Race {
-  racers: ResultEntry[];
-  category?: string; // the category of questions they are counted in
+// The ranking a scene explains: the whole one, or the one of a category.
+export interface SceneRanking {
+  entries: readonly ResultEntry[];
+  category?: Pick<SurveyCategory, "id" | "name">;
+}
+
+// One result of a ranking, as a scene speaks of it.
+export interface RankedResult {
+  orientation: Orientation;
+  name: string;
+  value: number;
+  place: number; // from 1; results with the same shown percent share it
+  isTied: boolean;
 }
 
 // What one question of the quiz gave an orientation, and what was answered.

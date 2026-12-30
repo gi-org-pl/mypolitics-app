@@ -4,11 +4,21 @@ import { fn, screen, userEvent } from "storybook/test";
 
 import type { ResolvedModule } from "@/types/results";
 import {
+  ARCHETYPE_SOURCE,
+  OTHER_ARCHETYPE_SOURCE,
+  UNANSWERED_ARCHETYPE_SOURCE,
+} from "@/utils/module-scene/archetypeSource.fixtures";
+import {
   AXIS_SOURCE,
   OTHER_AXIS_SOURCE,
   UNANSWERED_AXIS_SOURCE,
 } from "@/utils/module-scene/axisSource.fixtures";
 import { QuizVoiceContext } from "@/utils/module-scene/quizVoiceContext";
+import {
+  OTHER_RANKING_SOURCE,
+  RANKING_SOURCE,
+  UNANSWERED_RANKING_SOURCE,
+} from "@/utils/module-scene/rankingSource.fixtures";
 import {
   type ResultSource,
   ResultSourceContext,
@@ -158,6 +168,27 @@ export const DoubleAxisWithoutDescription: Story = {
 
 export const Archetype: Story = {
   args: { module: describeModule(SCENE_ARCHETYPE, DESCRIPTIONS.archetype) },
+  render: renderOver(ARCHETYPE_SOURCE),
+};
+
+// A character further down, picked by hand: named, though it is no match.
+export const ArchetypeOther: Story = {
+  ...Archetype,
+  play: async () => {
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Kierowca z zasady" }),
+    );
+  },
+};
+
+export const ArchetypeOfSomebodyElse: Story = {
+  ...Archetype,
+  render: renderOver(OTHER_ARCHETYPE_SOURCE),
+};
+
+export const ArchetypeWithoutAnswers: Story = {
+  ...Archetype,
+  render: renderOver(UNANSWERED_ARCHETYPE_SOURCE),
 };
 
 export const ArchetypeAvatar: Story = {
@@ -170,10 +201,32 @@ export const ArchetypeWithoutMatch: Story = {
 
 export const HorizontalBar: Story = {
   args: { module: describeModule(SCENE_RANKING, DESCRIPTIONS.ranking) },
+  render: renderOver(RANKING_SOURCE),
+};
+
+// A result below the first rows takes the last of them.
+export const HorizontalBarLast: Story = {
+  ...HorizontalBar,
+  play: async () => {
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Turyści" }),
+    );
+  },
+};
+
+export const HorizontalBarOfSomebodyElse: Story = {
+  ...HorizontalBar,
+  render: renderOver(OTHER_RANKING_SOURCE),
+};
+
+export const HorizontalBarWithoutAnswers: Story = {
+  ...HorizontalBar,
+  render: renderOver(UNANSWERED_RANKING_SOURCE),
 };
 
 export const HorizontalBarCategories: Story = {
   args: { module: describeModule(SCENE_CATEGORY_RANKING, DESCRIPTIONS.long) },
+  render: renderOver(RANKING_SOURCE),
 };
 
 // Parties linked to an identity have no percents: there is nothing to play

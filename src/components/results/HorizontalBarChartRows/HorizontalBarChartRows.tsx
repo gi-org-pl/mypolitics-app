@@ -15,8 +15,12 @@ interface HorizontalBarChartRowsProps {
   ranking: RankedEntry[];
   comparison?: RankedComparison;
   comparisons?: RankedComparison[]; // every other of a group, each a marker on every row
+  pickedId?: string; // the orientation that is read about; its row stands on a surface of its own
   hasDetails?: boolean; // false = the marks of the bars do not open their orientations
 }
+
+const PICKED_CLASS_NAME =
+  "data-[picked=true]:relative data-[picked=true]:isolate data-[picked=true]:before:absolute data-[picked=true]:before:-inset-x-2.5 data-[picked=true]:before:-inset-y-1.5 data-[picked=true]:before:-z-1 data-[picked=true]:before:rounded-xl data-[picked=true]:before:bg-white";
 
 const getKey = ({ key }: KeyedItem<RankedEntry>) => key;
 
@@ -33,6 +37,7 @@ export const HorizontalBarChartRows = ({
   ranking,
   comparison,
   comparisons,
+  pickedId,
   hasDetails,
 }: HorizontalBarChartRowsProps) => {
   const isRanked = hasBars(ranking, comparison, comparisons);
@@ -45,7 +50,8 @@ export const HorizontalBarChartRows = ({
       key={renderKey}
       ref={isLeaving ? animateExit : attachRow(key)}
       inert={isLeaving}
-      className={FADE_IN_CLASS_NAME}
+      data-picked={pickedId ? item.orientation?.id === pickedId : undefined}
+      className={`${FADE_IN_CLASS_NAME} ${PICKED_CLASS_NAME}`}
     >
       <RankedRow
         entry={item}

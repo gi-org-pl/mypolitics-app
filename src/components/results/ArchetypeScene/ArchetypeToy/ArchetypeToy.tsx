@@ -13,6 +13,7 @@ interface ArchetypeToyProps {
   name: string; // what the scene calls it
   value: number;
   lowMatch: ResultModuleLowMatch;
+  isSettled: boolean; // false = the value is on its way, so it says nothing of the match yet
   portraitRef: Ref<HTMLDivElement>;
 }
 
@@ -24,13 +25,14 @@ export const ArchetypeToy = ({
   name,
   value,
   lowMatch,
+  isSettled,
   portraitRef,
 }: ArchetypeToyProps) => {
   const { t } = useLingui();
   const isNamed = isNamedMatch(value, lowMatch);
 
   return (
-    <div className="mx-auto flex w-full max-w-md min-w-0 grow flex-col items-center justify-center gap-3 md:gap-5">
+    <div className="mx-auto flex w-full max-w-md min-w-0 flex-col items-center gap-3 md:gap-5">
       <MatchPortrait
         ref={portraitRef}
         orientation={orientation}
@@ -39,9 +41,9 @@ export const ArchetypeToy = ({
       />
       <p
         data-testid="archetype-toy-name"
-        className={`max-w-full truncate text-base leading-5 font-bold ${isNamed ? "text-gi-primary" : "text-gi-primary/70"}`}
+        className={`max-w-full min-h-5 text-center text-base leading-5 font-bold wrap-break-word ${isNamed ? "text-gi-primary" : "text-gi-primary/70"}`}
       >
-        {isNamed ? name : t`Brak dopasowania`}
+        {isNamed ? name : isSettled && t`Brak dopasowania`}
       </p>
       <MatchBar
         orientation={orientation}

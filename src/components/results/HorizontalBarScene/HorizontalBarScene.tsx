@@ -1,77 +1,81 @@
-import { useRef } from "react";
+import { useLingui } from "@lingui/react/macro";
+import { useContext, useRef, useState } from "react";
 
-import type { PressAnswer } from "@/components/results/AnswerScale/AnswerScale.types";
-import { AnswerStage } from "@/components/results/AnswerStage/AnswerStage";
+import { AnswersStage } from "@/components/results/AnswersStage/AnswersStage";
 import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
-import type { Race } from "@/types/module-scene";
-import { getOwnValue } from "@/utils/module-scene/getOwnValue";
-import { getRace } from "@/utils/module-scene/getRace";
-import { useSampleAnswers } from "@/utils/module-scene/samples/useSampleAnswers";
-import { useArrival } from "@/utils/module-scene/useArrival";
-import { useSceneName } from "@/utils/module-scene/useSceneName";
+import { ThingPicker } from "@/components/results/ThingPicker/ThingPicker";
+import type { SceneRanking } from "@/types/module-scene";
+import { getSourceAnswers } from "@/utils/module-scene/answers/getSourceAnswers";
+import { useOnceTrue } from "@/utils/module-scene/answers/useOnceTrue";
+import { useSourceToss } from "@/utils/module-scene/answers/useSourceToss";
+import { useWorthGroups } from "@/utils/module-scene/answers/useWorthGroups";
+import { getResultThings } from "@/utils/module-scene/ranking/getResultThings";
+import { getSceneRanking } from "@/utils/module-scene/ranking/getSceneRanking";
+import { useRankedResults } from "@/utils/module-scene/ranking/useRankedResults";
+import { ResultSourceContext } from "@/utils/module-scene/resultSourceContext";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
-import { RaceToy } from "./RaceToy/RaceToy";
-import { getAward } from "./utils/getAward";
-import { raceValues } from "./utils/raceValues";
-import { rankRacers } from "./utils/rankRacers";
-import { useRaceLine } from "./utils/useRaceLine";
-import { useRaceStatements } from "./utils/useRaceStatements";
+import { RankingToy } from "./RankingToy/RankingToy";
+import { getShownRows } from "./utils/getShownRows";
+import { useRankingWords } from "./utils/useRankingWords";
 
-const NOBODY: Race = { racers: [] };
+const NOBODY: SceneRanking = { entries: [] };
 
 interface HorizontalBarSceneProps {
   module: ResolvedModuleOf<"horizontal_bar">;
 }
 
-// The ranking as a race of its first results: one answer gives points to
-// every one that agrees with it, so several bars move at once, and a row
-// that overtakes another changes places with it.
+// A ranking, explained one result at a time: the picked one among the first
+// rows, and the answers that gave it points before the ones that did not.
+// The bars grow to the result once, and the points fly to the picked row.
 export const HorizontalBarScene = ({ module }: HorizontalBarSceneProps) => {
-  const { answers, toss, addAnswer } = useSampleAnswers();
-  const listRef = useRef<HTMLOListElement>(null);
-  const hasArrived = useArrival();
-  const nameless = useSceneName({});
-  const { racers: entries, category } = getRace(module) ?? NOBODY;
-  const own = entries.map(getOwnValue);
-  const names = entries.map(
-    ({ orientation }) => toSingleLine(orientation.name) || nameless,
-  );
-  const racers = entries.map((entry, place) => ({
-    ...entry,
-    orientation: { ...entry.orientation, name: names[place] },
-  }));
-  const statements = useRaceStatements(names);
-  const line = useRaceLine({ own, names, answers, category });
-  const ranking = rankRacers(
-    racers,
-    hasArrived ? raceValues(own, answers) : own.map(() => 0),
-  );
-
-  const handleAnswer: PressAnswer = (answer, from) => {
-    const { places, points } = getAward(racers.length, answers.length, answer);
-    const next = rankRacers(racers, raceValues(own, [...answers, answer]));
-
-    // The points fly to the row that stands where theirs is about to be, so
-    // that they meet it there.
-    const targets = places.map((place) => {
-      const { id, color } = racers[place].orientation;
-      const row = next.findIndex(({ orientation }) => orientation.id === id);
-
-      return { to: listRef.current?.children[row] ?? null, color };
-    });
-
-    addAnswer(answer, from, targets, points);
-  };
+  const { t } = useLingui();
+  const source = useContext(ResultSourceContext);
+  const rowsRef = useRef<HTMLOListElement>(null);
+  const listRef = useRef<HTMLElement>(null);
+  const { entries, category } = getSceneRanking(module) ?? NOBODY;
+  const categoryName = toSingleLine(category?.name);
+  const results = useRankedResults(entries);
+  const [picked, setPicked] = useState(results[0].orientation.id);
+  const result =
+    results.find(({ orientation }) => orientation.id === picked) ?? results[0];
+  const answers = getSourceAnswers(source, picked, category?.id);
+  const groups = useWorthGroups(answers);
+  const { tosses, progress, isSettled } = useSourceToss({
+    picked,
+    answers,
+    listRef,
+    getTarget: () =>
+      rowsRef.current?.querySelector("[data-picked=true]") ?? null,
+    color: result.orientation.color,
+  });
+  const hasArrived = useOnceTrue(isSettled);
 
   return (
-    <AnswerStage
-      toy={<RaceToy ranking={ranking} category={category} listRef={listRef} />}
-      statements={statements}
-      answered={answers.length}
-      line={line}
-      toss={toss}
-      onAnswer={handleAnswer}
+    <AnswersStage
+      picker={
+        results.length > 1 && (
+          <ThingPicker
+            label={t`Miejsca w rankingu`}
+            things={getResultThings(results)}
+            picked={picked}
+            onPick={setPicked}
+          />
+        )
+      }
+      toy={
+        <RankingToy
+          rows={getShownRows(results, picked, hasArrived ? 1 : progress)}
+          category={categoryName}
+          pickedId={picked}
+          listRef={rowsRef}
+        />
+      }
+      picked={picked}
+      {...useRankingWords(result, categoryName, source)}
+      groups={source?.isOwn ? groups : []}
+      listRef={listRef}
+      play={{ tosses, isSettled: hasArrived }}
     />
   );
 };
