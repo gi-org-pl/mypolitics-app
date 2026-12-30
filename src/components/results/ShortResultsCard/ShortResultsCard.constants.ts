@@ -30,6 +30,12 @@ export const SQUARE_ROOM = 536;
 // The space between two parts of the card, in px (`gap-3`).
 export const PARTS_GAP = 12;
 
+// The height of the signs of a programme that paid for the quiz. NIW-CRSO wants
+// its short set at least 70 px tall on a screen: the saved picture is 1.8 times
+// the size of the card (`NODE_IMAGE_WIDTH`), so 48 px here are 86 px there.
+export const FUNDING_SIGNS_HEIGHT = 48;
+export const FUNDING_SIGNS_HEIGHT_CLASS_NAME = "h-12";
+
 // The sizes the card is drawn at, from the largest: the first whose content
 // fits into a square is taken, and the last where none does.
 export const CARD_LAYOUTS: readonly ShortResultsLayout[] = [

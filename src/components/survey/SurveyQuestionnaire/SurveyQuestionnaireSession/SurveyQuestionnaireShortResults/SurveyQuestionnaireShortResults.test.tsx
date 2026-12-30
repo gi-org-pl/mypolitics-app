@@ -75,6 +75,23 @@ describe("<SurveyQuestionnaireShortResults />", () => {
       expect(onLeave).not.toHaveBeenCalled();
     });
 
+    it("puts the marking on the card by the tags of the quiz", async () => {
+      renderPhase(createQuiz({ tags: ["funding-fm"] }));
+      await settle();
+
+      expect(screen.getByTestId("short-results-funding")).toBeInTheDocument();
+    });
+
+    it("puts none on the card of a quiz without a funding tag", async () => {
+      renderPhase(createQuiz({ tags: ["world"] }));
+      await settle();
+
+      expect(getCard()).toBeInTheDocument();
+      expect(
+        screen.queryByTestId("short-results-funding"),
+      ).not.toBeInTheDocument();
+    });
+
     it("opens the full result from its action", async () => {
       const { onLeave } = renderPhase();
 

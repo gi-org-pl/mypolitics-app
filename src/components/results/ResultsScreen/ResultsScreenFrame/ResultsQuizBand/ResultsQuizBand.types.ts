@@ -10,4 +10,5 @@ export interface ResultsQuizBandProps {
   start?: QuizStart; // where taking the quiz again leads; absent: no action
   shortResults?: ShortResults; // what the picture of the result is drawn from; absent: no download
   fileName?: string; // of that picture
+  tags?: readonly string[]; // of the quiz, for the marking on that picture
 }
