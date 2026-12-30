@@ -5,7 +5,7 @@ import type { DemographicsValues } from "@/types/survey";
 import { toResultDemographics } from "./toResultDemographics";
 
 const COMPLETE: DemographicsValues = {
-  age: "42",
+  age: "105",
   gender: "female",
   residenceAreaSize: "city_over_500k",
   education: "higher",
@@ -16,15 +16,15 @@ describe("toResultDemographics()", () => {
     it("returns them as the API takes them, with the age as a number", () => {
       expect(toResultDemographics(COMPLETE)).toEqual({
         gender: "female",
-        age: 42,
+        age: 105,
         residenceAreaSize: "city_over_500k",
         education: "higher",
       });
     });
 
-    it("sends the youngest and the oldest age of the list as they are", () => {
-      expect(toResultDemographics({ ...COMPLETE, age: "13" })?.age).toBe(13);
-      expect(toResultDemographics({ ...COMPLETE, age: "99" })?.age).toBe(99);
+    it("sends the first and the last age range as their codes", () => {
+      expect(toResultDemographics({ ...COMPLETE, age: "101" })?.age).toBe(101);
+      expect(toResultDemographics({ ...COMPLETE, age: "107" })?.age).toBe(107);
     });
 
     it("counts a declined gender as picked", () => {
@@ -59,7 +59,8 @@ describe("toResultDemographics()", () => {
   describe("given a value that is not in its list", () => {
     it("returns nothing, so that nothing the API refuses is sent", () => {
       expect(toResultDemographics({ ...COMPLETE, age: "12" })).toBeUndefined();
-      expect(toResultDemographics({ ...COMPLETE, age: "120" })).toBeUndefined();
+      expect(toResultDemographics({ ...COMPLETE, age: "42" })).toBeUndefined();
+      expect(toResultDemographics({ ...COMPLETE, age: "108" })).toBeUndefined();
       expect(toResultDemographics({ ...COMPLETE, age: "" })).toBeUndefined();
       expect(
         toResultDemographics({ ...COMPLETE, gender: "Kobieta" }),

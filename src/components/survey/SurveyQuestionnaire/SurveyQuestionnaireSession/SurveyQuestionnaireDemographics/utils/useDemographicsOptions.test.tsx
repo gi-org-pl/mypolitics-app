@@ -28,16 +28,18 @@ describe("useDemographicsOptions()", () => {
   });
 
   describe("given the language of the app", () => {
-    it("lists 87 ages from 13 to 99, youngest first, labelled with their number", () => {
+    it("lists the seven age ranges, youngest first, with their codes as values", () => {
       const { age } = renderOptions().result.current;
 
-      expect(age).toHaveLength(87);
-      expect(age[0]).toEqual({ value: "13", label: "13" });
-      expect(age[86]).toEqual({ value: "99", label: "99" });
-      expect(age.map(({ value }) => Number(value))).toEqual(
-        Array.from({ length: 87 }, (_, index) => 13 + index),
-      );
-      expect(age.every(({ value, label }) => value === label)).toBe(true);
+      expect(age).toEqual([
+        { value: "101", label: "15 lat lub mniej" },
+        { value: "102", label: "16-17 lat" },
+        { value: "103", label: "18-29 lat" },
+        { value: "104", label: "30-39 lat" },
+        { value: "105", label: "40-49 lat" },
+        { value: "106", label: "50-59 lat" },
+        { value: "107", label: "60 lat lub więcej" },
+      ]);
     });
 
     it("lists the gender, residence and education options in the order of the table, with their values", () => {

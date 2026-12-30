@@ -472,8 +472,8 @@ test.describe("Feature: Questionnaire", () => {
       await expect(getButton(page, "Zobacz wyniki")).toBeDisabled();
     });
 
-    await test.step("When they pick all four fields, with an age of 18 or more", async () => {
-      await chooseAllFields(page, "34");
+    await test.step("When they pick all four fields, with an age range of 18 or more", async () => {
+      await chooseAllFields(page, "30-39 lat");
     });
 
     await test.step('And they press "Zobacz wyniki"', async () => {
@@ -499,7 +499,7 @@ test.describe("Feature: Questionnaire", () => {
       await expectLoader(page);
     });
 
-    await test.step("And the result is created with the four values, the age as a number, and without the address", async () => {
+    await test.step("And the result is created with the four values, the age as the code of its range, and without the address", async () => {
       await expect.poll(() => api.results).toHaveLength(1);
       expect(api.results[0]).toEqual({
         surveyId: SURVEY_ID,
@@ -507,7 +507,7 @@ test.describe("Feature: Questionnaire", () => {
         prioritizedCategories: [],
         demographics: {
           gender: "prefer_not_to_share",
-          age: 34,
+          age: 104,
           residenceAreaSize: "city_below_200k",
           education: "higher",
         },
@@ -543,8 +543,8 @@ test.describe("Feature: Questionnaire", () => {
       await answerEveryQuestion(page);
     });
 
-    await test.step("When they pick all four fields, with an age under 18", async () => {
-      await chooseAllFields(page, "17");
+    await test.step("When they pick all four fields, with an age range under 18", async () => {
+      await chooseAllFields(page, "16-17 lat");
     });
 
     await test.step('And they press "Zobacz wyniki"', async () => {
@@ -567,7 +567,7 @@ test.describe("Feature: Questionnaire", () => {
         surveyId: SURVEY_ID,
         demographics: {
           gender: "prefer_not_to_share",
-          age: 17,
+          age: 102,
           residenceAreaSize: "city_below_200k",
           education: "higher",
         },

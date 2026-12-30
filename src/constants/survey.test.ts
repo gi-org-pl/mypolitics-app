@@ -2,7 +2,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   ADULT_AGE,
+  DEMOGRAPHICS_AGE_RANGES,
   DEMOGRAPHICS_FIELD_IDS,
+  DEMOGRAPHICS_MAX_AGE,
   DEMOGRAPHICS_VALUES,
   EMAIL_CONSENT_WORDING,
   EMAIL_MAX_LENGTH,
@@ -48,23 +50,40 @@ describe("the constants of the survey session", () => {
     });
   });
 
-  describe("DEMOGRAPHICS_VALUES", () => {
-    it("has one age per year from 13 to 99, youngest first", () => {
-      const { age } = DEMOGRAPHICS_VALUES;
-
-      expect(age).toHaveLength(87);
-      expect(age[0]).toBe("13");
-      expect(age[1]).toBe("14");
-      expect(age.at(-1)).toBe("99");
-      expect(age.map(Number)).toEqual(
-        Array.from({ length: 87 }, (_, index) => 13 + index),
-      );
+  describe("DEMOGRAPHICS_AGE_RANGES", () => {
+    it("has the seven ranges with the codes 101 to 107, youngest first", () => {
+      expect(
+        DEMOGRAPHICS_AGE_RANGES.map(({ code, oldest }) => [code, oldest]),
+      ).toEqual([
+        ["101", 15],
+        ["102", 17],
+        ["103", 29],
+        ["104", 39],
+        ["105", 49],
+        ["106", 59],
+        ["107", Number.POSITIVE_INFINITY],
+      ]);
     });
 
-    it("has no value for an age under 18 as a band", () => {
-      expect(DEMOGRAPHICS_VALUES.age).not.toContain("0");
-      expect(DEMOGRAPHICS_VALUES.age).not.toContain("12");
-      expect(DEMOGRAPHICS_VALUES.age).not.toContain("100");
+    it("has codes the API accepts and no exact age stored so far can be", () => {
+      for (const { code } of DEMOGRAPHICS_AGE_RANGES) {
+        expect(Number(code)).toBeGreaterThan(DEMOGRAPHICS_MAX_AGE);
+        expect(Number(code)).toBeLessThanOrEqual(120);
+      }
+    });
+  });
+
+  describe("DEMOGRAPHICS_VALUES", () => {
+    it("has the codes of the age ranges as its ages", () => {
+      expect(DEMOGRAPHICS_VALUES.age).toEqual([
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106",
+        "107",
+      ]);
     });
 
     it("has the values the API accepts for the other fields, in the order shown", () => {

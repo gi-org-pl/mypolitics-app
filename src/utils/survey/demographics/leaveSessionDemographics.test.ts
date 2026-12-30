@@ -16,7 +16,7 @@ const EMAIL_ON = { isEmailSendingSetUp: true };
 const EMAIL_OFF = { isEmailSendingSetUp: false };
 
 const COMPLETE: DemographicsValues = {
-  age: "42",
+  age: "105",
   gender: "female",
   residenceAreaSize: "village",
   education: "higher",
@@ -71,7 +71,7 @@ describe("leaveSessionDemographics()", () => {
     });
 
     it("works with nothing picked and with some fields picked", () => {
-      const partial = withValues({ age: "30" });
+      const partial = withValues({ age: "104" });
 
       expect(
         leaveSessionDemographics(survey, onDemographics, false, EMAIL_OFF)
@@ -105,7 +105,7 @@ describe("leaveSessionDemographics()", () => {
   describe("when e-mail capture is part of the session", () => {
     it("moves to e-mail capture when it is part of the session", () => {
       const adult = withValues(COMPLETE);
-      const eighteen = withValues({ ...COMPLETE, age: "18" });
+      const eighteen = withValues({ ...COMPLETE, age: "103" });
 
       expect(
         leaveSessionDemographics(survey, adult, true, EMAIL_ON).phase,
@@ -148,7 +148,7 @@ describe("leaveSessionDemographics()", () => {
       );
       const minor = setSessionDemographics(survey, stepBack(survey, onEmail), {
         ...COMPLETE,
-        age: "17",
+        age: "102",
       });
       const given = leaveSessionDemographics(survey, minor, true, EMAIL_ON);
       const skipped = leaveSessionDemographics(survey, minor, false, EMAIL_ON);
