@@ -94,13 +94,29 @@ describe("readResultSurvey()", () => {
           }),
         );
 
-        expect(survey).toEqual({ ...replaced, address });
+        expect(survey).toEqual({ ...replaced, address, tags: [] });
         expect(survey && getQuizAddress(survey)).toBe(address);
         expect(getLatestSurveyMock).toHaveBeenCalledWith("project", "pl", {
           signal,
         });
       },
     );
+
+    it("has the tags of both versions", async () => {
+      getSurveyMock.mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: { ...replaced, tags: ["world"] },
+      });
+      getLatestSurveyMock.mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey: { ...current, tags: ["world", "funding-fm"] },
+      });
+
+      expect((await readResultSurvey(RESULT, "pl", signal))?.tags).toEqual([
+        "world",
+        "funding-fm",
+      ]);
+    });
 
     it.each<[string, SurveyLoadResult]>([
       ["cannot be read", { status: SurveyLoadStatus.Failed }],

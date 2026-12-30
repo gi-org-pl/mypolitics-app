@@ -5,6 +5,7 @@ import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
+import { compileMessagesPlugin } from "./src/utils/i18n/compileMessagesPlugin";
 import { legalDocumentPlugin } from "./src/utils/legal/legalDocumentPlugin";
 import { spaFallbackPreview } from "./src/utils/seo/spaFallbackPreview";
 
@@ -13,7 +14,12 @@ export default defineConfig({
   plugins: [
     legalDocumentPlugin(),
     babel({
-      plugins: ["@lingui/babel-plugin-lingui-macro"],
+      // The Polish text of a message stays where it is used, compiled
+      // (`compileMessagesPlugin`).
+      plugins: [
+        ["@lingui/babel-plugin-lingui-macro", { descriptorFields: "message" }],
+        compileMessagesPlugin,
+      ],
     }),
     reactRouter(),
     lingui(),
