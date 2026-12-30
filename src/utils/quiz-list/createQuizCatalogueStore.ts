@@ -17,6 +17,8 @@ interface QuizCatalogueSources {
 // with, when none is known yet. `read` gives a list no older than
 // `QUIZ_LIST_MAX_AGE_MS`, asking the API when there is none; readers that
 // come while it is asked share its reply, and it rejects when it fails.
+// Only the API can say that there is no quiz: an empty list of the build, or
+// of the page, counts as not known.
 export const createQuizCatalogueStore = ({
   load,
   loadSnapshot,
@@ -37,11 +39,15 @@ export const createQuizCatalogueStore = ({
 
     snapshot ??= loadSnapshot();
 
-    return peek(language) ?? (await snapshot);
+    const built = await snapshot;
+
+    return peek(language) ?? (built?.length ? built : undefined);
   };
 
   const keep = (language: string, quizzes: QuizListEntry[]) => {
-    if (!lists.has(language)) lists.set(language, { quizzes, readAt: 0 });
+    if (quizzes.length === 0 || lists.has(language)) return;
+
+    lists.set(language, { quizzes, readAt: 0 });
   };
 
   const request = async (language: string) => {

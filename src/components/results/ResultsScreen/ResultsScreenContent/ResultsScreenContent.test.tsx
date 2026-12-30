@@ -155,7 +155,7 @@ describe("<ResultsScreenContent />", () => {
         "true",
       );
       expect(panel.getByRole("tab", { name: "Ze znajomym" })).toBeVisible();
-      expect(panel.getByRole("tab", { name: "Z orientacją" })).toBeVisible();
+      expect(panel.getByRole("tab", { name: "Z tożsamością" })).toBeVisible();
       expect(panel.getByText(RESULT_ID)).toBeVisible();
     });
 
@@ -163,7 +163,7 @@ describe("<ResultsScreenContent />", () => {
       renderContent();
 
       fireEvent.click(getTab("Tryb porównania"));
-      fireEvent.click(screen.getByRole("tab", { name: "Z orientacją" }));
+      fireEvent.click(screen.getByRole("tab", { name: "Z tożsamością" }));
       fireEvent.click(
         screen
           .getAllByRole("button", { name: /./ })
@@ -181,7 +181,7 @@ describe("<ResultsScreenContent />", () => {
       renderContent();
 
       fireEvent.click(getTab("Tryb porównania"));
-      fireEvent.click(screen.getByRole("tab", { name: "Z orientacją" }));
+      fireEvent.click(screen.getByRole("tab", { name: "Z tożsamością" }));
       fireEvent.click(
         screen
           .getAllByRole("button", { name: /./ })

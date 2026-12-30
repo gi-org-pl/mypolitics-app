@@ -6,6 +6,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { quizCatalogueStore } from "@/services/api/quizCatalogueStore";
 import type { DraftSummary } from "@/types/draft-store";
+import { readQuizText } from "@/utils/quiz-catalogue/readQuizText";
 import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz";
 import { getPreparedQuizEntries } from "@/utils/vitest/getPreparedQuizEntries.fixtures";
 
@@ -73,13 +74,13 @@ describe("useStartSources()", () => {
           key: "quiz:woda",
           kind: "quiz",
           ref: "project-1",
-          title: i18n._(FIRST.name),
+          title: readQuizText(FIRST.name, i18n),
         },
         {
           key: "quiz:las",
           kind: "quiz",
           ref: "project-2",
-          title: i18n._(SECOND.name),
+          title: readQuizText(SECOND.name, i18n),
         },
       ]);
     });

@@ -10,14 +10,16 @@ const NO_QUIZZES: QuizListEntry[] = [];
 // after the site was built is shown. Until the API answers, and when it
 // fails, the quizzes are those the page came with (`seed`), those another
 // page of the visit read, or the ones the build had: only with none of them
-// is the list loading, or failed.
+// is the list loading, or failed. A page that came with an empty list knows
+// nothing: quizzes may have been tagged since the build, so there are none
+// only when the API says so.
 export const useQuizCatalogue = (
   seed?: QuizListEntry[] | null,
 ): QuizCatalogueState => {
   const { i18n } = useLingui();
   const language = i18n.locale;
-  const [quizzes, setQuizzes] = useState(
-    () => seed ?? quizCatalogueStore.peek(language),
+  const [quizzes, setQuizzes] = useState(() =>
+    seed?.length ? seed : quizCatalogueStore.peek(language),
   );
   const [hasFailed, setHasFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);

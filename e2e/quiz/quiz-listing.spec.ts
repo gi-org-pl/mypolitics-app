@@ -342,6 +342,9 @@ test.describe("Feature: The list of all quizzes", () => {
 
     await test.step("When they open the home page, then it has one main heading and no quiz", async () => {
       await openPage(page, "/");
+      await expect(
+        main.getByRole("region", { name: "Wyróżnione" }),
+      ).toHaveCount(0);
       await expect(quizLinks).toHaveCount(0);
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     });

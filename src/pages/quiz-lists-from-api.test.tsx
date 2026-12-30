@@ -8,6 +8,7 @@ import { AuthDialogProvider } from "@/components/shared/AuthDialogProvider/AuthD
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
 import { apiClient } from "@/services/api/client/apiClient";
 import { getQuizCatalogue } from "@/services/api/client/getQuizCatalogue";
+import { quizCatalogueClientLoader } from "@/services/api/quizCatalogueClientLoader";
 import type { QuizListEntry, QuizListPageProps } from "@/types/quiz-catalogue";
 import type { QuizCatalogueStore } from "@/utils/quiz-list/createQuizCatalogueStore";
 import { createQuizCatalogueStore } from "@/utils/quiz-list/createQuizCatalogueStore";
@@ -63,7 +64,7 @@ const realAdapter = apiClient.defaults.adapter;
 // Opens a page with the quizzes its build knew, none of them the new one.
 const openPage = (
   Page: ComponentType<QuizListPageProps>,
-  built: QuizListEntry[] = getPreparedQuizEntries(),
+  built: QuizListEntry[] | null = getPreparedQuizEntries(),
 ) => {
   const client = createFakeAuthClient({
     getSession: vi.fn().mockResolvedValue(null),
@@ -170,7 +171,7 @@ describe("a quiz published and tagged after the site was built", () => {
     it.each([
       ["home", HomePage],
       ["all quizzes", QuizListPage],
-    ])("joins the empty page without a new build: %s", async (_, Page) => {
+    ])("joins the page without a new build: %s", async (_, Page) => {
       apiClient.defaults.adapter = answerWith(["listing"]);
       openPage(Page, []);
 
@@ -188,6 +189,62 @@ describe("a quiz published and tagged after the site was built", () => {
       ).toBeInTheDocument();
       expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     });
+
+    it.each([
+      ["home", HomePage],
+      ["all quizzes", QuizListPage],
+      ["education", EduPage],
+    ])(
+      "says that the quizzes could not be read, not that there are none, when the API fails: %s",
+      async (_, Page) => {
+        apiClient.defaults.adapter = routeRequests({
+          "GET /v1/survey": createApiReply(500, {}),
+        });
+        openPage(Page, []);
+
+        expect(
+          await screen.findByRole("button", { name: "Spróbuj ponownie" }),
+        ).toBeInTheDocument();
+        expect(
+          screen.queryByText("Nie ma tu jeszcze żadnego quizu"),
+        ).not.toBeInTheDocument();
+      },
+    );
+  });
+});
+
+describe("a list opened from another page of a site built while the API had no quiz", () => {
+  const EMPTY = "Nie ma tu jeszcze żadnego quizu";
+
+  beforeEach(() => {
+    visit.store = createQuizCatalogueStore({
+      load: getQuizCatalogue,
+      loadSnapshot: async () => [],
+    });
+  });
+
+  afterAll(() => {
+    apiClient.defaults.adapter = realAdapter;
+  });
+
+  it("does not say that there are none before the API has answered", async () => {
+    apiClient.defaults.adapter = answerWith(["listing"]);
+    openPage(QuizListPage, await quizCatalogueClientLoader());
+
+    expect(screen.queryByText(EMPTY)).not.toBeInTheDocument();
+    expect(
+      await findNewQuiz(await screen.findByRole("tabpanel")),
+    ).toHaveAttribute("href", "/quizzes/brand-new");
+  });
+
+  it("says so at once when the API has answered it in the same visit", async () => {
+    apiClient.defaults.adapter = routeRequests({
+      "GET /v1/survey": createApiReply(200, []),
+    });
+    await visit.store.read("pl");
+    openPage(QuizListPage, await quizCatalogueClientLoader());
+
+    expect(screen.getByText(EMPTY)).toBeInTheDocument();
   });
 });
 

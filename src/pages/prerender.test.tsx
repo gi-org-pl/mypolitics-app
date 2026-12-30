@@ -136,6 +136,16 @@ describe("prerendered pages", () => {
         expect(html).not.toMatch(/href="\/(quizzes|surveys)\//);
       },
     );
+
+    // The guide lists no quizzes of its own.
+    it.each([PATHS.home, PATHS.quizzes, PATHS.edu])(
+      "renders %s as it is while its quizzes are read",
+      (path) => {
+        expect(renderPage(path, { quizzes: [] })).toBe(
+          renderPage(path, { quizzes: null }),
+        );
+      },
+    );
   });
 
   describe("given the page of a quiz", () => {

@@ -87,8 +87,11 @@ describe("<EduPage />", () => {
   });
 
   describe("while the quizzes are read", () => {
-    it("holds their place", () => {
-      const { container } = renderPage(null);
+    it.each([
+      ["no list", null],
+      ["an empty list", []],
+    ])("holds their place on a page built with %s", (_, built) => {
+      const { container } = renderPage(built);
 
       expect(container.querySelector("[aria-busy='true']")).not.toBeNull();
     });
@@ -96,7 +99,12 @@ describe("<EduPage />", () => {
 
   describe("while no educational quiz is published", () => {
     it("shows no group of quizzes", () => {
-      renderPage();
+      renderPage(
+        getPreparedQuizEntries().map((quiz) => ({
+          ...quiz,
+          specialTags: ["listing"],
+        })),
+      );
 
       expect(
         screen.queryByRole("region", { name: "Quizy edukacyjne" }),

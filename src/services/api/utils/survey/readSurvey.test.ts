@@ -1075,7 +1075,7 @@ describe("readSurvey()", () => {
       "holds the app's own list for %s by the identifier of the survey",
       (_, response, ids) => {
         expect(
-          read(response, response.id).resultModules.map(({ id }) => id),
+          read(response, String(response.id)).resultModules.map(({ id }) => id),
         ).toEqual(ids);
       },
     );

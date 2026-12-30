@@ -486,19 +486,28 @@ describe("<HomePage />", () => {
       ).not.toBeInTheDocument();
     };
 
-    it("shows none of the sections of the quizzes, and one heading of level 1", () => {
-      vi.mocked(quizCatalogueStore.read).mockResolvedValueOnce([]);
+    it.each([
+      ["an empty list", []],
+      ["no list", null],
+    ])(
+      "given a page built with %s, turns the skeletons into none of the sections of the quizzes",
+      async (_, built) => {
+        vi.mocked(quizCatalogueStore.read).mockResolvedValueOnce([]);
+        renderPage(built);
+
+        expect(screen.getByTestId(HERO_SKELETON)).toBeInTheDocument();
+        expect(
+          screen.getByRole("region", { name: "Wyróżnione" }),
+        ).toHaveAttribute("aria-busy", "true");
+        await waitFor(expectNoQuizzes);
+      },
+    );
+
+    it("shows none of the sections at once when the visit knows it", () => {
+      vi.mocked(quizCatalogueStore.peek).mockReturnValueOnce([]);
       renderPage([]);
 
       expectNoQuizzes();
-    });
-
-    it("leaves nothing of the skeletons once the answer has come", async () => {
-      vi.mocked(quizCatalogueStore.read).mockResolvedValueOnce([]);
-      renderPage(null);
-
-      expect(screen.getByTestId(HERO_SKELETON)).toBeInTheDocument();
-      await waitFor(expectNoQuizzes);
     });
 
     it("does not keep the quizzes the build had", async () => {
