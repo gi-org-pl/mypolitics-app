@@ -1,8 +1,8 @@
 import type { AdminQuizEntry, AdminQuizProject } from "@/types/admin-quizzes";
 import { findLiveVersionId } from "@/utils/admin/quizzes/quiz-versions/findLiveVersionId";
+import { getProjectKeys } from "@/utils/quiz-versions/getProjectKeys";
 
 import { addTakenOverSlugs } from "./addTakenOverSlugs";
-import { getProjectKeys } from "./getProjectKeys";
 
 // The quizzes as projects, each with its versions, the newest first. Solves
 // are counted for a whole project, so they are never added up.

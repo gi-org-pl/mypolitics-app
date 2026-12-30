@@ -5,15 +5,18 @@ import type {
   MyQuizBusy,
   MyQuizChoice,
   MyQuizFailure,
+  MyQuizGroup,
   MyQuizHandlers,
   MyQuizLayout,
   MyQuizPreview,
   MyQuizzesAccountState,
+  MyQuizzesFilter,
 } from "@/types/my-quizzes";
 
 export interface MyQuizzesListProps {
   listRef?: RefObject<HTMLUListElement | null>;
-  quizzes: MyQuiz[]; // filtered and in order
+  groups: MyQuizGroup[]; // filtered and in order
+  filter?: MyQuizzesFilter; // what they were filtered by
   isLoading: boolean; // the drafts of this browser are not read yet
   isEmpty: boolean; // the author has no quiz at all
   account: MyQuizzesAccountState;

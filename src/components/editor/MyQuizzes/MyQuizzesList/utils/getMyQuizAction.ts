@@ -1,7 +1,7 @@
 import { PATHS } from "@/constants/paths";
 import type { MyQuiz, MyQuizAction } from "@/types/my-quizzes";
 
-import { MY_QUIZ_COPIED_STATUSES } from "../MyQuizItem.constants";
+import { MY_QUIZ_COPIED_STATUSES } from "../MyQuizzesList.constants";
 
 // What pressing a quiz of the author's list does. A draft of this browser
 // opens in the editor, also while it waits for review (the editor then

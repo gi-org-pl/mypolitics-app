@@ -100,6 +100,29 @@ describe("useMyQuizzes()", () => {
       ]);
     });
 
+    it("tells a draft read from a published quiz as its next version", async () => {
+      const { result } = render(
+        createStore([
+          {
+            ...DRAFT_SUMMARY,
+            id: "a1",
+            source: { surveyId: "a1", importedAt: "2026-12-05T10:00:00.000Z" },
+          },
+        ]),
+        SIGNED_IN,
+        async () => [{ ...OWNED_QUIZ, status: "PUBLISHED" }],
+      );
+
+      await waitFor(() => expect(result.current.account).toBe("ready"));
+
+      expect(
+        result.current.quizzes.map(({ version }) => version),
+      ).toMatchObject([
+        { id: "device-a1", previousVersionId: "a1" },
+        { id: "a1" },
+      ]);
+    });
+
     it("asks the account once when the page passes a new loader on every render", async () => {
       const loadOwned = vi.fn(async () => [OWNED_QUIZ]);
       const store = createStore();
