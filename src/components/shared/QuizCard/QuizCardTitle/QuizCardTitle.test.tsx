@@ -58,6 +58,15 @@ describe("<QuizCardTitle />", () => {
       expect(link).toHaveClass("after:absolute", "after:inset-0");
     });
 
+    it.each(["tile", "featured"] as const)(
+      "takes the room beside the play mark on a %s card",
+      (layout) => {
+        renderTitle({ layout });
+
+        expect(screen.getByRole("heading")).toHaveClass("min-w-0", "flex-1");
+      },
+    );
+
     it("is a heading of level 2 when asked", () => {
       renderTitle({ level: 2 });
 

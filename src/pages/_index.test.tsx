@@ -66,6 +66,13 @@ const ELECTION_TITLES = titlesOf(
   QUIZ_CATALOGUE.filter((quiz) => quiz.tags.includes("elections")),
 );
 
+// The quizzes with none tagged for the hero and one featured.
+const WITHOUT_HERO: QuizListEntry[] = PREPARED.map((quiz) => ({
+  ...quiz,
+  specialTags:
+    quiz.slug === HIGHLIGHTED_SLUGS[0] ? ["listing", "featured"] : ["listing"],
+}));
+
 // The quizzes of the list, and the tile of all quizzes after them.
 const expectListedQuizzes = (titles: string[]) => {
   const section = within(screen.getByRole("region", { name: "Quizy" }));
@@ -376,7 +383,6 @@ describe("<HomePage />", () => {
       expect(
         screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent),
       ).toEqual([HOME_TITLE]);
-      expect(screen.getByTestId(HERO_SKELETON)).toBeInTheDocument();
       expect(
         screen.getByRole("region", { name: "Wyróżnione" }),
       ).toHaveAttribute("aria-busy", "true");
@@ -391,6 +397,37 @@ describe("<HomePage />", () => {
         screen.getByRole("heading", { level: 1, name: HERO_TITLE }),
       ).toBeInTheDocument();
       expectListedQuizzes(LIST_TITLES);
+    });
+
+    it("holds the places of the sections that follow: no hero and one featured quiz", async () => {
+      let answer: (quizzes: QuizListEntry[]) => void = () => {};
+
+      vi.mocked(quizCatalogueStore.read).mockReturnValueOnce(
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+      );
+      renderPage(null);
+
+      const getFeatured = () =>
+        within(screen.getByRole("region", { name: "Wyróżnione" }));
+
+      expect(screen.queryByTestId(HERO_SKELETON)).not.toBeInTheDocument();
+      expect(getFeatured().getAllByTestId("quiz-card-skeleton")).toHaveLength(
+        1,
+      );
+
+      answer(WITHOUT_HERO);
+
+      expect(
+        await screen.findByRole("link", { name: "Eurowyborczy 2024" }),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByRole("link", { name: "Rozpocznij quiz" }),
+      ).not.toBeInTheDocument();
+      expect(
+        getFeatured().getAllByTestId("quiz-card-featured-track"),
+      ).toHaveLength(1);
     });
 
     it("says that they could not be read and reads them again when asked", async () => {
@@ -449,7 +486,6 @@ describe("<HomePage />", () => {
         vi.mocked(quizCatalogueStore.read).mockResolvedValueOnce([]);
         renderPage(built);
 
-        expect(screen.getByTestId(HERO_SKELETON)).toBeInTheDocument();
         expect(
           screen.getByRole("region", { name: "Wyróżnione" }),
         ).toHaveAttribute("aria-busy", "true");

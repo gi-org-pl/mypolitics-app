@@ -1,12 +1,15 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { OWN_RESULTS_STORAGE_KEY } from "@/constants/storage";
 import { getResult } from "@/services/api/client/getResult";
 import { ResultLoadStatus } from "@/types/survey";
 import { findModule } from "@/utils/result-modules/resolvedModules.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
+import { moduleTaker } from "../ResultsScreenContent/ResultsComparison/ResultsComparison.fixtures";
 import { identityResults } from "../ResultsScreenContent/ResultsScreenContent.fixtures";
 import { ResultsScreenReady } from "./ResultsScreenReady";
 import type { ResultsScreenReadyProps } from "./ResultsScreenReady.types";
@@ -26,7 +29,44 @@ const renderReady = (props: Partial<ResultsScreenReadyProps> = {}) =>
 const getTab = (name: string) => screen.getByRole("tab", { name });
 const queryDownload = () => screen.queryByRole("button", { name: DOWNLOAD });
 
+const explainTraits = async () => {
+  stubReducedMotion(true);
+  renderReady(moduleTaker);
+  fireEvent.click(screen.getByRole("button", { name: "Informacje: Cechy" }));
+
+  return screen.findByRole("status", {}, { timeout: 10_000 });
+};
+
+const queryAnswers = () => screen.queryByRole("region", { name: "Odpowiedzi" });
+
 describe("<ResultsScreenReady />", () => {
+  afterEach(() => {
+    window.localStorage.clear();
+    vi.unstubAllGlobals();
+  });
+
+  describe("given a module that explains itself with the answers", () => {
+    it("shows them on a result handed in from this browser", async () => {
+      window.localStorage.setItem(
+        OWN_RESULTS_STORAGE_KEY,
+        JSON.stringify([
+          {
+            surveyId: moduleTaker.survey.id,
+            resultId: moduleTaker.result.id,
+          },
+        ]),
+      );
+
+      expect(await explainTraits()).toHaveTextContent("Masz tę cechę");
+      expect(queryAnswers()).toBeInTheDocument();
+    });
+
+    it("shows none of them on any other result", async () => {
+      expect(await explainTraits()).toHaveTextContent("Ten wynik ma tę cechę");
+      expect(queryAnswers()).not.toBeInTheDocument();
+    });
+  });
+
   describe("given a result", () => {
     it("offers its picture while the results are shown, not on the comparison", () => {
       renderReady();
