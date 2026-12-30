@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { TINT_CLASS_NAME } from "@/constants/motion";
+import { EDIT_ONLY_CLASS_NAME } from "@/constants/read-only";
 
 import { SlotPlus } from "../SlotPlus/SlotPlus";
 import type { OrientationSlotAddProps } from "./OrientationSlotAdd.types";
@@ -27,7 +28,7 @@ export const OrientationSlotAdd = ({
       onClick={onAdd}
       aria-label={isWide ? undefined : label}
       title={isWide ? undefined : label}
-      className={`flex h-10 shrink-0 items-center gap-2 rounded-full border-dashed p-1 text-gi-primary ${isDropTarget ? "border-2 border-gi-primary bg-gi-ash" : "border-[1.5px] border-gi-gray bg-white hover:bg-gi-ash"} ${isWide ? "pe-3.5" : "w-10 justify-center"} ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
+      className={`${EDIT_ONLY_CLASS_NAME} flex h-10 shrink-0 items-center gap-2 rounded-full border-dashed p-1 text-gi-primary ${isDropTarget ? "border-2 border-gi-primary bg-gi-ash" : "border-[1.5px] border-gi-gray bg-white hover:bg-gi-ash"} ${isWide ? "pe-3.5" : "w-10 justify-center"} ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
     >
       <SlotPlus isDropTarget={isDropTarget} />
       {isWide && (

@@ -159,5 +159,13 @@ describe("<QuestionCardHead />", () => {
       expect(screen.getByRole("button", { name: /Kategoria/ })).toBeDisabled();
       expect(screen.getByRole("button", { name: "Pytanie 2" })).toBeVisible();
     });
+
+    it("starts with the number, without an empty place for the grip", () => {
+      setup({ isReadOnly: true });
+
+      const number = screen.getByRole("button", { name: "Pytanie 2" });
+
+      expect(number.closest("div")?.firstElementChild).toContainElement(number);
+    });
   });
 });

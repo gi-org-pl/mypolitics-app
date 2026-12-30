@@ -33,7 +33,7 @@ export const OrientationPill = ({
       data-variant={variant}
       title={name}
       {...handleProps}
-      className={`inline-flex h-10 max-w-full min-w-0 items-center gap-2 rounded-full ps-1.5 ${variant === "target" && onRemove ? "pe-1" : "pe-3"} ${PILL_VARIANT_CLASS_NAMES[variant]} ${PILL_MOTION_CLASS_NAMES[variant]} ${handleProps ? `${DRAG_SOURCE_CLASS_NAME} ${FOCUS_CLASS_NAME}` : ""}`}
+      className={`inline-flex h-10 max-w-full min-w-0 items-center gap-2 rounded-full ps-1.5 ${variant === "target" && onRemove ? "pe-1 in-data-read-only:pe-3" : "pe-3"} ${PILL_VARIANT_CLASS_NAMES[variant]} ${PILL_MOTION_CLASS_NAMES[variant]} ${handleProps ? `${DRAG_SOURCE_CLASS_NAME} ${FOCUS_CLASS_NAME}` : ""}`}
     >
       {VARIANTS_WITH_GRIP.has(variant) && (
         <span

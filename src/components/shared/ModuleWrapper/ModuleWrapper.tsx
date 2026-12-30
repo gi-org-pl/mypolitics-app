@@ -90,7 +90,7 @@ export const ModuleWrapper = ({
       {hasHeader && (
         <>
           <div
-            className={`flex h-8 items-center ${frame ? "-ms-2 gap-2" : "gap-4"}`}
+            className={`flex h-8 items-center ${frame ? "-ms-2 gap-2 in-data-read-only:ms-0 in-data-read-only:gap-0" : "gap-4"}`}
           >
             {frame?.handle}
             {frame?.title}

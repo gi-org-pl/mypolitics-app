@@ -94,12 +94,15 @@ describe("<EditorBasicsTab />", () => {
   });
 
   describe("given a draft waiting for review", () => {
-    it("takes no edits", () => {
+    it("takes no edits, the orientations still to be searched", () => {
       setup({ ...createTestDraft(), status: "in_review" });
 
       expect(
         screen.getByText("Opis").parentElement?.hasAttribute("inert"),
       ).toBe(true);
+      expect(
+        screen.getByText("Orientacje: Idee").closest("[inert]"),
+      ).toBeNull();
     });
   });
 });

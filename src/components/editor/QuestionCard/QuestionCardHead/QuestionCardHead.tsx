@@ -32,10 +32,14 @@ export const QuestionCardHead = ({
   const hasCategories = categories.length > 0;
 
   return (
-    <div className="flex items-center gap-1 border-b border-gi-ash py-1 pe-2">
-      <span className="flex size-10 shrink-0 items-center justify-center">
-        {handleProps && !isReadOnly && <EditorGrip handleProps={handleProps} />}
-      </span>
+    <div
+      className={`flex items-center gap-1 border-b border-gi-ash py-1 pe-2 ${isReadOnly ? "ps-4" : ""}`}
+    >
+      {!isReadOnly && (
+        <span className="flex size-10 shrink-0 items-center justify-center">
+          {handleProps && <EditorGrip handleProps={handleProps} />}
+        </span>
+      )}
       <button
         type="button"
         aria-expanded={isExpanded}

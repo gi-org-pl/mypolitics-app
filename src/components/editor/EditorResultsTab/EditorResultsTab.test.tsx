@@ -243,12 +243,14 @@ describe("<EditorResultsTab />", () => {
   });
 
   describe("given a quiz that is not a draft", () => {
-    it("is inert and has no add panel", () => {
+    it("is inert, over the whole width, and has no add panel", () => {
       setup({ ...createReadySampleQuiz(), status: "in_review" });
 
       const frame = screen.getByTestId("canvas").parentElement;
 
       expect(frame?.hasAttribute("inert")).toBe(true);
+      expect(frame).toHaveAttribute("data-read-only");
+      expect(frame?.className).not.toContain("23rem");
       expect(screen.queryByTestId("add-panel")).toBeNull();
       expect(screen.queryByTestId("settings")).toBeNull();
     });

@@ -18,10 +18,12 @@ import type { EditorOrientationPoolProps } from "./EditorOrientationPool.types";
 // uzupełnienia" points here when the quiz has no orientation, or too many.
 // "+ Nowa" opens the orientation form for a new orientation, a pill for its
 // orientation. An orientation deleted in its form leaves the focus to the
-// pool, since its pill is gone.
+// pool, since its pill is gone. Of a quiz that is
+// only read, the orientations are searched and read, not dragged or opened.
 export const EditorOrientationPool = ({
   groups,
   isPhone,
+  isReadOnly = false,
 }: EditorOrientationPoolProps) => {
   const { t } = useLingui();
   const form = useOrientationFormState();
@@ -49,9 +51,9 @@ export const EditorOrientationPool = ({
           title={
             <GlossaryTerm entryId="orientation">{t`Orientacje`}</GlossaryTerm>
           }
-          isDraggable={!isPhone}
-          onCreate={form.openNew}
-          onOpen={form.open}
+          isDraggable={!isPhone && !isReadOnly}
+          onCreate={isReadOnly ? undefined : form.openNew}
+          onOpen={isReadOnly ? undefined : form.open}
         />
       </div>
       {form.opened && (

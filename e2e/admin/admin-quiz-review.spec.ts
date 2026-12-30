@@ -36,11 +36,18 @@ test.describe("Feature: The review of a quiz", () => {
         page.getByRole("heading", { level: 2, name: WAITING.title }),
       ).toBeVisible();
       await expect(page.getByText("Czeka na sprawdzenie")).toBeVisible();
+
+      await page.getByRole("link", { name: "Otwórz w edytorze" }).click();
+      await expect(page.getByText("Orientacje", { exact: true })).toBeVisible();
+      await expect(page.getByText("Dodaj język")).toBeHidden();
+      await page.getByRole("tab", { name: "Pytania" }).click();
       await expect(
-        page.getByText(
-          "Miasto powinno zbierać deszczówkę z dachów budynków publicznych.",
-        ),
-      ).toBeVisible();
+        page.getByRole("textbox", { name: "Treść pytania" }),
+      ).toHaveValue(
+        "Miasto powinno zbierać deszczówkę z dachów budynków publicznych.",
+      );
+      await page.getByRole("link", { name: "Moderacja" }).click();
+      await expect(page).toHaveURL(new RegExp(`/admin/quizzes/${WAITING.id}$`));
     });
 
     await test.step("When they give it the address it needs to be published", async () => {

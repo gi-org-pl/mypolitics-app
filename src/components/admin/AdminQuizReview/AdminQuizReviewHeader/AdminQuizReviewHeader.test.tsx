@@ -14,6 +14,7 @@ const setup = (props: Partial<AdminQuizReviewHeaderProps> = {}) => {
   renderWithI18n(
     <MemoryRouter>
       <AdminQuizReviewHeader
+        surveyId="s1"
         title="Jak oszczędzać wodę w mieście?"
         status="READY_FOR_REVIEW"
         isPublic
@@ -69,8 +70,12 @@ describe("<AdminQuizReviewHeader />", () => {
   });
 
   describe("given a reviewer who is not an admin", () => {
-    it("offers the moves without assigning an author", () => {
+    it("offers the moves and the content without assigning an author", () => {
       setup({ canAssignOwner: false });
+
+      expect(
+        screen.getByRole("link", { name: "Otwórz w edytorze" }),
+      ).toHaveAttribute("href", "/admin/quizzes/s1/editor");
 
       expect(buttonNames()).toEqual([
         "Odrzuć",
@@ -84,7 +89,11 @@ describe("<AdminQuizReviewHeader />", () => {
     it("does not offer it", () => {
       renderWithI18n(
         <MemoryRouter>
-          <AdminQuizReviewHeader status="DRAFT" onOpen={vi.fn()} />
+          <AdminQuizReviewHeader
+            surveyId="s1"
+            status="DRAFT"
+            onOpen={vi.fn()}
+          />
         </MemoryRouter>,
       );
 
@@ -142,37 +151,5 @@ describe("<AdminQuizReviewHeader />", () => {
         expect(screen.queryByText("Brak adresu")).not.toBeInTheDocument();
       },
     );
-  });
-
-  describe("given a way to open the quiz in the editor", () => {
-    it("offers it beside assigning the author", () => {
-      const onOpenInEditor = vi.fn();
-
-      setup({ onOpenInEditor });
-      fireEvent.click(
-        screen.getByRole("button", { name: "Otwórz w edytorze" }),
-      );
-
-      expect(onOpenInEditor).toHaveBeenCalledTimes(1);
-      expect(buttonNames()).toContain("Ustaw autora");
-    });
-
-    it("waits while the quiz is opened", () => {
-      setup({ onOpenInEditor: vi.fn(), isOpeningInEditor: true });
-
-      expect(
-        screen.getByRole("button", { name: /Otwórz w edytorze/ }),
-      ).toBeDisabled();
-    });
-  });
-
-  describe("given no way to open the quiz in the editor", () => {
-    it("has no such button", () => {
-      setup();
-
-      expect(
-        screen.queryByRole("button", { name: "Otwórz w edytorze" }),
-      ).toBeNull();
-    });
   });
 });

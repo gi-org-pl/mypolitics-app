@@ -94,6 +94,8 @@ export const PATHS = {
       : "/admin/quizzes",
   adminQuiz: (surveyId: string) =>
     `/admin/quizzes/${encodeURIComponent(surveyId)}`,
+  adminQuizEditor: (surveyId: string) =>
+    `/admin/quizzes/${encodeURIComponent(surveyId)}/editor`,
   adminAccounts: "/admin/accounts",
   adminAccount: (accountId: string) =>
     `/admin/accounts/${encodeURIComponent(accountId)}`,

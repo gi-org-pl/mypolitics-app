@@ -12,7 +12,8 @@ import { useBasicsTab } from "./utils/useBasicsTab";
 // then Obrazy and Języki side by side, with the orientations in a side panel
 // to drag onto the axes; on a phone one column, the orientations between
 // Opis and Osie. Each section exists once; only the layout changes. While
-// the quiz waits for review nothing here takes an edit.
+// the quiz waits for review nothing here takes an edit; the orientations
+// can still be searched, opened by kind and scrolled.
 export const EditorBasicsTab = () => {
   const tab = useBasicsTab();
 
@@ -33,19 +34,30 @@ export const EditorBasicsTab = () => {
       }
     >
       <div
-        inert={tab.isReadOnly}
+        data-read-only={tab.isReadOnly || undefined}
         className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_23rem] md:grid-rows-[auto_auto_1fr] md:items-start md:gap-x-6"
       >
-        <BasicsDescription />
-        <div className="md:col-start-2 md:row-span-3 md:row-start-1 md:self-stretch">
-          <EditorOrientationPool groups={tab.groups} isPhone={tab.isPhone} />
+        <div inert={tab.isReadOnly}>
+          <BasicsDescription />
         </div>
-        <BasicsAxes
-          groups={tab.groups}
-          orientations={tab.orientations}
-          onCreateAxis={tab.createAxis}
-        />
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-start">
+        <div className="md:col-start-2 md:row-span-3 md:row-start-1 md:self-stretch">
+          <EditorOrientationPool
+            groups={tab.groups}
+            isPhone={tab.isPhone}
+            isReadOnly={tab.isReadOnly}
+          />
+        </div>
+        <div inert={tab.isReadOnly}>
+          <BasicsAxes
+            groups={tab.groups}
+            orientations={tab.orientations}
+            onCreateAxis={tab.createAxis}
+          />
+        </div>
+        <div
+          inert={tab.isReadOnly}
+          className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start"
+        >
           <BasicsImages />
           <BasicsLanguages />
         </div>

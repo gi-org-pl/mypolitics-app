@@ -12,7 +12,6 @@ const SURVEY_ID = "4f1e2d3c-5b6a-4798-8a9b-0c1d2e3f4a5b";
 const surveyResponse = {
   id: SURVEY_ID,
   title: "Jak oszczędzać wodę w mieście?",
-  description: "Pięć pytań o wodę.",
   isPublic: true,
   slugs: ["oszczedzanie-wody", "woda"],
   defaultLanguage: "pl",
@@ -28,7 +27,7 @@ const surveyResponse = {
 
 describe("getAdminSurvey()", () => {
   describe("given a quiz of the API", () => {
-    it("asks for every part in the language with the cookie, and reads the quiz, its description, visibility and slugs", async () => {
+    it("asks for it in the language with the cookie, and reads the quiz, its visibility and slugs", async () => {
       const adapter = vi.fn<AxiosAdapter>(createApiReply(200, surveyResponse));
 
       const outcome = await getAdminSurvey(answering(adapter), SURVEY_ID, "pl");
@@ -37,7 +36,6 @@ describe("getAdminSurvey()", () => {
         kind: "read",
         details: {
           survey: { id: SURVEY_ID, name: "Jak oszczędzać wodę w mieście?" },
-          description: "Pięć pytań o wodę.",
           isPublic: true,
           slugs: ["oszczedzanie-wody", "woda"],
         },
@@ -46,7 +44,7 @@ describe("getAdminSurvey()", () => {
       const [config] = adapter.mock.calls[0];
 
       expect(config.url).toBe(`/v1/survey/${SURVEY_ID}`);
-      expect(config.params).toEqual({ all: true, lang: "pl" });
+      expect(config.params).toEqual({ lang: "pl" });
       expect(config.withCredentials).toBe(true);
     });
   });

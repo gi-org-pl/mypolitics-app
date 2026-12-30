@@ -4,6 +4,7 @@ import chevronIcon from "@/assets/icons/chevron-down.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { TINT_CLASS_NAME, TURN_CLASS_NAME } from "@/constants/motion";
+import { EDIT_ONLY_CLASS_NAME } from "@/constants/read-only";
 import { useCategoryName } from "@/utils/editor/useCategoryName";
 import { useMenuPopover } from "@/utils/menu/useMenuPopover";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
@@ -49,7 +50,7 @@ export const AxisCategory = ({
           {name}
         </span>
         <span
-          className={`${BUTTON_ICON_MASK_CLASS_NAME} size-2.5 mask-contain ${TURN_CLASS_NAME} ${menu.isOpen ? "rotate-180" : ""}`}
+          className={`${BUTTON_ICON_MASK_CLASS_NAME} size-2.5 mask-contain ${TURN_CLASS_NAME} ${menu.isOpen ? "rotate-180" : ""} ${EDIT_ONLY_CLASS_NAME}`}
           style={getIconMaskStyle(chevronIcon)}
         />
       </button>

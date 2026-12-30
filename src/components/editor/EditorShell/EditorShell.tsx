@@ -1,16 +1,15 @@
 import { useLingui } from "@lingui/react/macro";
 
+import { EditorSheet } from "@/components/editor/EditorSheet/EditorSheet";
 import { ReviewBanner } from "@/components/editor/ReviewBanner/ReviewBanner";
 import { SubmitForReview } from "@/components/editor/SubmitForReview/SubmitForReview";
 import { GlossaryButton } from "@/components/shared/GlossaryButton/GlossaryButton";
 import { PATHS } from "@/constants/paths";
-import { getTabPanelIdentity } from "@/utils/dom/getTabPanelIdentity";
 import { EditorJumpContext } from "@/utils/editor/editorJumpContext";
 import { EditorConflictModal } from "./EditorConflictModal/EditorConflictModal";
 import { EditorLocalNotice } from "./EditorLocalNotice/EditorLocalNotice";
 import { EditorSaveStatus } from "./EditorSaveStatus/EditorSaveStatus";
 import type { EditorShellProps } from "./EditorShell.types";
-import { EditorTabs } from "./EditorTabs/EditorTabs";
 import { EditorTitle } from "./EditorTitle/EditorTitle";
 import { EditorTodo } from "./EditorTodo/EditorTodo";
 import { EditorTryLink } from "./EditorTryLink/EditorTryLink";
@@ -29,7 +28,6 @@ import { useEditorShell } from "./utils/useEditorShell";
 export const EditorShell = ({ panels }: EditorShellProps) => {
   const { t } = useLingui();
   const shell = useEditorShell();
-  const panel = getTabPanelIdentity(shell.tab);
 
   return (
     <div className="flex w-full flex-col bg-white md:rounded-3xl md:border md:border-gi-dark-ash">
@@ -91,21 +89,15 @@ export const EditorShell = ({ panels }: EditorShellProps) => {
       {shell.accountStatus === "off" && (
         <EditorLocalNotice onExport={shell.exportDraft} />
       )}
-      <EditorTabs
+      <EditorSheet
         tab={shell.tab}
         counts={shell.counts}
         onChange={shell.setTab}
-      />
-      <div
-        role="tabpanel"
-        id={panel.id}
-        aria-labelledby={panel.labelledBy}
-        className="flex flex-col gap-4 bg-gi-ash px-4 pt-4 pb-32 md:rounded-b-3xl md:p-6"
       >
         <EditorJumpContext value={shell.pendingIssue}>
           {panels[shell.tab]}
         </EditorJumpContext>
-      </div>
+      </EditorSheet>
       <EditorConflictModal
         isOpen={shell.saveStatus === "conflict"}
         isFromAccount={shell.error === "account-conflict"}
