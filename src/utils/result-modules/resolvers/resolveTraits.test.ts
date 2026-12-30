@@ -54,11 +54,29 @@ describe("resolveTraits()", () => {
     it("returns the catalogue with no earned trait", () => {
       const resolved = resolve(
         { orientationIds: ["calm", "brave"] },
-        { ...moduleQuizContext, result: { scores: {}, answers: [] } },
+        {
+          ...moduleQuizContext,
+          result: {
+            scores: {},
+            answers: [{ questionId: "q1", answerId: "q1-a2" }],
+          },
+        },
       );
 
       expect(resolved?.traits).toHaveLength(2);
       expect(resolved?.earnedIds).toEqual([]);
+    });
+  });
+
+  describe("given a result with neither answers nor scores", () => {
+    it("returns the catalogue and does not say what is earned", () => {
+      const resolved = resolve(
+        { orientationIds: ["calm", "brave"] },
+        { ...moduleQuizContext, result: { scores: {}, answers: [] } },
+      );
+
+      expect(resolved?.traits).toHaveLength(2);
+      expect(resolved).not.toHaveProperty("earnedIds");
     });
   });
 

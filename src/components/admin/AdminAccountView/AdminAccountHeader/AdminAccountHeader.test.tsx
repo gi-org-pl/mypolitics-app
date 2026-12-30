@@ -50,6 +50,9 @@ describe("<AdminAccountHeader />", () => {
       expect(
         screen.getByRole("link", { name: "Konta" }).getAttribute("href"),
       ).toBe("/admin/accounts");
+      expect(screen.getByRole("link", { name: "Konta" })).toHaveClass(
+        "hover:underline",
+      );
       expect(screen.getByRole("heading", { name: "Ala Nowak" })).toBeTruthy();
       expect(screen.getByText("ala.nowak@example.com")).toBeTruthy();
       expect(screen.getByText("Aktywne")).toBeTruthy();

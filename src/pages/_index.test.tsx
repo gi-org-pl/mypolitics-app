@@ -433,7 +433,6 @@ describe("<HomePage />", () => {
         "Masz pytanie albo pomysł na współpracę?",
       ]);
       expect(screen.queryByTestId(HERO_SKELETON)).not.toBeInTheDocument();
-      expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
       expect(screen.queryByRole("search")).not.toBeInTheDocument();
       expect(screen.queryByRole("status")).not.toBeInTheDocument();
       expect(

@@ -12,7 +12,7 @@ export const getPlayedTrait = ({
   traits,
   earnedIds,
 }: Pick<ResolvedModuleOf<"traits">, "traits" | "earnedIds">): PlayedTrait => {
-  const earned = traits.find(({ id }) => earnedIds.includes(id));
+  const earned = traits.find(({ id }) => earnedIds?.includes(id));
 
   return { orientation: earned ?? traits[0], isEarned: Boolean(earned) };
 };

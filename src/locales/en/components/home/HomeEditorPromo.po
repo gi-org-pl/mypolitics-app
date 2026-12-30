@@ -7,26 +7,53 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Twoje pytania, Twoje wyniki - dla klasy, organizacji albo znajomych. Bez kodu."
-msgstr "Your questions, your results - for a class, an organisation or friends. No code."
+msgid "<0>Raport z zebranych wyników</0> przygotujemy na życzenie."
+msgstr "We prepare a <0>report on the collected results</0> on request."
+
+#~ msgid "Twoje pytania, Twoje wyniki - dla klasy, organizacji albo znajomych. Bez kodu."
+#~ msgstr "Your questions, your results - for a class, an organisation or friends. No code."
+
+msgid "Znajomi"
+msgstr "Friends"
+
+msgid "Tempo zmian"
+msgstr "Pace of change"
+
+msgid "Zespół"
+msgstr "Team"
 
 msgid "Zrób własny quiz"
 msgstr "Make your own quiz"
 
-msgid "Rowerzysta"
-msgstr "Cyclist"
+msgid "Kto decyduje?"
+msgstr "Who decides?"
 
-msgid "Zgadzam się"
-msgstr "Agree"
+msgid "Gmina"
+msgstr "Town"
 
-msgid "Kierowca"
-msgstr "Driver"
+#~ msgid "Rowerzysta"
+#~ msgstr "Cyclist"
+
+#~ msgid "Zgadzam się"
+#~ msgstr "Agree"
+
+msgid "Klasa"
+msgstr "Class"
+
+#~ msgid "Kierowca"
+#~ msgstr "Driver"
+
+msgid "Zapytaj mieszkańców, klasę albo znajomych i sprawdźcie, kto gdzie stoi. Od zera albo z pomocą AI."
+msgstr "Ask your town, your class or your friends and see where everyone stands. From scratch or with AI."
 
 msgid "Zobacz, jak to działa"
 msgstr "See how it works"
 
+msgid "Przykładowe quizy"
+msgstr "Example quizzes"
+
 #~ msgid "Otwórz edytor"
 #~ msgstr "Open the editor"
 
-msgid "Nie zgadzam się"
-msgstr "Disagree"
+#~ msgid "Nie zgadzam się"
+#~ msgstr "Disagree"

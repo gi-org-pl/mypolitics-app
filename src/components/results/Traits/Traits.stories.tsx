@@ -184,6 +184,13 @@ export const Empty: Story = {
   },
 };
 
+// A result with neither answers nor scores to read the traits from.
+export const Unknown: Story = {
+  args: {
+    earnedIds: undefined,
+  },
+};
+
 export const EmptyForBoth: Story = {
   args: {
     earnedIds: [],

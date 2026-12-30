@@ -1,0 +1,80 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Opiekun"
+msgstr "Carer"
+
+msgid "Prosument"
+msgstr "Prosumer"
+
+msgid "Przykład: sześcioro znajomych odpowiada na pytania, a oś pokazuje, komu bliżej w góry, a komu na plażę. Czworo to Górołazi, dwoje to Plażowicze."
+msgstr "Example: six friends answer the questions and the axis shows who is closer to the mountains and who to the beach. Four are Hikers, two are Beachgoers."
+
+msgid "Innowator"
+msgstr "Innovator"
+
+msgid "Skąd energia dla naszej gminy?"
+msgstr "Where should our town get its energy?"
+
+msgid "Ekspert"
+msgstr "Expert"
+
+msgid "Górołaz"
+msgstr "Hiker"
+
+msgid "Ochocki"
+msgstr "Ochocki"
+
+msgid "Tempo zmian"
+msgstr "Pace of change"
+
+msgid "Wokulski"
+msgstr "Wokulski"
+
+msgid "Kto decyduje?"
+msgstr "Who decides?"
+
+msgid "Organizator"
+msgstr "Organiser"
+
+msgid "Jaki z Ciebie wolontariusz?"
+msgstr "What kind of volunteer are you?"
+
+msgid "Łęcka"
+msgstr "Łęcka"
+
+msgid "Przykład: sześć osób z zespołu odpowiada na pytania, a ranking pokazuje, w czym każda jest najmocniejsza. Troje to Organizatorzy, a po jednej osobie: Opiekun, Ambasador i Ekspert."
+msgstr "Example: six people from a team answer the questions and the ranking shows what each of them is strongest at. Three are Organisers, and there is one Carer, one Ambassador and one Expert."
+
+msgid "Góry czy plaża?"
+msgstr "Mountains or beach?"
+
+msgid "Kim jesteś w „Lalce”?"
+msgstr "Who are you in “The Doll”?"
+
+msgid "Plażowicz"
+msgstr "Beachgoer"
+
+msgid "Strażnik krajobrazu"
+msgstr "Landscape guardian"
+
+msgid "Przykład: sześcioro uczniów odpowiada na pytania, a quiz dopasowuje każdemu postać z „Lalki”. Po dwie osoby to Łęcka i Rzecki, po jednej Wokulski i Ochocki."
+msgstr "Example: six students answer the questions and the quiz matches each with a character from “The Doll”. Two are Łęcka, two are Rzecki, one is Wokulski and one is Ochocki."
+
+msgid "Rzecki"
+msgstr "Rzecki"
+
+msgid "Ambasador"
+msgstr "Ambassador"
+
+msgid "Przykład: sześcioro mieszkańców odpowiada na pytania, a kompas pokazuje, kto gdzie stoi. Troje to Prosumenci, a po jednej osobie: Innowator, Strażnik krajobrazu i Oszczędny praktyk."
+msgstr "Example: six residents answer the questions and the compass shows where everyone stands. Three are Prosumers, and there is one Innovator, one Landscape guardian and one Thrifty realist."
+
+msgid "Oszczędny praktyk"
+msgstr "Thrifty realist"

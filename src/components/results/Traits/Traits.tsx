@@ -15,7 +15,9 @@ import { getTraitItems } from "./utils/getTraitItems";
 // The traits a result earned, as pills. A pill opens the card of its trait,
 // the one a mark at the end of an axis opens, where the card has something to
 // offer: a description, or the comparison on a result screen that can compare
-// with the trait.
+// with the trait. When it is not known which traits the result earned, the
+// module says so and draws no pill: next to another side a pill would say that
+// the taker does not have the trait.
 export const Traits = ({
   title,
   traits,
@@ -25,6 +27,7 @@ export const Traits = ({
   onInfoClick,
 }: TraitsProps) => {
   const items = getTraitItems({ traits, earnedIds, comparison });
+  const isKnown = earnedIds !== undefined;
   const [open, setOpen] = useState<Orientation>();
   const orientationComparison = useOrientationComparison();
   const openDetails = getOrientationDetails(open);
@@ -35,7 +38,7 @@ export const Traits = ({
       onStatsClick={onStatsClick}
       onInfoClick={onInfoClick}
     >
-      {items.length > 0 ? (
+      {isKnown && items.length > 0 ? (
         <ul className="flex min-w-0 flex-wrap gap-2.5">
           {items.map(({ orientation, holder }) => {
             const details = getOrientationDetails(orientation);
@@ -61,7 +64,14 @@ export const Traits = ({
         </ul>
       ) : (
         <p className="text-base leading-5 text-gi-primary">
-          <Trans>Brak zdobytych cech</Trans>
+          {isKnown ? (
+            <Trans>Brak zdobytych cech</Trans>
+          ) : (
+            <Trans>
+              Nie wiadomo, jakie cechy ma ten wynik. Brakuje w nim zapisanych
+              odpowiedzi.
+            </Trans>
+          )}
         </p>
       )}
       {open && openDetails && (
