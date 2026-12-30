@@ -11,6 +11,7 @@ import type { AdminOutletContext } from "@/types/admin";
 import { canManageAccounts } from "@/utils/admin/access/canManageAccounts";
 import { toAdminRefusal } from "@/utils/admin/access/toAdminRefusal";
 import { useAdminRefusal } from "@/utils/admin/access/useAdminRefusal";
+import { useAdminQuizPart } from "@/utils/admin/quizzes/quiz-part/useAdminQuizPart";
 import { useAdminQuizType } from "@/utils/admin/quizzes/quiz-type/useAdminQuizType";
 import { useQuizVersions } from "@/utils/admin/quizzes/quiz-versions/useQuizVersions";
 import { useAdminQuiz } from "@/utils/admin/quizzes/useAdminQuiz";
@@ -20,6 +21,7 @@ import { useAdminQuizTags } from "@/utils/admin/quizzes/useAdminQuizTags";
 import { useHeroElsewhere } from "@/utils/admin/quizzes/useHeroElsewhere";
 import { useQuizOwner } from "@/utils/admin/quizzes/useQuizOwner";
 import { useSaveQuizTags } from "@/utils/admin/quizzes/useSaveQuizTags";
+import { useProjectStatistics } from "@/utils/admin/statistics/project-statistics/useProjectStatistics";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 
 export const meta = ({ matches, params }: MetaArgs) =>
@@ -51,12 +53,14 @@ export default function AdminQuizRoute() {
 }
 
 // Mounted per quiz: a notice, an open dialog, a save that waits or an answer
-// that comes late stays with the quiz it belongs to.
+// that comes late stays with the quiz it belongs to. How much the quiz is
+// solved is read once its tab is open.
 function QuizReviewPage({ surveyId }: { surveyId: string }) {
   const { i18n } = useLingui();
   const canAssignOwner = canManageAccounts(
     useOutletContext<AdminOutletContext | undefined>()?.account,
   );
+  const [part] = useAdminQuizPart();
   const quiz = useAdminQuiz(surveyId, i18n.locale);
   const actions = useAdminQuizActions({
     surveyId,
@@ -97,6 +101,11 @@ function QuizReviewPage({ surveyId }: { surveyId: string }) {
       : undefined,
     quiz.state.kind === "ready" ? quiz.state.status : undefined,
   );
+  const statistics = useProjectStatistics(
+    quiz.state.kind === "ready" && part === "statistics"
+      ? { projectId: quiz.state.details.survey.projectId }
+      : undefined,
+  );
   const { dialog } = actions;
 
   useAdminRefusal(
@@ -110,6 +119,7 @@ function QuizReviewPage({ surveyId }: { surveyId: string }) {
     <>
       <AdminQuizReview
         state={quiz.state}
+        statistics={{ state: statistics.state, onRetry: statistics.retry }}
         notice={actions.notice}
         versions={versions}
         tags={tags.tags}

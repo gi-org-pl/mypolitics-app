@@ -7,6 +7,9 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+msgid "Statystyki"
+msgstr "Statistics"
+
 msgid "Ustawienia"
 msgstr "Settings"
 

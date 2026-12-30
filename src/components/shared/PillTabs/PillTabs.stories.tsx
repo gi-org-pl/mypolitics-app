@@ -20,6 +20,12 @@ const LONG: PillTab[] = [
   { value: "story-long-second", label: "Z orientacją tego quizu" },
 ];
 
+const SHORT: PillTab[] = [
+  { value: "story-short-first", label: "Ustawienia" },
+  { value: "story-short-second", label: "Wyniki" },
+  { value: "story-short-third", label: "Statystyki" },
+];
+
 const meta = {
   title: "Shared/PillTabs",
   component: PillTabs,
@@ -52,6 +58,10 @@ export const Views: Story = {
 
 export const LongLabels: Story = {
   args: { tabs: LONG, value: LONG[0].value },
+};
+
+export const Compact: Story = {
+  args: { tabs: SHORT, value: SHORT[2].value, isCompact: true },
 };
 
 export const Narrow: Story = {
