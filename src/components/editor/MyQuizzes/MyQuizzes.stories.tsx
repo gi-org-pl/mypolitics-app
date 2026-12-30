@@ -23,6 +23,9 @@ const meta = {
       exportFile: fn(async () => true),
       remove: fn(async () => true),
       withdrawDraft: fn(async () => true),
+      checkDraft: fn(async () => ({ blockingCount: 0, needsChoice: false })),
+      sendDraft: fn(async () => true),
+      checkAccount: fn(async () => "signed-in" as const),
       changeStatus: fn(async () => ({
         ok: true as const,
         status: "READY_FOR_REVIEW" as const,

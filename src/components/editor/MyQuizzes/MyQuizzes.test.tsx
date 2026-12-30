@@ -50,6 +50,9 @@ const createOperations = (
     reviewNote: null,
   }),
   deleteQuiz: vi.fn().mockResolvedValue({ ok: true }),
+  checkDraft: vi.fn(),
+  sendDraft: vi.fn(),
+  checkAccount: vi.fn(),
   importFile: vi.fn().mockResolvedValue({ ok: false, error: "not-json" }),
   ...overrides,
 });

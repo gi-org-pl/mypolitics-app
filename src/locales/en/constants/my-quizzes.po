@@ -25,6 +25,9 @@ msgstr "Removed"
 msgid "Ten plik zapisała nowsza wersja edytora. Odśwież stronę i spróbuj jeszcze raz."
 msgstr "This file was saved by a newer version of the editor. Refresh the page and try again."
 
+msgid "Sprawdź połączenie z internetem i spróbuj ponownie."
+msgstr "Check your internet connection and try again."
+
 msgid "Nie możesz wycofać tego quizu ze sprawdzania."
 msgstr "You cannot withdraw this quiz from review."
 
@@ -111,6 +114,9 @@ msgstr "Recently changed"
 
 msgid "Odśwież stronę i spróbuj jeszcze raz. Te pliki zapisała nowsza wersja edytora: {names}"
 msgstr "Refresh the page and try again. These files were saved by a newer version of the editor: {names}"
+
+msgid "Quiz zmienił się na innym urządzeniu"
+msgstr "The quiz changed on another device"
 
 msgid "To nie są quizy z edytora: {names}"
 msgstr "These are not quizzes from the editor: {names}"

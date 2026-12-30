@@ -12,6 +12,7 @@ import type {
 import { useDeleteConfirmation } from "@/utils/editor/useDeleteConfirmation";
 import { getMyQuizKey } from "@/utils/my-quizzes/getMyQuizKey";
 
+import { toStatusChangeOutcome } from "./toStatusChangeOutcome";
 import { useMyQuizTask } from "./useMyQuizTask";
 import { useStatusOverrides } from "./useStatusOverrides";
 
@@ -112,21 +113,12 @@ export const useMyQuizHandlers = ({
     ): Promise<MyQuizTaskOutcome> => {
       const changed = await operations.changeStatus(quiz.id, status);
 
-      if (changed.ok) {
-        record(quiz.id, changed);
-        return true;
-      }
-      if (changed.error === "conflict") {
-        onStale();
-        return true;
-      }
-      if (changed.error === "signed-out") onStale();
+      const { outcome, isStale } = toStatusChangeOutcome(changed);
 
-      return changed.error === "signed-out" ||
-        changed.error === "forbidden" ||
-        changed.error === "not-ready"
-        ? changed.error
-        : false;
+      if (changed.ok) record(quiz.id, changed);
+      if (isStale) onStale();
+
+      return outcome;
     };
     const runOn = (
       quiz: Pick<MyQuiz, "source" | "id">,
