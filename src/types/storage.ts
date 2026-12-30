@@ -7,3 +7,10 @@ export interface JsonStorage<Value> {
   setItem: (key: string, value: Value) => void;
   removeItem: (key: string) => void;
 }
+
+// A yes or no kept in the browser, for `useSyncExternalStore`.
+export interface StoredFlag {
+  get: () => boolean;
+  set: (value: boolean) => void;
+  subscribe: (onChange: () => void) => () => void;
+}

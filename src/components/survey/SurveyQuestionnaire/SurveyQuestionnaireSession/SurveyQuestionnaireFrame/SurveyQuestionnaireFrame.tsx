@@ -35,7 +35,7 @@ export const SurveyQuestionnaireFrame = ({
       data-locked={isLocked}
       onClickCapture={isLocked ? cancelEvent : undefined}
       onKeyDownCapture={isLocked ? cancelEvent : undefined}
-      className="flex w-full flex-col gap-4 data-[locked=true]:pointer-events-none"
+      className="relative flex w-full flex-col gap-4 data-[locked=true]:pointer-events-none"
     >
       <div ref={topRef} className="flex w-full scroll-mt-10 flex-col">
         <AnimatedHeight>

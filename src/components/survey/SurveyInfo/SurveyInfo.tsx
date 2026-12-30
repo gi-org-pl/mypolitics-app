@@ -1,5 +1,6 @@
 import { canHaveCheckpoints } from "@/utils/checkpoint/engine/canHaveCheckpoints";
 import { useSurveySession } from "@/utils/survey/session/useSurveySession";
+import { useCanSwipe } from "@/utils/survey/swipe/useCanSwipe";
 
 import { INFO_PHASES } from "./SurveyInfo.constants";
 import type { SurveyInfoProps } from "./SurveyInfo.types";
@@ -11,8 +12,8 @@ import { useSavedStatus } from "./utils/useSavedStatus";
 
 // The quiet line under the card of the questionnaire, while questions are
 // asked: whether the answers are saved, the key that shows the shortcuts, and
-// the options of the quiz. The checkpoints are the only option, so a quiz too
-// short to have one has no options.
+// the options of the quiz: the checkpoints where the quiz is long enough for
+// one, and answering by swiping where the quiz and the device have it.
 //
 // The line is as high as two lines of text from the start, so a longer text
 // of the save moves nothing.
@@ -21,7 +22,9 @@ export const SurveyInfo = ({ survey }: SurveyInfoProps) => {
     useSurveySession(survey);
   const status = useSavedStatus(survey, session);
   const notice = useSavedNotice(status, session.entries.length);
-  const hasOptions = canHaveCheckpoints(survey);
+  const hasCheckpoints = canHaveCheckpoints(survey);
+  const canSwipe = useCanSwipe(survey);
+  const hasOptions = hasCheckpoints || canSwipe;
 
   if (!INFO_PHASES.includes(session.phase)) return null;
 
@@ -36,6 +39,8 @@ export const SurveyInfo = ({ survey }: SurveyInfoProps) => {
         <SurveyShortcutNote />
         {hasOptions && (
           <SurveyOptions
+            hasCheckpoints={hasCheckpoints}
+            canSwipe={canSwipe}
             areCheckpointsOn={!session.areCheckpointsOff}
             onCheckpointsChange={(areOn) =>
               areOn ? turnCheckpointsOn() : turnCheckpointsOff()

@@ -1,15 +1,21 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { SWIPE_OFF_STORAGE_KEY } from "@/constants/storage";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { SurveyOptionsDialog } from "./SurveyOptionsDialog";
 
-const renderDialog = (areCheckpointsOn = true) => {
+const renderDialog = (areCheckpointsOn = true, canSwipe = false) => {
   const props = { onCheckpointsChange: vi.fn(), onClose: vi.fn() };
 
   renderWithI18n(
-    <SurveyOptionsDialog areCheckpointsOn={areCheckpointsOn} {...props} />,
+    <SurveyOptionsDialog
+      hasCheckpoints
+      areCheckpointsOn={areCheckpointsOn}
+      canSwipe={canSwipe}
+      {...props}
+    />,
   );
 
   return props;
@@ -32,6 +38,21 @@ describe("<SurveyOptionsDialog />", () => {
 
     expect(onCheckpointsChange).toHaveBeenCalledWith(false);
     expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("switches answering by swiping off, for good", () => {
+    renderDialog(true, true);
+
+    const swipe = screen.getByRole("switch", {
+      name: "Odpowiadanie przesunięciem",
+    });
+
+    expect(swipe).toBeChecked();
+
+    fireEvent.click(swipe);
+
+    expect(swipe).not.toBeChecked();
+    expect(localStorage.getItem(SWIPE_OFF_STORAGE_KEY)).toBe("true");
   });
 
   it.each([

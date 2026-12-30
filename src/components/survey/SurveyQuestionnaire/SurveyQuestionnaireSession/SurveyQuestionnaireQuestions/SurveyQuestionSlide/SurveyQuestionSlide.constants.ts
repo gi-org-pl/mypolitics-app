@@ -9,7 +9,7 @@ export const QUESTION_SLIDE_MS = 300;
 // questionnaire. The duration is a style: a class name cannot be built from a
 // number.
 export const BUBBLE_CLASS_NAME =
-  "w-full transition-[translate,opacity] ease-in-out motion-reduce:transition-none";
+  "w-full transition-[translate,opacity] ease-in-out in-data-swiped:transition-none motion-reduce:transition-none";
 
 // Where the new question comes from: the side the taker is moving to.
 export const ARRIVING_CLASS_NAME: Record<QuestionSlideDirection, string> = {

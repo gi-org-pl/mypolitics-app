@@ -76,13 +76,16 @@ export function SurveyAnswer({
       tabIndex={radio && !radio.isFocusable ? -1 : undefined}
       onClick={handleClick}
       style={style}
+      data-answer-type={type}
       className={twMerge(
         "relative flex min-h-14 w-full cursor-pointer items-center gap-3 overflow-hidden rounded-3xl border p-[15px] text-left transition-colors select-none enabled:hover:bg-gi-ash disabled:cursor-default",
         "font-roboto text-base font-bold",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gi-primary",
         bgClass,
         textClass,
-        isSelected ? "border-gi-dark-gray" : "border-gi-dark-ash",
+        isSelected
+          ? "border-gi-dark-gray"
+          : "border-gi-dark-ash data-armed:border-gi-dark-gray",
         animationPhase && "pointer-events-none",
       )}
     >
@@ -97,7 +100,7 @@ export function SurveyAnswer({
             clipPath:
               animationPhase === "expanding"
                 ? "circle(var(--size) at var(--cx) var(--cy))"
-                : "circle(0px at var(--cx) var(--cy))",
+                : "circle(calc(var(--size) * var(--answer-fill, 0)) at var(--cx) var(--cy))",
             transition:
               animationPhase === "expanding"
                 ? `clip-path ${CLICK_ANIMATION_MS}ms ease-out`

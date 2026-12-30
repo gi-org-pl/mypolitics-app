@@ -7,8 +7,10 @@ const meta = {
   title: "Survey/SurveyInfo/SurveyOptionsDialog",
   component: SurveyOptionsDialog,
   args: {
+    hasCheckpoints: true,
     areCheckpointsOn: true,
     onCheckpointsChange: fn(),
+    canSwipe: false,
     onClose: fn(),
   },
 } satisfies Meta<typeof SurveyOptionsDialog>;
@@ -20,3 +22,5 @@ type Story = StoryObj<typeof meta>;
 export const CheckpointsOn: Story = {};
 
 export const CheckpointsOff: Story = { args: { areCheckpointsOn: false } };
+
+export const WithSwiping: Story = { args: { canSwipe: true } };
