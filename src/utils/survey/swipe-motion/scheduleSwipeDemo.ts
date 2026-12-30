@@ -1,7 +1,6 @@
 import { SWIPE_DEMO_DELAY_MS } from "@/constants/survey-swipe";
 import type { SwipeMotion } from "@/types/survey-swipe";
 import { isBehindDialog } from "@/utils/survey/shortcuts/isBehindDialog";
-
 import { isSwipeLocked } from "@/utils/survey/swipe/isSwipeLocked";
 import { swipeDemoSeenFlag } from "@/utils/survey/swipe/swipeFlags";
 

@@ -8,5 +8,5 @@ export const canShowSwipeGlass = (): boolean =>
   !isMotionReduced() &&
   !window.matchMedia(REDUCED_TRANSPARENCY_QUERY).matches &&
   ["backdrop-filter", "-webkit-backdrop-filter"].some((property) =>
-    window.CSS?.supports(property, "blur(1px)"),
+    window.CSS?.supports?.(property, "blur(1px)"),
   );

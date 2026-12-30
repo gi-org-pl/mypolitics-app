@@ -17,9 +17,9 @@ import type {
   SwipeGlowTarget,
 } from "@/types/survey-swipe-glow";
 import { isMotionReduced } from "@/utils/motion/isMotionReduced";
-
 import { createFrameLoop } from "@/utils/survey/swipe-motion/createFrameLoop";
 import { stepSpring } from "@/utils/survey/swipe-motion/stepSpring";
+
 import { drawSwipeGlow } from "./drawSwipeGlow";
 import { getStillSwipeGlow } from "./getStillSwipeGlow";
 import { toSwipeGlow } from "./toSwipeGlow";
