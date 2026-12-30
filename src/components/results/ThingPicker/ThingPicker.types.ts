@@ -6,6 +6,8 @@ export interface PickerThing
   id: string;
   name: string;
   label?: string; // what a screen reader reads, when the look says more than the name
+  number?: number; // drawn in the colour in place of the picture
+  hasPicture?: boolean; // false = the name stands alone. Default true
   isMissing?: boolean; // the result does not have it. Default false
 }
 

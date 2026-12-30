@@ -24,11 +24,12 @@ const orientationId = (name: string): string => {
 };
 
 export const COMPASS_RESULT_ID = "6b2e9c1a-3d4f-4a8b-9c7e-1f2a3b4c5d6e";
+export const COMPASS_TITLE = "Kompas poglądów";
 export const COMPASS_AXIS_NAMES = {
   horizontal: "gospodarczo",
   vertical: "światopoglądowo",
 };
-// What the zoomed map of the dialog says, arrow by arrow.
+// What the map of the dialog says, arrow by arrow.
 export const COMPASS_MAP_DESCRIPTION =
   "1. Gospodarka: wyraźnie w lewo. 2. Światopogląd: wyraźnie w dół.";
 
@@ -107,7 +108,10 @@ export const compassSectionsFixture = [
       "b1c2d3e4-0004-4f5a-9b8c-7d6e5f4a3b2c",
     ],
     config: [],
-    copies: [{ key: "description", value: "Kompas dwuosiowy." }],
+    copies: [
+      { key: "title", value: COMPASS_TITLE },
+      { key: "description", value: "Kompas dwuosiowy." },
+    ],
   },
 ];
 

@@ -61,7 +61,6 @@ const renderAction = (
 export const ModuleWrapper = ({
   title,
   ariaLabel,
-  actions = [],
   onStatsClick,
   onInfoClick,
   children,
@@ -72,9 +71,7 @@ export const ModuleWrapper = ({
   const textTitle = typeof title === "string" ? toSingleLine(title) : "";
   const hasTextTitle = textTitle !== "";
   const hasComponentTitle = typeof title !== "string" && !isEmptyNode(title);
-  const hasActions = Boolean(
-    frame || actions.length > 0 || onStatsClick || onInfoClick,
-  );
+  const hasActions = Boolean(frame || onStatsClick || onInfoClick);
   const hasHeader = hasTextTitle || hasComponentTitle || hasActions;
   const hasBody = !isEmptyNode(children);
 
@@ -111,7 +108,6 @@ export const ModuleWrapper = ({
             {!frame && hasActions && (
               <div className="ml-auto flex shrink-0 gap-2">
                 {[
-                  ...actions,
                   ...(onStatsClick
                     ? [
                         {

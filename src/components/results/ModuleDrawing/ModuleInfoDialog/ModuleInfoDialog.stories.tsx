@@ -13,6 +13,11 @@ import {
   OTHER_AXIS_SOURCE,
   UNANSWERED_AXIS_SOURCE,
 } from "@/utils/module-scene/axisSource.fixtures";
+import {
+  COMPASS_SOURCE,
+  OTHER_COMPASS_SOURCE,
+  SOURCE_COMPASS,
+} from "@/utils/module-scene/compassSource.fixtures";
 import { QuizVoiceContext } from "@/utils/module-scene/quizVoiceContext";
 import {
   OTHER_RANKING_SOURCE,
@@ -86,7 +91,7 @@ const meta = {
   title: "Results/ModuleInfoDialog",
   component: ModuleInfoDialog,
   args: {
-    module: describeModule(SCENE_COMPASS, DESCRIPTIONS.compass),
+    module: describeModule(SOURCE_COMPASS, DESCRIPTIONS.compass),
     isOpen: true,
     onClose: fn(),
   },
@@ -96,27 +101,52 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Compass: Story = {};
+export const Compass: Story = { render: renderOver(COMPASS_SOURCE) };
+
+// One category of questions: its arrow and its answers alone.
+export const CompassCategory: Story = {
+  ...Compass,
+  play: async () => {
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Transport" }),
+    );
+  },
+};
+
+// Somebody else's result shows the way of the point, never the answers.
+export const CompassOfSomebodyElse: Story = {
+  render: renderOver(OTHER_COMPASS_SOURCE),
+};
+
+// The place alone: nobody knows which answers led to it.
+export const CompassWithoutAnswers: Story = {
+  args: { module: describeModule(SCENE_COMPASS, DESCRIPTIONS.compass) },
+};
 
 export const CompassShortDescription: Story = {
-  args: { module: describeModule(SCENE_COMPASS, DESCRIPTIONS.short) },
+  ...Compass,
+  args: { module: describeModule(SOURCE_COMPASS, DESCRIPTIONS.short) },
 };
 
 export const CompassLongDescription: Story = {
-  args: { module: describeModule(SCENE_COMPASS, DESCRIPTIONS.long) },
+  ...Compass,
+  args: { module: describeModule(SOURCE_COMPASS, DESCRIPTIONS.long) },
 };
 
 // On the results of a quiz the words are its author's, under their name.
 export const CompassNamedAuthor: Story = {
   render: (args) => (
-    <QuizVoiceContext value={{ name: "Miasto dla ludzi" }}>
-      <ModuleInfoDialog {...args} />
-    </QuizVoiceContext>
+    <ResultSourceContext value={COMPASS_SOURCE}>
+      <QuizVoiceContext value={{ name: "Miasto dla ludzi" }}>
+        <ModuleInfoDialog {...args} />
+      </QuizVoiceContext>
+    </ResultSourceContext>
   ),
 };
 
 export const CompassWithoutDescription: Story = {
-  args: { module: describeModule(SCENE_COMPASS) },
+  ...Compass,
+  args: { module: describeModule(SOURCE_COMPASS) },
 };
 
 export const DoubleAxis: Story = {

@@ -16,9 +16,9 @@ import { getCompassAxes } from "@/utils/running-state/compass/getCompassAxes";
 // The map is given the labels and the colours its record sets, each by the
 // name behind the prefix of its key, and - when the result has answers - how
 // those answers built the position (`toNolanContributions`), weighed by the
-// categories the taker prioritised, for the dialog that explains it, and
-// the uncertainty region of the position (`toNolanRegion`), which the map
-// draws in place of its halo. Both are computed here, once per result.
+// categories the taker prioritised, for the scene that explains it, and
+// the uncertainty region of the position (`toNolanRegion`), which the map of
+// the card draws in place of its halo. Both are computed here, once per result.
 export const resolveNolanChart: ModuleResolver<"nolan_chart"> = (
   record,
   context,
@@ -41,7 +41,6 @@ export const resolveNolanChart: ModuleResolver<"nolan_chart"> = (
           compassSurvey,
           result.answers,
           result.prioritizedCategoryIds ?? [],
-          region ?? [],
         )
       : undefined;
 
