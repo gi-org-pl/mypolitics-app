@@ -14,7 +14,7 @@ const HOW_IT_WORKS_PATH = "/how-it-works";
 const TITLE = "Jak działa algorytm myPolitics";
 const SAMPLE_NOTE = "Przykładowe odpowiedzi";
 const OWN_NOTE = "Twoje odpowiedzi";
-// The scenes that say whose answers they draw.
+// The scenes that tell a screen reader whose answers they draw.
 const DRAWN_SCENE_COUNT = 5;
 // The character of the sample answers, then of the reader's: for the sea and
 // for the peace and quiet, with the last question skipped.
@@ -66,6 +66,23 @@ test.describe("Feature: How a result is calculated", () => {
         await expect(getMatch(page)).toHaveText(SAMPLE_MATCH);
       });
 
+      await test.step("When they mark a second topic as important", async () => {
+        const scene = getScene(page, "Tematy mają swoją wagę");
+
+        await expect(scene.getByText("3 punkty", { exact: true })).toHaveCount(
+          1,
+        );
+        await scene.getByRole("button", { name: "Tempo", exact: true }).click();
+      });
+
+      await test.step("Then the answer in it is worth more points too", async () => {
+        await expect(
+          getScene(page, "Tematy mają swoją wagę").getByText("3 punkty", {
+            exact: true,
+          }),
+        ).toHaveCount(2);
+      });
+
       await test.step("When they answer its five questions", async () => {
         const scene = getScene(page, "Odpowiedź daje punkty");
 
@@ -91,7 +108,7 @@ test.describe("Feature: How a result is calculated", () => {
           .click();
       });
 
-      await test.step("Then the first scene has the changed answer too", async () => {
+      await test.step("Then the example quiz has the changed answer too", async () => {
         await expect(
           getScene(page, "Dwie osie tworzą kompas").getByRole("button", {
             name: "Częściowo przeciw",

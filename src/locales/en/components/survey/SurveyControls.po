@@ -10,6 +10,9 @@ msgstr ""
 msgid "Pozostałe pytania w kategorii: {count}"
 msgstr "Questions left in the category: {count}"
 
+msgid "Dane usunięte. Zapytamy o nie na końcu quizu."
+msgstr "Your data is removed. We will ask for it at the end of the quiz."
+
 msgid "Czy na pewno chcesz rozpocząć quiz {quizName} od nowa? Twoje odpowiedzi nie zostaną zapisane."
 msgstr "Are you sure you want to start the quiz {quizName} over? Your answers will not be saved."
 
@@ -18,6 +21,18 @@ msgstr "Start over?"
 
 msgid "Zamknij okno"
 msgstr "Close dialog"
+
+msgid "Checkpointy między pytaniami"
+msgstr "Checkpoints between questions"
+
+msgid "Odpowiadanie przesunięciem"
+msgstr "Answering by swiping"
+
+msgid "Opcje quizu"
+msgstr "Quiz options"
+
+msgid "Opcje"
+msgstr "Options"
 
 msgid "Resetuj quiz"
 msgstr "Reset quiz"
@@ -30,6 +45,12 @@ msgstr "Previous question"
 
 msgid "Czy na pewno chcesz rozpocząć quiz od nowa? Twoje odpowiedzi nie zostaną zapisane."
 msgstr "Are you sure you want to start the quiz over? Your answers will not be saved."
+
+msgid "Usuń dane"
+msgstr "Remove the data"
+
+msgid "Twoje dane w tej przeglądarce"
+msgstr "Your data in this browser"
 
 #~ msgid "Zamknij"
 #~ msgstr "Close"

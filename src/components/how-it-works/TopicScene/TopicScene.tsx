@@ -40,7 +40,7 @@ export const TopicScene = ({ quiz, answers, isOwn }: TopicSceneProps) => {
       headingId={headingId}
       title={<Trans>Ważny temat waży więcej</Trans>}
       sentence={
-        <Trans>Odpowiedzi z wybranego tematu mocniej wpływają na wynik.</Trans>
+        <Trans>Wybór ważnych tematów ma wpływ na wynik w punktacji.</Trans>
       }
       control={
         <div className="w-full lg:max-w-sm">

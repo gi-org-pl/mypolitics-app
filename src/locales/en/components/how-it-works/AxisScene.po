@@ -7,8 +7,8 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Obie strony dzielą się jednym paskiem i razem mają 100%."
-msgstr "Both sides share one bar, and together they have 100%."
+#~ msgid "Obie strony dzielą się jednym paskiem i razem mają 100%."
+#~ msgstr "Both sides share one bar, and together they have 100%."
 
 msgid "Na osi"
 msgstr "On the axis"
@@ -16,5 +16,11 @@ msgstr "On the axis"
 msgid "Osobno"
 msgstr "Separately"
 
-msgid "Dwie strony tworzą oś"
-msgstr "Two sides make an axis"
+msgid "Dwie orientacje tworzą oś"
+msgstr "Two orientations make an axis"
+
+#~ msgid "Dwie strony tworzą oś"
+#~ msgstr "Two sides make an axis"
+
+msgid "Obie orientacje dzielą się jednym paskiem i razem mają 100%."
+msgstr "Both orientations share one bar, and together they have 100%."

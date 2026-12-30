@@ -344,6 +344,10 @@ describe("<SurveyPage />", () => {
       };
 
       const openOptions = async () => {
+        // The frame takes no press while its content changes.
+        await waitFor(() =>
+          expect(document.querySelector("[data-locked=false]")).not.toBeNull(),
+        );
         fireEvent.click(screen.getByRole("button", { name: "Opcje" }));
 
         return screen.findByRole(

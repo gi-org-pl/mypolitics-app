@@ -12,6 +12,14 @@ import type {
 } from "@/types/survey";
 import { getResultLinkUrl } from "@/utils/survey/email-capture/getResultLinkUrl";
 
+// The phases with questions to come: there is progress to save, and there are
+// options to choose about.
+export const INFO_PHASES: readonly SurveyPhase[] = [
+  "category-select",
+  "questions",
+  "checkpoints",
+];
+
 // The phases of a session, in their fixed order.
 export const SURVEY_PHASES: readonly SurveyPhase[] = [
   "category-select",

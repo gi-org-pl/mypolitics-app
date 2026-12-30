@@ -2,6 +2,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { HOLIDAY_AXES, HOLIDAY_SCALE } from "@/constants/how-it-works";
+import { ANSWER_STEPS } from "@/constants/quiz-draft";
 import { getAxisShares } from "@/utils/axis/getAxisShares";
 import { getHolidayResult } from "@/utils/how-it-works/getHolidayResult";
 import { getMatchBand } from "@/utils/results/getMatchBand";
@@ -29,17 +30,22 @@ describe("<HowItWorksRules />", () => {
   });
 
   describe("given what a rule says", () => {
-    it("gives 2 points for strongly and 1 for somewhat", () => {
+    it("gives 2 points for strongly and 1 for somewhat, as a new question does", () => {
       expect(open("Ile punktów daje odpowiedź?")).toContain(
-        "„zdecydowanie” daje 2 punkty, a „częściowo” 1 punkt",
+        "„zdecydowanie” domyślnie daje 2 punkty, a „częściowo” 1 punkt",
       );
       expect(HOLIDAY_SCALE.map(({ weight }) => weight)).toEqual([2, 1, 1, 2]);
+      expect(
+        Object.values(ANSWER_STEPS).map(({ defaultWeight }) => defaultWeight),
+      ).toEqual([2, 1, 1, 2]);
     });
 
     it("lowers percents for every skipped question", () => {
       const { quiz, answers, result } = createHolidayExample();
 
-      expect(open("Co z pominiętym pytaniem?")).toContain("niższe procenty");
+      expect(open("Co z pominiętym pytaniem?")).toContain(
+        "tym niższy otrzymasz wynik procentowy",
+      );
       expect(
         getHolidayResult(quiz, { ...answers, trail: null }).climber.value,
       ).toBeLessThan(result.climber.value);
