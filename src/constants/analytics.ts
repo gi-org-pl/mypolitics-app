@@ -9,9 +9,11 @@ export const GTM_ID: string | undefined = toGtmId(import.meta.env.VITE_GTM_ID);
 export const GTM_SCRIPT_ID = "mypolitics-gtm";
 
 // The kinds of tags and variables Google Tag Manager may not run on the site,
-// whatever its container holds: everything that is not Google's own. Such a
+// though its container holds them. Everything that is not Google's own: such a
 // script can read the address of a result as it is, and need not follow Consent
-// Mode. The names are Google's ("Restrict tag deployment").
+// Mode. And Google's Conversion Linker (`gclidw`): it sends the address of the
+// page as the browser has it, not the `page_location` the app sets. The names
+// are Google's ("Restrict tag deployment").
 export const GTM_BLOCKLIST: string[] = [
   "customScripts",
   "customPixels",
@@ -19,6 +21,7 @@ export const GTM_BLOCKLIST: string[] = [
   "nonGooglePixels",
   "nonGoogleIframes",
   "sandboxedScripts",
+  "gclidw",
 ];
 
 // The cookies of Google Analytics, removed when "Google Analytics 4" is

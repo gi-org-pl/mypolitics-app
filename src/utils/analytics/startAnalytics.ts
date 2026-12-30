@@ -9,7 +9,8 @@ import { toConsentModeUpdate } from "./toConsentModeUpdate";
 // or Ads by Google. Consent Mode v2 is set first, everything denied, and
 // then granted as the person chose (`toConsentModeUpdate`). The address and
 // the referrer are set as analytics may see them (`toAnalyticsLocation`), and
-// the container may run only Google's own tags (`GTM_BLOCKLIST`).
+// the container may not run the tags that read the address themselves
+// (`GTM_BLOCKLIST`).
 // GTM is loaded once per page; a later call, after a change of the choice,
 // only updates the consent.
 export const startAnalytics = (
