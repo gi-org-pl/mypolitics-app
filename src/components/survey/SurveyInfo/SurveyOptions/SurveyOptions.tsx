@@ -7,6 +7,7 @@ import { ErrorBoundary } from "@/components/shared/ErrorBoundary/ErrorBoundary";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
+import { INFO_ICON_CLASS_NAME } from "../SurveyInfo.constants";
 import { BUTTON_CLASS_NAME } from "./SurveyOptions.constants";
 import type { SurveyOptionsProps } from "./SurveyOptions.types";
 import { isOptionsDialogLoadError } from "./utils/isOptionsDialogLoadError";
@@ -47,7 +48,7 @@ export const SurveyOptions = (options: SurveyOptionsProps) => {
         <span className="flex items-center gap-2">
           <span
             aria-hidden="true"
-            className={`${BUTTON_ICON_MASK_CLASS_NAME} size-4 mask-contain`}
+            className={`${BUTTON_ICON_MASK_CLASS_NAME} size-4 ${INFO_ICON_CLASS_NAME} mask-contain`}
             style={getIconMaskStyle(cogIcon)}
           />
           <Trans>Opcje</Trans>
