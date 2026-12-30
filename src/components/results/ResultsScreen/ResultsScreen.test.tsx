@@ -403,7 +403,9 @@ describe("<ResultsScreen />", () => {
       expect(within(dialog).getByText(PARTIES_DESCRIPTION)).toBeVisible();
       expect(dialog).toContainElement(document.activeElement as HTMLElement);
 
-      fireEvent.click(within(dialog).getByRole("button", { name: "Zamknij" }));
+      fireEvent.click(
+        within(dialog).getByRole("button", { name: "Zamknij okno" }),
+      );
 
       expect(action).toHaveFocus();
     });

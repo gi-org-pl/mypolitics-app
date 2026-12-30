@@ -1,11 +1,12 @@
-import { Button, Modal } from "@gi-org-pl/athena";
+import { Modal } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 import { RankedRow } from "@/components/results/RankedRow/RankedRow";
 import { DialogPortal } from "@/components/shared/DialogPortal/DialogPortal";
-import { TALL_BUTTON_CLASS_NAME } from "@/constants/button";
 import {
   INFO_DIALOG_CLASS_NAME,
+  INFO_DIALOG_SHEET_CLASS_NAME,
+  INFO_DIALOG_STICKY_HEADER_CLASS_NAME,
   INFO_DIALOG_TEXT_CLASS_NAME,
   INFO_DIALOG_TITLE_CLASS_NAME,
 } from "@/constants/dialog";
@@ -52,21 +53,11 @@ export const NolanSideDialog = ({
         isOpen={isOpen}
         onClose={onClose}
         aria-describedby={descriptionId}
-        className={INFO_DIALOG_CLASS_NAME}
+        className={`${INFO_DIALOG_CLASS_NAME} ${INFO_DIALOG_SHEET_CLASS_NAME} ${INFO_DIALOG_STICKY_HEADER_CLASS_NAME}`}
         title={
           <span className={INFO_DIALOG_TITLE_CLASS_NAME}>
             {i18n._(SIDE_TITLES[direction][side])}
           </span>
-        }
-        actions={
-          <Button
-            type="primary"
-            variant="primary"
-            onClick={onClose}
-            className={TALL_BUTTON_CLASS_NAME}
-          >
-            {t`Zamknij`}
-          </Button>
         }
       >
         <div className="flex w-full min-w-0 flex-col gap-4">

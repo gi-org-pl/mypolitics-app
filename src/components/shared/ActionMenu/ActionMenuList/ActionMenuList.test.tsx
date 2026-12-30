@@ -3,18 +3,18 @@ import { createRef } from "react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
-import type { MyQuizLayout } from "@/types/my-quizzes";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import { MyQuizMenuList } from "./MyQuizMenuList";
+import type { ActionMenuLayout } from "../ActionMenu.types";
+import { ActionMenuList } from "./ActionMenuList";
 
-const render = (layout: MyQuizLayout) => {
+const render = (layout: ActionMenuLayout, isFromStart?: boolean) => {
   const onClose = vi.fn();
   const menuRef = createRef<HTMLDivElement>();
 
   renderWithI18n(
     <MemoryRouter>
-      <MyQuizMenuList
+      <ActionMenuList
         menuId="menu"
         menuRef={menuRef}
         title="Szkoła marzeń"
@@ -23,6 +23,7 @@ const render = (layout: MyQuizLayout) => {
           { key: "copy", icon: "copy.svg", label: "Kopia", onSelect: vi.fn() },
         ]}
         layout={layout}
+        isFromStart={isFromStart}
         onClose={onClose}
       />
     </MemoryRouter>,
@@ -31,22 +32,28 @@ const render = (layout: MyQuizLayout) => {
   return { onClose, menuRef };
 };
 
-describe("<MyQuizMenuList />", () => {
-  describe("given a card", () => {
-    it("is a menu named after the quiz with every item, the first focused", () => {
-      const { menuRef } = render("card");
+describe("<ActionMenuList />", () => {
+  describe("as a popover", () => {
+    it("is a menu named after the title with every item, the first focused", () => {
+      const { menuRef } = render("popover");
       const menu = screen.getByRole("menu", { name: "Szkoła marzeń" });
 
       expect(menu).toBe(menuRef.current);
       expect(screen.getAllByRole("menuitem")).toHaveLength(2);
       expect(screen.getByRole("menuitem", { name: "Wypróbuj" })).toHaveFocus();
-      expect(menu).toHaveClass("absolute");
+      expect(menu).toHaveClass("absolute", "right-0");
+    });
+
+    it("hangs from the left edge of a button with words", () => {
+      render("popover", true);
+
+      expect(screen.getByRole("menu")).toHaveClass("left-0");
     });
   });
 
-  describe("given a phone's row", () => {
+  describe("as a sheet", () => {
     it("is a sheet from the bottom headed by the title", () => {
-      render("row");
+      render("sheet");
 
       expect(screen.getByRole("menu", { name: "Szkoła marzeń" })).toHaveClass(
         "fixed",
@@ -55,7 +62,7 @@ describe("<MyQuizMenuList />", () => {
     });
 
     it("closes on a press on the dimmed page", () => {
-      const { onClose } = render("row");
+      const { onClose } = render("sheet");
 
       fireEvent.click(
         document.querySelector(".bg-gi-dark-primary\\/40") as Element,

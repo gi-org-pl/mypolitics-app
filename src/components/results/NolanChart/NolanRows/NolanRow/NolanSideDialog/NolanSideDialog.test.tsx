@@ -175,9 +175,17 @@ describe("<NolanSideDialog />", () => {
     it("closes the dialog", () => {
       const { onClose } = renderDialog();
 
-      fireEvent.click(screen.getByRole("button", { name: "Zamknij" }));
+      fireEvent.click(screen.getByRole("button", { name: "Zamknij okno" }));
 
       expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it("is the only way out the dialog draws", () => {
+      renderDialog();
+
+      expect(
+        screen.queryByRole("button", { name: "Zamknij" }),
+      ).not.toBeInTheDocument();
     });
   });
 });

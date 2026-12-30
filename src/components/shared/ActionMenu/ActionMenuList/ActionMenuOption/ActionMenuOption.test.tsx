@@ -4,14 +4,14 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import { MyQuizMenuOption } from "./MyQuizMenuOption";
+import { ActionMenuOption } from "./ActionMenuOption";
 
-describe("<MyQuizMenuOption />", () => {
+describe("<ActionMenuOption />", () => {
   describe("given an item that leads somewhere", () => {
     it("is a menu item link", () => {
       renderWithI18n(
         <MemoryRouter>
-          <MyQuizMenuOption
+          <ActionMenuOption
             item={{ key: "try", icon: "play.svg", label: "Wypróbuj", to: "/x" }}
             onClose={vi.fn()}
           />
@@ -29,7 +29,7 @@ describe("<MyQuizMenuOption />", () => {
       const calls: string[] = [];
 
       renderWithI18n(
-        <MyQuizMenuOption
+        <ActionMenuOption
           item={{
             key: "copy",
             icon: "copy.svg",
@@ -51,7 +51,7 @@ describe("<MyQuizMenuOption />", () => {
   describe("given an item that deletes", () => {
     it("is red", () => {
       renderWithI18n(
-        <MyQuizMenuOption
+        <ActionMenuOption
           item={{
             key: "delete",
             icon: "trash.svg",

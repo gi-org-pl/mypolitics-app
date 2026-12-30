@@ -68,7 +68,7 @@ describe("<ContributionsDialog />", () => {
     it("closes with its button", () => {
       const { onClose } = renderDialog();
 
-      fireEvent.click(screen.getByRole("button", { name: "Zamknij" }));
+      fireEvent.click(screen.getByRole("button", { name: "Zamknij okno" }));
 
       expect(onClose).toHaveBeenCalled();
     });
