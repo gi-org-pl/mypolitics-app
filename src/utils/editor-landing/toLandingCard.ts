@@ -20,7 +20,7 @@ export const toLandingCard = (
   return {
     slug: spec.slug,
     isExample: true,
-    name: { id: spec.title, message: spec.title },
+    name: spec.title,
     description: spec.useCase,
     questionCount,
     minutes: Math.max(
