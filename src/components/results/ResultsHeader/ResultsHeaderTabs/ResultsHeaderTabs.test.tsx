@@ -41,6 +41,14 @@ describe("<ResultsHeaderTabs />", () => {
         screen.getByRole("tab", { name: "Tryb porównania" }),
       ).toHaveAttribute("aria-selected", "true");
     });
+
+    it("tints the other tab under the pointer", () => {
+      renderTabs("comparison");
+
+      expect(screen.getByRole("tablist")).toHaveClass(
+        "[&>[role=tab][aria-selected=false]]:hover:bg-gi-ash/50!",
+      );
+    });
   });
 
   describe("when the other tab is pressed", () => {

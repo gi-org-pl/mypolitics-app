@@ -56,6 +56,14 @@ describe("<FooterLeft />", () => {
         screen.getByRole("link", { name: "Generacja Innowacja" }),
       ).toHaveClass(...FOCUS_CLASS_NAME.split(" "));
     });
+
+    it("fades the logo that is a link under the pointer", () => {
+      renderWithI18n(<FooterLeft />);
+
+      expect(
+        screen.getByRole("link", { name: "Generacja Innowacja" }),
+      ).toHaveClass("hover:opacity-70", "motion-reduce:transition-none");
+    });
   });
 
   describe("given the year 2031", () => {

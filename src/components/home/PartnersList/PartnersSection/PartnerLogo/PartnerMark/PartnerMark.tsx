@@ -6,7 +6,7 @@ import type { PartnerMarkProps } from "./PartnerMark.types";
 // an official logo file good enough for the wall - its name, set in grey
 // bold type in the same place, a little stronger than the logos so that the
 // text keeps 4.5:1 on white (5.2:1; at the logos' 70% it was 4.0:1). Both
-// take their colour while the tile is hovered or holds the focus.
+// take their colour while the link of the tile is hovered or holds the focus.
 export const PartnerMark = ({ partner }: PartnerMarkProps) => {
   const { title, logoUrl, isSquare } = partner;
 

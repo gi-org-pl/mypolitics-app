@@ -42,6 +42,7 @@ const WITHOUT_VALUES: ResolvedModule[] = [
   { ...SCENE_RANKING, entries: SCENE_RANKING.entries.map(strip) },
   { ...SCENE_SINGLE_AXIS, entry: strip(SCENE_SINGLE_AXIS.entry) },
   { ...SCENE_TRAITS, traits: [] },
+  { ...SCENE_TRAITS, earnedIds: undefined },
   { ...SCENE_MULTI_AXIS, groups: SCENE_MULTI_AXIS.groups.map(stripGroup) },
 ];
 

@@ -104,20 +104,29 @@ const TABLET_WINDOW = { width: 768, height: 1024 };
 const NARROW_PHONE_WINDOW = { width: 320, height: 740 };
 // The least size of what a finger presses.
 const TOUCH_TARGET = 44;
-// The editor's section: one line, the link to the editor's landing page and the
-// editor's drag and drop, which plays once the section is near the window.
+// The editor's section: one line, an example quiz for each group and the link
+// to the editor's landing page. The examples take turns by themselves until
+// the visitor chooses one.
 const EDITOR_SECTION = "Zrób własny quiz";
 const EDITOR_OPEN = "Zobacz, jak to działa";
 const EDITOR_LANDING_PATH = "/create";
 const EDITOR_LINE =
-  "Twoje pytania, Twoje wyniki - dla klasy, organizacji albo znajomych. Bez kodu.";
+  "Zapytaj mieszkańców, klasę albo znajomych i sprawdźcie, kto gdzie stoi. Od zera albo z pomocą AI.";
+const EDITOR_EXAMPLES = [
+  { group: "Gmina", quiz: "Skąd energia dla naszej gminy?" },
+  { group: "Klasa", quiz: "Kim jesteś w „Lalce”?" },
+  { group: "Zespół", quiz: "Jaki z Ciebie wolontariusz?" },
+  { group: "Znajomi", quiz: "Góry czy plaża?" },
+];
+const EDITOR_REPORT = "Raport z zebranych wyników";
 // The widths the editor's section is checked at: the narrowest phone, a
 // common phone and a laptop.
 const EDITOR_WIDTHS = [320, 360, 1440];
-// One run of the illustration's loop, and a step of Playwright's clock short
-// enough to see each of its frames.
-const EDITOR_LOOP_MS = 4500;
-const CLOCK_STEP_MS = 100;
+// The steps of an example's story, and more of Playwright's clock than the
+// story and the rest after it take. Each step lasts for more than two readings.
+const EDITOR_STEPS = ["0", "1", "2", "3"];
+const EDITOR_TURN_MS = 12_000;
+const EDITOR_READING_MS = 500;
 
 // Opens the home page and waits for the pictures it displays as well: one
 // that arrives late moves everything below it, and a click made at that moment
@@ -147,17 +156,49 @@ const isPageAsWideAsWindow = (page: Page) =>
       document.documentElement.clientWidth,
   );
 
-// The frames the editor's drag and drop shows while one whole run of its
-// loop goes by on Playwright's clock.
-const watchEditorLoop = async (page: Page, illustration: Locator) => {
-  const frames = new Set<string | null>();
+const getHeight = (locator: Locator) =>
+  locator.evaluate((element) =>
+    Math.round(element.getBoundingClientRect().height),
+  );
 
-  for (let time = 0; time <= EDITOR_LOOP_MS; time += CLOCK_STEP_MS) {
-    await page.clock.runFor(CLOCK_STEP_MS);
-    frames.add(await illustration.getAttribute("data-frame"));
+// The examples of the editor's section that are on during one turn on
+// Playwright's clock, and the steps of their stories. Each reading is one call
+// to the page.
+const watchEditorExamples = async (editor: Locator) => {
+  const groups = new Set<string | null | undefined>();
+  const steps = new Set<string | null | undefined>();
+
+  for (let time = 0; time < EDITOR_TURN_MS; time += EDITOR_READING_MS) {
+    await editor.page().clock.runFor(EDITOR_READING_MS);
+
+    // While one example gives way to the next both are drawn, the new one
+    // first.
+    const [group, step] = await editor.evaluate((section) => [
+      section.querySelector("[role=tab][aria-selected=true]")?.textContent,
+      section
+        .querySelector("[data-testid=home-editor-example]")
+        ?.getAttribute("data-step"),
+    ]);
+
+    groups.add(group);
+    steps.add(step);
   }
 
-  return [...frames];
+  return { groups: [...groups], steps: [...steps] };
+};
+
+const getEditorSection = (page: Page) =>
+  page.getByRole("main").getByRole("region", { name: EDITOR_SECTION });
+
+// Opens the home page with Playwright's clock in charge of time, and scrolls
+// to the editor's section, whose example is drawn once it comes near.
+const openEditorSection = async (page: Page) => {
+  const editor = getEditorSection(page);
+
+  await page.clock.install();
+  await openHomePage(page);
+  await editor.scrollIntoViewIfNeeded();
+  await expect(editor.getByTestId("home-editor-example").first()).toBeVisible();
 };
 
 // A quiz card's one link, named by its quiz: the whole card, or its title
@@ -546,9 +587,7 @@ test.describe("Feature: Home page", () => {
     test(`Scenario: A visitor goes from the home page's editor section to the editor's landing page (${window.label})`, async ({
       page,
     }) => {
-      const editor = page
-        .getByRole("main")
-        .getByRole("region", { name: EDITOR_SECTION });
+      const editor = getEditorSection(page);
 
       await test.step(`Given a user opens the home page on a ${window.name}`, async () => {
         await page.setViewportSize(window.size);
@@ -559,13 +598,16 @@ test.describe("Feature: Home page", () => {
         await editor.scrollIntoViewIfNeeded();
       });
 
-      await test.step("Then it shows its line, the link to the editor's landing page and the editor's drag and drop", async () => {
+      await test.step("Then it shows its line, the examples and the link to the editor's landing page", async () => {
         await expect(editor.getByText(EDITOR_LINE)).toBeVisible();
         await expect(
           editor.getByRole("link", { name: EDITOR_OPEN }),
         ).toBeVisible();
+        await expect(editor.getByRole("tab")).toHaveText(
+          EDITOR_EXAMPLES.map(({ group }) => group),
+        );
         await expect(
-          editor.getByTestId("home-editor-illustration"),
+          editor.getByTestId("home-editor-example").first(),
         ).toBeVisible();
       });
 
@@ -587,32 +629,89 @@ test.describe("Feature: Home page", () => {
     });
   }
 
-  test("Scenario: A visitor sees the editor's section at every width", async ({
+  test("Scenario: A visitor watches the editor's examples take turns until they choose one", async ({
     page,
   }) => {
-    const editor = page
-      .getByRole("main")
-      .getByRole("region", { name: EDITOR_SECTION });
-    const illustration = editor.getByTestId("home-editor-illustration");
+    const editor = getEditorSection(page);
+    const [first, second, , last] = EDITOR_EXAMPLES;
 
-    await page.clock.install();
+    await test.step("Given a user at the editor's section of the home page", async () => {
+      await openEditorSection(page);
+    });
 
-    for (const width of EDITOR_WIDTHS) {
-      await test.step(`Given the home page in a window ${width} px wide`, async () => {
+    await test.step("Then the first example plays and the next one comes by itself", async () => {
+      const { groups, steps } = await watchEditorExamples(editor);
+
+      expect(groups.slice(0, 2)).toEqual([first.group, second.group]);
+      expect(steps).toEqual(expect.arrayContaining(EDITOR_STEPS));
+    });
+
+    await test.step("When they choose the last example", async () => {
+      await editor.getByRole("tab", { name: last.group }).click();
+    });
+
+    await test.step("Then it stays", async () => {
+      const { groups } = await watchEditorExamples(editor);
+
+      expect(groups).toEqual([last.group]);
+    });
+  });
+
+  test("Scenario: A visitor who prefers reduced motion sees the editor's first example complete", async ({
+    page,
+  }) => {
+    const editor = getEditorSection(page);
+    const [first] = EDITOR_EXAMPLES;
+
+    await test.step("Given a user who asked for less movement at the editor's section", async () => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await openEditorSection(page);
+    });
+
+    await test.step("Then the first example stands complete and no other one comes", async () => {
+      await expect(editor.getByTestId("home-editor-example")).toHaveAttribute(
+        "data-step",
+        "3",
+      );
+      expect(await watchEditorExamples(editor)).toEqual({
+        groups: [first.group],
+        steps: ["3"],
+      });
+    });
+  });
+
+  for (const width of EDITOR_WIDTHS) {
+    test(`Scenario: A visitor looks through the editor's examples in a window ${width} px wide`, async ({
+      page,
+    }) => {
+      const editor = getEditorSection(page);
+
+      await test.step("Given a user at the editor's section of the home page", async () => {
         await page.setViewportSize({ width, height: 900 });
-        await openHomePage(page);
+        await openEditorSection(page);
       });
 
-      await test.step("When they scroll to the editor's section", async () => {
-        await editor.scrollIntoViewIfNeeded();
-        await expect(illustration).toBeVisible();
+      await test.step("Then every example they choose shows its quiz and the report in a section of the same height", async () => {
+        const heights = new Set<number>();
+
+        // The first example is on already, so it is chosen last.
+        for (const { group, quiz } of [...EDITOR_EXAMPLES].reverse()) {
+          await editor.getByRole("tab", { name: group }).click();
+          await page.clock.runFor(EDITOR_TURN_MS);
+          await expect(editor.getByTestId("home-editor-example")).toHaveCount(
+            1,
+          );
+
+          const panel = editor.getByRole("tabpanel", { name: group });
+
+          await expect(panel.getByText(quiz)).toBeVisible();
+          await expect(panel.getByText(EDITOR_REPORT)).toBeVisible();
+          heights.add(await getHeight(editor));
+        }
+        expect(heights.size).toBe(1);
       });
 
-      await test.step("Then the drag and drop plays in its card, inside the section, and the page is as wide as the window", async () => {
-        expect(await watchEditorLoop(page, illustration)).toEqual(
-          expect.arrayContaining(["rest", "over", "dropped"]),
-        );
-
+      await test.step("And the card is inside the section, and the page as wide as the window", async () => {
         const [section, card] = await Promise.all([
           editor.boundingBox(),
           editor.getByTestId("home-editor-card").boundingBox(),
@@ -628,19 +727,8 @@ test.describe("Feature: Home page", () => {
         }
         expect(await isPageAsWideAsWindow(page)).toBe(true);
       });
-    }
-
-    await test.step("When the visitor asks for less movement and opens the page again", async () => {
-      await page.emulateMedia({ reducedMotion: "reduce" });
-      await openHomePage(page);
-      await editor.scrollIntoViewIfNeeded();
     });
-
-    await test.step("Then the drag and drop stands at the drop and does not move", async () => {
-      await expect(illustration).toHaveAttribute("data-frame", "dropped");
-      expect(await watchEditorLoop(page, illustration)).toEqual(["dropped"]);
-    });
-  });
+  }
 
   for (const window of HAPPY_PATH_WINDOWS) {
     test(`Scenario: A visitor reads what the press wrote about myPolitics (${window.label})`, async ({

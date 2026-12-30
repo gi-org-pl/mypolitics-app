@@ -38,6 +38,7 @@ describe("<EditorTodo />", () => {
         name: "Do uzupełnienia 1 do uzupełnienia",
       });
       expect(button).toHaveAttribute("aria-expanded", "false");
+      expect(button).toHaveClass("max-md:hover:underline");
       expect(screen.queryByRole("dialog")).toBeNull();
     });
   });

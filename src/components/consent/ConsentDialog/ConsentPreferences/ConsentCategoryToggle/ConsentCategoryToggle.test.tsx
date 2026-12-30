@@ -32,6 +32,14 @@ describe("<ConsentCategoryToggle />", () => {
       ).toHaveAccessibleDescription("Monitorowanie ruchu");
     });
 
+    it("shows that its name can be pressed as well", () => {
+      renderToggle();
+
+      expect(screen.getByText("Google Analytics 4")).toHaveClass(
+        "cursor-pointer",
+      );
+    });
+
     it("shows whether it is on", () => {
       renderToggle(true);
 

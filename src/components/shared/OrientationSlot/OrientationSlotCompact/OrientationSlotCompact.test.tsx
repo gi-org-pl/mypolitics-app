@@ -19,7 +19,7 @@ describe("<OrientationSlotCompact />", () => {
 
       expect(
         screen.getByRole("button", { name: "Dodaj orientację: Dół" }),
-      ).toBeTruthy();
+      ).toHaveClass("hover:bg-gi-ash");
       expect(screen.queryByTestId("orientation-avatar")).toBeNull();
     });
 
@@ -46,6 +46,9 @@ describe("<OrientationSlotCompact />", () => {
       expect(screen.getByTestId("orientation-avatar").className).toContain(
         "size-10",
       );
+      expect(
+        screen.getByRole("button", { name: "Zmień orientację: Rowerzysta" }),
+      ).toHaveClass("hover:brightness-90");
     });
 
     it("rings the avatar while a pill is over it", () => {

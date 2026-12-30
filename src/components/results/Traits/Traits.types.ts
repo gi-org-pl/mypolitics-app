@@ -9,7 +9,7 @@ export interface TraitsComparison {
 export interface TraitsProps {
   title?: string;
   traits: Orientation[];
-  earnedIds: string[];
+  earnedIds?: string[]; // absent = not known which the result earned
   comparison?: TraitsComparison;
   onStatsClick?: () => void;
   onInfoClick?: () => void;

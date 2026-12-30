@@ -370,7 +370,11 @@ export type ResolvedModuleContent =
       entries: ResultEntry[];
       lowMatch: ResultModuleLowMatch;
     }
-  | { type: "traits"; traits: Orientation[]; earnedIds: string[] };
+  | {
+      type: "traits";
+      traits: Orientation[];
+      earnedIds?: string[]; // absent = the result has neither answers nor scores to read them from
+    };
 
 interface ResolvedModuleBase {
   id: string;
