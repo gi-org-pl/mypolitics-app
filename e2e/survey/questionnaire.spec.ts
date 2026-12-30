@@ -1384,10 +1384,10 @@ test.describe("Feature: Questionnaire checkpoints - halfway through", () => {
       await expect(getButton(page, "Opcje")).toBeFocused();
     };
 
-    await test.step("Given a user opened the nine-question quiz, with nothing saved yet", async () => {
+    await test.step("Given a user opened the nine-question quiz, which says it is saved", async () => {
       await openCheckpointQuiz(page);
       await expect(
-        page.getByText("Zapis w tej przeglądarce", { exact: true }),
+        page.getByText("Zapisano lokalnie", { exact: true }),
       ).toBeVisible();
     });
 
@@ -1401,11 +1401,11 @@ test.describe("Feature: Questionnaire checkpoints - halfway through", () => {
       );
     });
 
-    await test.step("Then no checkpoint stops them and the answers are said to be saved", async () => {
+    await test.step("Then no checkpoint stops them and the quiz still says it is saved", async () => {
       await expectQuestion(page, sixthQuestion);
       await expect(getCheckpoint(page)).toHaveCount(0);
       await expect(
-        page.getByText("Zapisano w tej przeglądarce", { exact: true }).first(),
+        page.getByText("Zapisano lokalnie", { exact: true }),
       ).toBeVisible();
     });
 

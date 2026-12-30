@@ -2,12 +2,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { SURVEY_SESSION_MAX_AGE_MS } from "@/constants/survey";
 import { getSafeLocalStorage } from "@/utils/storage/getSafeLocalStorage";
-import { createSession } from "@/utils/survey/session/createSession";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
-import { getSavedStatus } from "./getSavedStatus";
+import { isProgressSaved } from "./isProgressSaved";
 
 // A quiz whose session with two answers was written by the real store.
 const createStoredQuiz = () => {
@@ -22,43 +21,33 @@ const createStoredQuiz = () => {
   return { survey, session };
 };
 
-describe("getSavedStatus()", () => {
+describe("isProgressSaved()", () => {
   afterEach(() => {
     vi.useRealTimers();
     localStorage.clear();
   });
 
-  it("is waiting while there is no answer", () => {
-    const survey = createSurvey();
-
-    expect(
-      getSavedStatus(survey, createSession(survey), getSafeLocalStorage()),
-    ).toBe("waiting");
-  });
-
-  it("is failed without a storage, before the first answer too", () => {
-    const survey = createSurvey();
-
-    expect(getSavedStatus(survey, createSession(survey), undefined)).toBe(
-      "failed",
-    );
-  });
-
-  it("is saved when the record holds the answers", () => {
+  it("is false without a storage", () => {
     const { survey, session } = createStoredQuiz();
 
-    expect(getSavedStatus(survey, session, getSafeLocalStorage())).toBe(
-      "saved",
+    expect(isProgressSaved(survey, session, undefined)).toBe(false);
+  });
+
+  it("is true when the record holds the answers", () => {
+    const { survey, session } = createStoredQuiz();
+
+    expect(isProgressSaved(survey, session, getSafeLocalStorage())).toBe(
+      true,
     );
   });
 
-  it("is failed when there is no record", () => {
+  it("is false when there is no record", () => {
     const { survey, session } = createStoredQuiz();
 
     localStorage.clear();
 
-    expect(getSavedStatus(survey, session, getSafeLocalStorage())).toBe(
-      "failed",
+    expect(isProgressSaved(survey, session, getSafeLocalStorage())).toBe(
+      false,
     );
   });
 
@@ -78,21 +67,21 @@ describe("getSavedStatus()", () => {
       { entries: [{ questionId: "q1", answerId: "q1-disagree" }] },
     ],
     ["the answers of another attempt", { id: "another" }],
-  ])("is failed when the record is without %s", (_, change) => {
+  ])("is false when the record is without %s", (_, change) => {
     const { survey, session } = createStoredQuiz();
 
     expect(
-      getSavedStatus(survey, { ...session, ...change }, getSafeLocalStorage()),
-    ).toBe("failed");
+      isProgressSaved(survey, { ...session, ...change }, getSafeLocalStorage()),
+    ).toBe(false);
   });
 
-  it("is failed once the record is too old to be continued", () => {
+  it("is false once the record is too old to be continued", () => {
     const { survey, session } = createStoredQuiz();
 
     vi.useFakeTimers({ now: Date.now() + SURVEY_SESSION_MAX_AGE_MS + 1000 });
 
-    expect(getSavedStatus(survey, session, getSafeLocalStorage())).toBe(
-      "failed",
+    expect(isProgressSaved(survey, session, getSafeLocalStorage())).toBe(
+      false,
     );
   });
 });
