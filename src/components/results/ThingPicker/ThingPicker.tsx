@@ -16,7 +16,7 @@ export const ThingPicker = ({
   const rowRef = useShownPick(picked);
   const isPair = things.length === 2;
   const longClassName = useHasMoreRows(rowRef, things.length)
-    ? "md:mask-b-from-[calc(100%-1.75rem)] md:pb-7"
+    ? "md:max-h-32 md:mask-b-from-[calc(100%-1.75rem)] md:pb-7"
     : "";
 
   if (things.length < 2) return null;
@@ -27,7 +27,7 @@ export const ThingPicker = ({
         ref={rowRef}
         role="group"
         aria-label={label}
-        className={`relative flex gap-2 [scrollbar-width:none] max-md:overflow-x-auto max-md:px-4 max-md:py-2 md:-m-1 md:max-h-38 md:flex-wrap md:overflow-y-auto md:p-1 md:[scrollbar-width:thin] ${longClassName}`}
+        className={`relative flex gap-2 [scrollbar-width:none] max-md:overflow-x-auto max-md:px-4 max-md:py-2 md:-m-1 md:flex-wrap md:overflow-y-auto md:p-1 md:[scrollbar-width:thin] ${longClassName}`}
       >
         {things.map((thing) => (
           <ThingChip
