@@ -11,6 +11,7 @@ import {
 import { useMediaQuery } from "@/utils/dom/useMediaQuery";
 import { useRemovalFocus } from "@/utils/dom/useRemovalFocus";
 import { getMyQuizKey } from "@/utils/my-quizzes/getMyQuizKey";
+import { listGroupVersions } from "@/utils/my-quizzes/listGroupVersions";
 
 import { MyQuizDeleteModal } from "./MyQuizDeleteModal/MyQuizDeleteModal";
 import type { MyQuizzesProps } from "./MyQuizzes.types";
@@ -21,6 +22,7 @@ import { MyQuizzesSendButton } from "./MyQuizzesSendButton/MyQuizzesSendButton";
 import { MyQuizzesSendHeader } from "./MyQuizzesSendHeader/MyQuizzesSendHeader";
 import { MyQuizzesSendStatus } from "./MyQuizzesSendStatus/MyQuizzesSendStatus";
 import { MyQuizzesToolbar } from "./MyQuizzesToolbar/MyQuizzesToolbar";
+import { findMyQuizPlace } from "./utils/findMyQuizPlace";
 import { useDraftImport } from "./utils/useDraftImport";
 import { useMyQuizHandlers } from "./utils/useMyQuizHandlers";
 import { useMyQuizzesView } from "./utils/useMyQuizzesView";
@@ -29,12 +31,13 @@ import { useSendModeFocus } from "./utils/useSendModeFocus";
 
 // "Moje quizy" (/editor): every quiz of the author in one list - the drafts
 // of this browser and the quizzes of the account - each as the quiz card it
-// will become, with its status and its "more" menu. What needs the author
-// comes first. On a phone the cards are rows. Quiz files read from the
+// will become, with its status and its "more" menu. The versions of one
+// quiz are one entry, the newest in front. What needs the author comes first. On a phone the cards are rows. Quiz files read from the
 // title row join the list as drafts of this browser. A deleted quiz leaves
 // the focus to the quiz beside it, the last one to the list. With at least
 // two quizzes to send, the list can turn into the choice of those that go
-// for review together, and comes back once they are sent.
+// for review together, each version for itself, and comes back once they are
+// sent.
 export const MyQuizzes = ({
   state,
   loadPreview,
@@ -64,18 +67,14 @@ export const MyQuizzes = ({
   const canSend =
     !state.isLoading && state.account === "ready" && sending.isOffered;
   const listRef = useRef<HTMLUListElement>(null);
-  const keys = view.visible.map(getMyQuizKey);
+  const keys = view.visible.flatMap(listGroupVersions).map(getMyQuizKey);
   // The quizzes the filter hides count as still there: a quiz that could not
   // be deleted and is filtered out later was not removed.
   const hiddenKeys = actions.quizzes
     .map(getMyQuizKey)
     .filter((key) => !keys.includes(key));
   const removal = useRemovalFocus([...hiddenKeys, ...keys], (key) =>
-    key === undefined
-      ? listRef.current
-      : listRef.current?.querySelectorAll<HTMLElement>("article")[
-          keys.indexOf(key)
-        ],
+    findMyQuizPlace(listRef.current, view.visible, key),
   );
   const fileImport = useDraftImport(operations.importFile);
 
@@ -99,7 +98,7 @@ export const MyQuizzes = ({
         <>
           <MyQuizzesHeader
             titleRef={titleRef}
-            count={state.isLoading ? undefined : state.quizzes.length}
+            count={state.isLoading ? undefined : view.counts.all}
             isImporting={fileImport.isImporting}
             onImport={fileImport.pick}
           />
@@ -146,7 +145,12 @@ export const MyQuizzes = ({
       )}
       <MyQuizzesList
         listRef={listRef}
-        quizzes={sending.isOpen ? sending.quizzes : view.visible}
+        groups={
+          sending.isOpen
+            ? sending.quizzes.map((front) => ({ front, earlier: [] }))
+            : view.visible
+        }
+        filter={sending.isOpen ? "all" : view.filter}
         isLoading={state.isLoading}
         isEmpty={
           !state.isLoading &&

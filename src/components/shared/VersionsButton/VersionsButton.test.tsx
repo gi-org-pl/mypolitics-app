@@ -3,14 +3,14 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import { AdminQuizVersionsButton } from "./AdminQuizVersionsButton";
+import { VersionsButton } from "./VersionsButton";
 
-describe("AdminQuizVersionsButton", () => {
+describe("VersionsButton", () => {
   it("names how many versions there are and opens them", () => {
     const onClick = vi.fn();
 
     renderWithI18n(
-      <AdminQuizVersionsButton
+      <VersionsButton
         count={12}
         isOpen={false}
         controls="versions"
@@ -30,7 +30,7 @@ describe("AdminQuizVersionsButton", () => {
   describe("given open versions", () => {
     it("points at them", () => {
       renderWithI18n(
-        <AdminQuizVersionsButton
+        <VersionsButton
           count={2}
           isOpen
           controls="versions"

@@ -23,6 +23,8 @@ const toStatus = ({
 // copy the review rejected or removed says so, with the reason, until it is
 // sent again. While the account lists that copy as published (it has the
 // address of its page), the entry also names the copy and has its address.
+// The draft is the version its copy is; without a listed copy it is a quiz
+// of its own, also one read from the account and not linked to it.
 export const toMyQuizFromDraft = (
   summary: DraftSummary,
   copy?: MyQuiz,
@@ -35,6 +37,7 @@ export const toMyQuizFromDraft = (
   changedAt: summary.updatedAt,
   questionCount: summary.questionCount,
   orientationCount: summary.orientationCount,
+  ...(copy?.version && { version: copy.version }),
   ...(copy?.address === undefined
     ? {}
     : { publishedId: copy.id, address: copy.address }),
