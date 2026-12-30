@@ -145,7 +145,7 @@ describe("<EditorPreview />", () => {
 
       expect(
         screen.getByRole("heading", {
-          name: "Ten quiz nie ma jeszcze wyników",
+          name: "Wygląd wyników nie jest jeszcze ustawiony",
         }),
       ).toBeVisible();
     });

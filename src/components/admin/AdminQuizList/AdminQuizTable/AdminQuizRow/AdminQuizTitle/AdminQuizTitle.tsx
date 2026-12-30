@@ -14,11 +14,12 @@ import { splitLastWord } from "@/utils/text/splitLastWord";
 import type { AdminQuizTitleProps } from "./AdminQuizTitle.types";
 
 // What the quiz is: its picture, its whole title, the mark of an official
-// one and its address. A quiz that is closed needs none, so the lack of one
-// is not marked there. The mark shares a box with the last word of the title,
-// so it never stands on a line of its own.
+// one and its address, or the one it takes over. A quiz that is closed needs
+// none, so the lack of one is not marked there. The mark shares a box with the
+// last word of the title, so it never stands on a line of its own.
 export const AdminQuizTitle = ({ quiz }: AdminQuizTitleProps) => {
-  const { id, title, type, slugs, card } = quiz;
+  const { id, title, type, card } = quiz;
+  const slugs = [...quiz.slugs, ...(quiz.takenOverSlugs ?? [])];
   const [start, lastWord] = splitLastWord(title);
   const hasAddress =
     slugs.length > 0 || getAdminQuizGaps(quiz).includes("address");

@@ -9,6 +9,7 @@ import type { AdminQuizReviewProps } from "./AdminQuizReview.types";
 import { AdminQuizReviewHeader } from "./AdminQuizReviewHeader/AdminQuizReviewHeader";
 import { AdminQuizReviewNote } from "./AdminQuizReviewNote/AdminQuizReviewNote";
 import { AdminQuizSettings } from "./AdminQuizSettings/AdminQuizSettings";
+import { getShownSlugs } from "./utils/getShownSlugs";
 import { useAddressFocus } from "./utils/useAddressFocus";
 import { useAdminQuizPart } from "./utils/useAdminQuizPart";
 
@@ -54,7 +55,8 @@ export const AdminQuizReview = ({
   if (state.kind === "not-found") return <AdminQuizMissing />;
 
   const { survey, isPublic } = state.details;
-  const hasAddress = slugs.slugs.length > 0 || state.takesOverAddress === true;
+  const { status, takenOverAddress } = state;
+  const hasAddress = slugs.slugs.length > 0 || takenOverAddress;
   const tagSettings = {
     tags,
     failure: tagsFailure,
@@ -66,8 +68,8 @@ export const AdminQuizReview = ({
     <article className="flex w-full flex-col gap-6 text-gi-primary">
       <AdminQuizReviewHeader
         survey={survey}
-        slugs={slugs.slugs}
-        status={state.status}
+        slugs={getShownSlugs(slugs.slugs, status, takenOverAddress)}
+        status={status}
         isPublic={isPublic !== false}
         type={state.type}
         versions={versions}
@@ -77,7 +79,7 @@ export const AdminQuizReview = ({
         onOpen={onOpen}
       />
       {notice && <AdminQuizNotice notice={notice} />}
-      <AdminQuizReviewNote status={state.status} note={state.reviewNote} />
+      <AdminQuizReviewNote status={status} note={state.reviewNote} />
       <AdminQuizParts part={part} onChange={setPart}>
         {part === "results" ? (
           <AdminQuizResults survey={survey} />

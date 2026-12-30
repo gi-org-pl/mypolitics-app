@@ -54,6 +54,14 @@ export const SURVEY_REVIEW_STATUSES = [
   "NEWER_VERSION_PUBLISHED",
 ] as const satisfies readonly SurveyReviewStatus[];
 
+// The statuses a quiz stays in for good: ended by the review, or replaced by
+// a newer version.
+export const CLOSED_QUIZ_STATUSES: readonly SurveyReviewStatus[] = [
+  "REJECTED",
+  "REMOVED",
+  "NEWER_VERSION_PUBLISHED",
+];
+
 // How many quizzes one page of the review queue has: the most the API gives
 // at once.
 export const REVIEW_QUEUE_PAGE_SIZE = 100;

@@ -20,6 +20,16 @@ describe("getAdminQuizGaps()", () => {
     });
   });
 
+  describe("given an address it takes over", () => {
+    it("does not lack one", () => {
+      expect(
+        getAdminQuizGaps(
+          createAdminQuiz({ slugs: [], takenOverSlugs: ["budzet"] }),
+        ),
+      ).toEqual([]);
+    });
+  });
+
   describe("given a complete quiz", () => {
     it("lacks nothing", () => {
       expect(getAdminQuizGaps(createAdminQuiz())).toEqual([]);
