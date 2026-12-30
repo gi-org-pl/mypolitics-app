@@ -16,9 +16,6 @@ msgstr "A possible result of the quiz, e.g. an organisation, an idea, an identit
 msgid "Kompas"
 msgstr "Compass"
 
-msgid "Kilka osi z dwiema przeciwnymi stronami, jedna pod drugą, czasem pogrupowanych według kategorii pytań. Każdą czyta się tak samo: pasek pokazuje proporcję między stronami, oba procenty dają razem 100%, a wynik jest bliżej strony z wyższym procentem."
-msgstr "Several axes with two opposite sides, one under another, sometimes grouped by question category. Each is read the same way: the bar shows the proportion between the sides, both percentages add up to 100%, and the result leans towards the side with the higher one."
-
 msgid "Kilka osi z dwiema przeciwnymi stronami, jedna pod drugą, czasem pogrupowanych według kategorii pytań. Każdą czyta się tak samo: każda strona ma swój procent, a wynik jest bliżej strony z wyższym procentem."
 msgstr "Several axes with two opposite sides, one under another, sometimes grouped by question category. Each is read the same way: each side has its percentage, and the result leans towards the side with the higher one."
 
@@ -48,6 +45,9 @@ msgstr "Shows the possible result of the quiz with the highest match, with its p
 
 msgid "Mapa z dwóch osi: poziomej i pionowej. Na każdej osi liczy się, jaką część możliwych punktów zdobyła każda ze stron, a różnica między nimi wyznacza położenie punktu. Im dalej od środka leży punkt, tym wyraźniej wynik skłania się ku stronom osi, a ćwiartka mówi, ku którym."
 msgstr "A map made of two axes: horizontal and vertical. On each axis, what counts is the share of the possible points each side earned, and the difference between them places the point. The farther the point is from the centre, the more clearly the result leans towards the sides of the axes; the quarter tells which ones."
+
+msgid "Oś z dwiema przeciwnymi stronami. Dla każdej liczy się, jaką część możliwych punktów zdobyła w odpowiedziach. Pasek pokazuje proporcję między stronami, więc oba procenty dają razem 100%. Wynik jest bliżej tej strony, która ma wyższy procent."
+msgstr "An axis with two opposite sides. For each, what counts is the share of the possible points it earned in the answers. The bar shows the proportion between the sides, so both percentages add up to 100%. The result leans towards the side with the higher percentage."
 
 msgid "Kategoria i jej znaczenie"
 msgstr "Category and its importance"
@@ -79,6 +79,9 @@ msgstr "Matching"
 msgid "Waga odpowiedzi"
 msgstr "Answer weight"
 
+msgid "Kilka osi z dwiema przeciwnymi stronami, jedna pod drugą, czasem pogrupowanych według kategorii pytań. Każdą czyta się tak samo: pasek pokazuje proporcję między stronami, oba procenty dają razem 100%, a wynik jest bliżej strony z wyższym procentem."
+msgstr "Several axes with two opposite sides, one under another, sometimes grouped by question category. Each is read the same way: the bar shows the proportion between the sides, both percentages add up to 100%, and the result leans towards the side with the higher one."
+
 msgid "Obrazek orientacji na kole w jej kolorze: postać, sylwetka albo ikona. Pojawia się w nagłówku wyniku, w rankingu, na kompasie i w przyborniku."
 msgstr "The orientation's picture on a circle in its colour: a figure, a silhouette or an icon. It appears in the result header, in the ranking, on the compass and in the toolbox."
 
@@ -102,9 +105,6 @@ msgstr "A list of the possible results of the quiz. The order does not say which
 
 msgid "Ikona w znaczku postaci albo sylwetki, np. rower albo liść, z tego samego zestawu co ikony orientacji. Pierwsze pasują do nazwy orientacji."
 msgstr "The icon in the badge of a figure or a silhouette, e.g. a bike or a leaf, from the same set as the orientations' icons. The first ones match the orientation's name."
-
-msgid "Oś z dwiema przeciwnymi stronami. Dla każdej liczy się, jaką część możliwych punktów zdobyła w odpowiedziach. Pasek pokazuje proporcję między stronami, więc oba procenty dają razem 100%. Wynik jest bliżej tej strony, która ma wyższy procent."
-msgstr "An axis with two opposite sides. For each, what counts is the share of the possible points it earned in the answers. The bar shows the proportion between the sides, so both percentages add up to 100%. The result leans towards the side with the higher percentage."
 
 msgid "Oś z dwiema przeciwnymi stronami. Każda strona ma swój procent: punkty zdobyte w odpowiedziach podzielone przez najwięcej punktów, jakie ta strona mogła zdobyć. Wynik jest bliżej tej strony, która ma wyższy procent."
 msgstr "An axis with two opposite sides. Each side has its percentage: the points earned in the answers divided by the most points that side could earn. The result leans towards the side with the higher percentage."

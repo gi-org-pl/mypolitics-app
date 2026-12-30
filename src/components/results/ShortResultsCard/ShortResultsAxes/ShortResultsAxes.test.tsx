@@ -13,7 +13,7 @@ const createAxes = (count: number): ShortResultsAxis[] =>
   Array.from({ length: count }, (_, index) =>
     toShortResultsAxis(
       createAxisPair(`axis-${index}`, "Lewica", "Prawica", 60, 40),
-      50,
+      { marker: 50, axisScale: "proportional" },
       `Oś ${index}`,
     ),
   );
