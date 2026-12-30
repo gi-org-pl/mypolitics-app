@@ -34,3 +34,12 @@ export interface QuizFilterCounts {
   tags: Partial<Record<QuizTag, number>>;
   lengths: Record<QuizLength, number>;
 }
+
+// One option of a filter as the controls of a quiz list draw it.
+export interface QuizToolbarOption<Value extends string = string> {
+  value: Value;
+  label: string; // translated
+  icon: QuizOptionIcon;
+  count?: number;
+  isChosen: boolean;
+}

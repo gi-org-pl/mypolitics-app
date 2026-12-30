@@ -1,4 +1,4 @@
-import type { QuizToolbarOption } from "../../QuizToolbar.types";
+import type { QuizToolbarOption } from "@/types/quiz-filters";
 
 export interface QuizToolbarMenuOptionProps
   extends Omit<QuizToolbarOption, "value"> {

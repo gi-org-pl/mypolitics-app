@@ -1,10 +1,10 @@
+import { QuizFilterSheet } from "@/components/shared/QuizFilterSheet/QuizFilterSheet";
+import { QuizToolbarFiltersButton } from "@/components/shared/QuizToolbarFiltersButton/QuizToolbarFiltersButton";
+import { useFiltersDisclosure } from "@/utils/dom/useFiltersDisclosure";
 import { countActiveQuizFilters } from "@/utils/quiz-filters/countActiveQuizFilters";
 
-import { useFiltersDisclosure } from "../utils/useFiltersDisclosure";
 import { QuizFilterSet } from "./QuizFilterSet/QuizFilterSet";
-import { QuizFilterSheet } from "./QuizFilterSheet/QuizFilterSheet";
 import type { QuizToolbarFiltersProps } from "./QuizToolbarFilters.types";
-import { QuizToolbarFiltersButton } from "./QuizToolbarFiltersButton/QuizToolbarFiltersButton";
 
 // "Filtry" of a phone, where the toolbar has no room for its menus: a button
 // that opens the filters and the order in a sheet from the bottom edge.

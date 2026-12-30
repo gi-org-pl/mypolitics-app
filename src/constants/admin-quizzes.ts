@@ -4,6 +4,7 @@ import { msg } from "@lingui/core/macro";
 import { SURVEY_REVIEW_STATUSES } from "@/constants/admin";
 import {
   QUIZ_OPTION_COLORS,
+  type QuizFilterOption,
   type QuizIconOption,
 } from "@/constants/quiz-filters";
 import type { SurveyReviewStatus, SurveyType } from "@/types/admin";
@@ -62,12 +63,7 @@ export const NO_ADMIN_QUIZ_FILTERS = {
   gaps: [],
 } satisfies Partial<AdminQuizFilters>;
 
-export interface AdminQuizSortOption {
-  value: AdminQuizSort;
-  label: MessageDescriptor;
-}
-
-export const ADMIN_QUIZ_SORT_OPTIONS: readonly AdminQuizSortOption[] = [
+export const ADMIN_QUIZ_SORT_OPTIONS: readonly QuizFilterOption<AdminQuizSort>[] = [
   { value: "newest", label: msg`Najnowsze` },
   { value: "oldest", label: msg`Najstarsze` },
   { value: "most-solved", label: msg`Najwięcej rozwiązań` },

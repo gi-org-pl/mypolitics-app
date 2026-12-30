@@ -32,7 +32,7 @@ describe("<QuizFilterPopover />", () => {
         <QuizFilterPopover
           id="filters"
           label="Filtry"
-          isStartOnTablet
+          align="start-on-tablet"
           buttonRef={createRef()}
           onClose={vi.fn()}
         >
@@ -41,6 +41,27 @@ describe("<QuizFilterPopover />", () => {
       );
 
       expect(screen.getByRole("group")).toHaveClass("max-xl:left-0");
+    });
+  });
+
+  describe("given that it always starts at the left edge of the button", () => {
+    it("is aligned there at every width", () => {
+      render(
+        <QuizFilterPopover
+          id="filters"
+          label="Filtry"
+          align="start"
+          buttonRef={createRef()}
+          onClose={vi.fn()}
+        >
+          <button type="button">Partie</button>
+        </QuizFilterPopover>,
+      );
+
+      const panel = screen.getByRole("group");
+
+      expect(panel).toHaveClass("left-0");
+      expect(panel).not.toHaveClass("right-0");
     });
   });
 

@@ -1,13 +1,14 @@
 import { useLingui } from "@lingui/react/macro";
 
+import { QuizToolbarMenu } from "@/components/shared/QuizToolbarMenu/QuizToolbarMenu";
+import { QuizToolbarSort } from "@/components/shared/QuizToolbarSort/QuizToolbarSort";
 import { SearchField } from "@/components/shared/SearchField/SearchField";
+import { QUIZ_SORT_OPTIONS } from "@/constants/quiz-filters";
 import { toggleItem } from "@/utils/array/toggleItem";
 import { useAddressFieldDraft } from "@/utils/router/useAddressFieldDraft";
 
 import type { QuizToolbarProps } from "./QuizToolbar.types";
 import { QuizToolbarFilters } from "./QuizToolbarFilters/QuizToolbarFilters";
-import { QuizToolbarMenu } from "./QuizToolbarMenu/QuizToolbarMenu";
-import { QuizToolbarSort } from "./QuizToolbarSort/QuizToolbarSort";
 import { QuizToolbarTopics } from "./QuizToolbarTopics/QuizToolbarTopics";
 import { useQuizFilterGroups } from "./utils/useQuizFilterGroups";
 
@@ -80,6 +81,7 @@ export const QuizToolbar = ({
           />
           <QuizToolbarSort
             value={filters.sort}
+            options={QUIZ_SORT_OPTIONS}
             onChange={(sort) => onChange({ sort })}
           />
         </div>
