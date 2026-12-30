@@ -108,6 +108,26 @@ describe("toMyQuizFromDraft()", () => {
     });
   });
 
+  describe("given a draft with a copy on the account", () => {
+    it.each([
+      ["draft", true],
+      ["back_for_fixes", true],
+      ["in_review", true],
+      ["approved", undefined],
+      ["rejected", undefined],
+    ] as const)(
+      "marks a copy deleted with the draft (%s: %s)",
+      (status, hasAccountCopy) => {
+        expect(
+          toMyQuizFromDraft({
+            ...DRAFT_SUMMARY,
+            publication: { surveyId: "s1", isPublic: false, status },
+          }).hasAccountCopy,
+        ).toBe(hasAccountCopy);
+      },
+    );
+  });
+
   describe("given a draft whose copy a newer version replaced", () => {
     it("is an older version, not a live published quiz", () => {
       expect(

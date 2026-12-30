@@ -116,8 +116,10 @@ const mockOwnedQuizzes = async (page: Page) => {
 const mockDeletableQuizzes = async (
   page: Page,
   quizzes: readonly { id: string }[],
+  refusedDeletes = 0, // the first ones, with a server error
 ) => {
   const deleted: string[] = [];
+  let refusalsLeft = refusedDeletes;
 
   await page.route("**/v1/account/me/surveys**", (route) =>
     route.request().method() === "OPTIONS"
@@ -133,6 +135,11 @@ const mockDeletableQuizzes = async (
 
     if (request.method() === "OPTIONS") return answer(route, 204);
     if (request.method() === "DELETE") {
+      if (refusalsLeft > 0) {
+        refusalsLeft -= 1;
+
+        return answer(route, 500, { statusCode: 500, message: "Error" });
+      }
       deleted.push(new URL(request.url()).pathname.split("/").at(-1) ?? "");
 
       return answer(route, 204);
@@ -854,6 +861,73 @@ test.describe("Feature: The author's quizzes", () => {
       ).toBeVisible();
       await expect(draft).toHaveCount(0);
       expect(deleted).toEqual([accountCopy.id]);
+    });
+  });
+
+  test("Scenario: A draft is deleted while its copy stays on the account, then the copy is deleted too", async ({
+    page,
+  }) => {
+    const accountCopy = {
+      ...OWNED_QUIZZES[1],
+      id: "7c1d2e3f-4a5b-4c6d-8e7f-000000000a06",
+      title: DRAFT_TITLE,
+      status: "DRAFT",
+      reviewNote: null,
+    };
+    const quiz = page.getByRole("article", { name: DRAFT_TITLE });
+    const notice = page.getByText(
+      `Szkic „${DRAFT_TITLE}” usunięto, ale quiz na koncie został`,
+    );
+    const written: string[] = [];
+    const deleteQuiz = async () => {
+      await quiz
+        .getByRole("button", { name: `Więcej: ${DRAFT_TITLE}` })
+        .click();
+      await page.getByRole("menuitem", { name: "Usuń" }).click();
+      await slideToConfirm(
+        page.getByRole("dialog", { name: `Usunąć quiz „${DRAFT_TITLE}”?` }),
+      );
+    };
+
+    await mockAuthApi(page, { signedIn: true });
+    const deleted = await mockDeletableQuizzes(page, [accountCopy], 1);
+
+    await test.step("Given a draft of this browser with its copy on the account, listed once", async () => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await seedDrafts(page, [draftWithItems]);
+      await seedAccountCopy(page, {
+        draftId: DRAFT_ID,
+        surveyId: accountCopy.id,
+      });
+      await openPage(page, "/editor");
+      await expect(
+        quiz.getByText("Na tym urządzeniu", { exact: true }),
+      ).toBeVisible();
+    });
+
+    await test.step("When the author deletes it and the API refuses to delete the copy", async () => {
+      page.on("request", (request) => {
+        if (["POST", "PUT", "PATCH"].includes(request.method()))
+          written.push(request.url());
+      });
+      await deleteQuiz();
+    });
+
+    await test.step("Then the list says the copy stayed, and shows it as a quiz of the account", async () => {
+      await expect(notice).toBeVisible();
+      await expect(quiz).toHaveCount(1);
+      await expect(
+        quiz.getByText("Na tym urządzeniu", { exact: true }),
+      ).toHaveCount(0);
+      expect(deleted).toEqual([]);
+    });
+
+    await test.step("When the author deletes that quiz", deleteQuiz);
+
+    await test.step("Then the API deletes it, and nothing of the draft was sent again", async () => {
+      await expect(quiz).toHaveCount(0);
+      expect(deleted).toEqual([accountCopy.id]);
+      expect(written.filter((url) => url.includes("/v1/survey"))).toEqual([]);
     });
   });
 });

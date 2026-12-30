@@ -148,7 +148,7 @@ export const MenuOfWaiting: Story = {
   },
 };
 
-// A draft of this browser waiting for review: taken back instead of deleted.
+// A draft of this browser waiting for review: taken back or deleted.
 export const MenuOfWaitingDraft: Story = {
   args: {
     state: createStoryState({
@@ -259,6 +259,69 @@ export const DeleteDraft: Story = {
 
 export const DeleteDraftPhone: Story = {
   ...DeleteDraft,
+  globals: { viewport: { value: "mobile1" } },
+};
+
+// A draft waiting for review: its submission and the account's copy go too.
+export const DeleteWaitingDraft: Story = {
+  ...DeleteDraft,
+  args: {
+    state: createStoryState({
+      quizzes: STORY_QUIZZES.map((quiz) =>
+        quiz.title === "Szkoła marzeń"
+          ? { ...quiz, status: "in-review", hasAccountCopy: true }
+          : quiz,
+      ),
+    }),
+  },
+};
+
+export const DeleteWaitingDraftPhone: Story = {
+  ...DeleteWaitingDraft,
+  globals: { viewport: { value: "mobile1" } },
+};
+
+// The draft is gone, but the API refused to delete the account's copy: said
+// above the list, with the copy listed as a quiz of the account.
+export const DeletedCopyKept: Story = {
+  render: function DeletedCopyKeptStory(args) {
+    const [isDeleted, setIsDeleted] = useState(false);
+    const quizzes = args.state.quizzes.map((quiz) =>
+      quiz.title === "Szkoła marzeń" && isDeleted
+        ? { ...quiz, id: "mq-kept", source: "account" as const }
+        : quiz,
+    );
+
+    return (
+      <MyQuizzes
+        {...args}
+        state={{ ...args.state, quizzes }}
+        operations={{
+          ...args.operations,
+          remove: async () => {
+            setIsDeleted(true);
+
+            return { keptCopy: "refused" };
+          },
+        }}
+      />
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const page = within(canvasElement.ownerDocument.body);
+
+    await userEvent.click(
+      page.getByRole("button", { name: "Więcej: Szkoła marzeń" }),
+    );
+    await userEvent.click(page.getByRole("menuitem", { name: "Usuń" }));
+    (await page.findByRole("slider")).focus();
+    await userEvent.keyboard("{End}");
+    await page.findByRole("alert");
+  },
+};
+
+export const DeletedCopyKeptPhone: Story = {
+  ...DeletedCopyKept,
   globals: { viewport: { value: "mobile1" } },
 };
 

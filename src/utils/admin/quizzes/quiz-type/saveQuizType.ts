@@ -32,6 +32,7 @@ export const saveQuizType = async (
   if (
     !taken.ok &&
     taken.error !== "failed" &&
+    taken.error !== "unreachable" &&
     taken.error !== "not-ready" // only a send for review is ever not ready
   )
     return { kind: taken.error };

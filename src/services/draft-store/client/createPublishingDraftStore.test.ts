@@ -4,6 +4,7 @@ import {
   ACCOUNT_PULL_TIMEOUT_MS,
   PUBLICATION_STATUS_TIMEOUT_MS,
 } from "@/constants/draft-store";
+import { AccountUnreachableError } from "@/services/draft-store/utils/publication/AccountUnreachableError";
 import type { DraftSummary, QuizDraftStore } from "@/types/draft-store";
 import type {
   DraftRemote,
@@ -1090,27 +1091,51 @@ describe("createPublishingDraftStore()", () => {
       });
     });
 
-    it.each<[string, (remote: ReturnType<typeof createRemote>) => void]>([
-      [
-        "refuses",
-        (remote) => remote.withdraw.mockResolvedValue(failure("not-draft")),
-      ],
-      [
-        "cannot be reached",
-        (remote) => remote.withdraw.mockRejectedValue(new Error("down")),
-      ],
-    ])(
-      "keeps the draft and its link when the API %s to take the copy back",
-      async (_, answer) => {
+    it.each(["refused", "forbidden", "signed-out", "not-draft"] as const)(
+      "deletes the draft when the API does not take the copy back (%s)",
+      async (error) => {
         const { store, local, remote, map } = await setup({ isSent: true });
         const copy = link();
         map.set(DRAFT_ID, copy);
-        answer(remote);
+        remote.withdraw.mockResolvedValue(failure(error));
 
-        await expect(store.remove(DRAFT_ID)).rejects.toThrow();
+        await expect(store.remove(DRAFT_ID)).resolves.toBeUndefined();
 
-        expect(map.get(DRAFT_ID)).toBe(copy);
-        expect(await loadStatus(local)).toBe("in_review");
+        expect(remote.remove).toHaveBeenCalledWith(copy);
+        expect(map.has(DRAFT_ID)).toBe(false);
+        expect(await loadStatus(local)).toBe("not-found");
+      },
+    );
+
+    it("keeps the draft and its link when the API cannot be reached", async () => {
+      const { store, local, remote, map } = await setup({ isSent: true });
+      const copy = link();
+      map.set(DRAFT_ID, copy);
+      remote.withdraw.mockResolvedValue(failure("unreachable"));
+
+      await expect(store.remove(DRAFT_ID)).rejects.toThrow(
+        AccountUnreachableError,
+      );
+
+      expect(remote.remove).not.toHaveBeenCalled();
+      expect(map.get(DRAFT_ID)).toBe(copy);
+      expect(await loadStatus(local)).toBe("in_review");
+    });
+
+    it.each([
+      ["forbidden", "forbidden"], // still in review: not a draft to delete
+      ["not-draft", "not-draft"], // published or rejected meanwhile
+    ] as const)(
+      "says why a copy that was not taken back stays (%s)",
+      async (error, reason) => {
+        const { store, local, remote, map } = await setup({ isSent: true });
+        map.set(DRAFT_ID, link());
+        remote.withdraw.mockResolvedValue(failure(error));
+        remote.remove.mockResolvedValue(failure("not-draft"));
+
+        await expect(store.remove(DRAFT_ID)).resolves.toBe(reason);
+
+        expect(await loadStatus(local)).toBe("not-found");
       },
     );
 
@@ -1174,21 +1199,23 @@ describe("createPublishingDraftStore()", () => {
         map.set(DRAFT_ID, copy);
         answer(remote);
 
-        await expect(store.remove(DRAFT_ID)).rejects.toThrow();
+        await expect(store.remove(DRAFT_ID)).rejects.toThrow(
+          AccountUnreachableError,
+        );
 
         expect(map.get(DRAFT_ID)).toBe(copy);
         expect(await loadStatus(local)).toBe("draft");
       },
     );
 
-    it.each(["signed-out", "not-draft", "forbidden"] as const)(
-      "deletes only the draft when the API refuses the delete (%s)",
+    it.each(["signed-out", "not-draft", "forbidden", "refused"] as const)(
+      "deletes only the draft when the API refuses the delete (%s), and says so",
       async (error) => {
         const { store, local, remote, map } = await setup();
         map.set(DRAFT_ID, link({ status: "draft" }));
         remote.remove.mockResolvedValue(failure(error));
 
-        await store.remove(DRAFT_ID);
+        await expect(store.remove(DRAFT_ID)).resolves.toBe(error);
 
         expect(map.has(DRAFT_ID)).toBe(false);
         expect(await loadStatus(local)).toBe("not-found");
@@ -1209,13 +1236,48 @@ describe("createPublishingDraftStore()", () => {
       },
     );
 
-    it("removes a draft with no copy without touching the links", async () => {
-      const { store, local, links } = await setup();
+    it("removes a draft with no copy without touching the links or the API", async () => {
+      const { store, local, remote, links } = await setup();
 
       await store.remove(DRAFT_ID);
 
       expect(links.remove).not.toHaveBeenCalled();
+      expect(remote.withdraw).not.toHaveBeenCalled();
+      expect(remote.remove).not.toHaveBeenCalled();
       expect(await loadStatus(local)).toBe("not-found");
+    });
+
+    it("leaves the published quiz a draft was read from alone", async () => {
+      const local = createMemoryDraftStore();
+      const remote = createRemote();
+      const store = createPublishingDraftStore(
+        local,
+        remote,
+        createLinks().links,
+      );
+      await local.create({
+        ...createTestDraft(),
+        source: { kind: "api", ref: "live-quiz", importedAt: "2026-12-01" },
+      });
+
+      await store.remove(DRAFT_ID);
+
+      expect(remote.withdraw).not.toHaveBeenCalled();
+      expect(remote.remove).not.toHaveBeenCalled();
+      expect(await loadStatus(local)).toBe("not-found");
+    });
+
+    it("does not make a copy again for a save still waiting for its turn", async () => {
+      const { store, remote, map } = await setup();
+      map.set(DRAFT_ID, link({ status: "draft" }));
+      remote.remove.mockResolvedValue(failure("forbidden"));
+
+      const removed = store.remove(DRAFT_ID);
+      const synced = store.syncToAccount?.(DRAFT_ID);
+
+      await removed;
+      await expect(synced).resolves.toBe("off");
+      expect(remote.save).not.toHaveBeenCalled();
     });
 
     it("removes the draft when the link cannot be removed", async () => {

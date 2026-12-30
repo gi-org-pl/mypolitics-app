@@ -14,6 +14,7 @@ import { getMyQuizKey } from "@/utils/my-quizzes/getMyQuizKey";
 import { listGroupVersions } from "@/utils/my-quizzes/listGroupVersions";
 
 import { MyQuizDeleteModal } from "./MyQuizDeleteModal/MyQuizDeleteModal";
+import { MyQuizKeptCopyAlert } from "./MyQuizKeptCopyAlert/MyQuizKeptCopyAlert";
 import type { MyQuizzesProps } from "./MyQuizzes.types";
 import { MyQuizzesHeader } from "./MyQuizzesHeader/MyQuizzesHeader";
 import { MyQuizzesList } from "./MyQuizzesList/MyQuizzesList";
@@ -116,6 +117,13 @@ export const MyQuizzes = ({
               onDismiss={() => fileImport.dismiss(failure)}
             />
           ))}
+          {actions.keptCopy && (
+            <MyQuizKeptCopyAlert
+              key={actions.keptCopy.quiz.id}
+              keptCopy={actions.keptCopy}
+              onDismiss={actions.dismissKeptCopy}
+            />
+          )}
           {(view.hasFilters || canSend) && (
             <div className="flex w-full flex-col gap-3 md:flex-row md:items-start md:gap-2">
               {view.hasFilters && (
@@ -202,6 +210,7 @@ export const MyQuizzes = ({
       />
       <MyQuizDeleteModal
         quiz={actions.deleting}
+        isSignedOut={state.account === "signed-out"}
         onConfirm={() => {
           if (actions.deleting) removal.expect(getMyQuizKey(actions.deleting));
           actions.confirmDelete();

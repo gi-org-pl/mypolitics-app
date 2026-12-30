@@ -42,7 +42,13 @@ describe("getMyQuizMenuItems()", () => {
     [
       "a draft of this browser waiting for review",
       DEVICE_WAITING,
-      ["Wypróbuj", "Wycofaj ze sprawdzania", "Duplikuj", "Eksportuj do pliku"],
+      [
+        "Wypróbuj",
+        "Wycofaj ze sprawdzania",
+        "Duplikuj",
+        "Eksportuj do pliku",
+        "Usuń",
+      ],
     ],
     [
       "a draft of this browser that is a published quiz of the account",

@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import { duplicateDraft } from "@/services/draft-store/utils/duplicateDraft";
 import { exportDraft } from "@/services/draft-store/utils/exportDraft";
 import { importDraftFile } from "@/services/draft-store/utils/importDraftFile";
+import { AccountUnreachableError } from "@/services/draft-store/utils/publication/AccountUnreachableError";
 import { changeQuizStatus } from "@/services/owner-quizzes/client/changeQuizStatus";
 import { deleteQuiz } from "@/services/owner-quizzes/client/deleteQuiz";
 import { getOwnerQuizzesHttp } from "@/services/owner-quizzes/client/getOwnerQuizzesHttp";
@@ -53,7 +54,12 @@ export const useMyQuizOperations = (
           downloadTextFile(fileName, content);
         });
       },
-      remove: (quizId) => succeeds(() => store.remove(quizId)),
+      remove: (quizId) =>
+        store.remove(quizId).then(
+          (keptCopy) => (keptCopy ? { keptCopy } : true),
+          (error: unknown) =>
+            error instanceof AccountUnreachableError && "unreachable",
+        ),
       withdrawDraft: async (quizId) => {
         const loaded = await store.load(quizId).catch(() => undefined);
 

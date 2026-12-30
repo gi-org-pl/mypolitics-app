@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
 import { PATHS } from "@/constants/paths";
 import type {
   MyQuiz,
   MyQuizHandlers,
+  MyQuizKeptCopy,
   MyQuizOperations,
   MyQuizTaskOutcome,
   OwnerQuizMove,
@@ -48,6 +49,7 @@ export const useMyQuizHandlers = ({
   const navigate = useNavigate();
   const isOnList = useRef(true);
   const { busy, failure, run, dismiss } = useMyQuizTask();
+  const [keptCopy, setKeptCopy] = useState<MyQuizKeptCopy>();
   const statuses = useStatusOverrides(quizzes);
   const deletion = useDeleteConfirmation((quizKey) => {
     const quiz = statuses.quizzes.find(
@@ -58,7 +60,7 @@ export const useMyQuizHandlers = ({
 
     run(quizKey, "delete", () =>
       quiz.source === "device"
-        ? deleteFromDevice(quiz.id)
+        ? deleteFromDevice(quiz)
         : deleteFromAccount(quiz.id),
     );
   });
@@ -66,13 +68,20 @@ export const useMyQuizHandlers = ({
 
   // The account keeps a copy of a signed-in author's draft, listed only once
   // the draft is gone. Deleting the draft deletes the copy too, so the list
-  // is read again: the one read before would show the copy as a quiz.
-  async function deleteFromDevice(quizId: string): Promise<MyQuizTaskOutcome> {
-    const isRemoved = await operations.remove(quizId);
+  // is read again: the one read before would show the copy as a quiz. A copy
+  // the account kept is listed from then on as a quiz of the account, and the
+  // author is told why.
+  async function deleteFromDevice(quiz: MyQuiz): Promise<MyQuizTaskOutcome> {
+    const removed = await operations.remove(quiz.id);
 
-    if (isRemoved) onStale();
+    if (removed === false || removed === "unreachable") return removed;
 
-    return isRemoved;
+    onStale();
+    setKeptCopy(
+      removed === true ? undefined : { quiz, reason: removed.keptCopy },
+    );
+
+    return true;
   }
 
   // A draft of the account is deleted on the API, and the list is read
@@ -90,7 +99,9 @@ export const useMyQuizHandlers = ({
     if (removed.error === "conflict" || removed.error === "signed-out")
       onStale();
 
-    return removed.error === "conflict" || removed.error === "forbidden"
+    return removed.error === "conflict" ||
+      removed.error === "forbidden" ||
+      removed.error === "unreachable"
       ? removed.error
       : false;
   }
@@ -185,6 +196,8 @@ export const useMyQuizHandlers = ({
     busy,
     failure,
     dismissFailure: dismiss,
+    keptCopy,
+    dismissKeptCopy: () => setKeptCopy(undefined),
     deleting: statuses.quizzes.find(
       (quiz) => getMyQuizKey(quiz) === deletion.pending,
     ),
