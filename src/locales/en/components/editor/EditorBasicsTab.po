@@ -28,6 +28,9 @@ msgstr "New axis"
 msgid "Logo (opcjonalnie)"
 msgstr "Logo (optional)"
 
+msgid "Logo musi być plikiem SVG"
+msgstr "The logo has to be an SVG file"
+
 msgid "Nie udało się wczytać obrazu z tego adresu"
 msgstr "Could not load an image from this address"
 
