@@ -6,12 +6,11 @@ import { getQuizSlugProblem } from "@/utils/quiz-slugs/getQuizSlugProblem";
 import type { AdminQuizSlugAddProps } from "../AdminQuizSlugAdd.types";
 import { toSlugProblemMessage } from "./toSlugProblemMessage";
 
-// The text of the add field, kept in lower case, and what keeps it from
+// The text of the add field, empty at first and kept in lower case, and what keeps it from
 // being added. A submit sends the trimmed slug when nothing does and no save
 // runs, and empties the field once the API keeps it.
 export const useSlugAddField = ({
   slugs,
-  proposal,
   isSaving,
   onAdd,
 }: AdminQuizSlugAddProps): {
@@ -21,7 +20,7 @@ export const useSlugAddField = ({
   change: (value: string) => void;
   submit: (event: FormEvent<HTMLFormElement>) => void;
 } => {
-  const [value, setValue] = useState(proposal);
+  const [value, setValue] = useState("");
   const slug = value.trim();
   const problem = getQuizSlugProblem(slug, slugs);
 

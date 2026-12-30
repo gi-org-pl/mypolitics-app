@@ -218,9 +218,13 @@ test.describe("Feature: The review of a quiz", () => {
     const addresses = page.getByRole("region", { name: "Adresy" });
     const field = addresses.getByRole("textbox", { name: "Nowy adres" });
 
-    await test.step("When they add the address proposed from the title", async () => {
-      await expect(field).toHaveValue("jak-oszczedzac-wode-w-miescie");
-      await addresses.getByRole("button", { name: "Dodaj adres" }).click();
+    await test.step("When they add the address proposed from the title with one press", async () => {
+      await expect(field).toHaveValue("");
+      await addresses
+        .getByRole("button", {
+          name: "Dodaj adres: /quizzes/jak-oszczedzac-wode-w-miescie",
+        })
+        .click();
     });
 
     await test.step("Then the API keeps it and it is the main address", async () => {

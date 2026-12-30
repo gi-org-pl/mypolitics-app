@@ -76,6 +76,9 @@ msgstr "The quiz could not be opened in the editor. Try again in a moment."
 msgid "Quiz ma już ten adres."
 msgstr "The quiz already has this address."
 
+msgid "Dodaj adres: {path}"
+msgstr "Add address: {path}"
+
 msgid "Ustaw jako główny"
 msgstr "Make main"
 
