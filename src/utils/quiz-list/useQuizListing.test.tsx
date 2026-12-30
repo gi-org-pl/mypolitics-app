@@ -50,7 +50,7 @@ const slugs = (quizzes: { slug: string }[]) => quizzes.map(({ slug }) => slug);
 
 describe("useQuizListing()", () => {
   describe("given nothing narrowed", () => {
-    it("matches every quiz, one without a topic too, the most popular first", () => {
+    it("matches every quiz, one without a topic too, in the recommended order", () => {
       const { result } = render();
 
       expect(slugs(result.current.matching)).toEqual([

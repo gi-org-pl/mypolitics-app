@@ -31,16 +31,17 @@ describe("<QuizToolbarSort />", () => {
       renderWithI18n(
         <QuizToolbarSort
           options={QUIZ_SORT_OPTIONS}
-          value="popular"
+          value="recommended"
           onChange={vi.fn()}
         />,
       );
 
-      open("Sortuj: Najpopularniejsze");
+      open("Sortuj: Polecane");
 
       const items = screen.getAllByRole("menuitemradio");
 
       expect(items.map(({ textContent }) => textContent)).toEqual([
+        "Polecane",
         "Najpopularniejsze",
         "Najnowsze",
         "Najkrótsze",
@@ -56,11 +57,11 @@ describe("<QuizToolbarSort />", () => {
       renderWithI18n(
         <QuizToolbarSort
           options={QUIZ_SORT_OPTIONS}
-          value="popular"
+          value="recommended"
           onChange={onChange}
         />,
       );
-      open("Sortuj: Najpopularniejsze");
+      open("Sortuj: Polecane");
       fireEvent.click(
         screen.getByRole("menuitemradio", { name: "Najkrótsze" }),
       );

@@ -29,7 +29,7 @@ const renderPage = (address = "/quizzes") =>
     </I18nProvider>,
   );
 
-const POPULAR_PATHS = sortQuizzes(QUIZ_CATALOGUE, "popular").map(
+const LISTED_PATHS = sortQuizzes(QUIZ_CATALOGUE, "recommended").map(
   (quiz) => `/quizzes/${quiz.slug}`,
 );
 
@@ -38,13 +38,13 @@ const quizPaths = () =>
 
 describe("<QuizListPage />", () => {
   describe("when a user opens /quizzes", () => {
-    it('is headed "Quizy" and lists every quiz of the catalogue, the most popular first', () => {
+    it('is headed "Quizy" and lists every quiz of the catalogue in the recommended order', () => {
       renderPage();
 
       expect(
         screen.getByRole("heading", { level: 1, name: "Quizy" }),
       ).toBeInTheDocument();
-      expect(quizPaths()).toEqual(POPULAR_PATHS);
+      expect(quizPaths()).toEqual(LISTED_PATHS);
     });
   });
 
@@ -128,7 +128,7 @@ describe("meta of the list of all quizzes", () => {
 
   it("lists every quiz in the order of the page", () => {
     expect(blocks.at(-1)?.itemListElement?.map(({ url }) => url)).toEqual(
-      POPULAR_PATHS.map((path) => `https://mypolitics.pl${path}`),
+      LISTED_PATHS.map((path) => `https://mypolitics.pl${path}`),
     );
   });
 

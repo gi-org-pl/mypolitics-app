@@ -37,6 +37,9 @@ msgstr "Most popular"
 msgid "Najkrótsze"
 msgstr "Shortest"
 
+msgid "Polecane"
+msgstr "Recommended"
+
 #~ msgid "Społecznościowe"
 #~ msgstr "Community"
 

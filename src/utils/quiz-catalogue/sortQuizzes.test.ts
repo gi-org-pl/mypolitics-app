@@ -30,6 +30,34 @@ const slugs = (quizzes: QuizCatalogueEntry[]) =>
   quizzes.map(({ slug }) => slug);
 
 describe("sortQuizzes()", () => {
+  describe("when sorted as recommended", () => {
+    it("puts the best scored first, equal scores by completions, then by slug", () => {
+      const ranked = [
+        quiz("d", { ranking: { score: 69, completions: 10 } }),
+        quiz("c", { ranking: { score: 69, completions: 10 } }),
+        quiz("b", { ranking: { score: 69, completions: 500 } }),
+        quiz("a", { ranking: { score: 49, completions: 900 } }),
+        quiz("e", { ranking: { score: 86.25, completions: 1 } }),
+        quiz("f", { takers: 10_000 }),
+      ];
+
+      expect(slugs(sortQuizzes(ranked, "recommended"))).toEqual([
+        "e",
+        "b",
+        "c",
+        "d",
+        "a",
+        "f",
+      ]);
+    });
+
+    it("puts the most taken first when no quiz has a score", () => {
+      expect(slugs(sortQuizzes(QUIZZES, "recommended"))).toEqual(
+        slugs(sortQuizzes(QUIZZES, "popular")),
+      );
+    });
+  });
+
   describe("when sorted by popularity", () => {
     it("puts the most taken first, ties by slug and unknown last", () => {
       expect(slugs(sortQuizzes(QUIZZES, "popular"))).toEqual([
