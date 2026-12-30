@@ -3,6 +3,7 @@ import { I18nProvider } from "@lingui/react";
 import { renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
+import type { AxisScale } from "@/types/axis";
 import { createAxisPair } from "@/utils/vitest/createAxisPair";
 import type { AxisGroup, AxisPair } from "../MultiAxisChart.types";
 import { useGroupName } from "./useGroupName";
@@ -11,8 +12,8 @@ const wrapper = ({ children }: { children: ReactNode }) => (
   <I18nProvider i18n={i18n}>{children}</I18nProvider>
 );
 
-const getName = (group: AxisGroup) =>
-  renderHook(() => useGroupName(group), { wrapper }).result.current;
+const getName = (group: AxisGroup, scale?: AxisScale) =>
+  renderHook(() => useGroupName(group, scale), { wrapper }).result.current;
 
 describe("useGroupName()", () => {
   describe("given a group with a name", () => {
@@ -44,6 +45,15 @@ describe("useGroupName()", () => {
           axes: [createAxisPair("a", "Pacyfizm", "Militaryzm", 50, 50)],
         }),
       ).toBe("Pacyfizm / Militaryzm");
+    });
+
+    it("decides the tie on the numbers the bar shows", () => {
+      const group = {
+        axes: [createAxisPair("a", "Pacyfizm", "Militaryzm", 51, 50)],
+      };
+
+      expect(getName(group)).toBe("Pacyfizm / Militaryzm");
+      expect(getName(group, "separate")).toBe("Pacyfizm");
     });
 
     it("returns the only named pole of a tie", () => {

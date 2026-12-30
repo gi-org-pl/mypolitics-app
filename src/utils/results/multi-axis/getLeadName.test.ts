@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { AxisPair } from "@/components/results/MultiAxisChart/MultiAxisChart.types";
+import type { AxisScale } from "@/types/axis";
 import { createAxisPair } from "@/utils/vitest/createAxisPair";
 import { getLeadName } from "./getLeadName";
 
@@ -39,10 +40,18 @@ describe("getLeadName()", () => {
       );
     });
 
-    it("decides the tie on rounded values", () => {
-      expect(
-        getLeadName(createAxisPair("a", "Pacyfizm", "Militaryzm", 50.4, 49.6)),
-      ).toBe("");
+    it("decides the tie on the numbers the bar shows", () => {
+      const isTied = (start: number, end: number, scale?: AxisScale) =>
+        getLeadName(
+          createAxisPair("a", "Pacyfizm", "Militaryzm", start, end),
+          scale,
+        ) === "";
+
+      expect(isTied(50.4, 49.6)).toBe(true);
+      expect(isTied(51, 50)).toBe(true);
+      expect(isTied(51, 50, "separate")).toBe(false);
+      expect(isTied(10.4, 9.6)).toBe(false);
+      expect(isTied(10.4, 9.6, "separate")).toBe(true);
     });
   });
 

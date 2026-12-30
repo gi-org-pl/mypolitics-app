@@ -1,8 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
 
 import type { OrientationChipProps } from "@/components/shared/OrientationChip/OrientationChip.types";
+import type { AxisScale } from "@/types/axis";
 import type { ResultEntry } from "@/types/results";
-import { getAxisLead } from "@/utils/results/getAxisLead";
+import { getShownAxisLead } from "@/utils/results/getShownAxisLead";
 import { hasOrientationTitle } from "@/utils/results/hasOrientationTitle";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
@@ -14,10 +15,11 @@ export interface DoubleAxisTitle {
 export const useDoubleAxisTitle = (
   start: ResultEntry,
   end: ResultEntry,
+  scale?: AxisScale,
 ): DoubleAxisTitle => {
   const { t } = useLingui();
 
-  const lead = getAxisLead(start.value, end.value);
+  const lead = getShownAxisLead(start.value, end.value, scale);
 
   if (lead !== null) {
     const { orientation } = { start, end }[lead];

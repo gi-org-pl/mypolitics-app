@@ -48,5 +48,7 @@ export const MODULE_SCENES: ModuleScenes = {
 
 // The types whose scene explains the result as it is, with nothing to change.
 export const STILL_SCENE_TYPES: ReadonlySet<DrawnModuleType> = new Set([
+  "double_axis",
+  "single_axis",
   "traits",
 ]);

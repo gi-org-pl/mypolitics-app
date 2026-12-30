@@ -27,7 +27,7 @@ export const SingleAxisToy = ({
   const isEmphasised = isAxisEmphasised(entry, marker);
 
   return (
-    <div className="mx-auto flex w-full max-w-md min-w-0 grow flex-col gap-3">
+    <div className="mx-auto flex w-full max-w-md min-w-0 flex-col gap-3">
       <div className="h-8 min-w-0">
         {hasOrientationTitle(orientation) && (
           <div
@@ -43,7 +43,7 @@ export const SingleAxisToy = ({
           </div>
         )}
       </div>
-      <div className="mt-auto flex flex-col gap-2 pt-2">
+      <div className="flex flex-col gap-2 md:pt-6">
         <AxisRider ref={riderRef} orientation={orientation} value={value} />
         <UniversalAxis start={entry} marker={marker} hasDetails={false} />
       </div>

@@ -88,11 +88,15 @@ describe("useSourceToss()", () => {
 
       expect(getLanded(points, toss.current)).toEqual([false, false, false]);
 
+      expect(toss.current.progress).toBe(0);
+
       pass(FIRST_LANDING_MS);
       expect(getLanded(points, toss.current)).toEqual([false, true, false]);
+      expect(toss.current.progress).toBe(0.5);
 
       pass(TOSS_PACE_MS);
       expect(getLanded(points, toss.current)).toEqual([true, true, true]);
+      expect(toss.current.progress).toBe(1);
     });
 
     it("is settled only once the last of them moved the picture", () => {
@@ -179,7 +183,11 @@ describe("useSourceToss()", () => {
 
       const toss = playToss([1, 1]);
 
-      expect(toss.current).toMatchObject({ tosses: [], isSettled: true });
+      expect(toss.current).toMatchObject({
+        tosses: [],
+        progress: 1,
+        isSettled: true,
+      });
       expect(toss.current.hasLanded(1)).toBe(true);
     });
   });

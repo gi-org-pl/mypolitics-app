@@ -11,7 +11,7 @@ interface AnswerSectionProps {
 // they are. The heading stays in view while they scroll - on a phone right
 // under the title of the sheet.
 export const AnswerSection = ({
-  group: { title, items },
+  group: { title, items, isQuiet },
 }: AnswerSectionProps) => {
   const count = useAnswerCount(items);
 
@@ -24,7 +24,7 @@ export const AnswerSection = ({
       <ul className="flex flex-col gap-2">
         {items.map((item) => (
           <li key={item.id}>
-            <AnswerCard item={item} />
+            <AnswerCard item={item} isQuiet={isQuiet} />
           </li>
         ))}
       </ul>

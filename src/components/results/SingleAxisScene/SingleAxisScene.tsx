@@ -1,59 +1,54 @@
-import { useRef } from "react";
+import { useContext, useRef } from "react";
 
-import type { PressAnswer } from "@/components/results/AnswerScale/AnswerScale.types";
-import { AnswerStage } from "@/components/results/AnswerStage/AnswerStage";
+import { AnswersStage } from "@/components/results/AnswersStage/AnswersStage";
 import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
+import { getSourceAnswers } from "@/utils/module-scene/answers/getSourceAnswers";
+import { useSourceToss } from "@/utils/module-scene/answers/useSourceToss";
+import { useWorthGroups } from "@/utils/module-scene/answers/useWorthGroups";
 import { getOwnValue } from "@/utils/module-scene/getOwnValue";
-import { addAnswers } from "@/utils/module-scene/samples/addAnswers";
-import { toShares } from "@/utils/module-scene/samples/toShares";
-import { useSampleAnswers } from "@/utils/module-scene/samples/useSampleAnswers";
-import { useSampleStatements } from "@/utils/module-scene/samples/useSampleStatements";
-import { useArrival } from "@/utils/module-scene/useArrival";
-import { useSceneName } from "@/utils/module-scene/useSceneName";
+import { ResultSourceContext } from "@/utils/module-scene/resultSourceContext";
 
 import { SingleAxisToy } from "./SingleAxisToy/SingleAxisToy";
-import { usePointsLine } from "./utils/usePointsLine";
+import { useBarWords } from "./utils/useBarWords";
 
 interface SingleAxisSceneProps {
   module: ResolvedModuleOf<"single_axis">;
 }
 
-// The bar of one orientation, to fill: every answer to a sample statement
-// adds what it gave to what it could give. The one the bar is about rides on
-// its end and passes the reference line of the author, where the title of
-// the module takes its colour.
+// The bar of one orientation, filled by the points of the answers behind it.
+// The one the bar is about rides on its end to the result, and passes the
+// reference line of the author on the way.
 export const SingleAxisScene = ({
   module: { entry, marker },
 }: SingleAxisSceneProps) => {
-  const { answers, toss, addAnswer } = useSampleAnswers();
+  const source = useContext(ResultSourceContext);
   const riderRef = useRef<HTMLDivElement>(null);
-  const hasArrived = useArrival();
+  const listRef = useRef<HTMLElement>(null);
   const { orientation } = entry;
-  const own = getOwnValue(entry);
-  const name = useSceneName(orientation);
-  const statements = useSampleStatements()(name);
-  const line = usePointsLine({ orientation, own, marker, answers });
-  const value = hasArrived ? addAnswers(own, toShares(answers)) : 0;
-
-  const handleAnswer: PressAnswer = (answer, from) =>
-    addAnswer(answer, from, [
-      { to: riderRef.current, color: orientation.color },
-    ]);
+  const answers = getSourceAnswers(source, orientation.id);
+  const groups = useWorthGroups(answers);
+  const { progress, ...play } = useSourceToss({
+    picked: orientation.id,
+    answers,
+    listRef,
+    getTarget: () => riderRef.current,
+    color: orientation.color,
+  });
 
   return (
-    <AnswerStage
+    <AnswersStage
       toy={
         <SingleAxisToy
-          entry={{ orientation, value }}
+          entry={{ orientation, value: getOwnValue(entry) * progress }}
           marker={marker}
           riderRef={riderRef}
         />
       }
-      statements={statements}
-      answered={answers.length}
-      line={line}
-      toss={toss}
-      onAnswer={handleAnswer}
+      picked={orientation.id}
+      {...useBarWords(entry, marker, source)}
+      groups={source?.isOwn ? groups : []}
+      listRef={listRef}
+      play={play}
     />
   );
 };

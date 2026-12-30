@@ -23,7 +23,7 @@ export const PlayedAxisRow = ({
 }: PlayedAxisRowProps) => {
   const start = { ...axis.start, value: values.start };
   const end = { ...axis.end, value: values.end };
-  const leadTitle = useLeadTitle({ id, start, end });
+  const leadTitle = useLeadTitle({ id, start, end }, axisScale);
 
   return (
     <li className="relative min-w-0 [&_h3]:flex-nowrap">

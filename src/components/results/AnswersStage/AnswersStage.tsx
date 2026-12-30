@@ -36,7 +36,7 @@ export const AnswersStage = ({
       <div className="flex flex-col gap-3 md:grid md:min-h-0 md:grow md:grid-cols-[minmax(0,1fr)_22rem] md:grid-rows-[minmax(0,1fr)] md:gap-6">
         <div
           data-surface="stage"
-          className="-mx-[23px] flex min-w-0 flex-col justify-center bg-gi-light-gray px-4 py-3 md:mx-0 md:min-h-72 md:rounded-2xl md:py-4"
+          className="-mx-[23px] flex min-w-0 flex-col justify-center bg-gi-light-gray px-6 py-3 md:mx-0 md:min-h-72 md:rounded-2xl md:p-4"
         >
           {toy}
         </div>

@@ -187,6 +187,43 @@ describe("<MultiAxisChart />", () => {
     });
   });
 
+  // Percents in which the greater one and the greater part of the bar differ.
+  describe("given percents that are close to each other", () => {
+    const evenOnTheBar = [51, 50] as const;
+    const unevenOnTheBar = [10.4, 9.6] as const;
+
+    it.each([
+      ["proportional", evenOnTheBar, "Remis"],
+      ["proportional", unevenOnTheBar, "Demokracja"],
+      ["separate", evenOnTheBar, "Demokracja"],
+      ["separate", unevenOnTheBar, "Remis"],
+    ] as const)(
+      "names the lead of the numbers on a %s bar, for %j: %s",
+      (axisScale, [start, end], lead) => {
+        renderChart({
+          axisScale,
+          groups: [
+            {
+              name: "Ustrój",
+              axes: [
+                createAxis("system", "Demokracja", "Autorytaryzm", start, end),
+                createAxis("courts", "Niezależność", "Kontrola", 60, 40),
+              ],
+            },
+          ],
+        });
+
+        const getHeading = () => screen.getByRole("heading", { level: 3 });
+
+        expect(getHeading().textContent).toBe(`Ustrój — ${lead}`);
+
+        fireEvent.click(getOpenControl("Ustrój"));
+
+        expect(getHeading().textContent).toBe(`Ustrój — ${lead}`);
+      },
+    );
+  });
+
   describe("given a group with more than one axis", () => {
     it("renders the preview icons, start poles on one side and end poles on the other", () => {
       renderChart();

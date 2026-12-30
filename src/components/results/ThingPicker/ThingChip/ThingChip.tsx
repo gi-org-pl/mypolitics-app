@@ -12,7 +12,8 @@ interface ThingChipProps {
 }
 
 // One thing to pick, by its picture and its name. A thing the result does not
-// have is dashed and grey, as an empty place.
+// have is dashed and grey, as an empty place. The two halves of a row are
+// equal until a word would break.
 export const ThingChip = ({
   thing: { name, label, imageUrl, color, avatar, isMissing = false },
   isPicked,
@@ -29,7 +30,7 @@ export const ThingChip = ({
       aria-pressed={isPicked}
       aria-label={label}
       onClick={onPick}
-      className={`flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-3xl border py-1 pr-4 pl-1.5 text-left text-sm leading-4 font-bold md:min-h-10 ${isHalf ? "flex-1" : "max-w-64 max-md:shrink-0"} ${isPicked ? "border-gi-primary bg-gi-primary text-white forced-colors:border-3" : `bg-white text-gi-primary hover:bg-gi-ash ${edgeClassName}`} -outline-offset-2 ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
+      className={`flex min-h-11 cursor-pointer items-center rounded-3xl border py-1 pl-1.5 text-left text-sm leading-4 font-bold md:min-h-10 ${isHalf ? "min-w-min flex-1 gap-1.5 pr-3" : "max-w-64 min-w-0 gap-2 pr-4 max-md:shrink-0"} ${isPicked ? "border-gi-primary bg-gi-primary text-white forced-colors:border-3" : `bg-white text-gi-primary hover:bg-gi-ash ${edgeClassName}`} -outline-offset-2 ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
     >
       <span
         className={`flex size-8 shrink-0 items-center justify-center rounded-full bg-white p-0.5 md:size-7 ${isMissing ? "opacity-60 grayscale" : ""}`}
