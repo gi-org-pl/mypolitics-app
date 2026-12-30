@@ -119,10 +119,10 @@ const EDITOR_REPORT = "Raport z zebranych wyników";
 // common phone and a laptop.
 const EDITOR_WIDTHS = [320, 360, 1440];
 // The steps of an example's story, and more of Playwright's clock than the
-// story and the rest after it take.
+// story and the rest after it take. Each step lasts for more than two readings.
 const EDITOR_STEPS = ["0", "1", "2", "3"];
-const EDITOR_TURN_MS = 10_000;
-const CLOCK_STEP_MS = 100;
+const EDITOR_TURN_MS = 12_000;
+const EDITOR_READING_MS = 500;
 
 // Opens the home page and waits for the pictures it displays as well: one
 // that arrives late moves everything below it, and a click made at that moment
@@ -157,26 +157,44 @@ const getHeight = (locator: Locator) =>
     Math.round(element.getBoundingClientRect().height),
   );
 
-// The examples of the editor's section that are on while the given time goes
-// by on Playwright's clock, and the steps of their stories.
-const watchEditorExamples = async (editor: Locator, duration: number) => {
-  const groups = new Set<string | null>();
-  const steps = new Set<string | null>();
+// The examples of the editor's section that are on during one turn on
+// Playwright's clock, and the steps of their stories. Each reading is one call
+// to the page.
+const watchEditorExamples = async (editor: Locator) => {
+  const groups = new Set<string | null | undefined>();
+  const steps = new Set<string | null | undefined>();
 
-  for (let time = 0; time <= duration; time += CLOCK_STEP_MS) {
-    await editor.page().clock.runFor(CLOCK_STEP_MS);
-    groups.add(await editor.getByRole("tab", { selected: true }).textContent());
+  for (let time = 0; time < EDITOR_TURN_MS; time += EDITOR_READING_MS) {
+    await editor.page().clock.runFor(EDITOR_READING_MS);
+
     // While one example gives way to the next both are drawn, the new one
     // first.
-    steps.add(
-      await editor
-        .getByTestId("home-editor-example")
-        .first()
-        .getAttribute("data-step"),
-    );
+    const [group, step] = await editor.evaluate((section) => [
+      section.querySelector("[role=tab][aria-selected=true]")?.textContent,
+      section
+        .querySelector("[data-testid=home-editor-example]")
+        ?.getAttribute("data-step"),
+    ]);
+
+    groups.add(group);
+    steps.add(step);
   }
 
   return { groups: [...groups], steps: [...steps] };
+};
+
+const getEditorSection = (page: Page) =>
+  page.getByRole("main").getByRole("region", { name: EDITOR_SECTION });
+
+// Opens the home page with Playwright's clock in charge of time, and scrolls
+// to the editor's section, whose example is drawn once it comes near.
+const openEditorSection = async (page: Page) => {
+  const editor = getEditorSection(page);
+
+  await page.clock.install();
+  await openHomePage(page);
+  await editor.scrollIntoViewIfNeeded();
+  await expect(editor.getByTestId("home-editor-example").first()).toBeVisible();
 };
 
 // A quiz card's one link, named by its quiz: the whole card, or its title
@@ -619,9 +637,7 @@ test.describe("Feature: Home page", () => {
     test(`Scenario: A visitor goes from the home page's editor section to the editor's landing page (${window.label})`, async ({
       page,
     }) => {
-      const editor = page
-        .getByRole("main")
-        .getByRole("region", { name: EDITOR_SECTION });
+      const editor = getEditorSection(page);
 
       await test.step(`Given a user opens the home page on a ${window.name}`, async () => {
         await page.setViewportSize(window.size);
@@ -663,45 +679,78 @@ test.describe("Feature: Home page", () => {
     });
   }
 
-  test("Scenario: A visitor watches the editor's examples and chooses one, at every width", async ({
+  test("Scenario: A visitor watches the editor's examples take turns until they choose one", async ({
     page,
   }) => {
-    const editor = page
-      .getByRole("main")
-      .getByRole("region", { name: EDITOR_SECTION });
-    const example = editor.getByTestId("home-editor-example");
-    const [first, second] = EDITOR_EXAMPLES;
+    const editor = getEditorSection(page);
+    const [first, second, , last] = EDITOR_EXAMPLES;
 
-    await page.clock.install();
+    await test.step("Given a user at the editor's section of the home page", async () => {
+      await openEditorSection(page);
+    });
 
-    for (const width of EDITOR_WIDTHS) {
-      await test.step(`Given the home page in a window ${width} px wide`, async () => {
+    await test.step("Then the first example plays and the next one comes by itself", async () => {
+      const { groups, steps } = await watchEditorExamples(editor);
+
+      expect(groups.slice(0, 2)).toEqual([first.group, second.group]);
+      expect(steps).toEqual(expect.arrayContaining(EDITOR_STEPS));
+    });
+
+    await test.step("When they choose the last example", async () => {
+      await editor.getByRole("tab", { name: last.group }).click();
+    });
+
+    await test.step("Then it stays", async () => {
+      const { groups } = await watchEditorExamples(editor);
+
+      expect(groups).toEqual([last.group]);
+    });
+  });
+
+  test("Scenario: A visitor who prefers reduced motion sees the editor's first example complete", async ({
+    page,
+  }) => {
+    const editor = getEditorSection(page);
+    const [first] = EDITOR_EXAMPLES;
+
+    await test.step("Given a user who asked for less movement at the editor's section", async () => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await openEditorSection(page);
+    });
+
+    await test.step("Then the first example stands complete and no other one comes", async () => {
+      await expect(editor.getByTestId("home-editor-example")).toHaveAttribute(
+        "data-step",
+        "3",
+      );
+      expect(await watchEditorExamples(editor)).toEqual({
+        groups: [first.group],
+        steps: ["3"],
+      });
+    });
+  });
+
+  for (const width of EDITOR_WIDTHS) {
+    test(`Scenario: A visitor looks through the editor's examples in a window ${width} px wide`, async ({
+      page,
+    }) => {
+      const editor = getEditorSection(page);
+
+      await test.step("Given a user at the editor's section of the home page", async () => {
         await page.setViewportSize({ width, height: 900 });
-        await openHomePage(page);
+        await openEditorSection(page);
       });
 
-      await test.step("When they scroll to the editor's section", async () => {
-        await editor.scrollIntoViewIfNeeded();
-        await expect(example.first()).toBeVisible();
-      });
-
-      await test.step("Then the first example plays and the next one comes by itself", async () => {
-        const { groups, steps } = await watchEditorExamples(
-          editor,
-          EDITOR_TURN_MS,
-        );
-
-        expect(groups.slice(0, 2)).toEqual([first.group, second.group]);
-        expect(steps).toEqual(expect.arrayContaining(EDITOR_STEPS));
-      });
-
-      await test.step("And every example they choose shows its quiz and the report in a card of the same size", async () => {
+      await test.step("Then every example they choose shows its quiz and the report in a section of the same height", async () => {
         const heights = new Set<number>();
 
+        // The first example is on already, so it is chosen last.
         for (const { group, quiz } of [...EDITOR_EXAMPLES].reverse()) {
           await editor.getByRole("tab", { name: group }).click();
           await page.clock.runFor(EDITOR_TURN_MS);
-          await expect(example).toHaveCount(1);
+          await expect(editor.getByTestId("home-editor-example")).toHaveCount(
+            1,
+          );
 
           const panel = editor.getByRole("tabpanel", { name: group });
 
@@ -728,28 +777,8 @@ test.describe("Feature: Home page", () => {
         }
         expect(await isPageAsWideAsWindow(page)).toBe(true);
       });
-
-      await test.step("And the example they chose last stays", async () => {
-        const { groups } = await watchEditorExamples(editor, EDITOR_TURN_MS);
-
-        expect(groups).toEqual([first.group]);
-      });
-    }
-
-    await test.step("When the visitor asks for less movement and opens the page again", async () => {
-      await page.emulateMedia({ reducedMotion: "reduce" });
-      await openHomePage(page);
-      await editor.scrollIntoViewIfNeeded();
     });
-
-    await test.step("Then the first example stands complete and no other one comes", async () => {
-      await expect(example).toHaveAttribute("data-step", "3");
-      expect(await watchEditorExamples(editor, EDITOR_TURN_MS)).toEqual({
-        groups: [first.group],
-        steps: ["3"],
-      });
-    });
-  });
+  }
 
   for (const window of HAPPY_PATH_WINDOWS) {
     test(`Scenario: A visitor reads what the press wrote about myPolitics (${window.label})`, async ({
