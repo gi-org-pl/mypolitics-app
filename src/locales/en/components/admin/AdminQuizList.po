@@ -7,17 +7,44 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Szukaj quizu"
-msgstr "Search quizzes"
+#~ msgid "Szukaj quizu"
+#~ msgstr "Search quizzes"
 
-msgid "Szukaj"
-msgstr "Search"
+msgid "Pytania"
+msgstr "Questions"
+
+#~ msgid "Szukaj"
+#~ msgstr "Search"
+
+msgid "Aktualna"
+msgstr ""
+
+msgid "Oznaczenie"
+msgstr ""
 
 msgid "Nic nie czeka na sprawdzenie"
 msgstr "Nothing is waiting for review"
 
+msgid "Oznaczenia: {names}"
+msgstr ""
+
 msgid "Wczytujemy quizy"
 msgstr "Loading quizzes"
+
+msgid "Wersje: {count}"
+msgstr ""
+
+msgid "Tagi"
+msgstr ""
+
+msgid "Rodzaj"
+msgstr ""
+
+msgid "Dodano"
+msgstr ""
+
+msgid "Wersje"
+msgstr ""
 
 msgid "Strony listy quizów"
 msgstr "Pages of the quiz list"
@@ -25,11 +52,44 @@ msgstr "Pages of the quiz list"
 msgid "Brak quizów"
 msgstr "No quizzes"
 
-msgid "Nic nie pasuje do wyszukiwania"
-msgstr "Nothing matches the search"
+#~ msgid "Nic nie pasuje do wyszukiwania"
+#~ msgstr "Nothing matches the search"
+
+msgid "Nowa wersja"
+msgstr ""
+
+msgid "Wersja {number}"
+msgstr ""
+
+msgid "Czeka"
+msgstr ""
+
+msgid "Rozwiązania"
+msgstr ""
+
+msgid "Szukaj quizów"
+msgstr "Search the quizzes"
+
+msgid "Quiz"
+msgstr "Quiz"
 
 msgid "Temat"
 msgstr "Topic"
 
-msgid "Status quizów"
-msgstr "Quiz status"
+msgid "Status"
+msgstr "Status"
+
+msgid "Tytuł lub adres"
+msgstr ""
+
+msgid "Wysłane przez"
+msgstr ""
+
+msgid "Sortuj"
+msgstr "Sort"
+
+msgid "Brakuje"
+msgstr "Missing"
+
+#~ msgid "Status quizów"
+#~ msgstr "Quiz status"

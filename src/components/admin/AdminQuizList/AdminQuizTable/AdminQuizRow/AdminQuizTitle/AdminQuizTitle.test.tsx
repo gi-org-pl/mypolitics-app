@@ -4,14 +4,14 @@ import { describe, expect, it } from "vitest";
 import { PATHS } from "@/constants/paths";
 import type { AdminQuizEntry } from "@/types/admin-quizzes";
 import { createAdminQuiz } from "@/utils/admin/quiz-list/createAdminQuiz.fixtures";
-import { renderInRoutes } from "@/utils/vitest/renderWithI18n";
+import { renderInRoutes } from "@/utils/vitest/renderInRoutes";
 
 import { AdminQuizTitle } from "./AdminQuizTitle";
 
 const renderTitle = (change: Partial<AdminQuizEntry>) =>
   renderInRoutes(
     <AdminQuizTitle quiz={createAdminQuiz({ id: "quiz", ...change })} />,
-    PATHS.adminQuiz("quiz"),
+    [PATHS.adminQuiz("quiz")],
   );
 
 describe("AdminQuizTitle", () => {

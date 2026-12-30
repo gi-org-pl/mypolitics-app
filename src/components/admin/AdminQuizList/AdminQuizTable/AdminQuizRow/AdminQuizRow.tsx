@@ -5,10 +5,7 @@ import { toNumericDate } from "@/utils/date/toNumericDate";
 
 import { AdminQuizNumbers } from "./AdminQuizNumbers/AdminQuizNumbers";
 import { AdminQuizPeople } from "./AdminQuizPeople/AdminQuizPeople";
-import {
-  LAST_ROW_CLASS_NAME,
-  ROW_CLASS_NAME,
-} from "./AdminQuizRow.constants";
+import { LAST_ROW_CLASS_NAME, ROW_CLASS_NAME } from "./AdminQuizRow.constants";
 import type { AdminQuizRowProps } from "./AdminQuizRow.types";
 import { AdminQuizState } from "./AdminQuizState/AdminQuizState";
 import { AdminQuizTags } from "./AdminQuizTags/AdminQuizTags";
@@ -35,9 +32,7 @@ export const AdminQuizRow = ({
 
   return (
     <li className="group/row border-b border-gi-dark-ash text-[13px] leading-4.5 text-gi-dark-gray last:border-0">
-      <div
-        className={`${ROW_CLASS_NAME} ${isOpen ? "" : LAST_ROW_CLASS_NAME}`}
-      >
+      <div className={`${ROW_CLASS_NAME} ${isOpen ? "" : LAST_ROW_CLASS_NAME}`}>
         <div className="flex min-w-0 items-center gap-3 xl:contents">
           <AdminQuizTitle quiz={front} />
           {versions.length > 1 && (

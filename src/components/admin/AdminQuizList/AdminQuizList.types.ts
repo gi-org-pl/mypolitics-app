@@ -1,7 +1,4 @@
-import type {
-  AdminQuizFilters,
-  AdminQuizListing,
-} from "@/types/admin-quizzes";
+import type { AdminQuizFilters, AdminQuizListing } from "@/types/admin-quizzes";
 import type { QuizCatalogueStatus } from "@/types/quiz-catalogue";
 
 export interface AdminQuizListProps {

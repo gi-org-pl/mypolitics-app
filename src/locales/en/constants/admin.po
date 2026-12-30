@@ -13,8 +13,8 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-msgid "Zamknięte"
-msgstr "Closed"
+#~ msgid "Zamknięte"
+#~ msgstr "Closed"
 
 msgid "Recenzent"
 msgstr "Reviewer"
@@ -25,14 +25,14 @@ msgstr "Google"
 msgid "Hasło"
 msgstr "Password"
 
-msgid "Szkice"
-msgstr "Drafts"
+#~ msgid "Szkice"
+#~ msgstr "Drafts"
 
 msgid "Administrator"
 msgstr "Admin"
 
-msgid "Opublikowane"
-msgstr "Published"
+#~ msgid "Opublikowane"
+#~ msgstr "Published"
 
 msgid "Konta"
 msgstr "Accounts"
@@ -40,14 +40,14 @@ msgstr "Accounts"
 msgid "Aktywne"
 msgstr "Active"
 
-msgid "Wszystkie"
-msgstr "All"
+#~ msgid "Wszystkie"
+#~ msgstr "All"
 
 msgid "Logowanie dwuetapowe jest już wyłączone."
 msgstr "Two-step sign-in is already off."
 
-msgid "Do sprawdzenia"
-msgstr "To review"
+#~ msgid "Do sprawdzenia"
+#~ msgstr "To review"
 
 msgid "Musi zostać co najmniej jeden aktywny administrator."
 msgstr "At least one active admin must remain."

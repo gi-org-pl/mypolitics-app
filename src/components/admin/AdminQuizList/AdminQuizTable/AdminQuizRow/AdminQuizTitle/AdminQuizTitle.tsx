@@ -9,14 +9,17 @@ import {
 } from "@/constants/my-quizzes";
 import { PATHS } from "@/constants/paths";
 import { getAdminQuizGaps } from "@/utils/admin/quiz-list/getAdminQuizGaps";
+import { splitLastWord } from "@/utils/text/splitLastWord";
 
 import type { AdminQuizTitleProps } from "./AdminQuizTitle.types";
 
 // What the quiz is: its picture, its whole title, the mark of an official
 // one and its address. A quiz that is closed needs none, so the lack of one
-// is not marked there.
+// is not marked there. The mark shares a box with the last word of the title,
+// so it never stands on a line of its own.
 export const AdminQuizTitle = ({ quiz }: AdminQuizTitleProps) => {
   const { id, title, type, slugs, card } = quiz;
+  const [start, lastWord] = splitLastWord(title);
   const hasAddress =
     slugs.length > 0 || getAdminQuizGaps(quiz).includes("address");
 
@@ -30,16 +33,21 @@ export const AdminQuizTitle = ({ quiz }: AdminQuizTitleProps) => {
         size="small"
       />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="flex min-w-0 items-center gap-1.5">
-          <Link
-            to={PATHS.adminQuiz(id)}
-            data-my-quiz-action
-            className={`${MY_QUIZ_ACTION_CLASS_NAME} min-w-0 font-(family-name:--font-family-poppins) text-[15px] leading-5 font-bold wrap-break-word text-gi-primary`}
-          >
-            {title}
-          </Link>
-          {type === "OFFICIAL" && <OfficialMark />}
-        </span>
+        <Link
+          to={PATHS.adminQuiz(id)}
+          data-my-quiz-action
+          className={`${MY_QUIZ_ACTION_CLASS_NAME} min-w-0 font-(family-name:--font-family-poppins) text-[15px] leading-5 font-bold wrap-break-word text-gi-primary`}
+        >
+          {start}
+          <span className="inline-flex max-w-full items-center gap-1 align-bottom">
+            <span className="min-w-0">{lastWord}</span>
+            {type === "OFFICIAL" && (
+              <span className="relative z-10 flex">
+                <OfficialMark />
+              </span>
+            )}
+          </span>
+        </Link>
         {hasAddress && <AdminQuizAddress slugs={slugs} size="small" />}
       </div>
     </div>

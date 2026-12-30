@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { AdminQuizTab } from "@/types/admin-quizzes";
 import { createAdminQuiz } from "@/utils/admin/quiz-list/createAdminQuiz.fixtures";
 import { groupAdminQuizzes } from "@/utils/admin/quiz-list/quiz-project/groupAdminQuizzes";
-import { renderInRoutes } from "@/utils/vitest/renderWithI18n";
+import { renderInRoutes } from "@/utils/vitest/renderInRoutes";
 
 import { AdminQuizTable } from "./AdminQuizTable";
 
@@ -37,7 +37,7 @@ const renderTable = (
       senders={senders}
       onSortChange={vi.fn()}
     />,
-    "/quiz",
+    ["/quiz"],
   );
 
 const getHead = () => screen.getByRole("group", { name: "Sortuj" });

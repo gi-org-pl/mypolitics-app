@@ -5,7 +5,7 @@ import { PATHS } from "@/constants/paths";
 import type { AdminQuizEntry } from "@/types/admin-quizzes";
 import { createAdminQuiz } from "@/utils/admin/quiz-list/createAdminQuiz.fixtures";
 import { groupAdminQuizzes } from "@/utils/admin/quiz-list/quiz-project/groupAdminQuizzes";
-import { renderInRoutes } from "@/utils/vitest/renderWithI18n";
+import { renderInRoutes } from "@/utils/vitest/renderInRoutes";
 
 import { AdminQuizRow } from "./AdminQuizRow";
 
@@ -37,7 +37,7 @@ const renderRow = (
         senders={senders}
       />
     </ul>,
-    PATHS.adminQuiz(quizzes[0].id),
+    [PATHS.adminQuiz(quizzes[0].id)],
   );
 };
 

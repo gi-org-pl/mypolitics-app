@@ -1,14 +1,13 @@
 import type { CSSProperties } from "react";
-
-import type { AdminQuizTableProps } from "./AdminQuizTable.types";
 import { AdminQuizRow } from "./AdminQuizRow/AdminQuizRow";
+import type { AdminQuizTableProps } from "./AdminQuizTable.types";
 import { AdminQuizTableHead } from "./AdminQuizTableHead/AdminQuizTableHead";
 import { toAdminQuizColumns } from "./utils/toAdminQuizColumns";
 
 // The quizzes in columns on a wide screen, where the heads order them, and
 // as stacked rows below it. The rows share the widths of the columns through
 // a variable. What waits for a review has one status, so that tab has the
-// column only for the quizzes with a new version.
+// column only for the quizzes with more versions, which may have others.
 export const AdminQuizTable = ({
   rows,
   tab,
@@ -20,7 +19,7 @@ export const AdminQuizTable = ({
   const isStatusShown = tab !== "in-review";
   const columns = {
     hasStatus:
-      isStatusShown || rows.some(({ project }) => project.hasNewVersion),
+      isStatusShown || rows.some(({ project }) => project.versions.length > 1),
     hasSender: senders !== undefined,
     hasCards,
   };

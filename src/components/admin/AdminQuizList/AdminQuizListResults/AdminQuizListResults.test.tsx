@@ -6,7 +6,7 @@ import type { AdminQuizFilters, AdminQuizProject } from "@/types/admin-quizzes";
 import { createAdminQuiz } from "@/utils/admin/quiz-list/createAdminQuiz.fixtures";
 import { groupAdminQuizzes } from "@/utils/admin/quiz-list/quiz-project/groupAdminQuizzes";
 import { toAdminQuizListing } from "@/utils/admin/quiz-list/toAdminQuizListing";
-import { renderInRoutes } from "@/utils/vitest/renderWithI18n";
+import { renderInRoutes } from "@/utils/vitest/renderInRoutes";
 
 import { AdminQuizListResults } from "./AdminQuizListResults";
 
@@ -31,7 +31,7 @@ const renderResults = (
       filters={filters}
       onChange={onChange}
     />,
-    "/quiz",
+    ["/quiz"],
   );
 
   return onChange;

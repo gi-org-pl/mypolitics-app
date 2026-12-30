@@ -1,6 +1,5 @@
 import type { Account } from "@/types/auth";
 import type { QuizDraft } from "@/types/quiz-draft";
-import type { QuizTag } from "@/types/quiz-tags";
 import type { Survey } from "@/types/survey";
 
 // Whether the person may use the moderation panel. The quiz review of the
@@ -103,23 +102,6 @@ export type ReviewQueueOutcome =
 export type SurveyReviewOutcome =
   | { kind: "read"; item: ReviewQueueItem }
   | AdminFailure;
-
-// The filter of the quiz list, kept in the address.
-export type AdminQuizFilter =
-  | "in-review"
-  | "approved"
-  | "draft"
-  | "closed"
-  | "all";
-
-// The filter, the topic, the search and the page of the quiz list, kept in
-// the address.
-export interface AdminQuizFilters {
-  filter: AdminQuizFilter;
-  tag?: QuizTag; // the topic the quizzes must have; none: any
-  search: string; // the title contains it; asked of the review queue
-  page: number; // from 1
-}
 
 // Where a list of the panel is: the page it shows and how many there are.
 export interface AdminListPosition {
