@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SWIPE_DEMO_DELAY_MS, SWIPE_LEAVE_MS } from "@/constants/survey-swipe";
 import type { SurveyQuestion } from "@/types/survey";
 import { swipeDemoSeenFlag } from "@/utils/survey/swipe/swipeFlags";
+import { mockResizeObserver } from "@/utils/vitest/mockResizeObserver";
 import { stubPointer } from "@/utils/vitest/stubPointer";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import { createSwipeCard } from "@/utils/vitest/survey/swipe/createSwipeCard";
@@ -39,6 +40,7 @@ describe("useAnswerSwipe()", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     stubPointer("coarse");
+    mockResizeObserver();
     swipeDemoSeenFlag.set(true);
   });
 
@@ -92,10 +94,19 @@ describe("useAnswerSwipe()", () => {
     expect(swipeDemoSeenFlag.get()).toBe(true);
   });
 
-  it("leaves the vertical scroll to the browser while the question is there", () => {
-    const { card, unmount } = renderSwipe();
+  it("answers by a swipe up too, and keeps the page still under it", () => {
+    const { card, onAnswer, unmount } = renderSwipe();
 
-    expect(card.style.touchAction).toBe("pan-y pinch-zoom");
+    dispatchTouch(card, "touchstart", [{ x: 200, y: 350 }]);
+
+    const move = dispatchTouch(card, "touchmove", [{ x: 200, y: 250 }]);
+
+    dispatchTouch(card, "touchend");
+    vi.advanceTimersByTime(SWIPE_LEAVE_MS + 50);
+
+    expect(card.style.touchAction).toBe("pinch-zoom");
+    expect(move.defaultPrevented).toBe(true);
+    expect(onAnswer).toHaveBeenCalledOnce();
 
     unmount();
     expect(card.style.touchAction).toBe("");

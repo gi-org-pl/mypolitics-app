@@ -13,5 +13,6 @@ export const getStillSwipeGlow = (
   reach: SWIPE_GLOW_STILL_REACH,
   place: 0.5,
   width: 1,
+  tilt: 0,
   drift: 0,
 });

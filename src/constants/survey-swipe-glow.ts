@@ -1,9 +1,11 @@
 import type { Spring, SwipeDirection } from "@/types/survey-swipe";
 import type { SwipeGlowLayer } from "@/types/survey-swipe-glow";
 
-// The canvases the colour is painted on: over the page, or in the card.
+// The canvas the colour is painted on.
 export const SWIPE_GLOW_ATTRIBUTE = "data-swipe-glow";
-export const SWIPE_GLOW_IN_CARD = "card";
+
+// The way (against that of an answer) the colour goes on growing for.
+export const SWIPE_GLOW_WAY = 1.5;
 
 // A pixel of the painting in px of the screen. The colour has no detail finer
 // than this, and the browser smooths what lies between.
@@ -11,33 +13,37 @@ export const SWIPE_GLOW_CELL_PX = 10;
 
 // From the lightest and farthest layer to the darkest at the edge: turquoise,
 // the green of the brand and the green of the answers; orange, the red of the
-// brand and the red of the answers. All at full density they still leave the
-// text on them its contrast of 4.5 (`paintSwipeGlow.test.ts`).
+// brand and the red of the answers. The reds are taken lighter and paler than
+// those of the brand: at the same strength a red looks heavier than a green.
 const AGREEING_LAYERS: readonly SwipeGlowLayer[] = [
-  { color: [39, 184, 153], density: 0.4, reach: 1.85, seed: 11 },
-  { color: [78, 185, 111], density: 0.4, reach: 1.15, seed: 5 },
+  { color: [39, 184, 153], density: 0.4, reach: 1.5, seed: 11 },
+  { color: [78, 185, 111], density: 0.4, reach: 1.1, seed: 5 },
   { color: [79, 157, 40], density: 0.45, reach: 0.62, seed: 0 },
 ];
 
 const DISAGREEING_LAYERS: readonly SwipeGlowLayer[] = [
-  { color: [248, 157, 55], density: 0.4, reach: 1.85, seed: 11 },
-  { color: [229, 76, 60], density: 0.4, reach: 1.15, seed: 5 },
-  { color: [221, 45, 53], density: 0.45, reach: 0.62, seed: 0 },
+  { color: [248, 172, 96], density: 0.36, reach: 1.5, seed: 11 },
+  { color: [238, 116, 102], density: 0.36, reach: 1.1, seed: 5 },
+  { color: [230, 90, 90], density: 0.42, reach: 0.62, seed: 0 },
 ];
+
+// A milder answer has the same colours, paler and shorter.
+const toMilder = (layers: readonly SwipeGlowLayer[]) =>
+  layers.map((layer) => ({
+    ...layer,
+    density: layer.density * 0.42,
+    reach: layer.reach * 0.8,
+  }));
 
 export const SWIPE_GLOW_LAYERS: Record<
   SwipeDirection,
   readonly SwipeGlowLayer[]
 > = {
-  right: AGREEING_LAYERS,
+  right: toMilder(AGREEING_LAYERS),
   up: AGREEING_LAYERS,
-  left: DISAGREEING_LAYERS,
+  left: toMilder(DISAGREEING_LAYERS),
   down: DISAGREEING_LAYERS,
 };
-
-// The most the colour covers of the card, whose text stands right on it. The
-// light far parts are left as they are over the page around the card.
-export const SWIPE_GLOW_CARD_COVER = 0.52;
 
 // The colour runs after the card, and off the screen slower than it came.
 export const SWIPE_GLOW_FOLLOW_SPRING: Spring = { stiffness: 260, damping: 30 };

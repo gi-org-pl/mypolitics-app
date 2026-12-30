@@ -12,6 +12,7 @@ import { SWIPE_GLASS_ATTRIBUTE } from "@/constants/survey-swipe-glass";
 import { SurveyLoadStatus } from "@/types/survey";
 import type { SwipePoint } from "@/types/survey-swipe";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
+import { isSwipeLocked } from "@/utils/survey/swipe/isSwipeLocked";
 import { swipeDemoSeenFlag } from "@/utils/survey/swipe/swipeFlags";
 import { dispatchTouch } from "@/utils/vitest/survey/swipe/dispatchTouch";
 
@@ -29,8 +30,11 @@ import {
   questionsHiddenCategory,
   questionsKnowledge,
   questionsLongStatement,
+  swipeDown,
   swipeLeft,
+  swipeOnward,
   swipeRight,
+  swipeSlanted,
   swipeStill,
   swipeUp,
 } from "./SurveyQuestionnaire.fixtures";
@@ -86,8 +90,9 @@ const holdCard = async (canvasElement: HTMLElement, { x, y }: SwipePoint) => {
 
   if (!card) throw new Error("There is no card to swipe");
 
-  // The card follows a finger only from its first effects on.
+  // The card follows a finger only once its content is in place.
   await waitFor(() => expect(card.style.touchAction).not.toBe(""));
+  await waitFor(() => expect(isSwipeLocked(card)).toBe(false));
 
   const { left, top, width, height } = card.getBoundingClientRect();
   const finger = { x: left + width / 2, y: top + height / 3 };
@@ -167,6 +172,28 @@ export const SwipeLeft: Story = {
 export const SwipeUp: Story = {
   ...toSwipeStory(swipeUp),
   play: ({ canvasElement }) => holdCard(canvasElement, { x: 0, y: -120 }),
+};
+
+export const SwipeDown: Story = {
+  ...toSwipeStory(swipeDown),
+  play: ({ canvasElement }) => holdCard(canvasElement, { x: 0, y: 120 }),
+};
+
+export const SwipeSlanted: Story = {
+  ...toSwipeStory(swipeSlanted),
+  play: ({ canvasElement }) => holdCard(canvasElement, { x: 90, y: -60 }),
+};
+
+// There is nothing to answer, so no colour comes with the card.
+export const SwipeOnward: Story = {
+  ...toSwipeStory(swipeOnward),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await userEvent.click(canvas.getByRole("button", { name: "Pomiń" }));
+    await canvas.findByRole("region", { name: "Checkpoint" });
+    await holdCard(canvasElement, { x: 120, y: 12 });
+  },
 };
 
 // What a new browser shows a person who asked for less motion, in place of

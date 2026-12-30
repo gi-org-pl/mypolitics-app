@@ -43,10 +43,12 @@ const readSession = (page: Page) =>
     `mypolitics:survey-session:${PROJECT_ID}`,
   );
 
+const getCard = (page: Page) => page.locator(`[${SWIPE_CARD_ATTRIBUTE}]`);
+
 // A finger drags the card to the right and lets it go. The touches are plain
 // events, which every engine of the tests takes the same.
 const swipeRight = (page: Page) =>
-  page.locator(`[${SWIPE_CARD_ATTRIBUTE}]`).evaluate(async (card) => {
+  getCard(page).evaluate(async (card) => {
     const touch = (type: string, x?: number) => {
       const event = new Event(type, { bubbles: true, cancelable: true });
 
@@ -63,6 +65,32 @@ const swipeRight = (page: Page) =>
     }
     touch("touchend");
   });
+
+const readScroll = (page: Page) => page.evaluate(() => window.scrollY);
+
+// A finger of the DevTools protocol goes up the screen by so much (px), and
+// the browser does with it what it does with a real one.
+const dragUp = async (page: Page, distance: number) => {
+  const session = await page.context().newCDPSession(page);
+  const x = 195;
+  const start = 320;
+
+  await session.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [{ x, y: start }],
+  });
+  for (let way = 10; way <= distance; way += 10) {
+    await session.send("Input.dispatchTouchEvent", {
+      type: "touchMove",
+      touchPoints: [{ x, y: start - way }],
+    });
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+  }
+  await session.send("Input.dispatchTouchEvent", {
+    type: "touchEnd",
+    touchPoints: [],
+  });
+};
 
 test.describe("Feature: Answering by swiping", () => {
   test("Scenario: A taker on a phone swipes the card to the right and agrees", async ({
@@ -85,6 +113,72 @@ test.describe("Feature: Answering by swiping", () => {
       await expect
         .poll(() => readSession(page))
         .toContain(FIRST_QUESTION.possibleAnswers[1].id);
+    });
+  });
+
+  test.describe("with a finger that goes up", () => {
+    // Only Chromium speaks the DevTools protocol, and only a touch of the
+    // browser itself can scroll.
+    test.skip(
+      ({ browserName }) => browserName !== "chromium",
+      "touch is driven through the DevTools protocol",
+    );
+    test.use({ isMobile: true });
+
+    test("Scenario: A taker swipes a card that is all in sight, and the page stays", async ({
+      page,
+    }) => {
+      await test.step("Given the whole first question is on the screen", async () => {
+        await startOnPhone(page);
+        await mockSurveyApi(page, swipeSurveyFixture);
+        await openPage(page, QUIZ_PATH);
+        await expect(getAnswers(page, FIRST_QUESTION)).toBeVisible();
+        await getCard(page).evaluate((card) =>
+          card.scrollIntoView({ block: "center", behavior: "instant" }),
+        );
+        await expect(getCard(page)).toHaveCSS("touch-action", "pinch-zoom");
+      });
+
+      const scroll = await readScroll(page);
+
+      await test.step("When they swipe the card up", async () => {
+        await dragUp(page, 200);
+      });
+
+      await test.step("Then the firm yes is kept, and the page has not moved", async () => {
+        await expect
+          .poll(() => readSession(page))
+          .toContain(FIRST_QUESTION.possibleAnswers[0].id);
+        expect(await readScroll(page)).toBe(scroll);
+      });
+    });
+
+    test("Scenario: A taker scrolls a card that is higher than the screen", async ({
+      page,
+    }) => {
+      await test.step("Given the first question does not fit on the screen", async () => {
+        await page.setViewportSize({ width: 390, height: 480 });
+        await startOnPhone(page);
+        await mockSurveyApi(page, swipeSurveyFixture);
+        await openPage(page, QUIZ_PATH);
+        await expect(getAnswers(page, FIRST_QUESTION)).toBeVisible();
+        await expect(getCard(page)).toHaveCSS(
+          "touch-action",
+          "pan-y pinch-zoom",
+        );
+      });
+
+      const scroll = await readScroll(page);
+
+      await test.step("When they drag the card up", async () => {
+        await dragUp(page, 200);
+      });
+
+      await test.step("Then the page scrolls, and nothing is answered", async () => {
+        await expect.poll(() => readScroll(page)).toBeGreaterThan(scroll + 100);
+        await expect(getAnswers(page, FIRST_QUESTION)).toBeVisible();
+        expect(await readSession(page)).toBeNull();
+      });
     });
   });
 });
