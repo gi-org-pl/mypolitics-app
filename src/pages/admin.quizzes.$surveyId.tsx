@@ -17,11 +17,9 @@ import { useAdminQuizActions } from "@/utils/admin/quizzes/useAdminQuizActions";
 import { useAdminQuizSlugs } from "@/utils/admin/quizzes/useAdminQuizSlugs";
 import { useAdminQuizTags } from "@/utils/admin/quizzes/useAdminQuizTags";
 import { useHeroElsewhere } from "@/utils/admin/quizzes/useHeroElsewhere";
-import { useOpenInEditor } from "@/utils/admin/quizzes/useOpenInEditor";
 import { useQuizOwner } from "@/utils/admin/quizzes/useQuizOwner";
 import { useSaveQuizTags } from "@/utils/admin/quizzes/useSaveQuizTags";
 import { getPageMeta } from "@/utils/document/getPageMeta";
-import { isEditorEnabled } from "@/utils/editor/isEditorEnabled";
 
 export const meta = ({ matches, params }: MetaArgs) =>
   getPageMeta(
@@ -36,11 +34,9 @@ export const meta = ({ matches, params }: MetaArgs) =>
 // The review of one quiz at /admin/quizzes/:surveyId: the quiz in the
 // language of the page, its moves and their dialogs, its tags - with the
 // other quizzes tagged hero, since the home page shows one, and a special tag
-// an admin sets makes the quiz public - its addresses,
-// and for an admin who its author is, setting the author (an account, or
-// none) and opening the quiz in
-// the editor (in a build that has it), where it can be saved as a new quiz
-// or published as the quiz's new version. A move done changes the
+// an admin sets makes the quiz public - its addresses, the way to its
+// content in the editor's view, and for an admin who its author is, with
+// setting the author (an account, or none). A move done changes the
 // status in place; one refused because the quiz changed meanwhile reads the
 // quiz again. A reading or a save of the tags or the addresses the API
 // refuses (the session ended, the role was taken away) goes to the guard of
@@ -88,13 +84,11 @@ function QuizReviewPage({ surveyId }: { surveyId: string }) {
     onSaved: quiz.applyType,
     onStatusChanged: quiz.applyChange,
   });
-  const editor = useOpenInEditor(surveyId);
   const owner = useQuizOwner(
     quiz.state.kind === "ready" && canAssignOwner
       ? { ownerAccountId: quiz.state.ownerAccountId }
       : undefined,
   );
-  const canOpenInEditor = canAssignOwner && isEditorEnabled();
   const { dialog } = actions;
 
   useAdminRefusal(
@@ -108,7 +102,7 @@ function QuizReviewPage({ surveyId }: { surveyId: string }) {
     <>
       <AdminQuizReview
         state={quiz.state}
-        notice={editor.isFailed ? "editor-failed" : actions.notice}
+        notice={actions.notice}
         canAssignOwner={canAssignOwner}
         tags={tags.tags}
         tagsFailure={tags.failure}
@@ -133,8 +127,6 @@ function QuizReviewPage({ surveyId }: { surveyId: string }) {
         }
         onRetry={quiz.reload}
         onOpen={actions.open}
-        onOpenInEditor={canOpenInEditor ? () => void editor.open() : undefined}
-        isOpeningInEditor={editor.isOpening}
         owner={owner}
         onToggleTag={tags.toggle}
       />

@@ -11,7 +11,7 @@ import {
 import { useOrientationRowMotion } from "@/utils/orientation-row/useOrientationRowMotion";
 import { useOrientationShift } from "@/utils/orientation-row/useOrientationShift";
 import { useQuizBackgroundBase } from "@/utils/quiz-background/useQuizBackgroundBase";
-
+import { readQuizLogoUrl } from "@/utils/quiz-logo/readQuizLogoUrl";
 import { QuizBackground } from "../QuizBackground/QuizBackground";
 import { QuizStartLink } from "../QuizStartLink/QuizStartLink";
 import type { QuizLandingBandProps } from "./QuizLandingBand.types";
@@ -61,7 +61,10 @@ export const QuizLandingBand = ({
         className={`${QUIZ_LANDING_CONTAINER_CLASS_NAME} ${QUIZ_BAND_SPACE_CLASS_NAME}`}
       >
         <div ref={textRef} className={QUIZ_BAND_TEXT_CLASS_NAME}>
-          <QuizLandingBandTitle name={survey.name} logo={getQuizLogo(slug)} />
+          <QuizLandingBandTitle
+            name={survey.name}
+            logo={getQuizLogo(slug, readQuizLogoUrl(survey.logoUrl))}
+          />
           <QuizLandingBandFacts facts={facts} />
           {start && <QuizStartLink start={start} appearance="light" />}
         </div>

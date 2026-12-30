@@ -23,6 +23,7 @@ export const quizListItemSchema = z.object({
     .optional()
     .catch(undefined),
   orientations: list,
+  logoUrl: text,
   averageFinishTime: z.number().min(0).optional().catch(undefined),
   createdAt: z.string().nullable().optional().catch(undefined),
 });
@@ -30,6 +31,7 @@ export const quizListItemSchema = z.object({
 // What a quiz itself adds to its item of the list.
 export const quizListDetailsSchema = quizListItemSchema.pick({
   orientations: true,
+  logoUrl: true,
   averageFinishTime: true,
   createdAt: true,
 });

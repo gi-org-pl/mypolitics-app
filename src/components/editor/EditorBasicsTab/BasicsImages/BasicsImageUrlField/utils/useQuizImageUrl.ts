@@ -1,18 +1,20 @@
 import { type SyntheticEvent, useState } from "react";
 import { QUIZ_IMAGE_URL_MIME } from "@/constants/quiz-draft";
-
 import { readQuizImageAddress } from "@/utils/editor/readQuizImageAddress";
 import { useEditorDraft } from "@/utils/editor/useEditorDraft";
 import { createDraftId } from "@/utils/quiz-draft/createDraftId";
 import { removeQuizImage } from "@/utils/quiz-draft/operations/removeQuizImage";
 import { setQuizImage } from "@/utils/quiz-draft/operations/setQuizImage";
+import { isQuizLogoAddress } from "@/utils/quiz-logo/isQuizLogoAddress";
 
 const REMOTE_PREFIX = "https://";
+const LOGO_KEY = "image.logo";
 
 // One image of the quiz (`image.banner`, `image.logo`) as an admin sets it:
 // the address typed, the problem with it, and the image it shows. The draft
 // holds the image only once the address has loaded as one; an address that
-// is refused, does not load or is cleared takes the image away.
+// is refused, is not an SVG where the logo is asked for, does not load or is
+// cleared takes the image away.
 export const useQuizImageUrl = (key: string) => {
   const { draft, apply } = useEditorDraft();
   const assetId = draft.config.find((pair) => pair.key === key)?.value;
@@ -21,7 +23,12 @@ export const useQuizImageUrl = (key: string) => {
   const [text, setText] = useState(isRemote ? (asset?.uri ?? "") : "");
   const [failedAddress, setFailedAddress] = useState<string>();
   const parsed = readQuizImageAddress(text);
-  const address = parsed.kind === "https" ? parsed.address : undefined;
+  const isNotSvg =
+    key === LOGO_KEY &&
+    parsed.kind === "https" &&
+    !isQuizLogoAddress(parsed.address);
+  const address =
+    parsed.kind === "https" && !isNotSvg ? parsed.address : undefined;
   const hasFailed = address !== undefined && failedAddress === address;
 
   const drop = () => {
@@ -35,13 +42,21 @@ export const useQuizImageUrl = (key: string) => {
     problem:
       parsed.kind === "not-https"
         ? ("not-https" as const)
-        : hasFailed
-          ? ("unloadable" as const)
-          : undefined,
+        : isNotSvg
+          ? ("not-svg" as const)
+          : hasFailed
+            ? ("unloadable" as const)
+            : undefined,
     previewUrl: address !== undefined && !hasFailed ? address : undefined,
     change: (value: string) => {
       setText(value);
-      if (readQuizImageAddress(value).kind !== "https") drop();
+      const next = readQuizImageAddress(value);
+
+      if (
+        next.kind !== "https" ||
+        (key === LOGO_KEY && !isQuizLogoAddress(next.address))
+      )
+        drop();
     },
     onLoad: (event: SyntheticEvent<HTMLImageElement>) => {
       const { naturalWidth, naturalHeight } = event.currentTarget;

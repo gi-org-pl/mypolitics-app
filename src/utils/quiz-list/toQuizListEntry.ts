@@ -5,6 +5,7 @@ import type { QuizListEntry } from "@/types/quiz-catalogue";
 import { getQuizColors } from "@/utils/quiz-background/getQuizColors";
 import { getCatalogueOrientations } from "@/utils/quiz-catalogue/getCatalogueOrientations";
 import { getQuizResultKinds } from "@/utils/quiz-catalogue/getQuizResultKinds";
+import { readQuizLogoUrl } from "@/utils/quiz-logo/readQuizLogoUrl";
 import { isQuizSpecialTag } from "@/utils/quiz-tags/isQuizSpecialTag";
 import { toQuizTag } from "@/utils/quiz-tags/toQuizTag";
 
@@ -28,6 +29,7 @@ export const toQuizListEntry = (item: QuizListItem): QuizListEntry => {
     .filter((tag) => typeof tag === "string")
     .flatMap((tag) => toQuizTag(tag) ?? []);
   const takers = getTotalTakers(slug, item.project?.totalSolvedSurveys);
+  const logoUrl = readQuizLogoUrl(item.logoUrl) ?? facts.logoUrl;
 
   return {
     surveyId: item.id,
@@ -38,7 +40,7 @@ export const toQuizListEntry = (item: QuizListItem): QuizListEntry => {
     ...(item.description === undefined
       ? {}
       : { description: item.description }),
-    ...(facts.logoUrl === undefined ? {} : { logoUrl: facts.logoUrl }),
+    ...(logoUrl === undefined ? {} : { logoUrl }),
     category: tags.includes("elections") ? "electoral" : "social",
     tags,
     specialTags: (item.tags ?? []).filter(isQuizSpecialTag),

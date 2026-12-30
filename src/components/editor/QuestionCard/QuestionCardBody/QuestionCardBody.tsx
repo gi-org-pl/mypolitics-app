@@ -54,6 +54,7 @@ export const QuestionCardBody = ({
         id={panel.id}
         aria-labelledby={panel.labelledBy}
         inert={isReadOnly}
+        data-read-only={isReadOnly || undefined}
         className="flex flex-col gap-2 p-3"
       >
         {tab === "explanation" ? (

@@ -37,7 +37,8 @@ const answer = (route: Route, status: number, body?: unknown) =>
     body: body === undefined ? "" : JSON.stringify(body),
   });
 
-// The quiz of the review (GET /v1/survey/:id) and its status moves
+// The quiz of the review (GET /v1/survey/:id), with no result sections of
+// its own, and its status moves
 // (PUT /v1/survey/:id/status), which answer the status asked for. Returns
 // the bodies of the moves.
 export const mockAdminQuizApi = async (page: Page, surveyId: string) => {
@@ -49,6 +50,10 @@ export const mockAdminQuizApi = async (page: Page, surveyId: string) => {
       route.request().method() === "OPTIONS"
         ? answer(route, 204)
         : answer(route, 200, { id: surveyId, ...REVIEWED_QUIZ }),
+  );
+  await page.route(
+    (url) => url.pathname.endsWith(`/v1/survey/${surveyId}/result-sections`),
+    (route) => answer(route, 200, []),
   );
   await page.route(
     (url) => url.pathname.endsWith(`/v1/survey/${surveyId}/status`),

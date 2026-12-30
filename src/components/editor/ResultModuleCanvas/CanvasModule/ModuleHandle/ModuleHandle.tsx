@@ -4,6 +4,7 @@ import dragHandleIcon from "@/assets/icons/drag-handle.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { TINT_CLASS_NAME } from "@/constants/motion";
+import { EDIT_ONLY_CLASS_NAME } from "@/constants/read-only";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import type { ModuleHandleProps } from "./ModuleHandle.types";
 
@@ -17,7 +18,7 @@ export const ModuleHandle = ({ name, handleProps }: ModuleHandleProps) => {
       type="button"
       {...handleProps}
       aria-label={t`Przenieś moduł: ${name}`}
-      className={`flex h-8 w-6 shrink-0 cursor-grab touch-none items-center justify-center rounded-lg text-gi-primary hover:bg-gi-ash active:cursor-grabbing ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
+      className={`flex h-8 w-6 shrink-0 cursor-grab touch-none items-center justify-center rounded-lg text-gi-primary hover:bg-gi-ash active:cursor-grabbing ${TINT_CLASS_NAME} ${FOCUS_CLASS_NAME} ${EDIT_ONLY_CLASS_NAME}`}
     >
       <span
         aria-hidden

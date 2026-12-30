@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 
 import { OUTLINE_AXIS_ID } from "@/constants/editor";
 import { PHONE_MEDIA_QUERY } from "@/constants/layout";
+import { EDIT_ONLY_CLASS_NAME } from "@/constants/read-only";
 import { useMediaQuery } from "@/utils/dom/useMediaQuery";
 
 import { AxisTrack } from "../AxisTrack/AxisTrack";
@@ -26,7 +27,7 @@ export const GhostAxis = ({ orientationGroups, onCreate }: GhostAxisProps) => {
     <div
       role="group"
       aria-label={name}
-      className="flex w-full flex-col gap-3 rounded-2xl border border-dashed border-gi-primary/30 bg-white pt-3 pr-3 pb-3.5 pl-3 md:pr-4 md:pb-4"
+      className={`${EDIT_ONLY_CLASS_NAME} flex w-full flex-col gap-3 rounded-2xl border border-dashed border-gi-primary/30 bg-white pt-3 pr-3 pb-3.5 pl-3 md:pr-4 md:pb-4`}
     >
       <div className="flex items-center justify-between gap-2">
         <GhostAxisTitle onType={(typed) => onCreate({ name: typed })} />

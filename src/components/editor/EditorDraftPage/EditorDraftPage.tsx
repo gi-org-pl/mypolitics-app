@@ -2,8 +2,8 @@ import { EditorDraftMissing } from "@/components/editor/EditorDraftMissing/Edito
 import { EditorDraftProvider } from "@/components/editor/EditorDraftProvider/EditorDraftProvider";
 import { EditorDraftSkeleton } from "@/components/editor/EditorDraftSkeleton/EditorDraftSkeleton";
 import { EditorShell } from "@/components/editor/EditorShell/EditorShell";
+import { EDITOR_TAB_PANELS } from "@/constants/editor-panels";
 import { useDraftLoad } from "@/utils/editor/useDraftLoad";
-import { EDITOR_TAB_PANELS } from "./EditorDraftPage.constants";
 import type { EditorDraftPageProps } from "./EditorDraftPage.types";
 
 // A draft in the editor, at /editor/{draftId}: the shell's skeleton while the

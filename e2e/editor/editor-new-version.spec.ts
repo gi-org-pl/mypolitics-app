@@ -42,8 +42,12 @@ test.describe("Feature: An admin updates a published quiz from the editor", () =
       ).toBeVisible();
     });
 
-    await test.step("When they open it in the editor", async () => {
-      await page.getByRole("button", { name: "Otwórz w edytorze" }).click();
+    await test.step("When they read its content and go on to edit it", async () => {
+      await page.getByRole("link", { name: "Otwórz w edytorze" }).click();
+      await expect(
+        page.getByRole("heading", { level: 1, name: LIVE_TITLE }),
+      ).toBeVisible();
+      await page.getByRole("button", { name: "Edytuj" }).click();
     });
 
     await test.step("Then the editor has the quiz as a draft, with its two ways out", async () => {

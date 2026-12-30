@@ -4,6 +4,7 @@ import editIcon from "@/assets/icons/edit.svg";
 import gripIcon from "@/assets/icons/grip.svg";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { TINT_CLASS_NAME } from "@/constants/motion";
+import { EDIT_ONLY_CLASS_NAME } from "@/constants/read-only";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import type { AnswerGhostProps } from "./AnswerGhost.types";
 
@@ -15,7 +16,7 @@ export const AnswerGhost = ({ onAdd }: AnswerGhostProps) => {
   const { t } = useLingui();
 
   return (
-    <div className="flex items-start gap-1">
+    <div className={`${EDIT_ONLY_CLASS_NAME} flex items-start gap-1`}>
       <span
         aria-hidden
         className="flex h-10 w-6 shrink-0 items-center justify-center text-gi-light-gray-dark"

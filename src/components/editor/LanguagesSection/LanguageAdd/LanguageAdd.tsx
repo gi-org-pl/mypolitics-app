@@ -5,6 +5,7 @@ import plusIcon from "@/assets/icons/plus.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { TINT_CLASS_NAME } from "@/constants/motion";
+import { EDIT_ONLY_CLASS_NAME } from "@/constants/read-only";
 import { getLanguageName } from "@/utils/language/getLanguageName";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import { LanguageFlag } from "../LanguageFlag/LanguageFlag";
@@ -16,7 +17,9 @@ export const LanguageAdd = ({ codes, onAdd }: LanguageAddProps) => {
   const { i18n } = useLingui();
 
   return (
-    <div className="flex w-full flex-col [&>div]:block [&>div]:w-full">
+    <div
+      className={`${EDIT_ONLY_CLASS_NAME} flex w-full flex-col [&>div]:block [&>div]:w-full`}
+    >
       <Select
         trigger={
           <button

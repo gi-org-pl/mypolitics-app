@@ -1,4 +1,5 @@
 import type { Account } from "@/types/auth";
+import type { QuizDraft } from "@/types/quiz-draft";
 import type { QuizTag } from "@/types/quiz-tags";
 import type { Survey } from "@/types/survey";
 
@@ -126,11 +127,10 @@ export interface AdminListPosition {
   totalPages: number;
 }
 
-// A quiz as the review view shows it: the quiz as a taker meets it, its
-// description and whether the public list shows it once published.
+// A quiz as the review view shows it: the quiz as a taker meets it and
+// whether the public list shows it once published.
 export interface AdminSurveyDetails {
   survey: Survey;
-  description?: string;
   isPublic?: boolean; // undefined when the API does not say
   slugs: string[]; // the addresses of the quiz, the main one first
 }
@@ -250,6 +250,14 @@ export type AdminQuizState =
       takesOverAddress?: boolean; // a new version gets the published one's
     };
 
+// Where reading the whole content of a quiz, to be read as its author built
+// it, stands.
+export type QuizContentState =
+  | { kind: "loading" }
+  | { kind: "ready"; draft: QuizDraft }
+  | { kind: "not-found" }
+  | { kind: "failed" };
+
 // Who the author (owner) of a quiz is, as its review shows it to an admin:
 // nobody, or an account - while it is read, as read, or one that could not
 // be read, named by its id only.
@@ -263,14 +271,12 @@ export type AdminQuizOwnerState =
 export type AdminQuizDialog = AdminQuizMove | "owner";
 
 // What the review view says after a step: the move done, the author
-// assigned, that the quiz changed meanwhile and was read again, or that it
-// could not be opened in the editor.
+// assigned, or that the quiz changed meanwhile and was read again.
 export type AdminQuizNotice =
   | AdminQuizMove
   | "owner"
   | "owner-cleared"
-  | "conflict"
-  | "editor-failed";
+  | "conflict";
 
 // What the owner search of the review shows.
 export type OwnerSearchState =

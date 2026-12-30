@@ -273,7 +273,9 @@ describe("<QuestionCard />", () => {
         },
       });
 
-      expect(card("Pytanie 1").className).toContain("opacity-55");
+      expect(card("Pytanie 1").className).toContain(
+        "opacity-[var(--editor-read-only-opacity,0.55)]",
+      );
       expect(
         screen.queryByRole("button", { name: "Więcej: pytanie 1" }),
       ).toBeNull();

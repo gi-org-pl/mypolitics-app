@@ -26,10 +26,14 @@ const groups = [
   },
 ];
 
-const setup = (isPhone: boolean) =>
+const setup = (isPhone: boolean, isReadOnly = false) =>
   renderWithI18n(
     <EditorDraftScene draft={createTestDraft()}>
-      <EditorOrientationPool groups={groups} isPhone={isPhone} />
+      <EditorOrientationPool
+        groups={groups}
+        isPhone={isPhone}
+        isReadOnly={isReadOnly}
+      />
     </EditorDraftScene>,
   );
 
@@ -57,6 +61,24 @@ describe("<EditorOrientationPool />", () => {
       expect(screen.getByText("Wolny rynek")).toBeVisible();
       expect(screen.queryByText("Miasto pieszych")).toBeNull();
       expect(screen.queryByLabelText(/Przeciągnij/)).toBeNull();
+    });
+  });
+
+  describe("given a quiz that is only read", () => {
+    it("can be searched, but has no drag, no form and no new orientation", () => {
+      setup(false, true);
+
+      expect(screen.queryByLabelText(/Przeciągnij/)).toBeNull();
+      expect(screen.queryByRole("button", { name: "Nowa" })).toBeNull();
+      expect(screen.queryByRole("button", { name: /Edytuj/ })).toBeNull();
+
+      fireEvent.change(
+        screen.getByRole("searchbox", { name: "Szukaj orientacji" }),
+        { target: { value: "miasto" } },
+      );
+
+      expect(screen.getByText("Miasto pieszych")).toBeVisible();
+      expect(screen.queryByText("Wolny rynek")).toBeNull();
     });
   });
 

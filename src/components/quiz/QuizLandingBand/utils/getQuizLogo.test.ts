@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { QUIZ_LANDING_LOGOS } from "@/constants/quiz-landing";
 
+import { QUIZ_NAME_FALLBACK } from "../QuizLandingBandTitle/QuizLandingBandTitle.constants";
 import { getQuizLogo } from "./getQuizLogo";
 
 describe("getQuizLogo()", () => {
@@ -13,6 +14,20 @@ describe("getQuizLogo()", () => {
       expect(getQuizLogo("Wyborczy-2023")).toBe(
         QUIZ_LANDING_LOGOS["wyborczy-2023"],
       );
+    });
+  });
+
+  describe("given a logo the quiz's own data names", () => {
+    it("returns it, before the one the app keeps for the slug", () => {
+      expect(
+        getQuizLogo("wyborczy-2023", "https://example.test/own.svg"),
+      ).toEqual({
+        url: "https://example.test/own.svg",
+        name: QUIZ_NAME_FALLBACK,
+      });
+      expect(
+        getQuizLogo("mypolitics", "https://example.test/own.svg")?.url,
+      ).toBe("https://example.test/own.svg");
     });
   });
 

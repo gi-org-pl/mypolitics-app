@@ -18,4 +18,14 @@ describe("<PoolEmpty />", () => {
       expect(onCreate).toHaveBeenCalledTimes(1);
     });
   });
+
+  describe("given a quiz that is only read", () => {
+    it("says that it has none, with nothing to add", () => {
+      renderWithI18n(<PoolEmpty />);
+
+      expect(screen.getByText("Brak orientacji")).toBeVisible();
+      expect(screen.queryByText(/możliwe wyniki quizu/)).toBeNull();
+      expect(screen.queryByRole("button")).toBeNull();
+    });
+  });
 });

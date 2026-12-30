@@ -13,8 +13,10 @@ const READY: AdminQuizState = {
   kind: "ready",
   status: "READY_FOR_REVIEW",
   details: {
-    survey: createSurvey({ name: "Jak oszczędzać wodę w mieście?" }),
-    description: "Pięć pytań o wodę.",
+    survey: createSurvey({
+      id: "s1",
+      name: "Jak oszczędzać wodę w mieście?",
+    }),
     isPublic: true,
     slugs: ["woda"],
   },
@@ -115,7 +117,7 @@ describe("<AdminQuizReview />", () => {
   });
 
   describe("given the quiz and a step just done", () => {
-    it("shows the header, the notice and the outline, and opens the dialogs", () => {
+    it("shows the header and the notice, leads to the content and opens the dialogs", () => {
       const { onOpen } = setup({ notice: "approve" });
 
       expect(
@@ -124,7 +126,9 @@ describe("<AdminQuizReview />", () => {
       expect(screen.getByRole("status").textContent).toBe(
         "Quiz opublikowany. Przyjmuje już odpowiedzi.",
       );
-      expect(screen.getByText("Pięć pytań o wodę.")).toBeTruthy();
+      expect(
+        screen.getByRole("link", { name: "Otwórz w edytorze" }),
+      ).toHaveAttribute("href", "/admin/quizzes/s1/editor");
 
       fireEvent.click(
         screen.getByRole("button", { name: "Odeślij do poprawy" }),
