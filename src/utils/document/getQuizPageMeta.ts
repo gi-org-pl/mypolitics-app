@@ -14,7 +14,6 @@ import { toOrganizationJsonLd } from "@/utils/structured-data/toOrganizationJson
 import { toQuizJsonLd } from "@/utils/structured-data/toQuizJsonLd";
 import { toWebPageJsonLd } from "@/utils/structured-data/toWebPageJsonLd";
 
-import { getAppQuizPage } from "./getAppQuizPage";
 import { toMetaKey } from "./toMetaKey";
 import { toPageMeta } from "./toPageMeta";
 import { withParentMeta } from "./withParentMeta";
@@ -23,19 +22,16 @@ import { withParentMeta } from "./withParentMeta";
 // address with the slug as the app writes it, whatever the letter case of the
 // address it was opened at, its own share image (drawn when the app is
 // built, `quizzes.$quizSlug_.share[.png].ts`), and structured data that says
-// the page is about a quiz. That is for a quiz the app has a head for and for
-// one the build read from the API's list (`listed`). Any other address may be
-// a quiz that only the browser reads from the API (#837): until it does, the
-// page has the head of the site without its robots tag, and the page adds its
-// title, canonical address and robots tag once it knows the quiz, or the
-// robots tag of the not-found page when there is none.
+// the page is about a quiz. That is for a quiz the build read from the API's
+// list (`page`). Any other address may be a quiz that only the browser reads
+// from the API (#837): until it does, the page has the head of the site
+// without its robots tag, and the page adds its title, canonical address and
+// robots tag once it knows the quiz, or the robots tag of the not-found page
+// when there is none.
 export const getQuizPageMeta = (
-  slug: string | undefined,
   matches: ReadonlyArray<MetaMatch | undefined>,
-  listed?: QuizPageText | null,
+  page?: QuizPageText | null,
 ): MetaDescriptor[] => {
-  const page = getAppQuizPage(slug) ?? listed;
-
   if (page) {
     const { name, description } = page;
     const path = PATHS.quiz(page.slug);

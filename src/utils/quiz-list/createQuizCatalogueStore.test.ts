@@ -68,6 +68,33 @@ describe("createQuizCatalogueStore()", () => {
     });
   });
 
+  describe("given a build of the site without any quiz", () => {
+    it("knows nothing until the API answers, neither from the build nor from the page", async () => {
+      const { load, loadSnapshot, store } = setup();
+
+      loadSnapshot.mockResolvedValueOnce([]);
+      store.keep("pl", []);
+
+      expect(store.peek("pl")).toBeUndefined();
+      await expect(store.restore("pl")).resolves.toBeUndefined();
+
+      load.mockResolvedValueOnce([]);
+      await store.read("pl");
+
+      expect(store.peek("pl")).toEqual([]);
+      await expect(store.restore("pl")).resolves.toEqual([]);
+    });
+
+    it("keeps the list of a later page that has quizzes", () => {
+      const { store } = setup();
+
+      store.keep("pl", []);
+      store.keep("pl", BUILT);
+
+      expect(store.peek("pl")).toBe(BUILT);
+    });
+  });
+
   describe("given a list read from the API", () => {
     it("is not replaced by the list of the next page", async () => {
       const { store } = setup();

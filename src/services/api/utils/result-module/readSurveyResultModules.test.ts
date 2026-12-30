@@ -4,20 +4,23 @@ import { QUIZ_COMPARE_LABELS } from "@/constants/result-modules";
 import { TEMPORARY_RESULT_MODULE_LISTS } from "@/services/api/temporary-quiz-data";
 import {
   IDENTITY_SLUG,
+  IDENTITY_SURVEY_ID,
   LIVE_QUIZ_IDS,
   OWN_RECORD_IDS,
   PRESIDENTIAL_SLUG,
+  PRESIDENTIAL_SURVEY_ID,
 } from "@/services/api/temporary-quiz-data/result-modules.fixtures";
 import { addCompareLabel } from "./addCompareLabel";
 import { getOwnResultModules } from "./getOwnResultModules";
 import { readResultModules } from "./readResultModules";
 import { readSurveyResultModules } from "./readSurveyResultModules";
 
+const OTHER_SURVEY_ID = "96032c50-f243-4d2c-86a5-9088dd077417";
 const OTHER_SLUG = "jak-oszczedzac-wode";
 
-const toKnown = (surveyId: string) => ({
-  orientationIds: new Set(LIVE_QUIZ_IDS[surveyId].orientationIds),
-  axisIds: new Set(LIVE_QUIZ_IDS[surveyId].axisIds),
+const toKnown = (slug: string) => ({
+  orientationIds: new Set(LIVE_QUIZ_IDS[slug].orientationIds),
+  axisIds: new Set(LIVE_QUIZ_IDS[slug].axisIds),
 });
 
 const known = toKnown(IDENTITY_SLUG);
@@ -34,14 +37,14 @@ const apiList = [
 describe("readSurveyResultModules()", () => {
   describe("given a survey the app keeps a list for, and no list from the API", () => {
     it.each([
-      [IDENTITY_SLUG, 5],
-      [PRESIDENTIAL_SLUG, 4],
+      [IDENTITY_SLUG, IDENTITY_SURVEY_ID, 5],
+      [PRESIDENTIAL_SLUG, PRESIDENTIAL_SURVEY_ID, 4],
     ])(
       "holds the app's own list of %s, read with readResultModules, with the quiz's name of the comparison on its header",
-      (slug, count) => {
+      (slug, surveyId, count) => {
         const modules = readSurveyResultModules(
           undefined,
-          { slug, language: "pl" },
+          { surveyId, language: "pl" },
           toKnown(slug),
         );
 
@@ -64,7 +67,7 @@ describe("readSurveyResultModules()", () => {
       (language, label) => {
         const [header] = readSurveyResultModules(
           undefined,
-          { slug: PRESIDENTIAL_SLUG, language },
+          { surveyId: PRESIDENTIAL_SURVEY_ID, language },
           toKnown(PRESIDENTIAL_SLUG),
         );
 
@@ -82,7 +85,7 @@ describe("readSurveyResultModules()", () => {
         expect(
           readSurveyResultModules(
             undefined,
-            { slug: IDENTITY_SLUG, language },
+            { surveyId: IDENTITY_SURVEY_ID, language },
             known,
           ).flatMap(({ copies }) => copies.title ?? []),
         ).toEqual(titles);
@@ -95,7 +98,7 @@ describe("readSurveyResultModules()", () => {
         expect(
           readSurveyResultModules(
             response,
-            { slug: IDENTITY_SLUG, language: "pl" },
+            { surveyId: IDENTITY_SURVEY_ID, language: "pl" },
             known,
           ).map(({ id }) => id),
         ).toEqual([
@@ -112,7 +115,7 @@ describe("readSurveyResultModules()", () => {
       expect(
         readSurveyResultModules(
           [null, { id: "radar", type: "radar", position: 0 }, { id: "traits" }],
-          { slug: IDENTITY_SLUG, language: "pl" },
+          { surveyId: IDENTITY_SURVEY_ID, language: "pl" },
           known,
         ),
       ).toHaveLength(5);
@@ -121,7 +124,7 @@ describe("readSurveyResultModules()", () => {
     it("keeps only the orientations and axes the quiz has", () => {
       const modules = readSurveyResultModules(
         undefined,
-        { slug: IDENTITY_SLUG, language: "pl" },
+        { surveyId: IDENTITY_SURVEY_ID, language: "pl" },
         { orientationIds: new Set([identity]), axisIds: new Set() },
       );
 
@@ -142,7 +145,7 @@ describe("readSurveyResultModules()", () => {
     it("holds the API's list, and nothing of the app's own but the name of the comparison on its header", () => {
       const modules = readSurveyResultModules(
         apiList,
-        { slug: IDENTITY_SLUG, language: "pl" },
+        { surveyId: IDENTITY_SURVEY_ID, language: "pl" },
         known,
       );
 
@@ -156,11 +159,26 @@ describe("readSurveyResultModules()", () => {
       expect(
         readSurveyResultModules(
           [null, { id: "radar", type: "radar", position: 0 }, apiList[0]],
-          { slug: IDENTITY_SLUG, language: "pl" },
+          { surveyId: IDENTITY_SURVEY_ID, language: "pl" },
           known,
         ).map(({ id }) => id),
       ).toEqual(["api-traits"]);
     });
+  });
+
+  describe("given another version of a quiz the app keeps a list for, and no list from the API", () => {
+    it.each([IDENTITY_SLUG, PRESIDENTIAL_SLUG])(
+      "holds no list for the slug %s",
+      (slug) => {
+        expect(
+          readSurveyResultModules(
+            [],
+            { surveyId: OTHER_SURVEY_ID, slug, language: "pl" },
+            toKnown(slug),
+          ),
+        ).toEqual([]);
+      },
+    );
   });
 
   describe("given any other survey", () => {
@@ -168,7 +186,7 @@ describe("readSurveyResultModules()", () => {
       expect(
         readSurveyResultModules(
           apiList,
-          { slug: OTHER_SLUG, language: "pl" },
+          { surveyId: OTHER_SURVEY_ID, slug: OTHER_SLUG, language: "pl" },
           known,
         ),
       ).toEqual(readResultModules(apiList, known));
@@ -180,7 +198,7 @@ describe("readSurveyResultModules()", () => {
         expect(
           readSurveyResultModules(
             response,
-            { slug: OTHER_SLUG, language: "pl" },
+            { surveyId: OTHER_SURVEY_ID, slug: OTHER_SLUG, language: "pl" },
             known,
           ),
         ).toEqual([]);

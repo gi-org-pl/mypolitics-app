@@ -76,11 +76,11 @@ describe("toQuizListEntry()", () => {
     });
   });
 
-  describe("given a quiz without a slug in a project the app knows", () => {
-    it("takes the app's own slug", () => {
+  describe("given a quiz without a slug", () => {
+    it("is addressed by its identifier, whatever its project", () => {
       expect(
         read({ project: { id: "5ab50822-e95e-4c7c-a1d6-14aceb68f108" } }).slug,
-      ).toBe("qt-2025");
+      ).toBe("survey");
     });
   });
 

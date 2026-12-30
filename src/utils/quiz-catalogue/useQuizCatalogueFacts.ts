@@ -10,12 +10,13 @@ import { formatCompactCount } from "@/utils/number/formatCompactCount";
 // The facts of a quiz of the catalogue, as its card and the hero of the home
 // page show them: how many questions, how many times the quiz was
 // solved and how long it takes, each short enough for a chip; a fact the
-// catalogue does not know is left out.
+// catalogue does not know is left out, and a quiz that is still on its way
+// has none.
 export const useQuizCatalogueFacts = (
-  quiz: QuizCardEntry,
+  quiz?: QuizCardEntry,
 ): QuizCatalogueFact[] => {
   const { t, i18n } = useLingui();
-  const { questionCount, takers, minutes } = quiz;
+  const { questionCount = 0, takers, minutes } = quiz ?? {};
   const facts: QuizCatalogueFact[] = [];
 
   if (questionCount > 0) {

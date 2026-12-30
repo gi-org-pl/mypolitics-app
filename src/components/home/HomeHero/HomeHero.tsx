@@ -16,6 +16,7 @@ import { readQuizText } from "@/utils/quiz-catalogue/readQuizText";
 import { useQuizCatalogueFacts } from "@/utils/quiz-catalogue/useQuizCatalogueFacts";
 
 import {
+  NO_ORIENTATIONS,
   SAMPLE_CONFIDENCE,
   SAMPLE_IDENTITY_NAME,
   SAMPLE_PLACE_CLASS_NAME,
@@ -23,6 +24,7 @@ import {
 } from "./HomeHero.constants";
 import type { HomeHeroProps } from "./HomeHero.types";
 import { HomeHeroIntro } from "./HomeHeroIntro/HomeHeroIntro";
+import { HomeHeroIntroSkeleton } from "./HomeHeroIntroSkeleton/HomeHeroIntroSkeleton";
 import { HomeHeroSample } from "./HomeHeroSample/HomeHeroSample";
 import { HomeHeroSampleSkeleton } from "./HomeHeroSampleSkeleton/HomeHeroSampleSkeleton";
 import { findSampleOrientation } from "./utils/findSampleOrientation";
@@ -39,22 +41,23 @@ import { useSampleCycle } from "./utils/useSampleCycle";
 // now, so the card never grows. Both stop while the pointer or the focus is
 // on the hero, while it is off screen or the tab is hidden, and never start
 // under reduced motion or after the stop-motion button. The band is as wide
-// as the page and as tall as its content. The logo, the text and the start
-// need no answer from the API, so they are there at once; the facts, the
-// example and the orientations have skeletons until it comes.
-export const HomeHero = ({ quiz, isLoading = false }: HomeHeroProps) => {
+// as the page and as tall as its content. Only the API says which quiz it is,
+// so until it answers the whole hero is a skeleton on the plain band.
+export const HomeHero = ({ quiz }: HomeHeroProps) => {
   const { i18n } = useLingui();
   const textRef = useRef<HTMLDivElement>(null);
+  const isLoading = !quiz;
+  const orientations = quiz?.orientations ?? NO_ORIENTATIONS;
   const facts = useQuizCatalogueFacts(quiz);
   const base = useQuizBackgroundBase(HOME_HERO_COLORS);
-  const motion = useOrientationRowMotion<HTMLElement>(quiz.orientations.length);
+  const motion = useOrientationRowMotion<HTMLElement>(orientations.length);
   const shift = useOrientationShift(motion.step);
-  const sample = findSampleOrientation(quiz.orientations, SAMPLE_IDENTITY_NAME);
+  const sample = findSampleOrientation(orientations, SAMPLE_IDENTITY_NAME);
   const sampleMotion = useOrientationRowMotion<HTMLElement>(
-    quiz.orientations.length,
+    orientations.length,
     { minMs: SAMPLE_STEP_MS, maxMs: SAMPLE_STEP_MS },
   );
-  const fitting = useFittingSampleOrientations(quiz.orientations);
+  const fitting = useFittingSampleOrientations(orientations);
   const examples = useSampleCycle(
     fitting.orientations,
     sample,
@@ -67,28 +70,39 @@ export const HomeHero = ({ quiz, isLoading = false }: HomeHeroProps) => {
       className={HERO_CLASS_NAME}
       {...mergeHandlers(motion.handlers, sampleMotion.handlers)}
     >
-      <QuizBackground
-        slug={quiz.slug}
-        colors={HOME_HERO_COLORS}
-        mode="dark"
-        textRef={textRef}
-      />
+      {quiz && (
+        <QuizBackground
+          slug={quiz.slug}
+          colors={HOME_HERO_COLORS}
+          mode="dark"
+          textRef={textRef}
+        />
+      )}
       <SkeletonSwap
         isLoading={isLoading}
         skeleton={<SkeletonSweep tone="dark" />}
         className="pointer-events-none absolute inset-0"
       />
       <div className="relative flex flex-col gap-6 px-5 pt-6 pb-4 md:px-12 md:pt-12 md:pb-7 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
-        <HomeHeroIntro
-          ref={textRef}
-          name={readQuizText(quiz.name, i18n)}
-          description={quiz.description && readQuizText(quiz.description, i18n)}
-          logoUrl={quiz.logoUrl}
-          slug={quiz.slug}
-          projectId={quiz.projectId}
-          facts={facts}
+        <SkeletonSwap
           isLoading={isLoading}
-        />
+          skeleton={<HomeHeroIntroSkeleton />}
+          className="relative w-full min-w-0 lg:max-w-140"
+        >
+          {quiz && (
+            <HomeHeroIntro
+              ref={textRef}
+              name={readQuizText(quiz.name, i18n)}
+              description={
+                quiz.description && readQuizText(quiz.description, i18n)
+              }
+              logoUrl={quiz.logoUrl}
+              slug={quiz.slug}
+              projectId={quiz.projectId}
+              facts={facts}
+            />
+          )}
+        </SkeletonSwap>
         {(isLoading || sample) && (
           <SkeletonSwap
             isLoading={isLoading}
@@ -108,13 +122,13 @@ export const HomeHero = ({ quiz, isLoading = false }: HomeHeroProps) => {
           </SkeletonSwap>
         )}
       </div>
-      {(isLoading || quiz.orientations.length > 0) && (
+      {(isLoading || orientations.length > 0) && (
         <SkeletonSwap
           isLoading={isLoading}
           skeleton={<SkeletonOrientationRow size="band" />}
         >
           <QuizOrientationRow
-            orientations={quiz.orientations}
+            orientations={orientations}
             shift={shift}
             base={base}
             size="band"

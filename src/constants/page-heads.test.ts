@@ -20,13 +20,11 @@ import {
   MY_QUIZZES_HEAD,
   NOT_FOUND_HEAD,
   PASSWORD_RESET_HEAD,
-  QUIZ_HEADS,
   QUIZ_LIST_HEAD,
   RESULT_HEAD,
   SIGN_UP_HEAD,
   VERIFY_EMAIL_HEAD,
 } from "./page-heads";
-import { QUIZ_PROJECT_IDS } from "./quiz";
 
 const HEADS: [string, PageHead][] = [
   ["home", HOME_HEAD],
@@ -49,10 +47,6 @@ const HEADS: [string, PageHead][] = [
   ["e-mail confirmation", VERIFY_EMAIL_HEAD],
   ["not found", NOT_FOUND_HEAD],
   ["result", RESULT_HEAD],
-  ...Object.entries(QUIZ_HEADS).map(([slug, head]): [string, PageHead] => [
-    `quiz ${slug}`,
-    head,
-  ]),
 ];
 
 describe("page heads", () => {
@@ -73,13 +67,5 @@ describe("page heads", () => {
     const titles = HEADS.map(([, head]) => i18n._(head.title));
 
     expect(new Set(titles).size).toBe(titles.length);
-  });
-
-  describe("given the quizzes that have a page", () => {
-    it("has the head of each of them, and of no other", () => {
-      expect(Object.keys(QUIZ_HEADS).sort()).toEqual(
-        Object.keys(QUIZ_PROJECT_IDS).sort(),
-      );
-    });
   });
 });

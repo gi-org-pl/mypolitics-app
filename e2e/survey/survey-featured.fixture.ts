@@ -1,10 +1,8 @@
-import { QUIZ_PROJECT_IDS } from "../../src/constants/quiz";
 import { surveyFixture } from "./survey.fixture";
 
-// The same small quiz as the latest of the project of the featured quiz: a
-// quiz without a slug is at the address the app keeps for its project, so
-// `surveyFixture` would lead a visitor on to the identity quiz.
+// The same small quiz at the slug of the featured quiz, with its project.
 export const featuredSurveyFixture = {
   ...surveyFixture,
-  projectId: QUIZ_PROJECT_IDS.prezydencki2025,
+  projectId: "69ef6c38-7292-4096-a9ef-a58e682dbfde",
+  slugs: ["prezydencki2025"],
 };

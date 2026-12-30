@@ -28,8 +28,8 @@ msgstr "Forgot your myPolitics password? We will send a link to set a new passwo
 msgid "Quizy edukacyjne"
 msgstr "Educational quizzes"
 
-msgid "Test poglądów politycznych"
-msgstr "Political views test"
+#~ msgid "Test poglądów politycznych"
+#~ msgstr "Political views test"
 
 msgid "Twoje konto w myPolitics: jak się logujesz, imię i język wiadomości, Twoje quizy i zaakceptowany Regulamin."
 msgstr "Your myPolitics account: how you sign in, the name and language of our emails, your quizzes and the Terms you accepted."
@@ -103,8 +103,8 @@ msgstr "New quiz"
 msgid "Zacznij nowy quiz w edytorze myPolitics: od pustego szkicu, z pomocą AI albo z pliku."
 msgstr "Start a new quiz in the myPolitics editor: from an empty draft, with the help of AI or from a file."
 
-msgid "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
-msgstr "The most advanced test of political views. Discover your identity, your closest ideology and party, and compare the result with friends."
+#~ msgid "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
+#~ msgstr "The most advanced test of political views. Discover your identity, your closest ideology and party, and compare the result with friends."
 
 msgid "Zobacz mój wynik w quizie myPolitics i sprawdź, jakie poglądy polityczne masz Ty: ideologię, najbliższą partię i porównanie ze znajomymi."
 msgstr "See my result in the myPolitics quiz and find out what political views you hold: your ideology, closest party and a comparison with friends."
@@ -112,8 +112,8 @@ msgstr "See my result in the myPolitics quiz and find out what political views y
 msgid "Nowe hasło"
 msgstr "New password"
 
-msgid "Quiz Prezydencki 2025"
-msgstr "Presidential Quiz 2025"
+#~ msgid "Quiz Prezydencki 2025"
+#~ msgstr "Presidential Quiz 2025"
 
 msgid "Poradnik dla nauczyciela WOS i organizacji"
 msgstr "Guide for civics teachers and organisations"
@@ -145,8 +145,8 @@ msgstr "A quiz for youth councils"
 msgid "Zaloguj się do myPolitics lub załóż konto, w którym tworzysz własne quizy. Quizy rozwiążesz bez logowania."
 msgstr "Sign in to myPolitics or create the account you make your own quizzes in. You can take quizzes without signing in."
 
-msgid "Sprawdź, który kandydat w wyborach prezydenckich 2025 ma poglądy najbliższe Twoim, i porównaj z nimi swoje odpowiedzi."
-msgstr "See which candidate in the 2025 presidential election holds the views closest to yours, and compare your answers with theirs."
+#~ msgid "Sprawdź, który kandydat w wyborach prezydenckich 2025 ma poglądy najbliższe Twoim, i porównaj z nimi swoje odpowiedzi."
+#~ msgstr "See which candidate in the 2025 presidential election holds the views closest to yours, and compare your answers with theirs."
 
 msgid "Quiz przed konsultacjami w gminie, wyborami do rady albo głosowaniem nad budżetem dla młodych. Pierwszą wersję napisze AI. Bezpłatnie."
 msgstr "A quiz before a consultation in the municipality, a council election or a vote on the youth budget. AI writes the first version. Free."

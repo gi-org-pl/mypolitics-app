@@ -10,9 +10,8 @@ startWithDecidedConsent();
 // A quiz that was begun and not finished is offered to be continued on its
 // start buttons, and continues at the question it was left at: after a
 // reload, and in a browser that was closed and opened again. The quiz of the
-// mock is read the way the API serves it - through its project, as the
-// project's latest survey - so the identifier of the quiz (its survey) is not
-// the one its slug names (its project).
+// mock is read by its slug, and what is begun is kept under its project, so
+// that a newer version of the quiz finds it.
 
 const HOME_PATH = "/";
 const LANDING_PATH = "/quizzes/qt-2025";

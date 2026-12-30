@@ -3,19 +3,14 @@
 // resolve the `@` alias: they import by relative paths.
 import { LEGAL_DOCUMENT_PATHS } from "./legal";
 import { PATHS } from "./paths";
-import { QUIZ_PROJECT_IDS } from "./quiz";
+import { HERO_ADDRESS } from "./redirects";
 
 // The pages search engines may index, as addresses inside the site: home,
 // the list of all quizzes, the educational section, the landing pages of the
-// editor, the page of every quiz the app knows and the legal documents. The sitemap
-// lists these, and each of them is prerendered, so the list of the sitemap
-// and the list of prerendered pages cannot drift apart. The config of React
-// Router adds the quizzes of the API's list to both
-// (`loadListedQuizSlugs`). A quiz added
-// to `QUIZ_PROJECT_IDS` is added here without a change of this file; it also
-// needs its title and description in `QUIZ_HEADS` (`page-heads.ts`), which
-// its head, its share image and llms.txt read - a unit test of
-// `page-heads.ts` fails until both maps name the same quizzes.
+// editor and the legal documents. The sitemap lists these, and each of them is
+// prerendered, so the list of the sitemap and the list of prerendered pages
+// cannot drift apart. The config of React Router adds the quizzes of the API's
+// list to both (`loadListedQuizSlugs`).
 export const INDEXABLE_PATHS: readonly string[] = [
   PATHS.home,
   PATHS.quizzes,
@@ -27,7 +22,6 @@ export const INDEXABLE_PATHS: readonly string[] = [
   PATHS.editorLandingCreators,
   PATHS.editorLandingYouthCouncils,
   PATHS.editorLandingTeachers,
-  ...Object.keys(QUIZ_PROJECT_IDS).map((slug) => PATHS.quiz(slug)),
   ...Object.values(LEGAL_DOCUMENT_PATHS),
 ];
 
@@ -68,24 +62,21 @@ export const AI_CRAWLER_DISALLOWED_PATHS: readonly string[] = [
   PATHS.verifyEmail,
 ];
 
-// The link preview image of every quiz the app has a page for by itself,
-// drawn when the app is built.
-export const SHARE_IMAGE_PATHS: readonly string[] = Object.keys(
-  QUIZ_PROJECT_IDS,
-).map((slug) => PATHS.quizShareImage(slug));
-
 // What is written out when the app is built: the indexable pages as HTML,
 // the account pages, which are not indexed but whose head - its title and its
-// `noindex` - still has to reach a crawler that runs no scripts, the share
-// images, the files for language models and the list of quizzes the pages
-// open with. A result cannot be prerendered: it is created after the build.
+// `noindex` - still has to reach a crawler that runs no scripts, the files for
+// language models and the list of quizzes the pages open with. The standing
+// address of the quiz in the hero is here because React Router stops a build
+// that prerenders no address of a route with a `loader`, and with no quiz in
+// the list the page of a quiz has no other. A result cannot be prerendered: it
+// is created after the build.
 export const PRERENDER_PATHS: readonly string[] = [
   ...INDEXABLE_PATHS,
   PATHS.signIn(),
   PATHS.signUp(),
   PATHS.passwordReset,
   PATHS.verifyEmail,
-  ...SHARE_IMAGE_PATHS,
+  PATHS.quiz(HERO_ADDRESS),
   ...LLMS_PATHS,
   PATHS.quizCatalogueSnapshot,
 ];

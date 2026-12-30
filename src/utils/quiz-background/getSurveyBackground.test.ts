@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
@@ -18,16 +17,6 @@ describe("getSurveyBackground", () => {
         createSurvey({ isOfficial: false, slugs: ["my-quiz"], orientations }),
       ),
     ).toEqual({ slug: "my-quiz", colors: ["#d64550", "#2f80ed"] });
-  });
-
-  it("is seeded by the slug the app keeps for the project, whatever the type of the quiz", () => {
-    const survey = createSurvey({
-      isOfficial: false,
-      projectId: QUIZ_PROJECT_IDS["qt-2025"],
-      slugs: [],
-    });
-
-    expect(getSurveyBackground(survey).slug).toBe("qt-2025");
   });
 
   it("is seeded by the identifier of a quiz with no address", () => {

@@ -5,35 +5,32 @@ import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { DEFAULT_LANGUAGE } from "@/constants/common";
-import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
 import { type SurveyLoadResult, SurveyLoadStatus } from "@/types/survey";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
 import { type SurveyReader, useSurvey } from "./useSurvey";
 
-vi.mock("@/services/api/client/getLatestSurvey");
-
-const PROJECT_ID = "project";
+const ADDRESS = "woda";
 const OTHER_LANGUAGE = "en";
 
 const survey = createSurvey();
-const getLatestSurveyMock = vi.mocked(getLatestSurvey);
+const reader = vi.fn<SurveyReader>();
 
 const wrapper = ({ children }: { children: ReactNode }) => (
   <I18nProvider i18n={i18n}>{children}</I18nProvider>
 );
 
-const renderSurvey = (projectId?: string) =>
-  renderHook(({ id }) => useSurvey(id), {
+const renderSurvey = (address?: string) =>
+  renderHook(({ id }) => useSurvey(id, reader), {
     wrapper,
-    initialProps: { id: projectId },
+    initialProps: { id: address },
   });
 
 // A reading that the test ends by hand.
 const holdReading = () => {
   let finish: (result: SurveyLoadResult) => void = () => undefined;
 
-  getLatestSurveyMock.mockImplementationOnce(
+  reader.mockImplementationOnce(
     () =>
       new Promise<SurveyLoadResult>((resolve) => {
         finish = resolve;
@@ -45,7 +42,7 @@ const holdReading = () => {
 
 describe("useSurvey()", () => {
   beforeEach(() => {
-    getLatestSurveyMock.mockResolvedValue({
+    reader.mockResolvedValue({
       status: SurveyLoadStatus.Ready,
       survey,
     });
@@ -57,20 +54,20 @@ describe("useSurvey()", () => {
     vi.resetAllMocks();
   });
 
-  describe("given no project identifier", () => {
+  describe("given nothing to read by", () => {
     it("is not-found and reads nothing", () => {
       const { result } = renderSurvey();
 
       expect(result.current.load).toEqual({
         status: SurveyLoadStatus.NotFound,
       });
-      expect(getLatestSurveyMock).not.toHaveBeenCalled();
+      expect(reader).not.toHaveBeenCalled();
     });
   });
 
-  describe("given a project identifier", () => {
+  describe("given an address", () => {
     it("is loading, then ready with the quiz", async () => {
-      const { result } = renderSurvey(PROJECT_ID);
+      const { result } = renderSurvey(ADDRESS);
 
       expect(result.current.load).toEqual({ status: SurveyLoadStatus.Loading });
 
@@ -83,28 +80,24 @@ describe("useSurvey()", () => {
     });
 
     it("asks for the quiz in the language of the app", async () => {
-      const { result } = renderSurvey(PROJECT_ID);
+      const { result } = renderSurvey(ADDRESS);
 
       await waitFor(() =>
         expect(result.current.load.status).toBe(SurveyLoadStatus.Ready),
       );
 
-      expect(getLatestSurveyMock).toHaveBeenCalledTimes(1);
-      expect(getLatestSurveyMock).toHaveBeenCalledWith(
-        PROJECT_ID,
-        DEFAULT_LANGUAGE,
-        {
-          signal: expect.any(AbortSignal),
-        },
-      );
+      expect(reader).toHaveBeenCalledTimes(1);
+      expect(reader).toHaveBeenCalledWith(ADDRESS, DEFAULT_LANGUAGE, {
+        signal: expect.any(AbortSignal),
+      });
     });
 
     it("is not-found when the quiz does not exist", async () => {
-      getLatestSurveyMock.mockResolvedValue({
+      reader.mockResolvedValue({
         status: SurveyLoadStatus.NotFound,
       });
 
-      const { result } = renderSurvey(PROJECT_ID);
+      const { result } = renderSurvey(ADDRESS);
 
       await waitFor(() =>
         expect(result.current.load).toEqual({
@@ -114,11 +107,11 @@ describe("useSurvey()", () => {
     });
 
     it("is failed when the quiz cannot be read", async () => {
-      getLatestSurveyMock.mockResolvedValue({
+      reader.mockResolvedValue({
         status: SurveyLoadStatus.Failed,
       });
 
-      const { result } = renderSurvey(PROJECT_ID);
+      const { result } = renderSurvey(ADDRESS);
 
       await waitFor(() =>
         expect(result.current.load).toEqual({
@@ -128,30 +121,30 @@ describe("useSurvey()", () => {
     });
 
     it("does not read the quiz again while it is ready", async () => {
-      const { result, rerender } = renderSurvey(PROJECT_ID);
+      const { result, rerender } = renderSurvey(ADDRESS);
 
       await waitFor(() =>
         expect(result.current.load.status).toBe(SurveyLoadStatus.Ready),
       );
 
-      rerender({ id: PROJECT_ID });
-      rerender({ id: PROJECT_ID });
+      rerender({ id: ADDRESS });
+      rerender({ id: ADDRESS });
 
       expect(result.current.load).toEqual({
         status: SurveyLoadStatus.Ready,
         survey,
       });
-      expect(getLatestSurveyMock).toHaveBeenCalledTimes(1);
+      expect(reader).toHaveBeenCalledTimes(1);
     });
   });
 
   describe("when retry is called", () => {
     it("is loading again and reads the quiz again", async () => {
-      getLatestSurveyMock.mockResolvedValueOnce({
+      reader.mockResolvedValueOnce({
         status: SurveyLoadStatus.Failed,
       });
 
-      const { result } = renderSurvey(PROJECT_ID);
+      const { result } = renderSurvey(ADDRESS);
 
       await waitFor(() =>
         expect(result.current.load.status).toBe(SurveyLoadStatus.Failed),
@@ -162,7 +155,7 @@ describe("useSurvey()", () => {
       act(() => result.current.retry());
 
       expect(result.current.load).toEqual({ status: SurveyLoadStatus.Loading });
-      expect(getLatestSurveyMock).toHaveBeenCalledTimes(2);
+      expect(reader).toHaveBeenCalledTimes(2);
 
       await finish({ status: SurveyLoadStatus.Ready, survey });
 
@@ -173,13 +166,13 @@ describe("useSurvey()", () => {
     });
 
     it("keeps the same function between renders", async () => {
-      const { result, rerender } = renderSurvey(PROJECT_ID);
+      const { result, rerender } = renderSurvey(ADDRESS);
       const { retry } = result.current;
 
       await waitFor(() =>
         expect(result.current.load.status).toBe(SurveyLoadStatus.Ready),
       );
-      rerender({ id: PROJECT_ID });
+      rerender({ id: ADDRESS });
 
       expect(result.current.retry).toBe(retry);
     });
@@ -187,7 +180,7 @@ describe("useSurvey()", () => {
 
   describe("when the language of the app changes", () => {
     it("reads the quiz again, and is loading until it arrives", async () => {
-      const { result } = renderSurvey(PROJECT_ID);
+      const { result } = renderSurvey(ADDRESS);
 
       await waitFor(() =>
         expect(result.current.load.status).toBe(SurveyLoadStatus.Ready),
@@ -199,11 +192,9 @@ describe("useSurvey()", () => {
       act(() => i18n.activate(OTHER_LANGUAGE));
 
       expect(result.current.load).toEqual({ status: SurveyLoadStatus.Loading });
-      expect(getLatestSurveyMock).toHaveBeenLastCalledWith(
-        PROJECT_ID,
-        OTHER_LANGUAGE,
-        { signal: expect.any(AbortSignal) },
-      );
+      expect(reader).toHaveBeenLastCalledWith(ADDRESS, OTHER_LANGUAGE, {
+        signal: expect.any(AbortSignal),
+      });
 
       await finish({
         status: SurveyLoadStatus.Ready,
@@ -219,7 +210,7 @@ describe("useSurvey()", () => {
 
   describe("when the identifier changes", () => {
     it("reads the other quiz, and is loading until it arrives", async () => {
-      const { result, rerender } = renderSurvey(PROJECT_ID);
+      const { result, rerender } = renderSurvey(ADDRESS);
 
       await waitFor(() =>
         expect(result.current.load.status).toBe(SurveyLoadStatus.Ready),
@@ -242,8 +233,8 @@ describe("useSurvey()", () => {
   describe("when unmounted while the quiz is on its way", () => {
     it("cancels the request and ignores its result", async () => {
       const finish = holdReading();
-      const { result, unmount } = renderSurvey(PROJECT_ID);
-      const signal = getLatestSurveyMock.mock.calls[0][2]?.signal;
+      const { result, unmount } = renderSurvey(ADDRESS);
+      const signal = reader.mock.calls[0][2]?.signal;
 
       expect(signal?.aborted).toBe(false);
 
@@ -260,7 +251,7 @@ describe("useSurvey()", () => {
   describe("when a reading is replaced before it arrives", () => {
     it("ignores the result of the reading that was left", async () => {
       const finishFirst = holdReading();
-      const { result } = renderSurvey(PROJECT_ID);
+      const { result } = renderSurvey(ADDRESS);
       const finishSecond = holdReading();
 
       act(() => result.current.retry());
@@ -275,29 +266,6 @@ describe("useSurvey()", () => {
         status: SurveyLoadStatus.Ready,
         survey,
       });
-    });
-  });
-
-  describe("given a reader of its own", () => {
-    it("reads the quiz with it, by what it is given, in the language of the app", async () => {
-      const read = vi.fn<SurveyReader>(async () => ({
-        status: SurveyLoadStatus.Ready,
-        survey,
-      }));
-      const { result } = renderHook(() => useSurvey("woda", read), {
-        wrapper,
-      });
-
-      await waitFor(() =>
-        expect(result.current.load).toEqual({
-          status: SurveyLoadStatus.Ready,
-          survey,
-        }),
-      );
-      expect(read).toHaveBeenCalledWith("woda", DEFAULT_LANGUAGE, {
-        signal: expect.any(AbortSignal),
-      });
-      expect(getLatestSurveyMock).not.toHaveBeenCalled();
     });
   });
 });

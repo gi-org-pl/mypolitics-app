@@ -126,6 +126,28 @@ describe("prerendered pages", () => {
     );
   });
 
+  describe("given an API with no tagged quiz", () => {
+    it.each([PATHS.home, PATHS.quizzes, PATHS.edu, PATHS.eduGuide])(
+      "renders %s with one heading of level 1 and no quiz",
+      (path) => {
+        const html = renderPage(path, { quizzes: [] });
+
+        expect(html.match(/<h1/g)).toHaveLength(1);
+        expect(html).not.toMatch(/href="\/(quizzes|surveys)\//);
+      },
+    );
+
+    // The guide lists no quizzes of its own.
+    it.each([PATHS.home, PATHS.quizzes, PATHS.edu])(
+      "renders %s as it is while its quizzes are read",
+      (path) => {
+        expect(renderPage(path, { quizzes: [] })).toBe(
+          renderPage(path, { quizzes: null }),
+        );
+      },
+    );
+  });
+
   describe("given the page of a quiz", () => {
     it("renders the loading state of the quiz, which hydration starts from", () => {
       expect(renderPage("/quizzes/qt-2025")).toContain('role="status"');

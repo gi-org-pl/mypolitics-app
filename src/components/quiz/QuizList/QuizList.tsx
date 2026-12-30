@@ -13,6 +13,7 @@ import { useQuizCountMessage } from "@/utils/quiz-list/useQuizCountMessage";
 
 import type { QuizListProps } from "./QuizList.types";
 import { QuizListActiveFilters } from "./QuizListActiveFilters/QuizListActiveFilters";
+import { QuizListEmpty } from "./QuizListEmpty/QuizListEmpty";
 import { useQuizList } from "./utils/useQuizList";
 
 // The list of all quizzes (/quizzes): "Wszystkie quizy" and how many there
@@ -22,7 +23,8 @@ import { useQuizList } from "./utils/useQuizList";
 // the chosen tab - or the empty state when nothing does, or the skeletons
 // of the cards while the quizzes are read. How many quizzes match is
 // announced as it changes. The page's heading is the only one above the
-// cards, so theirs are of level 2.
+// cards, so theirs are of level 2. A catalogue with no quiz at all has one
+// card in place of everything under the heading.
 export const QuizList = ({
   quizzes,
   status,
@@ -33,13 +35,25 @@ export const QuizList = ({
   const list = useQuizList(quizzes);
   const countMessage = useQuizCountMessage(status, list.shown.length);
   const panel = getTabPanelIdentity(list.filters.category);
+  const heading = (
+    <h1 className="font-(family-name:--font-family-poppins) text-[28px] leading-9 font-bold text-gi-primary md:text-[44px] md:leading-13">
+      {t`Wszystkie quizy`}
+    </h1>
+  );
+
+  if (status === "ready" && quizzes.length === 0) {
+    return (
+      <div className="flex w-full flex-col gap-6 md:gap-8">
+        {heading}
+        <QuizListEmpty />
+      </div>
+    );
+  }
 
   return (
     <div className="flex w-full flex-col gap-8 md:gap-12">
       <header className="flex min-w-0 flex-col gap-1.5">
-        <h1 className="font-(family-name:--font-family-poppins) text-[28px] leading-9 font-bold text-gi-primary md:text-[44px] md:leading-13">
-          {t`Wszystkie quizy`}
-        </h1>
+        {heading}
         <div className="flex min-h-9 items-center justify-between gap-3">
           <p className="text-base leading-5.5 text-gi-dark-gray md:text-lg md:leading-6">
             {status === "loading" && (

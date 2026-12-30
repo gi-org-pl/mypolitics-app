@@ -10,5 +10,4 @@ export interface HomeHeroIntroProps {
   description?: string; // what a quiz other than the identity quiz says of itself
   logoUrl?: string; // its logo, in place of its name
   facts: readonly QuizCatalogueFact[];
-  isLoading: boolean; // the facts are on their way
 }

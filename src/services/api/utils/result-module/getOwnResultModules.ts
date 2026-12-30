@@ -7,26 +7,26 @@ import type { QuizOrientation } from "@/types/orientation";
 import { toSingleLanguageModule } from "./toSingleLanguageModule";
 import { toVersionModules } from "./toVersionModules";
 
-// The list the app keeps for a quiz, by its slug, in one language, as the API
-// would send it. Empty for a quiz the app has no list for, or no slug. With
+// One of the lists the app keeps, by its key, in one language, as the API
+// would send it. Empty for a key the app has no list for, or no key. With
 // the `orientations` of the version that is read, the list of a quiz whose
 // earlier versions have other identifiers is put onto that version.
 export const getOwnResultModules = (
-  slug: string | undefined,
+  key: string | undefined,
   language: string,
   orientations: QuizOrientation[] = [],
 ) => {
-  if (slug === undefined || !Object.hasOwn(TEMPORARY_RESULT_MODULE_LISTS, slug))
+  if (key === undefined || !Object.hasOwn(TEMPORARY_RESULT_MODULE_LISTS, key))
     return [];
 
-  const modules = TEMPORARY_RESULT_MODULE_LISTS[slug].map((record) =>
+  const modules = TEMPORARY_RESULT_MODULE_LISTS[key].map((record) =>
     toSingleLanguageModule(record, language),
   );
 
-  return Object.hasOwn(TEMPORARY_RESULT_MODULE_ORIENTATIONS, slug)
+  return Object.hasOwn(TEMPORARY_RESULT_MODULE_ORIENTATIONS, key)
     ? toVersionModules(
         modules,
-        TEMPORARY_RESULT_MODULE_ORIENTATIONS[slug],
+        TEMPORARY_RESULT_MODULE_ORIENTATIONS[key],
         orientations,
       )
     : modules;

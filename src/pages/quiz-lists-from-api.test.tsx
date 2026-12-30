@@ -1,18 +1,14 @@
-import { screen, within } from "@testing-library/react";
+import { act, screen, within } from "@testing-library/react";
 import type { AxiosAdapter } from "axios";
 import type { ComponentType } from "react";
 import { MemoryRouter } from "react-router";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
-import identityLogo from "@/assets/icons/quiz-logo-tozsamosc-colour-on-dark.svg";
 import { AuthDialogProvider } from "@/components/shared/AuthDialogProvider/AuthDialogProvider";
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
 import { apiClient } from "@/services/api/client/apiClient";
 import { getQuizCatalogue } from "@/services/api/client/getQuizCatalogue";
-import {
-  identityQuizProject,
-  presidentialQuizProject,
-} from "@/services/api/utils/project/readProject.fixtures";
+import { quizCatalogueClientLoader } from "@/services/api/quizCatalogueClientLoader";
 import type { QuizListEntry, QuizListPageProps } from "@/types/quiz-catalogue";
 import type { QuizCatalogueStore } from "@/utils/quiz-list/createQuizCatalogueStore";
 import { createQuizCatalogueStore } from "@/utils/quiz-list/createQuizCatalogueStore";
@@ -68,7 +64,7 @@ const realAdapter = apiClient.defaults.adapter;
 // Opens a page with the quizzes its build knew, none of them the new one.
 const openPage = (
   Page: ComponentType<QuizListPageProps>,
-  built: QuizListEntry[] = getPreparedQuizEntries(),
+  built: QuizListEntry[] | null = getPreparedQuizEntries(),
 ) => {
   const client = createFakeAuthClient({
     getSession: vi.fn().mockResolvedValue(null),
@@ -171,75 +167,59 @@ describe("a quiz published and tagged after the site was built", () => {
     });
   });
 
-  describe("given an identity quiz without a tag in the API", () => {
-    it("opens the home page with that quiz, its logo, its copy and its facts", async () => {
-      apiClient.defaults.adapter = routeRequests({
-        "GET /v1/survey": createApiReply(200, []),
-        [`GET /v1/project/${identityQuizProject.id}`]: createApiReply(200, {
-          ...identityQuizProject,
-          latestSurveyId: "newest",
-        }),
-        "GET /v1/survey/newest": createApiReply(200, {
-          id: "newest",
-          projectId: identityQuizProject.id,
-          title: TITLE,
-          questions: [{}, {}, {}],
-          ...DETAILS,
-        }),
-      });
-      openPage(HomePage);
+  describe("given a site built while the API had no quiz", () => {
+    it.each([
+      ["home", HomePage],
+      ["all quizzes", QuizListPage],
+    ])("joins the page without a new build: %s", async (_, Page) => {
+      apiClient.defaults.adapter = answerWith(["listing"]);
+      openPage(Page, []);
 
       expect(
-        within(
-          await screen.findByRole("heading", { level: 1, name: TITLE }),
-        ).getByRole("img"),
-      ).toHaveAttribute("src", identityLogo);
-      expect(
-        screen.getByText(
-          "Najbardziej zaawansowany test poglądów politycznych.",
-        ),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole("link", { name: "Rozpocznij quiz" }),
-      ).toHaveAttribute("href", "/surveys/qt-2025");
-      expect(screen.getAllByText("3 pytania")).not.toHaveLength(0);
+        await findNewQuiz(await screen.findByRole("tabpanel")),
+      ).toHaveAttribute("href", "/quizzes/brand-new");
     });
+
+    it("opens the home page with the quiz of the hero", async () => {
+      apiClient.defaults.adapter = answerWith(["listing", "hero"]);
+      openPage(HomePage, []);
+
+      expect(
+        await screen.findByRole("heading", { level: 1, name: TITLE }),
+      ).toBeInTheDocument();
+      expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    });
+
+    it.each([
+      ["home", HomePage],
+      ["all quizzes", QuizListPage],
+      ["education", EduPage],
+    ])(
+      "says that the quizzes could not be read, not that there are none, when the API fails: %s",
+      async (_, Page) => {
+        apiClient.defaults.adapter = routeRequests({
+          "GET /v1/survey": createApiReply(500, {}),
+        });
+        openPage(Page, []);
+
+        expect(
+          await screen.findByRole("button", { name: "Spróbuj ponownie" }),
+        ).toBeInTheDocument();
+        expect(
+          screen.queryByText("Nie ma tu jeszcze żadnego quizu"),
+        ).not.toBeInTheDocument();
+      },
+    );
   });
 });
 
-describe("a site whose API has only the quizzes of the app's projects", () => {
-  const toRoutes = (
-    { id, latestSurveyId }: typeof identityQuizProject,
-    title: string,
-    orientation: object,
-  ) => ({
-    [`GET /v1/project/${id}`]: createApiReply(200, { id, latestSurveyId }),
-    [`GET /v1/survey/${latestSurveyId}`]: createApiReply(200, {
-      ...DETAILS,
-      id: latestSurveyId,
-      projectId: id,
-      title,
-      questions: [{}, {}, {}],
-      orientations: [{ ...DETAILS.orientations[0], ...orientation }],
-    }),
-  });
-  const PRESIDENTIAL = "Barometr Prezydencki 2025";
-  const NOT_FOUND = "Nie znaleźliśmy takiego quizu";
+describe("a list opened from another page of a site built while the API had no quiz", () => {
+  const EMPTY = "Nie ma tu jeszcze żadnego quizu";
 
-  const getHeadings = () =>
-    screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-
-  beforeEach(async () => {
+  beforeEach(() => {
     visit.store = createQuizCatalogueStore({
       load: getQuizCatalogue,
-      loadSnapshot: async () => undefined,
-    });
-    apiClient.defaults.adapter = routeRequests({
-      "GET /v1/survey": createApiReply(200, []),
-      ...toRoutes(identityQuizProject, "Quiz Tożsamościowy", {}),
-      ...toRoutes(presidentialQuizProject, PRESIDENTIAL, {
-        type: "CANDIDATE",
-      }),
+      loadSnapshot: async () => [],
     });
   });
 
@@ -247,40 +227,95 @@ describe("a site whose API has only the quizzes of the app's projects", () => {
     apiClient.defaults.adapter = realAdapter;
   });
 
-  it("fills the home page with both, and says of none that it was not found", async () => {
-    openPage(HomePage, await getQuizCatalogue("pl", async () => undefined));
+  it("does not say that there are none before the API has answered", async () => {
+    apiClient.defaults.adapter = answerWith(["listing"]);
+    openPage(QuizListPage, await quizCatalogueClientLoader());
 
-    const list = within(screen.getByRole("tabpanel"));
-
+    expect(screen.queryByText(EMPTY)).not.toBeInTheDocument();
     expect(
-      list.getByRole("link", { name: new RegExp(PRESIDENTIAL) }),
-    ).toHaveAttribute("href", "/quizzes/prezydencki2025");
-    expect(
-      within(screen.getByRole("region", { name: "Wyróżnione" })).getByRole(
-        "link",
-        { name: new RegExp(PRESIDENTIAL) },
-      ),
-    ).toBeInTheDocument();
-    expect(screen.queryByText(NOT_FOUND)).not.toBeInTheDocument();
+      await findNewQuiz(await screen.findByRole("tabpanel")),
+    ).toHaveAttribute("href", "/quizzes/brand-new");
   });
 
-  it("lists both on the page of all quizzes", async () => {
-    openPage(QuizListPage, await getQuizCatalogue("pl", async () => undefined));
+  it("says so at once when the API has answered it in the same visit", async () => {
+    apiClient.defaults.adapter = routeRequests({
+      "GET /v1/survey": createApiReply(200, []),
+    });
+    await visit.store.read("pl");
+    openPage(QuizListPage, await quizCatalogueClientLoader());
+
+    expect(screen.getByText(EMPTY)).toBeInTheDocument();
+  });
+});
+
+describe("a site whose API has no tagged quiz", () => {
+  // The identity quiz as the API has it today: published, without a tag.
+  const getSurveys = vi.fn(
+    createApiReply(200, [
+      {
+        id: "identity",
+        title: "Quiz Tożsamościowy",
+        tags: [],
+        slugs: ["qt-2025"],
+        project: { id: "5ab50822-e95e-4c7c-a1d6-14aceb68f108" },
+      },
+    ]),
+  );
+
+  const openEmpty = async (Page: ComponentType<QuizListPageProps>) => {
+    openPage(Page, await getQuizCatalogue("pl", async () => undefined));
+    // The list of the visit, read after the one of the build.
+    await vi.waitFor(() => expect(getSurveys).toHaveBeenCalledTimes(2));
+    await act(async () => undefined);
+  };
+
+  beforeEach(() => {
+    getSurveys.mockClear();
+    visit.store = createQuizCatalogueStore({
+      load: getQuizCatalogue,
+      loadSnapshot: async () => undefined,
+    });
+    apiClient.defaults.adapter = routeRequests({
+      "GET /v1/survey": getSurveys,
+    });
+  });
+
+  afterAll(() => {
+    apiClient.defaults.adapter = realAdapter;
+  });
+
+  it.each([
+    ["home", HomePage, "myPolitics - quizy polityczne i test poglądów"],
+    ["all quizzes", QuizListPage, "Wszystkie quizy"],
+    ["education", EduPage, "Quizy edukacyjne"],
+  ])("shows no quiz under one heading: %s", async (_, Page, title) => {
+    await openEmpty(Page);
 
     expect(
-      within(screen.getByRole("tabpanel")).getAllByRole("link"),
-    ).toHaveLength(2);
-    expect(screen.queryByText(NOT_FOUND)).not.toBeInTheDocument();
+      screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent),
+    ).toEqual([title]);
+    expect(
+      screen
+        .queryAllByRole("link")
+        .filter((link) =>
+          /^\/(quizzes|surveys)\/./.test(link.getAttribute("href") ?? ""),
+        ),
+    ).toEqual([]);
+    expect(
+      screen.queryByText("Nie znaleźliśmy takiego quizu"),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText("Quiz Tożsamościowy")).not.toBeInTheDocument();
   });
 
   it("leaves out the groups of the educational page that have no quiz", async () => {
-    openPage(EduPage, await getQuizCatalogue("pl", async () => undefined));
+    await openEmpty(EduPage);
 
-    expect(
-      screen.getByRole("heading", { level: 1, name: "Quizy edukacyjne" }),
-    ).toBeInTheDocument();
-    expect(getHeadings()).not.toContain("Quizy edukacyjne");
-    expect(getHeadings()).not.toContain("Quizy partnerów");
+    const headings = screen
+      .getAllByRole("heading", { level: 2 })
+      .map((h) => h.textContent);
+
+    expect(headings).not.toContain("Quizy edukacyjne");
+    expect(headings).not.toContain("Quizy partnerów");
     expect(screen.queryByText(/\d+ quiz/)).not.toBeInTheDocument();
   });
 });

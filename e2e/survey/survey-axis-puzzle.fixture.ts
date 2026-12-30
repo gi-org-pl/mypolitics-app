@@ -1,4 +1,4 @@
-import { PROJECT_ID, SURVEY_ID } from "./survey.fixture";
+import { PROJECT_ID, QUIZ_SLUG, SURVEY_ID } from "./survey.fixture";
 
 // A quiz with two axes, in the shape GET /v1/survey/{surveyId} sends it:
 // sixteen scale questions of one category, four orientations, and two axes of
@@ -117,6 +117,7 @@ export const AXIS_PUZZLE_QUESTIONS = Array.from(
 export const axisPuzzleSurveyFixture = {
   id: SURVEY_ID,
   projectId: PROJECT_ID,
+  slugs: [QUIZ_SLUG],
   title: "Quiz próbny z dwiema osiami",
   description: "Quiz do testów kart checkpointów.",
   createdAt: "2025-03-01T22:25:03.037Z",

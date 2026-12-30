@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
 import type { Project } from "@/types/project";
 import { SurveyLoadStatus } from "@/types/survey";
 
@@ -198,9 +197,7 @@ describe("readProject()", () => {
 
   describe("given the live shapes", () => {
     it("reads the project of the identity quiz", () => {
-      expect(
-        readProject(identityQuizProject, QUIZ_PROJECT_IDS["qt-2025"]),
-      ).toEqual({
+      expect(readProject(identityQuizProject, identityQuizProject.id)).toEqual({
         status: SurveyLoadStatus.Ready,
         project: {
           id: "5ab50822-e95e-4c7c-a1d6-14aceb68f108",
@@ -211,7 +208,7 @@ describe("readProject()", () => {
 
     it("reads the project of the presidential quiz", () => {
       expect(
-        readProject(presidentialQuizProject, QUIZ_PROJECT_IDS.prezydencki2025),
+        readProject(presidentialQuizProject, presidentialQuizProject.id),
       ).toEqual({
         status: SurveyLoadStatus.Ready,
         project: {
@@ -226,12 +223,6 @@ describe("readProject()", () => {
         status: SurveyLoadStatus.Ready,
         project: { id: "044a0a2b-8fce-4308-927e-7f4a4c29be84" },
       });
-    });
-
-    it("has a fixture for every project of the map", () => {
-      expect(
-        [identityQuizProject, presidentialQuizProject].map(({ id }) => id),
-      ).toEqual(Object.values(QUIZ_PROJECT_IDS));
     });
   });
 });

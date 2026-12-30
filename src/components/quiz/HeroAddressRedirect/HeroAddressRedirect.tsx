@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Navigate, useLocation } from "react-router";
 
+import { PATHS } from "@/constants/paths";
 import { decodeComparisonLink } from "@/utils/comparison/link/decodeComparisonLink";
 import { useHeroQuizSlug } from "@/utils/quiz-list/useHeroQuizSlug";
 import { getHeroAddressQuiz } from "@/utils/redirects/getHeroAddressQuiz";
@@ -14,7 +15,7 @@ interface HeroAddressRedirectProps {
 // quiz in the hero of the home page, with the query and the hash of the
 // address. It replaces the visit, so going back does not land here again. A
 // comparison link leads to the same quiz whatever the hero is, so it does not
-// wait for it.
+// wait for it. With no quiz in the hero the visit ends on the list of quizzes.
 export const HeroAddressRedirect = ({
   toPath,
   fallback,
@@ -27,6 +28,8 @@ export const HeroAddressRedirect = ({
   if (isNeeded && !hero.isRead) return fallback;
 
   const slug = getHeroAddressQuiz(params, hero.slug);
+
+  if (slug === undefined) return <Navigate to={PATHS.quizzes} replace />;
 
   return <Navigate to={{ pathname: toPath(slug), search, hash }} replace />;
 };

@@ -160,8 +160,7 @@ export const mockSurveyApi = async (
 
   await blockApi(page);
 
-  // The quiz is found through its project: every project names the survey
-  // of the fixture as its latest.
+  // Every project names the survey of the fixture as its latest.
   await page.route(PROJECT_ADDRESS, (route) => {
     const request = route.request();
 

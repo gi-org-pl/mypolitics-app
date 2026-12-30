@@ -9,11 +9,12 @@ import {
   toReplyText,
 } from "@/utils/quiz-draft/ai/aiReply.fixtures";
 import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz";
+import { showCatalogueQuizzes } from "@/utils/quiz-list/showCatalogueQuizzes.fixtures";
 
 import { EditorStart } from "./EditorStart";
 
 // A store holding one draft of the author's, so "Z innego quizu" lists it
-// beside the sample and the public quizzes.
+// beside the sample and the quizzes of the lists.
 const withDraft = (): QuizDraftStore => {
   const store = createMemoryDraftStore();
   const draft = createReadySampleQuiz();
@@ -30,6 +31,7 @@ const withDraft = (): QuizDraftStore => {
 const meta = {
   title: "Editor/EditorStart",
   component: EditorStart,
+  beforeEach: showCatalogueQuizzes,
   args: {
     store: withDraft(),
     onCreated: fn(),

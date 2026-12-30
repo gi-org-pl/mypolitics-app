@@ -1,13 +1,14 @@
 // The two live quizzes the app keeps a list of result modules for: the
-// identifiers of every orientation and every axis of their latest surveys
-// (identity `60beb898-a4e4-4160-88c4-07a9931ab499`, presidential below), as
+// identifiers of every orientation and every axis of the surveys below, as
 // sent by GET https://api.mypolitics.pl/api/v1/survey/{surveyId}?lang=pl on
 // 2026-10-13, in the order of the API, and compared with the API again on
 // 2026-12-05: unchanged. Cut from the replies by a script: the identifiers
 // only, nothing else of a quiz.
+export const IDENTITY_SURVEY_ID = "60beb898-a4e4-4160-88c4-07a9931ab499";
 export const PRESIDENTIAL_SURVEY_ID = "270f6c12-6551-4661-bfcf-52635a703928";
 
-// The slugs the lists are kept by, and the projects of the two quizzes.
+// The keys of the lists, which are the slugs of the two quizzes, and the
+// projects of the quizzes.
 export const IDENTITY_SLUG = "qt-2025";
 export const PRESIDENTIAL_SLUG = "prezydencki2025";
 export const IDENTITY_PROJECT_ID = "5ab50822-e95e-4c7c-a1d6-14aceb68f108";

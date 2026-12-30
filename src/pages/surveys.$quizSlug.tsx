@@ -32,8 +32,7 @@ const COLUMN_CLASS =
 export const clientLoader = legacyAddressLoader;
 
 // A step of the landing page, not a page of its own in search.
-export const meta = ({ params, matches }: MetaArgs) =>
-  getSurveyPageMeta(params.quizSlug, matches);
+export const meta = ({ matches }: MetaArgs) => getSurveyPageMeta(matches);
 
 // The address a quiz is taken at: /surveys/:quizSlug, opened from the landing
 // page of the quiz (/quizzes/:quizSlug). The slug says which quiz, and nothing

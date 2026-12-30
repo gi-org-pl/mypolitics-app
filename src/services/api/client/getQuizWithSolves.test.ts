@@ -61,13 +61,6 @@ describe("getQuizWithSolves()", () => {
     it.each<[string, SurveyLoadResult]>([
       ["no quiz", { status: SurveyLoadStatus.NotFound }],
       [
-        "a quiz that has the number",
-        {
-          status: SurveyLoadStatus.Ready,
-          survey: { ...survey, totalSolvedSurveys: 5 },
-        },
-      ],
-      [
         "a quiz without a project",
         {
           status: SurveyLoadStatus.Ready,

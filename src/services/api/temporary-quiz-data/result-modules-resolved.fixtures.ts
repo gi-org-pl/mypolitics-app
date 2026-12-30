@@ -15,7 +15,7 @@ import { getDoneQuestions } from "@/utils/running-state/progress/getDoneQuestion
 import { getRunningScores } from "@/utils/running-state/scores/getRunningScores";
 
 import {
-  IDENTITY_SLUG,
+  IDENTITY_SURVEY_ID,
   PRESIDENTIAL_SURVEY_ID,
 } from "./result-modules.fixtures";
 
@@ -42,7 +42,7 @@ const identityQuiz: Survey = {
   ...identityResultQuiz,
   resultModules: readSurveyResultModules(
     undefined,
-    { slug: IDENTITY_SLUG, language: "pl" },
+    { surveyId: IDENTITY_SURVEY_ID, language: "pl" },
     {
       orientationIds: new Set(
         identityResultQuiz.orientations.map(({ id }) => id),

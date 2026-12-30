@@ -2,8 +2,6 @@ import { Trans } from "@lingui/react/macro";
 
 import identityLogo from "@/assets/icons/quiz-logo-tozsamosc-colour-on-dark.svg";
 import { QuizFactChip } from "@/components/shared/QuizFactChip/QuizFactChip";
-import { SkeletonChips } from "@/components/shared/SkeletonChips/SkeletonChips";
-import { SkeletonSwap } from "@/components/shared/SkeletonSwap/SkeletonSwap";
 import { StartButton } from "@/components/shared/StartButton/StartButton";
 import { HERO_FACTS_CLASS_NAME } from "@/constants/hero";
 import { PATHS } from "@/constants/paths";
@@ -11,7 +9,6 @@ import { HERO_ADDRESS_FORMER_QUIZ } from "@/constants/redirects";
 import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTransitionAllowed";
 import { useHasStartedSurvey } from "@/utils/survey/session/useHasStartedSurvey";
 
-import { FACT_WIDTHS } from "./HomeHeroIntro.constants";
 import type { HomeHeroIntroProps } from "./HomeHeroIntro.types";
 
 // The text of the hero: the quiz's logo as the page's heading, one paragraph,
@@ -29,12 +26,11 @@ export const HomeHeroIntro = ({
   description,
   logoUrl,
   facts,
-  isLoading,
 }: HomeHeroIntroProps) => {
   const isIdentityQuiz = slug === HERO_ADDRESS_FORMER_QUIZ;
   const heading = isIdentityQuiz ? identityLogo : logoUrl;
   const isTransitionAllowed = useIsPageTransitionAllowed();
-  const isContinue = useHasStartedSurvey(slug, projectId);
+  const isContinue = useHasStartedSurvey(projectId);
 
   return (
     <div
@@ -72,28 +68,17 @@ export const HomeHeroIntro = ({
           {description}
         </p>
       )}
-      {(isLoading || facts.length > 0) && (
-        <SkeletonSwap
-          isLoading={isLoading}
-          skeleton={
-            <SkeletonChips
-              tone="dark"
-              widths={FACT_WIDTHS}
-              className={HERO_FACTS_CLASS_NAME}
+      {facts.length > 0 && (
+        <ul className={HERO_FACTS_CLASS_NAME}>
+          {facts.map((fact) => (
+            <QuizFactChip
+              key={fact.key}
+              icon={fact.icon}
+              label={fact.label}
+              accessibleLabel={fact.accessibleLabel}
             />
-          }
-        >
-          <ul className={HERO_FACTS_CLASS_NAME}>
-            {facts.map((fact) => (
-              <QuizFactChip
-                key={fact.key}
-                icon={fact.icon}
-                label={fact.label}
-                accessibleLabel={fact.accessibleLabel}
-              />
-            ))}
-          </ul>
-        </SkeletonSwap>
+          ))}
+        </ul>
       )}
       <StartButton
         shape="pill"

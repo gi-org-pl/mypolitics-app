@@ -136,10 +136,11 @@ jobs:
           # The public site key of the registration's captcha (Cloudflare
           # Turnstile); empty = no captcha widget.
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
-          # The build stops when the API lists fewer quizzes than this, so
-          # that a failed reading never takes the pages of quizzes off the
-          # site. Raise the variable when quizzes are added to the API.
-          VITE_QUIZ_LIST_MIN: ${{ vars.DEV_QUIZ_LIST_MIN || '1' }}
+          # The build stops when the API does not answer or lists fewer
+          # quizzes than this. 0 lets the dev site be published with no quiz,
+          # as long as the API says so itself. Raise the variable when quizzes
+          # are added to the API.
+          VITE_QUIZ_LIST_MIN: ${{ vars.DEV_QUIZ_LIST_MIN || '0' }}
           # The quiz editor, still being built, is on only here.
           VITE_EDITOR: "true"
 

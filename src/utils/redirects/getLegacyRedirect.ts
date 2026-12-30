@@ -19,8 +19,8 @@ const toSafePath = (path: string) => `/${path.replace(/^\/+/, "")}`;
 // 1. a quiz of the legacy app that is migrated, or a session of it
 //    (`getLegacyQuizRedirect`);
 // 2. a group of legacy addresses with one replacement
-//    (`LEGACY_PATH_REDIRECTS`), unless the address is a slug of a quiz of
-//    this app or the standing address of the quiz in the hero;
+//    (`LEGACY_PATH_REDIRECTS`), unless the address is a slug the first rule
+//    leads to or the standing address of the quiz in the hero;
 // 3. an address that only has a language prefix, which this app does not
 //    use: the same address without it.
 // The prefix is taken off first, so each rule sees one address, and the

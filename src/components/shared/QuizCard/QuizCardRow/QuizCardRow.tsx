@@ -61,11 +61,7 @@ export const QuizCardRow = ({ quiz, headingLevel }: QuizCardRowProps) => {
         <QuizCardFacts id={factsId} facts={facts} layout="row" />
       </div>
       {!quiz.isExample && (
-        <QuizCardPlay
-          layout="row"
-          slug={quiz.slug}
-          projectId={quiz.projectId}
-        />
+        <QuizCardPlay layout="row" projectId={quiz.projectId} />
       )}
     </div>
   );

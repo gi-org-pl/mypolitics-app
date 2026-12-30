@@ -428,7 +428,8 @@ describe("getSurvey()", () => {
     });
 
     describe("for a quiz the app keeps no list for", () => {
-      const { projectId: _projectId, ...withoutProject } = surveyResponse;
+      const OTHER_SURVEY_ID = "96032c50-f243-4d2c-86a5-9088dd077417";
+      const otherVersion = { ...surveyResponse, id: OTHER_SURVEY_ID };
 
       it.each([
         ["no connection", createApiError(AxiosError.ERR_NETWORK)],
@@ -436,20 +437,20 @@ describe("getSurvey()", () => {
       ])(
         "resolves failed after %s, so that the taker can retry: no modules only because a request failed",
         async (_, reply) => {
-          adapter.mockImplementationOnce(createApiReply(200, withoutProject));
+          adapter.mockImplementationOnce(createApiReply(200, otherVersion));
           sectionsAdapter.mockImplementation(reply);
 
-          expect(await getSurvey(SURVEY_ID, "pl")).toEqual({
+          expect(await getSurvey(OTHER_SURVEY_ID, "pl")).toEqual({
             status: SurveyLoadStatus.Failed,
           });
         },
       );
 
       it("resolves ready without modules when the sections reply is empty", async () => {
-        adapter.mockImplementationOnce(createApiReply(200, withoutProject));
+        adapter.mockImplementationOnce(createApiReply(200, otherVersion));
         sectionsAdapter.mockImplementationOnce(createApiReply(200, []));
 
-        expect(await getSurvey(SURVEY_ID, "pl")).toMatchObject({
+        expect(await getSurvey(OTHER_SURVEY_ID, "pl")).toMatchObject({
           status: SurveyLoadStatus.Ready,
           survey: { resultModules: [] },
         });

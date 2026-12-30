@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { getProjectId } from "@/utils/survey/getProjectId";
-
 import { getSessionStorageKey } from "./getSessionStorageKey";
 import { getSurveyRecordKey } from "./getSurveyRecordKey";
 
@@ -13,12 +11,6 @@ describe("getSurveyRecordKey()", () => {
     it("is the key of the project, not of the survey", () => {
       expect(getSurveyRecordKey({ id: SURVEY_ID, projectId: PROJECT_ID })).toBe(
         getSessionStorageKey(PROJECT_ID),
-      );
-    });
-
-    it("is the key the slug of the quiz names", () => {
-      expect(getSurveyRecordKey({ id: SURVEY_ID, projectId: PROJECT_ID })).toBe(
-        getSessionStorageKey(getProjectId("qt-2025") ?? ""),
       );
     });
   });

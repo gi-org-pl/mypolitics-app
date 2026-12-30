@@ -7,6 +7,7 @@ import {
   LAPTOP_WINDOW,
   PHONE_WINDOW,
 } from "../layout/windows";
+import { mockEmptyQuizList } from "./mockEmptyQuizList";
 import {
   expectListedQuizzes as expectQuizzesOfTab,
   expectToolbarShowsNarrowing,
@@ -22,6 +23,7 @@ startWithDecidedConsent();
 
 const LIST_PATH = "/quizzes";
 const HEADING = "Wszystkie quizy";
+const EMPTY_HEADING = "Nie ma tu jeszcze żadnego quizu";
 const QUIZ_COUNT = "14 quizów";
 const ALL_TAB = "Wszystkie";
 // Every quiz of the catalogue, the most popular first.
@@ -317,6 +319,39 @@ test.describe("Feature: The list of all quizzes", () => {
       );
       await page.reload();
       await expect(card).toHaveAccessibleDescription(/^17 pytań\s*ok\. 4 min$/);
+    });
+  });
+
+  test("Scenario: The site has no quiz to show", async ({ page }) => {
+    const main = page.getByRole("main");
+    const quizLinks = main.locator('a[href^="/quizzes/"]');
+
+    await test.step("Given the API lists no quiz", async () => {
+      await mockEmptyQuizList(page);
+    });
+
+    await test.step("When a user opens the list of all quizzes, then it says so and offers no filters", async () => {
+      await page.setViewportSize(LAPTOP_WINDOW.size);
+      await openPage(page, LIST_PATH);
+      await expect(
+        main.getByRole("heading", { name: EMPTY_HEADING }),
+      ).toBeVisible();
+      await expect(main.getByRole("searchbox")).toHaveCount(0);
+      await expect(quizLinks).toHaveCount(0);
+    });
+
+    await test.step("When they open the home page, then it has one main heading and no quiz", async () => {
+      await openPage(page, "/");
+      await expect(
+        main.getByRole("region", { name: "Wyróżnione" }),
+      ).toHaveCount(0);
+      await expect(quizLinks).toHaveCount(0);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    });
+
+    await test.step("When they open the address of the main quiz, then it leads to the list", async () => {
+      await openPage(page, "/quizzes/mypolitics");
+      await expect(page).toHaveURL(LIST_PATH);
     });
   });
 

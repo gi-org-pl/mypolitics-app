@@ -58,6 +58,48 @@ describe("useQuizCatalogue()", () => {
     });
   });
 
+  describe("given a page that came with an empty list", () => {
+    it("is loading until the API answers with quizzes", async () => {
+      store.read.mockResolvedValueOnce(FRESH);
+      const result = render([]);
+
+      expect(result.current).toMatchObject({ status: "loading", quizzes: [] });
+      await waitFor(() =>
+        expect(result.current).toMatchObject({
+          status: "ready",
+          quizzes: FRESH,
+        }),
+      );
+    });
+
+    it("is loading until the API answers that there are none", async () => {
+      store.read.mockResolvedValueOnce([]);
+      const result = render([]);
+
+      expect(result.current.status).toBe("loading");
+      await waitFor(() =>
+        expect(result.current).toMatchObject({ status: "ready", quizzes: [] }),
+      );
+    });
+
+    it("fails when the API does", async () => {
+      store.read.mockRejectedValueOnce(new Error("no API"));
+      const result = render([]);
+
+      expect(result.current.status).toBe("loading");
+      await waitFor(() => expect(result.current.status).toBe("failed"));
+    });
+
+    it("has none at once when the API has said so in this visit", () => {
+      store.peek.mockReturnValueOnce([]);
+
+      expect(render([]).current).toMatchObject({
+        status: "ready",
+        quizzes: [],
+      });
+    });
+  });
+
   describe("given a page without quizzes", () => {
     it("shows those the visit knows at once", () => {
       store.peek.mockReturnValueOnce(SEED);

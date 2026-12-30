@@ -25,6 +25,7 @@ const WAITING = "Quiz w drodze";
 const renderAt = (address: string, toPath: (slug: string) => string) => {
   const router = createMemoryRouter(
     [
+      { path: "/quizzes", element: null },
       { path: "/quizzes/:quizSlug", element: null },
       { path: "/surveys/:quizSlug", element: null },
       {
@@ -114,12 +115,28 @@ describe("<HeroAddressRedirect />", () => {
       );
     });
 
-    it("leads to the quiz that had the address before when no list is known", async () => {
+    it("leads to the list of quizzes when no list is known", async () => {
       const router = renderAt("/start", PATHS.survey);
 
       await waitFor(() =>
-        expect(router.state.location.pathname).toBe("/surveys/qt-2025"),
+        expect(router.state.location.pathname).toBe("/quizzes"),
       );
     });
+  });
+
+  describe("given no quiz in the hero, or one with the standing address as its slug", () => {
+    it.each([undefined, "mypolitics"])(
+      "replaces the visit with the list of quizzes (%s)",
+      async (slug) => {
+        vi.mocked(getHeroQuizSlug).mockResolvedValue(slug);
+
+        const router = renderAt("/start", PATHS.quiz);
+
+        await waitFor(() =>
+          expect(router.state.location.pathname).toBe("/quizzes"),
+        );
+        expect(router.state.historyAction).toBe("REPLACE");
+      },
+    );
   });
 });

@@ -2,7 +2,7 @@ import type {
   LegacyPathRedirect,
   LegacyQuizRedirect,
   LegacyRedirect,
-} from "@/types/redirects";
+} from "../types/redirects";
 
 import { PATHS } from "./paths";
 

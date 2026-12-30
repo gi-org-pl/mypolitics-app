@@ -65,9 +65,8 @@ export const LongIdentityName: Story = {
   globals: { viewport: { value: "mobile1", isRotated: false } },
 };
 
-// The logo, the text and the start need no answer from the API.
 export const Loading: Story = {
-  args: { quiz: { ...IDENTITY, orientations: [] }, isLoading: true },
+  args: { quiz: undefined },
 };
 
 export const LoadingPhone: Story = {
@@ -80,11 +79,6 @@ export const Arriving: Story = {
   render: () => {
     const isLoading = useArrival();
 
-    return (
-      <HomeHero
-        quiz={isLoading ? { ...IDENTITY, orientations: [] } : IDENTITY}
-        isLoading={isLoading}
-      />
-    );
+    return <HomeHero quiz={isLoading ? undefined : IDENTITY} />;
   },
 };

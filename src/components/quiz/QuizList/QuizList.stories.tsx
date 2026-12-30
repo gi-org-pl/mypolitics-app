@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router";
 import { fn } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
+import { useArrival } from "@/utils/motion/useArrival.fixtures";
 import { QUIZ_CATALOGUE } from "@/utils/vitest/quizCatalogue.fixtures";
 
 import { QuizList } from "./QuizList";
@@ -41,6 +42,25 @@ export const WithSeveralFilters: Story = {
 
 export const NothingFound: Story = {
   parameters: { address: "/quizzes?q=kompas%20gospodarczy" },
+};
+
+export const EmptyCatalogue: Story = {
+  args: { quizzes: [] },
+};
+
+export const EmptyCataloguePhone: Story = {
+  ...EmptyCatalogue,
+  globals: { viewport: { value: "iphone6" } },
+};
+
+// The answer comes a moment after the story opens, with no quiz in it.
+export const EmptyCatalogueArriving: Story = {
+  args: { quizzes: [] },
+  render: (args) => {
+    const isLoading = useArrival();
+
+    return <QuizList {...args} status={isLoading ? "loading" : "ready"} />;
+  },
 };
 
 export const Loading: Story = {

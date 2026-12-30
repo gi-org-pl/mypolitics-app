@@ -3,7 +3,10 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { QuizCatalogueFact } from "@/types/quiz-catalogue";
-import { storeSurveyRecord } from "@/utils/survey/session/hasStartedSurvey.fixtures";
+import {
+  FIXTURE_PROJECT_ID,
+  storeSurveyRecord,
+} from "@/utils/survey/session/hasStartedSurvey.fixtures";
 import { renderInRoutes } from "@/utils/vitest/renderInRoutes";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
@@ -26,17 +29,14 @@ const FACTS: QuizCatalogueFact[] = [
   },
 ];
 
-const renderIntro = (
-  facts: readonly QuizCatalogueFact[] = FACTS,
-  isLoading = false,
-) =>
+const renderIntro = (facts: readonly QuizCatalogueFact[] = FACTS) =>
   renderWithI18n(
     <MemoryRouter>
       <HomeHeroIntro
         name="Quiz Tożsamościowy"
         slug="qt-2025"
+        projectId={FIXTURE_PROJECT_ID}
         facts={facts}
-        isLoading={isLoading}
       />
     </MemoryRouter>,
   );
@@ -46,7 +46,7 @@ describe("<HomeHeroIntro />", () => {
     afterEach(() => sessionStorage.clear());
 
     it("offers to continue it, to the same questionnaire", () => {
-      storeSurveyRecord("qt-2025", { answers: 3 });
+      storeSurveyRecord(FIXTURE_PROJECT_ID, { answers: 3 });
       renderIntro();
 
       expect(
@@ -127,7 +127,6 @@ describe("<HomeHeroIntro />", () => {
             description="Sprawdź, na kogo głosować."
             logoUrl={logoUrl}
             facts={FACTS}
-            isLoading={false}
           />
         </MemoryRouter>,
       );
@@ -158,21 +157,6 @@ describe("<HomeHeroIntro />", () => {
       expect(
         screen.getByRole("img", { name: "Barometr Prezydencki 2025" }),
       ).toHaveAttribute("src", "/logo.svg");
-    });
-  });
-
-  describe("while the quiz is read", () => {
-    it("has its heading and its start, with shapes in the places of the facts", () => {
-      const { container } = renderIntro([], true);
-
-      expect(
-        screen.getByRole("heading", { level: 1, name: "Quiz Tożsamościowy" }),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole("link", { name: "Rozpocznij quiz" }),
-      ).toHaveAttribute("href", "/surveys/qt-2025");
-      expect(screen.queryByRole("list")).not.toBeInTheDocument();
-      expect(container.querySelectorAll(".h-10")).toHaveLength(3);
     });
   });
 
@@ -207,7 +191,6 @@ describe("<HomeHeroIntro />", () => {
             name="Quiz Tożsamościowy"
             slug="qt-2025"
             facts={FACTS}
-            isLoading={false}
           />,
           ["/surveys/:quizSlug"],
         );

@@ -60,12 +60,7 @@ const toHero = (isLoading: boolean) => (
   <I18nProvider i18n={i18n}>
     <MemoryRouter>
       <HomeHero
-        quiz={createCatalogueQuiz(
-          isLoading
-            ? { slug: "qt-2025", orientations: [] }
-            : { slug: "qt-2025" },
-        )}
-        isLoading={isLoading}
+        quiz={isLoading ? undefined : createCatalogueQuiz({ slug: "qt-2025" })}
       />
     </MemoryRouter>
   </I18nProvider>
@@ -292,9 +287,14 @@ describe("<HomeHero />", () => {
   });
 
   describe("while the quiz is read", () => {
-    it("holds the places of the example and of the orientations", () => {
+    it("holds the places of its text, its example and its orientations, and offers no quiz", () => {
       render(toHero(true));
 
+      expect(
+        screen.getByTestId("home-hero-intro-skeleton"),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+      expect(screen.queryByRole("link")).not.toBeInTheDocument();
       expect(
         screen.getByTestId("home-hero-sample-skeleton"),
       ).toBeInTheDocument();
@@ -302,24 +302,28 @@ describe("<HomeHero />", () => {
         screen.getByTestId("skeleton-orientation-row"),
       ).toBeInTheDocument();
       expect(screen.queryByRole("figure")).not.toBeInTheDocument();
-      expect(
-        screen.getByRole("link", { name: "Rozpocznij quiz" }),
-      ).toBeInTheDocument();
     });
   });
 
   describe("when the quiz arrives", () => {
-    it("shows the example and the orientations at once and drops their shapes after the fade", () => {
+    it("shows its text, its example and its orientations at once and drops their shapes after the fade", () => {
       const { rerender } = render(toHero(true));
 
       rerender(toHero(false));
 
+      expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: "Rozpocznij quiz" }),
+      ).toBeInTheDocument();
       expect(screen.getByRole("figure")).toBeInTheDocument();
       expect(getSampleNames()).toEqual(["Zielony postępowiec"]);
       expect(screen.getByTestId("quiz-orientation-row")).toBeInTheDocument();
 
       act(() => vi.advanceTimersByTime(MOTION_DURATION_MS));
 
+      expect(
+        screen.queryByTestId("home-hero-intro-skeleton"),
+      ).not.toBeInTheDocument();
       expect(
         screen.queryByTestId("home-hero-sample-skeleton"),
       ).not.toBeInTheDocument();

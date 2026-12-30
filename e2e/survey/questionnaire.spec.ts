@@ -19,11 +19,9 @@ import {
 import { openFullResult } from "./openFullResult";
 import {
   CATEGORY_IDS,
-  PROJECT_ID,
   QUESTIONS,
   QUIZ_NAME,
   SURVEY_ID,
-  surveyFixture,
 } from "./survey.fixture";
 import {
   ARCHETYPE_NAMES,
@@ -49,12 +47,17 @@ import {
   compassSurveyFixture,
 } from "./survey-compass.fixture";
 import { singleCategorySurveyFixture } from "./survey-single-category.fixture";
+import {
+  UNMIGRATED_QUIZ_SLUG,
+  unmigratedSurveyFixture,
+} from "./survey-unmigrated.fixture";
 
 startWithDecidedConsent();
 
 const HOME_PATH = "/";
 const QUIZ_PATH = "/surveys/qt-2025";
 const UNKNOWN_QUIZ_PATH = "/surveys/nie-ma-takiego-quizu";
+const UNMIGRATED_QUIZ_PATH = `/surveys/${UNMIGRATED_QUIZ_SLUG}`;
 const RESULTS_PATH = "/results/";
 const HERO_QUIZ = "Quiz Tożsamościowy";
 const CATEGORIES_PROMPT = "Wybierz 1 najważniejszy dla Ciebie temat.";
@@ -316,15 +319,10 @@ test.describe("Feature: Questionnaire", () => {
         page.getByRole("main").getByText(QUIZ_NAME, { exact: true }).last(),
       ).toBeVisible();
       // Read by the questionnaire alone: the hero starts it directly.
-      expect(api.projectRequests).toHaveLength(1);
-      for (const address of api.projectRequests) {
-        expect(address).toContain(`/v1/project/${PROJECT_ID}`);
-      }
-      // By its slug first, which no quiz of the API has here, then through its
-      // project.
+      expect(api.projectRequests).toHaveLength(0);
       expect(
         api.surveyRequests.map((address) => new URL(address).pathname),
-      ).toEqual(["/api/v1/survey/qt-2025", `/api/v1/survey/${SURVEY_ID}`]);
+      ).toEqual(["/api/v1/survey/qt-2025"]);
       for (const address of api.surveyRequests) {
         expect(address).toContain("lang=pl");
       }
@@ -455,9 +453,9 @@ test.describe("Feature: Questionnaire", () => {
     });
 
     await test.step("And the result screen asked for the quiz the result names", async () => {
-      // After the two reads of the questionnaire.
-      expect(api.surveyRequests).toHaveLength(3);
-      expect(api.surveyRequests[2]).toContain(`/v1/survey/${SURVEY_ID}`);
+      // After the read of the questionnaire.
+      expect(api.surveyRequests).toHaveLength(2);
+      expect(api.surveyRequests[1]).toContain(`/v1/survey/${SURVEY_ID}`);
     });
 
     await test.step("And nothing of the session is left in the storage of the browser", async () => {
@@ -973,13 +971,12 @@ test.describe("Feature: Questionnaire", () => {
   test("Scenario: A quiz that is read but has no result modules is not available", async ({
     page,
   }) => {
-    // The quiz names no project the app keeps a list for, and its result
-    // sections are empty: it is not migrated.
-    const { projectId: _projectId, ...withoutProject } = surveyFixture;
-    const notMigrated = await mockSurveyApi(page, withoutProject, []);
+    // The app keeps no list for the quiz, and its result sections are empty:
+    // it is not migrated.
+    const notMigrated = await mockSurveyApi(page, unmigratedSurveyFixture, []);
 
     await test.step("When a user opens the address of that quiz", async () => {
-      await openPage(page, QUIZ_PATH);
+      await openPage(page, UNMIGRATED_QUIZ_PATH);
     });
 
     await test.step("Then they see the not-found page inside the shell, and no question", async () => {
@@ -987,11 +984,11 @@ test.describe("Feature: Questionnaire", () => {
         page.getByRole("heading", { level: 1, name: NOT_FOUND_HEADING }),
       ).toBeVisible();
       await expect(page.getByRole("banner")).toBeVisible();
-      await expect(page).toHaveURL(QUIZ_PATH);
+      await expect(page).toHaveURL(UNMIGRATED_QUIZ_PATH);
       await expect(page.getByRole("group", { name: /^Wybierz / })).toHaveCount(
         0,
       );
-      expect(notMigrated.surveyRequests).toHaveLength(2);
+      expect(notMigrated.surveyRequests).toHaveLength(1);
       expect(notMigrated.sectionsRequests).toHaveLength(1);
     });
   });

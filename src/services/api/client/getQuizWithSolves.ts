@@ -6,9 +6,8 @@ import { getProject } from "./getProject";
 import { getQuiz } from "./getQuiz";
 
 // The quiz at an address of the app (`getQuiz`) with the number of times it
-// was solved, which the API keeps with the project of the quiz: it is asked
-// for unless the quiz came through its project. A count that cannot be read
-// in time is left out.
+// was solved, which the API keeps with the project of the quiz. A count that
+// cannot be read in time is left out.
 export const getQuizWithSolves = async (
   address: string,
   language: string,
@@ -18,7 +17,6 @@ export const getQuizWithSolves = async (
 
   if (
     quiz.status !== SurveyLoadStatus.Ready ||
-    quiz.survey.totalSolvedSurveys !== undefined ||
     quiz.survey.projectId === undefined
   ) {
     return quiz;

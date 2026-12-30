@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react";
 import { useMemo } from "react";
 import type { MetaArgs } from "react-router";
 
@@ -13,7 +14,6 @@ import { QuizFinder } from "@/components/shared/QuizFinder/QuizFinder";
 import {
   HOME_CLOSING_SLUG,
   HOME_HERO_COLORS,
-  HOME_HERO_FALLBACK,
   HOME_PARTNER_SECTIONS,
   HOME_PRESS,
 } from "@/constants/home";
@@ -56,8 +56,10 @@ export const shouldRevalidate = () => false;
 // a quiz (the owner's decision, #920). Creating a quiz has a section of its
 // own after the list, which leads to the editor's landing page.
 // The closing band is as wide as the window and touches the footer, as on the
-// page of a quiz.
+// page of a quiz. With no quiz in the hero the page opens with the next
+// section it has, and its heading is there for assistive technology alone.
 export default function HomePage({ loaderData }: QuizListPageProps) {
+  const { i18n } = useLingui();
   const { status, quizzes, retry } = useQuizCatalogue(loaderData);
   const home = useMemo(() => pickHomeQuizzes(quizzes), [quizzes]);
   const isLoading = status === "loading";
@@ -65,10 +67,8 @@ export default function HomePage({ loaderData }: QuizListPageProps) {
   return (
     <>
       <div className="mx-auto box-content flex max-w-300 flex-col gap-4 px-4 pt-4 pb-12 md:gap-8 md:pt-8 md:pb-24">
-        <HomeHero
-          quiz={home.hero ?? HOME_HERO_FALLBACK}
-          isLoading={isLoading}
-        />
+        {!home.hero && <h1 className="sr-only">{i18n._(HOME_HEAD.title)}</h1>}
+        {(home.hero || isLoading) && <HomeHero quiz={home.hero} />}
 
         <HomeFeatured quizzes={home.highlighted} isLoading={isLoading} />
 

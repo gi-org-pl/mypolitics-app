@@ -3,11 +3,13 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { PATHS } from "@/constants/paths";
-import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
 
 import { getLlmsTxt } from "./getLlmsTxt";
 
-const text = getLlmsTxt();
+const text = getLlmsTxt([
+  { slug: "new-quiz", name: "Nowy quiz", description: "Quiz o wodzie." },
+  { slug: "filozoficzny", name: "Filozoficzny", description: "Quiz o ideach." },
+]);
 
 const linkLines = (section: string) => {
   const [, body = ""] = text.split(`\n## ${section}\n`);
@@ -25,27 +27,18 @@ describe("getLlmsTxt()", () => {
     );
   });
 
-  it("has a line for every quiz the app has a page for, linking its page", () => {
-    expect(linkLines("Quizy")).toHaveLength(
-      Object.keys(QUIZ_PROJECT_IDS).length,
-    );
-    for (const slug of Object.keys(QUIZ_PROJECT_IDS)) {
-      expect(text).toContain(`(https://mypolitics.pl/quizzes/${slug}): `);
-    }
+  it("has a line for every quiz the build read from the API's list", () => {
+    expect(linkLines("Quizy")).toEqual([
+      "- [Nowy quiz](https://mypolitics.pl/quizzes/new-quiz): Quiz o wodzie.",
+      "- [Filozoficzny](https://mypolitics.pl/quizzes/filozoficzny): Quiz o ideach.",
+    ]);
   });
 
-  it("has a line for every quiz the build read from the API's list, after them", () => {
-    const quizzes = getLlmsTxt([
-      { slug: "new-quiz", name: "Nowy quiz", description: "Quiz o wodzie." },
-    ])
-      .split("\n## Jak liczymy wyniki\n")[0]
-      .trimEnd();
+  it("has no section of quizzes when the list is empty", () => {
+    const empty = getLlmsTxt([]);
 
-    expect(
-      quizzes.endsWith(
-        "\n- [Nowy quiz](https://mypolitics.pl/quizzes/new-quiz): Quiz o wodzie.",
-      ),
-    ).toBe(true);
+    expect(empty).not.toContain("## Quizy");
+    expect(empty).toContain("## Jak liczymy wyniki");
   });
 
   it("links the method of the results", () => {

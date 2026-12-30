@@ -1,3 +1,8 @@
+import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
+
+// While the quiz is on its way.
+export const NO_ORIENTATIONS: QuizCatalogueEntry["orientations"] = [];
+
 // The example result beside the start: a real identity of the quiz and the
 // confidence the result screen would give it (the design of #617). It is
 // the first example drawn - also in the prerender - and the one assistive

@@ -2,13 +2,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { getSessionStorageKey } from "./getSessionStorageKey";
 import {
+  FIXTURE_PROJECT_ID,
   FIXTURE_SURVEY_ID,
   storeSurveyRecord,
 } from "./hasStartedSurvey.fixtures";
 import { removeStoredSession } from "./removeStoredSession";
 import { surveyProgressListeners } from "./surveyProgressListeners";
 
-const PROJECT_ID = "5ab50822-e95e-4c7c-a1d6-14aceb68f108";
+const PROJECT_ID = FIXTURE_PROJECT_ID;
 const KEY = getSessionStorageKey(PROJECT_ID);
 const SURVEY_KEY = getSessionStorageKey(FIXTURE_SURVEY_ID);
 const SURVEY = { id: FIXTURE_SURVEY_ID, projectId: PROJECT_ID };
@@ -22,9 +23,9 @@ describe("removeStoredSession()", () => {
 
   describe("given a record in the storage of the browser and older copies under the key of the survey", () => {
     it("removes them all, and only the quiz's own", () => {
-      storeSurveyRecord("qt-2025", { answers: 1 });
-      storeSurveyRecord("qt-2025", { answers: 1, keyedBySurvey: true });
-      storeSurveyRecord("qt-2025", {
+      storeSurveyRecord(PROJECT_ID, { answers: 1 });
+      storeSurveyRecord(PROJECT_ID, { answers: 1, keyedBySurvey: true });
+      storeSurveyRecord(PROJECT_ID, {
         answers: 1,
         fingerprint: null,
         storage: sessionStorage,

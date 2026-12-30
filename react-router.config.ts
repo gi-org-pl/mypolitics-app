@@ -20,7 +20,7 @@ export default {
   ssr: false,
   // Pages written to HTML when the app is built, so that search engines and
   // link previews get their text and head tags without running the scripts:
-  // home, every quiz, the legal documents and sign-in. With "/" in the list,
+  // home, the legal documents, sign-in and others. With "/" in the list,
   // `index.html` is the home page, and the empty shell that serves every
   // other address (a result) is written as `__spa-fallback.html`; the host
   // has to answer unknown addresses with that file. A quiz of the API's list

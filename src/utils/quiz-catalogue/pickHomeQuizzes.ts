@@ -1,4 +1,3 @@
-import { HERO_ADDRESS_FORMER_QUIZ } from "@/constants/redirects";
 import type { QuizCatalogueEntry } from "@/types/quiz-catalogue";
 
 import { getHeroQuiz } from "./getHeroQuiz";
@@ -8,10 +7,10 @@ import { splitFeaturedQuiz } from "./splitFeaturedQuiz";
 import { splitHighlightedQuizzes } from "./splitHighlightedQuizzes";
 
 // The quizzes of the home page by the place their tags give them, the most
-// popular first in each: the one of the hero - the identity quiz when none
-// is tagged for it - those put forward under it, and the list, which leaves
-// out the ones above so that each quiz is on the page once. `listing` is
-// every quiz of the lists, which a search and the finder look through.
+// popular first in each: the one of the hero, those put forward under it, and
+// the list, which leaves out the ones above so that each quiz is on the page
+// once. A place no quiz is tagged for is empty. `listing` is every quiz of the
+// lists, which a search and the finder look through.
 export const pickHomeQuizzes = (
   quizzes: readonly QuizCatalogueEntry[],
 ): {
@@ -21,10 +20,9 @@ export const pickHomeQuizzes = (
   listing: QuizCatalogueEntry[];
 } => {
   const popular = sortQuizzes(quizzes, "popular");
-  const heroSlug = getHeroQuiz(popular)?.slug ?? HERO_ADDRESS_FORMER_QUIZ;
   const { featured: hero, others: notInHero } = splitFeaturedQuiz(
     popular,
-    heroSlug,
+    getHeroQuiz(popular)?.slug,
   );
   const { highlighted, others } = splitHighlightedQuizzes(
     notInHero,

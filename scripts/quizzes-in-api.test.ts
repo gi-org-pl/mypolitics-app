@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { QUIZ_PROJECT_IDS, QUIZ_PROJECT_TAGS } from "@/constants/quiz";
 import { QUIZ_FUNDING_TAGS } from "@/constants/quiz-funding-tags";
 import { QUIZ_SPECIAL_TAGS, QUIZ_TAGS } from "@/constants/quiz-tags";
 import quizList from "@/utils/vitest/quiz-list.json";
@@ -26,22 +25,17 @@ describe("the table of the quizzes the API has to have", () => {
     expect(Object.keys(topics).sort()).toEqual(Object.keys(QUIZ_TAGS).sort());
   });
 
-  it("finds a quiz the app has a page for by its project, with its tags", () => {
-    const byProject = quizzes.flatMap(({ projectId, ...quiz }) =>
-      projectId ? [{ ...quiz, projectId }] : [],
-    );
-
+  it("finds the two quizzes that are in the API already by their projects", () => {
     expect(
       Object.fromEntries(
-        byProject.map(({ slug, projectId }) => [slug, projectId]),
+        quizzes.flatMap(({ slug, projectId }) =>
+          projectId ? [[slug, projectId]] : [],
+        ),
       ),
-    ).toEqual(QUIZ_PROJECT_IDS);
-
-    for (const quiz of byProject) {
-      expect([...quiz.specialTags, ...quiz.topics].sort()).toEqual(
-        [...QUIZ_PROJECT_TAGS[quiz.projectId]].sort(),
-      );
-    }
+    ).toEqual({
+      "qt-2025": "5ab50822-e95e-4c7c-a1d6-14aceb68f108",
+      prezydencki2025: "69ef6c38-7292-4096-a9ef-a58e682dbfde",
+    });
   });
 
   it("tells any two of the other quizzes apart by their counts", () => {

@@ -12,7 +12,6 @@ import {
   vi,
 } from "vitest";
 
-import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
 import { getPreparedQuizEntries } from "@/utils/vitest/getPreparedQuizEntries.fixtures";
 import quizList from "@/utils/vitest/quiz-list.json";
 
@@ -23,12 +22,13 @@ const TIMEOUT_MS = 60_000; // it transforms the modules of the loader itself
 // The loader runs apart from the test, so the list is given over the network.
 describe("loadListedQuizSlugs()", () => {
   let server: Server;
+  let reply: unknown;
 
   beforeAll(async () => {
     server = createServer((_, response) => {
       response
         .writeHead(200, { "content-type": "application/json" })
-        .end(JSON.stringify(quizList));
+        .end(JSON.stringify(reply));
     });
     await new Promise<void>((resolve) => server.listen(0, resolve));
   });
@@ -40,6 +40,7 @@ describe("loadListedQuizSlugs()", () => {
   beforeEach(() => {
     const { port } = server.address() as AddressInfo;
 
+    reply = quizList;
     vi.stubEnv("VITE_API_URL", `http://localhost:${port}`);
   });
 
@@ -58,14 +59,12 @@ describe("loadListedQuizSlugs()", () => {
 
   describe("given a build that needs it", () => {
     it(
-      "gives every quiz of the list without a page of its own, read once",
+      "gives every quiz of the list, read once",
       async () => {
         vi.stubEnv("VITE_QUIZ_LIST_MIN", "1");
 
         const slugs = await loadListedQuizSlugs();
-        const expected = getPreparedQuizEntries()
-          .map(({ slug }) => slug)
-          .filter((slug) => !(slug in QUIZ_PROJECT_IDS));
+        const expected = getPreparedQuizEntries().map(({ slug }) => slug);
 
         expect(slugs).toHaveLength(expected.length);
         expect(new Set(slugs)).toEqual(new Set(expected));
@@ -82,6 +81,28 @@ describe("loadListedQuizSlugs()", () => {
         await expect(loadListedQuizSlugs()).rejects.toThrow(
           "the build needs 1000",
         );
+      },
+      TIMEOUT_MS,
+    );
+
+    it(
+      "gives none for an empty list when the build allows one",
+      async () => {
+        vi.stubEnv("VITE_QUIZ_LIST_MIN", "0");
+        reply = [];
+
+        await expect(loadListedQuizSlugs()).resolves.toEqual([]);
+      },
+      TIMEOUT_MS,
+    );
+
+    it(
+      "rejects when the API does not give a list, even if it may be empty",
+      async () => {
+        vi.stubEnv("VITE_QUIZ_LIST_MIN", "0");
+        reply = { message: "down" };
+
+        await expect(loadListedQuizSlugs()).rejects.toThrow("is no list");
       },
       TIMEOUT_MS,
     );
