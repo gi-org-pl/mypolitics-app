@@ -15,6 +15,7 @@ import {
   moduleSecondFriendResult,
   moduleTaker,
   nameFriend,
+  otherTaker,
   SECOND_FRIEND_ID,
   TAKER_ID,
 } from "../../ResultsComparison.fixtures";
@@ -117,6 +118,38 @@ describe("receiveStoredFriends()", () => {
           { status: ResultLoadStatus.NotFound },
         ]),
       ).toEqual({ ...INITIAL_COMPARISON_STATE, missing: ["Znajomy A", "Ola"] });
+    });
+  });
+
+  describe("given a comparison kept for a result that is not the viewer's", () => {
+    const receiveOthers = (loads: ResultLoadResult[]) =>
+      receiveStoredFriends(restoring, loads, otherTaker, nameFriend);
+
+    it("puts the person of the page first, and moves the letters after them", () => {
+      const state = receiveOthers([
+        ready(moduleFriendResult),
+        ready(moduleSecondFriendResult),
+      ]) as ComparingState;
+
+      expect(state.taker?.name).toBe("Znajomy A");
+      expect(state.friends.map(({ orientation }) => orientation.name)).toEqual([
+        "Znajomy B",
+        "Ola",
+      ]);
+      expect(state.stored?.people.map(({ resultId }) => resultId)).toEqual([
+        TAKER_ID,
+        FRIEND_ID,
+        SECOND_FRIEND_ID,
+      ]);
+    });
+
+    it("names a missing friend by the same letter", () => {
+      const state = receiveOthers([
+        { status: ResultLoadStatus.NotFound },
+        ready(moduleSecondFriendResult),
+      ]) as ComparingState;
+
+      expect(state.missing).toEqual(["Znajomy B"]);
     });
   });
 

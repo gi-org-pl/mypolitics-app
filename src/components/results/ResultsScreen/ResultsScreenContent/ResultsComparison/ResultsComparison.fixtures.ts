@@ -30,6 +30,7 @@ import {
   type RefusedState,
 } from "./ResultsComparison.types";
 import { toFriendsState } from "./utils/friend/toFriendsState";
+import { toPagePerson } from "./utils/friend/toPagePerson";
 import { toComparingState } from "./utils/transitions/toComparingState";
 
 // Two sides of a comparison for the stories and the tests of the tab. Nothing
@@ -66,6 +67,12 @@ const toTaker = (survey: Survey, result: QuizResult): ComparisonContext => ({
 // The quiz that has one record of every module type: its taker, and a friend
 // with another result of it.
 export const moduleTaker = toTaker(moduleQuiz, moduleQuizResult);
+
+// The same result opened by someone else than its taker.
+export const otherTaker: ComparisonContext = {
+  ...moduleTaker,
+  pagePerson: toPagePerson(TAKER_ID, nameFriend),
+};
 
 export const moduleFriendResult = toResult(
   moduleQuiz,

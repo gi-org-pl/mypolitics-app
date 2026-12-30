@@ -12,12 +12,13 @@ import {
 } from "../../ResultsComparison.types";
 import { readFriendResult } from "../friend/readFriendResult";
 import { toFriendsState } from "../friend/toFriendsState";
+import { withPagePerson } from "../friend/withPagePerson";
 
 // The read of the result of a friend ended: the comparison starts when the
 // result can be used - with that friend as the first one this browser keeps
-// for the taker - and it is refused when it cannot. A read that was not
-// waited for - the state moved on, or waits for another identifier - changes
-// nothing.
+// for the taker, after the person of the page when that is not the viewer -
+// and it is refused when it cannot. A read that was not waited for - the
+// state moved on, or waits for another identifier - changes nothing.
 export const receiveFriendResult = (
   state: ComparisonState,
   requestedId: string,
@@ -37,10 +38,13 @@ export const receiveFriendResult = (
   return read.result
     ? toFriendsState(
         [read.result],
-        addComparedPerson(
-          createStoredComparison(ComparisonMode.Friend),
-          read.result.id,
-          getFriendLimit(true),
+        withPagePerson(
+          addComparedPerson(
+            createStoredComparison(ComparisonMode.Friend),
+            read.result.id,
+            getFriendLimit(true),
+          ),
+          context,
         ),
         context,
         nameFriend,

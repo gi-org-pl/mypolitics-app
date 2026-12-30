@@ -11,7 +11,9 @@ import {
   moduleFriendResult,
   moduleTaker,
   nameFriend,
+  otherTaker,
   refusedOwn,
+  TAKER_ID,
 } from "../../ResultsComparison.fixtures";
 import {
   type ComparisonState,
@@ -56,6 +58,24 @@ describe("receiveFriendResult()", () => {
     it("names the friend by the word it is given", () => {
       expect(receive(READY)).toMatchObject({
         other: { orientation: { id: FRIEND_ID, name: "Znajomy" } },
+      });
+    });
+  });
+
+  describe("given the page of a result that is not the viewer's", () => {
+    it("starts the comparison with its person first, nobody being you", () => {
+      expect(
+        receiveFriendResult(
+          fetchingFriend,
+          FRIEND_ID,
+          READY,
+          otherTaker,
+          nameFriend,
+        ),
+      ).toMatchObject({
+        taker: { id: TAKER_ID, name: "Znajomy A" },
+        other: { orientation: { id: FRIEND_ID, name: "Znajomy B" } },
+        stored: { people: [{ resultId: TAKER_ID }, { resultId: FRIEND_ID }] },
       });
     });
   });

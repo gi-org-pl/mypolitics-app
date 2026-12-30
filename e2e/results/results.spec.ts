@@ -515,6 +515,7 @@ test.describe("Feature: Results", () => {
 
     await test.step("Given a user reads their result with the ranking of identities open", async () => {
       await mockResultsApi(page);
+      await startWithOwnResult(page, RESULT_ID);
       await openPage(page, RESULT_PATH);
       await expectResult(page);
       await identity.getByRole("button", { name: "Ranking" }).click();
@@ -781,6 +782,50 @@ test.describe("Feature: Results", () => {
     });
   });
 
+  test("Scenario: A user compares the result of somebody else, and is not named in the comparison", async ({
+    page,
+  }) => {
+    await mockResultsApi(page);
+
+    const getNames = () => getAgreementBar(page).getByTestId("summary-names");
+
+    await test.step("Given a user is on the comparison tab of a result this browser did not hand in", async () => {
+      await openPage(page, RESULT_PATH);
+      await expectResult(page);
+      await page
+        .getByRole("tab", { name: "Tryb porównania", exact: true })
+        .click();
+    });
+
+    await test.step("When they enter the identifier of another result", async () => {
+      await page
+        .getByRole("textbox", {
+          name: "Identyfikator wyników znajomego",
+          exact: true,
+        })
+        .fill(FRIEND_RESULT_ID);
+    });
+
+    await test.step("Then the two go by neutral names, and the user can join", async () => {
+      await expect(getNames()).toHaveText("Znajomy A i Znajomy B");
+      await expect(
+        getAgreementBar(page).getByText("Zgadzają się w 50%", { exact: true }),
+      ).toBeVisible();
+      await expect(getModule(page, "Dołącz do porównania")).toBeVisible();
+    });
+
+    await test.step("When they end it and choose an orientation", async () => {
+      await getButton(page, "Cofnij porównanie").click();
+      await getModeTab(page, "Z orientacją").click();
+      await getButton(page, "Pragmatyczny centrysta").click();
+    });
+
+    await test.step("Then the person of the result has a neutral name there too", async () => {
+      await expect(getNames()).toHaveText("Znajomy i Pragmatyczny centrysta");
+      await expect(getModule(page, "Dołącz do porównania")).toHaveCount(0);
+    });
+  });
+
   test("Scenario: A user compares their result with two friends, renames one and finds them again after a reload", async ({
     page,
   }) => {
@@ -793,6 +838,7 @@ test.describe("Feature: Results", () => {
       });
 
     await test.step("Given a user compares their result with a friend", async () => {
+      await startWithOwnResult(page, RESULT_ID);
       await openPage(page, RESULT_PATH);
       await expectResult(page);
       await page
@@ -876,6 +922,7 @@ test.describe("Feature: Results", () => {
     const getPairs = () => getModule(page, "Matryca zgodności");
 
     await test.step("Given a user compares their result with two friends", async () => {
+      await startWithOwnResult(page, RESULT_ID);
       await openPage(page, RESULT_PATH);
       await expectResult(page);
       await page
@@ -983,6 +1030,7 @@ test.describe("Feature: Results", () => {
     let link = "";
 
     await test.step("Given a user compares their result with a friend they named and copies the link", async () => {
+      await startWithOwnResult(page, RESULT_ID);
       await openPage(page, RESULT_PATH);
       await expectResult(page);
       await page
@@ -1177,6 +1225,7 @@ test.describe("Feature: Results", () => {
     const api = await mockResultsApi(page);
 
     await test.step("Given a user is on the comparison tab of their result", async () => {
+      await startWithOwnResult(page, RESULT_ID);
       await openPage(page, RESULT_PATH);
       await expectResult(page);
       await page
@@ -1264,6 +1313,7 @@ test.describe("Feature: Results", () => {
     await mockResultsApi(page);
 
     await test.step("Given an orientation that answered fewer than 80% of the questions", async () => {
+      await startWithOwnResult(page, RESULT_ID);
       await openPage(page, RESULT_PATH);
       await expectResult(page);
       await page
@@ -1305,6 +1355,7 @@ test.describe("Feature: Results", () => {
     const api = await mockResultsApi(page);
 
     await test.step("Given a user compares their result with an orientation", async () => {
+      await startWithOwnResult(page, RESULT_ID);
       await openPage(page, RESULT_PATH);
       await expectResult(page);
       await page

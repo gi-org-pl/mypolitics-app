@@ -18,10 +18,10 @@ import type { ReadyResults } from "../../ResultsScreen.types";
 
 // The side of the taker: the quiz, the result with its identifier, and what
 // it was resolved to. The same as the screen draws "Your results" from.
-export type ComparisonContext = Pick<
-  ReadyResults,
-  "survey" | "result" | "resolved"
->;
+export interface ComparisonContext
+  extends Pick<ReadyResults, "survey" | "result" | "resolved"> {
+  pagePerson?: DrawnPerson; // who the result of the page is, when it is not the viewer's. Absent = the viewer, "you"
+}
 
 export interface ResultsComparisonProps extends ComparisonContext {
   linkPeople?: LinkedPerson[]; // the people of a comparison link the result was opened with, the result first. Absent = no link
@@ -120,7 +120,7 @@ export interface ComparingState {
   stored?: StoredComparison; // the friends as this browser keeps them: their slots and names. Absent for an orientation
   entry?: FriendEntry; // the entry of one more friend, while it is open
   questionFilter?: DifferenceFilter; // which questions the questions view lists. Absent = all of them
-  taker?: DrawnPerson; // who the result of the page is, when it is not the viewer's: a person of a link opened by someone who is not in it. Absent = the viewer, "you"
+  taker?: DrawnPerson; // who the result of the page is, when it is not the viewer's: with friends one of the people kept, by their name and tint. Absent = the viewer, "you"
   missing?: string[]; // the people kept for the comparison whose results could not be read, by name. Absent = none
   pair?: OpenedPair; // a pair of the group opened from its matrix, shown in place of the group. Absent = the group is shown
 }
@@ -171,12 +171,12 @@ export interface ResultsComparisonControls extends ComparisonActions {
   people: DrawnPerson[]; // the others of a running comparison as they are drawn. None while none runs
   canAddFriend: boolean; // a running comparison with friends has room for one more
   link?: string; // the address of the running comparison with friends, to pass on. Absent = nothing to pass on
-  join?: ComparisonJoin; // how the viewer can join a comparison opened from a link they are not in. Absent = they are in it
+  join?: ComparisonJoin; // how the viewer can join a comparison they are not in. Absent = they are in it
   orientationChoices: OrientationChoice[]; // the offered orientations with what a comparison would give, in the order of the quiz
   orientationGroupLabels: Partial<Record<OrientationType, string>>; // the quiz's own names of the picker's groups, by type. A type absent = named by its type
 }
 
-// Where the viewer goes to join a comparison opened from a link: their own
+// Where the viewer goes to join a comparison they are not in: their own
 // result of the quiz, known to this browser, compared with everyone of it;
 // or the quiz, to come back with a result. Absent = not offered.
 export interface ComparisonJoin {
