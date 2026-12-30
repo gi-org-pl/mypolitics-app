@@ -8,7 +8,7 @@ import { EduSurveyTeaser } from "@/components/edu/EduSurveyTeaser/EduSurveyTease
 import { EduUses } from "@/components/edu/EduUses/EduUses";
 import { HomeContact } from "@/components/home/HomeContact/HomeContact";
 import { FundingMarks } from "@/components/shared/FundingMarks/FundingMarks";
-import { QuizListPlaceholder } from "@/components/shared/QuizListPlaceholder/QuizListPlaceholder";
+import { QuizListLoadError } from "@/components/shared/QuizListLoadError/QuizListLoadError";
 import {
   EDU_DOWNLOADS,
   EDU_GUIDE_FILE_ID,
@@ -16,6 +16,7 @@ import {
 } from "@/constants/edu";
 import { EDU_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
+import { QUIZ_PLACEHOLDER_COUNTS } from "@/constants/quiz-placeholders";
 import { quizCatalogueClientLoader } from "@/services/api/quizCatalogueClientLoader";
 import { quizCatalogueLoader } from "@/services/api/quizCatalogueLoader";
 import type { QuizListPageProps } from "@/types/quiz-catalogue";
@@ -40,10 +41,11 @@ const GUIDE_URL = getListedDownloads(EDU_DOWNLOADS).find(
 
 // The landing of the educational section (#751) in the frame of the home
 // page: the band, the programme's quizzes and the partners' ones (each group
-// only once it has a quiz, both one placeholder until they are read), the
+// only when it has a quiz, and with skeletons until they are read), the
 // uses, the guide, the survey, contact and the funding marks.
 export default function EduPage({ loaderData }: QuizListPageProps) {
   const { status, quizzes, retry } = useQuizCatalogue(loaderData);
+  const isLoading = status === "loading";
   const programme = getQuizzesWithSpecialTag(quizzes, "edu-programme");
   const partners = getQuizzesWithSpecialTag(quizzes, "edu-partner");
 
@@ -52,15 +54,21 @@ export default function EduPage({ loaderData }: QuizListPageProps) {
       <EduHero
         quizzes={[...programme, ...partners]}
         scenarioCount={EDU_SCENARIOS.length}
+        isLoading={isLoading}
       />
-      {status !== "ready" && (
-        <QuizListPlaceholder status={status} count={3} onRetry={retry} />
-      )}
+      {status === "failed" && <QuizListLoadError onRetry={retry} />}
       <EduQuizzes
         heading={<Trans>Quizy edukacyjne</Trans>}
         quizzes={programme}
+        placeholderCount={QUIZ_PLACEHOLDER_COUNTS.eduProgramme}
+        isLoading={isLoading}
       />
-      <EduQuizzes heading={<Trans>Quizy partnerów</Trans>} quizzes={partners} />
+      <EduQuizzes
+        heading={<Trans>Quizy partnerów</Trans>}
+        quizzes={partners}
+        placeholderCount={QUIZ_PLACEHOLDER_COUNTS.eduPartners}
+        isLoading={isLoading}
+      />
       <EduUses />
       <EduGuideTeaser
         scenarios={EDU_SCENARIOS.slice(0, 3)}

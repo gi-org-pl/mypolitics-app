@@ -5,7 +5,7 @@ import { clamp } from "@/utils/number/clamp";
 import {
   SAMPLE_BAR_LINE_CLASS_NAME,
   SAMPLE_NAME_CLASS_NAME,
-} from "../HomeHeroSample.constants";
+} from "../../HomeHero.constants";
 import { SAMPLE_MOTION_CLASS_NAMES } from "./HomeHeroSampleExample.constants";
 import type { HomeHeroSampleExampleProps } from "./HomeHeroSampleExample.types";
 

@@ -175,6 +175,14 @@ describe("<QuizList />", () => {
         "Wczytywanie quizów…",
       );
       expect(screen.queryByText("0 quizów")).not.toBeInTheDocument();
+      // A bar in the place of the count.
+      expect(
+        screen
+          .getByRole("heading", { level: 1 })
+          .parentElement?.querySelector(".w-20"),
+      ).toBeInTheDocument();
+      // Six places, each a row for a phone and a tile from the tablet up.
+      expect(screen.getAllByTestId("quiz-card-skeleton")).toHaveLength(12);
       expect(
         screen.getByRole("tabpanel").querySelector("[aria-busy='true']"),
       ).not.toBeNull();

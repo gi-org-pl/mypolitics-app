@@ -47,6 +47,11 @@ export const Loading: Story = {
   args: { quizzes: [], status: "loading" },
 };
 
+export const LoadingPhone: Story = {
+  ...Loading,
+  globals: { viewport: { value: "iphone6" } },
+};
+
 export const Failed: Story = {
   args: { quizzes: [], status: "failed" },
 };

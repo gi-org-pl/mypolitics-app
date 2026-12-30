@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import { showCatalogueQuizzes } from "@/utils/quiz-list/showCatalogueQuizzes.fixtures";
+import { showLoadingQuizzes } from "@/utils/quiz-list/showLoadingQuizzes.fixtures";
 
 import { QuizSimilarQuizzes } from "./QuizSimilarQuizzes";
 
@@ -33,5 +34,14 @@ type Story = StoryObj<typeof meta>;
 export const Desktop: Story = {};
 
 export const Phone: Story = {
+  globals: { viewport: { value: "iphone6" } },
+};
+
+export const Loading: Story = {
+  beforeEach: showLoadingQuizzes,
+};
+
+export const LoadingPhone: Story = {
+  ...Loading,
   globals: { viewport: { value: "iphone6" } },
 };

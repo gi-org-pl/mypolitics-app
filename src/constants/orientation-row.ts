@@ -1,3 +1,5 @@
+import type { OrientationRowSize } from "@/types/orientation-row";
+
 // A row of orientations (a quiz card, the hero of the home page) moves one
 // place to the left after a wait drawn anew between these two, so the rows of
 // a page never move together (the owner's decision, #616).
@@ -21,3 +23,18 @@ export const ORIENTATION_ROW_LIFT_CLASS_NAME =
   "pointer-fine:group-hover:translate-y-0 group-has-focus-visible:translate-y-0";
 export const ORIENTATION_ROW_UNVEIL_CLASS_NAME =
   "pointer-fine:group-hover:opacity-0 group-has-focus-visible:opacity-0";
+
+// The row along the bottom edge of a card or a band, shared by the row and
+// its skeleton: half as tall as an orientation plus the 10 px it lifts by.
+export const ORIENTATION_ROW_CLASS_NAME =
+  "relative h-[calc(var(--row-size)/2+10px)] w-full shrink-0 overflow-hidden [--row-step:calc(var(--row-size)+var(--row-gap))]";
+
+// The size of an orientation and the gap after it, as the row's variables.
+export const ORIENTATION_ROW_SIZE_CLASS_NAMES: Record<
+  OrientationRowSize,
+  string
+> = {
+  card: "[--row-gap:8px] [--row-size:36px] md:[--row-gap:10px] md:[--row-size:44px]",
+  band: "[--row-gap:8px] [--row-size:40px] md:[--row-gap:12px] md:[--row-size:52px]",
+  hero: "[--row-gap:12px] [--row-size:72px] md:[--row-gap:20px] md:[--row-size:88px]",
+};

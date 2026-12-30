@@ -1,8 +1,8 @@
+import { START_BUTTON_ROUND_SIZE_CLASS_NAMES } from "@/constants/start-button";
 import { StartButtonIcon } from "../StartButtonIcon/StartButtonIcon";
 import {
   PRESS_CLASS_NAME,
   ROUND_CLASS_NAME,
-  SIZE_CLASS_NAMES,
   STILL_CLASS_NAME,
   TONE_CLASS_NAMES,
 } from "./StartButtonRound.constants";
@@ -22,7 +22,7 @@ export const StartButtonRound = ({
   <span
     aria-hidden="true"
     title={title}
-    className={`${ROUND_CLASS_NAME} ${SIZE_CLASS_NAMES[size]} ${TONE_CLASS_NAMES[tone]} ${isStill ? STILL_CLASS_NAME : PRESS_CLASS_NAME} ${className}`}
+    className={`${ROUND_CLASS_NAME} ${START_BUTTON_ROUND_SIZE_CLASS_NAMES[size]} ${TONE_CLASS_NAMES[tone]} ${isStill ? STILL_CLASS_NAME : PRESS_CLASS_NAME} ${className}`}
   >
     <StartButtonIcon
       placement={size === "sm" ? "smallDisc" : "disc"}

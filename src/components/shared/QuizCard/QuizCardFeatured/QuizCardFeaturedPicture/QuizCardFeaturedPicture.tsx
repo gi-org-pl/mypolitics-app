@@ -1,5 +1,6 @@
 import { QuizBackground } from "@/components/quiz/QuizBackground/QuizBackground";
 import { OrientationAvatar } from "@/components/shared/OrientationAvatar/OrientationAvatar";
+import { QUIZ_FEATURED_PICTURE_CLASS_NAME } from "@/constants/quiz-card";
 import { getOrientationWindow } from "@/utils/orientation-row/getOrientationWindow";
 import { useQuizTransitionStyle } from "@/utils/page-transition/useQuizTransitionStyle";
 
@@ -36,7 +37,7 @@ export const QuizCardFeaturedPicture = ({
   return (
     <span
       aria-hidden="true"
-      className="@container relative block h-30 w-full shrink-0 overflow-hidden bg-mp-dark-teal md:h-auto md:min-h-50 md:w-[42%] md:max-w-80"
+      className={QUIZ_FEATURED_PICTURE_CLASS_NAME}
       style={transitionStyle}
     >
       <QuizBackground slug={slug} colors={colors} mode="dark" />

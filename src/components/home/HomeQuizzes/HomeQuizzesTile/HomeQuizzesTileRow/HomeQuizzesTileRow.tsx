@@ -2,6 +2,11 @@ import { Trans } from "@lingui/react/macro";
 import { Link } from "react-router";
 
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
+import {
+  QUIZ_CARD_TITLE_CLASS_NAMES,
+  QUIZ_ROW_CLASS_NAME,
+  QUIZ_ROW_TEXT_CLASS_NAME,
+} from "@/constants/quiz-card";
 import { STACK_LENGTH } from "../HomeQuizzesTile.constants";
 import { HomeQuizzesTileArrow } from "../HomeQuizzesTileArrow/HomeQuizzesTileArrow";
 import type { HomeQuizzesTileRowProps } from "./HomeQuizzesTileRow.types";
@@ -17,13 +22,13 @@ export const HomeQuizzesTileRow = ({
 }: HomeQuizzesTileRowProps) => (
   <Link
     to={href}
-    className={`flex w-full items-center gap-3 rounded-[20px] bg-gi-ash py-2 pr-3 pl-2 transition-colors duration-200 hover:bg-gi-ash-hover ${FOCUS_CLASS_NAME}`}
+    className={`${QUIZ_ROW_CLASS_NAME} transition-colors duration-200 hover:bg-gi-ash-hover ${FOCUS_CLASS_NAME}`}
   >
     {pictures.length > 0 && (
       <HomeQuizzesTileStack pictures={pictures.slice(0, STACK_LENGTH)} />
     )}
-    <span className="flex min-w-0 flex-1 flex-col gap-1">
-      <span className="font-(family-name:--font-family-poppins) text-base leading-5.5 font-bold wrap-break-word text-gi-primary">
+    <span className={QUIZ_ROW_TEXT_CLASS_NAME}>
+      <span className={`${QUIZ_CARD_TITLE_CLASS_NAMES.row} text-gi-primary`}>
         <Trans>Wszystkie quizy</Trans>
       </span>{" "}
       <span className="text-sm leading-5 font-medium text-gi-dark-gray">

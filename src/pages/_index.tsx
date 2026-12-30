@@ -65,7 +65,10 @@ export default function HomePage({ loaderData }: QuizListPageProps) {
   return (
     <>
       <div className="mx-auto box-content flex max-w-300 flex-col gap-4 px-4 pt-4 pb-12 md:gap-8 md:pt-8 md:pb-24">
-        <HomeHero quiz={home.hero ?? HOME_HERO_FALLBACK} />
+        <HomeHero
+          quiz={home.hero ?? HOME_HERO_FALLBACK}
+          isLoading={isLoading}
+        />
 
         <HomeFeatured quizzes={home.highlighted} isLoading={isLoading} />
 

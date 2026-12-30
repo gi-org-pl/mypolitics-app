@@ -3,6 +3,10 @@ import { useId } from "react";
 
 import { QuizThumbnail } from "@/components/shared/QuizThumbnail/QuizThumbnail";
 import { PATHS } from "@/constants/paths";
+import {
+  QUIZ_ROW_CLASS_NAME,
+  QUIZ_ROW_TEXT_CLASS_NAME,
+} from "@/constants/quiz-card";
 import { START_BUTTON_GROUP_CLASS_NAME } from "@/constants/start-button";
 import { useOrientationRowMotion } from "@/utils/orientation-row/useOrientationRowMotion";
 import { useOrientationShift } from "@/utils/orientation-row/useOrientationShift";
@@ -34,7 +38,7 @@ export const QuizCardRow = ({ quiz, headingLevel }: QuizCardRowProps) => {
   return (
     <div
       ref={motion.ref}
-      className={`group ${START_BUTTON_GROUP_CLASS_NAME} relative isolate flex w-full items-center gap-3 rounded-[20px] bg-gi-ash py-2 pr-3 pl-2 transition-colors duration-200 hover:bg-gi-ash-hover ${CARD_FOCUS_CLASS_NAME}`}
+      className={`group ${START_BUTTON_GROUP_CLASS_NAME} ${QUIZ_ROW_CLASS_NAME} transition-colors duration-200 hover:bg-gi-ash-hover ${CARD_FOCUS_CLASS_NAME}`}
       {...motion.handlers}
     >
       <QuizThumbnail
@@ -45,7 +49,7 @@ export const QuizCardRow = ({ quiz, headingLevel }: QuizCardRowProps) => {
         shift={shift}
         style={transitionStyle}
       />
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
+      <div className={QUIZ_ROW_TEXT_CLASS_NAME}>
         <QuizCardTitle
           name={name}
           logoUrl={quiz.logoUrl}

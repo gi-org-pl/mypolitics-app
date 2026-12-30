@@ -1,3 +1,5 @@
+import { QUIZ_FEATURED_PITCH_CLASS_NAME } from "@/constants/quiz-card";
+
 // The row is drawn in places of one pitch each (an orientation and the gap
 // after it), a share of the picture's width (`cqw`): a third from the tablet
 // up, where two whole orientations stand between the two halves at the
@@ -7,8 +9,7 @@
 // shows starts half a pitch before the left edge, after `--row-lead` places
 // that wait outside it to come in (as many as one movement brings: the
 // leads of FEATURED_ROW_TIMINGS).
-export const ROW_CLASS_NAME =
-  "absolute top-1/2 left-[calc(var(--row-pitch)*(-0.5_-_var(--row-lead)))] flex -translate-y-1/2 [--row-gap:13.5px] [--row-lead:1] [--row-pitch:calc(100cqw/4)] md:[--row-gap:11px] md:[--row-lead:3] md:[--row-pitch:calc(100cqw/3)]";
+export const ROW_CLASS_NAME = `absolute top-1/2 left-[calc(var(--row-pitch)*(-0.5_-_var(--row-lead)))] flex -translate-y-1/2 [--row-lead:1] md:[--row-lead:3] ${QUIZ_FEATURED_PITCH_CLASS_NAME}`;
 
 // The movement to the right by the lead, eased in and out: 500 ms on a
 // phone, 900 ms from the tablet up. Only while moving: back in place the row

@@ -91,9 +91,11 @@ describe("<QuizSimilarQuizzes />", () => {
         "aria-busy",
         "true",
       );
-      expect(container.querySelectorAll(".animate-pulse")).toHaveLength(3);
+      expect(screen.getAllByTestId("quiz-card-skeleton")).toHaveLength(3);
       await waitFor(() => expect(getCards()).toHaveLength(3));
-      expect(container.querySelector(".animate-pulse")).toBeNull();
+      await waitFor(() =>
+        expect(screen.queryByTestId("quiz-card-skeleton")).toBeNull(),
+      );
     });
   });
 

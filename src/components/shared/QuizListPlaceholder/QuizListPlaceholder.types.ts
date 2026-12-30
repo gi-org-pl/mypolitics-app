@@ -1,7 +1,10 @@
+import type { ReactNode } from "react";
+
 import type { QuizCatalogueStatus } from "@/types/quiz-catalogue";
 
 export interface QuizListPlaceholderProps {
-  status: Exclude<QuizCatalogueStatus, "ready">;
-  count: number; // how many cards the list usually has
+  status: QuizCatalogueStatus;
+  skeleton: ReactNode; // the shapes of the list
+  children: ReactNode; // the list, drawn once the quizzes are there
   onRetry: () => void;
 }
