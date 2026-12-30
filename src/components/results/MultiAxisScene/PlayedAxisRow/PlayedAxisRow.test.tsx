@@ -1,6 +1,7 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import type { AxisScale } from "@/types/axis";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -13,12 +14,13 @@ const AXIS = {
   end: { orientation: createOrientation("car", "Samochód") },
 };
 
-const drawRow = (title?: string, end = 20) =>
+const drawRow = (title?: string, end = 20, axisScale?: AxisScale) =>
   renderWithI18n(
     <PlayedAxisRow
       axis={{ ...AXIS, title }}
       values={{ start: 60, end }}
       marker={50}
+      axisScale={axisScale}
     />,
   );
 
@@ -39,6 +41,20 @@ describe("<PlayedAxisRow />", () => {
       drawRow("Transport", 60);
 
       expect(screen.getByRole("heading")).toHaveTextContent(/Transport.*Remis/);
+    });
+
+    it("goes by the numbers its bar shows", () => {
+      drawRow("Transport", 59);
+
+      expect(screen.getByRole("heading")).toHaveTextContent(/Transport.*Remis/);
+    });
+
+    it("goes by the percent of each side where they are read separately", () => {
+      drawRow("Transport", 59, "separate");
+
+      expect(screen.getByRole("heading")).toHaveTextContent(
+        /Transport.*Autobus/,
+      );
     });
   });
 

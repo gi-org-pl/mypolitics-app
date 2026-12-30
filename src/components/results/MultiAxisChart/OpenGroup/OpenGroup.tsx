@@ -32,10 +32,10 @@ export const OpenGroup = ({
   onCloseControlFocusChange,
 }: OpenGroupProps) => {
   const { t } = useLingui();
-  const name = useGroupName(group);
+  const name = useGroupName(group, axisScale);
 
   const [headline, ...otherAxes] = group.axes;
-  const leadTitle = useLeadTitle(headline);
+  const leadTitle = useLeadTitle(headline, axisScale);
 
   return (
     <>
