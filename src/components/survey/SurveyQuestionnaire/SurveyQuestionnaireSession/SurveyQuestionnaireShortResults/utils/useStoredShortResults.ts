@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { getResult } from "@/services/api/client/getResult";
 import type { ShortResults } from "@/types/short-results";
 import { ResultLoadStatus, type Survey } from "@/types/survey";
 import { resolveResult } from "@/utils/result-modules/resolveResult";
 import { getShortResults } from "@/utils/short-results/getShortResults";
+import { loadResult } from "@/utils/survey/result/loadResult";
 
 interface StoredShortResults {
   results?: ShortResults; // absent while the result is read
@@ -29,7 +29,7 @@ export const useStoredShortResults = (
 
     const controller = new AbortController();
 
-    getResult(resultId, { signal: controller.signal }).then((load) => {
+    loadResult(resultId, survey, { signal: controller.signal }).then((load) => {
       if (controller.signal.aborted) return;
 
       if (load.status === ResultLoadStatus.Ready && load.result.isCalculated) {

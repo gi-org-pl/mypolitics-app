@@ -20,6 +20,7 @@ describe("toSurveyResult()", () => {
       id: RESULT_ID,
       isCalculated: true,
       surveyId: RESULT_SURVEY_ID,
+      createdAt: resultResponse.createdAt,
       scores: {
         "a3bf56a8-a29b-4bfd-992b-c4017e659e7a": { points: 10, maximum: 20 },
       },
@@ -57,6 +58,7 @@ describe("toSurveyResult()", () => {
         "id",
         "isCalculated",
         "surveyId",
+        "createdAt",
         "scores",
         "answers",
         "prioritizedCategoryIds",
@@ -79,6 +81,7 @@ describe("toSurveyResult()", () => {
         id: RESULT_ID,
         isCalculated: false,
         surveyId: RESULT_SURVEY_ID,
+        createdAt: resultResponse.createdAt,
         scores: {},
         answers: resultResponse.answers,
         prioritizedCategoryIds: [

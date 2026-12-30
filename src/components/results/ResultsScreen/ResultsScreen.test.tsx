@@ -4,7 +4,7 @@ import { act, fireEvent, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { RESULT_READ_INTERVAL_MS, RESULT_WAIT_MS } from "@/constants/survey";
+import { RESULT_OVERDUE_MS, RESULT_READ_INTERVAL_MS } from "@/constants/survey";
 import { getResult } from "@/services/api/client/getResult";
 import { getSurvey } from "@/services/api/client/getSurvey";
 import {
@@ -54,6 +54,17 @@ const PARTIES_DESCRIPTION =
   "Te partie zazwyczaj wybierają osoby o poglądach podobnych do Twoich. W quizie tożsamościowym nie dopasowujemy partii do Twoich wyników według odpowiedzi. Zamiast tego najpierw określamy najbliższą tożsamość, a później to, jak ta tożsamość prawdopodobnie zagłosowałaby w wyborach.";
 
 const PENDING = createResultLoad({ id: RESULT_ID, surveyId: SURVEY_ID });
+// Stored, and never calculated by the API. The answers are the same.
+const STORED = createResultLoad({
+  id: RESULT_ID,
+  surveyId: SURVEY_ID,
+  answers: identityQuizResult.answers,
+});
+const UNKNOWN_ANSWERS = createResultLoad({
+  id: RESULT_ID,
+  surveyId: SURVEY_ID,
+  answers: [{ questionId: "unknown", answerId: "unknown" }],
+});
 const CALCULATED = createResultLoad({
   id: RESULT_ID,
   isCalculated: true,
@@ -185,19 +196,35 @@ describe("<ResultsScreen />", () => {
       expect(getHeading(LEADER)).toBeInTheDocument();
     });
 
-    it("says that it is not ready after 30 seconds, with a retry", async () => {
-      getResultMock.mockResolvedValue(PENDING);
+    it("draws it after the last try, though the API never calculates it", async () => {
+      getResultMock.mockResolvedValue(STORED);
 
       await renderReady();
-      await pass(RESULT_WAIT_MS - 1);
+      await pass(RESULT_OVERDUE_MS - 1);
+
+      expect(screen.getByRole("status")).toHaveTextContent("Wczytujemy wynik…");
+
+      await pass(1);
+      await act(() => vi.dynamicImportSettled());
+
+      expect(getHeading(LEADER)).toBeInTheDocument();
+      expect(getSurveyMock).toHaveBeenCalledTimes(1);
+    });
+
+    it("says that it is not ready when it cannot be calculated, with a retry", async () => {
+      getResultMock.mockResolvedValue(UNKNOWN_ANSWERS);
+
+      await renderReady();
+      await pass(RESULT_OVERDUE_MS - 1);
 
       expect(screen.getByRole("status")).toBeInTheDocument();
 
       await pass(1);
 
+      await act(() => vi.dynamicImportSettled());
+
       expect(getHeading("Wynik nie jest jeszcze gotowy")).toBeInTheDocument();
       expect(screen.getByRole("button", { name: RETRY })).toBeEnabled();
-      expect(getSurveyMock).not.toHaveBeenCalled();
     });
   });
 
@@ -278,10 +305,11 @@ describe("<ResultsScreen />", () => {
     });
 
     it("waits for the result again after it was not ready", async () => {
-      getResultMock.mockResolvedValue(PENDING);
+      getResultMock.mockResolvedValue(UNKNOWN_ANSWERS);
 
       await renderReady();
-      await pass(RESULT_WAIT_MS);
+      await pass(RESULT_OVERDUE_MS);
+      await act(() => vi.dynamicImportSettled());
 
       const reads = getResultMock.mock.calls.length;
 

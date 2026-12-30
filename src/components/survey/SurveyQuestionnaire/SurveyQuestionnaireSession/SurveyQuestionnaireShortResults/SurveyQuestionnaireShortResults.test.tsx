@@ -1,4 +1,4 @@
-import { act, fireEvent, screen } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getResult } from "@/services/api/client/getResult";
@@ -20,6 +20,12 @@ import { renderPhaseContent } from "@/utils/vitest/survey/renderPhaseContent";
 import { SurveyQuestionnaireShortResults } from "./SurveyQuestionnaireShortResults";
 
 vi.mock("@/services/api/client/getResult");
+
+// Stored long ago, so it is not waited for. It names no survey.
+const NEVER_CALCULATED = {
+  answers: moduleQuizResult.answers,
+  createdAt: "2025-01-01T21:36:58Z",
+};
 
 const getResultMock = vi.mocked(getResult);
 
@@ -85,6 +91,19 @@ describe("<SurveyQuestionnaireShortResults />", () => {
     });
   });
 
+  describe("given a result the API stored and never calculated", () => {
+    it("shows the card of the scores calculated here", async () => {
+      const survey = createQuiz();
+
+      getResultMock.mockResolvedValue(
+        createResultLoad({ ...NEVER_CALCULATED, surveyId: survey.id }),
+      );
+      renderPhase(survey);
+
+      await waitFor(() => expect(getCard()).toBeInTheDocument());
+    });
+  });
+
   describe("given a result that cannot be read", () => {
     it("says so, and reads it again when asked", async () => {
       getResultMock.mockResolvedValueOnce({ status: ResultLoadStatus.Failed });
@@ -98,10 +117,8 @@ describe("<SurveyQuestionnaireShortResults />", () => {
       expect(getCard()).toBeInTheDocument();
     });
 
-    it("takes a result that is not calculated for one", async () => {
-      getResultMock.mockResolvedValue(
-        createResultLoad({ isCalculated: false }),
-      );
+    it("takes a result that cannot be calculated for one", async () => {
+      getResultMock.mockResolvedValue(createResultLoad(NEVER_CALCULATED));
       renderPhase();
       await settle();
 
