@@ -18,7 +18,6 @@ export const TEXT_LINES = [
   "w-3/5 sm:hidden lg:max-[1040px]:flex",
 ];
 
-// The chips of the facts, as wide as the real ones, so that they take a second
-// row where those do: the questions, how many times it was solved and the
-// time.
-export const FACT_WIDTHS = ["w-19", "w-26.5", "w-24"];
+// Its facts: their texts size the chips, which so take a second row where the
+// real ones do.
+export const QUIZ = { questionCount: 102, takers: 405_261, minutes: 15 };
