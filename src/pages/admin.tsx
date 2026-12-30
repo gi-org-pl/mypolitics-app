@@ -10,7 +10,7 @@ import {
 
 import { AdminAccessGate } from "@/components/admin/AdminAccessGate/AdminAccessGate";
 import { AdminShell } from "@/components/admin/AdminShell/AdminShell";
-import { ADMIN_PANEL_TABS } from "@/constants/admin";
+import { ADMIN_PANEL_TABS, ADMIN_TAB_PATHS } from "@/constants/admin";
 import { ADMIN_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
 import type { AdminOutletContext } from "@/types/admin";
@@ -29,8 +29,8 @@ export const meta = ({ matches }: MetaArgs) =>
 
 // The moderation panel at /admin: the session is read from the API first,
 // and only an admin or a reviewer signed in with Google gets the panel. An
-// admin gets every part, a reviewer who is not an admin the quizzes only -
-// an address of the accounts leads them to the quizzes. Anyone else is sent
+// admin gets every part, a reviewer who is not an admin all but the
+// accounts - an address of the accounts leads them to the quizzes. Anyone else is sent
 // to sign in, refused, or asked for Google, which brings them back to the
 // same page of the panel. The part reports the answers of its requests, so
 // a refusal later in the visit leads to the same place, and learns who the
@@ -70,13 +70,7 @@ export default function AdminLayout() {
           <AdminShell
             tab={tab}
             tabs={ADMIN_PANEL_TABS[isAdmin ? "admin" : "reviewer"]}
-            onTabChange={(next) =>
-              navigate(
-                next === "accounts"
-                  ? PATHS.adminAccounts
-                  : PATHS.adminQuizzes(),
-              )
-            }
+            onTabChange={(next) => navigate(ADMIN_TAB_PATHS[next])}
           >
             <Outlet context={context} />
           </AdminShell>

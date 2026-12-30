@@ -1,27 +1,9 @@
 import { useSyncExternalStore } from "react";
 
-import { SURVEY_SESSION_STORAGE_KEY } from "@/constants/survey";
 import { getSafeLocalStorage } from "@/utils/storage/getSafeLocalStorage";
 
 import { hasStartedSurvey } from "./hasStartedSurvey";
-import { surveyProgressListeners } from "./surveyProgressListeners";
-
-// A change made on this page tells the listeners at once; one made in
-// another tab comes as a storage event - of a record of a quiz, or of the
-// whole storage being cleared.
-const subscribe = (onChange: () => void) => {
-  const onStorage = ({ key }: StorageEvent) => {
-    if (key === null || key.startsWith(SURVEY_SESSION_STORAGE_KEY)) onChange();
-  };
-
-  surveyProgressListeners.add(onChange);
-  window.addEventListener("storage", onStorage);
-
-  return () => {
-    surveyProgressListeners.delete(onChange);
-    window.removeEventListener("storage", onStorage);
-  };
-};
+import { subscribeSurveyProgress } from "./subscribeSurveyProgress";
 
 // Whether the taker is partway through the quiz of this project, in this tab or
 // any other, kept up to date. The progress is in the storage of the browser,
@@ -31,7 +13,7 @@ const subscribe = (onChange: () => void) => {
 // and the continue state comes after.
 export const useHasStartedSurvey = (projectId?: string): boolean =>
   useSyncExternalStore(
-    subscribe,
+    subscribeSurveyProgress,
     () => hasStartedSurvey(projectId, getSafeLocalStorage()),
     () => false,
   );

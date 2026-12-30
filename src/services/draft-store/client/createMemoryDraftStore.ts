@@ -116,6 +116,8 @@ export const createMemoryDraftStore = (
       for (const [assetId, asset] of assets) {
         if (asset.draftId === id) assets.delete(assetId);
       }
+
+      return undefined;
     },
 
     requestReview: async (id, expectedRevision) =>

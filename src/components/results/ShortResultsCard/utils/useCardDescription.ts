@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 
+import type { FundingMarksSet } from "@/constants/funding";
 import type { ShortResults } from "@/types/short-results";
 import { getCompassRows } from "@/utils/results/compass/getCompassRows";
 import { getModulePosition } from "@/utils/results/compass/getModulePosition";
@@ -11,12 +12,13 @@ import { describeAxis } from "./describeAxis";
 import { describeEntry } from "./describeEntry";
 
 // The card in words, in the order it is drawn: everything the picture says,
-// for those who do not see it.
+// for those who do not see it. The signs of a programme are its funding sentence.
 export const useCardDescription = (
   { identity, position, axes, matches, traits }: ShortResults,
   quizName: string,
+  funding: FundingMarksSet[] = [],
 ): string => {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
   const noMatch = t`Brak dopasowania`;
   const quiz = toSingleLine(quizName);
   const title = quiz ? t`Skrócone wyniki: ${quiz}` : t`Skrócone wyniki`;
@@ -60,6 +62,9 @@ export const useCardDescription = (
     ...describeAxes(),
     matches.map(describeEntry).join(", "),
     traits.map(({ name }) => toSingleLine(name)).join(", "),
+    ...funding.map(
+      ({ source, programme }) => `${i18n._(source)} ${i18n._(programme)}`,
+    ),
   ]
     .filter((part) => part !== "")
     .join(". ");

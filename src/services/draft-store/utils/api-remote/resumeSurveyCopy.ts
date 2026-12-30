@@ -15,7 +15,7 @@ import type {
 import { isDeepEqual } from "@/utils/object/isDeepEqual";
 import { toStableJson } from "@/utils/object/toStableJson";
 
-import { assertSenderDraft, type Sender } from "./assertSenderDraft";
+import { claimSenderDraft, type Sender } from "./claimSenderDraft";
 import { OwnershipError } from "./OwnershipError";
 import { remapIds } from "./remapIds";
 
@@ -91,7 +91,7 @@ export const resumeSurveyCopy = async (
 
   try {
     if (!link.sent)
-      await assertSenderDraft(
+      await claimSenderDraft(
         http,
         link.surveyId,
         attempt.fields.defaultLanguage,

@@ -1,0 +1,23 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Dzień"
+msgstr "Day"
+
+msgid "Dzień po dniu"
+msgstr "Day by day"
+
+msgid "Najwięcej, {highestDay}:"
+msgstr "Most, {highestDay}:"
+
+msgid "{count, plural, one {# rozwiązanie} few {# rozwiązania} many {# rozwiązań} other {# rozwiązania}}"
+msgstr "{count, plural, one {# solve} other {# solves}}"
+
+msgid "{days} dni"
+msgstr "{days} days"

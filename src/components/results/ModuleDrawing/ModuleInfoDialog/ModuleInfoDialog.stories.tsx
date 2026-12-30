@@ -18,6 +18,13 @@ import {
   OTHER_COMPASS_SOURCE,
   SOURCE_COMPASS,
 } from "@/utils/module-scene/compassSource.fixtures";
+import {
+  MULTI_AXIS_SOURCE,
+  OTHER_MULTI_AXIS_SOURCE,
+  SOURCE_MANY_AXES,
+  SOURCE_MULTI_AXIS,
+  SOURCE_ONE_GROUP,
+} from "@/utils/module-scene/multiAxisSource.fixtures";
 import { QuizVoiceContext } from "@/utils/module-scene/quizVoiceContext";
 import {
   OTHER_RANKING_SOURCE,
@@ -38,8 +45,6 @@ import {
   SCENE_CATEGORY_RANKING,
   SCENE_COMPASS,
   SCENE_LOW_ARCHETYPE,
-  SCENE_MULTI_AXIS,
-  SCENE_ONE_GROUP,
   SCENE_RANKING,
   SCENE_SINGLE_AXIS,
   SCENE_TRAITS,
@@ -344,22 +349,30 @@ export const TraitsNoneEarned: Story = {
 };
 
 export const MultiAxis: Story = {
-  args: { module: describeModule(SCENE_MULTI_AXIS, DESCRIPTIONS.multiAxis) },
+  args: { module: describeModule(SOURCE_MULTI_AXIS, DESCRIPTIONS.multiAxis) },
+  render: renderOver(MULTI_AXIS_SOURCE),
 };
 
 // The axes of a module with one group have no titles, only their sides.
 export const MultiAxisOneGroup: Story = {
-  args: { module: describeModule(SCENE_ONE_GROUP) },
+  args: { module: describeModule(SOURCE_ONE_GROUP) },
+  render: renderOver(MULTI_AXIS_SOURCE),
 };
 
-// Something in the scene was changed: the way back to the result is there.
-export const Changed: Story = {
-  args: { module: describeModule(SCENE_MULTI_AXIS, DESCRIPTIONS.multiAxis) },
+// More axes than a phone shows at once, with one far in the row picked.
+export const MultiAxisMany: Story = {
+  args: { module: describeModule(SOURCE_MANY_AXES, DESCRIPTIONS.multiAxis) },
+  render: renderOver(MULTI_AXIS_SOURCE),
   play: async () => {
     await userEvent.click(
-      await screen.findByRole("button", { name: "Zdecydowanie przeciw" }),
+      await screen.findByRole("button", { name: "Kamienice / Wieżowce" }),
     );
   },
+};
+
+export const MultiAxisOfSomebodyElse: Story = {
+  ...MultiAxis,
+  render: renderOver(OTHER_MULTI_AXIS_SOURCE),
 };
 
 // Opened from a button and closed again, as a reader does it.

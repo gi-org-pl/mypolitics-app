@@ -70,6 +70,13 @@ export type AccountSyncState =
   | "failed"
   | "conflict";
 
+// Why the account keeps the copy of a draft deleted here.
+export type KeptCopyReason =
+  | "signed-out" // no session to delete it with
+  | "forbidden" // the copy is not this account's
+  | "not-draft" // it has answers, or its status changed meanwhile
+  | "refused"; // the API did not delete it for another reason
+
 // The published quiz a draft read from the API would replace, and what the
 // session does on the way: become its owner first when it has none, and
 // publish the new version at once when the session may (a reviewer).
@@ -151,7 +158,11 @@ export interface QuizDraftStore {
     id: string,
     isForced?: boolean,
   ): Promise<QuizDraft | undefined>;
-  remove(id: string): Promise<void>; // removes the draft's assets too
+  // Removes the draft's assets too, and the copy the account keeps of it.
+  // Answers why the account still has that copy, or nothing when it has
+  // none; rejects, with the draft kept, when the browser or the account
+  // could not be asked.
+  remove(id: string): Promise<KeptCopyReason | undefined>;
   requestReview(
     id: string,
     expectedRevision: number,

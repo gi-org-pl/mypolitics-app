@@ -1,0 +1,32 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Zapis w tej przeglądarce"
+msgstr "Saves in this browser"
+
+msgid "Zamknij okno"
+msgstr "Close dialog"
+
+msgid "Checkpointy między pytaniami"
+msgstr "Checkpoints between questions"
+
+msgid "Opcje quizu"
+msgstr "Quiz options"
+
+msgid "Opcje"
+msgstr "Options"
+
+msgid "Skróty"
+msgstr "Shortcuts"
+
+msgid "Brak zapisu w przeglądarce"
+msgstr "Not saved in this browser"
+
+msgid "Zapisano w tej przeglądarce"
+msgstr "Saved in this browser"

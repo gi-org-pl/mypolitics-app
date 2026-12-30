@@ -58,6 +58,7 @@ const renderAt = (address: string) => {
         children: [
           { path: "quizzes", element: <p>Lista quizów</p> },
           { path: "quizzes/:surveyId/editor", element: <p>Treść quizu</p> },
+          { path: "statistics", element: <p>Liczby</p> },
           { path: "accounts", element: <p>Lista kont</p> },
           { path: "refused", element: <RefusedPart /> },
           { path: "own", element: <OwnPart /> },
@@ -98,6 +99,16 @@ describe("the /admin layout", () => {
       expect(router.state.location.pathname).toBe("/admin/accounts");
     });
 
+    it("opens the statistics from their tab", async () => {
+      const router = renderAt("/admin/quizzes");
+
+      fireEvent.mouseDown(screen.getByRole("tab", { name: "Statystyki" }));
+      fireEvent.click(screen.getByRole("tab", { name: "Statystyki" }));
+
+      expect(await screen.findByText("Liczby")).toBeInTheDocument();
+      expect(router.state.location.pathname).toBe("/admin/statistics");
+    });
+
     it("opens the quizzes from their tab", async () => {
       const router = renderAt("/admin/accounts");
 
@@ -126,14 +137,23 @@ describe("the /admin layout", () => {
       answer({ status: "granted", account: REVIEWER });
     });
 
-    it("shows the quizzes without the tabs of the parts", () => {
+    it("shows the quizzes, with no tab of the accounts", () => {
       renderAt("/admin/quizzes");
 
       expect(
         screen.getByRole("heading", { level: 1, name: "Moderacja" }),
       ).toBeInTheDocument();
       expect(screen.getByText("Lista quizów")).toBeInTheDocument();
-      expect(screen.queryByRole("tab")).not.toBeInTheDocument();
+      expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual([
+        "Quizy",
+        "Statystyki",
+      ]);
+    });
+
+    it("opens the statistics at their address", () => {
+      renderAt("/admin/statistics");
+
+      expect(screen.getByText("Liczby")).toBeInTheDocument();
     });
 
     it("leads an address of the accounts to the quizzes", async () => {

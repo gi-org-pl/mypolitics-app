@@ -6,6 +6,7 @@ import { getQuizColors } from "@/utils/quiz-background/getQuizColors";
 import { getCatalogueOrientations } from "@/utils/quiz-catalogue/getCatalogueOrientations";
 import { getQuizResultKinds } from "@/utils/quiz-catalogue/getQuizResultKinds";
 import { readQuizLogoUrl } from "@/utils/quiz-logo/readQuizLogoUrl";
+import { isFundingTag } from "@/utils/quiz-tags/isFundingTag";
 import { isQuizSpecialTag } from "@/utils/quiz-tags/isQuizSpecialTag";
 import { toQuizTag } from "@/utils/quiz-tags/toQuizTag";
 
@@ -28,6 +29,7 @@ export const toQuizListEntry = (item: QuizListItem): QuizListEntry => {
   const tags = (item.tags ?? [])
     .filter((tag) => typeof tag === "string")
     .flatMap((tag) => toQuizTag(tag) ?? []);
+  const fundingTags = (item.tags ?? []).filter(isFundingTag);
   const takers = getTotalTakers(slug, item.project?.totalSolvedSurveys);
   const logoUrl = readQuizLogoUrl(item.logoUrl) ?? facts.logoUrl;
 
@@ -44,6 +46,7 @@ export const toQuizListEntry = (item: QuizListItem): QuizListEntry => {
     category: tags.includes("elections") ? "electoral" : "social",
     tags,
     specialTags: (item.tags ?? []).filter(isQuizSpecialTag),
+    ...(fundingTags.length === 0 ? {} : { fundingTags }),
     questionCount: item.questionCount ?? 0,
     ...(item.averageFinishTime ? { minutes: item.averageFinishTime } : {}),
     ...(takers === undefined ? {} : { takers }),

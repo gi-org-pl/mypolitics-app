@@ -8,11 +8,11 @@ import { ModuleIllustration } from "./ModuleIllustration";
 
 describe("<ModuleIllustration />", () => {
   describe.each([
-    ["single_axis", "img", "Pasek wypełnia się do Twojego wyniku na osi."],
+    ["single_axis", "img", "Pasek wypełnia się do wyniku na osi."],
     [
       "double_axis",
       "group",
-      "Pasek dzieli się między dwa bieguny osi: im bliżej Ci do jednego, tym większa jego część.",
+      "Pasek dzieli się między dwa bieguny osi: im bliżej do jednego, tym większa jego część.",
     ],
     [
       "multi_axis",
@@ -27,7 +27,7 @@ describe("<ModuleIllustration />", () => {
     [
       "nolan_chart",
       "group",
-      "Kompas: kropka pokazuje Twoje miejsce na dwóch osiach, a ćwiartka, w której stoi, je nazywa.",
+      "Kompas: kropka pokazuje miejsce wyniku na dwóch osiach, a ćwiartka, w której stoi, je nazywa.",
     ],
     [
       "archetype",

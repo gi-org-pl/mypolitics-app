@@ -104,6 +104,12 @@ describe("useSurveySession()", () => {
       act(() => result.current.turnCheckpointsOff());
       expect(result.current.session.areCheckpointsOff).toBe(true);
 
+      act(() => result.current.turnCheckpointsOn());
+      expect(result.current.session.areCheckpointsOff).toBe(false);
+
+      act(() => result.current.turnCheckpointsOff());
+      expect(result.current.session.areCheckpointsOff).toBe(true);
+
       act(() => {
         result.current.skip();
         result.current.skip();
@@ -334,7 +340,7 @@ describe("useSurveySession()", () => {
       const { session: nextSession, ...nextActions } = result.current;
 
       expect(nextSession).not.toBe(session);
-      expect(Object.keys(actions)).toHaveLength(19);
+      expect(Object.keys(actions)).toHaveLength(20);
 
       for (const [name, action] of Object.entries(actions)) {
         expect(nextActions[name as keyof typeof actions]).toBe(action);

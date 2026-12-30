@@ -7,13 +7,16 @@ import {
 } from "@/constants/draft-store";
 import { toDraftReviewProblems } from "@/services/draft-store/utils/account-sync/toDraftReviewProblems";
 import { toPulledDraft } from "@/services/draft-store/utils/account-sync/toPulledDraft";
+import { AccountUnreachableError } from "@/services/draft-store/utils/publication/AccountUnreachableError";
 import { applyRemoteStatus } from "@/services/draft-store/utils/publication/applyRemoteStatus";
+import { toKeptCopyReason } from "@/services/draft-store/utils/publication/toKeptCopyReason";
 import { toLinkedPublication } from "@/services/draft-store/utils/publication/toLinkedPublication";
 import { withPublication } from "@/services/draft-store/utils/publication/withPublication";
 import type {
   AccountSyncState,
   DraftStoreError,
   DraftStoreResult,
+  KeptCopyReason,
   QuizDraftStore,
 } from "@/types/draft-store";
 import type { QuizDraft } from "@/types/quiz-draft";
@@ -484,38 +487,50 @@ export const createPublishingDraftStore = (
     remove: async (id) => {
       const link = await readLink(id);
 
-      // A copy waiting for review is taken back first, and a copy that is a
-      // draft then - or was sent back for fixes - is deleted from the
-      // account, so it does not come back on the list as a draft of its own.
-      // A published, rejected or removed copy stays: the API keeps it. When
-      // the API cannot be reached, or does not take back a copy in review,
-      // the draft and its link stay, so deleting can be tried again; the
-      // list says the delete failed. When the API refuses the delete (the
-      // copy is no longer a draft, it is not this account's, or there is no
-      // session), the copy stays and the draft goes all the same - a retry
-      // would get the same answer.
+      // A copy waiting for review is taken back first, then an open copy is
+      // deleted from the account, so it does not come back on the list as a
+      // draft of its own. A published, rejected or removed copy stays: the
+      // API keeps it. Only a copy the API could not be asked about keeps the
+      // draft and its link, so deleting can be tried again. After any answer
+      // the draft goes: a copy that is gone is no obstacle, and one the API
+      // refuses to delete stays there, which the answer says.
       let copy = link;
+      let refusedWithdrawal: RemoteError | undefined;
+      let keptCopy: KeptCopyReason | undefined;
 
       if (copy?.status === "in_review") {
         const withdrawn = await remote.withdraw(copy).catch(() => undefined);
 
-        if (!withdrawn?.ok)
-          throw new Error("The copy in review was not taken back");
+        if (!withdrawn || (!withdrawn.ok && withdrawn.error === "unreachable"))
+          throw new AccountUnreachableError();
 
         // Remembered at once, so a retry after a failed delete does not try
         // to take back a copy that is a draft already.
-        copy = withdrawn.value;
-        await links.put(copy).catch(() => undefined);
+        if (withdrawn.ok) {
+          copy = withdrawn.value;
+          await links.put(copy).catch(() => undefined);
+        } else refusedWithdrawal = withdrawn.error;
       }
-      if (copy && EDITABLE_PUBLICATION_STATUSES.includes(copy.status)) {
+      if (copy && MOVABLE_STATUSES.includes(copy.status)) {
         const removed = await remote.remove(copy).catch(() => undefined);
 
         if (!removed || (!removed.ok && removed.error === "unreachable"))
-          throw new Error("The copy on the account was not deleted");
+          throw new AccountUnreachableError();
+
+        // A copy that could not be taken back is no draft to delete: the
+        // reason it stays is what kept it in review.
+        if (!removed.ok)
+          keptCopy = toKeptCopyReason(
+            removed.error === "not-draft"
+              ? (refusedWithdrawal ?? removed.error)
+              : removed.error,
+          );
       }
       if (link) await links.remove(id).catch(() => undefined);
 
       await local.remove(id);
+
+      return keptCopy;
     },
 
     requestReview: async (id, expectedRevision): Promise<DraftStoreResult> => {

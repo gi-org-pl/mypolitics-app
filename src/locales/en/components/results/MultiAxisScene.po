@@ -7,11 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "{startName} / {endName}"
-msgstr "{startName} / {endName}"
+msgid "Osie"
+msgstr "Axes"
 
-msgid "Każda oś ma swoje pytania."
-msgstr "Every axis has questions of its own."
+#~ msgid "{startName} / {endName}"
+#~ msgstr "{startName} / {endName}"
 
-msgid "Ta odpowiedź dotyczy tylko osi „{label}”."
-msgstr "This answer is only about the axis “{label}”."
+#~ msgid "Każda oś ma swoje pytania."
+#~ msgstr "Every axis has questions of its own."
+
+#~ msgid "Ta odpowiedź dotyczy tylko osi „{label}”."
+#~ msgstr "This answer is only about the axis “{label}”."
