@@ -19,9 +19,9 @@ export const TraitLabel = ({ orientation, isEarned }: TraitLabelProps) => (
   >
     <span
       aria-hidden={isEarned}
-      className={`flex h-8 items-center rounded-lg border border-dashed border-gi-primary/50 px-4 ${LAYER_CLASS_NAME} ${isEarned ? "opacity-0" : ""}`}
+      className={`flex min-h-8 items-center rounded-lg border border-dashed border-gi-primary/50 px-4 ${LAYER_CLASS_NAME} ${isEarned ? "opacity-0" : ""}`}
     >
-      <span className="min-w-0 truncate text-base leading-5 font-bold text-gi-primary/70">
+      <span className="min-w-0 text-center text-base leading-5 font-bold wrap-break-word text-gi-primary/70">
         {orientation.name}
       </span>
     </span>

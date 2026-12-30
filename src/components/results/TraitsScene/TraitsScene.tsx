@@ -1,61 +1,71 @@
-import { useRef } from "react";
+import { useLingui } from "@lingui/react/macro";
+import { useContext, useRef, useState } from "react";
 
-import type { PressAnswer } from "@/components/results/AnswerScale/AnswerScale.types";
-import { AnswerStage } from "@/components/results/AnswerStage/AnswerStage";
+import { AnswersStage } from "@/components/results/AnswersStage/AnswersStage";
 import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
-import { useSampleAnswers } from "@/utils/module-scene/samples/useSampleAnswers";
-import { useSampleStatements } from "@/utils/module-scene/samples/useSampleStatements";
-import { useArrival } from "@/utils/module-scene/useArrival";
-import { useSceneName } from "@/utils/module-scene/useSceneName";
+import { ThingPicker } from "@/components/results/ThingPicker/ThingPicker";
+import { useSourceToss } from "@/utils/module-scene/answers/useSourceToss";
+import { ResultSourceContext } from "@/utils/module-scene/resultSourceContext";
 
-import { NO_POINTS } from "./TraitsScene.constants";
 import { TraitToy } from "./TraitToy/TraitToy";
-import { getPlayedTrait } from "./utils/getPlayedTrait";
-import { getQuestionPoints } from "./utils/getQuestionPoints";
-import { useTraitLine } from "./utils/useTraitLine";
+import { getTraitViews } from "./utils/getTraitViews";
+import { useTraitGroups } from "./utils/useTraitGroups";
+import { useTraitThings } from "./utils/useTraitThings";
+import { useTraitWords } from "./utils/useTraitWords";
 
 interface TraitsSceneProps {
   module: ResolvedModuleOf<"traits">;
 }
 
-// One trait of the person and the ring that has to close around it: a part
-// for each of its questions, full only with all the points of the question.
-// One part left short and the trait is gone, as in the result, until that
-// question comes round again.
+// The traits of a result, each explained by the rule of the module: a ring
+// with a part for every question of the trait, closed only with all the
+// points of every one of them. The answers themselves are listed to the
+// person who gave them and to nobody else.
 export const TraitsScene = ({ module }: TraitsSceneProps) => {
-  const { answers, toss, addAnswer } = useSampleAnswers();
+  const { t } = useLingui();
+  const source = useContext(ResultSourceContext);
   const partsRef = useRef<HTMLDivElement>(null);
-  const hasArrived = useArrival();
-  const { orientation, isEarned } = getPlayedTrait(module);
-  const name = useSceneName(orientation);
-  const statements = useSampleStatements()(name);
-  const points = getQuestionPoints(isEarned, answers);
-  const line = useTraitLine(points, answers.length > 0);
-  const asked = answers.length % points.length;
-
-  const handleAnswer: PressAnswer = (answer, from) =>
-    addAnswer(answer, from, [
-      {
-        to: partsRef.current?.children[asked] ?? null,
-        color: orientation.color,
-      },
-    ]);
+  const listRef = useRef<HTMLElement>(null);
+  const views = getTraitViews(module, source, t`Cecha`);
+  const [picked, setPicked] = useState(views[0].orientation.id);
+  const view =
+    views.find(({ orientation }) => orientation.id === picked) ?? views[0];
+  const { orientation, parts, shares } = view;
+  const { verdict, rule, ringLabel } = useTraitWords(view, source);
+  const groups = useTraitGroups(parts);
+  const things = useTraitThings(views);
+  const { hasLanded, ...play } = useSourceToss({
+    picked,
+    answers: parts,
+    listRef,
+    getTarget: (place) => partsRef.current?.children[place] ?? null,
+    color: orientation.color,
+  });
 
   return (
-    <AnswerStage
+    <AnswersStage
+      picker={
+        <ThingPicker
+          label={t`Cechy`}
+          things={things}
+          picked={picked}
+          onPick={setPicked}
+        />
+      }
       toy={
         <TraitToy
-          orientation={{ ...orientation, name }}
-          points={hasArrived ? points : NO_POINTS}
-          asked={asked}
+          orientation={orientation}
+          shares={shares.map((share, place) => (hasLanded(place) ? share : 0))}
+          label={ringLabel}
           partsRef={partsRef}
         />
       }
-      statements={statements}
-      answered={answers.length}
-      line={line}
-      toss={toss}
-      onAnswer={handleAnswer}
+      picked={picked}
+      verdict={verdict}
+      rule={rule}
+      groups={source?.isOwn ? groups : []}
+      listRef={listRef}
+      play={play}
     />
   );
 };

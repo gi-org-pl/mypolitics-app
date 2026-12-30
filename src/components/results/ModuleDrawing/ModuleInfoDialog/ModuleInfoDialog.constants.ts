@@ -1,5 +1,7 @@
 import { lazy } from "react";
 
+import type { DrawnModuleType } from "@/types/results";
+
 import type { ModuleScenes } from "./ModuleInfoDialog.types";
 
 // The scene of each module type: the module as a small toy that follows its
@@ -43,3 +45,8 @@ export const MODULE_SCENES: ModuleScenes = {
     ),
   ),
 };
+
+// The types whose scene explains the result as it is, with nothing to change.
+export const STILL_SCENE_TYPES: ReadonlySet<DrawnModuleType> = new Set([
+  "traits",
+]);

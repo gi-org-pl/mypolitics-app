@@ -8,8 +8,8 @@ import { mockAuthApi } from "./mockAuthApi";
 startWithDecidedConsent();
 
 // The account endpoints of the API are answered by mockAuthApi: Google signs
-// in at once and sends the browser back to the home page, so the scenario
-// opens the landing page again.
+// in at once and sends the browser back to the home page, from where the app
+// goes on to the page the visitor came from.
 const LANDING_PATH = "/create";
 const CREATE = "Stwórz quiz";
 const NEW_QUIZ_PATH = /\/editor\/new$/;
@@ -53,14 +53,11 @@ test.describe("Feature: Asking for an account before creating a quiz", () => {
     });
 
     await test.step("Then the API brings them back signed in, and from the landing page the new quiz opens without asking again", async () => {
-      await expect(page).toHaveURL(/\/$/);
+      await expect(page).toHaveURL(LANDING_PATH);
       await expect(
         page.getByRole("banner").getByRole("button", { name: "Ala Nowak" }),
       ).toBeVisible();
-      // Firefox aborts a goto made while the home page, reached by the
-      // redirect, is still fetching (NS_BINDING_ABORTED): let it settle.
-      await page.waitForLoadState("networkidle");
-      await openPage(page, LANDING_PATH);
+      await expect(page.getByRole("contentinfo")).toBeVisible();
       await getStart(page).click();
       await expect(page.getByRole("dialog")).toBeHidden();
       await expect(page).toHaveURL(NEW_QUIZ_PATH);

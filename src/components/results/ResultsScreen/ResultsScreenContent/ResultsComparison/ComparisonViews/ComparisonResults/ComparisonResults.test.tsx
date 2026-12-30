@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
@@ -67,6 +67,21 @@ describe("<ComparisonResults />", () => {
           name: "Ekologia: 100%, porównanie z Znajomy: 100%",
         }),
       ).toBeInTheDocument();
+    });
+
+    it("explains a module with the answers of the taker, whose text stays theirs", async () => {
+      renderResults();
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Informacje: Cechy" }),
+      );
+
+      expect(
+        await screen.findByRole("status", {}, { timeout: 10_000 }),
+      ).toHaveTextContent("Komplet jest w 2 z 2 pytań.");
+      expect(
+        screen.queryByRole("region", { name: "Odpowiedzi" }),
+      ).not.toBeInTheDocument();
     });
 
     it("draws no header: it stays the taker's, above the tabs", () => {

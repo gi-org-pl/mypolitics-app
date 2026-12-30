@@ -3,7 +3,7 @@
 // the same height, so nothing jumps when something in it is changed, and the
 // footer stands at its bottom edge.
 export const WIDE_DIALOG_CLASS_NAME =
-  "max-md:flex max-md:h-[calc(100dvh-2.5rem)] max-md:flex-col md:w-208 md:max-w-208 max-md:[&>*]:shrink-0 max-md:[&>:nth-child(2)]:grow";
+  "max-md:flex max-md:h-[calc(100dvh-2.5rem)] max-md:flex-col md:w-208 md:max-w-208 max-md:[&>*]:shrink-0 max-md:[&>:nth-child(2)]:flex max-md:[&>:nth-child(2)]:grow max-md:[&>:nth-child(2)]:flex-col";
 
 // The room of the footer that a change brings, from the tablet up: the dialog
 // stands in the middle of the screen, and growing would move the stage away

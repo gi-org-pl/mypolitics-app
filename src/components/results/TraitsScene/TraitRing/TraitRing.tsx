@@ -1,9 +1,7 @@
-import { useLingui } from "@lingui/react/macro";
 import type { Ref } from "react";
 
 import { RingBurst } from "@/components/results/RingBurst/RingBurst";
 import { OrientationAvatar } from "@/components/shared/OrientationAvatar/OrientationAvatar";
-import { SAMPLE_ANSWER_MAX_POINTS } from "@/constants/module-scene";
 import type { Orientation } from "@/types/orientation";
 
 import { getPartCentre } from "../utils/getPartCentre";
@@ -11,8 +9,8 @@ import { RingPart } from "./RingPart/RingPart";
 
 interface TraitRingProps {
   orientation: Orientation;
-  points: readonly number[];
-  asked: number;
+  shares: readonly number[]; // how full each part is, 0-1
+  label: string; // what the ring shows, in words
   isClosed: boolean;
   partsRef: Ref<HTMLDivElement>; // the element whose children lie on the parts, one on each
 }
@@ -20,15 +18,13 @@ interface TraitRingProps {
 // The picture of a trait in a ring of as many parts as it has questions. The
 // picture is grey while a part is short of its points.
 export const TraitRing = ({
-  orientation: { name, imageUrl, color, avatar },
-  points,
-  asked,
+  orientation: { imageUrl, color, avatar },
+  shares,
+  label,
   isClosed,
   partsRef,
 }: TraitRingProps) => {
-  const { t } = useLingui();
-  const count = points.length;
-  const full = points.filter((value) => value === SAMPLE_ANSWER_MAX_POINTS);
+  const centres = shares.map((_, place) => getPartCentre(place, shares.length));
 
   return (
     <div className="relative size-36 shrink-0 md:size-52">
@@ -44,27 +40,28 @@ export const TraitRing = ({
       </div>
       <svg
         role="img"
-        aria-label={t`${name}: komplet punktów w ${full.length} z ${count} pytań`}
+        aria-label={label}
         viewBox="0 0 100 100"
         className="absolute inset-0 size-full"
       >
-        {points.map((value, place) => (
+        {shares.map((share, place) => (
           <RingPart
-            key={getPartCentre(place, count).left}
+            key={Object.values(centres[place]).join()}
             place={place}
-            count={count}
-            share={value / SAMPLE_ANSWER_MAX_POINTS}
-            isAsked={place === asked}
+            count={shares.length}
+            share={share}
             color={color}
           />
         ))}
       </svg>
       <div ref={partsRef} aria-hidden="true" className="absolute inset-0">
-        {points.map((_, place) => {
-          const centre = getPartCentre(place, count);
-
-          return <span key={centre.left} className="absolute" style={centre} />;
-        })}
+        {centres.map((centre) => (
+          <span
+            key={Object.values(centre).join()}
+            className="absolute"
+            style={centre}
+          />
+        ))}
       </div>
       {isClosed && <RingBurst />}
     </div>

@@ -92,6 +92,9 @@ export const FILL_UNCOVER = {
   to: "inset(0)",
 } as const;
 
+// A point thrown from an answer to what it counts for is in the air this long.
+export const POINT_FLIGHT_DURATION_MS = 480;
+
 // Where the choice of the stop-motion button is kept, so the rows that
 // move by themselves stay still on the next visit too (WCAG 2.2.2).
 export const MOTION_PAUSE_STORAGE_KEY = "mypolitics:motion-paused";

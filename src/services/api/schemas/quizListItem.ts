@@ -24,6 +24,10 @@ export const quizListItemSchema = z.object({
     .catch(undefined),
   orientations: list,
   logoUrl: text,
+  resultKinds: z
+    .array(z.enum(["identity", "ideology", "party", "candidate"]))
+    .optional()
+    .catch(undefined),
   averageFinishTime: z.number().min(0).optional().catch(undefined),
   createdAt: z.string().nullable().optional().catch(undefined),
 });
@@ -32,6 +36,7 @@ export const quizListItemSchema = z.object({
 export const quizListDetailsSchema = quizListItemSchema.pick({
   orientations: true,
   logoUrl: true,
+  resultKinds: true,
   averageFinishTime: true,
   createdAt: true,
 });

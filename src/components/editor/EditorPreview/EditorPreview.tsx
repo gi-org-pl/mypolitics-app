@@ -35,7 +35,11 @@ export const EditorPreview = ({ draft, tab }: EditorPreviewProps) => {
       <PreviewTabs draftId={draft.id} />
       <div className="flex flex-col bg-gi-ash px-4 pt-4 pb-8 md:flex-row md:items-start md:gap-6 md:rounded-b-3xl md:p-6">
         {run.result ? (
-          <PreviewResult draftId={draft.id} result={run.result} />
+          <PreviewResult
+            draftId={draft.id}
+            survey={run.survey}
+            result={run.result}
+          />
         ) : (
           <>
             <div className="min-w-0 flex-1">
