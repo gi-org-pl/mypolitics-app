@@ -1,6 +1,7 @@
 import { Button } from "@gi-org-pl/athena";
 import { Link } from "react-router";
 
+import { StartButtonCreateIcon } from "../StartButtonCreateIcon/StartButtonCreateIcon";
 import { StartButtonIcon } from "../StartButtonIcon/StartButtonIcon";
 import {
   BUTTON_TYPES,
@@ -14,7 +15,7 @@ import type { StartButtonPillViewProps } from "./StartButtonPill.types";
 
 // The long start: an Athena button drawn by a real link, so the address is
 // in the HTML - a route of the app, with its view transition - with the start
-// word and then the triangle. Its name is the
+// word and then the triangle, or the mark of a new quiz. Its name is the
 // word. A page may handle its press, and keep it from opening. Compact on a
 // phone, the word is there for assistive technology only, and the place
 // gives the pill the size of a disc there.
@@ -22,6 +23,7 @@ export const StartButtonPill = ({
   tone,
   label,
   isContinue = false,
+  isCreate = false,
   isCompactOnPhone = false,
   to,
   viewTransition,
@@ -32,7 +34,7 @@ export const StartButtonPill = ({
 }: StartButtonPillViewProps) => {
   const labelClassName =
     [
-      isStill ? undefined : LABEL_MOTION_CLASS_NAME,
+      isStill || isCreate ? undefined : LABEL_MOTION_CLASS_NAME,
       isCompactOnPhone ? COMPACT_LABEL_CLASS_NAME : undefined,
     ]
       .filter(Boolean)
@@ -51,12 +53,16 @@ export const StartButtonPill = ({
         {...dataAttributes}
       >
         <span className={labelClassName}>{label}</span>
-        <StartButtonIcon
-          placement="pill"
-          tone={tone}
-          isStill={isStill}
-          isContinue={isContinue}
-        />
+        {isCreate ? (
+          <StartButtonCreateIcon tone={tone} isStill={isStill} />
+        ) : (
+          <StartButtonIcon
+            placement="pill"
+            tone={tone}
+            isStill={isStill}
+            isContinue={isContinue}
+          />
+        )}
       </Link>
     </Button>
   );

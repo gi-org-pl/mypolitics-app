@@ -9,7 +9,7 @@ import type {
 // The example quizzes of the editor's landing pages. None of them is
 // published: they show what each kind of author can make. Every persona's
 // first quiz is written whole - questions, matching and axes - so that its
-// results are computed by the app and its draft fills the editor's steps;
+// results are computed by the app and its draft can be made in the ways section;
 // the others are written as far as their cards need.
 
 const identity = (

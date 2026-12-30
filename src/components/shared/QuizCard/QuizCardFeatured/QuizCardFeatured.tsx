@@ -36,10 +36,15 @@ export const QuizCardFeatured = ({
   const facts = useQuizCatalogueFacts(quiz);
   const motion = useFeaturedRowMotion<HTMLDivElement>(quiz.orientations.length);
 
+  // An example is not a link, so nothing about it rises under the pointer.
+  const liftClassName = quiz.isExample
+    ? ""
+    : "transition-shadow duration-200 hover:shadow-[0_12px_24px_-8px_rgb(0_54_66/0.25)]";
+
   return (
     <div
       ref={motion.ref}
-      className={`group ${START_BUTTON_GROUP_CLASS_NAME} ${QUIZ_FEATURED_CLASS_NAME} transition-shadow duration-200 hover:shadow-[0_12px_24px_-8px_rgb(0_54_66/0.25)] ${CARD_FOCUS_CLASS_NAME}`}
+      className={`group ${START_BUTTON_GROUP_CLASS_NAME} ${QUIZ_FEATURED_CLASS_NAME} ${liftClassName} ${CARD_FOCUS_CLASS_NAME}`}
       {...motion.handlers}
     >
       <QuizCardFeaturedPicture

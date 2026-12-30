@@ -31,7 +31,7 @@ const renderPage = (persona: EditorLandingPersona) => {
 };
 
 // The sections of the page by their headings; the pieces of the editor inside
-// the steps are regions named without one.
+// the quiz being made are regions named without one.
 const getSectionNames = () =>
   screen
     .getAllByRole("region")
@@ -52,14 +52,14 @@ describe("<EditorLandingPage />", () => {
       ).toEqual(["Quiz na Twoją lekcję"]);
     });
 
-    it("has the examples, the steps, the guide and the questions, in order", () => {
+    it("has the examples, the ways to make a quiz, the guide and the questions, in order", () => {
       renderPage(EDITOR_LANDING_TEACHERS);
 
       const names = getSectionNames();
 
       expect(names[0]).toBe("Pomysły na lekcję");
       expect(names.slice(-3)).toEqual([
-        "Quiz w czterech krokach",
+        "Z pomocą AI albo od zera",
         "Dla nauczycieli i liderów",
         "Pytania i odpowiedzi",
       ]);
@@ -105,7 +105,7 @@ describe("<EditorLandingPage />", () => {
 
       expect(names[0]).toBe("Dla kogo");
       expect(names.slice(-3)).toEqual([
-        "Quiz w czterech krokach",
+        "Z pomocą AI albo od zera",
         "Pytania i odpowiedzi",
         "Piszą o nas",
       ]);

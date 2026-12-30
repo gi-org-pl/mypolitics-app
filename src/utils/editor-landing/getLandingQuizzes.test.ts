@@ -10,11 +10,10 @@ describe("getLandingQuizzes()", () => {
       EDITOR_LANDING_QUIZZES.teachers,
     );
 
-    it("gives each one its reply, its draft with icons, its survey and its card, in order", () => {
+    it("gives each one its draft with icons, its survey and its card, in order", () => {
       expect(quizzes.map(({ card }) => card.slug)).toEqual(
         EDITOR_LANDING_QUIZZES.teachers.map(({ slug }) => slug),
       );
-      expect(lead.reply.orientations[0].config).toHaveLength(1);
       expect(lead.draft.orientations[0].config.length).toBeGreaterThan(1);
       expect(lead.survey.orientations).toHaveLength(8);
     });

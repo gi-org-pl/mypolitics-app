@@ -21,7 +21,7 @@ import { EditorLandingClosing } from "../EditorLandingClosing/EditorLandingClosi
 import { EditorLandingExamples } from "../EditorLandingExamples/EditorLandingExamples";
 import { EditorLandingFaq } from "../EditorLandingFaq/EditorLandingFaq";
 import { EditorLandingHero } from "../EditorLandingHero/EditorLandingHero";
-import { EditorLandingSteps } from "../EditorLandingSteps/EditorLandingSteps";
+import { EditorLandingWays } from "../EditorLandingWays/EditorLandingWays";
 import type { EditorLandingPageProps } from "./EditorLandingPage.types";
 
 const GUIDE_URL = getListedDownloads(EDU_DOWNLOADS).find(
@@ -31,11 +31,11 @@ const GUIDE_URL = getListedDownloads(EDU_DOWNLOADS).find(
 // A landing page of the editor in the frame of the home page, one structure
 // for every kind of author: the band with the effect and the start, the
 // example quizzes made for that author, the example results of the first
-// one, how it is made in four steps on the real editor, the author's
-// questions and the closing band. The general page adds who it is for and,
-// after the questions, the press; the pages of teachers and councils add the
-// educational guide, and those of organisations and councils the contact
-// block.
+// one, the two ways to make it, tried out on the real editor's pieces, the
+// author's questions and the closing band. The general page adds who it is
+// for and, after the questions, the press; the pages of teachers and
+// councils add the educational guide, and those of organisations and
+// councils the contact block.
 export const EditorLandingPage = ({ persona }: EditorLandingPageProps) => {
   const { i18n } = useLingui();
   const startQuiz = useStartQuiz();
@@ -75,7 +75,7 @@ export const EditorLandingPage = ({ persona }: EditorLandingPageProps) => {
           />
         </div>
       )}
-      <EditorLandingSteps quiz={lead} />
+      <EditorLandingWays quiz={lead} onStart={startQuiz} />
       {persona.hasGuide && (
         <EduGuideTeaser
           scenarios={EDU_SCENARIOS.slice(0, 3)}
