@@ -9,8 +9,9 @@ interface Reading {
 }
 
 // The whole content of a quiz in any status and every language it has, as a
-// draft that is stored nowhere. `retry` reads it again; an answer of an
-// earlier reading, or of another quiz, is dropped.
+// draft that is stored nowhere. The API gives a quiz by its UUID to anyone,
+// whatever its status, so no session is needed. `retry` reads it again; an
+// answer of an earlier reading, or of another quiz, is dropped.
 export const useQuizContent = (
   surveyId: string,
   read: typeof readSurveyFromApi = readSurveyFromApi,
