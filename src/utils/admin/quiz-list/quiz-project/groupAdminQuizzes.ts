@@ -1,6 +1,6 @@
 import type { AdminQuizEntry, AdminQuizProject } from "@/types/admin-quizzes";
+import { findLiveVersionId } from "@/utils/admin/quizzes/quiz-versions/findLiveVersionId";
 
-import { findLiveQuizId } from "./findLiveQuizId";
 import { getProjectKeys } from "./getProjectKeys";
 
 // The quizzes as projects, each with its versions, the newest first. Solves
@@ -22,7 +22,7 @@ export const groupAdminQuizzes = (
       (first, second) =>
         Date.parse(second.createdAt) - Date.parse(first.createdAt),
     );
-    const liveId = findLiveQuizId(versions);
+    const liveId = findLiveVersionId(versions);
     const takers = versions.flatMap(({ card }) => card?.takers ?? []);
 
     return {

@@ -81,3 +81,12 @@ export interface AdminQuizCounts {
   types: Partial<Record<SurveyType, number>>;
   gaps: Partial<Record<AdminQuizGap, number>>;
 }
+
+// A page of the list, with the counts of the whole of it.
+export interface AdminQuizListing {
+  rows: AdminQuizListRow[];
+  resultCount: number;
+  page: number; // from 1, never past the last one
+  totalPages: number;
+  counts: AdminQuizCounts;
+}
