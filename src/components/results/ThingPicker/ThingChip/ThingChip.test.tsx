@@ -4,14 +4,18 @@ import { describe, expect, it, vi } from "vitest";
 import type { PickerThing } from "../ThingPicker.types";
 import { ThingChip } from "./ThingChip";
 
-const drawChip = (thing: Partial<PickerThing> = {}, isPicked = false) => {
+const drawChip = (
+  thing: Partial<PickerThing> = {},
+  isPicked = false,
+  isHalf = false,
+) => {
   const onPick = vi.fn();
 
   render(
     <ThingChip
       thing={{ id: "bike", name: "Rower", ...thing }}
       isPicked={isPicked}
-      isHalf={false}
+      isHalf={isHalf}
       onPick={onPick}
     />,
   );
@@ -45,6 +49,22 @@ describe("<ThingChip />", () => {
       expect(chip).toHaveClass("border-dashed");
       expect(chip).toHaveAccessibleName("Rower, nie ma");
       expect(screen.getByText("Rower")).toBeVisible();
+    });
+  });
+
+  describe("given one of two things in a row", () => {
+    it("gives up its picture on the narrowest phones", () => {
+      const { chip } = drawChip({}, false, true);
+
+      expect(chip.firstElementChild).toHaveClass("max-[359px]:hidden");
+    });
+  });
+
+  describe("given one of many things", () => {
+    it("keeps its picture at every width", () => {
+      const { chip } = drawChip();
+
+      expect(chip.firstElementChild).not.toHaveClass("max-[359px]:hidden");
     });
   });
 });
