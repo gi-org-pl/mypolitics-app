@@ -603,6 +603,44 @@ describe("createPublishingDraftStore()", () => {
     });
   });
 
+  describe("remove() given a save to the account", () => {
+    it("saves nothing of a draft deleted before its waiting save", async () => {
+      const { store, remote, map } = await setup();
+
+      const removing = store.remove(DRAFT_ID);
+      const saving = store.syncToAccount?.(DRAFT_ID);
+
+      await removing;
+      await expect(saving).resolves.toBe("off");
+      expect(remote.save).not.toHaveBeenCalled();
+      expect(map.has(DRAFT_ID)).toBe(false);
+    });
+
+    it("deletes the copy a save was writing when the draft was deleted", async () => {
+      const { store, local, remote, map } = await setup();
+      const copy = link({ status: "draft", sent: SENT });
+      let finish: () => void = () => undefined;
+      remote.save.mockImplementation(
+        () =>
+          new Promise((resolve) => {
+            finish = () => resolve({ ok: true, value: copy });
+          }),
+      );
+
+      const saving = store.syncToAccount?.(DRAFT_ID);
+      await vi.waitFor(() => expect(remote.save).toHaveBeenCalled());
+      const removing = store.remove(DRAFT_ID);
+      finish();
+      await Promise.all([saving, removing]);
+
+      expect(remote.remove).toHaveBeenCalledWith(
+        expect.objectContaining({ surveyId: "s1" }),
+      );
+      expect(map.has(DRAFT_ID)).toBe(false);
+      expect(await loadStatus(local)).toBe("not-found");
+    });
+  });
+
   describe("readVersionTarget()", () => {
     const TARGET = { surveyId: "live", needsOwner: true, publishes: true };
     const fromApi = async (
@@ -722,6 +760,38 @@ describe("createPublishingDraftStore()", () => {
         expect(await loadStatus(local)).toBe("draft");
       },
     );
+
+    it("still goes through after a failure with a save to the account in between", async () => {
+      const { store, local, remote, map } = await setup();
+      const revision = await fromApi(local);
+      remote.publishVersion.mockResolvedValueOnce(failure("unreachable"));
+      remote.save.mockResolvedValue(failure("forbidden"));
+      remote.versionTarget.mockResolvedValue({
+        surveyId: "live",
+        needsOwner: false,
+        publishes: true,
+      });
+
+      await store.publishNewVersion?.(DRAFT_ID, revision, "Nowe pytania");
+
+      await expect(store.syncToAccount?.(DRAFT_ID)).resolves.toBe("off");
+      expect(map.has(DRAFT_ID)).toBe(false);
+      await expect(store.readVersionTarget?.(DRAFT_ID)).resolves.toMatchObject({
+        surveyId: "live",
+      });
+
+      const version = link({ surveyId: "v2", status: "approved" });
+      remote.publishVersion.mockResolvedValue({ ok: true, value: version });
+
+      await expect(
+        store.publishNewVersion?.(DRAFT_ID, revision, "Nowe pytania"),
+      ).resolves.toMatchObject({ ok: true, surveyId: "v2" });
+      expect(remote.publishVersion).toHaveBeenLastCalledWith(
+        expect.objectContaining({ id: DRAFT_ID }),
+        "live",
+        "Nowe pytania",
+      );
+    });
 
     it("makes the draft wait when the browser does not store the version's link", async () => {
       const { store, local, remote, links } = await setup();
