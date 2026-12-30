@@ -166,7 +166,7 @@ export const SwipeRight: Story = {
 
 export const SwipeLeft: Story = {
   ...toSwipeStory(swipeLeft),
-  play: ({ canvasElement }) => holdCard(canvasElement, { x: -70, y: 0 }),
+  play: ({ canvasElement }) => holdCard(canvasElement, { x: -120, y: 0 }),
 };
 
 export const SwipeUp: Story = {
