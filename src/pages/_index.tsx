@@ -18,6 +18,7 @@ import {
 } from "@/constants/home";
 import { HOME_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
+import { QUIZ_PLACEHOLDER_COUNTS } from "@/constants/quiz-placeholders";
 import { quizCatalogueClientLoader } from "@/services/api/quizCatalogueClientLoader";
 import { quizCatalogueLoader } from "@/services/api/quizCatalogueLoader";
 import type { QuizListPageProps } from "@/types/quiz-catalogue";
@@ -56,17 +57,21 @@ export const shouldRevalidate = () => false;
 // The closing band is as wide as the window and touches the footer, as on the
 // page of a quiz. With no quiz in the hero the page opens with the next
 // section it has, and its heading is there for assistive technology alone.
+// The hero has a skeleton only when a quiz is expected in it
+// (`QUIZ_PLACEHOLDER_COUNTS`): one that nothing replaces would fold and pull
+// the page up.
 export default function HomePage({ loaderData }: QuizListPageProps) {
   const { i18n } = useLingui();
   const { status, quizzes, retry } = useQuizCatalogue(loaderData);
   const home = useMemo(() => pickHomeQuizzes(quizzes), [quizzes]);
   const isLoading = status === "loading";
+  const isHeroExpected = isLoading && QUIZ_PLACEHOLDER_COUNTS.hero > 0;
 
   return (
     <>
       <div className="mx-auto box-content flex max-w-300 flex-col gap-4 px-4 pt-4 pb-12 md:gap-8 md:pt-8 md:pb-24">
         {!home.hero && <h1 className="sr-only">{i18n._(HOME_HEAD.title)}</h1>}
-        {(home.hero || isLoading) && <HomeHero quiz={home.hero} />}
+        {(home.hero || isHeroExpected) && <HomeHero quiz={home.hero} />}
 
         <HomeFeatured quizzes={home.highlighted} isLoading={isLoading} />
 

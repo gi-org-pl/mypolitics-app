@@ -2,8 +2,13 @@
 // quizzes are read: about what the first screen shows. They follow no list -
 // how many quizzes there are is known only once they are read. The grid of
 // the home page is always full (`HOME_GRID_LENGTH`).
+// The sections above that grid move it when they turn out shorter or taller
+// than their skeletons, so `hero` and `featured` are what the home page has:
+// no quiz tagged for the hero and one featured. They change together with the
+// tags.
 export const QUIZ_PLACEHOLDER_COUNTS = {
-  featured: 2,
+  hero: 0,
+  featured: 1,
   list: 6,
   eduProgramme: 3,
   eduPartners: 3,
