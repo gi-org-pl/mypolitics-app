@@ -30,9 +30,12 @@ describe("<QuizShareImageFunding />", () => {
 
     expect(images).toHaveLength(sets.length);
     for (const image of images) {
-      expect(Number(image.getAttribute("height"))).toBeGreaterThanOrEqual(70);
+      expect(Number.parseInt(image.style.height, 10)).toBeGreaterThanOrEqual(
+        70,
+      );
       // The width follows from the file, so the signs keep their proportions.
       expect(image).not.toHaveAttribute("width");
+      expect(image.style.width).toBe("");
     }
   });
 });

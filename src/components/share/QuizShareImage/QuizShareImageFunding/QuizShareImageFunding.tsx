@@ -48,11 +48,12 @@ export const QuizShareImageFunding = ({
           key={set}
           src={set}
           alt=""
-          height={
-            sets.length > 1
-              ? SHARE_IMAGE_FUNDING_STACKED_HEIGHT
-              : SHARE_IMAGE_FUNDING_HEIGHT
-          }
+          style={{
+            height:
+              sets.length > 1
+                ? SHARE_IMAGE_FUNDING_STACKED_HEIGHT
+                : SHARE_IMAGE_FUNDING_HEIGHT,
+          }}
         />
       ))}
     </div>
