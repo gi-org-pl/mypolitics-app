@@ -166,4 +166,35 @@ describe("toQuizListEntry()", () => {
       ).toEqual(expect.stringContaining("quiz-logo-wyborczy-2023"));
     });
   });
+
+  describe("given the kinds of result read from the modules of the quiz", () => {
+    it("draws them in place of those of its orientations", () => {
+      expect(
+        read({
+          slugs: ["new-quiz"],
+          resultKinds: ["candidate"],
+          orientations: [{ id: "a", type: "PARTY", generalName: "Jedna" }],
+        }).resultKinds,
+      ).toEqual(["candidate"]);
+    });
+
+    it("keeps an empty list: a quiz whose modules name no kind matches no kind", () => {
+      expect(
+        read({
+          slugs: ["new-quiz"],
+          resultKinds: [],
+          orientations: [{ id: "a", type: "PARTY", generalName: "Jedna" }],
+        }).resultKinds,
+      ).toEqual([]);
+    });
+
+    it("reads them from the orientations when the modules were not read", () => {
+      expect(
+        read({
+          slugs: ["new-quiz"],
+          orientations: [{ id: "a", type: "PARTY", generalName: "Jedna" }],
+        }).resultKinds,
+      ).toEqual(["party"]);
+    });
+  });
 });

@@ -98,7 +98,6 @@ export interface QuizListPageProps {
 // What the card of a quiz needs and the API cannot say.
 export interface QuizCardFacts {
   orientationType?: OrientationType; // the type its card draws; identities by default
-  resultKinds?: QuizResultKind[]; // in place of those read from its orientations
   earlierTakers?: number; // how many times it was solved on the old site
   logoUrl?: string;
 }

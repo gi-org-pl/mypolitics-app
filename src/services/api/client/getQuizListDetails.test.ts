@@ -11,6 +11,14 @@ import { getQuizListDetails } from "./getQuizListDetails";
 const realAdapter = apiClient.defaults.adapter;
 const adapter = vi.fn<AxiosAdapter>();
 
+const SECTIONS_URL = /\/result-sections$/;
+
+// The quiz and its modules are two requests: each gets its own reply.
+const reply =
+  (survey: AxiosAdapter, sections: AxiosAdapter): AxiosAdapter =>
+  (config) =>
+    SECTIONS_URL.test(config.url ?? "") ? sections(config) : survey(config);
+
 describe("getQuizListDetails()", () => {
   beforeEach(() => {
     adapter.mockReset();
@@ -56,16 +64,82 @@ describe("getQuizListDetails()", () => {
 
   describe("given a quiz that is not written in the language", () => {
     it("asks for it once more without one", async () => {
-      adapter
+      const survey = vi
+        .fn<AxiosAdapter>()
         .mockImplementationOnce(createApiReply(400, {}))
         .mockImplementationOnce(createApiReply(200, { averageFinishTime: 5 }));
+
+      adapter.mockImplementation(reply(survey, createApiReply(200, [])));
 
       await expect(getQuizListDetails("a", "en")).resolves.toMatchObject({
         averageFinishTime: 5,
       });
-      expect(adapter.mock.calls[1][0].params).toBeUndefined();
-      expect(adapter.mock.calls[1][0].timeout).toBe(
+
+      expect(survey.mock.calls[1][0].params).toBeUndefined();
+      expect(survey.mock.calls[1][0].timeout).toBe(
         QUIZ_LIST_DETAILS_TIMEOUT_MS,
+      );
+    });
+  });
+
+  describe("given the result modules of the quiz", () => {
+    const orientations = [
+      { id: "o1", type: "PARTY", generalName: "Jedna" },
+      { id: "o2", type: "PARTY", generalName: "Druga" },
+    ];
+    const module = (title: string) => [
+      {
+        id: "e7a3dbe2-b263-444a-b686-f7c801c17879",
+        type: "horizontal_bar",
+        position: 0,
+        orientationIds: ["o1", "o2"],
+        copies: [{ key: "title", value: title }],
+      },
+    ];
+
+    it("reads the kinds of result from them, in Polish, in the same go as the quiz", async () => {
+      adapter.mockImplementation(
+        reply(
+          createApiReply(200, { orientations }),
+          createApiReply(200, module("Kandydaci")),
+        ),
+      );
+
+      await expect(getQuizListDetails("a", "en")).resolves.toMatchObject({
+        resultKinds: ["candidate"],
+      });
+
+      const sections = adapter.mock.calls
+        .map(([config]) => config)
+        .find(({ url }) => SECTIONS_URL.test(url ?? ""));
+
+      expect(sections).toMatchObject({
+        url: "/v1/survey/a/result-sections",
+        params: { lang: "pl" },
+        timeout: QUIZ_LIST_DETAILS_TIMEOUT_MS,
+      });
+    });
+
+    it("leaves the kinds to its orientations when the modules cannot be read", async () => {
+      adapter.mockImplementation(
+        reply(
+          createApiReply(200, { orientations }),
+          createApiError(AxiosError.ERR_NETWORK),
+        ),
+      );
+
+      const details = await getQuizListDetails("a", "pl");
+
+      expect(details).not.toHaveProperty("resultKinds");
+    });
+
+    it("leaves the kinds to its orientations when it has no module to go by", async () => {
+      adapter.mockImplementation(
+        reply(createApiReply(200, { orientations }), createApiReply(200, [])),
+      );
+
+      expect(await getQuizListDetails("a", "pl")).not.toHaveProperty(
+        "resultKinds",
       );
     });
   });

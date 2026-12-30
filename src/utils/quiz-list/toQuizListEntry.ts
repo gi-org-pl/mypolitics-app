@@ -49,7 +49,7 @@ export const toQuizListEntry = (item: QuizListItem): QuizListEntry => {
     ...(takers === undefined ? {} : { takers }),
     ...(item.createdAt ? { publishedAt: item.createdAt } : {}),
     colors: getQuizColors(orientations.map(({ color }) => color)),
-    resultKinds: facts.resultKinds ?? getQuizResultKinds(orientations),
+    resultKinds: item.resultKinds ?? getQuizResultKinds(orientations),
     orientations: getCatalogueOrientations(orientations, facts.orientationType),
   };
 };
