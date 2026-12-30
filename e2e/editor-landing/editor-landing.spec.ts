@@ -39,6 +39,7 @@ const PAGES = [
 const CREATE = "Stwórz quiz";
 const SIGN_IN_DIALOG = "Najpierw zaloguj się";
 const WAYS = "Z pomocą AI albo od zera";
+const REPORT = /^Raport z\szebranych wyników$/;
 const NARROW_WINDOW = { width: 360, height: 740 };
 
 const getTitle = (page: Page, name: string) =>
@@ -161,6 +162,31 @@ test.describe("Feature: The landing pages of the quiz editor", () => {
 
     await test.step("Then the section starts a quiz of their own", async () => {
       await expect(section.getByRole("link", { name: CREATE })).toBeVisible();
+      await expectNoSideScroll(page);
+    });
+  });
+
+  test("Scenario: An organisation finds how to ask for the report of the results", async ({
+    page,
+  }) => {
+    const report = page.getByRole("region", { name: REPORT });
+
+    await test.step("Given a visitor on the organisations' page on a phone", async () => {
+      await page.setViewportSize(NARROW_WINDOW);
+      await openPage(page, "/create/organisations");
+    });
+
+    await test.step("When they reach the report", async () => {
+      await report.scrollIntoViewIfNeeded();
+    });
+
+    await test.step("Then a sample of it stands by the way to the foundation's contact", async () => {
+      await expect(
+        report.getByRole("figure", { name: "Przykładowy raport" }),
+      ).toBeVisible();
+      await expect(
+        report.getByRole("link", { name: /^Napisz do nas/ }),
+      ).toHaveAttribute("href", "https://gi.org.pl/#kontakt");
       await expectNoSideScroll(page);
     });
   });

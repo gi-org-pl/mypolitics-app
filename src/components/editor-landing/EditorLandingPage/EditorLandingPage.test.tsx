@@ -1,6 +1,6 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
@@ -14,6 +14,9 @@ import type { EditorLandingPersona } from "@/types/editor-landing";
 import { AuthDialogContext } from "@/utils/auth/authDialogContext";
 
 import { EditorLandingPage } from "./EditorLandingPage";
+
+// Its preposition is tied to the next word.
+const REPORT = "Raport z zebranych wyników";
 
 // The page asks for an account before a new quiz, so it stands in the
 // dialog's requireAuth, which here keeps the action, as for a visitor.
@@ -59,18 +62,30 @@ describe("<EditorLandingPage />", () => {
       ).toEqual(["Quiz na Twoją lekcję"]);
     });
 
-    it("has the examples, the ways to make a quiz, the guide and the questions, in order", () => {
+    it("has the examples, the ways to make a quiz, the report, the guide and the questions, in order", () => {
       renderPage(EDITOR_LANDING_TEACHERS);
 
       const names = getSectionNames();
 
       expect(names[0]).toBe("Pomysły na lekcję");
-      expect(names.slice(-3)).toEqual([
+      expect(names.slice(-4)).toEqual([
         "Z pomocą AI albo od zera",
+        REPORT,
         "Dla nauczycieli i liderów",
         "Pytania i odpowiedzi",
       ]);
       expect(names).not.toContain("Dla kogo");
+    });
+
+    it("shows the report of its first quiz, for that author", () => {
+      renderPage(EDITOR_LANDING_TEACHERS);
+
+      const section = screen.getByRole("region", { name: /^Raport z/ });
+
+      expect(section).toHaveTextContent(
+        "Przygotujemy go na początek rozmowy w Twojej klasie.",
+      );
+      expect(section).toHaveTextContent("Kim jesteś w „Lalce”?");
     });
 
     it("shows the example results of its first quiz under its own heading", () => {
@@ -111,11 +126,22 @@ describe("<EditorLandingPage />", () => {
       const names = getSectionNames();
 
       expect(names[0]).toBe("Dla kogo");
-      expect(names.slice(-3)).toEqual([
+      expect(names.slice(-4)).toEqual([
         "Z pomocą AI albo od zera",
+        REPORT,
         "Pytania i odpowiedzi",
         "Piszą o nas",
       ]);
+    });
+
+    it("shows the report of the organisations' example, not of its first quiz", () => {
+      renderPage(EDITOR_LANDING_GENERAL);
+
+      expect(
+        within(
+          screen.getByRole("figure", { name: "Przykładowy raport" }),
+        ).getByText("Skąd energia dla naszej gminy?"),
+      ).toBeInTheDocument();
     });
   });
 

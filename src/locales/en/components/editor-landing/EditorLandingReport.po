@@ -1,0 +1,47 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Przykład"
+msgstr "Example"
+
+msgid "To pytanie podzieliło najbardziej"
+msgstr "This question divided people most"
+
+msgid "Przykładowy raport"
+msgstr "Sample report"
+
+msgid "{label} (otwiera się w nowej karcie)"
+msgstr "{label} (opens in a new tab)"
+
+msgid "Napisz do nas"
+msgstr "Write to us"
+
+msgid "Nie mam zdania {noAnswer}%"
+msgstr "No opinion {noAnswer}%"
+
+msgid "Raport"
+msgstr "Report"
+
+msgid "Na życzenie"
+msgstr "On request"
+
+msgid "Zgadzam się {agreed}%"
+msgstr "I agree {agreed}%"
+
+msgid "Najczęstsze wyniki"
+msgstr "Most frequent results"
+
+msgid "Nie zgadzam się {against}%"
+msgstr "I disagree {against}%"
+
+msgid "Raport z zebranych wyników"
+msgstr "Report on the collected results"
+
+msgid "Jest bezpłatny, a poprosić o niego można też po starcie quizu."
+msgstr "It is free, and you can also ask for it after the quiz has started."
