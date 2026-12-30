@@ -1,6 +1,7 @@
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 
+import { useUnansweredNote } from "@/utils/module-scene/answers/useUnansweredNote";
 import type { ResultSource } from "@/utils/module-scene/resultSourceContext";
 
 import type { TraitView } from "../TraitsScene.types";
@@ -20,6 +21,7 @@ export const useTraitWords = (
   source: ResultSource | null,
 ): TraitWords => {
   const { t } = useLingui();
+  const unansweredNote = useUnansweredNote(source);
   const isOwn = Boolean(source?.isOwn);
   const full = parts.filter(isFullAnswer).length;
   const total = parts.length;
@@ -33,10 +35,7 @@ export const useTraitWords = (
   if (total === 0)
     return {
       verdict,
-      rule:
-        source && source.result.answers.length === 0
-          ? `${rule} ${t`Ten wynik nie ma zapisanych odpowiedzi.`}`
-          : rule,
+      rule: unansweredNote ? `${rule} ${unansweredNote}` : rule,
       ringLabel: name,
     };
 

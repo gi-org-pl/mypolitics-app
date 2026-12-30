@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import type { AxisScale } from "@/types/axis";
 import { createAxisPair } from "@/utils/vitest/createAxisPair";
 
 import { toShortResultsAxis } from "./toShortResultsAxis";
@@ -24,6 +25,15 @@ describe("toShortResultsAxis()", () => {
     expect(
       toShortResultsAxis(axis, { marker: false, axisScale: "separate" }).scale,
     ).toBe("separate");
+  });
+
+  it("names the lead of what the bar shows", () => {
+    const axis = createAxisPair("axis", "Lewica", "Prawica", 51, 50);
+    const getLead = (axisScale?: AxisScale) =>
+      toShortResultsAxis(axis, { marker: false, axisScale }).lead;
+
+    expect(getLead()).toBeNull();
+    expect(getLead("separate")).toBe(axis.start.orientation);
   });
 
   it("names no lead of equal sides", () => {

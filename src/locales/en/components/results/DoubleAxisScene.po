@@ -7,17 +7,35 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Każda strona liczy się osobno, więc obie mogą mieć wysoki wynik."
-msgstr "Each side is counted on its own, so both can score high."
+#~ msgid "Każda strona liczy się osobno, więc obie mogą mieć wysoki wynik."
+#~ msgstr "Each side is counted on its own, so both can score high."
 
-msgid "Każda odpowiedź daje punkty jednej ze stron."
-msgstr "Every answer gives points to one of the sides."
+msgid "Odpowiedzi nie dały punktów żadnej stronie."
+msgstr "The answers gave points to neither side."
+
+msgid "Odpowiedzi dały punkty obu stronom."
+msgstr "The answers gave points to both sides."
+
+msgid "Odpowiedzi dały punkty tylko jednej stronie."
+msgstr "The answers gave points to one side only."
+
+#~ msgid "Każda odpowiedź daje punkty jednej ze stron."
+#~ msgstr "Every answer gives points to one of the sides."
 
 #~ msgid "Bliżej mi do strony „{first}”."
 #~ msgstr "I feel closer to “{first}”."
 
+msgid "Brak punktów"
+msgstr "No points"
+
 #~ msgid "Częściej przekonuje mnie „{first}”."
 #~ msgstr "“{first}” convinces me more often."
+
+msgid "Pasek pokazuje proporcję między nimi."
+msgstr "The bar shows the proportion between them."
+
+msgid "Remis"
+msgstr "Tie"
 
 #~ msgid "W tej sprawie rację ma „{first}”."
 #~ msgstr "“{first}” is right on this one."
@@ -25,20 +43,55 @@ msgstr "Every answer gives points to one of the sides."
 #~ msgid "W tej sprawie rację ma „{second}”."
 #~ msgstr "“{second}” is right on this one."
 
-msgid "{points, plural, one {+# punkt} few {+# punkty} many {+# punktów} other {+# punktu}} dla strony „{name}”."
-msgstr "{points, plural, one {+# point} other {+# points}} for “{name}”."
+msgid "Twoje odpowiedzi dały punkty tylko jednej stronie."
+msgstr "Your answers gave points to one side only."
+
+msgid "Każda strona liczy się osobno, więc procenty nie muszą dać razem 100%."
+msgstr "Each side is counted on its own, so the percents need not add up to 100%."
+
+#~ msgid "{points, plural, one {+# punkt} few {+# punkty} many {+# punktów} other {+# punktu}} dla strony „{name}”."
+#~ msgstr "{points, plural, one {+# point} other {+# points}} for “{name}”."
 
 #~ msgid "Częściej przekonuje mnie „{second}”."
 #~ msgstr "“{second}” convinces me more often."
 
-msgid "Tym razem bez punktów dla strony „{name}”."
-msgstr "No points for “{name}” this time."
+msgid "{points} pkt"
+msgstr "{points} pts"
+
+msgid "Przewaga: {name}"
+msgstr "In the lead: {name}"
+
+#. placeholder {0}: names[lead]
+#~ msgid "Przewaga: {0}"
+#~ msgstr ""
+
+#. placeholder {0}: names[side]
+#~ msgid "Punkty dla: {0}"
+#~ msgstr ""
+
+msgid "Strony osi"
+msgstr "Sides of the axis"
+
+#~ msgid "Tym razem bez punktów dla strony „{name}”."
+#~ msgstr "No points for “{name}” this time."
 
 #~ msgid "Bliżej mi do strony „{second}”."
 #~ msgstr "I feel closer to “{second}”."
 
+msgid "Punkty dla: {name}"
+msgstr "Points for: {name}"
+
 msgid "Prawa strona"
 msgstr "Right side"
 
+msgid "Twoje odpowiedzi nie dały punktów żadnej stronie."
+msgstr "Your answers gave points to neither side."
+
 msgid "Lewa strona"
 msgstr "Left side"
+
+msgid "Bez punktów"
+msgstr "Without points"
+
+msgid "Twoje odpowiedzi dały punkty obu stronom."
+msgstr "Your answers gave points to both sides."

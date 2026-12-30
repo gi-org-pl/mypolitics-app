@@ -14,7 +14,7 @@ export const DoubleAxisChart = ({
   onStatsClick,
   onInfoClick,
 }: DoubleAxisChartProps) => {
-  const { name, chip } = useDoubleAxisTitle(start, end);
+  const { name, chip } = useDoubleAxisTitle(start, end, axisScale);
 
   return (
     <ModuleWrapper

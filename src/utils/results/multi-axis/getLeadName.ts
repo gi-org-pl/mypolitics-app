@@ -1,9 +1,11 @@
 import type { AxisPair } from "@/components/results/MultiAxisChart/MultiAxisChart.types";
-import { getAxisLead } from "@/utils/results/getAxisLead";
+import type { AxisScale } from "@/types/axis";
+import { getShownAxisLead } from "@/utils/results/getShownAxisLead";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
-export const getLeadName = (axis: AxisPair): string => {
-  const lead = getAxisLead(axis.start?.value, axis.end?.value);
+// The orientation that leads by the numbers the bar of the axis shows.
+export const getLeadName = (axis: AxisPair, scale?: AxisScale): string => {
+  const lead = getShownAxisLead(axis.start?.value, axis.end?.value, scale);
 
   return lead === null ? "" : toSingleLine(axis[lead]?.orientation?.name);
 };

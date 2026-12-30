@@ -7,9 +7,10 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { AnswerCard } from "./AnswerCard";
 
-const drawCard = (item: Partial<AnswerItem> = {}) =>
+const drawCard = (item: Partial<AnswerItem> = {}, isQuiet?: boolean) =>
   renderWithI18n(
     <AnswerCard
+      isQuiet={isQuiet}
       item={{
         id: "market",
         thesis: "Warzywa kupuję na targu.",
@@ -51,6 +52,14 @@ describe("<AnswerCard />", () => {
 
       expect(screen.getByText("Pominięte pytanie")).toBeVisible();
       expect(container.querySelector("img")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given an answer that changed nothing", () => {
+    it("loses the fill of the ones that did", () => {
+      const { container } = drawCard({ effect: undefined }, true);
+
+      expect(container.firstElementChild).not.toHaveClass("bg-gi-ash");
     });
   });
 });

@@ -32,6 +32,7 @@ interface Play {
 export interface SourceToss {
   tosses: Toss[]; // all of them, so that a new one cuts none in the air
   hasLanded: (place: number) => boolean; // whether the picture has the points of the answer
+  progress: number; // how much of all the points the picture has, from 0 to 1
   isSettled: boolean; // the picture stopped moving
 }
 
@@ -107,6 +108,8 @@ export const useSourceToss = ({
     );
 
     return () => timers.forEach(clearTimeout);
+    // The answers of a saved result do not change, and their list is new on
+    // every render, so a throw starts again only for another pick.
   }, [picked, isMotionReduced]);
 
   const now = play?.picked === picked ? play : null;
@@ -118,6 +121,7 @@ export const useSourceToss = ({
     hasLanded: (place) =>
       isComplete ||
       thrown.slice(0, landed).some((answer) => answer.place === place),
+    progress: isComplete ? 1 : landed / Math.max(thrown.length, 1),
     isSettled: isMotionReduced || Boolean(now?.isSettled),
   };
 };

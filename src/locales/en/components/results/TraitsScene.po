@@ -22,8 +22,8 @@ msgstr "Traits"
 msgid "Cecha"
 msgstr "Trait"
 
-msgid "Ten wynik nie ma zapisanych odpowiedzi."
-msgstr "This result has no saved answers."
+#~ msgid "Ten wynik nie ma zapisanych odpowiedzi."
+#~ msgstr "This result has no saved answers."
 
 msgid "Z kompletem punktów"
 msgstr "With all the points"

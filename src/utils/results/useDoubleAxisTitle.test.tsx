@@ -4,6 +4,7 @@ import { renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 import type { AvatarValue } from "@/types/avatar";
+import type { AxisScale } from "@/types/axis";
 import type { Orientation } from "@/types/orientation";
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 import { useDoubleAxisTitle } from "./useDoubleAxisTitle";
@@ -145,6 +146,22 @@ describe("useDoubleAxisTitle()", () => {
 
     it("is a tie when the values round to the same number", () => {
       expect(getTitle(50.4, 49.6).chip?.look).toBe("neutral");
+    });
+
+    it("follows the numbers on the bar, which depend on its scale", () => {
+      const getLook = (scale?: AxisScale) =>
+        renderHook(
+          () =>
+            useDoubleAxisTitle(
+              { orientation: euroscepticism, value: 51 },
+              { orientation: federalism, value: 50 },
+              scale,
+            ),
+          { wrapper },
+        ).result.current.chip?.look;
+
+      expect(getLook()).toBe("neutral");
+      expect(getLook("separate")).toBe("emphasised");
     });
 
     it("is a tie when both values are absent", () => {

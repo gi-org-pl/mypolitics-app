@@ -7,14 +7,29 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Ta odpowiedź daje {points} z {SAMPLE_ANSWER_MAX_POINTS} możliwych punktów."
-msgstr "This answer gives {points} of {SAMPLE_ANSWER_MAX_POINTS} possible points."
+msgid "Tyle dały odpowiedzi."
+msgstr "That is what the answers gave."
 
-msgid "Pasek pokazuje, jaka część możliwych punktów jest Twoja."
-msgstr "The bar shows how many of the possible points are yours."
+msgid "{value}% możliwych punktów"
+msgstr "{value}% of the possible points"
 
-msgid "Wynik przekracza linię, więc nazwa nabiera koloru."
-msgstr "The result passes the line, so the name takes its colour."
+msgid "Wynik sięga linii, dlatego nazwa ma kolor."
+msgstr "The result reaches the line, so the name has its colour."
 
-msgid "Poniżej linii nazwa traci kolor."
-msgstr "Below the line the name loses its colour."
+#~ msgid "Ta odpowiedź daje {points} z {SAMPLE_ANSWER_MAX_POINTS} możliwych punktów."
+#~ msgstr "This answer gives {points} of {SAMPLE_ANSWER_MAX_POINTS} possible points."
+
+#~ msgid "Pasek pokazuje, jaka część możliwych punktów jest Twoja."
+#~ msgstr "The bar shows how many of the possible points are yours."
+
+msgid "Tyle dały Twoje odpowiedzi."
+msgstr "That is what your answers gave."
+
+msgid "Wynik nie sięga linii, dlatego nazwa nie ma koloru."
+msgstr "The result does not reach the line, so the name has no colour."
+
+#~ msgid "Wynik przekracza linię, więc nazwa nabiera koloru."
+#~ msgstr "The result passes the line, so the name takes its colour."
+
+#~ msgid "Poniżej linii nazwa traci kolor."
+#~ msgstr "Below the line the name loses its colour."

@@ -1,66 +1,87 @@
-import { useRef } from "react";
+import { useLingui } from "@lingui/react/macro";
+import { useContext, useRef, useState } from "react";
 
-import type { PressAnswer } from "@/components/results/AnswerScale/AnswerScale.types";
-import { AnswerStage } from "@/components/results/AnswerStage/AnswerStage";
+import { AnswersStage } from "@/components/results/AnswersStage/AnswersStage";
 import type { ResolvedModuleOf } from "@/components/results/ModuleDrawing/ModuleDrawing.types";
-import { UNTOUCHED_VALUES } from "@/constants/module-scene";
-import { answerValues } from "@/utils/module-scene/axis/answerValues";
-import { getAskedSide } from "@/utils/module-scene/axis/getAskedSide";
+import { ThingPicker } from "@/components/results/ThingPicker/ThingPicker";
+import type { PoleSide } from "@/types/module-scene";
+import { getSourceAnswers } from "@/utils/module-scene/answers/getSourceAnswers";
+import { useOnceTrue } from "@/utils/module-scene/answers/useOnceTrue";
+import { useSourceToss } from "@/utils/module-scene/answers/useSourceToss";
 import { getOwnValue } from "@/utils/module-scene/getOwnValue";
-import { useSampleAnswers } from "@/utils/module-scene/samples/useSampleAnswers";
-import { useArrival } from "@/utils/module-scene/useArrival";
+import { ResultSourceContext } from "@/utils/module-scene/resultSourceContext";
+import { getShownAxisLead } from "@/utils/results/getShownAxisLead";
+
 import { DoubleAxisToy } from "./DoubleAxisToy/DoubleAxisToy";
-import { useAnswerLine } from "./utils/useAnswerLine";
+import { getMovingValues } from "./utils/getMovingValues";
+import { getPoleThings } from "./utils/getPoleThings";
+import { useAxisWords } from "./utils/useAxisWords";
 import { usePoleNames } from "./utils/usePoleNames";
-import { useStatements } from "./utils/useStatements";
+import { useSideGroups } from "./utils/useSideGroups";
 
 interface DoubleAxisSceneProps {
   module: ResolvedModuleOf<"double_axis">;
 }
 
-// The axis as a tug between its two sides: every answer to a sample
-// statement throws its points to the side it speaks for, that side grows and
-// the marker moves. Both are counted and shown as in the result.
+// An axis and every answer behind it: the points fly to the side they are
+// for, and the bar goes from its middle to the result, once. The side that
+// leads is picked first. Picking a side sorts the answers, so where none are
+// listed there is nothing to pick.
 export const DoubleAxisScene = ({
-  module: { axis, marker, axisScale },
+  module: { axis, marker, axisScale: scale },
 }: DoubleAxisSceneProps) => {
-  const { answers, toss, addAnswer } = useSampleAnswers();
+  const { t } = useLingui();
+  const source = useContext(ResultSourceContext);
   const startRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLElement>(null);
   const portraitRefs = { start: startRef, end: endRef };
-  const hasArrived = useArrival();
-  const own = {
-    start: getOwnValue(axis.start),
-    end: getOwnValue(axis.end),
-  };
   const names = usePoleNames(axis);
-  const statements = useStatements(names, own);
-  const line = useAnswerLine(own, answers, names, axisScale);
-  const values = hasArrived ? answerValues(own, answers) : UNTOUCHED_VALUES;
-
-  const handleAnswer: PressAnswer = (answer, from) => {
-    const side = getAskedSide(answers.length, own);
-    const { color } = axis[side].orientation;
-
-    addAnswer(answer, from, [{ to: portraitRefs[side].current, color }]);
+  const own = { start: getOwnValue(axis.start), end: getOwnValue(axis.end) };
+  const [picked, setPicked] = useState<PoleSide>(
+    getShownAxisLead(own.start, own.end, scale) ?? "start",
+  );
+  const answers = {
+    start: getSourceAnswers(source, axis.start.orientation.id),
+    end: getSourceAnswers(source, axis.end.orientation.id),
   };
+  const groups = useSideGroups(answers, names, picked);
+  const { tosses, progress, isSettled } = useSourceToss({
+    picked,
+    answers: answers[picked],
+    listRef,
+    getTarget: () => portraitRefs[picked].current,
+    color: axis[picked].orientation.color,
+  });
+  const hasArrived = useOnceTrue(isSettled);
+  const hasList = source?.isOwn && source.result.answers.length > 0;
 
   return (
-    <AnswerStage
+    <AnswersStage
+      picker={
+        hasList && (
+          <ThingPicker
+            label={t`Strony osi`}
+            things={getPoleThings(axis, names)}
+            picked={picked}
+            onPick={(side) => setPicked(side === "start" ? "start" : "end")}
+          />
+        )
+      }
       toy={
         <DoubleAxisToy
           axis={axis}
           marker={marker}
-          axisScale={axisScale}
-          values={values}
+          axisScale={scale}
+          values={getMovingValues(own, hasArrived ? 1 : progress)}
           portraitRefs={portraitRefs}
         />
       }
-      statements={statements}
-      answered={answers.length}
-      line={line}
-      toss={toss}
-      onAnswer={handleAnswer}
+      picked={picked}
+      {...useAxisWords({ names, own, scale, source })}
+      groups={hasList ? groups : []}
+      listRef={listRef}
+      play={{ tosses, isSettled: hasArrived }}
     />
   );
 };
