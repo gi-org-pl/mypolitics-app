@@ -3,8 +3,9 @@ import type { SurveySessionAction } from "@/types/survey";
 import { canStepBack } from "./canStepBack";
 
 // From e-mail capture the step leads to demographics and removes nothing, and
-// neither does the way back through the survey of a study: demographics lead
-// to it when it was taken and to its offer when it was declined. Steps between
+// neither does the way back through the survey of a study: demographics, and
+// the question whether the remembered ones are still right, lead to it when it
+// was taken, and demographics to its offer when it was declined. Steps between
 // the questions of that survey are the steps of its own session.
 //
 // Anywhere else the step leads to the last done question, which is open again
@@ -19,6 +20,10 @@ export const stepBack: SurveySessionAction = (_survey, session) => {
 
   if (session.phase === "probe") {
     return { ...session, phase: "probe-offer" };
+  }
+
+  if (session.phase === "demographics-check") {
+    return { ...session, phase: "probe" };
   }
 
   if (session.phase === "demographics" && session.probe) {

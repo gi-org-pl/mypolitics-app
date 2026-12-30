@@ -11,6 +11,7 @@ export const canReset = (session: SurveySession): boolean => {
       );
     case "checkpoints":
     case "probe-offer":
+    case "demographics-check":
     case "demographics":
     case "email-capture":
       return true;

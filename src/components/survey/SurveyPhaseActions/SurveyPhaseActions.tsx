@@ -16,6 +16,7 @@ export const SurveyPhaseActions = ({
   isPrimaryDisabled = false,
   primaryDisabledReason,
   onSkip,
+  skipLabel,
 }: SurveyPhaseActionsProps) => {
   const reasonId = useId();
   const reason = isPrimaryDisabled
@@ -46,7 +47,7 @@ export const SurveyPhaseActions = ({
           onClick={onSkip}
           className={SKIP_CLASS_NAME}
         >
-          <Trans>Pomiń</Trans>
+          {skipLabel ?? <Trans>Pomiń</Trans>}
         </Button>
       )}
     </div>

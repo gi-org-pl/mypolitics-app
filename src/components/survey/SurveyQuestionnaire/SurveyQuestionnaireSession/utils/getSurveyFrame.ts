@@ -62,6 +62,7 @@ export const getSurveyFrame = (
       // Until the survey of the study is here; then the frame is its own
       // (`getProbeFrame`).
       return { ...controls, previousLabel: GO_BACK_LABEL };
+    case "demographics-check":
     case "demographics":
       return {
         ...controls,

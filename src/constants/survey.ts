@@ -19,6 +19,7 @@ export const SURVEY_PHASES: readonly SurveyPhase[] = [
   "checkpoints",
   "probe-offer",
   "probe",
+  "demographics-check",
   "demographics",
   "email-capture",
   "results-calculation",

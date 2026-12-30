@@ -16,17 +16,19 @@ import { showSessionCheckpoint } from "@/utils/survey/checkpoints/showSessionChe
 import { turnSessionCheckpointsOff } from "@/utils/survey/checkpoints/turnSessionCheckpointsOff";
 import { turnSessionCheckpointsOn } from "@/utils/survey/checkpoints/turnSessionCheckpointsOn";
 import { leaveSessionDemographics } from "@/utils/survey/demographics/leaveSessionDemographics";
+import { openSessionDemographics } from "@/utils/survey/demographics/openSessionDemographics";
 import { setSessionDemographics } from "@/utils/survey/demographics/setSessionDemographics";
 import { leaveSessionEmailCapture } from "@/utils/survey/email-capture/leaveSessionEmailCapture";
 import { setSessionEmail } from "@/utils/survey/email-capture/setSessionEmail";
 import { stepBack } from "@/utils/survey/phases/stepBack";
 import { answerSessionProbeOffer } from "@/utils/survey/probe/answerSessionProbeOffer";
 import { dropSessionProbe } from "@/utils/survey/probe/dropSessionProbe";
-import { leaveSessionProbe } from "@/utils/survey/probe/leaveSessionProbe";
 import { offerSessionProbe } from "@/utils/survey/probe/offerSessionProbe";
 import { answerQuestion } from "@/utils/survey/questions/answerQuestion";
 import { skipQuestion } from "@/utils/survey/questions/skipQuestion";
 import { fillRememberedDemographics } from "@/utils/survey/remembered-demographics/fillRememberedDemographics";
+import { forgetDemographics } from "@/utils/survey/remembered-demographics/forgetDemographics";
+import { leaveProbeWithDemographics } from "@/utils/survey/remembered-demographics/leaveProbeWithDemographics";
 import { rememberDemographics } from "@/utils/survey/remembered-demographics/rememberDemographics";
 import { withRememberedDemographics } from "@/utils/survey/remembered-demographics/withRememberedDemographics";
 import { setSessionResultState } from "@/utils/survey/result/setSessionResultState";
@@ -64,6 +66,11 @@ import { resetSession } from "./resetSession";
 // goes past them with the remembered values. The last question does not do it
 // by itself: whoever shows the quiz decides what stands between the questions
 // and the demographics, and calls `fillDemographics` when nothing does.
+//
+// The survey of a study is the exception: it does not go with demographics
+// remembered from an earlier visit until the person has confirmed them. Those
+// that are not confirmed are forgotten at once, so nothing the person does next
+// can send them - a step back, a survey that is gone, another quiz.
 //
 // In a local run (`LocalSessionContext`) the session is the one of the store
 // the run was given, which is never written to the storage of the tab. It
@@ -121,6 +128,18 @@ export const useSurveySession = (survey: Survey): SurveySessionApi => {
           rememberDemographics(demographics);
         }
       },
+      answerDemographicsCheck: (isConfirmed) => {
+        bindSessionAction(store, survey, openSessionDemographics)();
+
+        if (!isConfirmed) {
+          forgetDemographics();
+
+          return;
+        }
+
+        bindSessionAction(store, survey, fillRememberedDemographics)();
+        rememberDemographics(store.getState().demographics);
+      },
       setEmail: bindSessionAction(store, survey, setSessionEmail),
       leaveEmailCapture: bindSessionAction(
         store,
@@ -139,11 +158,7 @@ export const useSurveySession = (survey: Survey): SurveySessionApi => {
         survey,
         withRememberedDemographics(answerSessionProbeOffer),
       ),
-      leaveProbe: bindSessionAction(
-        store,
-        survey,
-        withRememberedDemographics(leaveSessionProbe),
-      ),
+      leaveProbe: bindSessionAction(store, survey, leaveProbeWithDemographics),
       dropProbe: bindSessionAction(
         store,
         survey,

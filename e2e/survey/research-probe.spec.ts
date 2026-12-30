@@ -11,6 +11,13 @@ import { PROBE_ID, PROBE_QUESTIONS } from "./survey-probe.fixture";
 startWithDecidedConsent();
 
 const QUIZ_PATH = "/surveys/qt-2025";
+const DEMOGRAPHICS_STORAGE_KEY = "mypolitics:demographics";
+const REMEMBERED_DEMOGRAPHICS = {
+  age: "104",
+  gender: "female",
+  residenceAreaSize: "village",
+  education: "secondary",
+};
 const OFFER_HEADING = "W tym badaniu brakuje Twojego głosu";
 const EMAIL_HEADING = "Zapisz swoje wyniki!";
 const QUIZ_ANSWERS = [
@@ -153,6 +160,45 @@ test.describe("Feature: The survey of a study at the end of a quiz", () => {
       await openFullResult(page);
       expect(api.results).toHaveLength(1);
       expect(api.results[0]).toMatchObject({ surveyId: SURVEY_ID });
+    });
+  });
+
+  test("Scenario: A person takes the survey in a browser that remembers another person's demographics", async ({
+    page,
+  }) => {
+    await test.step("Given the demographics of an earlier visit are remembered", async () => {
+      await openPage(page, QUIZ_PATH);
+      await page.evaluate(
+        ([key, values]) => localStorage.setItem(key, values),
+        [DEMOGRAPHICS_STORAGE_KEY, JSON.stringify(REMEMBERED_DEMOGRAPHICS)],
+      );
+    });
+
+    await test.step("When they take the survey, they are shown those demographics and asked whether they are right", async () => {
+      await answerQuiz(page);
+      await takeProbe(page);
+      await expect(
+        page.getByRole("heading", { name: "Czy to nadal Twoje dane?" }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("definition").filter({ hasText: "30-39 lat" }),
+      ).toBeVisible();
+    });
+
+    await test.step("And they say no and fill in the form, which is empty", async () => {
+      await getButton(page, "Nie, podam nowe").click();
+      await giveDemographics(page, "18-29 lat");
+      await passEmailCard(page);
+    });
+
+    await test.step("Then the quiz and the survey are stored with the new demographics alone", async () => {
+      await expect.poll(() => api.results).toHaveLength(2);
+
+      for (const result of api.results) {
+        expect(result).toMatchObject({
+          demographics: { age: 103, education: "higher" },
+        });
+      }
     });
   });
 
