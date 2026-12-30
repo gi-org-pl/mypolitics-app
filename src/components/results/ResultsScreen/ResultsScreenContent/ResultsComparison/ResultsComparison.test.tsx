@@ -15,6 +15,7 @@ import { type ResultLoadResult, ResultLoadStatus } from "@/types/survey";
 import { getOrientationMatch } from "@/utils/comparison/orientation/getOrientationMatch";
 import { rememberOwnResult } from "@/utils/comparison/own-results/rememberOwnResult";
 import { getComparisonStorage } from "@/utils/comparison/people/getComparisonStorage";
+import { ResultSourceContext } from "@/utils/module-scene/resultSourceContext";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { ResultsComparison } from "./ResultsComparison";
@@ -986,6 +987,90 @@ describe("<ResultsComparison />", () => {
       expect(
         within(queryBar() as HTMLElement).getByTestId("summary-names"),
       ).toHaveTextContent("Znajomy A i Znajomy B");
+    });
+  });
+
+  describe("given the result of somebody else, opened without a link", () => {
+    const renderOthers = () =>
+      renderWithI18n(
+        <MemoryRouter>
+          <ResultSourceContext value={{ ...moduleTaker, isOwn: false }}>
+            <ResultsComparison {...moduleTaker} />
+          </ResultSourceContext>
+        </MemoryRouter>,
+      );
+
+    const getNames = () =>
+      within(queryBar() as HTMLElement).getByTestId("summary-names");
+
+    it("compares the two by neutral names, nobody being the viewer", async () => {
+      renderOthers();
+      await compareWithFriend();
+
+      expect(getNames()).toHaveTextContent("Znajomy A i Znajomy B");
+      expect(queryBar()).toHaveTextContent("Zgadzają się w");
+
+      fireEvent.click(getTab("Pytania"));
+
+      expect(getAnswerWords()[0]).toMatch(/^Znajomy A: .* Znajomy B: /);
+
+      fireEvent.click(getTab("Podsumowanie"));
+
+      expect(
+        screen.getByRole("region", { name: "Tu się zgadzają" }),
+      ).toBeVisible();
+    });
+
+    it("offers the viewer to join", async () => {
+      renderOthers();
+      await compareWithFriend();
+
+      expect(
+        screen.getByRole("region", { name: "Dołącz do porównania" }),
+      ).toBeVisible();
+    });
+
+    it("compares that person with an orientation, still not calling them the viewer", () => {
+      renderOthers();
+      pick("Socjalista");
+
+      expect(getNames()).toHaveTextContent("Znajomy i Socjalista");
+      expect(
+        screen.queryByRole("region", { name: "Dołącz do porównania" }),
+      ).not.toBeInTheDocument();
+    });
+
+    it("adds one more friend under the next letter", async () => {
+      renderOthers();
+      await compareWithFriend();
+      getResultMock.mockResolvedValue({
+        status: ResultLoadStatus.Ready,
+        result: moduleSecondFriendResult,
+      });
+      fireEvent.click(screen.getByRole("button", { name: "Dodaj osobę" }));
+      enterId(SECOND_FRIEND_ID);
+
+      await waitFor(() =>
+        expect(getNames()).toHaveTextContent("Znajomy A i 2 osoby"),
+      );
+    });
+
+    it("keeps the names when the comparison is ended and started again, and after a reload", async () => {
+      const { unmount } = renderOthers();
+
+      await compareWithFriend();
+      fireEvent.click(
+        screen.getByRole("button", { name: "Cofnij porównanie" }),
+      );
+      await compareWithFriend();
+
+      expect(getNames()).toHaveTextContent("Znajomy A i Znajomy B");
+
+      unmount();
+      renderOthers();
+      await waitFor(() => expect(queryBar()).toBeInTheDocument());
+
+      expect(getNames()).toHaveTextContent("Znajomy A i Znajomy B");
     });
   });
 
