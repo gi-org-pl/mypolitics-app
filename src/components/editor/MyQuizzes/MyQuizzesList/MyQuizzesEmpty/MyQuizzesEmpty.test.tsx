@@ -23,5 +23,19 @@ describe("<MyQuizzesEmpty />", () => {
       expect(link).toHaveAttribute("href", "/editor/new");
       expect(link).toHaveClass("border-dashed", height);
     });
+
+    it("has the mark of a new quiz", () => {
+      renderWithI18n(
+        <MemoryRouter>
+          <MyQuizzesEmpty layout={layout} />
+        </MemoryRouter>,
+      );
+
+      expect(
+        screen
+          .getByRole("link", { name: "Nowy quiz" })
+          .querySelector("[data-start-create]"),
+      ).toBeInTheDocument();
+    });
   });
 });

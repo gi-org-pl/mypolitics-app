@@ -3,6 +3,7 @@ import { useId } from "react";
 import { Link } from "react-router";
 
 import chevronDownIcon from "@/assets/icons/chevron-down.svg";
+import reportIcon from "@/assets/icons/report.svg";
 import { EDITOR_LANDING_AUDIENCES } from "@/constants/editor-landing";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { LINK_ICON_MASK_CLASS_NAME } from "@/constants/icon";
@@ -10,7 +11,8 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 // The kinds of author the general page leads to: one card each, the whole
 // card a link to that author's page - four in a row on a laptop, two on a
-// tablet, one on a phone.
+// tablet, one on a phone. Under its line, what the report prepared on request
+// is for there.
 export const EditorLandingAudiences = () => {
   const { i18n } = useLingui();
   const headingId = useId();
@@ -45,6 +47,23 @@ export const EditorLandingAudiences = () => {
               </span>
               <span className="text-base leading-5.5 text-gi-dark-gray">
                 {i18n._(audience.text)}
+              </span>
+              <span className="mt-auto flex items-center gap-3 pt-3">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white">
+                  <span
+                    aria-hidden="true"
+                    className={`${LINK_ICON_MASK_CLASS_NAME} size-6 mask-contain`}
+                    style={getIconMaskStyle(reportIcon)}
+                  />
+                </span>
+                <span className="flex min-w-0 flex-col">
+                  <span className="text-sm leading-4.5 text-gi-dark-gray">
+                    <Trans>Raport na życzenie</Trans>
+                  </span>{" "}
+                  <span className="text-base leading-5 font-bold">
+                    {i18n._(audience.reportUse)}
+                  </span>
+                </span>
               </span>
             </Link>
           </li>

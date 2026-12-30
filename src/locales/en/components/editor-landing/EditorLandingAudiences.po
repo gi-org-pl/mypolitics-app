@@ -9,3 +9,6 @@ msgstr ""
 
 msgid "Dla kogo"
 msgstr "Who it is for"
+
+msgid "Raport na życzenie"
+msgstr "Report on request"

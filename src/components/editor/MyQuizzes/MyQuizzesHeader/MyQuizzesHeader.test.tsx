@@ -29,6 +29,16 @@ describe("<MyQuizzesHeader />", () => {
         "/editor/new",
       );
     });
+
+    it("has the mark of a new quiz", () => {
+      render(6);
+
+      expect(
+        screen
+          .getByRole("link", { name: "Nowy quiz" })
+          .querySelector("[data-start-create]"),
+      ).toBeInTheDocument();
+    });
   });
 
   describe.each([

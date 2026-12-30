@@ -21,6 +21,7 @@ import { EditorLandingClosing } from "../EditorLandingClosing/EditorLandingClosi
 import { EditorLandingExamples } from "../EditorLandingExamples/EditorLandingExamples";
 import { EditorLandingFaq } from "../EditorLandingFaq/EditorLandingFaq";
 import { EditorLandingHero } from "../EditorLandingHero/EditorLandingHero";
+import { EditorLandingReport } from "../EditorLandingReport/EditorLandingReport";
 import { EditorLandingWays } from "../EditorLandingWays/EditorLandingWays";
 import type { EditorLandingPageProps } from "./EditorLandingPage.types";
 
@@ -32,7 +33,8 @@ const GUIDE_URL = getListedDownloads(EDU_DOWNLOADS).find(
 // for every kind of author: the band with the effect and the start, the
 // example quizzes made for that author, the example results of the first
 // one, the two ways to make it, tried out on the real editor's pieces, the
-// author's questions and the closing band. The general page adds who it is
+// report the foundation prepares on request, the author's questions and the
+// closing band. The general page adds who it is
 // for and, after the questions, the press; the pages of teachers and
 // councils add the educational guide, and those of organisations and
 // councils the contact block.
@@ -48,6 +50,8 @@ export const EditorLandingPage = ({ persona }: EditorLandingPageProps) => {
     () => lead.survey.orientations.map(({ color }) => color),
     [lead.survey.orientations],
   );
+  const reported =
+    quizzes.find(({ spec }) => spec.slug === persona.reportQuiz) ?? lead;
   const isGeneral = persona.id === "general";
 
   return (
@@ -76,6 +80,7 @@ export const EditorLandingPage = ({ persona }: EditorLandingPageProps) => {
         </div>
       )}
       <EditorLandingWays key={lead.spec.slug} quiz={lead} onStart={startQuiz} />
+      <EditorLandingReport quiz={reported} text={i18n._(persona.report)} />
       {persona.hasGuide && (
         <EduGuideTeaser
           scenarios={EDU_SCENARIOS.slice(0, 3)}

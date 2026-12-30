@@ -37,6 +37,14 @@ describe("the editor's landing pages", () => {
         expect(persona.quizzes[0].questions?.length).toBeGreaterThan(0);
         expect(persona.faq.length).toBeGreaterThanOrEqual(4);
       });
+
+      it("has a quiz written whole for the sample report", () => {
+        const { quizzes, reportQuiz = quizzes[0].slug } = persona;
+
+        expect(
+          quizzes.find(({ slug }) => slug === reportQuiz)?.questions?.length,
+        ).toBeGreaterThan(1);
+      });
     },
   );
 

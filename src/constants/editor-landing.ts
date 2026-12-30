@@ -4,6 +4,7 @@ import type { EditorLandingPersona } from "@/types/editor-landing";
 
 import {
   EDITOR_LANDING_QUIZZES,
+  ENERGY_QUIZ,
   GENERAL_LANDING_QUIZZES,
 } from "./editor-landing-quizzes";
 import {
@@ -33,7 +34,7 @@ const FAQ_REVIEW = {
 
 const FAQ_SUMMARY = {
   question: msg`Czy zobaczymy zbiorcze wyniki?`,
-  answer: msg`Napiszcie do nas przed startem quizu - zbiorcze wyniki przygotujemy razem z Wami.`,
+  answer: msg`Tak. Napiszcie do nas przed startem quizu albo później, a przygotujemy dla Was raport z zebranych wyników.`,
 };
 
 const FAQ_NO_ACCOUNT = {
@@ -51,6 +52,8 @@ export const EDITOR_LANDING_GENERAL: EditorLandingPersona = {
   examplesHeading: msg`Przykłady`,
   resultHeading: msg`Tak wygląda wynik`,
   quizzes: GENERAL_LANDING_QUIZZES,
+  report: msg`Przygotujemy go dla Ciebie z odpowiedzi Twojej społeczności.`,
+  reportQuiz: ENERGY_QUIZ.slug,
   faq: [FAQ_PRICE, FAQ_AI, FAQ_REVIEW, FAQ_NO_ACCOUNT],
   closing: msg`Masz pomysł na quiz? Zrób go dziś`,
 };
@@ -65,6 +68,7 @@ export const EDITOR_LANDING_ORGANISATIONS: EditorLandingPersona = {
   examplesHeading: msg`Do czego się przyda`,
   resultHeading: msg`Tak wynik zobaczy uczestnik`,
   quizzes: EDITOR_LANDING_QUIZZES.organisations,
+  report: msg`Przygotujemy go dla Waszych partnerów i grantodawców.`,
   faq: [
     FAQ_PRICE,
     {
@@ -91,6 +95,7 @@ export const EDITOR_LANDING_CREATORS: EditorLandingPersona = {
   examplesHeading: msg`Pomysły na quiz`,
   resultHeading: msg`Tak wynik zobaczą Twoi odbiorcy`,
   quizzes: EDITOR_LANDING_QUIZZES.creators,
+  report: msg`Przygotujemy go do pokazania Twoim widzom.`,
   faq: [
     FAQ_AI,
     {
@@ -117,6 +122,7 @@ export const EDITOR_LANDING_YOUTH_COUNCILS: EditorLandingPersona = {
   examplesHeading: msg`Do czego się przyda`,
   resultHeading: msg`Tak wynik zobaczą młodzi mieszkańcy`,
   quizzes: EDITOR_LANDING_QUIZZES.youthCouncils,
+  report: msg`Przygotujemy go dla gminy i szkoły, żeby zobaczyły głos młodych.`,
   faq: [
     FAQ_PRICE,
     FAQ_NO_ACCOUNT,
@@ -145,6 +151,7 @@ export const EDITOR_LANDING_TEACHERS: EditorLandingPersona = {
   examplesHeading: msg`Pomysły na lekcję`,
   resultHeading: msg`Tak wynik zobaczy uczeń`,
   quizzes: EDITOR_LANDING_QUIZZES.teachers,
+  report: msg`Przygotujemy go na początek rozmowy w Twojej klasie.`,
   faq: [
     FAQ_NO_ACCOUNT,
     {
@@ -165,26 +172,31 @@ export const EDITOR_LANDING_TEACHERS: EditorLandingPersona = {
   hasGuide: true,
 };
 
-// The kinds of author the general page leads to, in its order.
+// The kinds of author the general page leads to, in its order, each with what
+// the report of the collected results is for there.
 export const EDITOR_LANDING_AUDIENCES = [
   {
     persona: EDITOR_LANDING_TEACHERS,
     name: msg`Nauczyciele`,
     text: msg`Edukacja poprzez zabawę.`,
+    reportUse: msg`Na początek rozmowy`,
   },
   {
     persona: EDITOR_LANDING_YOUTH_COUNCILS,
     name: msg`Rady młodzieżowe`,
     text: msg`Poznaj głos lokalnej społeczności.`,
+    reportUse: msg`Dla gminy i szkoły`,
   },
   {
     persona: EDITOR_LANDING_ORGANISATIONS,
     name: msg`Organizacje`,
     text: msg`Zwiększ wpływ kampanii bądź warsztatu.`,
+    reportUse: msg`Dla grantodawców`,
   },
   {
     persona: EDITOR_LANDING_CREATORS,
     name: msg`Twórcy`,
     text: msg`Quiz dla widzów, czytelników albo Twojej społeczności.`,
+    reportUse: msg`Dla widzów`,
   },
 ] as const;
