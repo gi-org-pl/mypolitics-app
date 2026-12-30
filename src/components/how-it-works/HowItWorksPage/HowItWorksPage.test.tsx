@@ -20,7 +20,7 @@ const getMatch = () =>
   getScene("Najwyższy procent to Twój wynik").getByRole("heading", { level: 3 })
     .textContent;
 
-// Answers the question the first scene asks, and waits for the next one.
+// Answers the question the quiz asks, and waits for the next one.
 const answer = async (name: string) => {
   const scene = getScene("Odpowiedź daje punkty");
   const getAsked = () => scene.queryByRole("group")?.getAttribute("aria-label");
@@ -37,7 +37,7 @@ describe("<HowItWorksPage />", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   describe("when opened", () => {
-    it("goes from the answers to the result in seven scenes", () => {
+    it("says what an orientation and a weight are, then goes from the answers to the result", () => {
       renderPage();
 
       expect(
@@ -45,13 +45,15 @@ describe("<HowItWorksPage />", () => {
           .getAllByRole("heading", { level: 2 })
           .map(({ textContent }) => textContent),
       ).toEqual([
+        "Orientacja to możliwy wynik quizu",
+        "Tematy mają swoją wagę",
         "Odpowiedź daje punkty",
-        "Z punktów robią się procenty",
-        "Dwie strony tworzą oś",
+        "Z punktów wyliczamy procenty",
+        "Dwie orientacje tworzą oś",
         "Dwie osie tworzą kompas",
         "Najwyższy procent to Twój wynik",
         "Ważny temat waży więcej",
-        "Liczy się tylko to, co zaznaczysz",
+        "Liczą się tylko Twoje odpowiedzi",
         "Dla dociekliwych",
       ]);
     });

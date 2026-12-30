@@ -13,5 +13,8 @@ msgstr "An answer gives points"
 msgid "Punkty: {points} z {maximum}"
 msgstr "Points: {points} of {maximum}"
 
-msgid "„Zdecydowanie” daje jednej ze stron 2 punkty, a „częściowo” 1 punkt."
-msgstr "“Strongly” gives one of the sides 2 points, and “somewhat” gives it 1 point."
+#~ msgid "„Zdecydowanie” daje jednej ze stron 2 punkty, a „częściowo” 1 punkt."
+#~ msgstr "“Strongly” gives one of the sides 2 points, and “somewhat” gives it 1 point."
+
+msgid "„Zdecydowanie” daje określonej orientacji/orientacjom 2 punkty, a „częściowo” 1 punkt."
+msgstr "“Strongly” gives a certain orientation or orientations 2 points, and “somewhat” gives 1 point."

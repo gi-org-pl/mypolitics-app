@@ -1,18 +1,13 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { createHolidayExample } from "@/utils/vitest/how-it-works/createHolidayExample";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { HowItWorksHero } from "./HowItWorksHero";
 
 describe("<HowItWorksHero />", () => {
-  it("names the page and says what the reader does on it", () => {
-    renderWithI18n(
-      <HowItWorksHero
-        orientations={createHolidayExample().quiz.orientations}
-      />,
-    );
+  it("names the page, and says nothing else", () => {
+    const { container } = renderWithI18n(<HowItWorksHero />);
 
     expect(
       screen.getByRole("heading", {
@@ -20,8 +15,6 @@ describe("<HowItWorksHero />", () => {
         name: "Jak działa algorytm myPolitics",
       }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Odpowiedz na pięć pytań o wakacjach/),
-    ).toBeInTheDocument();
+    expect(container).toHaveTextContent(/^Jak działa algorytm myPolitics$/);
   });
 });

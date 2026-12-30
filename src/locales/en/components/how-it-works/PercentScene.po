@@ -7,11 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Z punktów robią się procenty"
-msgstr "Points turn into percentages"
+#~ msgid "Z punktów robią się procenty"
+#~ msgstr "Points turn into percentages"
 
-msgid "Procent mówi, ile punktów strona zebrała z tych, które mogła zebrać."
-msgstr "A percentage says how many points a side collected out of those it could have."
+msgid "Z punktów wyliczamy procenty"
+msgstr "We work out percentages from points"
+
+#~ msgid "Procent mówi, ile punktów strona zebrała z tych, które mogła zebrać."
+#~ msgstr "A percentage says how many points a side collected out of those it could have."
 
 msgid "{points} z {maximum}"
 msgstr "{points} of {maximum}"
@@ -21,3 +24,6 @@ msgstr "Percentages"
 
 msgid "Punkty"
 msgstr "Points"
+
+msgid "Procent mówi, ile punktów orientacja zebrała z tych, które mogła zebrać maksymalnie."
+msgstr "A percentage says how many points an orientation collected out of the most it could have."

@@ -52,6 +52,19 @@ const expectNoMatch = () => {
 };
 
 describe("<ResultsHeader />", () => {
+  describe("given a surface", () => {
+    it.each([
+      [undefined, "bg-gi-ash"],
+      ["white", "bg-white"],
+    ] as const)("stands on it (%s)", (surface, className) => {
+      renderHeader({ surface });
+
+      expect(screen.getByTestId("results-header-surface")).toHaveClass(
+        className,
+      );
+    });
+  });
+
   describe("given a match", () => {
     it("renders the image, the name and the rounded confidence with its word", () => {
       renderHeader({ confidence: 86.6 });
@@ -588,6 +601,19 @@ describe("<ResultsHeader />", () => {
 // The identity quiz of the old site named the closest identity whatever its
 // confidence, under a notice. A header does that when it is set to.
 describe("<ResultsHeader />", () => {
+  describe("given a surface", () => {
+    it.each([
+      [undefined, "bg-gi-ash"],
+      ["white", "bg-white"],
+    ] as const)("stands on it (%s)", (surface, className) => {
+      renderHeader({ surface });
+
+      expect(screen.getByTestId("results-header-surface")).toHaveClass(
+        className,
+      );
+    });
+  });
+
   const NOTICE =
     "Twoje poglądy nie są wystarczająco podobne do żadnej tożsamości (mniej niż 50% pewności).";
   const getNotice = () =>

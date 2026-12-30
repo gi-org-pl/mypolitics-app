@@ -8,7 +8,7 @@ import { useAutoStep } from "@/utils/motion/useAutoStep";
 // second by itself once the scene has been on screen for a moment, until the
 // reader picks one. The ref goes on the picture. Where nothing may move the
 // second one shows at once.
-export const useStagedChoice = <Value extends string>(
+export const useStagedChoice = <Value extends string | readonly string[]>(
   first: Value,
   second: Value,
 ) => {

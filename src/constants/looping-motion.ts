@@ -9,7 +9,6 @@ export const LOOPING_MOTION_ROUTES: readonly string[] = [
   PATHS.quizzes,
   QUIZ_LANDING_ROUTE_PATTERN,
   PATHS.edu,
-  PATHS.howItWorks,
   PATHS.editorLanding,
   PATHS.editorLandingOrganisations,
   PATHS.editorLandingCreators,
