@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 import { MemoryRouter } from "react-router";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
@@ -401,16 +402,33 @@ export const SendSeveralStopped: Story = {
   },
 };
 
-// The batch is over and one quiz was refused, with its reason.
+// The batch is over: the sent quizzes wait for review, one was refused.
 export const SendSeveralRefused: Story = {
-  args: {
-    ...sendArgs,
-    operations: {
-      ...sendArgs.operations,
-      sendDraft: fn(async (id: string) =>
-        id === "mq-las" ? ("in-use" as const) : true,
-      ),
-    },
+  args: sendArgs,
+  render: function SendSeveralRefusedStory(args) {
+    const [sentIds, setSentIds] = useState<string[]>([]);
+    const quizzes = args.state.quizzes.map((quiz) =>
+      sentIds.includes(quiz.id)
+        ? { ...quiz, status: "in-review" as const }
+        : quiz,
+    );
+
+    return (
+      <MyQuizzes
+        {...args}
+        state={{ ...args.state, quizzes }}
+        operations={{
+          ...args.operations,
+          sendDraft: async (id) => {
+            if (id === "mq-las") return "in-use";
+
+            setSentIds((current) => [...current, id]);
+
+            return true;
+          },
+        }}
+      />
+    );
   },
   play: async ({ canvasElement }) => {
     await sendAll(canvasElement);
