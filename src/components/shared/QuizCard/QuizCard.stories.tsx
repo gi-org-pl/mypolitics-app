@@ -88,6 +88,34 @@ export const PhoneRowLongName: Story = {
   globals: { viewport: { value: "iphone6" } },
 };
 
+// Names whose longest word is wider than the row at the title's size, on the
+// narrowest phone: the word gets smaller and never breaks in the middle.
+const LONG_WORDS = [
+  "Quiz Tożsamościowy",
+  "Test Socjaldemokratyczny",
+  "PROGRAMOWANIE PAŃSTWA",
+  "Spór konstytucjonalistyczny",
+];
+
+export const PhoneRowLongWords: Story = {
+  render: () => (
+    <div className="flex flex-col gap-2">
+      {LONG_WORDS.map((name) => (
+        <QuizCard key={name} quiz={{ ...LONG_NAME, name }} layout="row" />
+      ))}
+    </div>
+  ),
+  globals: { viewport: { value: "mobile1" } },
+};
+
+export const FeaturedPhoneLongWord: Story = {
+  args: {
+    layout: "featured",
+    quiz: { ...NINETIES, name: "Spór konstytucjonalistyczny" },
+  },
+  globals: { viewport: { value: "mobile1" } },
+};
+
 // The featured card: the picture beside the text from the tablet up, above
 // it on a phone; the outer orientations are cut at half by the picture's
 // edges.

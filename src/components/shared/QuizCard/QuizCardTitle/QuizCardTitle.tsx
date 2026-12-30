@@ -5,7 +5,12 @@ import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTra
 import { useUrlFailure } from "@/utils/url/useUrlFailure";
 
 import { CARD_LINK_CLASS_NAME } from "../QuizCard.constants";
-import { LOGO_CLASS_NAMES, TONE_CLASS_NAMES } from "./QuizCardTitle.constants";
+import { QuizCardName } from "./QuizCardName/QuizCardName";
+import {
+  LOGO_CLASS_NAMES,
+  ROOM_CLASS_NAMES,
+  TONE_CLASS_NAMES,
+} from "./QuizCardTitle.constants";
 import type { QuizCardTitleProps } from "./QuizCardTitle.types";
 
 // The quiz's name as the card's heading, or its logo with the name as the
@@ -27,7 +32,7 @@ export const QuizCardTitle = ({
   const isTransitionAllowed = useIsPageTransitionAllowed();
   const title =
     logoUrl === undefined || hasFailed ? (
-      name
+      <QuizCardName name={name} />
     ) : (
       <img
         src={logoUrl}
@@ -39,7 +44,7 @@ export const QuizCardTitle = ({
 
   return (
     <Heading
-      className={`${QUIZ_CARD_TITLE_CLASS_NAMES[layout]} ${TONE_CLASS_NAMES[layout]}`}
+      className={`${QUIZ_CARD_TITLE_CLASS_NAMES[layout]} ${ROOM_CLASS_NAMES[layout]} ${TONE_CLASS_NAMES[layout]}`}
     >
       {to === undefined ? (
         title
