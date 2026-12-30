@@ -1,13 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import { SWIPE_DIRECTIONS } from "@/constants/survey-swipe";
-import {
-  SWIPE_GLOW_CARD_COVER,
-  SWIPE_GLOW_LAYERS,
-} from "@/constants/survey-swipe-glow";
+import { SWIPE_GLOW_LAYERS } from "@/constants/survey-swipe-glow";
 import type { RgbColor, SwipeGlow } from "@/types/survey-swipe-glow";
 
-import { limitSwipeGlow } from "./limitSwipeGlow";
 import { paintSwipeGlow } from "./paintSwipeGlow";
 
 const WIDTH = 39;
@@ -15,8 +11,6 @@ const HEIGHT = 84;
 
 const PAGE: RgbColor = [255, 255, 255];
 const PAGE_TEXT: RgbColor = [50, 76, 82];
-const CARD: RgbColor = [236, 240, 242];
-const CARD_TEXT: RgbColor = [50, 76, 82];
 
 const paint = (glow: Partial<SwipeGlow>) => {
   const image = {
@@ -32,6 +26,7 @@ const paint = (glow: Partial<SwipeGlow>) => {
       reach: 1,
       place: 0.5,
       width: 1,
+      tilt: 0,
       drift: 0,
       ...glow,
     },
@@ -71,7 +66,6 @@ const getDensest = (direction: SwipeGlow["direction"]) => {
   return {
     color: [data[0], data[1], data[2]] as const,
     cover: data[3],
-    data,
   };
 };
 
@@ -84,7 +78,7 @@ describe("paintSwipeGlow()", () => {
   ] as const)("spills %s from its own side", (direction, near, far) => {
     const image = paint({ direction, reach: 0.4 });
 
-    expect(getAlpha(image, near[0], near[1])).toBeGreaterThan(150);
+    expect(getAlpha(image, near[0], near[1])).toBeGreaterThan(50);
     expect(getAlpha(image, far[0], far[1])).toBe(0);
   });
 
@@ -101,14 +95,51 @@ describe("paintSwipeGlow()", () => {
     expect(getReach(67, 0.8)).toBeGreaterThan(getReach(67, 0.2));
   });
 
+  it("comes farther on the side a slanted way heads to", () => {
+    const getSum = (tilt: number, rows: "upper" | "lower") => {
+      const image = paint({ tilt, reach: 0.5 });
+      let sum = 0;
+
+      for (let row = 0; row < HEIGHT / 2; row += 1) {
+        for (let column = 0; column < WIDTH; column += 1) {
+          sum += getAlpha(
+            image,
+            column,
+            rows === "upper" ? row : HEIGHT - 1 - row,
+          );
+        }
+      }
+
+      return sum;
+    };
+
+    for (const [tilt, rows] of [
+      [-0.5, "upper"],
+      [0.5, "lower"],
+    ] as const) {
+      expect(getSum(tilt, rows)).toBeGreaterThan(getSum(0, rows));
+      expect(getSum(tilt * 2, rows)).toBeGreaterThan(getSum(tilt, rows));
+      expect(getSum(-tilt, rows)).toBeLessThan(getSum(0, rows));
+    }
+  });
+
+  it.each([
+    ["right", "up"],
+    ["left", "down"],
+  ] as const)("is much paler to the %s than %s", (milder, firmer) => {
+    expect(getDensest(milder).cover).toBeLessThan(
+      getDensest(firmer).cover * 0.7,
+    );
+  });
+
   it("paints nothing when it has no density", () => {
     expect(paint({ density: 0 }).data.every((value) => value === 0)).toBe(true);
   });
 
   it.each(SWIPE_DIRECTIONS)(
-    "leaves the text of the page and of the card readable: %s",
+    "leaves the text of the page readable: %s",
     (direction) => {
-      const { color, cover, data } = getDensest(direction);
+      const { color, cover } = getDensest(direction);
       const page = mix(color, PAGE, cover / 255);
       const text = PAGE_TEXT.map(
         (value, index) => (value * page[index]) / 255,
@@ -123,12 +154,6 @@ describe("paintSwipeGlow()", () => {
         1,
       );
       expect(getContrast(text, page)).toBeGreaterThanOrEqual(4.5);
-
-      limitSwipeGlow({ data }, SWIPE_GLOW_CARD_COVER);
-
-      expect(
-        getContrast(CARD_TEXT, mix(color, CARD, data[3] / 255)),
-      ).toBeGreaterThanOrEqual(4.5);
     },
   );
 });

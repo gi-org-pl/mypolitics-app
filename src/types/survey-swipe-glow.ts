@@ -18,6 +18,7 @@ export interface SwipeGlow {
   reach: number; // 0-1, how far in it comes
   place: number; // 0-1, where along the side it comes to the finger
   width: number; // of what comes to the finger, 1 at rest
+  tilt: number; // -1 to 1, how far towards the end of the side it leans
   drift: number; // how far its edges have flowed
 }
 
@@ -26,6 +27,7 @@ export interface SwipeGlowTarget {
   direction: SwipeDirection;
   strength: number; // 0-1
   point: SwipePoint; // the finger, or what stands for it, on the screen (px)
+  tilt: number; // -1 to 1, how slanted the way of the finger is
   isArmed: boolean; // letting go would give the answer
 }
 
@@ -33,6 +35,7 @@ export interface SwipeGlowTarget {
 export interface SwipeGlowState {
   strength: SpringState;
   place: SpringState;
+  tilt: SpringState;
   surge: SpringState; // 0-1, the wave of the threshold
   drift: number;
 }

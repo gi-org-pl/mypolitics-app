@@ -42,7 +42,7 @@ export const createSwipeGlow = (): SwipeGlowControl => {
 
   const draw = (glows: readonly SwipeGlow[]) =>
     drawSwipeGlow(
-      document.querySelectorAll<HTMLCanvasElement>(
+      document.querySelector<HTMLCanvasElement>(
         `canvas[${SWIPE_GLOW_ATTRIBUTE}]`,
       ),
       glows,
@@ -77,6 +77,14 @@ export const createSwipeGlow = (): SwipeGlowControl => {
               seconds,
             )
           : state.place,
+        tilt: chosen
+          ? stepSpring(
+              state.tilt,
+              chosen.tilt,
+              SWIPE_GLOW_PLACE_SPRING,
+              seconds,
+            )
+          : state.tilt,
         surge: stepSpring(
           state.surge,
           chosen?.isArmed ? 1 : 0,
@@ -114,6 +122,7 @@ export const createSwipeGlow = (): SwipeGlowControl => {
         states.set(next.direction, {
           strength: { position: 0, velocity: 0 },
           place: { position: getPlace(next), velocity: 0 },
+          tilt: { position: next.tilt, velocity: 0 },
           surge: { position: 0, velocity: 0 },
           drift: 0,
         });

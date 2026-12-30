@@ -25,8 +25,8 @@ describe("toHolidayQuiz()", () => {
     expect(
       trail.possibleAnswers.map(({ orientationIds }) => orientationIds),
     ).toEqual([
-      ["mountains", "climber", "shepherd"],
-      ["mountains", "climber", "shepherd"],
+      ["mountains", "hiker", "shepherd"],
+      ["mountains", "hiker", "shepherd"],
       ["sea", "sailor", "sunbather"],
       ["sea", "sailor", "sunbather"],
     ]);

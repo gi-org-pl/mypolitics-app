@@ -55,8 +55,8 @@ export const HOLIDAY_CHARACTERS: readonly {
   sides: readonly [place: string, pace: string];
 }[] = [
   {
-    id: "climber",
-    name: msg`Taterniczka`,
+    id: "hiker",
+    name: msg`Górołaz`,
     color: "#B5553F",
     sides: ["mountains", "adventure"],
   },
@@ -68,7 +68,7 @@ export const HOLIDAY_CHARACTERS: readonly {
   },
   {
     id: "sailor",
-    name: msg`Żeglarka`,
+    name: msg`Żeglarz`,
     color: "#2B6C99",
     sides: ["sea", "adventure"],
   },
