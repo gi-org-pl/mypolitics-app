@@ -284,3 +284,20 @@ export const ImportNotAQuiz: Story = {
     }
   },
 };
+
+// Several files at once, some of them not quizzes: named under the title.
+export const ImportSeveralFiles: Story = {
+  play: async ({ canvasElement }) => {
+    const picker =
+      canvasElement.querySelector<HTMLInputElement>("input[type=file]");
+
+    if (picker) {
+      await userEvent.upload(
+        picker,
+        ["notatki.json", "lista-pytan.json"].map(
+          (name) => new File(["notatki"], name, { type: "application/json" }),
+        ),
+      );
+    }
+  },
+};

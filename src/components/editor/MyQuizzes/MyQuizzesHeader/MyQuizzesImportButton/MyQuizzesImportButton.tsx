@@ -11,8 +11,8 @@ import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import type { MyQuizzesImportButtonProps } from "./MyQuizzesImportButton.types";
 
 // The import button: a round button beside the new quiz link that opens the
-// browser's file picker for a quiz saved from the editor. While the file is
-// read it turns and takes no press.
+// browser's file picker for quizzes saved from the editor, any number at
+// once. While the files are read it turns and takes no press.
 export const MyQuizzesImportButton = ({
   isImporting,
   onImport,
@@ -48,16 +48,17 @@ export const MyQuizzesImportButton = ({
       <input
         ref={inputRef}
         type="file"
+        multiple
         accept=".json,application/json"
         tabIndex={-1}
         aria-hidden="true"
         className="hidden"
         onChange={(event) => {
-          const [file] = event.currentTarget.files ?? [];
+          const files = Array.from(event.currentTarget.files ?? []);
 
-          // The same file can be picked again after a failure.
+          // The same files can be picked again after a failure.
           event.currentTarget.value = "";
-          if (file) onImport(file);
+          if (files.length > 0) onImport(files);
         }}
       />
     </>

@@ -9,6 +9,7 @@ import type {
   MyQuizzesState,
 } from "@/types/my-quizzes";
 import { createMyQuiz } from "@/utils/my-quizzes/myQuizzes.fixtures";
+import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { MyQuizzes } from "./MyQuizzes";
@@ -83,6 +84,37 @@ const titles = () =>
 
 describe("<MyQuizzes />", () => {
   afterEach(() => vi.unstubAllGlobals());
+
+  describe("when one of several picked files is not a quiz", () => {
+    it("names it and reads the others", async () => {
+      const importFile = vi.fn(async (file: File) =>
+        file.name === "notes.json"
+          ? { ok: false as const, error: "not-json" as const }
+          : { ok: true as const, draft: createTestDraft() },
+      );
+      const { container } = render(
+        {},
+        undefined,
+        createOperations({ importFile }),
+      );
+
+      fireEvent.change(
+        container.querySelector("input[type=file]") as HTMLInputElement,
+        {
+          target: {
+            files: ["a.json", "notes.json", "b.json"].map(
+              (name) => new File(["{}"], name),
+            ),
+          },
+        },
+      );
+
+      expect(await screen.findByRole("alert")).toHaveTextContent(
+        "To nie są quizy z edytora: notes.json",
+      );
+      expect(importFile).toHaveBeenCalledTimes(3);
+    });
+  });
 
   describe("given four quizzes", () => {
     it("counts them, offers the filters and lists what needs the author first", () => {

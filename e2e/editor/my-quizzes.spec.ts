@@ -275,9 +275,13 @@ test.describe("Feature: The author's quizzes", () => {
   }, testInfo) => {
     await mockAuthApi(page);
     const quizFile = testInfo.outputPath("quiz.json");
+    const secondQuizFile = testInfo.outputPath("quiz-2.json");
 
     const importFile = async (
-      file: string | { name: string; mimeType: string; buffer: Buffer },
+      file:
+        | string
+        | string[]
+        | { name: string; mimeType: string; buffer: Buffer },
     ) => {
       const chooser = page.waitForEvent("filechooser");
       await page.getByRole("button", { name: "Importuj z pliku" }).click();
@@ -295,6 +299,7 @@ test.describe("Feature: The author's quizzes", () => {
       const download = page.waitForEvent("download");
       await page.getByRole("menuitem", { name: "Eksportuj do pliku" }).click();
       await (await download).saveAs(quizFile);
+      await (await download).saveAs(secondQuizFile);
     });
 
     await test.step("When the author picks a file that is not a quiz", async () => {
@@ -322,6 +327,15 @@ test.describe("Feature: The author's quizzes", () => {
       await expect(
         page.getByRole("article", { name: DRAFT_TITLE, exact: true }),
       ).toHaveCount(3);
+      await expect(page.getByRole("main").getByRole("alert")).toBeHidden();
+    });
+
+    await test.step("When they pick several files at once", async () => {
+      await importFile([quizFile, secondQuizFile]);
+    });
+
+    await test.step("Then every one of them joins the list", async () => {
+      await expect(cards(page)).toHaveCount(5);
       await expect(page.getByRole("main").getByRole("alert")).toBeHidden();
     });
   });

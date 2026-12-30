@@ -204,3 +204,9 @@ export interface MyQuizBusy {
 
 // Why a quiz file did not become a draft, in the words the author is told.
 export type MyQuizzesImportProblem = "not-a-quiz" | "newer-version" | "storage";
+
+// The picked files that did not become drafts for one reason.
+export interface MyQuizzesImportFailure {
+  problem: MyQuizzesImportProblem;
+  fileNames: string[];
+}

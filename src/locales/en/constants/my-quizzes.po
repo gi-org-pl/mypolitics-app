@@ -16,6 +16,9 @@ msgstr "The quiz could not be sent for review."
 msgid "Nie udało się zduplikować quizu."
 msgstr "The quiz could not be duplicated."
 
+msgid "Zwolnij trochę miejsca i spróbuj jeszcze raz. Przeglądarka nie zapisała: {names}"
+msgstr "Free up some space and try again. The browser did not save: {names}"
+
 msgid "Usunięty"
 msgstr "Removed"
 
@@ -105,6 +108,12 @@ msgstr "This file is not a quiz from the editor."
 
 msgid "Ostatnio zmienione"
 msgstr "Recently changed"
+
+msgid "Odśwież stronę i spróbuj jeszcze raz. Te pliki zapisała nowsza wersja edytora: {names}"
+msgstr "Refresh the page and try again. These files were saved by a newer version of the editor: {names}"
+
+msgid "To nie są quizy z edytora: {names}"
+msgstr "These are not quizzes from the editor: {names}"
 
 msgid "Starsza wersja"
 msgstr "Older version"

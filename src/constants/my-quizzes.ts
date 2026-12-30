@@ -233,7 +233,8 @@ export const MY_QUIZ_FAILURE_REASON_MESSAGES: Partial<
   },
 };
 
-// What the author is told when a quiz file did not become a draft.
+// What the author is told when the one quiz file they picked did not become
+// a draft.
 export const MY_QUIZZES_IMPORT_MESSAGES: Record<
   MyQuizzesImportProblem,
   MessageDescriptor
@@ -241,4 +242,17 @@ export const MY_QUIZZES_IMPORT_MESSAGES: Record<
   "not-a-quiz": msg`Ten plik nie jest quizem z edytora.`,
   "newer-version": msg`Ten plik zapisała nowsza wersja edytora. Odśwież stronę i spróbuj jeszcze raz.`,
   storage: msg`Przeglądarka nie zapisała quizu. Zwolnij trochę miejsca i spróbuj jeszcze raz.`,
+};
+
+// The same after picking several files, in front of the names of those that
+// failed.
+export const MY_QUIZZES_FILES_IMPORT_MESSAGES: Record<
+  MyQuizzesImportProblem,
+  (names: string) => MessageDescriptor
+> = {
+  "not-a-quiz": (names) => msg`To nie są quizy z edytora: ${names}`,
+  "newer-version": (names) =>
+    msg`Odśwież stronę i spróbuj jeszcze raz. Te pliki zapisała nowsza wersja edytora: ${names}`,
+  storage: (names) =>
+    msg`Zwolnij trochę miejsca i spróbuj jeszcze raz. Przeglądarka nie zapisała: ${names}`,
 };
