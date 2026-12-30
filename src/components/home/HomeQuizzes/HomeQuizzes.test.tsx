@@ -169,6 +169,9 @@ describe("<HomeQuizzes />", () => {
         screen.getByRole("tabpanel").querySelector("[aria-busy='true']"),
       ).not.toBeNull();
       expect(screen.queryByText("Nie znaleźliśmy takiego quizu")).toBeNull();
+      // Five places, each a row for a phone and a tile from the tablet up.
+      expect(screen.getAllByTestId("quiz-card-skeleton")).toHaveLength(10);
+      expect(screen.queryByRole("link")).toBeNull();
     });
   });
 

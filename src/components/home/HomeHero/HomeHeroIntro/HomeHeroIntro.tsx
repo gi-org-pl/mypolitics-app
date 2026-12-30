@@ -3,6 +3,7 @@ import { Trans } from "@lingui/react/macro";
 import identityLogo from "@/assets/icons/quiz-logo-tozsamosc-colour-on-dark.svg";
 import { QuizFactChip } from "@/components/shared/QuizFactChip/QuizFactChip";
 import { StartButton } from "@/components/shared/StartButton/StartButton";
+import { HERO_FACTS_CLASS_NAME } from "@/constants/hero";
 import { PATHS } from "@/constants/paths";
 import { HERO_ADDRESS_FORMER_QUIZ } from "@/constants/redirects";
 import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTransitionAllowed";
@@ -68,7 +69,7 @@ export const HomeHeroIntro = ({
         </p>
       )}
       {facts.length > 0 && (
-        <ul className="flex flex-wrap gap-1.5 md:gap-2">
+        <ul className={HERO_FACTS_CLASS_NAME}>
           {facts.map((fact) => (
             <QuizFactChip
               key={fact.key}

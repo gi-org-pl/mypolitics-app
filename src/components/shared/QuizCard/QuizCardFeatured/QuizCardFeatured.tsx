@@ -2,6 +2,13 @@ import { useLingui } from "@lingui/react";
 import { useId } from "react";
 
 import { PATHS } from "@/constants/paths";
+import {
+  QUIZ_CARD_HEAD_CLASS_NAME,
+  QUIZ_FEATURED_CLASS_NAME,
+  QUIZ_FEATURED_DESCRIPTION_CLASS_NAME,
+  QUIZ_FEATURED_DETAILS_CLASS_NAME,
+  QUIZ_FEATURED_TEXT_CLASS_NAME,
+} from "@/constants/quiz-card";
 import { START_BUTTON_GROUP_CLASS_NAME } from "@/constants/start-button";
 import { readQuizText } from "@/utils/quiz-catalogue/readQuizText";
 import { useQuizCatalogueFacts } from "@/utils/quiz-catalogue/useQuizCatalogueFacts";
@@ -32,7 +39,7 @@ export const QuizCardFeatured = ({
   return (
     <div
       ref={motion.ref}
-      className={`group ${START_BUTTON_GROUP_CLASS_NAME} relative isolate flex size-full flex-col overflow-hidden rounded-3xl border border-gi-dark-ash bg-gi-ash transition-shadow duration-200 hover:shadow-[0_12px_24px_-8px_rgb(0_54_66/0.25)] md:flex-row ${CARD_FOCUS_CLASS_NAME}`}
+      className={`group ${START_BUTTON_GROUP_CLASS_NAME} ${QUIZ_FEATURED_CLASS_NAME} transition-shadow duration-200 hover:shadow-[0_12px_24px_-8px_rgb(0_54_66/0.25)] ${CARD_FOCUS_CLASS_NAME}`}
       {...motion.handlers}
     >
       <QuizCardFeaturedPicture
@@ -42,8 +49,8 @@ export const QuizCardFeatured = ({
         shift={motion.shift}
         lead={motion.lead}
       />
-      <div className="flex min-w-0 flex-1 flex-col gap-2.5 p-5">
-        <div className="flex min-h-12 items-center justify-between gap-3">
+      <div className={QUIZ_FEATURED_TEXT_CLASS_NAME}>
+        <div className={QUIZ_CARD_HEAD_CLASS_NAME}>
           <QuizCardTitle
             name={readQuizText(quiz.name, i18n)}
             logoUrl={quiz.logoUrl}
@@ -56,9 +63,11 @@ export const QuizCardFeatured = ({
             <QuizCardPlay layout="featured" projectId={quiz.projectId} />
           )}
         </div>
-        <div id={detailsId} className="flex flex-1 flex-col gap-4">
+        <div id={detailsId} className={QUIZ_FEATURED_DETAILS_CLASS_NAME}>
           {quiz.description && (
-            <p className="text-base leading-5.5 text-gi-primary">
+            <p
+              className={`${QUIZ_FEATURED_DESCRIPTION_CLASS_NAME} text-gi-primary`}
+            >
               {readQuizText(quiz.description, i18n)}
             </p>
           )}

@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react";
 
+import { STEP_CLASS_NAME } from "../QuizFinder.constants";
 import { QuizFinderAnswers } from "./QuizFinderAnswers/QuizFinderAnswers";
 import { QuizFinderPrompt } from "./QuizFinderPrompt/QuizFinderPrompt";
 import type { QuizFinderStepProps } from "./QuizFinderStep.types";
@@ -22,7 +23,9 @@ export const QuizFinderStep = ({
   const text = i18n._(question.text);
 
   return (
-    <div className="grid w-full grid-cols-1 gap-4 motion-safe:transition-[opacity,scale] motion-safe:duration-250 motion-safe:ease-in-out motion-safe:starting:scale-95 motion-safe:starting:opacity-0 lg:grid-cols-[minmax(0,26.25rem)_minmax(0,1fr)] lg:items-center lg:gap-x-25">
+    <div
+      className={`${STEP_CLASS_NAME} motion-safe:transition-[opacity,scale] motion-safe:duration-250 motion-safe:ease-in-out motion-safe:starting:scale-95 motion-safe:starting:opacity-0`}
+    >
       <QuizFinderPrompt
         ref={promptRef}
         position={index + 1}

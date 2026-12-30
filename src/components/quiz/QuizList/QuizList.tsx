@@ -3,12 +3,14 @@ import { Plural, useLingui } from "@lingui/react/macro";
 import { MotionPauseButton } from "@/components/shared/MotionPauseButton/MotionPauseButton";
 import { QuizEmptyState } from "@/components/shared/QuizEmptyState/QuizEmptyState";
 import { QuizGrid } from "@/components/shared/QuizGrid/QuizGrid";
+import { QuizGridSkeleton } from "@/components/shared/QuizGridSkeleton/QuizGridSkeleton";
 import { QuizListPlaceholder } from "@/components/shared/QuizListPlaceholder/QuizListPlaceholder";
 import { QuizToolbar } from "@/components/shared/QuizToolbar/QuizToolbar";
+import { SkeletonShape } from "@/components/shared/SkeletonShape/SkeletonShape";
+import { QUIZ_PLACEHOLDER_COUNTS } from "@/constants/quiz-placeholders";
 import { getTabPanelIdentity } from "@/utils/dom/getTabPanelIdentity";
 import { useQuizCountMessage } from "@/utils/quiz-list/useQuizCountMessage";
 
-import { PLACEHOLDER_COUNT } from "./QuizList.constants";
 import type { QuizListProps } from "./QuizList.types";
 import { QuizListActiveFilters } from "./QuizListActiveFilters/QuizListActiveFilters";
 import { QuizListEmpty } from "./QuizListEmpty/QuizListEmpty";
@@ -18,7 +20,7 @@ import { useQuizList } from "./utils/useQuizList";
 // are with the button that stops the cards' movement, what the page puts
 // before the list (the quiz finder), the toolbar shared with the home page,
 // the chosen options as chips, then every quiz that matches as the panel of
-// the chosen tab - or the empty state when nothing does, or the grey shapes
+// the chosen tab - or the empty state when nothing does, or the skeletons
 // of the cards while the quizzes are read. How many quizzes match is
 // announced as it changes. The page's heading is the only one above the
 // cards, so theirs are of level 2. A catalogue with no quiz at all has one
@@ -54,6 +56,12 @@ export const QuizList = ({
         {heading}
         <div className="flex min-h-9 items-center justify-between gap-3">
           <p className="text-base leading-5.5 text-gi-dark-gray md:text-lg md:leading-6">
+            {status === "loading" && (
+              <SkeletonShape
+                tone="light"
+                className="h-[0.7em] w-20 rounded-full"
+              />
+            )}
             {status === "ready" && (
               <Plural
                 value={quizzes.length}
@@ -92,22 +100,20 @@ export const QuizList = ({
           tabIndex={-1}
           className="outline-none"
         >
-          {status !== "ready" && (
-            <QuizListPlaceholder
-              status={status}
-              count={PLACEHOLDER_COUNT}
-              onRetry={onRetry}
-            />
-          )}
-          {status === "ready" && list.shown.length > 0 && (
-            <QuizGrid quizzes={list.shown} headingLevel={2} />
-          )}
-          {status === "ready" && list.shown.length === 0 && (
-            <QuizEmptyState
-              query={list.filters.query}
-              onClear={list.clearFilters}
-            />
-          )}
+          <QuizListPlaceholder
+            status={status}
+            onRetry={onRetry}
+            skeleton={<QuizGridSkeleton count={QUIZ_PLACEHOLDER_COUNTS.list} />}
+          >
+            {list.shown.length > 0 ? (
+              <QuizGrid quizzes={list.shown} headingLevel={2} />
+            ) : (
+              <QuizEmptyState
+                query={list.filters.query}
+                onClear={list.clearFilters}
+              />
+            )}
+          </QuizListPlaceholder>
         </div>
       </div>
     </div>

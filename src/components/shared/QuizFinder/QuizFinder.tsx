@@ -4,6 +4,7 @@ import { useId, useRef } from "react";
 
 import { QuizBackground } from "@/components/quiz/QuizBackground/QuizBackground";
 import { AnimatedHeight } from "@/components/shared/AnimatedHeight/AnimatedHeight";
+import { SkeletonSwap } from "@/components/shared/SkeletonSwap/SkeletonSwap";
 import { QUIZ_FINDER_QUESTIONS } from "@/constants/quiz-finder";
 
 import { FINDER_BACKGROUND, FOLD_MS } from "./QuizFinder.constants";
@@ -62,28 +63,32 @@ export const QuizFinder = ({
           />
           <div className="relative p-4 md:p-10">
             <AnimatedHeight durationMs={FOLD_MS}>
-              {isLoading && <QuizFinderSkeleton />}
-              {!isLoading && finder.question && (
-                <QuizFinderStep
-                  key={finder.question.id}
-                  promptRef={promptRef}
-                  question={finder.question}
-                  index={finder.index}
-                  count={finder.questions.length}
-                  chosenId={finder.answers[finder.index]}
-                  isFocusedOnMount={finder.hasActed}
-                  onAnswer={finder.answer}
-                  onBack={finder.back}
-                />
-              )}
-              {!isLoading && !finder.question && (
-                <QuizFinderSummary
-                  questions={finder.questions}
-                  answers={finder.answers}
-                  onEdit={finder.edit}
-                  onRestart={finder.restart}
-                />
-              )}
+              <SkeletonSwap
+                isLoading={isLoading}
+                skeleton={<QuizFinderSkeleton />}
+              >
+                {finder.question && (
+                  <QuizFinderStep
+                    key={finder.question.id}
+                    promptRef={promptRef}
+                    question={finder.question}
+                    index={finder.index}
+                    count={finder.questions.length}
+                    chosenId={finder.answers[finder.index]}
+                    isFocusedOnMount={finder.hasActed}
+                    onAnswer={finder.answer}
+                    onBack={finder.back}
+                  />
+                )}
+                {!finder.question && (
+                  <QuizFinderSummary
+                    questions={finder.questions}
+                    answers={finder.answers}
+                    onEdit={finder.edit}
+                    onRestart={finder.restart}
+                  />
+                )}
+              </SkeletonSwap>
             </AnimatedHeight>
           </div>
         </div>

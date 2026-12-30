@@ -4,6 +4,14 @@ import { Link } from "react-router";
 import gridIcon from "@/assets/icons/grid.svg";
 import { QuizFactChip } from "@/components/shared/QuizFactChip/QuizFactChip";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
+import {
+  QUIZ_CARD_FACTS_CLASS_NAMES,
+  QUIZ_CARD_HEAD_CLASS_NAME,
+  QUIZ_CARD_TITLE_CLASS_NAMES,
+  QUIZ_TILE_BODY_CLASS_NAME,
+  QUIZ_TILE_CLASS_NAME,
+  QUIZ_TILE_PEEK_SPACE_CLASS_NAME,
+} from "@/constants/quiz-card";
 
 import { HomeQuizzesTileArrow } from "../HomeQuizzesTileArrow/HomeQuizzesTileArrow";
 import type { HomeQuizzesTileCardProps } from "./HomeQuizzesTileCard.types";
@@ -22,20 +30,20 @@ export const HomeQuizzesTileCard = ({
 }: HomeQuizzesTileCardProps) => (
   <Link
     to={href}
-    className={`group relative isolate flex size-full flex-col overflow-hidden rounded-3xl border border-gi-light-gray-dark bg-gi-ash text-gi-primary transition-shadow duration-200 hover:shadow-[0_12px_24px_-8px_rgb(0_30_36/0.25)] ${FOCUS_CLASS_NAME}`}
+    className={`group ${QUIZ_TILE_CLASS_NAME} border border-gi-light-gray-dark bg-gi-ash text-gi-primary transition-shadow duration-200 hover:shadow-[0_12px_24px_-8px_rgb(0_30_36/0.25)] ${FOCUS_CLASS_NAME}`}
   >
     <span
-      className={`flex flex-1 flex-col gap-3.5 px-5 pt-5 md:gap-4 md:px-6 md:pt-6 ${
-        pictures.length > 0 ? "pb-2.5 md:pb-3" : "pb-5 md:pb-6"
+      className={`${QUIZ_TILE_BODY_CLASS_NAME} ${
+        pictures.length > 0 ? QUIZ_TILE_PEEK_SPACE_CLASS_NAME : "pb-5 md:pb-6"
       }`}
     >
-      <span className="flex min-h-12 items-center justify-between gap-3">
-        <span className="min-w-0 font-(family-name:--font-family-poppins) text-xl leading-7 font-bold wrap-break-word md:text-2xl md:leading-8">
+      <span className={QUIZ_CARD_HEAD_CLASS_NAME}>
+        <span className={QUIZ_CARD_TITLE_CLASS_NAMES.tile}>
           <Trans>Wszystkie quizy</Trans>
         </span>
         <HomeQuizzesTileArrow size="card" />
       </span>
-      <ul className="mt-auto flex">
+      <ul className={QUIZ_CARD_FACTS_CLASS_NAMES.tile}>
         <QuizFactChip icon={gridIcon} label={countLabel} tone="light" />
       </ul>
     </span>

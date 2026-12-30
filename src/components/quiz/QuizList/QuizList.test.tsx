@@ -32,19 +32,16 @@ const QUIZZES = [
   }),
 ];
 
+const toList = (address: string, props: Partial<QuizListProps> = {}) => (
+  <I18nProvider i18n={i18n}>
+    <MemoryRouter initialEntries={[address]}>
+      <QuizList quizzes={QUIZZES} status="ready" onRetry={vi.fn()} {...props} />
+    </MemoryRouter>
+  </I18nProvider>
+);
+
 const renderList = (address = "/quizzes", props: Partial<QuizListProps> = {}) =>
-  render(
-    <I18nProvider i18n={i18n}>
-      <MemoryRouter initialEntries={[address]}>
-        <QuizList
-          quizzes={QUIZZES}
-          status="ready"
-          onRetry={vi.fn()}
-          {...props}
-        />
-      </MemoryRouter>
-    </I18nProvider>,
-  );
+  render(toList(address, props));
 
 const quizHrefs = () =>
   within(screen.getByRole("tabpanel"))
@@ -176,6 +173,14 @@ describe("<QuizList />", () => {
         "Wczytywanie quizów…",
       );
       expect(screen.queryByText("0 quizów")).not.toBeInTheDocument();
+      // A bar in the place of the count.
+      expect(
+        screen
+          .getByRole("heading", { level: 1 })
+          .parentElement?.querySelector(".w-20"),
+      ).toBeInTheDocument();
+      // Six places, each a row for a phone and a tile from the tablet up.
+      expect(screen.getAllByTestId("quiz-card-skeleton")).toHaveLength(12);
       expect(
         screen.getByRole("tabpanel").querySelector("[aria-busy='true']"),
       ).not.toBeNull();
@@ -210,6 +215,23 @@ describe("<QuizList />", () => {
       expect(
         screen.getByRole("link", { name: "Zrób własny quiz" }),
       ).toHaveAttribute("href", PATHS.editorLanding);
+    });
+
+    it("leaves nothing of the skeletons once the answer has come", () => {
+      const { rerender } = renderList("/quizzes", {
+        quizzes: [],
+        status: "loading",
+      });
+
+      expect(screen.getByRole("searchbox")).toBeInTheDocument();
+
+      rerender(toList("/quizzes", { quizzes: [] }));
+
+      expect(
+        screen.getAllByRole("heading").map((heading) => heading.textContent),
+      ).toEqual(["Wszystkie quizy", "Nie ma tu jeszcze żadnego quizu"]);
+      expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+      expect(screen.queryByRole("tabpanel")).not.toBeInTheDocument();
     });
 
     it("has nothing to search, filter or count", () => {

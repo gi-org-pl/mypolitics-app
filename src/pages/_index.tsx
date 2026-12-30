@@ -6,7 +6,6 @@ import { HomeContact } from "@/components/home/HomeContact/HomeContact";
 import { HomeEditorPromo } from "@/components/home/HomeEditorPromo/HomeEditorPromo";
 import { HomeFeatured } from "@/components/home/HomeFeatured/HomeFeatured";
 import { HomeHero } from "@/components/home/HomeHero/HomeHero";
-import { HomeHeroPlaceholder } from "@/components/home/HomeHeroPlaceholder/HomeHeroPlaceholder";
 import { HomePress } from "@/components/home/HomePress/HomePress";
 import { HomeQuizzes } from "@/components/home/HomeQuizzes/HomeQuizzes";
 import { PartnersList } from "@/components/home/PartnersList/PartnersList";
@@ -68,14 +67,8 @@ export default function HomePage({ loaderData }: QuizListPageProps) {
   return (
     <>
       <div className="mx-auto box-content flex max-w-300 flex-col gap-4 px-4 pt-4 pb-12 md:gap-8 md:pt-8 md:pb-24">
-        {home.hero ? (
-          <HomeHero quiz={home.hero} />
-        ) : (
-          <>
-            <h1 className="sr-only">{i18n._(HOME_HEAD.title)}</h1>
-            {status === "loading" && <HomeHeroPlaceholder />}
-          </>
-        )}
+        {!home.hero && <h1 className="sr-only">{i18n._(HOME_HEAD.title)}</h1>}
+        {(home.hero || isLoading) && <HomeHero quiz={home.hero} />}
 
         <HomeFeatured quizzes={home.highlighted} isLoading={isLoading} />
 

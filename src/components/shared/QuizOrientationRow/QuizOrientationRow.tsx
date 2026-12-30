@@ -1,6 +1,10 @@
 import type { CSSProperties } from "react";
 
-import { ORIENTATION_ROW_LIFT_CLASS_NAME } from "@/constants/orientation-row";
+import {
+  ORIENTATION_ROW_CLASS_NAME,
+  ORIENTATION_ROW_LIFT_CLASS_NAME,
+  ORIENTATION_ROW_SIZE_CLASS_NAMES,
+} from "@/constants/orientation-row";
 import { getOrientationWindow } from "@/utils/orientation-row/getOrientationWindow";
 
 import {
@@ -8,7 +12,6 @@ import {
   FADE_CLASS_NAMES,
   ROW_LENGTHS,
   SHIFTING_CLASS_NAME,
-  SIZE_CLASS_NAMES,
 } from "./QuizOrientationRow.constants";
 import type { QuizOrientationRowProps } from "./QuizOrientationRow.types";
 import { QuizOrientationRowAvatar } from "./QuizOrientationRowAvatar/QuizOrientationRowAvatar";
@@ -37,7 +40,7 @@ export const QuizOrientationRow = ({
     <div
       aria-hidden="true"
       data-testid="quiz-orientation-row"
-      className={`group/row relative h-[calc(var(--row-size)/2+10px)] w-full shrink-0 overflow-hidden [--row-step:calc(var(--row-size)+var(--row-gap))] ${SIZE_CLASS_NAMES[size]}`}
+      className={`group/row ${ORIENTATION_ROW_CLASS_NAME} ${ORIENTATION_ROW_SIZE_CLASS_NAMES[size]}`}
       style={{ "--orientation-row-base": base } as CSSProperties}
     >
       <div className="absolute top-0 left-1/2 -translate-x-1/2">

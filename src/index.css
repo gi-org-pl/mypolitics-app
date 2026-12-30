@@ -37,6 +37,25 @@
   --color-mp-turquoise: #27b899;
 }
 
+/* The soft light that crosses every skeleton while content loads
+   (`SkeletonSweep`): one movement for the whole app, so it is a token here
+   and not a copy in each skeleton. Only `transform` moves. It crosses in the
+   first part of the turn and rests for the remainder. */
+@theme {
+  --animate-skeleton-sweep: skeleton-sweep 2.4s ease-in-out infinite both;
+
+  @keyframes skeleton-sweep {
+    from {
+      transform: translateX(-100%);
+    }
+
+    65%,
+    to {
+      transform: translateX(100%);
+    }
+  }
+}
+
 body {
   font-family: var(--font-family);
 }

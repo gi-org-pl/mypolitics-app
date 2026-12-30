@@ -2,6 +2,12 @@ import { useMemo, useRef } from "react";
 
 import { QuizOrientationRow } from "@/components/shared/QuizOrientationRow/QuizOrientationRow";
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
+import {
+  QUIZ_BAND_CLASS_NAME,
+  QUIZ_BAND_ROW_CLASS_NAME,
+  QUIZ_BAND_SPACE_CLASS_NAME,
+  QUIZ_BAND_TEXT_CLASS_NAME,
+} from "@/constants/quiz-landing-layout";
 import { useOrientationRowMotion } from "@/utils/orientation-row/useOrientationRowMotion";
 import { useOrientationShift } from "@/utils/orientation-row/useOrientationShift";
 import { useQuizBackgroundBase } from "@/utils/quiz-background/useQuizBackgroundBase";
@@ -42,7 +48,7 @@ export const QuizLandingBand = ({
   return (
     <section
       ref={motion.ref}
-      className="group relative w-full overflow-hidden bg-mp-dark-teal"
+      className={`group ${QUIZ_BAND_CLASS_NAME}`}
       {...motion.handlers}
     >
       <QuizBackground
@@ -52,19 +58,16 @@ export const QuizLandingBand = ({
         textRef={textRef}
       />
       <div
-        className={`${QUIZ_LANDING_CONTAINER_CLASS_NAME} flex min-h-58 items-center pt-6 pb-8 md:min-h-52 md:pt-14 md:pb-10`}
+        className={`${QUIZ_LANDING_CONTAINER_CLASS_NAME} ${QUIZ_BAND_SPACE_CLASS_NAME}`}
       >
-        <div
-          ref={textRef}
-          className="flex min-w-0 flex-col items-start gap-6 md:max-w-240"
-        >
+        <div ref={textRef} className={QUIZ_BAND_TEXT_CLASS_NAME}>
           <QuizLandingBandTitle name={survey.name} logo={getQuizLogo(slug)} />
           <QuizLandingBandFacts facts={facts} />
           {start && <QuizStartLink start={start} appearance="light" />}
         </div>
       </div>
       {orientations.length > 0 && (
-        <div className="mx-auto w-full max-w-300 mask-x-from-90%">
+        <div className={QUIZ_BAND_ROW_CLASS_NAME}>
           <QuizOrientationRow
             orientations={orientations}
             shift={shift}

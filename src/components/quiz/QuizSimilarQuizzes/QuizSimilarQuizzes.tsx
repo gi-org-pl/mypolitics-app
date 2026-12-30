@@ -3,6 +3,8 @@ import { useRef } from "react";
 
 import { QuizCard } from "@/components/shared/QuizCard/QuizCard";
 import { QuizGridSkeleton } from "@/components/shared/QuizGridSkeleton/QuizGridSkeleton";
+import { SkeletonSwap } from "@/components/shared/SkeletonSwap/SkeletonSwap";
+import { QUIZ_GRID_CLASS_NAME } from "@/constants/quiz-card";
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
 import { getQuizzesWithSpecialTag } from "@/utils/quiz-catalogue/getQuizzesWithSpecialTag";
 import { sortQuizzes } from "@/utils/quiz-catalogue/sortQuizzes";
@@ -16,7 +18,7 @@ import { getSimilarQuizzes } from "./utils/getSimilarQuizzes";
 // Other quizzes, so a person who decides not to take this one stays on the
 // site: the quiz cards of the lists, three columns on desktop, two on a
 // tablet, one on a phone. A card opens the landing page of its quiz. The
-// section stands on a light band, with grey shapes in place of the cards while
+// section stands on a light band, with the skeletons of the cards while
 // the quizzes are read; with no quiz to offer there is none.
 export const QuizSimilarQuizzes = ({
   slug,
@@ -55,17 +57,20 @@ export const QuizSimilarQuizzes = ({
         >
           <Trans>Podobne quizy</Trans>
         </h2>
-        {isLoading ? (
-          <QuizGridSkeleton count={SIMILAR_QUIZ_COUNT} phoneLayout="tile" />
-        ) : (
-          <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
+        <SkeletonSwap
+          isLoading={isLoading}
+          skeleton={
+            <QuizGridSkeleton count={SIMILAR_QUIZ_COUNT} phoneLayout="tile" />
+          }
+        >
+          <ul className={QUIZ_GRID_CLASS_NAME}>
             {quizzes.map((quiz) => (
               <li key={quiz.slug} className="min-w-0">
                 <QuizCard quiz={quiz} />
               </li>
             ))}
           </ul>
-        )}
+        </SkeletonSwap>
       </div>
     </section>
   );

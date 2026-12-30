@@ -17,7 +17,8 @@ import { drawSampleDeck } from "./drawSampleDeck";
 
 // The examples the hero's card draws. First `first` with the confidence of
 // the design - in the prerender too, so the page the app takes over is the
-// one it would draw itself. Each time `step` moves on, the next identity of
+// one it would draw itself. When the identities come later, from the API, it
+// comes with them. Each time `step` moves on, the next identity of
 // the quiz comes in with a random confidence while the one before goes out;
 // the identities come in rounds, each in a new random order, and none
 // follows itself. The one going out is dropped once it has slid away. When
@@ -32,26 +33,27 @@ export const useSampleCycle = (
   random: () => number = Math.random,
 ): HomeHeroSampleEntry[] => {
   const isMotionReduced = useIsMotionReduced();
-  const [examples, setExamples] = useState<HomeHeroSampleEntry[]>(() =>
-    first
-      ? [
-          {
-            id: 0,
-            orientation: first,
-            confidence: SAMPLE_CONFIDENCE,
-            motion: "none",
-          },
-        ]
-      : [],
-  );
+  const [examples, setExamples] = useState<HomeHeroSampleEntry[]>([]);
   const deck = useRef<QuizCatalogueOrientation[]>([]);
   const shownOrientation = useRef(first);
   const shownStep = useRef(step);
   const isLeaving = examples.length > 1;
 
+  if (first && examples.length === 0) {
+    setExamples([
+      {
+        id: 0,
+        orientation: first,
+        confidence: SAMPLE_CONFIDENCE,
+        motion: "none",
+      },
+    ]);
+  }
+
   useEffect(() => {
     if (isMotionReduced || !first) return;
 
+    shownOrientation.current ??= first;
     deck.current = continueSampleDeck(
       deck.current,
       orientations,

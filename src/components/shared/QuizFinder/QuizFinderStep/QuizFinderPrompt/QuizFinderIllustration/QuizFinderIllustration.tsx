@@ -1,5 +1,6 @@
 import { QuizOptionPicture } from "@/components/shared/QuizOptionPicture/QuizOptionPicture";
 
+import { PROMPT_ICON_CLASS_NAME } from "../../../QuizFinder.constants";
 import type { QuizFinderIllustrationProps } from "./QuizFinderIllustration.types";
 
 // What a question asks about, shown by the pictures of its answers: their
@@ -16,7 +17,7 @@ export const QuizFinderIllustration = ({
       <span
         // The pictures of one question never change order.
         key={index}
-        className="-ml-2.5 w-9 min-w-0 first:ml-0 last:shrink-0 md:-ml-3 md:w-12"
+        className={PROMPT_ICON_CLASS_NAME}
       >
         <span className="flex size-9 rounded-full bg-background p-0.5 md:size-12">
           <QuizOptionPicture icon={icon} />

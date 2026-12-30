@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
+import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import { QUIZ_CATALOGUE } from "@/utils/vitest/quizCatalogue.fixtures";
 
@@ -17,7 +18,14 @@ const meta = {
       </MemoryRouter>
     ),
   ],
-  args: { heading: "Quizy edukacyjne", quizzes: QUIZ_CATALOGUE.slice(5, 8) },
+  parameters: {
+    viewport: { options: INITIAL_VIEWPORTS },
+  },
+  args: {
+    heading: "Quizy edukacyjne",
+    quizzes: QUIZ_CATALOGUE.slice(5, 8),
+    placeholderCount: 3,
+  },
 } satisfies Meta<typeof EduQuizzes>;
 
 export default meta;
@@ -25,3 +33,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const Loading: Story = { args: { quizzes: [], isLoading: true } };
+
+export const LoadingPhone: Story = {
+  ...Loading,
+  globals: { viewport: { value: "iphone6" } },
+};

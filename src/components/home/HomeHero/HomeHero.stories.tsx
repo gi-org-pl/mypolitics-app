@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
+import { useArrival } from "@/utils/motion/useArrival.fixtures";
 import { QUIZ_CATALOGUE } from "@/utils/vitest/quizCatalogue.fixtures";
 
 import { HomeHero } from "./HomeHero";
@@ -62,4 +63,22 @@ export const LongIdentityName: Story = {
     },
   },
   globals: { viewport: { value: "mobile1", isRotated: false } },
+};
+
+export const Loading: Story = {
+  args: { quiz: undefined },
+};
+
+export const LoadingPhone: Story = {
+  ...Loading,
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+};
+
+// The quiz comes a moment after the story opens.
+export const Arriving: Story = {
+  render: () => {
+    const isLoading = useArrival();
+
+    return <HomeHero quiz={isLoading ? undefined : IDENTITY} />;
+  },
 };

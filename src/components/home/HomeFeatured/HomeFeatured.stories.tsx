@@ -36,6 +36,11 @@ export const Loading: Story = {
   args: { quizzes: [], isLoading: true },
 };
 
+export const LoadingPhone: Story = {
+  ...Loading,
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+};
+
 export const Phone: Story = {
   globals: { viewport: { value: "mobile1", isRotated: false } },
 };

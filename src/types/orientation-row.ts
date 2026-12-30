@@ -12,3 +12,9 @@ export interface OrientationRowMotionOptions {
   maxMs?: number;
   random?: () => number; // a number in [0, 1)
 }
+
+// card: along the bottom of a quiz card of a grid (36 px, 44 px from the
+// tablet up). band: along the bottom of a wide band such as the hero of the
+// home page (40 px, 52 px from the tablet up). hero: along the bottom of the
+// band of one quiz, where it is the picture (72 px, 88 px from the tablet up).
+export type OrientationRowSize = "card" | "band" | "hero";

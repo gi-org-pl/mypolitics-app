@@ -32,6 +32,7 @@ vi.mock("@/services/api/quizCatalogueStore", async () => {
 const PREPARED = getPreparedQuizEntries();
 
 const HERO_TITLE = "Quiz Tożsamościowy";
+const HERO_SKELETON = "home-hero-intro-skeleton";
 const HOME_TITLE = "myPolitics - quizy polityczne i test poglądów";
 const FEATURE_TITLES = [
   "+4 000 000 osób",
@@ -420,6 +421,7 @@ describe("<HomePage />", () => {
       expect(
         screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent),
       ).toEqual([HOME_TITLE]);
+      expect(screen.getByTestId(HERO_SKELETON)).toBeInTheDocument();
       expect(
         screen.getByRole("region", { name: "Wyróżnione" }),
       ).toHaveAttribute("aria-busy", "true");
@@ -475,6 +477,7 @@ describe("<HomePage />", () => {
         "Partnerzy i media",
         "Masz pytanie albo pomysł na współpracę?",
       ]);
+      expect(screen.queryByTestId(HERO_SKELETON)).not.toBeInTheDocument();
       expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
       expect(screen.queryByRole("search")).not.toBeInTheDocument();
       expect(screen.queryByRole("status")).not.toBeInTheDocument();
@@ -488,6 +491,14 @@ describe("<HomePage />", () => {
       renderPage([]);
 
       expectNoQuizzes();
+    });
+
+    it("leaves nothing of the skeletons once the answer has come", async () => {
+      vi.mocked(quizCatalogueStore.read).mockResolvedValueOnce([]);
+      renderPage(null);
+
+      expect(screen.getByTestId(HERO_SKELETON)).toBeInTheDocument();
+      await waitFor(expectNoQuizzes);
     });
 
     it("does not keep the quizzes the build had", async () => {

@@ -1,4 +1,5 @@
 import { QuizFactChip } from "@/components/shared/QuizFactChip/QuizFactChip";
+import { QUIZ_CARD_FACTS_CLASS_NAMES } from "@/constants/quiz-card";
 import type { QuizCardFactsProps } from "./QuizCardFacts.types";
 import { QuizCardRowFact } from "./QuizCardRowFact/QuizCardRowFact";
 
@@ -12,16 +13,13 @@ export const QuizCardFacts = ({ id, facts, layout }: QuizCardFactsProps) => {
   if (facts.length === 0) return null;
 
   return layout === "row" ? (
-    <ul id={id} className="flex flex-wrap gap-x-3 gap-y-1">
+    <ul id={id} className={QUIZ_CARD_FACTS_CLASS_NAMES.row}>
       {facts.map((fact) => (
         <QuizCardRowFact key={fact.key} fact={fact} />
       ))}
     </ul>
   ) : (
-    <ul
-      id={id}
-      className={`mt-auto flex flex-wrap ${layout === "featured" ? "gap-1.5 md:gap-2" : "gap-2"}`}
-    >
+    <ul id={id} className={QUIZ_CARD_FACTS_CLASS_NAMES[layout]}>
       {facts.map((fact) => (
         <QuizFactChip
           key={fact.key}

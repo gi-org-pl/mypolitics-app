@@ -1,17 +1,10 @@
-import type { StartButtonSize, StartButtonTone } from "../StartButton.types";
+import type { StartButtonTone } from "../StartButton.types";
 
 // A disc with the triangle in its middle. Forced colours drop its fill, so
 // they draw its edge in the colour of links: it stands for the link of its
 // card.
 export const ROUND_CLASS_NAME =
   "flex shrink-0 items-center justify-center rounded-full forced-colors:border forced-colors:border-[color:LinkText]";
-
-// 48 px, the play disc of a tile and a featured card, or 40 px on a phone
-// row.
-export const SIZE_CLASS_NAMES: Record<StartButtonSize, string> = {
-  md: "size-12",
-  sm: "size-10",
-};
 
 export const TONE_CLASS_NAMES: Record<StartButtonTone, string> = {
   primary: "bg-gi-primary text-white",

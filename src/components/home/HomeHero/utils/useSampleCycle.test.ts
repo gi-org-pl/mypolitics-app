@@ -251,6 +251,50 @@ describe("useSampleCycle()", () => {
     });
   });
 
+  describe("when the identities come after the first render", () => {
+    it("draws the first example with them, still, and goes on from it", () => {
+      const random = seeded(7);
+      const { result, rerender } = renderHook(
+        ({ step, orientations }) =>
+          useSampleCycle(
+            orientations,
+            orientations.length > 0 ? FIRST : undefined,
+            step,
+            random,
+          ),
+        {
+          initialProps: {
+            step: 0,
+            orientations: [] as QuizCatalogueOrientation[],
+          },
+        },
+      );
+
+      expect(result.current).toEqual([]);
+
+      rerender({ step: 0, orientations: ORIENTATIONS });
+
+      expect(result.current).toEqual([
+        {
+          id: 0,
+          orientation: FIRST,
+          confidence: SAMPLE_CONFIDENCE,
+          motion: "none",
+        },
+      ]);
+      expect(fetched).toHaveLength(1);
+      expect(fetched[0]).not.toBe(FIRST.imageUrl);
+
+      rerender({ step: 1, orientations: ORIENTATIONS });
+
+      expect(result.current.map(({ motion }) => motion)).toEqual([
+        "leave",
+        "enter",
+      ]);
+      expect(result.current[1].orientation).not.toBe(FIRST);
+    });
+  });
+
   describe("given no first example", () => {
     it("draws nothing, whatever the step", () => {
       const { result, rerender } = renderCycle(seeded(7), { first: null });

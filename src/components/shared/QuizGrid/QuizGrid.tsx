@@ -1,5 +1,6 @@
 import { QuizCard } from "@/components/shared/QuizCard/QuizCard";
 import { PHONE_MEDIA_QUERY } from "@/constants/layout";
+import { QUIZ_GRID_CLASS_NAME } from "@/constants/quiz-card";
 import { useMediaQuery } from "@/utils/dom/useMediaQuery";
 import { useIsHydrated } from "@/utils/router/useIsHydrated";
 
@@ -30,7 +31,7 @@ export const QuizGrid = ({
     : PREHYDRATION_LAYOUTS;
 
   return (
-    <ul className="grid w-full grid-cols-1 gap-2 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
+    <ul className={QUIZ_GRID_CLASS_NAME}>
       {quizzes.map((quiz) => (
         <li key={quiz.slug} className="min-w-0">
           {cards.map((card) => (

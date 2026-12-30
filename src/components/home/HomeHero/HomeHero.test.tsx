@@ -1,8 +1,11 @@
-import { act, fireEvent, screen } from "@testing-library/react";
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { HOME_HERO_SAMPLE_SLIDE_MS } from "@/constants/home";
+import { MOTION_DURATION_MS } from "@/constants/motion";
 import { setMotionPaused } from "@/utils/motion/setMotionPaused";
 import { storeSurveyRecord } from "@/utils/survey/session/hasStartedSurvey.fixtures";
 import { createCatalogueQuiz } from "@/utils/vitest/createCatalogueQuiz";
@@ -52,6 +55,16 @@ const renderHero = (quiz = createCatalogueQuiz({ slug: "qt-2025" })) =>
       <HomeHero quiz={quiz} />
     </MemoryRouter>,
   );
+
+const toHero = (isLoading: boolean) => (
+  <I18nProvider i18n={i18n}>
+    <MemoryRouter>
+      <HomeHero
+        quiz={isLoading ? undefined : createCatalogueQuiz({ slug: "qt-2025" })}
+      />
+    </MemoryRouter>
+  </I18nProvider>
+);
 
 const getTrack = () => screen.getByTestId("quiz-orientation-track");
 const getSampleNames = () =>
@@ -270,6 +283,53 @@ describe("<HomeHero />", () => {
       act(() => vi.advanceTimersByTime(20_000));
 
       expect(getSampleNames()).toEqual(["Zielony postępowiec"]);
+    });
+  });
+
+  describe("while the quiz is read", () => {
+    it("holds the places of its text, its example and its orientations, and offers no quiz", () => {
+      render(toHero(true));
+
+      expect(
+        screen.getByTestId("home-hero-intro-skeleton"),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+      expect(screen.queryByRole("link")).not.toBeInTheDocument();
+      expect(
+        screen.getByTestId("home-hero-sample-skeleton"),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByTestId("skeleton-orientation-row"),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("figure")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("when the quiz arrives", () => {
+    it("shows its text, its example and its orientations at once and drops their shapes after the fade", () => {
+      const { rerender } = render(toHero(true));
+
+      rerender(toHero(false));
+
+      expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: "Rozpocznij quiz" }),
+      ).toBeInTheDocument();
+      expect(screen.getByRole("figure")).toBeInTheDocument();
+      expect(getSampleNames()).toEqual(["Zielony postępowiec"]);
+      expect(screen.getByTestId("quiz-orientation-row")).toBeInTheDocument();
+
+      act(() => vi.advanceTimersByTime(MOTION_DURATION_MS));
+
+      expect(
+        screen.queryByTestId("home-hero-intro-skeleton"),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByTestId("home-hero-sample-skeleton"),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByTestId("skeleton-orientation-row"),
+      ).not.toBeInTheDocument();
     });
   });
 

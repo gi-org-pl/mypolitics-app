@@ -8,6 +8,11 @@ import {
   MOTION_AMBIENT_DURATION_MS,
 } from "@/constants/motion";
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
+import {
+  QUIZ_EXAMPLES_CLASS_NAME,
+  QUIZ_EXAMPLES_COLUMN_CLASS_NAME,
+  QUIZ_EXAMPLES_HEADING_CLASS_NAME,
+} from "@/constants/quiz-landing-layout";
 import { useMediaQuery } from "@/utils/dom/useMediaQuery";
 
 import { QuizBackground } from "../QuizBackground/QuizBackground";
@@ -47,7 +52,7 @@ export const QuizExampleResults = ({
   if (active === undefined) return null;
 
   return (
-    <section className="relative w-full overflow-hidden py-16 md:py-28">
+    <section className={QUIZ_EXAMPLES_CLASS_NAME}>
       <QuizBackground
         slug={slug}
         colors={colors}
@@ -55,16 +60,13 @@ export const QuizExampleResults = ({
         textRef={headingRef}
       />
       <div
-        className={`${QUIZ_LANDING_CONTAINER_CLASS_NAME} flex flex-col items-center gap-8 md:gap-10`}
+        className={`${QUIZ_LANDING_CONTAINER_CLASS_NAME} ${QUIZ_EXAMPLES_COLUMN_CLASS_NAME}`}
       >
-        <h2
-          ref={headingRef}
-          className="text-center font-(family-name:--font-family-poppins) text-[28px] leading-9 font-bold text-gi-primary md:text-[40px] md:leading-12"
-        >
+        <h2 ref={headingRef} className={QUIZ_EXAMPLES_HEADING_CLASS_NAME}>
           {heading ?? <Trans>Tak może wyglądać Twój wynik</Trans>}
         </h2>
         <div
-          className="flex w-full flex-col items-center gap-8 md:gap-10"
+          className={`w-full ${QUIZ_EXAMPLES_COLUMN_CLASS_NAME}`}
           onPointerEnter={() => setIsPointerIn(true)}
           onPointerLeave={() => setIsPointerIn(false)}
           onFocus={() => setIsFocusIn(true)}

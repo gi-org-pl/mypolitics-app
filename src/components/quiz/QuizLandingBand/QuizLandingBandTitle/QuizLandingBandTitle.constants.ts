@@ -1,5 +1,7 @@
 import { msg } from "@lingui/core/macro";
 
+import { QUIZ_BAND_TITLE_CLASS_NAME } from "@/constants/quiz-landing-layout";
+
 import type { QuizLandingBandTitleSize } from "./QuizLandingBandTitle.types";
 
 // The heading of a quiz the API sends without a name and that has no logo, so
@@ -15,7 +17,7 @@ export const QUIZ_NAME_FALLBACK = msg`Quiz myPolitics`;
 // capitals of that name.
 export const TITLE_TEXT_CLASS_NAMES: Record<QuizLandingBandTitleSize, string> =
   {
-    hero: "text-4xl leading-11 md:text-[56px] md:leading-16",
+    hero: QUIZ_BAND_TITLE_CLASS_NAME,
     slim: "text-lg leading-6 md:text-2xl md:leading-8",
   };
 
