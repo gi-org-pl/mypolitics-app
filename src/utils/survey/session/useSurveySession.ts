@@ -129,6 +129,8 @@ export const useSurveySession = (survey: Survey): SurveySessionApi => {
         }
       },
       answerDemographicsCheck: (isConfirmed) => {
+        if (store.getState().phase !== "demographics-check") return;
+
         bindSessionAction(store, survey, openSessionDemographics)();
 
         if (!isConfirmed) {

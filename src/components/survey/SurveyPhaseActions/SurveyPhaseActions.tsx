@@ -24,7 +24,7 @@ export const SurveyPhaseActions = ({
     : undefined;
 
   return (
-    <div className="flex w-full flex-wrap items-center justify-center">
+    <div className="flex w-full flex-wrap items-center justify-center gap-x-4">
       <Button
         type="primary"
         variant="primary"

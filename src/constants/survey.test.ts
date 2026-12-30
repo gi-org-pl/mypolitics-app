@@ -44,6 +44,7 @@ describe("the constants of the survey session", () => {
         "checkpoints",
         "probe-offer",
         "probe",
+        "demographics-check",
         "demographics",
         "email-capture",
         "results-calculation",

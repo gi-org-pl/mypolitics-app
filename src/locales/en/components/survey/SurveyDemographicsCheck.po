@@ -10,5 +10,5 @@ msgstr ""
 msgid "Czy to nadal Twoje dane?"
 msgstr "Are these details still yours?"
 
-msgid "Wyślemy je z odpowiedziami z quizu i z badania."
+msgid "Wyślemy je z odpowiedziami z quizu i z badania."
 msgstr "We will send them with your answers to the quiz and the study."

@@ -369,7 +369,7 @@ describe("useSurveySession()", () => {
       const { session: nextSession, ...nextActions } = result.current;
 
       expect(nextSession).not.toBe(session);
-      expect(Object.keys(actions)).toHaveLength(25);
+      expect(Object.keys(actions)).toHaveLength(26);
 
       for (const [name, action] of Object.entries(actions)) {
         expect(nextActions[name as keyof typeof actions]).toBe(action);
@@ -827,6 +827,17 @@ describe("useSurveySession()", () => {
         areDemographicsGiven: true,
         demographics: COMPLETE,
       });
+    });
+
+    it("keeps them when they are refused in a phase that did not ask", () => {
+      rememberDemographics(COMPLETE);
+      const { result } = renderSession(createQuiz());
+      const { phase } = result.current.session;
+
+      act(() => result.current.answerDemographicsCheck(false));
+
+      expect(result.current.session.phase).toBe(phase);
+      expect(readRememberedDemographics()).toEqual(COMPLETE);
     });
 
     it("asks again at the next quiz after a skip", () => {

@@ -31,7 +31,9 @@ export const SurveyDemographicsCheck = ({
       </div>
       <hr className="-mb-px border-gi-dark-gray/10" />
       <p className="font-(family-name:--font-family-poppins) text-base leading-[19px] wrap-break-word">
-        <Trans>Wyślemy je z odpowiedziami z quizu i z badania.</Trans>
+        <Trans>
+          Wyślemy je z&nbsp;odpowiedziami z&nbsp;quizu i&nbsp;z&nbsp;badania.
+        </Trans>
       </p>
       <dl className="grid grid-cols-2 gap-x-2 gap-y-4 rounded-xl bg-white p-4 text-gi-dark-gray">
         {DEMOGRAPHICS_FIELDS.map(({ id, name, width }) => (
