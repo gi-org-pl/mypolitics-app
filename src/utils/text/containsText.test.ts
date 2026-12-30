@@ -14,6 +14,13 @@ describe("containsText()", () => {
       expect(containsText("ŚWIATOPOGLĄD", "światopogląd")).toBe(true);
     });
 
+    it("ignores diacritics, in the search and in the text", () => {
+      expect(containsText("Quiz Tożsamościowy", "tożsamość")).toBe(true);
+      expect(containsText("Quiz Tożsamościowy", "tozsamosc")).toBe(true);
+      expect(containsText("Łódź", "lodz")).toBe(true);
+      expect(containsText("lodz", "Łódź")).toBe(true);
+    });
+
     it("ignores the space around the search", () => {
       expect(containsText("Wolny rynek", "  rynek ")).toBe(true);
     });

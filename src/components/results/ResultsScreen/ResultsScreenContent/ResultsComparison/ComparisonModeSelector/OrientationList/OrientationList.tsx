@@ -17,7 +17,7 @@ import type {
 // each group under the quiz's own name of it when there is one;
 // with the choices given, each row says the agreement a comparison would
 // give, the closest first within its group. The search narrows the list by
-// name, ignoring letter case; it is kept only while the list is shown.
+// name; it is kept only while the list is shown.
 // Picking an orientation starts the comparison at once.
 //
 // A search that leaves nothing to list says so in a line, as the list of

@@ -1,7 +1,6 @@
 import { ADMIN_QUIZ_TABS } from "@/constants/admin-quizzes";
 import type { AdminQuizEntry, AdminQuizFilters } from "@/types/admin-quizzes";
 import { containsText } from "@/utils/text/containsText";
-import { toSearchText } from "@/utils/text/toSearchText";
 
 import { getAdminQuizGaps } from "./getAdminQuizGaps";
 
@@ -25,9 +24,7 @@ export const matchesAdminQuizFilters = (
   ADMIN_QUIZ_TABS.some(
     ({ value, statuses }) => value === tab && statuses.includes(quiz.status),
   ) &&
-  [quiz.title, ...quiz.slugs].some((text) =>
-    containsText(toSearchText(text), toSearchText(query)),
-  ) &&
+  [quiz.title, ...quiz.slugs].some((text) => containsText(text, query)) &&
   hasChosen(topics, quiz.topics) &&
   hasChosen(specialTags, quiz.specialTags) &&
   hasChosen(types, quiz.type ? [quiz.type] : []) &&
