@@ -1,5 +1,5 @@
 import { i18n } from "@lingui/core";
-import { act, fireEvent, screen } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -111,7 +111,7 @@ describe("SignInFlowSignUp", () => {
 
       register();
       await screen.findByRole("alert");
-      expect(api.reset).toHaveBeenCalledWith("widget-1");
+      await waitFor(() => expect(api.reset).toHaveBeenCalledWith("widget-1"));
       act(() => widget.callback("token-2"));
 
       expect(screen.getByRole("alert")).toHaveTextContent(
