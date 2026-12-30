@@ -223,6 +223,30 @@ export const SCENE_TRAITS: ResolvedModuleOf<"traits"> = {
   earnedIds: ["Rowerem przez cały rok"],
 };
 
+// More traits than the picker shows at once, one with a long name.
+export const MANY_TRAITS: ResolvedModuleOf<"traits"> = {
+  ...SCENE_TRAITS,
+  id: "scene-many-traits",
+  traits: [
+    ...SCENE_TRAITS.traits,
+    createEntry("Nocny marek", 0, "#8443e9", "fa-crown").orientation,
+    createEntry(
+      "Osoba, która zna po imieniu wszystkich z klatki schodowej",
+      0,
+      "#b57459",
+      "fa-check-to-slot",
+    ).orientation,
+    createEntry("Pierwszy na pikniku", 0, "#2f9e44", "fa-feather").orientation,
+    createEntry("Zbieracz deszczówki", 0, "#1976be", "fa-gears").orientation,
+    createEntry("Obrońca starych drzew", 0, "#2f9e44", "fa-church").orientation,
+    createEntry("Czytelnik rozkładów jazdy", 0, "#c0632b", "fa-gears")
+      .orientation,
+    createEntry("Ranny ptaszek", 0, "#2f80ed", "fa-feather").orientation,
+    createEntry("Złota rączka", 0, "#c0632b", "fa-gears").orientation,
+    createEntry("Królowa działek", 0, "#8443e9", "fa-crown").orientation,
+  ],
+};
+
 export const SCENE_MULTI_AXIS: ResolvedModuleOf<"multi_axis"> = {
   type: "multi_axis",
   id: "scene-multi-axis",

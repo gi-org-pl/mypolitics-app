@@ -1,9 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { POINT_FLIGHT_DURATION_MS } from "@/constants/motion";
 import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 import { PointThrow } from "./PointThrow";
-import { FLIGHT_GAP_MS, FLIGHT_MS } from "./PointThrow.constants";
+import { FLIGHT_GAP_MS } from "./PointThrow.constants";
 import type { Toss } from "./PointThrow.types";
 
 const TOSS: Toss = {
@@ -48,7 +49,10 @@ describe("<PointThrow />", () => {
       expect(layer.children).toHaveLength(2);
       expect(layer).toHaveAttribute("aria-hidden", "true");
       expect(animate.mock.calls.map(([, options]) => options)).toEqual([
-        expect.objectContaining({ duration: FLIGHT_MS, delay: 0 }),
+        expect.objectContaining({
+          duration: POINT_FLIGHT_DURATION_MS,
+          delay: 0,
+        }),
         expect.objectContaining({ delay: FLIGHT_GAP_MS }),
       ]);
     });

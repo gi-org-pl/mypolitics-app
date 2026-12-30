@@ -7,16 +7,53 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Komplet punktów - cecha zdobyta."
-msgstr "All the points - the trait is won."
+msgid "Nie masz tej cechy"
+msgstr "You don't have this trait"
 
-#. placeholder {0}: short.length
-msgid "{0, plural, one {Brakuje kompletu w # pytaniu} few {Brakuje kompletu w # pytaniach} many {Brakuje kompletu w # pytaniach} other {Brakuje kompletu w # pytania}}, więc cechy nie ma."
-msgstr "{0, plural, one {# question is short of points} other {# questions are short of points}}, so there is no trait."
+msgid "Komplet daje: {best}"
+msgstr "All the points come with: {best}"
 
-msgid "Cecha wymaga kompletu punktów w każdym swoim pytaniu."
-msgstr "A trait takes all the points in each of its questions."
+msgid "{name}: komplet punktów w {full} z {total} pytań"
+msgstr "{name}: all the points in {full} of {total} questions"
 
-#. placeholder {0}: full.length
-msgid "{name}: komplet punktów w {0} z {count} pytań"
-msgstr "{name}: all the points in {0} of {count} questions"
+msgid "Cechy"
+msgstr "Traits"
+
+msgid "Cecha"
+msgstr "Trait"
+
+msgid "Ten wynik nie ma zapisanych odpowiedzi."
+msgstr "This result has no saved answers."
+
+msgid "Z kompletem punktów"
+msgstr "With all the points"
+
+msgid "Ten wynik ma tę cechę"
+msgstr "This result has this trait"
+
+msgid "Bez kompletu punktów"
+msgstr "Short of all the points"
+
+msgid "{name}, jest"
+msgstr "{name}, present"
+
+msgid "{total, plural, one {Komplet jest w {full} z # pytania.} few {Komplet jest w {full} z # pytań.} many {Komplet jest w {full} z # pytań.} other {Komplet jest w {full} z # pytań.}}"
+msgstr "{total, plural, one {All the points came in {full} of # question.} other {All the points came in {full} of # questions.}}"
+
+msgid "{total, plural, one {Masz go w {full} z # pytaniu.} few {Masz go w {full} z # pytaniach.} many {Masz go w {full} z # pytaniach.} other {Masz go w {full} z # pytaniach.}}"
+msgstr "{total, plural, one {You have them in {full} of # question.} other {You have them in {full} of # questions.}}"
+
+msgid "Cecha wymaga kompletu punktów w każdym pytaniu."
+msgstr "A trait takes all the points in every question."
+
+msgid "Ten wynik nie ma tej cechy"
+msgstr "This result does not have this trait"
+
+msgid "{points} z {maximum} pkt"
+msgstr "{points} of {maximum} pts"
+
+msgid "{name}, nie ma"
+msgstr "{name}, not present"
+
+msgid "Masz tę cechę"
+msgstr "You have this trait"

@@ -5,6 +5,7 @@ import { SceneDialog } from "@/components/results/SceneDialog/SceneDialog";
 import { useOpeningCount } from "@/utils/module-scene/useOpeningCount";
 import { toTrimmedText } from "@/utils/text/toTrimmedText";
 import { ModuleExplanation } from "./ModuleExplanation/ModuleExplanation";
+import { STILL_SCENE_TYPES } from "./ModuleInfoDialog.constants";
 import type { ModuleInfoDialogProps } from "./ModuleInfoDialog.types";
 import { getModuleExplanation } from "./utils/getModuleExplanation";
 import { useModuleScene } from "./utils/useModuleScene";
@@ -36,6 +37,7 @@ export const ModuleInfoDialog = ({
       descriptionId={descriptionId}
       note={description}
       isWide={Boolean(Scene)}
+      isStill={STILL_SCENE_TYPES.has(module.type)}
       isOpen={isOpen}
       onClose={onClose}
     >

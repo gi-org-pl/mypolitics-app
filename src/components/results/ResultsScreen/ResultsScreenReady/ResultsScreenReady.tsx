@@ -2,7 +2,9 @@ import { useMemo, useState } from "react";
 
 import type { ResultsTab } from "@/components/results/ResultsHeader/ResultsHeader.types";
 import { QuizVoiceContext } from "@/utils/module-scene/quizVoiceContext";
+import { ResultSourceContext } from "@/utils/module-scene/resultSourceContext";
 import { toQuizVoice } from "@/utils/module-scene/toQuizVoice";
+import { useResultSource } from "@/utils/module-scene/useResultSource";
 import { getShortResults } from "@/utils/short-results/getShortResults";
 import { isShortResultsEmpty } from "@/utils/short-results/isShortResultsEmpty";
 
@@ -15,14 +17,15 @@ import type { ResultsScreenReadyProps } from "./ResultsScreenReady.types";
 // the short results while the results are shown, also to somebody who follows
 // a link to them, since the picture names nobody; a result the short card has
 // nothing of has none. The quiz is also the one whose words the modules
-// carry.
+// carry, and its answers are what they explain themselves with.
 export const ResultsScreenReady = (props: ResultsScreenReadyProps) => {
-  const { survey, resolved, linkPeople } = props;
+  const { survey, result, resolved, linkPeople } = props;
   const [activeTab, setActiveTab] = useState<ResultsTab>(
     resolved.header && linkPeople ? "comparison" : "results",
   );
   const shortResults = useMemo(() => getShortResults(resolved), [resolved]);
   const voice = useMemo(() => toQuizVoice(survey), [survey]);
+  const source = useResultSource(survey, result);
   const hasPicture =
     activeTab === "results" && !isShortResultsEmpty(shortResults);
 
@@ -32,11 +35,13 @@ export const ResultsScreenReady = (props: ResultsScreenReadyProps) => {
       shortResults={hasPicture ? shortResults : undefined}
     >
       <QuizVoiceContext value={voice}>
-        <ResultsScreenContent
-          {...props}
-          activeTab={activeTab}
-          onTabChange={setActiveTab}
-        />
+        <ResultSourceContext value={source}>
+          <ResultsScreenContent
+            {...props}
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+          />
+        </ResultSourceContext>
       </QuizVoiceContext>
     </ResultsScreenFrame>
   );
