@@ -1021,6 +1021,39 @@ describe("<ResultsComparison />", () => {
       ).toBeVisible();
     });
 
+    it("names the identifier to hand over as the one of this result, not the viewer's", async () => {
+      renderOthers();
+
+      expect(
+        screen.getByRole("group", { name: "Identyfikator tego wyniku" }),
+      ).toHaveTextContent(TAKER_ID);
+
+      await compareWithFriend();
+      fireEvent.click(screen.getByRole("button", { name: "Dodaj osobę" }));
+
+      expect(
+        screen.getByRole("group", { name: "Identyfikator tego wyniku" }),
+      ).toHaveTextContent(TAKER_ID);
+    });
+
+    it("refuses the identifier of the page as a result already in the comparison, before one starts and in it", async () => {
+      renderOthers();
+      enterId(TAKER_ID);
+
+      expect(
+        screen.getByText("Ten wynik jest już w porównaniu."),
+      ).toBeVisible();
+      expect(getResultMock).not.toHaveBeenCalled();
+
+      await compareWithFriend();
+      fireEvent.click(screen.getByRole("button", { name: "Dodaj osobę" }));
+      enterId(TAKER_ID);
+
+      expect(
+        screen.getByText("Ten wynik jest już w porównaniu."),
+      ).toBeVisible();
+    });
+
     it("offers the viewer to join", async () => {
       renderOthers();
       await compareWithFriend();

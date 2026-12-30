@@ -147,8 +147,8 @@ export const useResultsComparison = ({
   );
   const enterId = useCallback(
     (text: string) =>
-      setState((current) => enterFriendId(current, text, result.id)),
-    [result.id],
+      setState((current) => enterFriendId(current, text, result.id, isOwn)),
+    [result.id, isOwn],
   );
   const pickOrientation = useCallback(
     (orientationId: string) =>

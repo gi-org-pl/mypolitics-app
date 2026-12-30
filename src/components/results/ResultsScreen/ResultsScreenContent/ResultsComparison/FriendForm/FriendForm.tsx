@@ -1,6 +1,8 @@
 import { Input } from "@gi-org-pl/athena";
 import { useLingui } from "@lingui/react/macro";
-import { useId } from "react";
+import { use, useId } from "react";
+
+import { ResultSourceContext } from "@/utils/module-scene/resultSourceContext";
 
 import {
   FIELD_BORDER_CLASS_NAME,
@@ -16,6 +18,7 @@ import { FriendFormNotice } from "./FriendFormNotice/FriendFormNotice";
 
 // How a taker is paired with a friend: the identifier of their own result, to
 // copy and hand over, and a field for the identifier the friend handed them.
+// On the result of somebody else the first is named as the one of this result.
 // Nothing is looked up by name, and the field is all there is: the result is
 // asked for as soon as the text is an identifier, with no button to press.
 //
@@ -33,7 +36,8 @@ export const FriendForm = ({
   onFriendIdChange,
 }: FriendFormProps) => {
   const { t } = useLingui();
-  const ownLabelId = useId();
+  const isOfSomebodyElse = use(ResultSourceContext)?.isOwn === false;
+  const resultLabelId = useId();
   const fieldId = useId();
   const noticeId = useId();
   const isError = IS_NOTICE_ERROR[notice];
@@ -43,11 +47,13 @@ export const FriendForm = ({
     <div className="flex w-full min-w-0 flex-col rounded-2xl border border-gi-dark-ash">
       <div
         role="group"
-        aria-labelledby={ownLabelId}
+        aria-labelledby={resultLabelId}
         className={PART_CLASS_NAME}
       >
-        <p id={ownLabelId} className={LABEL_CLASS_NAME}>
-          {t`Mój identyfikator wyników`}
+        <p id={resultLabelId} className={LABEL_CLASS_NAME}>
+          {isOfSomebodyElse
+            ? t`Identyfikator tego wyniku`
+            : t`Mój identyfikator wyników`}
         </p>
         <FriendFormIdentifier identifier={resultId} />
       </div>

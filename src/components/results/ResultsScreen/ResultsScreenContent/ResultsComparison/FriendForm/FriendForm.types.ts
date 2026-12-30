@@ -15,7 +15,7 @@ export const FriendNotice = {
 export type FriendNotice = (typeof FriendNotice)[keyof typeof FriendNotice];
 
 export interface FriendFormProps {
-  resultId: string; // the identifier of the taker's own result, to hand to the friend
+  resultId: string; // the identifier of the result of the page, to hand to the friend
   friendId: string; // the text of the field, as typed
   notice: FriendNotice;
   onFriendIdChange: (text: string) => void;
