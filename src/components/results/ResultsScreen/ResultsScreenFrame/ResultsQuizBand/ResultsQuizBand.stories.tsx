@@ -28,7 +28,7 @@ const meta = {
   args: {
     background: { slug: "qt-2025", colors: COLORS },
     name: "Quiz Tożsamościowy",
-    start: { type: "survey", slug: "qt-2025" },
+    start: { slug: "qt-2025" },
     shortResults: noCompassShortResults,
     fileName: "mypolitics.png",
   },
@@ -45,7 +45,7 @@ export const WithLogo: Story = {
     background: { slug: "wyborczy-2023", colors: COLORS },
     name: "Wyborczy 2023",
     logo: { url: wyborczyLogo, name: msg`Wyborczy 2023` },
-    start: { type: "survey", slug: "wyborczy-2023" },
+    start: { slug: "wyborczy-2023" },
   },
 };
 
@@ -54,7 +54,7 @@ export const LongName: Story = {
   args: {
     background: { slug: "moj-quiz-o-gospodarce", colors: COLORS },
     name: "Mój quiz o gospodarce, światopoglądzie i polityce lokalnej",
-    start: { type: "survey", slug: "moj-quiz-o-gospodarce" },
+    start: { slug: "moj-quiz-o-gospodarce" },
   },
 };
 

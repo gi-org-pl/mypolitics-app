@@ -3,7 +3,7 @@ import { MemoryRouter } from "react-router";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import { EDU_SCENARIOS } from "@/constants/edu";
-import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
+import { QUIZ_CATALOGUE } from "@/utils/vitest/quizCatalogue.fixtures";
 
 import { EduScenarios } from "./EduScenarios";
 

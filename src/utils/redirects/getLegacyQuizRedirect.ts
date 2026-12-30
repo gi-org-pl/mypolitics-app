@@ -3,7 +3,6 @@ import {
   LEGACY_LANGUAGE_PREFIXES,
   LEGACY_QUIZ_REDIRECTS,
 } from "@/constants/redirects";
-import { isAppQuizSlug } from "@/utils/quiz-slugs/isAppQuizSlug";
 
 const TARGETS = new Map(
   LEGACY_QUIZ_REDIRECTS.flatMap(({ legacySlug, legacyId, slug }) =>
@@ -45,9 +44,7 @@ export const getLegacyQuizRedirect = (pathname: string) => {
 
     if (slug !== undefined) return PATHS.quiz(slug);
 
-    return match[1].toLowerCase() === "surveys" &&
-      LEGACY_DATABASE_ID.test(key) &&
-      !isAppQuizSlug(key)
+    return match[1].toLowerCase() === "surveys" && LEGACY_DATABASE_ID.test(key)
       ? PATHS.quizzes
       : undefined;
   } catch {

@@ -1,22 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { getTemporaryQuizSurvey } from "@/services/api/client/getTemporaryQuizSurvey";
-import { TEMPORARY_MOCKED_QUIZZES } from "@/services/api/temporary-quiz-data/mocked-quizzes";
-import { SurveyLoadStatus, type SurveyQuestion } from "@/types/survey";
+import type { SurveyQuestion } from "@/types/survey";
 
 import { isKnowledgeQuiz } from "./isKnowledgeQuiz";
-
-// The quizzes the app holds data for that ask what the taker knows, with the
-// way each scores it. Every other one asks what the taker thinks.
-const KNOWLEDGE_QUIZZES = [
-  "civil-defence-in-a-crisis", // right and wrong
-  "do-you-know-poland", // right
-  "small-gesture-big-change", // right and wrong
-  "us-states", // right
-  "witkacy-uncovered", // right and wrong
-  "world-leaders", // right
-  "youth-councillor-in-practice", // right and wrong
-];
 
 // A question by what each of its answers scores for.
 const createQuestion = (
@@ -111,24 +97,6 @@ describe("isKnowledgeQuiz()", () => {
           questions: [createQuestion("q1", [["right"], []], 0)],
         }),
       ).toBe(false);
-    });
-  });
-
-  describe("given the quizzes the app holds data for", () => {
-    it("finds those that check knowledge, and no other", async () => {
-      const found: string[] = [];
-
-      for (const slug of Object.keys(TEMPORARY_MOCKED_QUIZZES)) {
-        const load = await getTemporaryQuizSurvey(slug, "pl");
-
-        if (load.status !== SurveyLoadStatus.Ready) {
-          throw new Error(`The temporary data of ${slug} cannot be read`);
-        }
-
-        if (isKnowledgeQuiz(load.survey)) found.push(slug);
-      }
-
-      expect(found.sort()).toEqual(KNOWLEDGE_QUIZZES);
     });
   });
 });

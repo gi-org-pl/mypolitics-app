@@ -1,28 +1,34 @@
 import { describe, expect, it } from "vitest";
 
 import { readSurvey } from "@/services/api/utils/survey/readSurvey";
+import { presidentialQuizSurvey } from "@/services/api/utils/survey/readSurvey.fixtures";
 import { SurveyLoadStatus } from "@/types/survey";
 
-import presidentialExport from "./api-prezydencki2025.json";
 import {
   TEMPORARY_RESULT_MODULE_LISTS,
   TEMPORARY_RESULT_MODULE_ORIENTATIONS,
 } from "./index";
-import { EARLIER_PRESIDENTIAL_ORIENTATIONS } from "./result-module-orientations.fixtures";
+import {
+  EARLIER_PRESIDENTIAL_ORIENTATIONS,
+  LATEST_PRESIDENTIAL_ORIENTATIONS,
+} from "./result-module-orientations.fixtures";
 import {
   PRESIDENTIAL_SLUG,
   PRESIDENTIAL_SURVEY_ID,
 } from "./result-modules.fixtures";
 
-const latest = presidentialExport.surveys.pl;
-
 // The presidential quiz with the orientations of one of its versions, read as
 // the app reads the survey a result names.
 const read = (
   surveyId: string,
-  orientations: unknown = latest.orientations,
+  orientations: unknown = LATEST_PRESIDENTIAL_ORIENTATIONS,
 ) => {
-  const result = readSurvey({ ...latest, orientations }, [], surveyId, "pl");
+  const result = readSurvey(
+    { ...presidentialQuizSurvey, orientations },
+    [],
+    surveyId,
+    "pl",
+  );
 
   if (result.status !== SurveyLoadStatus.Ready)
     throw new Error("the presidential quiz was not read");

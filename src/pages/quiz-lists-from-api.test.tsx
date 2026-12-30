@@ -9,10 +9,11 @@ import { AuthDialogProvider } from "@/components/shared/AuthDialogProvider/AuthD
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
 import { apiClient } from "@/services/api/client/apiClient";
 import { getQuizCatalogue } from "@/services/api/client/getQuizCatalogue";
-import quizList from "@/services/api/temporary-quiz-data/quiz-list.json";
-import { withMockQuizList } from "@/services/api/utils/mock/withMockQuizList";
-import { identityQuizProject } from "@/services/api/utils/project/readProject.fixtures";
-import type { QuizListPageProps } from "@/types/quiz-catalogue";
+import {
+  identityQuizProject,
+  presidentialQuizProject,
+} from "@/services/api/utils/project/readProject.fixtures";
+import type { QuizListEntry, QuizListPageProps } from "@/types/quiz-catalogue";
 import type { QuizCatalogueStore } from "@/utils/quiz-list/createQuizCatalogueStore";
 import { createQuizCatalogueStore } from "@/utils/quiz-list/createQuizCatalogueStore";
 import { createApiReply } from "@/utils/vitest/api/createApiReply";
@@ -65,7 +66,10 @@ const answerWith = (tags: string[], slug = "brand-new"): AxiosAdapter =>
 const realAdapter = apiClient.defaults.adapter;
 
 // Opens a page with the quizzes its build knew, none of them the new one.
-const openPage = (Page: ComponentType<QuizListPageProps>) => {
+const openPage = (
+  Page: ComponentType<QuizListPageProps>,
+  built: QuizListEntry[] = getPreparedQuizEntries(),
+) => {
   const client = createFakeAuthClient({
     getSession: vi.fn().mockResolvedValue(null),
   });
@@ -74,7 +78,7 @@ const openPage = (Page: ComponentType<QuizListPageProps>) => {
     <MemoryRouter>
       <AuthSessionProvider client={client}>
         <AuthDialogProvider>
-          <Page loaderData={getPreparedQuizEntries()} />
+          <Page loaderData={built} />
         </AuthDialogProvider>
       </AuthSessionProvider>
     </MemoryRouter>,
@@ -96,17 +100,9 @@ describe("a quiz published and tagged after the site was built", () => {
     apiClient.defaults.adapter = realAdapter;
   });
 
-  // A build without the mocks has the API's list alone, the development site
-  // adds the prepared quizzes to it.
-  describe.each<[string, (adapter: AxiosAdapter) => AxiosAdapter]>([
-    ["without the mocks", (adapter) => adapter],
-    [
-      "with the mocks",
-      (adapter) => withMockQuizList(adapter, quizList, { isOffline: false }),
-    ],
-  ])("given a build %s", (_, toAdapter) => {
+  describe("given the tag of a list", () => {
     const answer = (tags: string[], slug?: string) => {
-      apiClient.defaults.adapter = toAdapter(answerWith(tags, slug));
+      apiClient.defaults.adapter = answerWith(tags, slug);
     };
 
     it("joins the quizzes of the home page", async () => {
@@ -150,7 +146,7 @@ describe("a quiz published and tagged after the site was built", () => {
       ).toHaveAttribute("href", "/quizzes/brand-new");
     });
 
-    it("takes the place of the built-in quiz with the same address", async () => {
+    it("takes the place of the quiz the build knew at the same address", async () => {
       answer(["listing"], "filozoficzny");
       openPage(QuizListPage);
 
@@ -208,5 +204,83 @@ describe("a quiz published and tagged after the site was built", () => {
       ).toHaveAttribute("href", "/surveys/qt-2025");
       expect(screen.getAllByText("3 pytania")).not.toHaveLength(0);
     });
+  });
+});
+
+describe("a site whose API has only the quizzes of the app's projects", () => {
+  const toRoutes = (
+    { id, latestSurveyId }: typeof identityQuizProject,
+    title: string,
+    orientation: object,
+  ) => ({
+    [`GET /v1/project/${id}`]: createApiReply(200, { id, latestSurveyId }),
+    [`GET /v1/survey/${latestSurveyId}`]: createApiReply(200, {
+      ...DETAILS,
+      id: latestSurveyId,
+      projectId: id,
+      title,
+      questions: [{}, {}, {}],
+      orientations: [{ ...DETAILS.orientations[0], ...orientation }],
+    }),
+  });
+  const PRESIDENTIAL = "Barometr Prezydencki 2025";
+  const NOT_FOUND = "Nie znaleźliśmy takiego quizu";
+
+  const getHeadings = () =>
+    screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+
+  beforeEach(async () => {
+    visit.store = createQuizCatalogueStore({
+      load: getQuizCatalogue,
+      loadSnapshot: async () => undefined,
+    });
+    apiClient.defaults.adapter = routeRequests({
+      "GET /v1/survey": createApiReply(200, []),
+      ...toRoutes(identityQuizProject, "Quiz Tożsamościowy", {}),
+      ...toRoutes(presidentialQuizProject, PRESIDENTIAL, {
+        type: "CANDIDATE",
+      }),
+    });
+  });
+
+  afterAll(() => {
+    apiClient.defaults.adapter = realAdapter;
+  });
+
+  it("fills the home page with both, and says of none that it was not found", async () => {
+    openPage(HomePage, await getQuizCatalogue("pl", async () => undefined));
+
+    const list = within(screen.getByRole("tabpanel"));
+
+    expect(
+      list.getByRole("link", { name: new RegExp(PRESIDENTIAL) }),
+    ).toHaveAttribute("href", "/quizzes/prezydencki2025");
+    expect(
+      within(screen.getByRole("region", { name: "Wyróżnione" })).getByRole(
+        "link",
+        { name: new RegExp(PRESIDENTIAL) },
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(NOT_FOUND)).not.toBeInTheDocument();
+  });
+
+  it("lists both on the page of all quizzes", async () => {
+    openPage(QuizListPage, await getQuizCatalogue("pl", async () => undefined));
+
+    expect(
+      within(screen.getByRole("tabpanel")).getAllByRole("link"),
+    ).toHaveLength(2);
+    expect(screen.queryByText(NOT_FOUND)).not.toBeInTheDocument();
+  });
+
+  it("leaves out the groups of the educational page that have no quiz", async () => {
+    openPage(EduPage, await getQuizCatalogue("pl", async () => undefined));
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Quizy edukacyjne" }),
+    ).toBeInTheDocument();
+    expect(getHeadings()).not.toContain("Quizy edukacyjne");
+    expect(getHeadings()).not.toContain("Quizy partnerów");
+    expect(screen.queryByText(/\d+ quiz/)).not.toBeInTheDocument();
   });
 });

@@ -1,9 +1,8 @@
 import { describe, expect, it } from "vitest";
-
-import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
 import { QUIZ_FINDER_QUESTIONS } from "@/constants/quiz-finder";
 import type { QuizFinderQuestion } from "@/types/quiz-finder";
 import { createCatalogueQuiz } from "@/utils/vitest/createCatalogueQuiz";
+import { QUIZ_CATALOGUE } from "@/utils/vitest/quizCatalogue.fixtures";
 
 import { getQuizFinderQuestions } from "./getQuizFinderQuestions";
 

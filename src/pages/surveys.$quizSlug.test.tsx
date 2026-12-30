@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { DEFAULT_LANGUAGE } from "@/constants/common";
 import { PATHS } from "@/constants/paths";
-import { QUIZ_PROJECT_IDS } from "@/constants/survey";
+import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
 import { createResult } from "@/services/api/client/createResult";
 import { findNewerSurveyId } from "@/services/api/client/findNewerSurveyId";
 import { getHeroQuizSlug } from "@/services/api/client/getHeroQuizSlug";

@@ -37,7 +37,7 @@ const meta = {
   },
   args: {
     slug: "qt-2025",
-    start: { type: "survey", slug: "qt-2025" },
+    start: { slug: "qt-2025" },
     survey: createSurvey({
       name: "Quiz Tożsamościowy",
       questions,

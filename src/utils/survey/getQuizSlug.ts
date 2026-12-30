@@ -1,4 +1,4 @@
-import { QUIZ_PROJECT_IDS } from "@/constants/survey";
+import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
 
 // The slug of the quiz a project is, by the map of slugs: the one entry whose
 // project it is. The API compares identifiers in lower case, and so does

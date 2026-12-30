@@ -3,7 +3,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { CLICK_ANIMATION_MS } from "@/components/survey/SurveyAnswer/SurveyAnswer.constants";
-import { QUIZ_CATALOGUE } from "@/constants/quiz-catalogue";
+import { QUIZ_CATALOGUE } from "@/utils/vitest/quizCatalogue.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { QuizFinder } from "./QuizFinder";

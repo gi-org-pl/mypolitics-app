@@ -26,12 +26,7 @@ const meta = {
   args: {
     slug: "qt-2025",
     colors: ["#945BA4", "#4EB96F", "#0092B8"],
-    action: (
-      <QuizStartLink
-        start={{ type: "survey", slug: "qt-2025" }}
-        appearance="light"
-      />
-    ),
+    action: <QuizStartLink start={{ slug: "qt-2025" }} appearance="light" />,
   },
 } satisfies Meta<typeof QuizClosingBand>;
 

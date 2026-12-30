@@ -17,6 +17,9 @@ import {
 /* `vite preview` serves the built app on this port by default. */
 const PORT = 4173;
 const BASE_URL = `http://localhost:${PORT}`;
+/* The tested build asks this stand-in instead of the API (`e2e/api`). */
+const API_PORT = 4174;
+const API_URL = `http://localhost:${API_PORT}/api`;
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -81,38 +84,39 @@ export default defineConfig({
     // },
   ],
 
-  /* Build the app and serve the build before starting the tests */
-  webServer: {
-    command: `yarn build && yarn preview --port ${PORT} --strictPort`,
-    /* The e-mail phase of the questionnaire exists only in a build that has
-       the address of its endpoint, and the stats chart checkpoint only in one
-       that has the address of the answer counts; Vite fixes both when the app
-       is built. The addresses are under the reserved `.test` domain: nothing
-       answers there, and the tests stand in for them. The mocks of whole
-       quizzes are on, as on the dev site: a mocked quiz is reachable only in
-       such a build, and every other request still goes to the network, where
-       the tests stand in for the API. One build serves every scenario; that
-       a build without the flag has none of the mocks is checked by the unit
-       tests of `QUIZ_PROJECT_IDS` and of the API client. */
-    env: {
-      VITE_RESULTS_EMAIL_URL: RESULT_LINK_ADDRESS,
-      VITE_ANSWER_COUNTS_URL: ANSWER_COUNTS_ADDRESS,
-      VITE_GTM_ID: E2E_GTM_ID,
-      VITE_QUIZ_MOCKS: "true",
-      // The pages are prerendered from the list of quizzes, which must not
-      // depend on what the API holds on the day of the run.
-      VITE_QUIZ_LIST_OFFLINE: "true",
-      // Every quiz of that list has its page, as on the dev site.
-      VITE_QUIZ_LIST_MIN: "1",
-      // The editor's pages exist only in a build with its flag, as on the
-      // dev site.
-      VITE_EDITOR: "true",
+  /* Playwright starts the servers one after another: the build prerenders its
+     pages from the lists of quizzes, so the stand-in for the API is up first. */
+  webServer: [
+    {
+      command: `node e2e/api/serveApi.mjs ${API_PORT}`,
+      url: `${API_URL}/v1/survey?tags=listing`,
+      reuseExistingServer: !process.env.CI,
     },
-    url: BASE_URL,
-    /* Locally, a preview that already answers on the port is reused: make sure
-       it serves this build. CI always builds and serves its own. */
-    reuseExistingServer: !process.env.CI,
-    /* The build writes a page and a share image for every quiz. */
-    timeout: 300_000,
-  },
+    /* Build the app and serve the build before starting the tests */
+    {
+      command: `yarn build && yarn preview --port ${PORT} --strictPort`,
+      /* The e-mail phase of the questionnaire exists only in a build that has
+         the address of its endpoint, and the stats chart checkpoint only in
+         one that has the address of the answer counts; Vite fixes both when
+         the app is built. The addresses are under the reserved `.test`
+         domain: nothing answers there, and the tests stand in for them. */
+      env: {
+        VITE_API_URL: API_URL,
+        VITE_RESULTS_EMAIL_URL: RESULT_LINK_ADDRESS,
+        VITE_ANSWER_COUNTS_URL: ANSWER_COUNTS_ADDRESS,
+        VITE_GTM_ID: E2E_GTM_ID,
+        // Every quiz of the list has its page, as on the dev site.
+        VITE_QUIZ_LIST_MIN: "1",
+        // The editor's pages exist only in a build with its flag, as on the
+        // dev site.
+        VITE_EDITOR: "true",
+      },
+      url: BASE_URL,
+      /* Locally, a preview that already answers on the port is reused: make
+         sure it serves this build. CI always builds and serves its own. */
+      reuseExistingServer: !process.env.CI,
+      /* The build writes a page and a share image for every quiz. */
+      timeout: 300_000,
+    },
+  ],
 });

@@ -7,10 +7,10 @@ import { getLatestSurvey } from "./getLatestSurvey";
 import { getSurvey } from "./getSurvey";
 
 // The quiz at an address of the app: the one the API finds by it, as a slug
-// or an identifier, when it is published (`toPublishedQuizLoad`). TEMPORARY (#539): while no published quiz
-// in the API has the slug, a quiz the app knows the project of is read through
-// that project. A request that failed says nothing about the slug, so it is not
-// a reason to look there.
+// or an identifier, when it is published (`toPublishedQuizLoad`). TEMPORARY:
+// while no published quiz in the API has the slug, a quiz the app knows the
+// project of (`QUIZ_PROJECT_IDS`) is read through that project. A request that
+// failed says nothing about the slug, so it is not a reason to look there.
 export const getQuiz = async (
   address: string,
   language: string,

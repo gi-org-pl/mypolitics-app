@@ -242,3 +242,127 @@ export const EARLIER_PRESIDENTIAL_ORIENTATIONS: Record<
     },
   ],
 };
+
+// The orientations of the latest version of the quiz
+// (270f6c12-6551-4661-bfcf-52635a703928), sent and cut the same way.
+export const LATEST_PRESIDENTIAL_ORIENTATIONS: {
+  id: string;
+  type: string;
+  generalName: string;
+}[] = [
+  {
+    id: "50208528-a7de-4d9a-ba99-529ad8b85776",
+    type: "PARTY",
+    generalName: '{"name": "Maciej Maciak"}',
+  },
+  {
+    id: "565946a2-6622-4fb6-8eee-196408544e9a",
+    type: "PARTY",
+    generalName: '{"name": "Artur Bartoszewicz"}',
+  },
+  {
+    id: "2f6058b0-ec60-435f-aa9a-31bfac23f586",
+    type: "PARTY",
+    generalName: '{"name": "Joanna Senyszyn"}',
+  },
+  {
+    id: "041b4896-272f-48fe-9def-c174756819d4",
+    type: "PARTY",
+    generalName: '{"name": "Rafał Trzaskowski"}',
+  },
+  {
+    id: "761060bd-3e76-4ec5-80f4-30114cad8d0a",
+    type: "PARTY",
+    generalName: '{"name": "Magdalena Biejat"}',
+  },
+  {
+    id: "a20ecba3-a899-41c8-87f5-1ca60996d763",
+    type: "PARTY",
+    generalName: '{"name": "Karol Nawrocki"}',
+  },
+  {
+    id: "8eba6169-c6de-41d7-bcf2-1c9be62bafea",
+    type: "PARTY",
+    generalName: '{"name": "Sławomir Mentzen"}',
+  },
+  {
+    id: "a837818f-df74-4156-a370-44e01d98a3cf",
+    type: "PARTY",
+    generalName: '{"name": "Adrian Zandberg"}',
+  },
+  {
+    id: "beedd58a-3d5d-4e4c-acc2-2c564d196fa0",
+    type: "PARTY",
+    generalName: '{"name": "Szymon Hołownia"}',
+  },
+  {
+    id: "848ae1af-a051-41f8-949b-b8c587726216",
+    type: "PARTY",
+    generalName: '{"name": "Marek Jakubiak"}',
+  },
+  {
+    id: "d7e8404f-25f1-460e-a37c-f58aa3aab2a8",
+    type: "PARTY",
+    generalName: '{"name": "Grzegorz Braun"}',
+  },
+  {
+    id: "538434a9-dfed-4680-be7d-01eadfcb27fe",
+    type: "PARTY",
+    generalName: '{"name": "Krzysztof Stanowski"}',
+  },
+  {
+    id: "176a1292-3630-4d2d-ae5f-f703de6dff51",
+    type: "PARTY",
+    generalName: '{"name": "Marek Woch"}',
+  },
+  {
+    id: "1f412f57-341b-42c5-a2cd-bfcc9a1bb420",
+    type: "IDENTITY",
+    generalName: "Rewolucyjny lewicowiec",
+  },
+  {
+    id: "6f24ac8d-6ef8-427f-8fda-67c073eb6f39",
+    type: "IDENTITY",
+    generalName: "Progresywny socjaldemokrata",
+  },
+  {
+    id: "d928f20a-6003-40af-a329-e15e8c69483e",
+    type: "IDENTITY",
+    generalName: "Nowoczesny lider",
+  },
+  {
+    id: "0422c15e-5de5-424a-b024-ba5525403581",
+    type: "IDENTITY",
+    generalName: "Społeczny patriota",
+  },
+  {
+    id: "8eaec33a-c2ac-4422-8933-a46cdc7eef2d",
+    type: "IDENTITY",
+    generalName: "Liberalny demokrata",
+  },
+  {
+    id: "f1c4f09c-e7bc-45e0-b9d6-b7bc5309eec5",
+    type: "IDENTITY",
+    generalName: "Narodowy wolnościowiec",
+  },
+  {
+    id: "37b2a278-a43e-46ca-ba5b-52ef26b6da8d",
+    type: "IDENTITY",
+    generalName: "Patriotyczny liberał",
+  },
+  {
+    id: "ba7240c9-3c0b-44cd-a941-45a93d1a6665",
+    type: "IDENTITY",
+    generalName: "Trybun ludowy",
+  },
+  {
+    id: "c28e9896-ff92-4881-a650-0e7f828ec381",
+    type: "IDENTITY",
+    generalName: "Konserwatywny państwowiec",
+  },
+  {
+    id: "a309edcc-327c-40ae-8ce7-a7528619a3c1",
+    type: "IDENTITY",
+    generalName: "Narodowy tradycjonalista",
+  },
+];

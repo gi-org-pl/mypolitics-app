@@ -71,13 +71,11 @@ jobs:
       # `prepare` has no place in CI.
       install_args: --network-concurrency 1 --ignore-scripts
       # The same addresses as the e2e build (playwright.config.ts): under the
-      # reserved .test domain, answered by the mocks of the capture. Like that
-      # build, it serves the quizzes the API does not have yet from the mock.
+      # reserved .test domain, answered by the mocks of the capture.
       build_env: |
         VITE_RESULTS_EMAIL_URL=https://link.mypolitics.test/v1/result-link
         VITE_ANSWER_COUNTS_URL=https://counts.mypolitics.test/v1/answer-counts
         VITE_EDITOR=true
-        VITE_QUIZ_MOCKS=true
       mocks_module: e2e/screenshots/mockScreenshotApi.ts
       locale: pl-PL
       timezone: Europe/Warsaw

@@ -3,18 +3,6 @@ import type { MessageDescriptor } from "@lingui/core";
 import type { LegalSummaryIconName } from "@/types/legal";
 import type { QuizCardEntry } from "@/types/quiz-catalogue";
 
-// What only the educational section knows about one of its quizzes: its
-// name and the line of its card. The rest - colours, orientations, facts -
-// is read from the quiz like the catalogue's (`QUIZ_CATALOGUE_DATA`).
-export type EduQuizOwn = Pick<
-  QuizCardEntry,
-  "slug" | "name" | "description" | "logoUrl"
->;
-
-// The two groups of the section: the programme's own quizzes and those made
-// by partner organisations.
-export type EduQuizGroup = "programme" | "partners";
-
 // A file of the guide page. A file has no address until it is uploaded, and
 // is not listed until then.
 export interface EduDownload {

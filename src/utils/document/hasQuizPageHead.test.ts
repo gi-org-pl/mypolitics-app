@@ -10,15 +10,9 @@ describe("hasQuizPageHead()", () => {
     });
   });
 
-  describe("given a quiz of the home page with a description", () => {
-    it("says its meta names it", () => {
-      expect(hasQuizPageHead("kraje-starozytne")).toBe(true);
-    });
-  });
-
-  describe("given a quiz only the list of all quizzes shows", () => {
+  describe("given any other quiz", () => {
     it("says the page has to name it", () => {
-      expect(hasQuizPageHead("test-meskosci")).toBe(false);
+      expect(hasQuizPageHead("kraje-starozytne")).toBe(false);
     });
   });
 
