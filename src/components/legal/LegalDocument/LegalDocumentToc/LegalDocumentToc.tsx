@@ -29,7 +29,7 @@ export const LegalDocumentToc = ({ headings }: LegalDocumentTocProps) => {
         type="button"
         aria-expanded={isOpen}
         aria-controls={listId}
-        className={`flex w-full items-center justify-between gap-2 rounded-sm text-left md:hidden ${TOC_TITLE_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
+        className={`flex w-full items-center justify-between gap-2 rounded-sm text-left underline-offset-2 hover:underline md:hidden ${TOC_TITLE_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
         onClick={() => setIsOpen(!isOpen)}
       >
         <Trans>Spis treści</Trans>

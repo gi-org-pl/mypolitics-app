@@ -1,14 +1,16 @@
-import { act, screen, within } from "@testing-library/react";
+import { act, fireEvent, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
+import { STORY_STEP_MS } from "./HomeEditorExamples/ExampleStory/ExampleStory.constants";
 import { HomeEditorPromo } from "./HomeEditorPromo";
+import { EXAMPLE_REST_MS } from "./HomeEditorPromo.constants";
 
 type Callback = (entries: { isIntersecting: boolean }[]) => void;
 
-// The sightings of the card and of the illustration, reported by the test.
+// The sightings of the card and of its panel, reported by the test.
 const stubIntersection = () => {
   const callbacks: Callback[] = [];
 
@@ -39,6 +41,20 @@ const renderPromo = () =>
   );
 
 const getCard = () => screen.getByTestId("home-editor-card");
+const getPanel = (name: string) => screen.getByRole("tabpanel", { name });
+const getChosenTab = () => screen.getByRole("tab", { selected: true });
+const findExample = (title: string) =>
+  within(getCard()).findByText(title, {}, { timeout: 5000 });
+
+// Longer than the story and the rest of every example together.
+const WATCH_MS = 60_000;
+
+// Step by step: what a timer changes sets the next timer.
+const wait = async (ms: number) => {
+  for (let time = 0; time < ms; time += STORY_STEP_MS) {
+    await act(() => vi.advanceTimersByTimeAsync(STORY_STEP_MS));
+  }
+};
 
 describe("<HomeEditorPromo />", () => {
   let comeNear: () => void;
@@ -68,7 +84,7 @@ describe("<HomeEditorPromo />", () => {
 
       expect(
         screen.getByText(
-          "Twoje pytania, Twoje wyniki - dla klasy, organizacji albo znajomych. Bez kodu.",
+          /^Zapytaj mieszkańców, klasę albo znajomych i sprawdźcie, kto gdzie stoi\./,
         ),
       ).toBeInTheDocument();
     });
@@ -90,32 +106,93 @@ describe("<HomeEditorPromo />", () => {
   });
 
   describe("before the block comes near the screen", () => {
-    it("draws the empty card at its size and loads no illustration", () => {
+    it("offers the examples, and draws the empty card at its size", () => {
       renderPromo();
 
-      expect(getCard()).toBeEmptyDOMElement();
-      expect(getCard()).toHaveClass(
-        "min-h-86",
-        "min-[360px]:min-h-74",
-        "sm:min-h-44",
-        "md:min-h-48",
-      );
+      expect(screen.getAllByRole("tab")).toHaveLength(4);
+      expect(getPanel("Gmina")).toBeEmptyDOMElement();
+      expect(getCard()).toHaveClass("md:min-h-116");
     });
   });
 
   describe("when the block comes near the screen", () => {
-    it("loads the illustration into the card", async () => {
+    it("loads the first example into the card", async () => {
       renderPromo();
 
       comeNear();
 
       expect(
-        await within(getCard()).findByTestId(
-          "home-editor-illustration",
-          {},
-          { timeout: 5000 },
-        ),
-      ).toHaveAttribute("aria-hidden", "true");
+        await findExample("Skąd energia dla naszej gminy?"),
+      ).toBeInTheDocument();
+      expect(getPanel("Gmina")).toBeInTheDocument();
+    });
+  });
+
+  describe("when an example is chosen", () => {
+    it("shows it in the panel its tab names", async () => {
+      stubReducedMotion(true);
+      renderPromo();
+      comeNear();
+      await findExample("Skąd energia dla naszej gminy?");
+
+      fireEvent.click(screen.getByRole("tab", { name: "Znajomi" }));
+
+      expect(await findExample("Góry czy plaża?")).toBeInTheDocument();
+      expect(getPanel("Znajomi")).toBeInTheDocument();
+      expect(getChosenTab()).toHaveAttribute(
+        "aria-controls",
+        getPanel("Znajomi").id,
+      );
+    });
+  });
+
+  describe("while the visitor only watches", () => {
+    beforeEach(() => {
+      stubReducedMotion(false);
+      vi.useFakeTimers();
+      HTMLElement.prototype.animate = vi.fn();
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+      Reflect.deleteProperty(HTMLElement.prototype, "animate");
+    });
+
+    const watch = async () => {
+      renderPromo();
+      comeNear();
+      await act(() =>
+        vi.waitFor(() => screen.getByText("Skąd energia dla naszej gminy?")),
+      );
+    };
+
+    it("goes on to the next example by itself", async () => {
+      await watch();
+
+      await wait(4 * STORY_STEP_MS + EXAMPLE_REST_MS);
+
+      expect(getChosenTab()).toHaveTextContent("Klasa");
+      expect(
+        within(getPanel("Klasa")).getByText("Kim jesteś w „Lalce”?"),
+      ).toBeInTheDocument();
+    });
+
+    it.each([
+      {
+        what: "the focus comes to the tabs",
+        touch: () => fireEvent.focus(getChosenTab()),
+      },
+      {
+        what: "the card is touched",
+        touch: () => fireEvent.pointerDown(getCard()),
+      },
+    ])("stays with the example once $what", async ({ touch }) => {
+      await watch();
+
+      touch();
+      await wait(WATCH_MS);
+
+      expect(getChosenTab()).toHaveTextContent("Gmina");
     });
   });
 });

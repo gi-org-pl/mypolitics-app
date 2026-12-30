@@ -36,7 +36,7 @@ describe("useHomeQuizzes()", () => {
       const { result } = render();
 
       expect(slugs(result.current.shown)).toEqual(["a", "b", "c", "d", "e"]);
-      expect(result.current.count).toBe(7);
+      expect(result.current.listing.matching).toHaveLength(7);
       expect(slugs(result.current.pictures)).toEqual(["hero", "f"]);
       expect(result.current.href).toBe("/quizzes");
     });
@@ -47,7 +47,7 @@ describe("useHomeQuizzes()", () => {
       const { result } = render("/", [], [HERO]);
 
       expect(slugs(result.current.shown)).toEqual(["hero"]);
-      expect(result.current.count).toBe(1);
+      expect(result.current.listing.matching).toHaveLength(1);
     });
   });
 
@@ -56,7 +56,7 @@ describe("useHomeQuizzes()", () => {
       const { result } = render("/?q=lata");
 
       expect(slugs(result.current.shown)).toEqual(["hero"]);
-      expect(result.current.count).toBe(1);
+      expect(result.current.listing.matching).toHaveLength(1);
       // Every match is shown: the tile shows the matches themselves.
       expect(slugs(result.current.pictures)).toEqual(["hero"]);
       expect(result.current.href).toBe("/quizzes?q=lata");
@@ -68,7 +68,7 @@ describe("useHomeQuizzes()", () => {
       const { result } = render("/?q=kompas");
 
       expect(result.current.shown).toEqual([]);
-      expect(result.current.count).toBe(0);
+      expect(result.current.listing.matching).toHaveLength(0);
     });
   });
 
@@ -76,11 +76,11 @@ describe("useHomeQuizzes()", () => {
     it("narrows the grid and counts the options over every quiz", () => {
       const { result } = render();
 
-      act(() => result.current.changeFilters({ query: "quiz a" }));
+      act(() => result.current.listing.changeFilters({ query: "quiz a" }));
 
       expect(slugs(result.current.shown)).toEqual(["a"]);
-      expect(result.current.counts.resultKinds.identity).toBe(1);
-      expect(result.current.filters.query).toBe("quiz a");
+      expect(result.current.listing.counts.resultKinds.identity).toBe(1);
+      expect(result.current.listing.filters.query).toBe("quiz a");
     });
   });
 
@@ -88,7 +88,7 @@ describe("useHomeQuizzes()", () => {
     it("shows the rest again", () => {
       const { result } = render("/?q=lata");
 
-      act(() => result.current.clearFilters());
+      act(() => result.current.listing.clearFilters());
 
       expect(slugs(result.current.shown)).toEqual(["a", "b", "c", "d", "e"]);
     });

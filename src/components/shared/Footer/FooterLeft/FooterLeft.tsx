@@ -41,7 +41,7 @@ export const FooterLeft = () => {
         href={PATHS.generacjaInnowacja}
         target="_blank"
         rel="noopener noreferrer"
-        className={`flex h-5 items-center ${FOCUS_CLASS_NAME}`}
+        className={`flex h-5 items-center transition-opacity duration-200 hover:opacity-70 motion-reduce:transition-none ${FOCUS_CLASS_NAME}`}
       >
         <img
           src={giLogo}

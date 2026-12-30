@@ -28,6 +28,12 @@ describe("<FooterConsentButton />", () => {
         ...FOCUS_CLASS_NAME.split(" "),
       );
     });
+
+    it("is underlined under the pointer, as the links beside it", () => {
+      renderWithConsent(<FooterConsentButton />, createConsentValue());
+
+      expect(screen.getByRole("button")).toHaveClass("hover:underline");
+    });
   });
 
   describe("given no cookie consent", () => {

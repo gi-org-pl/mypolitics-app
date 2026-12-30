@@ -13,9 +13,9 @@ import {
 } from "./QuizToolbarFiltersButton.constants";
 import type { QuizToolbarFiltersButtonProps } from "./QuizToolbarFiltersButton.types";
 
-// "Filtry": opens and closes the filters, and shows how many of their
-// options are chosen. On a phone only its icon is seen; the name stays for
-// assistive technology.
+// Opens and closes the filters of a phone, and shows how many of their
+// options are chosen. Only its icon is seen; the name is there for assistive
+// technology.
 export const QuizToolbarFiltersButton = ({
   ref,
   count,
@@ -39,7 +39,7 @@ export const QuizToolbarFiltersButton = ({
         className={`${BUTTON_ICON_MASK_CLASS_NAME} size-4 mask-contain`}
         style={getIconMaskStyle(alignLeftIcon)}
       />
-      <span className="max-md:sr-only">
+      <span className="sr-only">
         <Trans>Filtry</Trans>
       </span>
       {count > 0 && (

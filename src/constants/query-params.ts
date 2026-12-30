@@ -7,12 +7,14 @@
 export const QUERY_PARAMS = {
   // The filters of a quiz list.
   quizSearch: "q",
-  quizCategory: "category",
   quizResultKinds: "result",
   quizTopics: "topic",
   quizLengths: "length",
   quizSort: "sort",
-  // The answers of the quiz finder on the home page.
+  // What earlier versions of the quiz lists kept in the address: the tab and
+  // the answers of the quiz finder. Links with them were shared, so they are
+  // still read, never written (`renameLegacyQuizParams`).
+  quizCategory: "category",
   quizFinder: "finder",
   // The moderation panel's quiz list.
   adminStatus: "status",

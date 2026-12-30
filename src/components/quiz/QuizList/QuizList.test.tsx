@@ -1,6 +1,6 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
@@ -16,12 +16,14 @@ const QUIZZES = [
     name: "Polskie Lata 90.",
     takers: 10,
     resultKinds: ["ideology"],
+    tags: ["history"],
   }),
   createCatalogueQuiz({
     slug: "mypolitics",
     name: "Quiz Tożsamościowy",
     takers: 1000,
     resultKinds: ["identity"],
+    tags: [],
   }),
   createCatalogueQuiz({
     slug: "prezydencki2025",
@@ -29,6 +31,7 @@ const QUIZZES = [
     takers: 500,
     category: "electoral",
     resultKinds: ["candidate"],
+    tags: ["elections"],
   }),
 ];
 
@@ -44,34 +47,15 @@ const renderList = (address = "/quizzes", props: Partial<QuizListProps> = {}) =>
   render(toList(address, props));
 
 const quizHrefs = () =>
-  within(screen.getByRole("tabpanel"))
-    .getAllByRole("link")
-    .map((link) => link.getAttribute("href"));
+  screen.getAllByRole("link").map((link) => link.getAttribute("href"));
 
 describe("<QuizList />", () => {
   describe("given nothing narrowed", () => {
-    it('is headed "Wszystkie quizy" with how many quizzes there are', () => {
+    it('is headed "Quizy" and lists every quiz, the most popular first', () => {
       renderList();
 
       expect(
-        screen.getByRole("heading", { level: 1, name: "Wszystkie quizy" }),
-      ).toBeInTheDocument();
-      expect(screen.getByText("3 quizy")).toBeInTheDocument();
-    });
-
-    it("has the toolbar of the quiz lists", () => {
-      renderList();
-
-      expect(
-        screen.getByRole("search", { name: "Szukaj quizów" }),
-      ).toBeInTheDocument();
-    });
-
-    it("lists every quiz, the most popular first, as the panel of the tab of all quizzes", () => {
-      renderList();
-
-      expect(
-        screen.getByRole("tabpanel", { name: "Wszystkie" }),
+        screen.getByRole("heading", { level: 1, name: "Quizy" }),
       ).toBeInTheDocument();
       expect(quizHrefs()).toEqual([
         "/quizzes/mypolitics",
@@ -80,110 +64,53 @@ describe("<QuizList />", () => {
       ]);
     });
 
-    it("announces how many quizzes match and shows no chips", () => {
+    it("announces how many quizzes match and shows it nowhere", () => {
       renderList();
 
       expect(screen.getByRole("status")).toHaveTextContent("Pasują 3 quizy");
-      expect(
-        screen.queryByRole("list", { name: "Wybrane filtry" }),
-      ).not.toBeInTheDocument();
-    });
-  });
-
-  describe("given what the page puts before the list", () => {
-    it("shows it between the heading and the toolbar", () => {
-      renderList("/quizzes", { intro: <section aria-label="Intro" /> });
-
-      const intro = screen.getByRole("region", { name: "Intro" });
-
-      expect(
-        screen
-          .getByRole("heading", { level: 1 })
-          .compareDocumentPosition(intro) & Node.DOCUMENT_POSITION_FOLLOWING,
-      ).toBeTruthy();
-      expect(
-        intro.compareDocumentPosition(
-          screen.getByRole("search", { name: "Szukaj quizów" }),
-        ) & Node.DOCUMENT_POSITION_FOLLOWING,
-      ).toBeTruthy();
+      expect(screen.queryByText("3 quizy")).not.toBeInTheDocument();
     });
   });
 
   describe("given a chosen option in the address", () => {
-    it("lists the matching quizzes under a chip of the option", () => {
+    it("lists the matching quizzes and shows the option on its menu", () => {
       renderList("/quizzes?result=identity");
 
       expect(quizHrefs()).toEqual(["/quizzes/mypolitics"]);
       expect(
-        screen.getByRole("button", { name: "Usuń filtr Wynik: Tożsamość" }),
+        screen.getByRole("button", { name: "Wynik Tożsamość" }),
       ).toBeInTheDocument();
       expect(screen.getByRole("status")).toHaveTextContent("Pasuje 1 quiz");
     });
   });
 
-  describe("when the chip of an option is pressed", () => {
-    it("takes the option back and lists every quiz again", () => {
-      renderList("/quizzes?result=identity");
-
-      fireEvent.click(
-        screen.getByRole("button", { name: "Usuń filtr Wynik: Tożsamość" }),
-      );
-
-      expect(quizHrefs()).toHaveLength(3);
-      expect(
-        screen.queryByRole("list", { name: "Wybrane filtry" }),
-      ).not.toBeInTheDocument();
-      expect(screen.getByRole("tabpanel")).toHaveFocus();
-    });
-  });
-
-  describe('when "Wyczyść filtry" is pressed', () => {
-    it("takes the options back and keeps the search", () => {
-      renderList("/quizzes?q=quiz&result=identity");
-
-      fireEvent.click(screen.getByRole("button", { name: "Wyczyść filtry" }));
-
-      expect(screen.getByRole("searchbox")).toHaveValue("quiz");
-      expect(quizHrefs()).toEqual([
-        "/quizzes/mypolitics",
-        "/quizzes/prezydencki2025",
-      ]);
-      expect(screen.getByRole("tabpanel")).toHaveFocus();
-    });
-  });
-
-  describe("when a category tab is chosen", () => {
-    it("is the panel of that tab with its quizzes", () => {
+  describe("when a topic is chosen and taken back", () => {
+    it("lists its quizzes, then every quiz again", () => {
       renderList();
 
-      fireEvent.click(screen.getByRole("tab", { name: "Wyborcze" }));
+      fireEvent.click(screen.getByRole("button", { name: "Wybory" }));
 
-      expect(
-        screen.getByRole("tabpanel", { name: "Wyborcze" }),
-      ).toBeInTheDocument();
       expect(quizHrefs()).toEqual(["/quizzes/prezydencki2025"]);
+
+      fireEvent.click(screen.getByRole("button", { name: "Wszystkie" }));
+
+      expect(quizHrefs()).toHaveLength(3);
     });
   });
 
   describe("while the quizzes are read", () => {
     it("holds their place and counts nothing yet", () => {
-      renderList("/quizzes", { quizzes: [], status: "loading" });
+      const { container } = renderList("/quizzes", {
+        quizzes: [],
+        status: "loading",
+      });
 
       expect(screen.getByRole("status")).toHaveTextContent(
         "Wczytywanie quizów…",
       );
-      expect(screen.queryByText("0 quizów")).not.toBeInTheDocument();
-      // A bar in the place of the count.
-      expect(
-        screen
-          .getByRole("heading", { level: 1 })
-          .parentElement?.querySelector(".w-20"),
-      ).toBeInTheDocument();
       // Six places, each a row for a phone and a tile from the tablet up.
       expect(screen.getAllByTestId("quiz-card-skeleton")).toHaveLength(12);
-      expect(
-        screen.getByRole("tabpanel").querySelector("[aria-busy='true']"),
-      ).not.toBeNull();
+      expect(container.querySelector("[aria-busy='true']")).not.toBeNull();
     });
   });
 
@@ -204,7 +131,7 @@ describe("<QuizList />", () => {
       renderList("/quizzes?q=kompas", { quizzes: [] });
 
       expect(
-        screen.getByRole("heading", { level: 1, name: "Wszystkie quizy" }),
+        screen.getByRole("heading", { level: 1, name: "Quizy" }),
       ).toBeInTheDocument();
       expect(
         screen.getByRole("heading", {
@@ -229,22 +156,18 @@ describe("<QuizList />", () => {
 
       expect(
         screen.getAllByRole("heading").map((heading) => heading.textContent),
-      ).toEqual(["Wszystkie quizy", "Nie ma tu jeszcze żadnego quizu"]);
-      expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
-      expect(screen.queryByRole("tabpanel")).not.toBeInTheDocument();
+      ).toEqual(["Quizy", "Nie ma tu jeszcze żadnego quizu"]);
+      expect(
+        screen.queryByTestId("quiz-card-skeleton"),
+      ).not.toBeInTheDocument();
     });
 
     it("has nothing to search, filter or count", () => {
-      renderList("/quizzes?result=identity", {
-        quizzes: [],
-        intro: <section aria-label="Intro" />,
-      });
+      renderList("/quizzes?result=identity", { quizzes: [] });
 
-      for (const role of ["search", "tablist", "tabpanel", "status"]) {
+      for (const role of ["search", "searchbox", "group", "button", "status"]) {
         expect(screen.queryByRole(role)).not.toBeInTheDocument();
       }
-      expect(screen.queryByRole("button")).not.toBeInTheDocument();
-      expect(screen.queryByText("0 quizów")).not.toBeInTheDocument();
       expect(screen.queryByText(/Nie znaleźliśmy/)).not.toBeInTheDocument();
     });
   });
@@ -264,7 +187,9 @@ describe("<QuizList />", () => {
 
       expect(screen.getByRole("searchbox")).toHaveValue("");
       expect(quizHrefs()).toHaveLength(3);
-      expect(screen.getByRole("tabpanel")).toHaveFocus();
+      expect(document.activeElement).toContainElement(
+        screen.getAllByRole("link")[0] ?? null,
+      );
     });
   });
 });

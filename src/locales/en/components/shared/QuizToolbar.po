@@ -16,14 +16,20 @@ msgstr "Search"
 msgid "Sortuj:"
 msgstr "Sort:"
 
-msgid "Rodzaje quizów"
-msgstr "Kinds of quizzes"
+#~ msgid "Rodzaje quizów"
+#~ msgstr "Kinds of quizzes"
 
 msgid "Filtry"
 msgstr "Filters"
 
-msgid "Ile masz czasu"
-msgstr "How much time do you have"
+msgid "Wynik"
+msgstr "Result"
+
+#~ msgid "Ile masz czasu"
+#~ msgstr "How much time do you have"
+
+msgid "Czas"
+msgstr "Time"
 
 msgid ", wybrane: {count}"
 msgstr ", chosen: {count}"
@@ -31,20 +37,26 @@ msgstr ", chosen: {count}"
 msgid "Sortuj: {label}"
 msgstr "Sort: {label}"
 
-msgid "Czego chcesz się dowiedzieć"
-msgstr "What do you want to find out"
+#~ msgid "Czego chcesz się dowiedzieć"
+#~ msgstr "What do you want to find out"
 
-#~ msgid "{count, plural, one {(# quiz)} few {(# quizy)} many {(# quizów)} other {(# quizu)}}"
-#~ msgstr "{count, plural, one {(# quiz)} other {(# quizzes)}}"
+msgid "Wszystkie"
+msgstr "All"
+
+msgid "{count, plural, one {(# quiz)} few {(# quizy)} many {(# quizów)} other {(# quizu)}}"
+msgstr "{count, plural, one {(# quiz)} other {(# quizzes)}}"
 
 msgid "Szukaj quizów"
 msgstr "Search the quizzes"
 
-msgid "Jaki temat Cię interesuje"
-msgstr "Which topic interests you"
+#~ msgid "Jaki temat Cię interesuje"
+#~ msgstr "Which topic interests you"
 
 msgid "{resultCount, plural, one {Pokaż # quiz} few {Pokaż # quizy} many {Pokaż # quizów} other {Pokaż # quizu}}"
 msgstr "{resultCount, plural, one {Show # quiz} other {Show # quizzes}}"
+
+msgid "Temat"
+msgstr "Topic"
 
 msgid "Sortuj"
 msgstr "Sort"

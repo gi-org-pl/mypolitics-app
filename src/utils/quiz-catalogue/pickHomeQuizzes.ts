@@ -10,7 +10,7 @@ import { splitHighlightedQuizzes } from "./splitHighlightedQuizzes";
 // popular first in each: the one of the hero, those put forward under it, and
 // the list, which leaves out the ones above so that each quiz is on the page
 // once. A place no quiz is tagged for is empty. `listing` is every quiz of the
-// lists, which a search and the finder look through.
+// lists, which a search and the filters look through.
 export const pickHomeQuizzes = (
   quizzes: readonly QuizCatalogueEntry[],
 ): {
