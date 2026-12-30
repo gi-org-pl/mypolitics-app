@@ -6,13 +6,3 @@ export interface MyQuizMenuProps {
   isBusy?: boolean; // a task on the quiz is running
   handlers: MyQuizHandlers;
 }
-
-// One thing the menu offers: a link, or a button.
-export interface MyQuizMenuItem {
-  key: string;
-  icon: string; // the address of its icon
-  label: string;
-  to?: string;
-  isDanger?: boolean; // it deletes: drawn in red
-  onSelect?: () => void;
-}
