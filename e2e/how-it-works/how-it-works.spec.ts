@@ -18,7 +18,7 @@ const OWN_NOTE = "Twoje odpowiedzi";
 const DRAWN_SCENE_COUNT = 5;
 // The character of the sample answers, then of the reader's: for the sea and
 // for the peace and quiet, with the last question skipped.
-const SAMPLE_MATCH = "Taterniczka";
+const SAMPLE_MATCH = "Górołaz";
 const OWN_MATCH = "Plażowicz";
 const ANSWERS = [
   { question: "Wolę szlak niż plażę.", answer: "Zdecydowanie przeciw" },

@@ -43,7 +43,7 @@ export const HOLIDAY_AVATARS: Readonly<Record<string, AvatarValue>> = {
       colors: {},
     },
   },
-  climber: {
+  hiker: {
     kind: "drawing",
     config: {
       style: "01",

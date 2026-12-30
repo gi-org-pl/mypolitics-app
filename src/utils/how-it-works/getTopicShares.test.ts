@@ -10,7 +10,7 @@ const { quiz, answers } = createHolidayExample();
 describe("getTopicShares()", () => {
   describe("given no important topic", () => {
     it("gives each topic room for the points it can give", () => {
-      const [place, pace] = getTopicShares(quiz, answers, [], "climber");
+      const [place, pace] = getTopicShares(quiz, answers, [], "hiker");
 
       expect(place).toMatchObject({ name: "Miejsce", room: 60 });
       expect(pace).toMatchObject({ name: "Tempo", room: 40, value: 50 });
@@ -19,8 +19,8 @@ describe("getTopicShares()", () => {
 
   describe("given an important topic", () => {
     it("gives it more room, and leaves how full it is as it was", () => {
-      const [before] = getTopicShares(quiz, answers, [], "climber");
-      const [after] = getTopicShares(quiz, answers, ["place"], "climber");
+      const [before] = getTopicShares(quiz, answers, [], "hiker");
+      const [after] = getTopicShares(quiz, answers, ["place"], "hiker");
 
       expect(after.room).toBeGreaterThan(before.room);
       expect(after.value).toBeCloseTo(before.value);

@@ -17,7 +17,7 @@ describe("getOrientationKinds()", () => {
       ).toEqual([
         ["place", ["Góry", "Morze"]],
         ["value", ["Spokój", "Przygoda"]],
-        ["character", ["Taterniczka", "Baca", "Żeglarka", "Plażowicz"]],
+        ["character", ["Górołaz", "Baca", "Żeglarz", "Plażowicz"]],
       ]);
     });
   });
