@@ -44,7 +44,7 @@ export const AnotherQuiz: Story = {
   args: {
     quiz: {
       ...IDENTITY,
-      slug: "polityka-usa",
+      slug: "polityka-usa-2022",
       name: "Polityka USA",
       description: "Do którego amerykańskiego stanu Ci najbliżej?",
     },

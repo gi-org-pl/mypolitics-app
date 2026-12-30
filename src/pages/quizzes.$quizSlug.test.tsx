@@ -89,7 +89,7 @@ describe("<QuizLandingPage />", () => {
       const router = renderPage("/quizzes/1MRfrZ26Fl");
 
       await waitFor(() =>
-        expect(router.state.location.pathname).toBe("/quizzes/polskie-lata-90"),
+        expect(router.state.location.pathname).toBe("/quizzes/test-polityczny-lat-90"),
       );
       expect(vi.mocked(getSurvey)).not.toHaveBeenCalledWith("1MRfrZ26Fl");
     });

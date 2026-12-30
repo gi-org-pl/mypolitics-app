@@ -15,6 +15,10 @@ import type {
 // the same at its new address.
 export const QUIZ_SEEDS: Readonly<Record<string, string>> = {
   "qt-2025": "mypolitics",
+  "test-filozoficzny": "filozoficzny",
+  "test-polityczny-lat-90": "polskie-lata-90",
+  "test-na-orientacje-seksualna": "orientacja-seksualna",
+  "polityka-usa-2022": "polityka-usa",
 };
 
 export const QUIZ_BACKGROUND_STYLES: readonly QuizBackgroundStyle[] = [

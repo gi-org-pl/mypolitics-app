@@ -13,20 +13,23 @@ describe("QUIZ_COMPARE_LABELS", () => {
         en: "With a candidate",
       },
       "eurowyborczy-2024": { pl: "Z komitetem", en: "With a committee" },
-      "polityka-usa": { pl: "Z partią", en: "With a party" },
+      "polityka-usa-2022": { pl: "Z partią", en: "With a party" },
       "600-pytan": { pl: "Z ideologią", en: "With an ideology" },
-      "polskie-lata-90": { pl: "Z partią", en: "With a party" },
+      "test-polityczny-lat-90": { pl: "Z partią", en: "With a party" },
       "kraje-starozytne": { pl: "Z państwem", en: "With a state" },
       "preferencje-muzyczne": {
         pl: "Z typem słuchacza",
         en: "With a listener type",
       },
       "test-meskosci": { pl: "Z typem", en: "With a type" },
-      filozoficzny: {
+      "test-filozoficzny": {
         pl: "Z nurtem filozoficznym",
         en: "With a school of philosophy",
       },
-      "orientacja-seksualna": { pl: "Z orientacją", en: "With an orientation" },
+      "test-na-orientacje-seksualna": {
+        pl: "Z orientacją",
+        en: "With an orientation",
+      },
     });
   });
 });

@@ -43,7 +43,7 @@ export const LEGACY_QUIZ_REDIRECTS: LegacyQuizRedirect[] = [
   {
     legacySlug: "1MRfrZ26Fl",
     legacyId: "604d27cc4e81ee00064fc505",
-    slug: "polskie-lata-90",
+    slug: "test-polityczny-lat-90",
   },
   {
     legacySlug: "7-vTS639ty",
@@ -58,7 +58,7 @@ export const LEGACY_QUIZ_REDIRECTS: LegacyQuizRedirect[] = [
   {
     legacySlug: "yH_h8rnNix",
     legacyId: "606cc9a79e9c38000636dd8e",
-    slug: "filozoficzny",
+    slug: "test-filozoficzny",
   },
   {
     legacySlug: "-TJxxhTS47",
@@ -75,11 +75,11 @@ export const LEGACY_QUIZ_REDIRECTS: LegacyQuizRedirect[] = [
     legacyId: "60683ab99e9c380006f2db00",
     slug: "test-meskosci",
   },
-  { legacyId: "604d5c724cb55b0006901e9b", slug: "polityka-usa" },
+  { legacyId: "604d5c724cb55b0006901e9b", slug: "polityka-usa-2022" },
   {
     legacySlug: "EYAL5MGNw8",
     legacyId: "604f4ee04cb55b0006aa9a8b",
-    slug: "orientacja-seksualna",
+    slug: "test-na-orientacje-seksualna",
   },
 ];
 

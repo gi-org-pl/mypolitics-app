@@ -6,7 +6,7 @@ import { mockQuizBySlug } from "../survey/mockQuizBySlug";
 startWithDecidedConsent();
 
 const EDU_PATH = "/edu";
-const QUIZ_SLUG = "europe";
+const QUIZ_SLUG = "przyszlosc-europy";
 const QUIZ_PATH = `/quizzes/${QUIZ_SLUG}`;
 const QUIZ = "myPolitics Europa 3.0 – Jakiej Europy chcesz?";
 

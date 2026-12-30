@@ -104,14 +104,14 @@ describe("<HeroAddressRedirect />", () => {
       vi.mocked(quizCatalogueStore.restore).mockResolvedValueOnce(
         getPreparedQuizEntries().map((quiz) => ({
           ...quiz,
-          specialTags: quiz.slug === "filozoficzny" ? ["hero"] : [],
+          specialTags: quiz.slug === "test-filozoficzny" ? ["hero"] : [],
         })),
       );
 
       const router = renderAt("/start", PATHS.survey);
 
       await waitFor(() =>
-        expect(router.state.location.pathname).toBe("/surveys/filozoficzny"),
+        expect(router.state.location.pathname).toBe("/surveys/test-filozoficzny"),
       );
     });
 

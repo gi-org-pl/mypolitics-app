@@ -12,7 +12,7 @@ const quizOf = (slug: string): QuizCatalogueEntry =>
 
 const IDENTITY = quizOf("qt-2025");
 const PRESIDENTIAL = quizOf("prezydencki2025");
-const NINETIES = quizOf("polskie-lata-90");
+const NINETIES = quizOf("test-polityczny-lat-90");
 const ELECTORAL_WITH_LOGO = quizOf("wyborczy-2023");
 const LONG_NAME = quizOf("preferencje-muzyczne");
 

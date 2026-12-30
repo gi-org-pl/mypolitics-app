@@ -118,7 +118,7 @@ describe("<QuizSimilarQuizzes />", () => {
 
       fireEvent.click(within(getCards()[0] as HTMLElement).getByRole("link"));
 
-      expect(router.state.location.pathname).toBe("/quizzes/filozoficzny");
+      expect(router.state.location.pathname).toBe("/quizzes/test-filozoficzny");
     });
   });
 

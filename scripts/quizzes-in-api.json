@@ -45,12 +45,12 @@
       "oldVersion": "270f6c12-6551-4661-bfcf-52635a703928"
     },
     {
-      "slug": "polskie-lata-90",
+      "slug": "test-polityczny-lat-90",
       "file": "polskie-lata-90.json",
-      "title": "Test polityczny lat 90",
-      "type": "OFFICIAL",
+      "title": "Test polityczny lat 90.",
+      "type": "COMMUNITY",
       "specialTags": ["featured", "listing"],
-      "topics": ["history", "politics"],
+      "topics": ["politics", "history"],
       "images": [],
       "counts": {
         "questions": 75,
@@ -66,7 +66,7 @@
       "title": "2137values",
       "type": "COMMUNITY",
       "specialTags": ["listing"],
-      "topics": ["politics", "entertainment"],
+      "topics": ["politics"],
       "images": [],
       "counts": {
         "questions": 250,
@@ -80,7 +80,7 @@
       "slug": "600-pytan",
       "file": "600-pytan.json",
       "title": "600+ pytań",
-      "type": "OFFICIAL",
+      "type": "COMMUNITY",
       "specialTags": ["listing"],
       "topics": ["politics"],
       "images": [],
@@ -95,7 +95,7 @@
     {
       "slug": "eurowyborczy-2024",
       "file": "eurowyborczy-2024.json",
-      "title": "#EuroWyborczy2024. Test poglądów na wybory europarlamentarne",
+      "title": "EuroWyborczy 2024",
       "type": "OFFICIAL",
       "specialTags": ["listing"],
       "topics": ["elections", "politics"],
@@ -109,12 +109,12 @@
       }
     },
     {
-      "slug": "filozoficzny",
+      "slug": "test-filozoficzny",
       "file": "filozoficzny.json",
       "title": "Test filozoficzny",
-      "type": "OFFICIAL",
+      "type": "COMMUNITY",
       "specialTags": ["listing"],
-      "topics": ["politics"],
+      "topics": ["entertainment"],
       "images": [],
       "counts": {
         "questions": 74,
@@ -127,10 +127,10 @@
     {
       "slug": "kraje-starozytne",
       "file": "kraje-starozytne.json",
-      "title": "Test na kraje starożytne",
-      "type": "OFFICIAL",
+      "title": "Kraje starożytne",
+      "type": "COMMUNITY",
       "specialTags": ["listing"],
-      "topics": ["history", "entertainment"],
+      "topics": ["history"],
       "images": [],
       "counts": {
         "questions": 30,
@@ -141,10 +141,10 @@
       }
     },
     {
-      "slug": "orientacja-seksualna",
+      "slug": "test-na-orientacje-seksualna",
       "file": "orientacja-seksualna.json",
       "title": "Test na orientację seksualną",
-      "type": "OFFICIAL",
+      "type": "COMMUNITY",
       "specialTags": ["listing"],
       "topics": ["entertainment"],
       "images": [],
@@ -157,12 +157,12 @@
       }
     },
     {
-      "slug": "polityka-usa",
+      "slug": "polityka-usa-2022",
       "file": "polityka-usa.json",
-      "title": "Test na politykę w USA",
+      "title": "Polityka USA (2022)",
       "type": "COMMUNITY",
       "specialTags": ["listing"],
-      "topics": ["world", "politics"],
+      "topics": ["elections", "politics"],
       "images": [],
       "counts": {
         "questions": 32,
@@ -175,8 +175,8 @@
     {
       "slug": "preferencje-muzyczne",
       "file": "preferencje-muzyczne.json",
-      "title": "Test preferencji muzycznych",
-      "type": "OFFICIAL",
+      "title": "Preferencje muzyczne",
+      "type": "COMMUNITY",
       "specialTags": ["listing"],
       "topics": ["entertainment"],
       "images": [],
@@ -191,7 +191,7 @@
     {
       "slug": "test-meskosci",
       "file": "test-meskosci.json",
-      "title": "♂Test męskości♂",
+      "title": "Test męskości",
       "type": "COMMUNITY",
       "specialTags": ["listing"],
       "topics": ["entertainment"],
@@ -237,12 +237,12 @@
       }
     },
     {
-      "slug": "europe",
+      "slug": "przyszlosc-europy",
       "file": "europe.json",
-      "title": "myPolitics Europa 3.0 – Jakiej Europy chcesz?",
-      "type": "COMMUNITY",
+      "title": "Przyszłość Europy",
+      "type": "OFFICIAL",
       "specialTags": ["edu-programme"],
-      "topics": ["politics", "world"],
+      "topics": ["world"],
       "images": [],
       "counts": {
         "questions": 52,
@@ -253,10 +253,10 @@
       }
     },
     {
-      "slug": "history",
+      "slug": "historia-dylematy-przeszlosci",
       "file": "history.json",
-      "title": "Quiz historyczny „Dylematy przeszłości”",
-      "type": "COMMUNITY",
+      "title": "Historia: Dylematy przeszłości",
+      "type": "OFFICIAL",
       "specialTags": ["edu-programme"],
       "topics": ["history"],
       "images": [],
@@ -269,10 +269,10 @@
       }
     },
     {
-      "slug": "local-government",
+      "slug": "samorzad-jak-urzadzilbys-swoja-mala-ojczyzne",
       "file": "local-government.json",
       "title": "Samorząd: Jak urządziłbyś swoją Małą Ojczyznę?",
-      "type": "COMMUNITY",
+      "type": "OFFICIAL",
       "specialTags": ["edu-programme"],
       "topics": ["politics"],
       "images": [],
@@ -285,7 +285,7 @@
       }
     },
     {
-      "slug": "civil-defence-in-a-crisis",
+      "slug": "nie-ucz-sie-tego-w-kryzysie-obrona-cywilna",
       "file": "civil-defence-in-a-crisis.json",
       "title": "Nie ucz się tego w kryzysie - obrona cywilna",
       "type": "COMMUNITY",
@@ -301,7 +301,7 @@
       }
     },
     {
-      "slug": "do-you-know-poland",
+      "slug": "czy-naprawde-znasz-polske",
       "file": "do-you-know-poland.json",
       "title": "Czy naprawdę znasz Polskę?",
       "type": "COMMUNITY",
@@ -318,7 +318,7 @@
       }
     },
     {
-      "slug": "small-gesture-big-change",
+      "slug": "maly-gest-wielka-zmiana-jak-mozesz-pomagac",
       "file": "small-gesture-big-change.json",
       "title": "Mały gest, wielka zmiana - jak możesz pomagać?",
       "type": "COMMUNITY",
@@ -334,7 +334,7 @@
       }
     },
     {
-      "slug": "us-states",
+      "slug": "jak-dobrze-znasz-50-stanow-usa",
       "file": "us-states.json",
       "title": "Jak dobrze znasz 50 stanów USA?",
       "type": "COMMUNITY",
@@ -367,12 +367,12 @@
       }
     },
     {
-      "slug": "world-leaders",
+      "slug": "czy-rozpoznasz-przywodcow-panstw-swiata",
       "file": "world-leaders.json",
       "title": "Czy rozpoznasz przywódców państw świata?",
       "type": "COMMUNITY",
       "specialTags": ["edu-partner"],
-      "topics": ["world", "politics"],
+      "topics": ["world"],
       "images": [],
       "counts": {
         "questions": 20,
@@ -383,7 +383,7 @@
       }
     },
     {
-      "slug": "youth-councillor-in-practice",
+      "slug": "mlodziezowy-radny-w-praktyce-prawa-i-mozliwosci",
       "file": "youth-councillor-in-practice.json",
       "title": "Młodzieżowy radny w praktyce - prawa i możliwości",
       "type": "COMMUNITY",

@@ -4,13 +4,13 @@ import { QUIZ_CATALOGUE } from "@/utils/vitest/quizCatalogue.fixtures";
 
 import { QuizThumbnail } from "./QuizThumbnail";
 
-const quiz = QUIZ_CATALOGUE.find(({ slug }) => slug === "filozoficzny");
+const quiz = QUIZ_CATALOGUE.find(({ slug }) => slug === "test-filozoficzny");
 
 const meta = {
   title: "Shared/QuizThumbnail",
   component: QuizThumbnail,
   args: {
-    slug: quiz?.slug ?? "filozoficzny",
+    slug: quiz?.slug ?? "test-filozoficzny",
     name: "Filozoficzny",
     colors: quiz?.colors ?? [],
     orientations: quiz?.orientations ?? [],

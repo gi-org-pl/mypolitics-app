@@ -40,7 +40,7 @@ describe("useKnownQuiz()", () => {
     it("knows no quiz that is not among them", () => {
       vi.mocked(quizCatalogueStore.peek).mockReturnValue([KNOWN]);
 
-      expect(readKnown("filozoficzny")).toBeUndefined();
+      expect(readKnown("test-filozoficzny")).toBeUndefined();
     });
   });
 

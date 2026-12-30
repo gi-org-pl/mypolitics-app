@@ -11,7 +11,7 @@ const draw = (slug: string, colors: string[]) =>
 
 describe("getQuizSeed()", () => {
   describe("given a quiz whose address has not changed", () => {
-    it.each(["filozoficzny", "constructor"])("returns the slug %s", (slug) => {
+    it.each(["wyborczy-2023", "constructor"])("returns the slug %s", (slug) => {
       expect(getQuizSeed(slug)).toBe(slug);
     });
   });
@@ -28,6 +28,17 @@ describe("getQuizSeed()", () => {
       expect(createExampleAnswers(identityResultQuiz, "qt-2025", 1)).toEqual(
         createExampleAnswers(identityResultQuiz, "mypolitics", 1),
       );
+    });
+  });
+
+  describe("given a quiz published at an address other than the planned one", () => {
+    it.each([
+      ["test-filozoficzny", "filozoficzny"],
+      ["test-polityczny-lat-90", "polskie-lata-90"],
+      ["test-na-orientacje-seksualna", "orientacja-seksualna"],
+      ["polityka-usa-2022", "polityka-usa"],
+    ])("seeds %s as %s", (slug, seed) => {
+      expect(getQuizSeed(slug)).toBe(seed);
     });
   });
 });

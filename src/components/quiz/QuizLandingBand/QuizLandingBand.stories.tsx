@@ -79,7 +79,7 @@ export const WithLogo: Story = {
 
 export const LongName: Story = {
   args: {
-    slug: "polskie-lata-90",
+    slug: "test-polityczny-lat-90",
     survey: createSurvey({
       name: "Polskie lata 90. - do której partii transformacji byłoby Ci najbliżej",
       questions: questions.slice(0, 60),

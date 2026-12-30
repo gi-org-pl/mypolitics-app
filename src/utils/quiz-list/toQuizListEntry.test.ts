@@ -110,11 +110,11 @@ describe("toQuizListEntry()", () => {
     it("adds those solutions to the ones the API counts", () => {
       expect(
         read({
-          slugs: ["filozoficzny"],
+          slugs: ["test-filozoficzny"],
           project: { id: "project", totalSolvedSurveys: 5 },
         }).takers,
       ).toBe(30_005);
-      expect(read({ slugs: ["filozoficzny"] }).takers).toBe(30_000);
+      expect(read({ slugs: ["test-filozoficzny"] }).takers).toBe(30_000);
     });
   });
 

@@ -122,7 +122,7 @@ describe("<QuizFinder />", () => {
 
       const first = screen.getByRole("link", { name: "Polskie Lata 90." });
 
-      expect(first).toHaveAttribute("href", "/quizzes/polskie-lata-90");
+      expect(first).toHaveAttribute("href", "/quizzes/test-polityczny-lat-90");
       expect(first).toHaveFocus();
       expect(screen.getByTestId("quiz-finder-surface")).toContainElement(first);
       expect(screen.getByRole("status").textContent).toMatch(/^Pasuj/);

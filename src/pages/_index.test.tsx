@@ -347,7 +347,7 @@ describe("<HomePage />", () => {
       // Each quiz once: the featured ones and the five of the list; the hero
       // starts its quiz's questionnaire instead.
       expect(quizLinks).not.toContain(PATHS.quiz(HERO_SLUG));
-      expect(quizLinks).toContain("/quizzes/filozoficzny");
+      expect(quizLinks).toContain("/quizzes/test-filozoficzny");
       expect(quizLinks).toContain("/quizzes/prezydencki2025");
       expect(new Set(quizLinks).size).toBe(quizLinks.length);
       expect(quizLinks).toHaveLength(HIGHLIGHTED_SLUGS.length + 5);
@@ -385,7 +385,7 @@ describe("<HomePage />", () => {
         PREPARED.map((quiz) => ({
           ...quiz,
           specialTags:
-            quiz.slug === "polityka-usa" ? ["listing", "hero"] : ["listing"],
+            quiz.slug === "polityka-usa-2022" ? ["listing", "hero"] : ["listing"],
         })),
       );
 
@@ -394,7 +394,7 @@ describe("<HomePage />", () => {
       ).toBeInTheDocument();
       expect(getHeroStart()).toHaveAttribute(
         "href",
-        PATHS.survey("polityka-usa"),
+        PATHS.survey("polityka-usa-2022"),
       );
       expect(
         screen.queryByRole("region", { name: "Wyróżnione" }),

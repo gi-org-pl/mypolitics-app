@@ -59,7 +59,7 @@ describe("<QuizListPage />", () => {
 
       expect(
         within(finder).getByRole("link", { name: "Polityka USA" }),
-      ).toHaveAttribute("href", "/quizzes/polityka-usa");
+      ).toHaveAttribute("href", "/quizzes/polityka-usa-2022");
       expect(
         within(screen.getByRole("tabpanel"))
           .getAllByRole("link")

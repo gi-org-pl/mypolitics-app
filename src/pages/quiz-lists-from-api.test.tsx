@@ -143,12 +143,12 @@ describe("a quiz published and tagged after the site was built", () => {
     });
 
     it("takes the place of the quiz the build knew at the same address", async () => {
-      answer(["listing"], "filozoficzny");
+      answer(["listing"], "test-filozoficzny");
       openPage(QuizListPage);
 
       expect(await findNewQuiz(screen.getByRole("tabpanel"))).toHaveAttribute(
         "href",
-        "/quizzes/filozoficzny",
+        "/quizzes/test-filozoficzny",
       );
       expect(
         screen.queryByRole("link", { name: "Filozoficzny" }),

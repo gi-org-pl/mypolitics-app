@@ -34,13 +34,13 @@ describe("getLegacyRedirect()", () => {
 
     it("leads in one hop, to the page of a migrated quiz", () => {
       expect(getLegacyRedirect("/pl/quizzes/yH_h8rnNix")).toBe(
-        "/quizzes/filozoficzny",
+        "/quizzes/test-filozoficzny",
       );
       expect(getLegacyRedirect("/pl/quizzes/eurowyborczy2024")).toBe(
         "/quizzes/eurowyborczy-2024",
       );
       expect(getLegacyRedirect("/quizzes/EYAL5MGNw8")).toBe(
-        "/quizzes/orientacja-seksualna",
+        "/quizzes/test-na-orientacje-seksualna",
       );
     });
   });
@@ -59,7 +59,7 @@ describe("getLegacyRedirect()", () => {
 
     it.each([
       "/quizzes/mypolitics",
-      "/quizzes/polskie-lata-90",
+      "/quizzes/test-polityczny-lat-90",
       "/quizzes/woda-w-miescie",
       "/quizzes/lowercase1",
       "/quizzes/Filozoficzny1",

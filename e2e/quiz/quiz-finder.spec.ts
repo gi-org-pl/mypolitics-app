@@ -31,7 +31,7 @@ test.describe("Feature: Finding a quiz with the quiz finder", () => {
       await test.step(`Given a user is on the home page on a ${window.name}`, async () => {
         await mockSurveyApi(page);
         await mockQuizBySlug(page, {
-          slug: "polskie-lata-90",
+          slug: "test-polityczny-lat-90",
           title: "Polskie Lata 90.",
         });
         await page.setViewportSize(window.size);
@@ -64,7 +64,7 @@ test.describe("Feature: Finding a quiz with the quiz finder", () => {
       });
 
       await test.step("Then the quiz's page opens", async () => {
-        await expect(page).toHaveURL("/quizzes/polskie-lata-90");
+        await expect(page).toHaveURL("/quizzes/test-polityczny-lat-90");
         await expect(
           page
             .getByRole("main")
