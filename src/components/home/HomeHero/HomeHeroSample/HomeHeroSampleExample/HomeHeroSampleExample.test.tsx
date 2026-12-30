@@ -25,12 +25,16 @@ const getExample = () => screen.getByTestId("home-hero-sample-example");
 
 describe("<HomeHeroSampleExample />", () => {
   describe("given an identity and a confidence", () => {
-    it("sets the name smaller on the narrowest phones, and puts the symbol over it, so that a long word fits", () => {
+    it("puts the symbol over the name where the card is narrower than the room a long word needs beside it, whatever the viewport", () => {
       renderExample();
 
+      expect(getExample()).toHaveClass(
+        "items-center",
+        "@max-[17.5rem]:flex-col",
+        "@max-[17.5rem]:items-start",
+      );
       expect(screen.getByTestId("home-hero-sample-name")).toHaveClass(
         "text-xl",
-        "max-[360px]:text-lg",
       );
     });
 
@@ -39,7 +43,7 @@ describe("<HomeHeroSampleExample />", () => {
 
       expect(screen.getByTestId("orientation-avatar")).toHaveClass(
         "size-18",
-        "max-[360px]:size-14",
+        "@max-[17.5rem]:size-14",
         "md:size-22",
       );
       expect(screen.getByTestId("home-hero-sample-name")).toHaveTextContent(

@@ -26,12 +26,21 @@ describe("<HomeHeroSampleSizer />", () => {
       expect(getSizer()).toHaveClass("invisible", "col-start-1", "row-start-1");
     });
 
+    it("lays the symbol out over the name where the card is narrow, as an example does", () => {
+      renderSizer();
+
+      expect(getSizer()).toHaveClass(
+        "@max-[17.5rem]:flex-col",
+        "@max-[17.5rem]:items-start",
+      );
+    });
+
     it("keeps a place for the symbol at the size an example draws it, with no image", () => {
       renderSizer();
 
       expect(screen.getByTestId("orientation-avatar")).toHaveClass(
         "size-18",
-        "max-[360px]:size-14",
+        "@max-[17.5rem]:size-14",
         "md:size-22",
       );
       expect(getSizer().querySelector("img")).toBeNull();

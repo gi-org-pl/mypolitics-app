@@ -28,7 +28,7 @@ export const SAMPLE_NAME_HEIGHT_TOLERANCE_PX = 1;
 // The card of the example result, and its place: across the hero under the
 // text, or beside it from the laptop up.
 export const SAMPLE_CARD_CLASS_NAME =
-  "flex w-full min-w-0 overflow-hidden rounded-3xl border border-white/20 bg-mp-dark-teal/80 p-5 max-[360px]:p-4";
+  "@container flex w-full min-w-0 overflow-hidden rounded-3xl border border-white/20 bg-mp-dark-teal/80 p-5 max-[360px]:p-4";
 export const SAMPLE_PLACE_CLASS_NAME =
   "relative w-full min-w-0 lg:w-95 lg:shrink-0";
 
@@ -37,5 +37,5 @@ export const SAMPLE_PLACE_CLASS_NAME =
 // card's height and measures the names (HomeHeroSampleSizer), which must
 // lay them out alike, and in the skeleton of the card.
 export const SAMPLE_NAME_CLASS_NAME =
-  "font-(family-name:--font-family-poppins) text-xl leading-6.5 font-bold wrap-break-word max-[360px]:text-lg";
+  "font-(family-name:--font-family-poppins) text-xl leading-6.5 font-bold wrap-break-word";
 export const SAMPLE_BAR_LINE_CLASS_NAME = "text-base leading-5 font-bold";

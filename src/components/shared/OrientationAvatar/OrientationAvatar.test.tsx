@@ -111,7 +111,7 @@ describe("<OrientationAvatar />", () => {
 
       expect(getAvatar()).toHaveClass(
         "size-18",
-        "max-[360px]:size-14",
+        "@max-[17.5rem]:size-14",
         "md:size-22",
       );
     });

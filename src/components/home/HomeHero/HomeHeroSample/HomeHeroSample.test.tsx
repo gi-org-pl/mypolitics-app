@@ -62,7 +62,10 @@ describe("<HomeHeroSample />", () => {
     it("keeps what it draws within its edges", () => {
       renderSample();
 
-      expect(screen.getByRole("figure")).toHaveClass("overflow-hidden");
+      expect(screen.getByRole("figure")).toHaveClass(
+        "overflow-hidden",
+        "@container",
+      );
     });
 
     it("gives the names more room on the narrowest phones, the measured ones as much as the drawn one", () => {

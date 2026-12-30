@@ -13,9 +13,10 @@ import type { HomeHeroSampleExampleProps } from "./HomeHeroSampleExample.types";
 // with its percentage. It takes the whole card, on top of the example it
 // replaces, and sits in the middle of the height the card keeps
 // (HomeHeroSampleSizer), so nothing around it moves when the name changes.
-// Where the card is narrow the bar gets shorter, never the percentage; on the
-// narrowest phones the symbol stands over the name, which then has the whole
-// width of the card.
+// Where the card is narrow the bar gets shorter, never the percentage; in a
+// card narrower than 280 px of content (a container query, not the viewport:
+// the room in the card decides) the symbol stands over the name, which then
+// has the whole width.
 export const HomeHeroSampleExample = ({
   orientation,
   confidence,
@@ -27,7 +28,7 @@ export const HomeHeroSampleExample = ({
     <div
       data-testid="home-hero-sample-example"
       data-motion={motion}
-      className={`col-start-1 row-start-1 flex min-w-0 items-center gap-4 max-[360px]:flex-col max-[360px]:items-start max-[360px]:gap-2 ${SAMPLE_MOTION_CLASS_NAMES[motion]}`}
+      className={`col-start-1 row-start-1 flex min-w-0 items-center gap-4 max-[360px]:gap-2 @max-[17.5rem]:flex-col @max-[17.5rem]:items-start ${SAMPLE_MOTION_CLASS_NAMES[motion]}`}
       style={
         motion === "none"
           ? undefined
