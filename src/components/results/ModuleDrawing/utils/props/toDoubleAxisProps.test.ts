@@ -5,8 +5,13 @@ import { toDoubleAxisProps } from "./toDoubleAxisProps";
 
 describe("toDoubleAxisProps()", () => {
   describe("given a resolved double axis", () => {
-    it("hands over the two entries of the axis as the poles, and the marker", () => {
-      expect(toDoubleAxisProps(findModule("double_axis"))).toEqual({
+    it("hands over the two entries of the axis as the poles, the marker, and how the axis is read", () => {
+      expect(
+        toDoubleAxisProps({
+          ...findModule("double_axis"),
+          axisScale: "separate",
+        }),
+      ).toEqual({
         start: {
           orientation: createOrientation("left", "Interwencjonizm"),
           value: 100,
@@ -16,6 +21,7 @@ describe("toDoubleAxisProps()", () => {
           value: 0,
         },
         marker: false,
+        axisScale: "separate",
       });
     });
   });

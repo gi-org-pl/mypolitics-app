@@ -68,10 +68,20 @@ describe("ModuleSettingsPanel", () => {
       ["Orientacje", "Słaby wynik", "Tekst przycisku", "Opis dla uczestnika"],
     ],
     ["single_axis", ["Orientacja", "Znacznik", "Opis dla uczestnika"]],
-    ["double_axis", ["Oś", "Edytuj oś", "Znacznik", "Opis dla uczestnika"]],
+    [
+      "double_axis",
+      ["Oś", "Edytuj oś", "Procenty stron", "Znacznik", "Opis dla uczestnika"],
+    ],
     [
       "multi_axis",
-      ["Osie", "Grupuj", "Znacznik", "Edytuj osie", "Opis dla uczestnika"],
+      [
+        "Osie",
+        "Grupuj",
+        "Procenty stron",
+        "Znacznik",
+        "Edytuj osie",
+        "Opis dla uczestnika",
+      ],
     ],
     [
       "horizontal_bar",

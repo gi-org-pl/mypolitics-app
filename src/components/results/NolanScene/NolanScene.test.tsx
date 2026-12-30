@@ -29,11 +29,22 @@ describe("<NolanScene />", () => {
       expect(getPlace()).toBe(
         "Miasto kompaktowe. Ulice: -0.55, Zabudowa: 0.28",
       );
-      expect(screen.getByText("76%")).toBeInTheDocument();
+      expect(screen.getByText("78%")).toBeInTheDocument();
       expect(screen.getByRole("status")).toHaveTextContent(
         "Każda odpowiedź przesuwa punkt.",
       );
       expect(screen.queryByTestId("own-place")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given a compass whose sides are read separately", () => {
+    it("draws each side with its own percent", () => {
+      renderScene(
+        <NolanScene module={{ ...SCENE_COMPASS, axisScale: "separate" }} />,
+      );
+
+      expect(screen.getByText("76%")).toBeInTheDocument();
+      expect(screen.getByText("21%")).toBeInTheDocument();
     });
   });
 
@@ -47,7 +58,7 @@ describe("<NolanScene />", () => {
       expect(screen.getByTestId("nolan-scene-title")).toHaveTextContent(
         "Metropolia",
       );
-      expect(screen.getByText("71%")).toBeInTheDocument();
+      expect(screen.getByText("73%")).toBeInTheDocument();
       expect(screen.getByRole("status")).toHaveTextContent(
         "Im dalej od środka, tym wyraźniejszy wynik.",
       );
@@ -104,11 +115,11 @@ describe("<NolanScene />", () => {
         />,
       );
 
-      expect(screen.getByText("57%")).toBeInTheDocument();
+      expect(screen.getByText("53%")).toBeInTheDocument();
 
       press("Przesuń w stronę: Wysoka zabudowa");
-      expect(screen.queryByText("80%")).not.toBeInTheDocument();
-      expect(screen.getByText("57%")).toBeInTheDocument();
+      expect(screen.queryByText("73%")).not.toBeInTheDocument();
+      expect(screen.getByText("53%")).toBeInTheDocument();
     });
   });
 

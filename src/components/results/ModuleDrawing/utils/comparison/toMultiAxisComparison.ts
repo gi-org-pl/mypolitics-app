@@ -1,19 +1,24 @@
 import type { Orientation } from "@/types/orientation";
-import { toNumbersByKey } from "@/utils/number/toNumbersByKey";
+import { isNumber } from "@/utils/number/isNumber";
 import type {
   ModuleComparisonOf,
   ResolvedModuleOf,
 } from "../../ModuleDrawing.types";
 
-// The start-side value of the other side for every axis, by axis.
+// The values of the other side at both ends of every axis, by axis. An axis
+// without the start-side one is left out.
 export const toMultiAxisComparison = (
   { groups }: ResolvedModuleOf<"multi_axis">,
   orientation: Orientation,
 ): ModuleComparisonOf<"multi_axis"> => ({
   orientation,
-  values: toNumbersByKey(
+  values: Object.fromEntries(
     groups.flatMap(({ axes }) =>
-      axes.map(({ id, start }) => [id, start.value]),
+      axes.flatMap(({ id, start, end }) =>
+        isNumber(start.value)
+          ? [[id, { value: start.value, endValue: end.value }]]
+          : [],
+      ),
     ),
   ),
 });

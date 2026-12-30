@@ -125,6 +125,32 @@ describe("toSectionRequest()", () => {
     });
   });
 
+  describe("given a module that says how its axes are read", () => {
+    it("sends the setting with the others", () => {
+      const request = toSectionRequest(
+        module({
+          type: "double_axis",
+          values: [{ key: "axisScale", value: "separate" }],
+        }),
+        0,
+        languages,
+      );
+
+      expect(request.config).toEqual([{ key: "axisScale", value: "separate" }]);
+      expect(request.copies).toEqual([]);
+    });
+
+    it("sends nothing for a module that leaves the setting out", () => {
+      const request = toSectionRequest(
+        module({ type: "double_axis", values: [] }),
+        0,
+        languages,
+      );
+
+      expect(request.config).toEqual([]);
+    });
+  });
+
   describe("given another module with a name of the comparison", () => {
     it("keeps it", () => {
       const request = toSectionRequest(

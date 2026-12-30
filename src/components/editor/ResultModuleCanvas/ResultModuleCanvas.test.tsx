@@ -3,6 +3,10 @@ import { describe, expect, it, vi } from "vitest";
 
 import { EditorDragAndDrop } from "@/components/editor/EditorDragAndDrop/EditorDragAndDrop";
 import { EDITOR_ENTITY_ATTRIBUTE } from "@/constants/editor";
+import type { Survey } from "@/types/survey";
+import { setModuleValue } from "@/utils/quiz-draft/operations/setModuleValue";
+import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz";
+import { toAppSurvey } from "@/utils/quiz-draft/to-app/toAppSurvey";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { ResultModuleCanvas } from "./ResultModuleCanvas";
@@ -78,6 +82,35 @@ describe("<ResultModuleCanvas />", () => {
         moduleOf("horizontal_bar").id,
         "Komitety",
       );
+    });
+  });
+
+  describe("when a module is set to give each side its own percent", () => {
+    it("redraws that module only", () => {
+      const quiz = createReadySampleQuiz();
+      const id = moduleOf("double_axis").id;
+      const getNames = (survey: Survey) => {
+        const { container, unmount } = renderCanvas({ survey });
+        const names = ["double_axis", "multi_axis"].map((type) =>
+          within(entity(container, moduleOf(type).id))
+            .getAllByRole("img", { name: /%.*%/ })
+            .map((bar) => bar.getAttribute("aria-label")),
+        );
+
+        unmount();
+
+        return names;
+      };
+      const [pair, set] = getNames(toAppSurvey(quiz, "pl"));
+      const [separatePair, sameSet] = getNames(
+        toAppSurvey(setModuleValue(quiz, id, "axisScale", "separate"), "pl"),
+      );
+
+      expect([pair, separatePair]).toEqual([
+        ["Silny prezydent: 0%, Głos mieszkańców: 100%"],
+        ["Silny prezydent: 0%, Głos mieszkańców: 25%"],
+      ]);
+      expect(sameSet).toEqual(set);
     });
   });
 

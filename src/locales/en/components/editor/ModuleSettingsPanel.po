@@ -10,6 +10,9 @@ msgstr ""
 msgid "Edytuj osie"
 msgstr "Edit axes"
 
+msgid "Każda osobno"
+msgstr "Each on its own"
+
 msgid "Wybrane pojedynczo"
 msgstr "Picked one by one"
 
@@ -42,6 +45,12 @@ msgstr "Visible rows"
 
 msgid "Więcej wierszy"
 msgstr "More rows"
+
+msgid "Procenty stron"
+msgstr "Side percentages"
+
+msgid "Razem 100%"
+msgstr "Adding up to 100%"
 
 msgid "Wybierz orientację"
 msgstr "Choose an orientation"

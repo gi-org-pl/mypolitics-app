@@ -1,4 +1,4 @@
-import type { AxisEntry } from "@/types/axis";
+import type { AxisComparisonEntry } from "@/types/axis";
 
 import type { AxisComparison, AxisPair } from "../MultiAxisChart.types";
 import { getAxisComparison } from "./getAxisComparison";
@@ -8,7 +8,7 @@ import { getAxisComparison } from "./getAxisComparison";
 export const getAxisGroup = (
   axis: AxisPair,
   comparisons: readonly AxisComparison[] = [],
-): AxisEntry[] | undefined => {
+): AxisComparisonEntry[] | undefined => {
   if (comparisons.length === 0) return undefined;
 
   return comparisons.flatMap((comparison) => {

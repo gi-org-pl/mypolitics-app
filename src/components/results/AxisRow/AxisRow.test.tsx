@@ -2,6 +2,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { Orientation } from "@/types/orientation";
+import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { AxisRow } from "./AxisRow";
@@ -219,8 +220,25 @@ describe("<AxisRow />", () => {
       expect(labels).toHaveTextContent("Tradycjonalizm");
     });
 
+    it("passes how it is read to the bar", () => {
+      const entries = {
+        start: { orientation: createOrientation("a", "A"), value: 30 },
+        end: { orientation: createOrientation("b", "B"), value: 10 },
+      };
+      const { unmount } = renderRow(entries);
+
+      expect(screen.getByRole("img")).toHaveAccessibleName("A: 75%, B: 25%");
+
+      unmount();
+      renderRow({ ...entries, scale: "separate" });
+
+      expect(screen.getByRole("img")).toHaveAccessibleName("A: 30%, B: 10%");
+    });
+
     it("passes a comparison to the bar", () => {
-      renderRow({ comparison: { orientation: friend, value: 90 } });
+      renderRow({
+        comparison: { orientation: friend, value: 45, endValue: 5 },
+      });
 
       expect(
         screen.getByTestId("universal-axis-comparison-image"),

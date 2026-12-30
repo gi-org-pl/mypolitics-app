@@ -1,10 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
+import type { ResultModuleDraft } from "@/types/quiz-draft";
+import { findModuleValue } from "@/utils/quiz-draft/keys/findModuleValue";
+import { setModuleValue } from "@/utils/quiz-draft/operations/setModuleValue";
 import {
   createTestDraft,
   DRAFT_ID,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
+import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz";
 
 import { exportDraft } from "./exportDraft";
 import { importDraftFile } from "./importDraftFile";
@@ -270,6 +274,33 @@ describe("importDraftFile()", () => {
         NEW_ID,
         "file",
       ]);
+    });
+  });
+
+  describe("given an exported draft whose module gives each side of its axis its own percent", () => {
+    it("keeps the setting, and adds none to the other modules", async () => {
+      const sample = createReadySampleQuiz();
+      const pair = sample.resultModules.find(
+        ({ type }) => type === "double_axis",
+      ) as ResultModuleDraft;
+      const draft = setModuleValue(sample, pair.id, "axisScale", "separate");
+      const { content } = await exportDraft(draft, createMemoryDraftStore());
+      const result = await importDraftFile(
+        content,
+        createMemoryDraftStore(),
+        { now: NOW },
+        () => NEW_ID,
+      );
+
+      if (!result.ok) throw new Error(result.error);
+
+      expect(
+        result.draft.resultModules.flatMap((module) => {
+          const scale = findModuleValue(module, "axisScale");
+
+          return scale === undefined ? [] : [[module.id, scale]];
+        }),
+      ).toEqual([[pair.id, "separate"]]);
     });
   });
 

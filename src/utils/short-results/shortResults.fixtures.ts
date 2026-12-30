@@ -41,7 +41,7 @@ const createAxis = (
 ): ShortResultsAxis =>
   toShortResultsAxis(
     { id: `${start.orientation.id}-${end.orientation.id}`, start, end },
-    50,
+    { marker: 50 },
     name,
   );
 

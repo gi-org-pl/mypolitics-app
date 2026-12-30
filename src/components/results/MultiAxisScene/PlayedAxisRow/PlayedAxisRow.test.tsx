@@ -31,7 +31,7 @@ describe("<PlayedAxisRow />", () => {
         /Transport.*Autobus/,
       );
       expect(
-        screen.getByRole("img", { name: "Autobus: 60%, Samochód: 20%" }),
+        screen.getByRole("img", { name: "Autobus: 75%, Samochód: 25%" }),
       ).toBeInTheDocument();
     });
 

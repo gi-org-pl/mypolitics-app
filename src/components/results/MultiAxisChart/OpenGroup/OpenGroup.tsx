@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 
 import chevronDownIcon from "@/assets/icons/chevron-down.svg";
 import { AxisRow } from "@/components/results/AxisRow/AxisRow";
+import type { AxisScale } from "@/types/axis";
 import { useLeadTitle } from "@/utils/results/multi-axis/useLeadTitle";
 import { GROUP_CONTROL_CLASS_NAME } from "../MultiAxisChart.constants";
 import type { AxisComparison, AxisGroup } from "../MultiAxisChart.types";
@@ -14,6 +15,7 @@ import { GroupMarker } from "./GroupMarker/GroupMarker";
 interface OpenGroupProps {
   group: AxisGroup;
   marker?: number | false;
+  axisScale?: AxisScale;
   comparison?: AxisComparison;
   comparisons?: AxisComparison[]; // every other of a group
   onClose: () => void;
@@ -23,6 +25,7 @@ interface OpenGroupProps {
 export const OpenGroup = ({
   group,
   marker,
+  axisScale,
   comparison,
   comparisons,
   onClose,
@@ -46,6 +49,7 @@ export const OpenGroup = ({
             leadName={leadTitle}
             start={headline.start}
             end={headline.end}
+            scale={axisScale}
             marker={false}
             comparison={getAxisComparison(headline, comparison)}
             group={getAxisGroup(headline, comparisons)}
@@ -59,6 +63,7 @@ export const OpenGroup = ({
               key={axis.id}
               start={axis.start}
               end={axis.end}
+              scale={axisScale}
               marker={false}
               comparison={getAxisComparison(axis, comparison)}
               group={getAxisGroup(axis, comparisons)}

@@ -24,5 +24,16 @@ describe("getLandingQuizzes()", () => {
       expect(examples.length).toBeGreaterThan(0);
       expect(examples[0].resolved.modules.length).toBeGreaterThan(0);
     });
+
+    it("shares every axis of the examples between its two sides", () => {
+      const scales = examples.flatMap(({ resolved }) =>
+        resolved.modules.flatMap((module) =>
+          module.type === "double_axis" ? [module.axisScale] : [],
+        ),
+      );
+
+      expect(scales.length).toBeGreaterThan(0);
+      expect(new Set(scales)).toEqual(new Set(["proportional"]));
+    });
   });
 });

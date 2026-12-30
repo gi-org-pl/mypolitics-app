@@ -24,6 +24,7 @@ export const NolanChart = ({
   vertical,
   quadrants,
   centreName,
+  axisScale,
   comparison,
   comparisons,
   contributions,
@@ -113,6 +114,7 @@ export const NolanChart = ({
               vertical={vertical}
               position={position}
               color={getQuadrantColor(quadrants, position)}
+              axisScale={axisScale}
               comparison={comparison}
             />
           )}

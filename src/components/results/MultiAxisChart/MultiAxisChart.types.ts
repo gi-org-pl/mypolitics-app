@@ -1,3 +1,4 @@
+import type { AxisComparisonEntry, AxisScale } from "@/types/axis";
 import type { Orientation } from "@/types/orientation";
 import type { ResultEntry } from "@/types/results";
 
@@ -14,13 +15,14 @@ export interface AxisGroup {
 
 export interface AxisComparison {
   orientation: Orientation;
-  values: Record<string, number>;
+  values: Record<string, Pick<AxisComparisonEntry, "value" | "endValue">>; // by axis
 }
 
 export interface MultiAxisChartProps {
   title?: string;
   groups: AxisGroup[];
   marker?: number | false;
+  axisScale?: AxisScale; // default proportional
   comparison?: AxisComparison;
   comparisons?: AxisComparison[]; // every other of a group, each a marker on every bar
   onStatsClick?: () => void;

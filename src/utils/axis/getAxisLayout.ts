@@ -1,4 +1,5 @@
 import {
+  DEFAULT_AXIS_SCALE,
   DEFAULT_MARKER_POSITION,
   DOUBLE_SIDED_COMPARISON_CLEARANCE,
   DOUBLE_SIDED_FIT_THRESHOLD,
@@ -10,17 +11,22 @@ import {
 } from "@/constants/axis";
 import type {
   AxisBand,
+  AxisComparisonEntry,
   AxisComparisonLayout,
   AxisEntry,
   AxisLayout,
   AxisLayoutInput,
   AxisMode,
+  AxisShare,
   AxisSideLayout,
   AxisValuePlacement,
 } from "@/types/axis";
 import { getSafeColor } from "@/utils/color/getSafeColor";
 import { clamp } from "@/utils/number/clamp";
 import { isNumber } from "@/utils/number/isNumber";
+
+import { getAxisShares } from "./getAxisShares";
+import { getComparisonShare } from "./getComparisonShare";
 
 const clampAxisValue = (value: number): number =>
   clamp(value, MIN_AXIS_VALUE, MAX_AXIS_VALUE);
@@ -46,6 +52,13 @@ const getPresentEntry = (
 
 const getEntryValue = (entry: AxisEntry): number =>
   hasEntryValue(entry) ? clampAxisValue(entry.value) : MIN_AXIS_VALUE;
+
+// What a side shows when it does not share the bar with the other one.
+const getOwnShare = (entry: AxisEntry): AxisShare => {
+  const value = getEntryValue(entry);
+
+  return { value, displayValue: Math.round(value) };
+};
 
 // A side with no fill shows no number - except the one side of a one-sided
 // bar that has a value of zero: its "0%" stands after the cap, as any value
@@ -99,31 +112,27 @@ const getValuePlacement = (
 
 const getSideLayout = (
   entry: AxisEntry,
+  share: AxisShare,
   mode: AxisMode,
   width: number,
   comparisonDistance: number | null,
   showValues: boolean,
-): AxisSideLayout => {
-  const value = getEntryValue(entry);
-
-  return {
-    name: entry.orientation.name ?? "",
-    imageUrl: entry.orientation.imageUrl || undefined,
-    avatar: entry.orientation.avatar,
-    color: getSafeColor(entry.orientation.color),
-    hasValue: hasEntryValue(entry),
-    value,
-    displayValue: Math.round(value),
+): AxisSideLayout => ({
+  name: entry.orientation.name ?? "",
+  imageUrl: entry.orientation.imageUrl || undefined,
+  avatar: entry.orientation.avatar,
+  color: getSafeColor(entry.orientation.color),
+  hasValue: hasEntryValue(entry),
+  ...share,
+  width,
+  valuePlacement: getValuePlacement(
+    mode,
     width,
-    valuePlacement: getValuePlacement(
-      mode,
-      width,
-      hasEntryValue(entry),
-      comparisonDistance,
-      showValues,
-    ),
-  };
-};
+    hasEntryValue(entry),
+    comparisonDistance,
+    showValues,
+  ),
+});
 
 const getSideWidths = (
   startValue: number | null,
@@ -143,13 +152,8 @@ const getSideWidths = (
 const getTakerPosition = (
   start: AxisSideLayout | null,
   end: AxisSideLayout | null,
-): number | null => {
-  const taker = start ?? end;
-
-  if (!taker?.hasValue) return null;
-
-  return start ? start.width : MAX_AXIS_VALUE - taker.width;
-};
+): number =>
+  start ? start.width : MAX_AXIS_VALUE - (end?.width ?? MIN_AXIS_VALUE);
 
 const getComparisonBand = (
   takerPosition: number | null,
@@ -169,14 +173,10 @@ const getComparisonBand = (
 
 // Where the other party is drawn, measured from the left end of the track.
 const getComparisonPosition = (
-  comparison: AxisEntryWithValue,
+  { value }: AxisShare,
   hasStart: boolean,
   hasEnd: boolean,
-): number => {
-  const value = clampAxisValue(comparison.value);
-
-  return !hasStart && hasEnd ? MAX_AXIS_VALUE - value : value;
-};
+): number => (!hasStart && hasEnd ? MAX_AXIS_VALUE - value : value);
 
 // A track that is hatched whole leaves no number clear, whichever side it is.
 const getComparisonDistance = (
@@ -191,29 +191,20 @@ const getComparisonDistance = (
 };
 
 const getComparisonLayout = (
-  comparison: AxisEntryWithValue,
-  start: AxisSideLayout | null,
-  end: AxisSideLayout | null,
-): AxisComparisonLayout => {
-  const value = clampAxisValue(comparison.value);
-  const position = getComparisonPosition(
-    comparison,
-    start !== null,
-    end !== null,
-  );
-
-  return {
-    name: comparison.orientation.name ?? "",
-    imageUrl: comparison.orientation.imageUrl || undefined,
-    avatar: comparison.orientation.avatar,
-    color: getSafeColor(comparison.orientation.color),
-    ...(comparison.orientation.type === "person" && { isPerson: true }),
-    value,
-    displayValue: Math.round(value),
-    position,
-    band: getComparisonBand(getTakerPosition(start, end), position),
-  };
-};
+  { orientation }: AxisComparisonEntry,
+  share: AxisShare,
+  position: number,
+  takerPosition: number | null,
+): AxisComparisonLayout => ({
+  name: orientation.name ?? "",
+  imageUrl: orientation.imageUrl || undefined,
+  avatar: orientation.avatar,
+  color: getSafeColor(orientation.color),
+  ...(orientation.type === "person" && { isPerson: true }),
+  ...share,
+  position,
+  band: getComparisonBand(takerPosition, position),
+});
 
 const getMarker = (marker: AxisLayoutInput["marker"]): number | null => {
   if (marker === false) return null;
@@ -232,6 +223,7 @@ const getMode = (hasStart: boolean, hasEnd: boolean): AxisMode => {
 export const getAxisLayout = ({
   start,
   end,
+  scale = DEFAULT_AXIS_SCALE,
   comparison,
   marker,
   showValues = true,
@@ -240,28 +232,39 @@ export const getAxisLayout = ({
   const presentStart = getPresentEntry(start, isMasked);
   const presentEnd = getPresentEntry(end, isMasked);
   const presentComparison =
-    !isMasked && isPresentEntry(comparison) && hasEntryValue(comparison)
-      ? comparison
-      : null;
+    !isMasked && isPresentEntry(comparison) ? comparison : null;
   const mode = getMode(presentStart !== null, presentEnd !== null);
-  const taker = presentStart ?? presentEnd;
-  const isTrackHatched = taker === null || !hasEntryValue(taker);
-  const comparisonPosition = presentComparison
-    ? getComparisonPosition(
-        presentComparison,
-        presentStart !== null,
-        presentEnd !== null,
-      )
+  const isDoubleSided = mode === "double-sided";
+  const shares = isDoubleSided
+    ? getAxisShares(presentStart?.value, presentEnd?.value, scale)
     : null;
+  const comparisonShare =
+    presentComparison &&
+    getComparisonShare(presentComparison, isDoubleSided, scale);
+  const taker = presentStart ?? presentEnd;
+  const isTrackHatched =
+    taker === null ||
+    !hasEntryValue(taker) ||
+    (isDoubleSided && scale === "proportional" && shares === null);
+  const comparisonPosition =
+    comparisonShare &&
+    getComparisonPosition(
+      comparisonShare,
+      presentStart !== null,
+      presentEnd !== null,
+    );
 
-  const [startWidth, endWidth] = getSideWidths(
-    presentStart && getEntryValue(presentStart),
-    presentEnd && getEntryValue(presentEnd),
-  );
+  const [startWidth, endWidth] = shares
+    ? [shares.start.value, shares.end.value]
+    : getSideWidths(
+        presentStart && getEntryValue(presentStart),
+        presentEnd && getEntryValue(presentEnd),
+      );
 
   const startLayout = presentStart
     ? getSideLayout(
         presentStart,
+        shares?.start ?? getOwnShare(presentStart),
         mode,
         startWidth,
         getComparisonDistance("start", comparisonPosition, isTrackHatched),
@@ -271,6 +274,7 @@ export const getAxisLayout = ({
   const endLayout = presentEnd
     ? getSideLayout(
         presentEnd,
+        shares?.end ?? getOwnShare(presentEnd),
         mode,
         endWidth,
         getComparisonDistance("end", comparisonPosition, isTrackHatched),
@@ -283,9 +287,15 @@ export const getAxisLayout = ({
     start: startLayout,
     end: endLayout,
     marker: isMasked ? null : getMarker(marker),
-    comparison: presentComparison
-      ? getComparisonLayout(presentComparison, startLayout, endLayout)
-      : null,
+    comparison:
+      presentComparison && comparisonShare && comparisonPosition !== null
+        ? getComparisonLayout(
+            presentComparison,
+            comparisonShare,
+            comparisonPosition,
+            isTrackHatched ? null : getTakerPosition(startLayout, endLayout),
+          )
+        : null,
     ...(isMasked ? { isMasked } : {}),
   };
 };

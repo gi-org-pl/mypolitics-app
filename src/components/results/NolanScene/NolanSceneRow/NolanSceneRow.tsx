@@ -3,6 +3,7 @@ import { useLingui } from "@lingui/react/macro";
 import { AxisRow } from "@/components/results/AxisRow/AxisRow";
 import type { NolanAxis } from "@/components/results/NolanChart/NolanChart.types";
 import { SIDE_ARROW_ICONS } from "@/constants/compass";
+import type { AxisScale } from "@/types/axis";
 import type { NolanAxisDirection, NolanPoleSide } from "@/types/results";
 import { useSceneName } from "@/utils/module-scene/useSceneName";
 import { getPoleName } from "@/utils/results/compass/getPoleName";
@@ -17,6 +18,7 @@ interface NolanSceneRowProps {
   coordinate: number;
   lean: NolanPoleSide;
   color?: string;
+  axisScale?: AxisScale;
   onStep: (step: number) => void; // the arrow at an end was pressed: by how much to move
 }
 
@@ -28,6 +30,7 @@ export const NolanSceneRow = ({
   coordinate,
   lean,
   color,
+  axisScale,
   onStep,
 }: NolanSceneRowProps) => {
   const { t } = useLingui();
@@ -58,6 +61,7 @@ export const NolanSceneRow = ({
       leadName={getPoleName(axis, lean, coordinate)}
       start={drawSide("start")}
       end={drawSide("end")}
+      scale={axisScale}
       markActions={{ start: pushTo("start"), end: pushTo("end") }}
     />
   );

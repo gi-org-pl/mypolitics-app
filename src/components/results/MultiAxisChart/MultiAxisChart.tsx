@@ -11,6 +11,7 @@ export const MultiAxisChart = ({
   title,
   groups,
   marker,
+  axisScale,
   comparison,
   comparisons,
   onStatsClick,
@@ -42,6 +43,7 @@ export const MultiAxisChart = ({
               <OpenGroup
                 group={openGroup}
                 marker={marker}
+                axisScale={axisScale}
                 comparison={comparison}
                 comparisons={comparisons}
                 onClose={closeGroup}
@@ -54,6 +56,7 @@ export const MultiAxisChart = ({
                     key={group.axes[0].id}
                     group={group}
                     marker={marker}
+                    axisScale={axisScale}
                     comparison={comparison}
                     comparisons={comparisons}
                     onOpen={openGroupById}
