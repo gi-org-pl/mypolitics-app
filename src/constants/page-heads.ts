@@ -80,7 +80,7 @@ export const EDU_HEAD: PageHead = {
 // kind of author.
 export const EDITOR_LANDING_HEAD: PageHead = {
   title: msg`Stwórz własny quiz`,
-  description: msg`Opisz pomysł, a AI ułoży pytania i wyniki quizu obywatelskiego. Dla nauczycieli, rad młodzieżowych, organizacji i twórców. Bezpłatnie.`,
+  description: msg`Przekształć swój pomysł w quiz: od zera samemu lub z pomocą AI. Dla nauczycieli, rad młodzieżowych, organizacji i twórców. Bezpłatnie.`,
 };
 
 export const EDITOR_LANDING_ORGANISATIONS_HEAD: PageHead = {

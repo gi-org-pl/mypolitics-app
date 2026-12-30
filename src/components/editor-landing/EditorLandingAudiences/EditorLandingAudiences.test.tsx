@@ -9,7 +9,7 @@ import { EditorLandingAudiences } from "./EditorLandingAudiences";
 
 describe("<EditorLandingAudiences />", () => {
   describe("when it is rendered", () => {
-    it("leads to the page of each kind of author, the whole card the link", () => {
+    it("leads to the page of each kind of author, the whole card with its line the link", () => {
       renderWithI18n(
         <MemoryRouter>
           <EditorLandingAudiences />
@@ -21,18 +21,21 @@ describe("<EditorLandingAudiences />", () => {
       expect(
         within(section)
           .getAllByRole("link")
-          .map((link) => [
-            link.getAttribute("href"),
-            link.textContent?.startsWith("Nauczyciele") ||
-              link.textContent?.startsWith("Rady młodzieżowe") ||
-              link.textContent?.startsWith("Organizacje") ||
-              link.textContent?.startsWith("Twórcy"),
-          ]),
+          .map((link) => [link.getAttribute("href"), link.textContent]),
       ).toEqual([
-        [PATHS.editorLandingTeachers, true],
-        [PATHS.editorLandingYouthCouncils, true],
-        [PATHS.editorLandingOrganisations, true],
-        [PATHS.editorLandingCreators, true],
+        [PATHS.editorLandingTeachers, "NauczycieleEdukacja poprzez zabawę."],
+        [
+          PATHS.editorLandingYouthCouncils,
+          "Rady młodzieżowePoznaj głos lokalnej społeczności.",
+        ],
+        [
+          PATHS.editorLandingOrganisations,
+          "OrganizacjeZwiększ wpływ kampanii bądź warsztatu.",
+        ],
+        [
+          PATHS.editorLandingCreators,
+          "TwórcyQuiz dla widzów, czytelników albo Twojej społeczności.",
+        ],
       ]);
     });
   });

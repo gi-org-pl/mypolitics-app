@@ -30,6 +30,8 @@ const renderPage = (persona: EditorLandingPersona) => {
   return { requireAuth };
 };
 
+// The sections of the page by their headings; the pieces of the editor inside
+// the steps are regions named without one.
 const getSectionNames = () =>
   screen
     .getAllByRole("region")
@@ -37,7 +39,8 @@ const getSectionNames = () =>
       (region) =>
         document.getElementById(region.getAttribute("aria-labelledby") ?? "")
           ?.textContent,
-    );
+    )
+    .filter((name) => name !== undefined);
 
 describe("<EditorLandingPage />", () => {
   describe("given the teachers' page", () => {
@@ -49,23 +52,17 @@ describe("<EditorLandingPage />", () => {
       ).toEqual(["Quiz na Twoją lekcję"]);
     });
 
-    it("has the examples, the steps, the numbers, the guide and the questions, in order", () => {
+    it("has the examples, the steps, the guide and the questions, in order", () => {
       renderPage(EDITOR_LANDING_TEACHERS);
 
       const names = getSectionNames();
 
-      expect(names).toEqual(
-        expect.arrayContaining([
-          "Pomysły na lekcję",
-          "Quiz w czterech krokach",
-          "myPolitics w liczbach",
-          "Dla nauczycieli i liderów",
-          "Pytania i odpowiedzi",
-        ]),
-      );
-      expect(names.indexOf("Pomysły na lekcję")).toBeLessThan(
-        names.indexOf("Quiz w czterech krokach"),
-      );
+      expect(names[0]).toBe("Pomysły na lekcję");
+      expect(names.slice(-3)).toEqual([
+        "Quiz w czterech krokach",
+        "Dla nauczycieli i liderów",
+        "Pytania i odpowiedzi",
+      ]);
       expect(names).not.toContain("Dla kogo");
     });
 
@@ -101,12 +98,17 @@ describe("<EditorLandingPage />", () => {
   });
 
   describe("given the general page", () => {
-    it("leads to the kinds of author and shows the press", () => {
+    it("leads to the kinds of author first, and ends with the questions and then the press", () => {
       renderPage(EDITOR_LANDING_GENERAL);
 
-      expect(getSectionNames()).toEqual(
-        expect.arrayContaining(["Dla kogo", "Piszą o nas"]),
-      );
+      const names = getSectionNames();
+
+      expect(names[0]).toBe("Dla kogo");
+      expect(names.slice(-3)).toEqual([
+        "Quiz w czterech krokach",
+        "Pytania i odpowiedzi",
+        "Piszą o nas",
+      ]);
     });
   });
 

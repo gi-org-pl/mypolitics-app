@@ -25,6 +25,9 @@ msgstr "Create a myPolitics account to make your own quizzes. You can take quizz
 msgid "Nie pamiętasz hasła do myPolitics? Wyślemy link, którym ustawisz nowe hasło do swojego konta."
 msgstr "Forgot your myPolitics password? We will send a link to set a new password for your account."
 
+msgid "Przekształć swój pomysł w quiz: od zera samemu lub z pomocą AI. Dla nauczycieli, rad młodzieżowych, organizacji i twórców. Bezpłatnie."
+msgstr "Turn your idea into a quiz: from scratch on your own or with the help of AI. For teachers, youth councils, organisations and creators. Free."
+
 msgid "Quizy edukacyjne"
 msgstr "Educational quizzes"
 
@@ -64,8 +67,8 @@ msgstr "A quiz for organisations"
 msgid "Wypróbuj quiz"
 msgstr "Try the quiz"
 
-msgid "Opisz pomysł, a AI ułoży pytania i wyniki quizu obywatelskiego. Dla nauczycieli, rad młodzieżowych, organizacji i twórców. Bezpłatnie."
-msgstr "Describe your idea, and AI writes the questions and results of a civic quiz. For teachers, youth councils, organisations and creators. Free."
+#~ msgid "Opisz pomysł, a AI ułoży pytania i wyniki quizu obywatelskiego. Dla nauczycieli, rad młodzieżowych, organizacji i twórców. Bezpłatnie."
+#~ msgstr "Describe your idea, and AI writes the questions and results of a civic quiz. For teachers, youth councils, organisations and creators. Free."
 
 msgid "Panel administratorów myPolitics: sprawdzanie quizów przed publikacją i konta osób, które je tworzą."
 msgstr "The myPolitics admin panel: reviewing quizzes before they are published, and the accounts of the people who make them."

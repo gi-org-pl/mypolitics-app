@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import {
   EDITOR_LANDING_AUDIENCES,
   EDITOR_LANDING_CREATORS,
-  EDITOR_LANDING_FACTS,
   EDITOR_LANDING_GENERAL,
   EDITOR_LANDING_ORGANISATIONS,
   EDITOR_LANDING_TEACHERS,
@@ -60,9 +59,5 @@ describe("the editor's landing pages", () => {
         .map(({ path }) => path)
         .sort(),
     );
-  });
-
-  it("shows three numbers", () => {
-    expect(EDITOR_LANDING_FACTS).toHaveLength(3);
   });
 });
