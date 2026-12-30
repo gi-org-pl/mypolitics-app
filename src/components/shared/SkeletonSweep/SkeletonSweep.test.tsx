@@ -1,7 +1,5 @@
-import { act, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
-
-import { setMotionPaused } from "@/utils/motion/setMotionPaused";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 
 import { SkeletonSweep } from "./SkeletonSweep";
 import { SWEEP_STEP_MS, SWEEP_STEPS } from "./SkeletonSweep.constants";
@@ -10,10 +8,6 @@ const readDelay = () =>
   screen.getByTestId("skeleton-sweep").style.animationDelay;
 
 describe("<SkeletonSweep />", () => {
-  afterEach(() => {
-    act(() => setMotionPaused(false));
-  });
-
   describe("given its place among its neighbours", () => {
     it("starts a step after the one before", () => {
       render(<SkeletonSweep tone="light" index={2} />);
@@ -35,16 +29,6 @@ describe("<SkeletonSweep />", () => {
       expect(screen.getByTestId("skeleton-sweep")).toHaveClass(
         "motion-reduce:hidden",
       );
-    });
-  });
-
-  describe("after the stop-motion button", () => {
-    it("is not there", () => {
-      render(<SkeletonSweep tone="dark" />);
-
-      act(() => setMotionPaused(true));
-
-      expect(screen.queryByTestId("skeleton-sweep")).not.toBeInTheDocument();
     });
   });
 });

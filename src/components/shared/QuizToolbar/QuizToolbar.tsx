@@ -13,12 +13,12 @@ import { useQuizFilterGroups } from "./utils/useQuizFilterGroups";
 
 // The search and the filters of a quiz list, the same on the home page and
 // on /quizzes, with the heading of the list among them. The first row has
-// the heading and the search, the second the topics and, at its right end,
-// the menus of the other filters and the order. Below the xl breakpoint the
-// menus take a row of their own; on a phone the search goes under the
-// heading, and the menus and the order are a sheet that the button beside
-// the search opens. It holds no state but the text of the search as it is
-// typed: the filters come in and every change goes out.
+// the heading and the search, the second the topics and the menus of the
+// other filters and the order, each second part at the right end. Below the
+// xl breakpoint the menus take a row of their own; on a phone the search
+// goes under the heading, and the menus and the order are a sheet that the
+// button beside the search opens. It holds no state but the text of the
+// search as it is typed: the filters come in and every change goes out.
 export const QuizToolbar = ({
   filters,
   counts,
@@ -39,7 +39,7 @@ export const QuizToolbar = ({
         <div
           role="search"
           aria-label={t`Szukaj quizów`}
-          className="flex w-full gap-2 md:w-80"
+          className="flex w-full gap-2 md:ml-auto md:w-80"
         >
           <div className="min-w-0 flex-1 max-md:[&_input]:h-11">
             <SearchField

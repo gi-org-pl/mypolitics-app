@@ -3,6 +3,7 @@ import { SortableContext } from "@dnd-kit/sortable";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import { SortableItem } from "./SortableItem";
 import { animateEveryMove } from "./utils/animateEveryMove";
@@ -54,9 +55,8 @@ describe("<SortableItem />", () => {
 
   describe("given a list that may move", () => {
     it("slides its items in 300 ms ease-in-out after every move, and not at all under reduced motion", () => {
-      const matchMedia = window.matchMedia;
       const render = (reduce: boolean) => {
-        window.matchMedia = vi.fn(() => ({ matches: reduce })) as never;
+        stubReducedMotion(reduce);
         renderWithI18n(
           <DndContext>
             <SortableContext items={["q1"]}>
@@ -76,7 +76,7 @@ describe("<SortableItem />", () => {
 
       render(true);
       expect(sortable.args.at(-1)).toMatchObject({ transition: null });
-      window.matchMedia = matchMedia;
+      vi.unstubAllGlobals();
     });
   });
 });

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 
 import { FILL_UNCOVER } from "@/constants/motion";
-import { prefersReducedMotion } from "@/utils/motion/prefersReducedMotion";
+import { isMotionReduced } from "@/utils/motion/isMotionReduced";
 
 import type { AxisSide } from "../UniversalAxis.types";
 
@@ -29,7 +29,7 @@ export const useUncoverLateFill = (): Record<AxisSide, FillRef> => {
         !element ||
         !isOnScreenRef.current ||
         typeof element.animate !== "function" ||
-        prefersReducedMotion()
+        isMotionReduced()
       ) {
         return;
       }

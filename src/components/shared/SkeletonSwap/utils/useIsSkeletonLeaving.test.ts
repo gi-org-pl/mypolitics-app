@@ -19,7 +19,6 @@ describe("useIsSkeletonLeaving()", () => {
   });
 
   afterEach(() => {
-    act(() => setMotionPaused(false));
     vi.useRealTimers();
     vi.unstubAllGlobals();
   });

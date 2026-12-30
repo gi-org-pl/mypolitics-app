@@ -45,7 +45,6 @@ describe("usePageTransitionMark()", () => {
   });
 
   afterEach(() => {
-    act(() => setMotionPaused(false));
     vi.unstubAllGlobals();
     document.documentElement.removeAttribute("data-page-transition");
   });
