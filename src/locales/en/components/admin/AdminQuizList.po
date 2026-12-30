@@ -7,14 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Szukaj quizu"
-msgstr "Search quizzes"
+#~ msgid "Szukaj quizu"
+#~ msgstr "Search quizzes"
 
 msgid "Pytania"
 msgstr "Questions"
 
-msgid "Szukaj"
-msgstr "Search"
+#~ msgid "Szukaj"
+#~ msgstr "Search"
 
 msgid "Aktualna"
 msgstr "Live"
@@ -52,8 +52,8 @@ msgstr "Pages of the quiz list"
 msgid "Brak quizów"
 msgstr "No quizzes"
 
-msgid "Nic nie pasuje do wyszukiwania"
-msgstr "Nothing matches the search"
+#~ msgid "Nic nie pasuje do wyszukiwania"
+#~ msgstr "Nothing matches the search"
 
 msgid "Nowa wersja"
 msgstr "New version"
@@ -91,5 +91,5 @@ msgstr "Sort"
 msgid "Brakuje"
 msgstr "Missing"
 
-msgid "Status quizów"
-msgstr "Quiz status"
+#~ msgid "Status quizów"
+#~ msgstr "Quiz status"

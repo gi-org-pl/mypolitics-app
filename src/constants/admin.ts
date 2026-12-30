@@ -5,7 +5,6 @@ import type {
   AccountAuditQuizAction,
   AccountRole,
   AccountStatus,
-  AdminQuizFilter,
   AdminQuizMove,
   AdminTab,
   SignInMethod,
@@ -65,10 +64,6 @@ export const PROJECT_VERSIONS_PAGE_SIZE = 100;
 // The status whose quizzes the tab of what waits for a review counts.
 export const WAITING_QUIZ_STATUS: SurveyReviewStatus = "READY_FOR_REVIEW";
 
-// How long typing in the quiz search has to pause before the review queue is
-// asked for the title, in ms.
-export const ADMIN_QUIZ_SEARCH_DELAY_MS = 300;
-
 // The longest reason or note the API takes (PUT status, owner).
 export const ADMIN_REASON_MAX_LENGTH = 500;
 
@@ -95,36 +90,6 @@ export const ADMIN_PANEL_TABS: Record<"admin" | "reviewer", AdminTab[]> = {
   admin: ["quizzes", "accounts"],
   reviewer: ["quizzes"],
 };
-
-export interface AdminQuizFilterEntry {
-  id: AdminQuizFilter;
-  label: MessageDescriptor;
-  statuses: SurveyReviewStatus[]; // the statuses the filter lets through
-}
-
-// The filters of the quiz list, in their order; the first is the default:
-// what waits for a review. Drafts are with their authors, sent back or not;
-// closed are the quizzes the review ended for good and the versions newer
-// ones replaced.
-export const ADMIN_QUIZ_FILTERS: AdminQuizFilterEntry[] = [
-  {
-    id: "in-review",
-    label: msg`Do sprawdzenia`,
-    statuses: ["READY_FOR_REVIEW"],
-  },
-  { id: "approved", label: msg`Opublikowane`, statuses: ["PUBLISHED"] },
-  { id: "draft", label: msg`Szkice`, statuses: ["DRAFT", "BACK_FOR_FIXES"] },
-  {
-    id: "closed",
-    label: msg`Zamknięte`,
-    statuses: ["REJECTED", "REMOVED", "NEWER_VERSION_PUBLISHED"],
-  },
-  {
-    id: "all",
-    label: msg`Wszystkie`,
-    statuses: [...SURVEY_REVIEW_STATUSES],
-  },
-];
 
 // The status each move of the review leaves the quiz in.
 export const ADMIN_QUIZ_MOVE_STATUS: Record<AdminQuizMove, SurveyReviewStatus> =
