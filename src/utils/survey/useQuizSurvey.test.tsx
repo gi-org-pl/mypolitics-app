@@ -4,15 +4,12 @@ import { renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
-import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
 import { getSurvey } from "@/services/api/client/getSurvey";
 import { SurveyLoadStatus } from "@/types/survey";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
 import { useQuizSurvey } from "./useQuizSurvey";
 
-vi.mock("@/services/api/client/getLatestSurvey");
 vi.mock("@/services/api/client/getSurvey");
 
 const wrapper = ({ children }: { children: ReactNode }) => (
@@ -32,28 +29,18 @@ describe("useQuizSurvey()", () => {
     vi.resetAllMocks();
   });
 
-  describe("given a slug the API does not have, of a quiz with a project in the app", () => {
-    it("reads the latest survey of the project", async () => {
-      vi.mocked(getLatestSurvey).mockResolvedValue({
-        status: SurveyLoadStatus.Ready,
-        survey,
-      });
-
-      const { result } = renderHook(() => useQuizSurvey("qt-2025"), {
+  describe("given a slug the API does not have", () => {
+    it.each(["woda", "qt-2025"])("is not found (%s)", async (address) => {
+      const { result } = renderHook(() => useQuizSurvey(address), {
         wrapper,
       });
 
       await waitFor(() =>
         expect(result.current.load).toEqual({
-          status: SurveyLoadStatus.Ready,
-          survey,
+          status: SurveyLoadStatus.NotFound,
         }),
       );
-      expect(getLatestSurvey).toHaveBeenCalledWith(
-        QUIZ_PROJECT_IDS["qt-2025"],
-        "pl",
-        expect.anything(),
-      );
+      expect(getSurvey).toHaveBeenCalledTimes(1);
     });
   });
 
@@ -78,7 +65,6 @@ describe("useQuizSurvey()", () => {
           "pl",
           expect.anything(),
         );
-        expect(getLatestSurvey).not.toHaveBeenCalled();
       },
     );
   });

@@ -173,12 +173,11 @@ describe("<HomeQuizzes />", () => {
   });
 
   describe("given no quizzes in the API", () => {
-    it("shows the empty state", () => {
-      renderSection("/", { quizzes: [], catalogue: [] });
+    it("shows nothing", () => {
+      renderSection("/?q=kompas", { quizzes: [], catalogue: [] });
 
-      expect(
-        screen.getByRole("heading", { name: "Nie znaleźliśmy takiego quizu" }),
-      ).toBeInTheDocument();
+      expect(screen.queryByRole("region")).not.toBeInTheDocument();
+      expect(screen.queryByRole("heading")).not.toBeInTheDocument();
     });
   });
 

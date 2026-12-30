@@ -40,9 +40,9 @@ describe("getHeroAddressQuiz()", () => {
 
   describe("given no quiz in the hero, or one with the standing address as its slug", () => {
     it.each([undefined, "mypolitics", "MyPolitics"])(
-      "returns the quiz that had the address before for %s",
+      "returns none for %s, which would lead the visit back here",
       (heroSlug) => {
-        expect(getHeroAddressQuiz(NO_PARAMS, heroSlug)).toBe("qt-2025");
+        expect(getHeroAddressQuiz(NO_PARAMS, heroSlug)).toBeUndefined();
       },
     );
   });

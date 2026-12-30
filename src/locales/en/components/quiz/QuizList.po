@@ -7,8 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+msgid "Nie ma tu jeszcze żadnego quizu"
+msgstr "There are no quizzes here yet"
+
 msgid "Wynik"
 msgstr "Result"
+
+msgid "Zrób własny quiz"
+msgstr "Make your own quiz"
 
 msgid "Czas"
 msgstr "Time"

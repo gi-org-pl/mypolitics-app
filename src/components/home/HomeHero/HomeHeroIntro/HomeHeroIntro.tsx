@@ -29,7 +29,7 @@ export const HomeHeroIntro = ({
   const isIdentityQuiz = slug === HERO_ADDRESS_FORMER_QUIZ;
   const heading = isIdentityQuiz ? identityLogo : logoUrl;
   const isTransitionAllowed = useIsPageTransitionAllowed();
-  const isContinue = useHasStartedSurvey(slug, projectId);
+  const isContinue = useHasStartedSurvey(projectId);
 
   return (
     <div

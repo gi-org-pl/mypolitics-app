@@ -3,9 +3,7 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { DEFAULT_LANGUAGE } from "@/constants/common";
-import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
 import { getHeroQuizSlug } from "@/services/api/client/getHeroQuizSlug";
-import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
 import { getProject } from "@/services/api/client/getProject";
 import { getSurvey } from "@/services/api/client/getSurvey";
 import type { QuizPageText } from "@/types/quiz-catalogue";
@@ -23,7 +21,6 @@ import QuizLandingPage, {
 } from "./quizzes.$quizSlug";
 
 vi.mock("@/services/api/client/getHeroQuizSlug");
-vi.mock("@/services/api/client/getLatestSurvey");
 vi.mock("@/services/api/client/getProject");
 vi.mock("@/services/api/client/getSurvey");
 
@@ -42,6 +39,7 @@ vi.mock("@/services/api/quizCatalogueStore", async () => {
 
 const NOT_FOUND_HEADING = /to jest błąd 404/i;
 const QUIZ_NAME = "Quiz Tożsamościowy";
+const LIST_PAGE = "Strona z quizami";
 
 // A fictional quiz of the community with two slugs, the main one first.
 const COMMUNITY_QUIZ = createSurvey({
@@ -52,8 +50,6 @@ const COMMUNITY_QUIZ = createSurvey({
   resultModules: [createResultModule("header", "header")],
 });
 
-const getLatestSurveyMock = vi.mocked(getLatestSurvey);
-
 const renderPage = (address: string, loaderData?: QuizPageText) => {
   const router = createMemoryRouter(
     [
@@ -61,6 +57,7 @@ const renderPage = (address: string, loaderData?: QuizPageText) => {
         path: "/quizzes/:quizSlug",
         element: <QuizLandingPage loaderData={loaderData} />,
       },
+      { path: "/quizzes", element: <p>{LIST_PAGE}</p> },
     ],
     { initialEntries: [address] },
   );
@@ -102,10 +99,6 @@ describe("<QuizLandingPage />", () => {
     it.each(["mypolitics", "MyPolitics"])(
       "moves from /quizzes/%s to the landing page of that quiz, replacing the visit",
       async (slug) => {
-        getLatestSurveyMock.mockResolvedValue({
-          status: SurveyLoadStatus.Failed,
-        });
-
         vi.mocked(getHeroQuizSlug).mockResolvedValue("qt-2025");
 
         const router = renderPage(`/quizzes/${slug}?utm_source=x#top`);
@@ -134,6 +127,17 @@ describe("<QuizLandingPage />", () => {
       },
     );
 
+    it("moves to the list of quizzes when no quiz is in the hero", async () => {
+      vi.mocked(getHeroQuizSlug).mockResolvedValue(undefined);
+
+      const router = renderPage("/quizzes/mypolitics");
+
+      expect(await screen.findByText(LIST_PAGE)).toBeInTheDocument();
+      expect(router.state.location.pathname).toBe("/quizzes");
+      expect(router.state.historyAction).toBe("REPLACE");
+      expect(getSurvey).not.toHaveBeenCalled();
+    });
+
     it("shows the loading state until that quiz is known", async () => {
       vi.mocked(getHeroQuizSlug).mockReturnValue(new Promise(() => {}));
 
@@ -145,11 +149,10 @@ describe("<QuizLandingPage />", () => {
   });
 
   describe("given a slug of no quiz", () => {
-    it("asks the API for a quiz of the community, then shows the not-found page, not to be indexed", async () => {
+    it("asks the API for it, then shows the not-found page, not to be indexed", async () => {
       renderPage("/quizzes/nie-ma-takiego-quizu");
 
       expect(await findNotFound()).toBeInTheDocument();
-      expect(getLatestSurveyMock).not.toHaveBeenCalled();
       expect(getSurvey).toHaveBeenCalledWith(
         "nie-ma-takiego-quizu",
         DEFAULT_LANGUAGE,
@@ -238,36 +241,13 @@ describe("<QuizLandingPage />", () => {
     );
   });
 
-  describe("given a quiz of myPolitics at its main slug", () => {
-    it("keeps the title the prerendered page has", async () => {
+  describe("given a migrated quiz", () => {
+    it("reads the quiz of the slug and shows its landing page with a link to its questionnaire", async () => {
       vi.mocked(getSurvey).mockResolvedValue({
         status: SurveyLoadStatus.Ready,
         survey: createSurvey({
           name: QUIZ_NAME,
           slugs: ["qt-2025"],
-          resultModules: [createResultModule("header", "header")],
-        }),
-      });
-      document.title = "Tytuł z meta";
-
-      renderPage("/quizzes/qt-2025");
-
-      expect(
-        await screen.findByRole("heading", { level: 1, name: QUIZ_NAME }),
-      ).toBeInTheDocument();
-      expect(document.title).toBe("Tytuł z meta");
-      expect(
-        document.head.querySelector('link[rel="canonical"]'),
-      ).not.toBeInTheDocument();
-    });
-  });
-
-  describe("given a migrated quiz", () => {
-    it("reads the quiz of the slug and shows its landing page with a link to its questionnaire", async () => {
-      getLatestSurveyMock.mockResolvedValue({
-        status: SurveyLoadStatus.Ready,
-        survey: createSurvey({
-          name: QUIZ_NAME,
           resultModules: [createResultModule("header", "header")],
         }),
       });
@@ -282,11 +262,9 @@ describe("<QuizLandingPage />", () => {
       })) {
         expect(link).toHaveAttribute("href", "/surveys/qt-2025");
       }
-      expect(getLatestSurveyMock).toHaveBeenCalledWith(
-        QUIZ_PROJECT_IDS["qt-2025"],
-        DEFAULT_LANGUAGE,
-        { signal: expect.any(AbortSignal) },
-      );
+      expect(getSurvey).toHaveBeenCalledWith("qt-2025", DEFAULT_LANGUAGE, {
+        signal: expect.any(AbortSignal),
+      });
       await vi.waitFor(() =>
         expect(track).toHaveBeenCalledWith("quiz_view", {
           quiz: "qt-2025",
@@ -297,9 +275,13 @@ describe("<QuizLandingPage />", () => {
 
   describe("given a quiz that has no result modules", () => {
     it("still shows its landing page, without a start", async () => {
-      getLatestSurveyMock.mockResolvedValue({
+      vi.mocked(getSurvey).mockResolvedValue({
         status: SurveyLoadStatus.Ready,
-        survey: createSurvey({ name: QUIZ_NAME, resultModules: [] }),
+        survey: createSurvey({
+          name: QUIZ_NAME,
+          slugs: ["qt-2025"],
+          resultModules: [],
+        }),
       });
 
       renderPage("/quizzes/qt-2025");
@@ -315,7 +297,7 @@ describe("<QuizLandingPage />", () => {
 
   describe("given a quiz the API does not have", () => {
     it("shows the not-found page", async () => {
-      getLatestSurveyMock.mockResolvedValue({
+      vi.mocked(getSurvey).mockResolvedValue({
         status: SurveyLoadStatus.NotFound,
       });
 
@@ -327,7 +309,7 @@ describe("<QuizLandingPage />", () => {
 
   describe("given a quiz that could not be read", () => {
     it("shows the error and reads the quiz again on retry", async () => {
-      getLatestSurveyMock.mockResolvedValue({
+      vi.mocked(getSurvey).mockResolvedValue({
         status: SurveyLoadStatus.Failed,
       });
 
@@ -339,15 +321,13 @@ describe("<QuizLandingPage />", () => {
 
       retryButton.click();
 
-      await vi.waitFor(() =>
-        expect(getLatestSurveyMock).toHaveBeenCalledTimes(2),
-      );
+      await vi.waitFor(() => expect(getSurvey).toHaveBeenCalledTimes(2));
     });
   });
 
   describe("while the quiz loads", () => {
     it("shows the loading state", () => {
-      getLatestSurveyMock.mockReturnValue(new Promise(() => undefined));
+      vi.mocked(getSurvey).mockReturnValue(new Promise(() => undefined));
 
       renderPage("/quizzes/qt-2025");
 
@@ -357,7 +337,7 @@ describe("<QuizLandingPage />", () => {
 });
 
 describe("meta of the landing page of a quiz", () => {
-  it("gives the head tags of the quiz in the address", () => {
+  it("gives the head tags of the site for a quiz the build did not read", () => {
     const matches = [{ meta: getSiteMeta() }, { meta: [] }];
 
     expect(
@@ -365,7 +345,7 @@ describe("meta of the landing page of a quiz", () => {
         params: { quizSlug: "qt-2025" },
         matches,
       } as unknown as Parameters<typeof meta>[0]),
-    ).toEqual(getQuizPageMeta("qt-2025", matches));
+    ).toEqual(getQuizPageMeta(matches));
   });
 
   it("gives those of a quiz of the API's list from what the build read", () => {
@@ -382,7 +362,7 @@ describe("meta of the landing page of a quiz", () => {
         matches,
         loaderData,
       } as unknown as Parameters<typeof meta>[0]),
-    ).toEqual(getQuizPageMeta("woda", matches, loaderData));
+    ).toEqual(getQuizPageMeta(matches, loaderData));
   });
 });
 

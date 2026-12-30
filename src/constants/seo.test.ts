@@ -2,14 +2,12 @@ import { describe, expect, it } from "vitest";
 
 import { LEGAL_DOCUMENT_PATHS } from "./legal";
 import { PATHS } from "./paths";
-import { QUIZ_PROJECT_IDS } from "./quiz";
 import {
   AI_CRAWLER_DISALLOWED_PATHS,
   AI_CRAWLERS,
   INDEXABLE_PATHS,
   LLMS_PATHS,
   PRERENDER_PATHS,
-  SHARE_IMAGE_PATHS,
 } from "./seo";
 
 describe("INDEXABLE_PATHS", () => {
@@ -43,10 +41,10 @@ describe("INDEXABLE_PATHS", () => {
     );
   });
 
-  it("lists the page of every quiz the app knows", () => {
-    for (const slug of Object.keys(QUIZ_PROJECT_IDS)) {
-      expect(INDEXABLE_PATHS).toContain(`/quizzes/${slug}`);
-    }
+  it("lists the page of no quiz, which only the API's list names", () => {
+    expect(
+      INDEXABLE_PATHS.filter((path) => path.startsWith("/quizzes/")),
+    ).toEqual([]);
   });
 
   it("lists every legal document", () => {
@@ -83,13 +81,9 @@ describe("PRERENDER_PATHS", () => {
     expect(PRERENDER_PATHS).toContain(PATHS.signUp());
   });
 
-  it("draws the share image of every quiz the app has a page for", () => {
-    for (const slug of Object.keys(QUIZ_PROJECT_IDS)) {
-      expect(PRERENDER_PATHS).toContain(`/quizzes/${slug}/share.png`);
-    }
-    expect(SHARE_IMAGE_PATHS).toHaveLength(
-      Object.keys(QUIZ_PROJECT_IDS).length,
-    );
+  it("prerenders the standing address of the hero, which is not indexed", () => {
+    expect(PRERENDER_PATHS).toContain("/quizzes/mypolitics");
+    expect(INDEXABLE_PATHS).not.toContain("/quizzes/mypolitics");
   });
 
   it("writes /llms.txt and the legal documents as Markdown", () => {
@@ -109,7 +103,7 @@ describe("PRERENDER_PATHS", () => {
 
   it("prerenders nothing else", () => {
     expect(PRERENDER_PATHS).toHaveLength(
-      INDEXABLE_PATHS.length + 5 + SHARE_IMAGE_PATHS.length + LLMS_PATHS.length,
+      INDEXABLE_PATHS.length + 6 + LLMS_PATHS.length,
     );
   });
 });

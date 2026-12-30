@@ -40,8 +40,8 @@ msgstr "We worked with"
 #~ msgid "Kraje starożytne"
 #~ msgstr "Ancient states"
 
-msgid "Quiz Tożsamościowy"
-msgstr "Identity Quiz"
+#~ msgid "Quiz Tożsamościowy"
+#~ msgstr "Identity Quiz"
 
 #~ msgid "Częściowo przeciw"
 #~ msgstr "Somewhat against"

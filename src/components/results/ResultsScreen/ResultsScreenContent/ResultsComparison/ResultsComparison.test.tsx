@@ -10,7 +10,6 @@ import {
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
 import { getResult } from "@/services/api/client/getResult";
 import { type ResultLoadResult, ResultLoadStatus } from "@/types/survey";
 import { getOrientationMatch } from "@/utils/comparison/orientation/getOrientationMatch";
@@ -973,7 +972,7 @@ describe("<ResultsComparison />", () => {
             {...moduleTaker}
             survey={{
               ...moduleTaker.survey,
-              projectId: QUIZ_PROJECT_IDS["qt-2025"],
+              slugs: ["qt-2025"],
             }}
             linkPeople={LINK}
           />

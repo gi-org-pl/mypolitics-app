@@ -2,6 +2,11 @@ import { Button } from "@gi-org-pl/athena";
 import { Trans } from "@lingui/react/macro";
 
 import searchIcon from "@/assets/icons/search.svg";
+import {
+  EMPTY_CARD_ACTION_CLASS_NAME,
+  EMPTY_CARD_CLASS_NAME,
+  EMPTY_CARD_TITLE_CLASS_NAME,
+} from "@/constants/empty-state";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
@@ -14,7 +19,7 @@ export const QuizEmptyState = ({ query, onClear }: QuizEmptyStateProps) => {
   const search = query.trim();
 
   return (
-    <div className="flex w-full flex-col items-center gap-3 rounded-3xl bg-gi-ash px-5 py-8 text-center md:px-8 md:py-10">
+    <div className={EMPTY_CARD_CLASS_NAME}>
       <span
         aria-hidden="true"
         className="flex size-12 items-center justify-center rounded-full bg-white"
@@ -24,7 +29,7 @@ export const QuizEmptyState = ({ query, onClear }: QuizEmptyStateProps) => {
           style={getIconMaskStyle(searchIcon)}
         />
       </span>
-      <h3 className="font-(family-name:--font-family-poppins) text-lg leading-6 font-bold break-words text-gi-primary md:text-xl md:leading-7">
+      <h3 className={EMPTY_CARD_TITLE_CLASS_NAME}>
         {search ? (
           <Trans>Nie znaleźliśmy quizu „{search}”</Trans>
         ) : (
@@ -38,7 +43,7 @@ export const QuizEmptyState = ({ query, onClear }: QuizEmptyStateProps) => {
         type="outlined"
         variant="primary"
         onClick={onClear}
-        className={`mt-1 h-10 px-4 text-sm font-bold ${FOCUS_CLASS_NAME}`}
+        className={`${EMPTY_CARD_ACTION_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
       >
         <Trans>Wyczyść wyszukiwanie i filtry</Trans>
       </Button>

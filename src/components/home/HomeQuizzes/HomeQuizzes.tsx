@@ -20,7 +20,8 @@ import { useHomeQuizzes } from "./utils/useHomeQuizzes";
 // the search and filters leave nothing; the grey shapes of the cards while
 // the quizzes are read. The list is the panel of the chosen category tab,
 // and how many quizzes match is announced as it changes. Creating a quiz has
-// a section of its own after this one.
+// a section of its own after this one. With no quiz in the catalogue there is
+// no section.
 export const HomeQuizzes = ({
   quizzes,
   catalogue,
@@ -32,6 +33,8 @@ export const HomeQuizzes = ({
   const home = useHomeQuizzes(quizzes, catalogue);
   const countMessage = useQuizCountMessage(status, home.count);
   const panel = getTabPanelIdentity(home.filters.category);
+
+  if (status === "ready" && catalogue.length === 0) return null;
 
   return (
     <section

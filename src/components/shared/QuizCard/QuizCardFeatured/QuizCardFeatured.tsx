@@ -53,11 +53,7 @@ export const QuizCardFeatured = ({
             level={headingLevel}
           />
           {!quiz.isExample && (
-            <QuizCardPlay
-              layout="featured"
-              slug={quiz.slug}
-              projectId={quiz.projectId}
-            />
+            <QuizCardPlay layout="featured" projectId={quiz.projectId} />
           )}
         </div>
         <div id={detailsId} className="flex flex-1 flex-col gap-4">

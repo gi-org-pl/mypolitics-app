@@ -48,6 +48,7 @@ describe("toResultsScreenState()", () => {
 
       expect(state.status).toBe(ResultsScreenStatus.Ready);
       expect("resolved" in state && state.resolved.header).toEqual({
+        compareLabel: "Z tożsamością",
         lowMatch: "named",
         lowMatchLabel: expect.any(String),
       });

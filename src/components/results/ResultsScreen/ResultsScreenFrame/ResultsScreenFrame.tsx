@@ -18,8 +18,7 @@ import type { ResultsScreenFrameProps } from "./ResultsScreenFrame.types";
 // the result on the light background of the quiz - the same picture the
 // example results of the landing page stand on, much fainter, a glow of the
 // quiz's colours. A quiz of myPolitics with a logo shows its logo in place of
-// its name. A quiz with an address can be taken again from the band; it is a
-// quiz of this app, since it has a result here.
+// its name. The quiz can be taken again from the band.
 //
 // While the result is on its way, the band stands empty and the section has
 // the plain light base, both at their final size, so nothing jumps when the
@@ -57,10 +56,7 @@ export const ResultsScreenFrame = ({
   }
 
   const address = getQuizAddress(survey);
-  const logo =
-    survey.isOfficial && address !== undefined
-      ? getQuizLogo(address)
-      : undefined;
+  const logo = survey.isOfficial ? getQuizLogo(address) : undefined;
 
   return (
     <>
@@ -68,11 +64,7 @@ export const ResultsScreenFrame = ({
         background={background}
         name={survey.name}
         logo={logo}
-        start={
-          address === undefined
-            ? undefined
-            : { slug: address, projectId: survey.projectId }
-        }
+        start={{ slug: address, projectId: survey.projectId }}
         shortResults={shortResults}
         fileName={getCardFileName(survey)}
       />

@@ -1,7 +1,6 @@
 import { useLingui } from "@lingui/react";
 import { useCallback, useEffect, useState } from "react";
 
-import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
 import type { ApiRequestOptions } from "@/types/api";
 import {
   type SurveyLoadResult,
@@ -14,8 +13,7 @@ interface SurveyRead {
   result: SurveyLoadResult;
 }
 
-// How a quiz is read from what names it: a project (its latest survey, the
-// default) or the identifier or slug of the quiz itself (`getSurvey`).
+// How a quiz is read from what names it, its identifier or a slug (`getQuiz`).
 export type SurveyReader = (
   key: string,
   language: string,
@@ -25,15 +23,14 @@ export type SurveyReader = (
 const LOADING: SurveyLoadState = { status: SurveyLoadStatus.Loading };
 const NOT_FOUND: SurveyLoadState = { status: SurveyLoadStatus.NotFound };
 
-// The quiz of a project - its latest survey - or, with another reader, the
-// quiz `reader` finds by `target` (the identifier or a slug of the quiz for
-// `getSurvey`), read once per visit, language and retry. Nothing is kept between visits. A result is shown only for the
+// The quiz `reader` finds by `target`, read once per visit, language and
+// retry. Nothing is kept between visits. A result is shown only for the
 // reading it belongs to, so a change of the language or a retry is loading
 // from the same render on. A reading that is left is cancelled and its result
 // ignored. With nothing to read by there is nothing to read.
 export const useSurvey = (
-  target?: string,
-  reader: SurveyReader = getLatestSurvey,
+  target: string | undefined,
+  reader: SurveyReader,
 ): { load: SurveyLoadState; retry: () => void } => {
   const { i18n } = useLingui();
   const language = i18n.locale;

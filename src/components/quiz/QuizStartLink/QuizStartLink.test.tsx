@@ -1,7 +1,10 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { storeSurveyRecord } from "@/utils/survey/session/hasStartedSurvey.fixtures";
+import {
+  FIXTURE_PROJECT_ID,
+  storeSurveyRecord,
+} from "@/utils/survey/session/hasStartedSurvey.fixtures";
 import { renderInRoutes } from "@/utils/vitest/renderInRoutes";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
@@ -13,7 +16,10 @@ import type { QuizStartLinkProps } from "./QuizStartLink.types";
 const renderLink = (props: Partial<QuizStartLinkProps> = {}) =>
   renderWithI18n(
     <MemoryRouter>
-      <QuizStartLink start={{ slug: "qt-2025" }} {...props} />
+      <QuizStartLink
+        start={{ slug: "qt-2025", projectId: FIXTURE_PROJECT_ID }}
+        {...props}
+      />
     </MemoryRouter>,
   );
 
@@ -25,7 +31,7 @@ describe("<QuizStartLink />", () => {
 
     it("says to continue, shows the continue icon and still leads to the questionnaire", () => {
       stubReducedMotion(false);
-      storeSurveyRecord("qt-2025", { answers: 5 });
+      storeSurveyRecord(FIXTURE_PROJECT_ID, { answers: 5 });
       renderLink();
 
       const link = screen.getByRole("link", { name: "Kontynuuj quiz" });
@@ -44,7 +50,7 @@ describe("<QuizStartLink />", () => {
       ).not.toBeInTheDocument();
     });
 
-    it("says to continue a quiz known only by the project the API gave it", () => {
+    it("says to continue any quiz by the project the API gave it", () => {
       storeSurveyRecord("project-of-the-api", { answers: 5 });
       renderLink({
         start: {
@@ -153,7 +159,7 @@ describe("<QuizStartLink />", () => {
     });
 
     it("says to continue a quiz the taker has begun", () => {
-      storeSurveyRecord("qt-2025", { answers: 5 });
+      storeSurveyRecord(FIXTURE_PROJECT_ID, { answers: 5 });
       renderLink({ appearance: "band" });
 
       expect(screen.getByRole("link", { name: "Kontynuuj" })).toHaveAttribute(

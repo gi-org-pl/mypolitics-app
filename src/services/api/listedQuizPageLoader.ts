@@ -4,8 +4,8 @@ import { toListedQuizPage } from "@/utils/quiz-list/toListedQuizPage";
 import { listedQuizzesLoader } from "./listedQuizzesLoader";
 
 // The page of the listed quiz (`listedQuizzesLoader`) with a slug, spelled as
-// the list has it; `null` for any other quiz, whose page the app describes by
-// itself or only the browser can.
+// the list has it; `null` for any other quiz, whose page only the browser can
+// describe.
 export const listedQuizPageLoader = async (
   slug?: string,
 ): Promise<QuizPageText | null> => {

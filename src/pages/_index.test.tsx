@@ -1,5 +1,5 @@
 import { i18n } from "@lingui/core";
-import { fireEvent, screen, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
@@ -32,6 +32,7 @@ vi.mock("@/services/api/quizCatalogueStore", async () => {
 const PREPARED = getPreparedQuizEntries();
 
 const HERO_TITLE = "Quiz Tożsamościowy";
+const HOME_TITLE = "myPolitics - quizy polityczne i test poglądów";
 const FEATURE_TITLES = [
   "+4 000 000 osób",
   "Nikt nas nie finansuje",
@@ -406,7 +407,7 @@ describe("<HomePage />", () => {
   });
 
   describe("given a page built without the list of quizzes", () => {
-    it("opens with the hero and holds the places of the quizzes until they are read", async () => {
+    it("names no quiz and holds the places of the quizzes until they are read", async () => {
       let answer: (quizzes: QuizListEntry[]) => void = () => {};
 
       vi.mocked(quizCatalogueStore.read).mockReturnValueOnce(
@@ -417,8 +418,8 @@ describe("<HomePage />", () => {
       renderPage(null);
 
       expect(
-        screen.getByRole("heading", { level: 1, name: HERO_TITLE }),
-      ).toBeInTheDocument();
+        screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent),
+      ).toEqual([HOME_TITLE]);
       expect(
         screen.getByRole("region", { name: "Wyróżnione" }),
       ).toHaveAttribute("aria-busy", "true");
@@ -427,6 +428,10 @@ describe("<HomePage />", () => {
 
       expect(
         await screen.findByRole("link", { name: "Eurowyborczy 2024" }),
+      ).toBeInTheDocument();
+      expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+      expect(
+        screen.getByRole("heading", { level: 1, name: HERO_TITLE }),
       ).toBeInTheDocument();
       expectPanelQuizzes("Wszystkie", LIST_TITLES);
     });
@@ -449,18 +454,67 @@ describe("<HomePage />", () => {
   });
 
   describe("given an API without any tagged quiz", () => {
-    it("shows the empty state of the list and never the quizzes of the build", async () => {
+    // The page opens with the editor's section, under the page's one heading.
+    const expectNoQuizzes = () => {
+      expect(
+        screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent),
+      ).toEqual([HOME_TITLE]);
+      expect(
+        screen
+          .getAllByRole("region")
+          .map(
+            (region) =>
+              region.getAttribute("aria-label") ??
+              document.getElementById(
+                region.getAttribute("aria-labelledby") ?? "",
+              )?.textContent,
+          ),
+      ).toEqual([
+        "Zrób własny quiz",
+        "Piszą o nas",
+        "Partnerzy i media",
+        "Masz pytanie albo pomysł na współpracę?",
+      ]);
+      expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+      expect(screen.queryByRole("search")).not.toBeInTheDocument();
+      expect(screen.queryByRole("status")).not.toBeInTheDocument();
+      expect(
+        screen.queryByText("Nie znaleźliśmy takiego quizu"),
+      ).not.toBeInTheDocument();
+    };
+
+    it("shows none of the sections of the quizzes, and one heading of level 1", () => {
+      vi.mocked(quizCatalogueStore.read).mockResolvedValueOnce([]);
+      renderPage([]);
+
+      expectNoQuizzes();
+    });
+
+    it("does not keep the quizzes the build had", async () => {
       vi.mocked(quizCatalogueStore.read).mockResolvedValueOnce([]);
       renderPage();
 
+      await waitFor(expectNoQuizzes);
+    });
+  });
+
+  describe("given quizzes with none tagged for the hero", () => {
+    it("lists them under the page's own heading, the identity quiz too", () => {
+      renderPage(
+        PREPARED.map((quiz) => ({ ...quiz, specialTags: ["listing"] })),
+      );
+
       expect(
-        await screen.findByRole("heading", {
-          name: "Nie znaleźliśmy takiego quizu",
+        screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent),
+      ).toEqual([HOME_TITLE]);
+      expect(
+        screen.queryByRole("link", { name: "Rozpocznij quiz" }),
+      ).not.toBeInTheDocument();
+      expect(
+        within(screen.getByRole("tabpanel")).getByRole("link", {
+          name: HERO_TITLE,
         }),
       ).toBeInTheDocument();
-      expect(
-        screen.queryByRole("link", { name: "Eurowyborczy 2024" }),
-      ).not.toBeInTheDocument();
     });
   });
 

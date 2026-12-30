@@ -17,8 +17,8 @@ interface ImportMetaEnv {
   readonly VITE_SITE_URL?: string;
   // The fewest quizzes the API has to list for the build to go on. With it,
   // every quiz of the list gets its page, and the build fails when the API
-  // gives no list or a shorter one. Unset or blank = only the quizzes of
-  // `QUIZ_PROJECT_IDS` have a page, and a build without the API goes on.
+  // gives no list or a shorter one; 0 = the list may be empty. Unset or blank
+  // = no quiz has a page of its own, and a build without the API goes on.
   readonly VITE_QUIZ_LIST_MIN?: string;
   // The site key of the Cloudflare Turnstile widget of the registration (a
   // public key; the secret stays with the API). Unset or blank = no widget,

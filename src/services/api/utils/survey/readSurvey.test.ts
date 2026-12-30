@@ -3,10 +3,12 @@ import { QUIZ_COMPARE_LABELS } from "@/constants/result-modules";
 import {
   IDENTITY_PROJECT_ID,
   IDENTITY_SLUG,
+  IDENTITY_SURVEY_ID,
   LIVE_QUIZ_IDS,
   OWN_RECORD_IDS,
   PRESIDENTIAL_PROJECT_ID,
   PRESIDENTIAL_SLUG,
+  PRESIDENTIAL_SURVEY_ID,
 } from "@/services/api/temporary-quiz-data/result-modules.fixtures";
 import { readQuizOrientations } from "@/services/api/utils/orientation/readQuizOrientations";
 import { addCompareLabel } from "@/services/api/utils/result-module/addCompareLabel";
@@ -425,14 +427,23 @@ describe("readSurvey()", () => {
     });
 
     describe.each([
-      ["the identity quiz", IDENTITY_SLUG, IDENTITY_PROJECT_ID, 5],
-      ["the presidential quiz", PRESIDENTIAL_SLUG, PRESIDENTIAL_PROJECT_ID, 4],
+      [
+        "the identity quiz",
+        IDENTITY_SLUG,
+        IDENTITY_SURVEY_ID,
+        IDENTITY_PROJECT_ID,
+        5,
+      ],
+      [
+        "the presidential quiz",
+        PRESIDENTIAL_SLUG,
+        PRESIDENTIAL_SURVEY_ID,
+        PRESIDENTIAL_PROJECT_ID,
+        4,
+      ],
     ])(
       "given %s, which the app keeps a list for",
-      (_, slug, projectId, count) => {
-        // Any survey of the quiz's project: the list is found through the
-        // project, whatever the identifier of the survey.
-        const surveyId = SURVEY_ID;
+      (_, slug, surveyId, projectId, count) => {
         const liveQuiz = {
           projectId,
           orientations: LIVE_QUIZ_IDS[slug].orientationIds.map((id) => ({
@@ -465,10 +476,16 @@ describe("readSurvey()", () => {
           );
         });
 
-        it("holds no list of the app for the same reply without its project", () => {
-          const { projectId: _projectId, ...withoutProject } = liveQuiz;
+        it("holds the app's own list for the identifier in upper case", () => {
+          expect(
+            read(liveQuiz, surveyId.toUpperCase()).resultModules,
+          ).toHaveLength(count);
+        });
 
-          expect(read(withoutProject, surveyId).resultModules).toEqual([]);
+        it("holds no list of the app for another version of the same project, with the slug of the quiz", () => {
+          expect(
+            read({ ...liveQuiz, slugs: [slug] }, SURVEY_ID).resultModules,
+          ).toEqual([]);
         });
 
         it.each([
@@ -551,9 +568,8 @@ describe("readSurvey()", () => {
       },
     );
 
-    it("names the comparison on a header by the quiz's own slug, for a project the app does not know", () => {
+    it("names the comparison on a header by the quiz's own slug, for a survey the app keeps no list for", () => {
       const [header] = read({
-        projectId: "0b7e3f3e-2a55-4d0e-9a55-3f1d1c5b7a10",
         slugs: ["wyborczy-2023"],
         resultModules: [{ id: "api-header", type: "header", position: 0 }],
       }).resultModules;
@@ -1027,11 +1043,9 @@ describe("readSurvey()", () => {
       ["the identity quiz", identityQuizSurvey],
       ["the presidential quiz", presidentialQuizSurvey],
     ])(
-      "has no result modules for %s without its project: the app finds its list through the project",
+      "has no result modules for %s under the identifier of another survey: the app keeps a list only for the versions published without one",
       (_, response) => {
-        const { projectId: _projectId, ...withoutProject } = response;
-
-        expect(read(withoutProject).resultModules).toEqual([]);
+        expect(read(response, SURVEY_ID).resultModules).toEqual([]);
       },
     );
 
@@ -1058,9 +1072,11 @@ describe("readSurvey()", () => {
         ],
       ],
     ])(
-      "holds the app's own list for %s through its project, whatever the identifier of the survey",
+      "holds the app's own list for %s by the identifier of the survey",
       (_, response, ids) => {
-        expect(read(response).resultModules.map(({ id }) => id)).toEqual(ids);
+        expect(
+          read(response, response.id).resultModules.map(({ id }) => id),
+        ).toEqual(ids);
       },
     );
 

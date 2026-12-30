@@ -1,24 +1,26 @@
 import { useLingui } from "@lingui/react/macro";
 import { useEffect, useMemo, useState } from "react";
 
-import { QUIZ_HEADS } from "@/constants/page-heads";
-import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
 import type { DraftSummary, QuizDraftStore } from "@/types/draft-store";
+import { readQuizText } from "@/utils/quiz-catalogue/readQuizText";
 import {
   createReadySampleQuiz,
   SAMPLE_QUIZ_TITLE,
 } from "@/utils/quiz-draft/sampleQuiz";
+import { useQuizCatalogue } from "@/utils/quiz-list/useQuizCatalogue";
 
 import type { StartSource } from "../EditorStart.types";
 
 // What "Z innego quizu" offers, in this order: the sample quiz, the drafts
-// of this browser (newest first, as the store lists them) and the app's
-// public quizzes. A store that cannot list its drafts leaves them out.
+// of this browser (newest first, as the store lists them) and the quizzes of
+// the app's lists. A store that cannot list its drafts, and an API that does
+// not list its quizzes, leave them out.
 export const useStartSources = (
   store: Pick<QuizDraftStore, "list">,
 ): StartSource[] => {
   const { t, i18n } = useLingui();
   const [drafts, setDrafts] = useState<DraftSummary[]>([]);
+  const { quizzes } = useQuizCatalogue();
 
   useEffect(() => {
     let isActive = true;
@@ -62,14 +64,18 @@ export const useStartSources = (
           },
         }),
       ),
-      ...Object.entries(QUIZ_PROJECT_IDS).map(
-        ([slug, projectId]): StartSource => ({
-          key: `quiz:${slug}`,
-          kind: "quiz",
-          ref: projectId,
-          title: QUIZ_HEADS[slug] ? i18n._(QUIZ_HEADS[slug].title) : slug,
-        }),
+      ...quizzes.flatMap(({ slug, projectId, name }): StartSource[] =>
+        projectId
+          ? [
+              {
+                key: `quiz:${slug}`,
+                kind: "quiz",
+                ref: projectId,
+                title: readQuizText(name, i18n),
+              },
+            ]
+          : [],
       ),
     ];
-  }, [drafts, t, i18n]);
+  }, [drafts, quizzes, t, i18n]);
 };

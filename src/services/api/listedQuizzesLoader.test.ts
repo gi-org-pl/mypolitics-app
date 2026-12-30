@@ -26,16 +26,18 @@ describe("listedQuizzesLoader()", () => {
       vi.stubEnv("VITE_QUIZ_LIST_MIN", "2");
     });
 
-    it("gives every listed quiz once, without those that have a page already", async () => {
+    it("gives every listed quiz once", async () => {
       quizCatalogueLoaderMock.mockResolvedValue(
-        ["new-quiz", "qt-2025", "Prezydencki2025", "New-Quiz", "other"].map(
-          withSlug,
-        ),
+        ["new-quiz", "qt-2025", "New-Quiz", "other"].map(withSlug),
       );
 
       const quizzes = await listedQuizzesLoader();
 
-      expect(quizzes.map(({ slug }) => slug)).toEqual(["new-quiz", "other"]);
+      expect(quizzes.map(({ slug }) => slug)).toEqual([
+        "new-quiz",
+        "qt-2025",
+        "other",
+      ]);
     });
 
     it("leaves out a quiz with no address but its identifier", async () => {

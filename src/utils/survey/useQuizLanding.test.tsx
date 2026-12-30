@@ -4,7 +4,6 @@ import { renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { getLatestSurvey } from "@/services/api/client/getLatestSurvey";
 import { getProject } from "@/services/api/client/getProject";
 import { getSurvey } from "@/services/api/client/getSurvey";
 import { SurveyLoadStatus } from "@/types/survey";
@@ -13,7 +12,6 @@ import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
 import { useQuizLanding } from "./useQuizLanding";
 
-vi.mock("@/services/api/client/getLatestSurvey");
 vi.mock("@/services/api/client/getProject");
 vi.mock("@/services/api/client/getSurvey");
 
@@ -66,7 +64,6 @@ describe("useQuizLanding()", () => {
             survey: { name: migrated.name, totalSolvedSurveys: 12_345 },
           }),
         );
-        expect(getLatestSurvey).not.toHaveBeenCalled();
         expect(result.current.address).toBe(slug);
         expect(result.current.start).toEqual({
           slug,
@@ -77,7 +74,7 @@ describe("useQuizLanding()", () => {
   });
 
   describe("given a quiz of myPolitics without an address of its own", () => {
-    it("starts at the address it was opened at", async () => {
+    it("is found and started at its identifier", async () => {
       const id = "4f1e2d3c-5b6a-4798-8a9b-0c1d2e3f4a5b";
 
       vi.mocked(getSurvey).mockResolvedValue({
@@ -88,7 +85,7 @@ describe("useQuizLanding()", () => {
       const { result } = renderHook(() => useQuizLanding(id), { wrapper });
 
       await waitFor(() => expect(result.current.start).toEqual({ slug: id }));
-      expect(result.current.address).toBeUndefined();
+      expect(result.current.address).toBe(id);
     });
   });
 
@@ -110,29 +107,9 @@ describe("useQuizLanding()", () => {
     });
   });
 
-  describe("given a migrated quiz the API finds by its project alone", () => {
-    it("reads it from the API and starts it in this app", async () => {
-      vi.mocked(getLatestSurvey).mockResolvedValue({
-        status: SurveyLoadStatus.Ready,
-        survey: migrated,
-      });
-
-      const { result } = renderHook(() => useQuizLanding("qt-2025"), {
-        wrapper,
-      });
-
-      await waitFor(() =>
-        expect(result.current.load.status).toBe(SurveyLoadStatus.Ready),
-      );
-      expect(result.current.start).toEqual({
-        slug: "qt-2025",
-      });
-    });
-  });
-
   describe("given a quiz of the API that is not migrated", () => {
     it("still shows it, without a start", async () => {
-      vi.mocked(getLatestSurvey).mockResolvedValue({
+      vi.mocked(getSurvey).mockResolvedValue({
         status: SurveyLoadStatus.Ready,
         survey: createSurvey({ resultModules: [] }),
       });
@@ -174,7 +151,6 @@ describe("useQuizLanding()", () => {
       expect(getSurvey).toHaveBeenCalledWith("stary-adres", "pl", {
         signal: expect.any(AbortSignal),
       });
-      expect(getLatestSurvey).not.toHaveBeenCalled();
       expect(result.current.address).toBe("woda");
       expect(result.current.start).toEqual({
         slug: "woda",

@@ -36,7 +36,7 @@ export const useQuizLanding = (
     address,
     start:
       isQuizMigrated(load) === true
-        ? { slug: address ?? slug, projectId: load.survey.projectId }
+        ? { slug: address, projectId: load.survey.projectId }
         : undefined,
   };
 };

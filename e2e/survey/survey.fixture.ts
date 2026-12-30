@@ -7,9 +7,9 @@
 
 export const SURVEY_ID = "60beb898-a4e4-4160-88c4-07a9931ab499";
 
-// The project the app keeps for the slug of the quiz. The mocked API names
-// the survey above as its latest.
+// The project of the quiz and its slug.
 export const PROJECT_ID = "5ab50822-e95e-4c7c-a1d6-14aceb68f108";
+export const QUIZ_SLUG = "qt-2025";
 export const QUIZ_NAME = "Quiz próbny";
 
 export const CATEGORY_IDS = {
@@ -91,6 +91,7 @@ export const QUESTIONS = [
 export const surveyFixture = {
   id: SURVEY_ID,
   projectId: PROJECT_ID,
+  slugs: [QUIZ_SLUG],
   title: QUIZ_NAME,
   description: "Quiz do testów.",
   createdAt: "2025-03-01T22:25:03.037Z",

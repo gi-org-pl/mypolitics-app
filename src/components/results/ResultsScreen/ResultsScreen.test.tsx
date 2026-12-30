@@ -1,6 +1,7 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { act, fireEvent, screen, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { RESULT_READ_INTERVAL_MS, RESULT_WAIT_MS } from "@/constants/survey";
@@ -68,7 +69,11 @@ const getResultMock = vi.mocked(getResult);
 const getSurveyMock = vi.mocked(getSurvey);
 
 const renderScreen = (resultId = RESULT_ID) =>
-  renderWithI18n(<ResultsScreen resultId={resultId} />);
+  renderWithI18n(
+    <MemoryRouter>
+      <ResultsScreen resultId={resultId} />
+    </MemoryRouter>,
+  );
 
 // Lets the requests that were answered reach the screen.
 const settle = () => act(async () => undefined);
@@ -431,7 +436,9 @@ describe("<ResultsScreen />", () => {
 
       rerender(
         <I18nProvider i18n={i18n}>
-          <ResultsScreen resultId={otherId} />
+          <MemoryRouter>
+            <ResultsScreen resultId={otherId} />
+          </MemoryRouter>
         </I18nProvider>,
       );
 

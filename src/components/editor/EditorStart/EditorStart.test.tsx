@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-
+import { quizCatalogueStore } from "@/services/api/quizCatalogueStore";
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import type { QuizDraftStore } from "@/types/draft-store";
 import {
@@ -9,10 +9,19 @@ import {
   toReplyText,
 } from "@/utils/quiz-draft/ai/aiReply.fixtures";
 import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz";
+import { getPreparedQuizEntries } from "@/utils/vitest/getPreparedQuizEntries.fixtures";
 import { mockResizeObserver } from "@/utils/vitest/mockResizeObserver";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { EditorStart } from "./EditorStart";
+
+vi.mock("@/services/api/quizCatalogueStore", async () => {
+  const { createSilentQuizCatalogueStore } = await import(
+    "@/utils/vitest/createSilentQuizCatalogueStore"
+  );
+
+  return { quizCatalogueStore: createSilentQuizCatalogueStore() };
+});
 
 const renderStart = (
   store: QuizDraftStore = createMemoryDraftStore(),
@@ -130,11 +139,17 @@ describe("<EditorStart />", () => {
 
   describe("when a public quiz cannot be read", () => {
     it("says so and offers no parts", async () => {
+      const [quiz] = getPreparedQuizEntries();
+
+      vi.mocked(quizCatalogueStore.read).mockResolvedValueOnce([
+        { ...quiz, projectId: "project-1" },
+      ]);
+
       const { readProject, user } = renderStart();
 
       await user.click(screen.getByRole("radio", { name: /Z innego quizu/ }));
       await user.click(
-        screen.getByRole("radio", { name: /Test poglądów politycznych/ }),
+        await screen.findByRole("radio", { name: /Quiz Prezydencki 2025/ }),
       );
 
       expect(
@@ -142,9 +157,7 @@ describe("<EditorStart />", () => {
           "Nie udało się wczytać tego quizu. Wybierz inny.",
         ),
       ).toBeVisible();
-      expect(readProject).toHaveBeenCalledWith(
-        "5ab50822-e95e-4c7c-a1d6-14aceb68f108",
-      );
+      expect(readProject).toHaveBeenCalledWith("project-1");
       expect(screen.queryByRole("group", { name: "Co skopiować?" })).toBeNull();
     });
   });

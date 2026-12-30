@@ -6,8 +6,8 @@ import { openPage } from "../layout/openPage";
 startWithDecidedConsent();
 
 const QUIZ_PATH = "/quizzes/qt-2025";
-const QUIZ_TITLE = "Test poglądów politycznych | myPolitics";
-// A quiz the app knows only from the list of quizzes.
+const QUIZ_TITLE = "Quiz Tożsamościowy | myPolitics";
+// Another quiz of the list of quizzes.
 const LISTED_QUIZ_PATH = "/quizzes/wyborczy-2023";
 const HOME_TITLE = "myPolitics - quizy polityczne i test poglądów";
 // A quiz of the home page's list: the identity quiz is the hero, which

@@ -2,15 +2,30 @@ import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { QUIZ_HEADS } from "@/constants/page-heads";
-import { QUIZ_PROJECT_IDS } from "@/constants/quiz";
-import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
+import { quizCatalogueStore } from "@/services/api/quizCatalogueStore";
 import type { DraftSummary } from "@/types/draft-store";
 import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz";
+import { getPreparedQuizEntries } from "@/utils/vitest/getPreparedQuizEntries.fixtures";
 
 import { useStartSources } from "./useStartSources";
+
+vi.mock("@/services/api/quizCatalogueStore", async () => {
+  const { createSilentQuizCatalogueStore } = await import(
+    "@/utils/vitest/createSilentQuizCatalogueStore"
+  );
+
+  return { quizCatalogueStore: createSilentQuizCatalogueStore() };
+});
+
+// The API's list: two quizzes with a project and one without.
+const [FIRST, SECOND, HEADLESS] = getPreparedQuizEntries();
+const LISTED = [
+  { ...FIRST, slug: "woda", projectId: "project-1" },
+  { ...SECOND, slug: "las", projectId: "project-2" },
+  { ...HEADLESS, slug: "bez-projektu", projectId: undefined },
+];
 
 const wrapper = ({ children }: { children: ReactNode }) => (
   <I18nProvider i18n={i18n}>{children}</I18nProvider>
@@ -28,13 +43,17 @@ const summary = (id: string, title?: string): DraftSummary => ({
 const createStore = (list: () => Promise<DraftSummary[]>) => ({ list });
 
 describe("useStartSources()", () => {
+  beforeEach(() => {
+    vi.mocked(quizCatalogueStore.read).mockResolvedValue(LISTED);
+  });
+
   describe("given a store with no drafts", () => {
     it("lists the sample first with its counts, then the public quizzes", async () => {
       const sample = createReadySampleQuiz();
       const store = createStore(async () => []);
       const { result } = renderHook(() => useStartSources(store), { wrapper });
 
-      await waitFor(() => expect(result.current.length).toBeGreaterThan(0));
+      await waitFor(() => expect(result.current).toHaveLength(3));
 
       const [first, ...rest] = result.current;
 
@@ -49,15 +68,49 @@ describe("useStartSources()", () => {
           axes: sample.axes.length,
         },
       });
-      expect(rest.map(({ key }) => key)).toEqual(
-        Object.keys(QUIZ_PROJECT_IDS).map((slug) => `quiz:${slug}`),
-      );
-      expect(rest[0]).toEqual({
-        key: "quiz:qt-2025",
-        kind: "quiz",
-        ref: QUIZ_PROJECT_IDS["qt-2025"],
-        title: "Test poglądów politycznych",
-      });
+      expect(rest).toEqual([
+        {
+          key: "quiz:woda",
+          kind: "quiz",
+          ref: "project-1",
+          title: i18n._(FIRST.name),
+        },
+        {
+          key: "quiz:las",
+          kind: "quiz",
+          ref: "project-2",
+          title: i18n._(SECOND.name),
+        },
+      ]);
+    });
+  });
+
+  describe("given an API with no quiz in its list", () => {
+    it("lists the sample alone", async () => {
+      vi.mocked(quizCatalogueStore.read).mockResolvedValue([]);
+
+      const store = createStore(async () => []);
+      const { result } = renderHook(() => useStartSources(store), { wrapper });
+
+      await act(async () => undefined);
+
+      expect(result.current.map(({ key }) => key)).toEqual(["sample"]);
+    });
+  });
+
+  describe("given an API that does not answer", () => {
+    it("lists the sample and the drafts", async () => {
+      vi.mocked(quizCatalogueStore.read).mockRejectedValue(new Error("no API"));
+
+      const store = createStore(async () => [summary("d-1", "Pierwszy")]);
+      const { result } = renderHook(() => useStartSources(store), { wrapper });
+
+      await act(async () => undefined);
+
+      expect(result.current.map(({ key }) => key)).toEqual([
+        "sample",
+        "draft:d-1",
+      ]);
     });
   });
 
@@ -105,29 +158,14 @@ describe("useStartSources()", () => {
       const store = createStore(list);
       const { result } = renderHook(() => useStartSources(store), { wrapper });
 
-      await waitFor(() => expect(list).toHaveBeenCalled());
-
-      expect(result.current.map(({ kind }) => kind)).toEqual([
-        "sample",
-        ...Object.keys(QUIZ_PROJECT_IDS).map(() => "quiz"),
-      ]);
-    });
-  });
-
-  describe("given the in-memory store", () => {
-    it("titles each public quiz from its page head", async () => {
-      const store = createMemoryDraftStore();
-      const { result } = renderHook(() => useStartSources(store), { wrapper });
-
-      await waitFor(() => expect(result.current.length).toBeGreaterThan(0));
-
-      const quizzes = result.current.filter(({ kind }) => kind === "quiz");
-
-      expect(quizzes.map(({ title }) => title)).toEqual(
-        Object.keys(QUIZ_PROJECT_IDS).map((slug) =>
-          i18n._(QUIZ_HEADS[slug].title),
-        ),
+      await waitFor(() =>
+        expect(result.current.map(({ kind }) => kind)).toEqual([
+          "sample",
+          "quiz",
+          "quiz",
+        ]),
       );
+      expect(list).toHaveBeenCalled();
     });
   });
 
@@ -144,30 +182,7 @@ describe("useStartSources()", () => {
       unmount();
       await act(async () => resolve([summary("d-1", "Spóźniony")]));
 
-      expect(result.current).toHaveLength(3);
-    });
-  });
-
-  describe("given a public quiz with no page head", () => {
-    it("titles it with its slug", async () => {
-      const store = createMemoryDraftStore();
-
-      QUIZ_PROJECT_IDS.headless = "project-headless";
-
-      try {
-        const { result } = renderHook(() => useStartSources(store), {
-          wrapper,
-        });
-
-        await waitFor(() => expect(result.current.length).toBeGreaterThan(0));
-
-        expect(result.current.at(-1)).toMatchObject({
-          key: "quiz:headless",
-          title: "headless",
-        });
-      } finally {
-        delete QUIZ_PROJECT_IDS.headless;
-      }
+      expect(result.current.map(({ key }) => key)).toEqual(["sample"]);
     });
   });
 });

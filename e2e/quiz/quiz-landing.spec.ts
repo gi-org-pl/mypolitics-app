@@ -10,11 +10,15 @@ import {
 import { mockEuropeanElectionApi } from "../survey/mockEuropeanElectionApi";
 import { mockQuizBySlug } from "../survey/mockQuizBySlug";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
-import { QUIZ_NAME, surveyFixture } from "../survey/survey.fixture";
+import { QUIZ_NAME } from "../survey/survey.fixture";
 import {
   EUROPEAN_ELECTION_NAME,
   EUROPEAN_ELECTION_SLUG,
 } from "../survey/survey-european-election.fixture";
+import {
+  UNMIGRATED_QUIZ_SLUG,
+  unmigratedSurveyFixture,
+} from "../survey/survey-unmigrated.fixture";
 
 startWithDecidedConsent();
 
@@ -329,11 +333,11 @@ test.describe("Feature: The landing page of a quiz", () => {
     const robots = page.locator('meta[name="robots"]');
 
     await test.step("When the landing page of the identity quiz is opened", async () => {
-      await openPage(page, "/quizzes/QT-2025");
+      await openPage(page, LANDING_PATH);
     });
 
     await test.step("Then it has its own title and description, and one canonical address equal to og:url", async () => {
-      await expect(page).toHaveTitle("Test poglądów politycznych | myPolitics");
+      await expect(page).toHaveTitle("Quiz Tożsamościowy | myPolitics");
       await expect(page.locator('meta[name="description"]')).toHaveAttribute(
         "content",
         /^Najbardziej zaawansowany test poglądów politycznych\./,
@@ -354,26 +358,20 @@ test.describe("Feature: The landing page of a quiz", () => {
       await openPage(page, SURVEY_PATH);
     });
 
-    await test.step("Then it is not indexed but followed, and points at the landing page", async () => {
+    await test.step("Then it is not indexed but followed", async () => {
       await expect(robots).toHaveAttribute("content", "noindex, follow");
-      await expect(canonical).toHaveAttribute(
-        "href",
-        "https://mypolitics.pl/quizzes/qt-2025",
-      );
     });
   });
 
   test("Scenario: A quiz without a result page is shown and cannot be started", async ({
     page,
   }) => {
-    await test.step("Given the quiz names no project the app keeps a list for, and its result sections are empty", async () => {
-      const { projectId: _projectId, ...withoutProject } = surveyFixture;
-
-      await mockSurveyApi(page, withoutProject, []);
+    await test.step("Given a quiz whose result sections are empty, and the app keeps no list for it", async () => {
+      await mockSurveyApi(page, unmigratedSurveyFixture, []);
     });
 
     await test.step("When a visitor opens its landing page", async () => {
-      await openPage(page, LANDING_PATH);
+      await openPage(page, `/quizzes/${UNMIGRATED_QUIZ_SLUG}`);
     });
 
     await test.step("Then they see the quiz, without a link to start it", async () => {
@@ -385,17 +383,15 @@ test.describe("Feature: The landing page of a quiz", () => {
       ).toHaveCount(0);
     });
 
-    for (const path of [SURVEY_PATH, LEGACY_SURVEY_PATH]) {
-      await test.step(`When a visitor opens ${path}`, async () => {
-        await openPage(page, path);
-      });
+    await test.step("When a visitor opens its questionnaire", async () => {
+      await openPage(page, `/surveys/${UNMIGRATED_QUIZ_SLUG}`);
+    });
 
-      await test.step("Then they see the not-found page", async () => {
-        await expect(
-          page.getByRole("heading", { level: 1, name: NOT_FOUND_HEADING }),
-        ).toBeVisible();
-      });
-    }
+    await test.step("Then they see the not-found page", async () => {
+      await expect(
+        page.getByRole("heading", { level: 1, name: NOT_FOUND_HEADING }),
+      ).toBeVisible();
+    });
   });
 
   test("Scenario: A visitor on a phone browses the example results", async ({

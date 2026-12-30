@@ -5,7 +5,7 @@ import presidentialQuiz from "./presidentialQuiz.snapshot.json";
 
 // The two quizzes live in the API, as the editor imports them: each snapshot
 // is what `readProjectFromApi` returned on 2026-12-06 for the project of the
-// quiz (`QUIZ_PROJECT_IDS`), unchanged - the API's ids, the import's source
+// quiz, unchanged - the API's ids, the import's source
 // and time, every question, orientation, axis and module. They show the
 // editor content of the real size: the identity quiz has 102 questions, 58
 // orientations, 18 axes and 5 modules; the presidential one 77 questions, 23

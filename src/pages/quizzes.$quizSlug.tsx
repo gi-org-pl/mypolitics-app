@@ -14,7 +14,6 @@ import { QuizClientHead } from "@/components/quiz/QuizClientHead/QuizClientHead"
 import { QuizLanding } from "@/components/quiz/QuizLanding/QuizLanding";
 import { QuizLandingLoading } from "@/components/quiz/QuizLanding/QuizLandingLoading/QuizLandingLoading";
 import { Error404 } from "@/components/shared/Error404/Error404";
-import { SITE_NAME } from "@/constants/document";
 import { NOT_FOUND_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
 import { listedQuizPageLoader } from "@/services/api/listedQuizPageLoader";
@@ -22,8 +21,6 @@ import type { QuizPageText } from "@/types/quiz-catalogue";
 import { SurveyLoadStatus } from "@/types/survey";
 import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { getQuizPageMeta } from "@/utils/document/getQuizPageMeta";
-import { hasQuizPageHead } from "@/utils/document/hasQuizPageHead";
-import { useDocumentTitle } from "@/utils/dom/useDocumentTitle";
 import { getLegacyRedirect } from "@/utils/redirects/getLegacyRedirect";
 import { isHeroAddress } from "@/utils/redirects/isHeroAddress";
 import { useQuizLanding } from "@/utils/survey/useQuizLanding";
@@ -41,12 +38,8 @@ export const shouldRevalidate = ({
   currentParams.quizSlug !== nextParams.quizSlug;
 
 // The quiz's title and description, and its one canonical address.
-export const meta = ({
-  params,
-  matches,
-  loaderData,
-}: MetaArgs<typeof loader>) =>
-  getQuizPageMeta(params.quizSlug, matches, loaderData);
+export const meta = ({ matches, loaderData }: MetaArgs<typeof loader>) =>
+  getQuizPageMeta(matches, loaderData);
 
 // The landing page of a quiz: /quizzes/:quizSlug. It shows what the quiz is
 // and what a taker gets from it; its start opens the questionnaire at
@@ -79,15 +72,7 @@ export default function QuizLandingPage({
   const isReady = load.status === SurveyLoadStatus.Ready;
   const isElsewhere = address !== undefined && address !== quizSlug;
   const hasBuiltHead = Boolean(loaderData);
-
-  // A quiz without a head in `meta` gets one here once it is read: its title
-  // and canonical address.
-  const isNamedHere = isReady && !hasBuiltHead && !hasQuizPageHead(quizSlug);
   const name = (isReady ? load.survey.name : undefined) ?? quizSlug;
-
-  useDocumentTitle(
-    isNamedHere && address === undefined ? `${name} | ${SITE_NAME}` : undefined,
-  );
 
   useEffect(() => {
     if (isReady && !isElsewhere) track("quiz_view", { quiz: quizSlug });
@@ -121,7 +106,8 @@ export default function QuizLandingPage({
 
   return (
     <>
-      {isNamedHere && address !== undefined && (
+      {/* A quiz without a head in `meta` gets one here once it is read. */}
+      {address !== undefined && !hasBuiltHead && (
         <QuizClientHead title={name} path={PATHS.quiz(address)} />
       )}
       <QuizLanding load={load} slug={quizSlug} start={start} onRetry={retry} />

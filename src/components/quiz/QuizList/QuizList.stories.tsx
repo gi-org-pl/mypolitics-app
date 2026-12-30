@@ -43,6 +43,10 @@ export const NothingFound: Story = {
   parameters: { address: "/quizzes?q=kompas%20gospodarczy" },
 };
 
+export const EmptyCatalogue: Story = {
+  args: { quizzes: [] },
+};
+
 export const Loading: Story = {
   args: { quizzes: [], status: "loading" },
 };

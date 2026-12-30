@@ -57,11 +57,7 @@ export const QuizCardTile = ({ quiz, headingLevel }: QuizCardTileProps) => {
             level={headingLevel}
           />
           {!quiz.isExample && (
-            <QuizCardPlay
-              layout="tile"
-              slug={quiz.slug}
-              projectId={quiz.projectId}
-            />
+            <QuizCardPlay layout="tile" projectId={quiz.projectId} />
           )}
         </div>
         <QuizCardFacts id={factsId} facts={facts} layout="tile" />

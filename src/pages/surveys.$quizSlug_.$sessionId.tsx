@@ -11,8 +11,7 @@ export const clientLoader = legacyAddressLoader;
 
 // A legacy address never reaches the index and never stays on screen, so the
 // head is that of the questionnaire it leads to.
-export const meta = ({ params, matches }: MetaArgs) =>
-  getSurveyPageMeta(params.quizSlug, matches);
+export const meta = ({ matches }: MetaArgs) => getSurveyPageMeta(matches);
 
 // The address of a session in the legacy app: /surveys/:quizSlug/:sessionId.
 // Links to it keep working: the address becomes the questionnaire of the quiz

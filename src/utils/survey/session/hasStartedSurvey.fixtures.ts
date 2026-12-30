@@ -1,8 +1,10 @@
 import { SURVEY_SESSION_VERSION } from "@/constants/survey";
 import type { SurveySession } from "@/types/survey";
-import { getProjectId } from "@/utils/survey/getProjectId";
 
 import { getSessionStorageKey } from "./getSessionStorageKey";
+
+// The project of the identity quiz.
+export const FIXTURE_PROJECT_ID = "5ab50822-e95e-4c7c-a1d6-14aceb68f108";
 
 // The survey the project of the identity quiz names as its latest: what the
 // questionnaire is read as, and so what a record names in `state.surveyId`.
@@ -20,11 +22,11 @@ interface StoreOptions {
   keyedBySurvey?: boolean; // under the key of the survey, where an earlier version of the app kept it
 }
 
-// The record the store writes for a quiz of this slug, under the key it
-// writes it under (that of the quiz's project), with the entries given: a
-// taker who has answered that many questions.
+// The record the store writes for a quiz of this project, under the key of the
+// project, with the entries given: a taker who has answered that many
+// questions.
 export const storeSurveyRecord = (
-  slug: string,
+  projectId: string,
   {
     answers = 0,
     areCategoriesConfirmed = false,
@@ -36,8 +38,6 @@ export const storeSurveyRecord = (
     keyedBySurvey = false,
   }: StoreOptions = {},
 ): void => {
-  const projectId = getProjectId(slug) ?? slug;
-
   storage.setItem(
     getSessionStorageKey(keyedBySurvey ? surveyId : projectId),
     JSON.stringify({

@@ -4,6 +4,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
+import { PATHS } from "@/constants/paths";
 import { createCatalogueQuiz } from "@/utils/vitest/createCatalogueQuiz";
 
 import { QuizList } from "./QuizList";
@@ -194,12 +195,35 @@ describe("<QuizList />", () => {
   });
 
   describe("given no quizzes in the API", () => {
-    it("shows the empty state", () => {
-      renderList("/quizzes", { quizzes: [] });
+    it("says that there is none yet under the heading, and leads to making one", () => {
+      renderList("/quizzes?q=kompas", { quizzes: [] });
 
       expect(
-        screen.getByRole("heading", { name: "Nie znaleźliśmy takiego quizu" }),
+        screen.getByRole("heading", { level: 1, name: "Wszystkie quizy" }),
       ).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", {
+          level: 2,
+          name: "Nie ma tu jeszcze żadnego quizu",
+        }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: "Zrób własny quiz" }),
+      ).toHaveAttribute("href", PATHS.editorLanding);
+    });
+
+    it("has nothing to search, filter or count", () => {
+      renderList("/quizzes?result=identity", {
+        quizzes: [],
+        intro: <section aria-label="Intro" />,
+      });
+
+      for (const role of ["search", "tablist", "tabpanel", "status"]) {
+        expect(screen.queryByRole(role)).not.toBeInTheDocument();
+      }
+      expect(screen.queryByRole("button")).not.toBeInTheDocument();
+      expect(screen.queryByText("0 quizów")).not.toBeInTheDocument();
+      expect(screen.queryByText(/Nie znaleźliśmy/)).not.toBeInTheDocument();
     });
   });
 

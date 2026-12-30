@@ -3,7 +3,10 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { QuizCatalogueFact } from "@/types/quiz-catalogue";
-import { storeSurveyRecord } from "@/utils/survey/session/hasStartedSurvey.fixtures";
+import {
+  FIXTURE_PROJECT_ID,
+  storeSurveyRecord,
+} from "@/utils/survey/session/hasStartedSurvey.fixtures";
 import { renderInRoutes } from "@/utils/vitest/renderInRoutes";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
@@ -29,7 +32,12 @@ const FACTS: QuizCatalogueFact[] = [
 const renderIntro = (facts: readonly QuizCatalogueFact[] = FACTS) =>
   renderWithI18n(
     <MemoryRouter>
-      <HomeHeroIntro name="Quiz Tożsamościowy" slug="qt-2025" facts={facts} />
+      <HomeHeroIntro
+        name="Quiz Tożsamościowy"
+        slug="qt-2025"
+        projectId={FIXTURE_PROJECT_ID}
+        facts={facts}
+      />
     </MemoryRouter>,
   );
 
@@ -38,7 +46,7 @@ describe("<HomeHeroIntro />", () => {
     afterEach(() => sessionStorage.clear());
 
     it("offers to continue it, to the same questionnaire", () => {
-      storeSurveyRecord("qt-2025", { answers: 3 });
+      storeSurveyRecord(FIXTURE_PROJECT_ID, { answers: 3 });
       renderIntro();
 
       expect(

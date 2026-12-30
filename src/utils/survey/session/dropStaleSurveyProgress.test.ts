@@ -9,6 +9,7 @@ import { getSessionStorageKey } from "./getSessionStorageKey";
 import { getSurveyFingerprint } from "./getSurveyFingerprint";
 import { hasStartedSurvey } from "./hasStartedSurvey";
 import {
+  FIXTURE_PROJECT_ID,
   FIXTURE_SURVEY_ID,
   storeSurveyRecord,
 } from "./hasStartedSurvey.fixtures";
@@ -17,7 +18,7 @@ import {
   surveyProgressListeners,
 } from "./surveyProgressListeners";
 
-const PROJECT_ID = "5ab50822-e95e-4c7c-a1d6-14aceb68f108";
+const PROJECT_ID = FIXTURE_PROJECT_ID;
 // The identity quiz as the API reads it: its latest survey, of its project.
 const survey = createSurvey({ id: FIXTURE_SURVEY_ID, projectId: PROJECT_ID });
 // The record is kept under the project; an earlier version of the app kept
@@ -34,7 +35,7 @@ describe("dropStaleSurveyProgress()", () => {
 
   describe("given a record made for this very quiz", () => {
     it("keeps it", () => {
-      storeSurveyRecord("qt-2025", {
+      storeSurveyRecord(PROJECT_ID, {
         answers: 2,
         fingerprint: getSurveyFingerprint(survey),
       });
@@ -49,7 +50,7 @@ describe("dropStaleSurveyProgress()", () => {
     it("removes it and tells the start buttons", () => {
       const listener = vi.fn();
 
-      storeSurveyRecord("qt-2025", { answers: 2, fingerprint: "older" });
+      storeSurveyRecord(PROJECT_ID, { answers: 2, fingerprint: "older" });
       surveyProgressListeners.add(listener);
 
       dropStaleSurveyProgress(survey);
@@ -61,7 +62,7 @@ describe("dropStaleSurveyProgress()", () => {
 
   describe("given an expired record", () => {
     it("removes it", () => {
-      storeSurveyRecord("qt-2025", {
+      storeSurveyRecord(PROJECT_ID, {
         answers: 2,
         fingerprint: getSurveyFingerprint(survey),
         savedAt: Date.now() - SURVEY_SESSION_MAX_AGE_MS - 60_000,
@@ -93,7 +94,7 @@ describe("dropStaleSurveyProgress()", () => {
 
       expect(sessionStorage.getItem(SURVEY_KEY)).toBeNull();
       expect(localStorage.getItem(KEY)).toContain(getSurveyFingerprint(survey));
-      expect(hasStartedSurvey("qt-2025", localStorage)).toBe(true);
+      expect(hasStartedSurvey(PROJECT_ID, localStorage)).toBe(true);
     });
   });
 
@@ -101,25 +102,25 @@ describe("dropStaleSurveyProgress()", () => {
     it("moves it under the key of the project, so the start buttons offer to continue", () => {
       const listener = vi.fn();
 
-      storeSurveyRecord("qt-2025", {
+      storeSurveyRecord(PROJECT_ID, {
         answers: 2,
         fingerprint: getSurveyFingerprint(survey),
         keyedBySurvey: true,
       });
       surveyProgressListeners.add(listener);
 
-      expect(hasStartedSurvey("qt-2025", localStorage)).toBe(false);
+      expect(hasStartedSurvey(PROJECT_ID, localStorage)).toBe(false);
 
       dropStaleSurveyProgress(survey);
 
       expect(localStorage.getItem(SURVEY_KEY)).toBeNull();
       expect(localStorage.getItem(KEY)).toContain(getSurveyFingerprint(survey));
       expect(listener).toHaveBeenCalled();
-      expect(hasStartedSurvey("qt-2025", localStorage)).toBe(true);
+      expect(hasStartedSurvey(PROJECT_ID, localStorage)).toBe(true);
     });
 
     it("removes it when it was made for another version of the quiz", () => {
-      storeSurveyRecord("qt-2025", {
+      storeSurveyRecord(PROJECT_ID, {
         answers: 2,
         fingerprint: "older",
         keyedBySurvey: true,
@@ -134,7 +135,7 @@ describe("dropStaleSurveyProgress()", () => {
 
   describe("given a record of an older survey of the project", () => {
     it("removes it", () => {
-      storeSurveyRecord("qt-2025", {
+      storeSurveyRecord(PROJECT_ID, {
         answers: 2,
         fingerprint: getSurveyFingerprint(survey),
         surveyId: "1f0e4c55-0c2b-4b39-9a51-2f5b8b0d7c11",
@@ -143,7 +144,7 @@ describe("dropStaleSurveyProgress()", () => {
       dropStaleSurveyProgress(survey);
 
       expect(localStorage.getItem(KEY)).toBeNull();
-      expect(hasStartedSurvey("qt-2025", localStorage)).toBe(false);
+      expect(hasStartedSurvey(PROJECT_ID, localStorage)).toBe(false);
     });
   });
 

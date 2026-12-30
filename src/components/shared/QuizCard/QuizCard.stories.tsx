@@ -107,23 +107,25 @@ export const FeaturedPhone: Story = {
 // A quiz the taker has begun: the record of its session is in the storage of
 // the tab, so the play mark is the continue icon. The record is removed when
 // the story is left.
-const continuing = (slug: string) => () => {
-  storeSurveyRecord(slug, { answers: 12 });
+const continuing =
+  ({ slug, projectId = slug }: QuizCatalogueEntry) =>
+  () => {
+    storeSurveyRecord(projectId, { answers: 12 });
 
-  return () => localStorage.clear();
-};
+    return () => localStorage.clear();
+  };
 
 export const Continue: Story = {
-  beforeEach: continuing(IDENTITY.slug),
+  beforeEach: continuing(IDENTITY),
 };
 
 export const PhoneRowContinue: Story = {
   args: { layout: "row" },
   globals: { viewport: { value: "iphone6" } },
-  beforeEach: continuing(IDENTITY.slug),
+  beforeEach: continuing(IDENTITY),
 };
 
 export const FeaturedContinue: Story = {
   args: { layout: "featured", quiz: PRESIDENTIAL },
-  beforeEach: continuing(PRESIDENTIAL.slug),
+  beforeEach: continuing(PRESIDENTIAL),
 };
