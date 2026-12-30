@@ -19,7 +19,10 @@ export const HomeHeroSampleSkeleton = () => (
     className={`relative ${SAMPLE_CARD_CLASS_NAME}`}
   >
     <div className="flex w-full min-w-0 items-center gap-4 max-[360px]:gap-2">
-      <SkeletonShape tone="dark" className="size-18 rounded-full md:size-22" />
+      <SkeletonShape
+        tone="dark"
+        className="size-18 rounded-full max-[360px]:size-14 md:size-22"
+      />
       <div className="flex min-w-0 grow flex-col gap-2">
         <div className={`relative ${SAMPLE_NAME_CLASS_NAME}`}>
           <span className="invisible">{SAMPLE_IDENTITY_NAME}</span>

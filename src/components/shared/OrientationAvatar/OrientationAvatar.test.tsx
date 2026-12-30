@@ -109,7 +109,11 @@ describe("<OrientationAvatar />", () => {
     it("is 72 px, and 88 px from the tablet up", () => {
       renderAvatar({ ...AVATAR, size: "sample" });
 
-      expect(getAvatar()).toHaveClass("size-18", "md:size-22");
+      expect(getAvatar()).toHaveClass(
+        "size-18",
+        "max-[360px]:size-14",
+        "md:size-22",
+      );
     });
   });
 

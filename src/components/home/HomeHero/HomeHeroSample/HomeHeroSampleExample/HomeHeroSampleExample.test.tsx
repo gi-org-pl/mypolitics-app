@@ -25,11 +25,21 @@ const getExample = () => screen.getByTestId("home-hero-sample-example");
 
 describe("<HomeHeroSampleExample />", () => {
   describe("given an identity and a confidence", () => {
+    it("sets the name smaller on the narrowest phones, so that a long word fits beside the smaller symbol", () => {
+      renderExample();
+
+      expect(screen.getByTestId("home-hero-sample-name")).toHaveClass(
+        "text-xl",
+        "max-[360px]:text-lg",
+      );
+    });
+
     it("shows the identity's symbol and name", () => {
       renderExample();
 
       expect(screen.getByTestId("orientation-avatar")).toHaveClass(
         "size-18",
+        "max-[360px]:size-14",
         "md:size-22",
       );
       expect(screen.getByTestId("home-hero-sample-name")).toHaveTextContent(

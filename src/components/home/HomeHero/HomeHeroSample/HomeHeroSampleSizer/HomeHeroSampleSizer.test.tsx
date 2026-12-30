@@ -31,6 +31,7 @@ describe("<HomeHeroSampleSizer />", () => {
 
       expect(screen.getByTestId("orientation-avatar")).toHaveClass(
         "size-18",
+        "max-[360px]:size-14",
         "md:size-22",
       );
       expect(getSizer().querySelector("img")).toBeNull();
