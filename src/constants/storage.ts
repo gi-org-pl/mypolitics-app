@@ -23,5 +23,11 @@ export const OWN_RESULTS_STORAGE_KEY = "mypolitics:own-results";
 // at most once per build (`reloadOnStaleChunk`).
 export const STALE_CHUNK_RELOAD_STORAGE_KEY = "mypolitics:stale-chunk-reload";
 
+// Answering by swiping (`utils/survey/swipe`): "true" once a person has
+// switched it off in the options of a quiz, and "true" once they have seen the
+// card show how it moves. Both hold for every quiz.
+export const SWIPE_OFF_STORAGE_KEY = "mypolitics:swipe-off";
+export const SWIPE_DEMO_SEEN_STORAGE_KEY = "mypolitics:swipe-demo-seen";
+
 // Written and removed at once, to see whether the browser keeps a write.
 export const STORAGE_PROBE_KEY = "mypolitics:storage-probe";

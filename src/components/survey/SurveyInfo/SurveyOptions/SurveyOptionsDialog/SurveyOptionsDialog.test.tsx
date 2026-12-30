@@ -1,19 +1,21 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { SWIPE_OFF_STORAGE_KEY } from "@/constants/storage";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { SurveyOptionsDialog } from "./SurveyOptionsDialog";
 
 const renderDialog = (
   areCheckpointsOn = true,
-  { hasCheckpoints = true, hasDemographics = false } = {},
+  { hasCheckpoints = true, canSwipe = false, hasDemographics = false } = {},
 ) => {
   const props = { onCheckpointsChange: vi.fn(), onClose: vi.fn() };
 
   renderWithI18n(
     <SurveyOptionsDialog
       hasCheckpoints={hasCheckpoints}
+      canSwipe={canSwipe}
       hasDemographics={hasDemographics}
       areCheckpointsOn={areCheckpointsOn}
       {...props}
@@ -34,20 +36,28 @@ describe("<SurveyOptionsDialog />", () => {
   });
 
   it.each([
-    ["checkpoints", { hasCheckpoints: true, hasDemographics: false }],
-    ["demographics", { hasCheckpoints: false, hasDemographics: true }],
-    ["both", { hasCheckpoints: true, hasDemographics: true }],
+    ["checkpoints", { hasCheckpoints: true }],
+    ["swiping", { canSwipe: true }],
+    ["demographics", { hasDemographics: true }],
+    ["all", { hasCheckpoints: true, canSwipe: true, hasDemographics: true }],
   ])("shows the blocks of the options there are: %s", (_, options) => {
-    renderDialog(true, options);
+    const blocks = {
+      hasCheckpoints: false,
+      canSwipe: false,
+      hasDemographics: false,
+      ...options,
+    };
+
+    renderDialog(true, blocks);
 
     expect(screen.queryAllByRole("switch")).toHaveLength(
-      Number(options.hasCheckpoints),
+      Number(blocks.hasCheckpoints) + Number(blocks.canSwipe),
     );
     expect(
       screen.queryAllByRole("heading", {
         name: "Twoje dane w tej przeglądarce",
       }),
-    ).toHaveLength(Number(options.hasDemographics));
+    ).toHaveLength(Number(blocks.hasDemographics));
   });
 
   it("hands a change on and stays open", () => {
@@ -57,6 +67,21 @@ describe("<SurveyOptionsDialog />", () => {
 
     expect(onCheckpointsChange).toHaveBeenCalledWith(false);
     expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("switches answering by swiping off, for good", () => {
+    renderDialog(true, { canSwipe: true });
+
+    const swipe = screen.getByRole("switch", {
+      name: "Odpowiadanie przesunięciem",
+    });
+
+    expect(swipe).toBeChecked();
+
+    fireEvent.click(swipe);
+
+    expect(swipe).not.toBeChecked();
+    expect(localStorage.getItem(SWIPE_OFF_STORAGE_KEY)).toBe("true");
   });
 
   it.each([

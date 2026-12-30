@@ -28,7 +28,7 @@ export const SurveyQuestionnaireTransition = ({
     tabIndex={-1}
     data-direction={direction}
     style={{ transitionDuration: `${durationMs}ms` }}
-    className={`flex w-full flex-col gap-4 outline-none transition-[opacity,translate] ease-out motion-reduce:transition-none ${
+    className={`flex w-full flex-col gap-4 outline-none transition-[opacity,translate] ease-out in-data-swiped:transition-none motion-reduce:transition-none ${
       direction ? CONTENT_ARRIVAL_CLASS_NAME[direction] : ""
     }`}
   >
