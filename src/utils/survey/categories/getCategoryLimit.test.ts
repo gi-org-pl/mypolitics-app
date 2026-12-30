@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Survey } from "@/types/survey";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import { createSurveyCategory } from "@/utils/vitest/survey/createSurveyCategory";
+import { createSurveyQuestion } from "@/utils/vitest/survey/createSurveyQuestion";
 
 import { getCategoryLimit } from "./getCategoryLimit";
 
@@ -61,6 +62,19 @@ describe("getCategoryLimit()", () => {
       expect(getCategoryLimit(createQuiz(2, 5))).toBe(1);
       expect(getCategoryLimit(createQuiz(1, 5))).toBe(0);
       expect(getCategoryLimit(createQuiz(0, 5))).toBe(0);
+    });
+
+    it("does not count a category that no question of the quiz is in", () => {
+      const survey = createSurvey({
+        categories: ["a", "b", "c", "d", "e", "f"].map((id) =>
+          createSurveyCategory(id),
+        ),
+        questions: ["a", "b"].map((id) =>
+          createSurveyQuestion(`q-${id}`, ["Tak", "Nie"], { categoryId: id }),
+        ),
+      });
+
+      expect(getCategoryLimit(survey)).toBe(1);
     });
 
     it("does not count a category without a name", () => {
