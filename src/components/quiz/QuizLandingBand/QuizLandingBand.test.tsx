@@ -81,7 +81,7 @@ describe("<QuizLandingBand />", () => {
   describe("given a quiz solved on the old site", () => {
     it("counts those takers", () => {
       renderWithI18n(
-        <QuizLandingBand survey={createSurvey()} slug="filozoficzny" />,
+        <QuizLandingBand survey={createSurvey()} slug="test-filozoficzny" />,
       );
 
       expect(screen.getByText(/30.000\+ rozwiązań/)).toBeInTheDocument();
