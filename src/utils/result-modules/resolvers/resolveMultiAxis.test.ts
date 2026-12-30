@@ -49,6 +49,19 @@ describe("resolveMultiAxis()", () => {
     });
   });
 
+  describe("given how the axes are read", () => {
+    it.each([
+      [{ axisScale: "separate" }, "separate"],
+      [{ axisScale: "proportional" }, "proportional"],
+      [{ axisScale: "halves" }, "proportional"],
+      [{}, "proportional"],
+    ])("returns %j as %s", (config, axisScale) => {
+      expect(resolve({ axisIds: ["economy-axis"], config })?.axisScale).toBe(
+        axisScale,
+      );
+    });
+  });
+
   describe("given a record that does not group", () => {
     it("returns every axis as a group of its own, with no name", () => {
       const resolved = resolve({ axisIds: ["society-axis", "economy-axis"] });

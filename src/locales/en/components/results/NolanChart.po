@@ -90,8 +90,8 @@ msgstr "There is no result on this side of the axis yet."
 #~ msgid "Odpowiedzi prawie nie przesunęły pozycji."
 #~ msgstr "The answers hardly moved the position."
 
-msgid "Po tej stronie osi masz {percent}% punktów."
-msgstr "You have {percent}% of the points on this side of the axis."
+msgid "Po tej stronie osi masz {percent}% możliwych punktów."
+msgstr "You have {percent}% of the possible points on this side of the axis."
 
 msgid "Po tej stronie osi „{axisName}” nie ma jeszcze wyniku."
 msgstr "There is no result on this side of the “{axisName}” axis yet."
@@ -112,8 +112,8 @@ msgstr "There is no result on this side of the “{axisName}” axis yet."
 msgid "Droga do wyniku: {0}"
 msgstr "The way to your result: {0}"
 
-msgid "Po tej stronie osi „{axisName}” masz {percent}% punktów."
-msgstr "You have {percent}% of the points on this side of the “{axisName}” axis."
+msgid "Po tej stronie osi „{axisName}” masz {percent}% możliwych punktów."
+msgstr "You have {percent}% of the possible points on this side of the “{axisName}” axis."
 
 #~ msgid "{name}: {quadrant}"
 #~ msgstr "{name}: {quadrant}"

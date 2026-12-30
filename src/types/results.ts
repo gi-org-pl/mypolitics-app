@@ -5,6 +5,7 @@ import type {
   RESULT_MODULE_VALUE_DEFINITIONS,
 } from "@/constants/results";
 import type { AvatarValue } from "@/types/avatar";
+import type { AxisScale } from "@/types/axis";
 import type { ScoreTotal } from "@/types/checkpoint";
 import type { DeclaredGender, Orientation } from "@/types/orientation";
 import type { ResultInputAnswer, Survey, SurveyAxis } from "@/types/survey";
@@ -339,11 +340,17 @@ export interface ResolvedCategory {
 // when its record groups by category.
 export type ResolvedModuleContent =
   | { type: "single_axis"; entry: ResultEntry; marker: number | false }
-  | { type: "double_axis"; axis: ResolvedAxis; marker: number | false }
+  | {
+      type: "double_axis";
+      axis: ResolvedAxis;
+      marker: number | false;
+      axisScale?: AxisScale; // absent = proportional, on every module with axes
+    }
   | {
       type: "multi_axis";
       groups: ResolvedAxisGroup[];
       marker: number | false;
+      axisScale?: AxisScale;
     }
   | {
       type: "horizontal_bar";
@@ -362,6 +369,7 @@ export type ResolvedModuleContent =
       vertical: ResolvedCompassAxis;
       labels: Record<string, string>; // by slot, as read
       colors: Record<string, string>; // by slot, as read
+      axisScale?: AxisScale; // of the axes below the map; the map reads the sides' own percents
       contributions?: ResolvedNolanContributions; // absent without answers to read
       region?: CompassPlanePoint[]; // the uncertainty region of the position (getCompassRegion); absent = the standard halo
     }

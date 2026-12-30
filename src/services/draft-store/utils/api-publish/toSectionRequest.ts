@@ -17,6 +17,9 @@ import { toTranslatableText } from "./toTranslatableText";
 // comparison when reading (`addCompareLabel`).
 const HEADER_REFUSED_KEY = "label.compare";
 
+// The API does not know this key yet and would refuse the whole quiz over it.
+const REFUSED_KEY = "axisScale";
+
 // A result module as the API's result section, at `position`. Its values are
 // split into config and copies as the app reads them back. A copy holds every
 // language, filled from the default one; a copy with no text in any language
@@ -32,6 +35,8 @@ export const toSectionRequest = (
   const copies: { key: string; value: TranslatableText }[] = [];
 
   for (const { key, value } of uniqueBy(module.values, (each) => each.key)) {
+    if (key === REFUSED_KEY) continue;
+
     if (!isSectionCopy(key, value)) {
       const setting = isSectionColor(key) ? toApiColor(value) : value;
 

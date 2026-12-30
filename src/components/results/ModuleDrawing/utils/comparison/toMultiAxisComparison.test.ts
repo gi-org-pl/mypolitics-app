@@ -7,11 +7,14 @@ const other = findFriendModule("multi_axis");
 
 describe("toMultiAxisComparison()", () => {
   describe("given the multi axis of the other result", () => {
-    it("hands the start-side value of the other side for every axis of every group, by axis", () => {
+    it("hands the values of the other side at both ends of every axis of every group, by axis", () => {
       expect(other.groups.length).toBeGreaterThan(1);
       expect(toMultiAxisComparison(other, FRIEND)).toEqual({
         orientation: FRIEND,
-        values: { "society-axis": 50, "economy-axis": 0 },
+        values: {
+          "society-axis": { value: 50, endValue: 50 },
+          "economy-axis": { value: 0, endValue: 100 },
+        },
       });
     });
   });
@@ -29,7 +32,7 @@ describe("toMultiAxisComparison()", () => {
 
       expect(toMultiAxisComparison({ ...other, groups }, FRIEND)).toEqual({
         orientation: FRIEND,
-        values: { "society-axis": 50 },
+        values: { "society-axis": { value: 50, endValue: 50 } },
       });
     });
   });

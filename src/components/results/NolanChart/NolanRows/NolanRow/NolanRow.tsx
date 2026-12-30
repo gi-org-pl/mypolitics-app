@@ -1,4 +1,5 @@
 import { SIDE_ARROW_ICONS } from "@/constants/compass";
+import type { AxisScale } from "@/types/axis";
 import type { Orientation } from "@/types/orientation";
 import type {
   NolanAxisDirection,
@@ -21,6 +22,7 @@ interface NolanRowProps {
   coordinate?: number;
   lean?: NolanPoleSide;
   color?: string;
+  axisScale?: AxisScale;
   otherOrientation?: Orientation;
   otherValues?: NolanAxisValues;
 }
@@ -33,6 +35,7 @@ export const NolanRow = ({
   coordinate,
   lean,
   color,
+  axisScale,
   otherOrientation,
   otherValues,
 }: NolanRowProps) => {
@@ -54,6 +57,7 @@ export const NolanRow = ({
           icons.end,
           getRowSideColor("end", lean, color),
         )}
+        scale={axisScale}
         comparison={getRowComparison(otherOrientation, otherValues)}
         markActions={markActions}
       />

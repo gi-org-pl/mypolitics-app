@@ -9,19 +9,22 @@ const friend: Orientation = { id: "friend", type: "person", name: "Ania" };
 const force = createAxisPair("force", "Pacyfizm", "Militaryzm", 5, 95);
 
 describe("getAxisComparison()", () => {
-  describe("given a value for the axis", () => {
-    it("returns the other side with that value", () => {
+  describe("given values for the axis", () => {
+    it("returns the other side with them", () => {
       expect(
         getAxisComparison(force, {
           orientation: friend,
-          values: { force: 20 },
+          values: { force: { value: 20, endValue: 60 } },
         }),
-      ).toEqual({ orientation: friend, value: 20 });
+      ).toEqual({ orientation: friend, value: 20, endValue: 60 });
     });
 
     it("keeps a value of zero", () => {
       expect(
-        getAxisComparison(force, { orientation: friend, values: { force: 0 } }),
+        getAxisComparison(force, {
+          orientation: friend,
+          values: { force: { value: 0 } },
+        }),
       ).toEqual({ orientation: friend, value: 0 });
     });
   });
@@ -31,7 +34,7 @@ describe("getAxisComparison()", () => {
       expect(
         getAxisComparison(force, {
           orientation: friend,
-          values: { other: 20 },
+          values: { other: { value: 20 } },
         }),
       ).toBeUndefined();
     });
@@ -42,13 +45,13 @@ describe("getAxisComparison()", () => {
       expect(
         getAxisComparison(force, {
           orientation: friend,
-          values: { force: "20" } as unknown as Record<string, number>,
-        }),
+          values: { force: { value: "20" } },
+        } as unknown as AxisComparison),
       ).toBeUndefined();
       expect(
         getAxisComparison(force, {
           orientation: friend,
-          values: { force: Number.NaN },
+          values: { force: { value: Number.NaN } },
         }),
       ).toBeUndefined();
     });
@@ -59,7 +62,7 @@ describe("getAxisComparison()", () => {
       expect(getAxisComparison(force)).toBeUndefined();
       expect(
         getAxisComparison(force, {
-          values: { force: 20 },
+          values: { force: { value: 20 } },
         } as unknown as AxisComparison),
       ).toBeUndefined();
       expect(

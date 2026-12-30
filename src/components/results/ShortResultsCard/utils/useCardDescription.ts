@@ -7,6 +7,7 @@ import { toNolanChartProps } from "@/utils/results/compass/toNolanChartProps";
 import { getShortResultsAxisNames } from "@/utils/short-results/getShortResultsAxisNames";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
+import { describeAxis } from "./describeAxis";
 import { describeEntry } from "./describeEntry";
 
 // The card in words, in the order it is drawn: everything the picture says,
@@ -36,7 +37,7 @@ export const useCardDescription = (
           getModulePosition(position),
         ).map(({ direction, name, leadName }) => {
           const { start, end } = position[direction];
-          const sides = [leadName, describeEntry(start), describeEntry(end)]
+          const sides = [leadName, describeAxis(start, end, position.axisScale)]
             .filter((part) => part !== "")
             .join(", ");
 
@@ -47,9 +48,7 @@ export const useCardDescription = (
   const describeAxes = (): string[] =>
     axes.map((axis) => {
       const { name } = getShortResultsAxisNames(axis);
-      const sides = [axis.start, ...(axis.end ? [axis.end] : [])]
-        .map(describeEntry)
-        .join(", ");
+      const sides = describeAxis(axis.start, axis.end, axis.scale);
 
       return axis.name && name ? `${name}: ${sides}` : sides;
     });

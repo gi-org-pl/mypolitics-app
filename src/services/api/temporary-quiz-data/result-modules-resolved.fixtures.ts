@@ -100,6 +100,7 @@ const RESOLVED = {
         description:
           "Oś określa bliskość do ideologii. Dodatkowe osie opisują Twoje poglądy na węższych płaszczyznach niż osie główne (widoczne domyślnie). Ich zadaniem jest opisać Twoje poglądy w bardziej precyzyjny sposób.",
         type: "multi_axis",
+        axisScale: "proportional",
         groups: [
           {
             name: "Gospodarka",
@@ -386,6 +387,7 @@ const RESOLVED = {
         description:
           "Kompas dwuosiowy to forma prezentacji Twoich poglądów na wykresie dwuosiowym. Oś pozioma to poglądy gospodarcze (lewica-prawica), a pionowa to poglądy obyczajowe (lewica na dole, prawica na górze).",
         type: "nolan_chart",
+        axisScale: "proportional",
         horizontal: {
           id: "8bd5f826-1aed-409b-8a6e-da4a76189c03",
           name: "gospodarczo",

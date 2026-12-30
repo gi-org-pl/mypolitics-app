@@ -30,6 +30,7 @@ export const ShortResultsAxisRow = ({ axis }: ShortResultsAxisRowProps) => (
     <UniversalAxis
       start={axis.start}
       end={axis.end}
+      scale={axis.scale}
       marker={axis.marker}
       hasDetails={false}
     />

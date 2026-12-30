@@ -31,7 +31,7 @@ describe("<DoubleAxisScene />", () => {
     it("shows both sides as large as their percents, and the rule", () => {
       renderScene(<DoubleAxisScene module={SCENE_AXIS} />);
 
-      expectPercents("38%", "69%");
+      expectPercents("36%", "64%");
       expect(getSize("end")).toBeGreaterThan(getSize("start"));
       expect(screen.getByRole("status")).toHaveTextContent(
         "Każda odpowiedź daje punkty jednej ze stron.",
@@ -46,7 +46,7 @@ describe("<DoubleAxisScene />", () => {
       const size = getSize("start");
       answer("Zdecydowanie za");
 
-      expectPercents("59%", "69%");
+      expectPercents("46%", "54%");
       expect(getSize("start")).toBeGreaterThan(size);
       expect(screen.getByRole("status")).toHaveTextContent(
         "+2 punkty dla strony „Eurosceptycyzm”.",
@@ -57,8 +57,10 @@ describe("<DoubleAxisScene />", () => {
       expect(screen.getByTestId("point-throw").children).toHaveLength(2);
     });
 
-    it("explains why both percents are high once they are", () => {
-      renderScene(<DoubleAxisScene module={SCENE_AXIS} />);
+    it("explains why both percents are high once they are, on an axis whose sides are read separately", () => {
+      renderScene(
+        <DoubleAxisScene module={{ ...SCENE_AXIS, axisScale: "separate" }} />,
+      );
 
       for (let count = 0; count < 3; count += 1) answer("Zdecydowanie za");
 
@@ -67,15 +69,26 @@ describe("<DoubleAxisScene />", () => {
         "Każda strona liczy się osobno, więc obie mogą mieć wysoki wynik.",
       );
     });
+
+    it("does not say so of an axis whose percents add up to 100", () => {
+      renderScene(<DoubleAxisScene module={SCENE_AXIS} />);
+
+      for (let count = 0; count < 3; count += 1) answer("Zdecydowanie za");
+
+      expectPercents("47%", "53%");
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "+2 punkty dla strony „Eurosceptycyzm”.",
+      );
+    });
   });
 
   describe("when a statement is answered against", () => {
-    it("gives no point, and takes from its percent", () => {
+    it("gives no point, and takes from its share", () => {
       renderScene(<DoubleAxisScene module={SCENE_AXIS} />);
 
       answer("Zdecydowanie przeciw");
 
-      expectPercents("25%", "69%");
+      expectPercents("27%", "73%");
       expect(screen.getByRole("status")).toHaveTextContent(
         "Tym razem bez punktów dla strony „Eurosceptycyzm”.",
       );
@@ -90,7 +103,7 @@ describe("<DoubleAxisScene />", () => {
       answer("Zdecydowanie za");
       goBack();
 
-      expectPercents("38%", "69%");
+      expectPercents("36%", "64%");
     });
   });
 

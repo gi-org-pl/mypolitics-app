@@ -71,6 +71,22 @@ export const OneSidedSmallValue: Story = {
   },
 };
 
+// A bar so short, as in a module on a phone, that the fill has no room for
+// its number.
+export const OneSidedShortBar: Story = {
+  args: {
+    start: { orientation: socialism, value: 17 },
+    marker: false,
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-52">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
 export const OneSidedNoValue: Story = {
   args: {
     start: { orientation: socialism },
@@ -218,6 +234,20 @@ export const DoubleSidedSmallSide: Story = {
   },
 };
 
+// The sides' own percents are 30 and 10: they share the whole bar.
+export const DoubleSidedProportional: Story = {
+  args: {
+    start: { orientation: liberalism, value: 30 },
+    end: { orientation: conservatism, value: 10 },
+    showLabels: true,
+  },
+};
+
+// The same percents, each on its own: what is left stays empty.
+export const DoubleSidedSeparate: Story = {
+  args: { ...DoubleSidedProportional.args, scale: "separate" },
+};
+
 export const DoubleSidedWithLabels: Story = {
   args: {
     start: { orientation: liberalism, value: 69 },
@@ -238,7 +268,7 @@ export const DoubleSidedComparison: Story = {
   args: {
     start: { orientation: liberalism, value: 69 },
     end: { orientation: conservatism, value: 31 },
-    comparison: { orientation: friend, value: 90 },
+    comparison: { orientation: friend, value: 90, endValue: 10 },
     marker: false,
     showLabels: true,
   },
@@ -248,7 +278,7 @@ export const DoubleSidedComparisonBothValues: Story = {
   args: {
     start: { orientation: liberalism, value: 69 },
     end: { orientation: conservatism, value: 31 },
-    comparison: { orientation: friend, value: 50 },
+    comparison: { orientation: friend, value: 50, endValue: 50 },
     marker: false,
     showLabels: true,
   },
@@ -258,7 +288,7 @@ export const DoubleSidedComparisonNearStart: Story = {
   args: {
     start: { orientation: liberalism, value: 69 },
     end: { orientation: conservatism, value: 31 },
-    comparison: { orientation: friend, value: 10 },
+    comparison: { orientation: friend, value: 10, endValue: 90 },
     marker: false,
     showLabels: true,
   },
@@ -350,7 +380,7 @@ export const OutOfRangeValues: Story = {
   args: {
     start: { orientation: liberalism, value: 140 },
     end: { orientation: conservatism, value: 60 },
-    comparison: { orientation: friend, value: -20 },
+    comparison: { orientation: friend, value: -20, endValue: 140 },
   },
 };
 
@@ -484,6 +514,7 @@ export const GlyphWidestWithComparison: Story = {
 // The friends of a group, in their tints, each with the value given.
 const toGroup = (values: number[]) =>
   values.map((value, index) => ({
+    endValue: 60,
     orientation: {
       id: `friend-${index}`,
       type: "person" as const,
@@ -511,5 +542,14 @@ export const GroupOfSixClose: Story = {
   args: {
     start: { orientation: liberalism, value: 45 },
     group: toGroup([50, 51, 53, 55, 56]),
+  },
+};
+
+// Five others on a bar with two sides, each at the proportion of their own
+// two percents.
+export const DoubleSidedGroup: Story = {
+  args: {
+    ...DoubleSidedProportional.args,
+    group: toGroup([5, 20, 62, 85, 90]),
   },
 };

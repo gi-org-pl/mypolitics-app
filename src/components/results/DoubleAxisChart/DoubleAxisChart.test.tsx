@@ -184,8 +184,25 @@ describe("<DoubleAxisChart />", () => {
       ).toBeInTheDocument();
     });
 
-    it("does not normalise values that do not reach 100", () => {
-      renderChart(47, 31);
+    it("shares the bar between the sides when their values do not reach 100", () => {
+      renderChart(45, 30);
+
+      expect(
+        screen.getByRole("img", {
+          name: "Eurosceptycyzm: 60%, Federacjonizm: 40%",
+        }),
+      ).toBeInTheDocument();
+      expect(getChip()).toHaveTextContent("Eurosceptycyzm");
+    });
+
+    it("leaves the values as they are when the sides are read separately", () => {
+      renderWithI18n(
+        <DoubleAxisChart
+          start={{ orientation: euroscepticism, value: 47 }}
+          end={{ orientation: federalism, value: 31 }}
+          axisScale="separate"
+        />,
+      );
 
       expect(screen.getByTestId("universal-axis-fill-start")).toHaveStyle({
         width: "47%",
@@ -286,7 +303,7 @@ describe("<DoubleAxisChart />", () => {
         <DoubleAxisChart
           start={{ orientation: euroscepticism, value: 69 }}
           end={{ orientation: federalism, value: 31 }}
-          comparison={{ orientation: friend, value: 90 }}
+          comparison={{ orientation: friend, value: 90, endValue: 10 }}
         />,
       );
 
@@ -313,10 +330,10 @@ describe("<DoubleAxisChart />", () => {
         <DoubleAxisChart
           start={{ orientation: euroscepticism, value: 69 }}
           end={{ orientation: federalism, value: 31 }}
-          comparison={{ orientation: friend, value: 90 }}
+          comparison={{ orientation: friend, value: 90, endValue: 10 }}
           comparisons={[
-            { orientation: friend, value: 90 },
-            { orientation: second, value: 20 },
+            { orientation: friend, value: 90, endValue: 10 },
+            { orientation: second, value: 20, endValue: 80 },
           ]}
         />,
       );

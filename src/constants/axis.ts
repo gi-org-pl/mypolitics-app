@@ -1,9 +1,12 @@
+import type { AxisScale } from "@/types/axis";
 import type { AxisSide } from "@/types/quiz-draft";
 
 export const MIN_AXIS_VALUE = 0;
 export const MAX_AXIS_VALUE = 100;
 
 export const DEFAULT_MARKER_POSITION = 50;
+
+export const DEFAULT_AXIS_SCALE: AxisScale = "proportional";
 
 // The colour of the track's outline (`gi-primary` at 30% on the white track)
 // as an opaque colour: a line or a border drawn in it looks the same on a
@@ -20,6 +23,8 @@ export const AXIS_LINE_BORDER_CLASS_NAME =
 // variables, so the token cannot be referenced.
 export const AXIS_OTHER_SIDE_COLOR = "oklch(0.6057 0.0122 211.04)"; // --gi-gray-hover
 
+// The share of the track a fill takes to show its number inside. On a bar too
+// short for that the number still moves out (`getNarrowFillClassName`).
 export const ONE_SIDED_FIT_THRESHOLD = 16;
 export const DOUBLE_SIDED_FIT_THRESHOLD = 20;
 

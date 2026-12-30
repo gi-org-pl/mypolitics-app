@@ -7,10 +7,11 @@ import { getRowComparison } from "./getRowComparison";
 const friend = createOrientation("friend", "Rafał", { type: "person" });
 
 describe("getRowComparison()", () => {
-  it("returns the other side with their value for the start pole", () => {
+  it("returns the other side with their values for both poles", () => {
     expect(getRowComparison(friend, { start: 58, end: 42 })).toEqual({
       orientation: friend,
       value: 58,
+      endValue: 42,
     });
   });
 

@@ -1,5 +1,6 @@
 import type { Ref } from "react";
 
+import type { AxisScale } from "@/types/axis";
 import type { PoleValues } from "@/types/module-scene";
 
 import type { PlayedAxis } from "../MultiAxisScene.types";
@@ -9,6 +10,7 @@ interface MultiAxisToyProps {
   axes: readonly PlayedAxis[];
   values: readonly PoleValues[]; // of each axis
   marker: number | false;
+  axisScale?: AxisScale;
   listRef: Ref<HTMLUListElement>;
 }
 
@@ -17,6 +19,7 @@ export const MultiAxisToy = ({
   axes,
   values,
   marker,
+  axisScale,
   listRef,
 }: MultiAxisToyProps) => (
   <ul
@@ -29,6 +32,7 @@ export const MultiAxisToy = ({
         axis={axis}
         values={values[place]}
         marker={marker}
+        axisScale={axisScale}
       />
     ))}
   </ul>

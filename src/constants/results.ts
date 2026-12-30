@@ -1,4 +1,5 @@
 import {
+  DEFAULT_AXIS_SCALE,
   DEFAULT_MARKER_POSITION,
   MAX_AXIS_VALUE,
   MIN_AXIS_VALUE,
@@ -220,6 +221,13 @@ export const RESULT_MODULE_VALUE_DEFINITIONS = {
     off: { word: "none", reads: false },
     fallback: DEFAULT_MARKER_POSITION,
   },
+  // How the bars with two sides are read: the sides share the whole bar and
+  // add up to 100%, or each has its own percent with a gap between them.
+  axisScale: {
+    kind: "choice",
+    choices: ["proportional", "separate"],
+    fallback: DEFAULT_AXIS_SCALE,
+  },
   // How many rows a list shows before its fold.
   visibleRows: {
     kind: "number",
@@ -261,8 +269,8 @@ export const RESULT_MODULE_KEYS = {
     "label.compare",
   ],
   single_axis: ["description", "marker"],
-  double_axis: ["description", "marker"],
-  multi_axis: ["title", "description", "groupBy", "marker"],
+  double_axis: ["description", "marker", "axisScale"],
+  multi_axis: ["title", "description", "groupBy", "marker", "axisScale"],
   horizontal_bar: [
     "title",
     "description",
@@ -273,6 +281,7 @@ export const RESULT_MODULE_KEYS = {
   ],
   nolan_chart: [
     "description",
+    "axisScale",
     ...NOLAN_CHART_LABEL_KEYS,
     ...NOLAN_CHART_COLOR_KEYS,
   ],

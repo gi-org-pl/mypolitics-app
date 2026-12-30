@@ -23,7 +23,7 @@ describe("useSideDescription()", () => {
   describe("given a side with a value", () => {
     it("says the rounded value of the side on the named axis", () => {
       expect(describeSide("gospodarczo", 20.6, false)).toBe(
-        "Po tej stronie osi „gospodarczo” masz 21% punktów.",
+        "Po tej stronie osi „gospodarczo” masz 21% możliwych punktów.",
       );
     });
   });
@@ -31,7 +31,7 @@ describe("useSideDescription()", () => {
   describe("given a side that several orientations make up", () => {
     it("adds that their influences on the axis make up the value", () => {
       expect(describeSide("gospodarczo", 21, true)).toBe(
-        "Po tej stronie osi „gospodarczo” masz 21% punktów. Wpływ poszczególnych orientacji na oś sumuje się do tej liczby.",
+        "Po tej stronie osi „gospodarczo” masz 21% możliwych punktów. Wpływ poszczególnych orientacji na oś sumuje się do tej liczby.",
       );
     });
   });
@@ -47,7 +47,7 @@ describe("useSideDescription()", () => {
   describe("given an axis without a name", () => {
     it("leaves the name out", () => {
       expect(describeSide("", 21, false)).toBe(
-        "Po tej stronie osi masz 21% punktów.",
+        "Po tej stronie osi masz 21% możliwych punktów.",
       );
       expect(describeSide("", undefined, false)).toBe(
         "Po tej stronie osi nie ma jeszcze wyniku.",

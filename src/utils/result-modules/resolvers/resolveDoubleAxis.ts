@@ -12,7 +12,7 @@ export const resolveDoubleAxis: ModuleResolver<"double_axis"> = (
 ) => {
   const [firstAxis] = getRecordAxes(record, context.survey);
   const axis = firstAxis && toResolvedAxis(firstAxis, context);
-  const { marker } = getModuleValues(record);
+  const { marker, axisScale } = getModuleValues(record);
 
-  return axis && { type: "double_axis", axis, marker };
+  return axis && { type: "double_axis", axis, marker, axisScale };
 };

@@ -52,6 +52,7 @@ export const resolveNolanChart: ModuleResolver<"nolan_chart"> = (
         vertical,
         labels: getValuesByPrefix(values, LABEL_KEY_PREFIX),
         colors: getValuesByPrefix(values, COLOR_KEY_PREFIX),
+        axisScale: values.axisScale,
         ...(contributions ? { contributions } : {}),
         ...(region ? { region } : {}),
       }

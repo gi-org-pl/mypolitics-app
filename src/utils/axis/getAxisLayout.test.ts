@@ -7,7 +7,7 @@ import {
   ONE_SIDED_COMPARISON_FIT_THRESHOLD,
   ONE_SIDED_FIT_THRESHOLD,
 } from "@/constants/axis";
-import type { AxisEntry } from "@/types/axis";
+import type { AxisComparisonEntry, AxisEntry } from "@/types/axis";
 import type { Orientation } from "@/types/orientation";
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
 
@@ -46,9 +46,13 @@ const entryB = (value: number): AxisEntry => ({
   value,
 });
 
-const friendEntry = (value: number): AxisEntry => ({
+const friendEntry = (
+  value: number,
+  endValue = 100 - value,
+): AxisComparisonEntry => ({
   orientation: friend,
   value,
+  endValue,
 });
 
 describe("getAxisLayout()", () => {
@@ -122,15 +126,23 @@ describe("getAxisLayout()", () => {
       expect(layout.end?.valuePlacement).toBe("hidden");
     });
 
-    it("leaves the gap in the middle when values do not reach 100", () => {
-      const layout = getAxisLayout({ start: entryA(30), end: entryB(40) });
+    it("leaves the gap in the middle of a separate bar when values do not reach 100", () => {
+      const layout = getAxisLayout({
+        start: entryA(30),
+        end: entryB(40),
+        scale: "separate",
+      });
 
       expect(layout.start?.width).toBe(30);
       expect(layout.end?.width).toBe(40);
     });
 
-    it("scales both fills proportionally when values exceed 100", () => {
-      const layout = getAxisLayout({ start: entryA(90), end: entryB(60) });
+    it("scales both fills of a separate bar when values exceed 100", () => {
+      const layout = getAxisLayout({
+        start: entryA(90),
+        end: entryB(60),
+        scale: "separate",
+      });
 
       expect(layout.start?.width).toBeCloseTo(60);
       expect(layout.end?.width).toBeCloseTo(40);
@@ -621,6 +633,7 @@ describe("getAxisLayout()", () => {
       const layout = getAxisLayout({
         start: entryA(69),
         end: { orientation: orientationB },
+        scale: "separate",
         comparison: friendEntry(50),
       });
 
@@ -628,10 +641,11 @@ describe("getAxisLayout()", () => {
       expect(layout.end?.valuePlacement).toBe("hidden");
     });
 
-    it("measures the clearance against the other party's position as drawn, which is not scaled with the fills", () => {
+    it("measures the clearance on a separate bar against the other party's position as drawn, which is not scaled with the fills", () => {
       const layout = getAxisLayout({
         start: entryA(90),
         end: entryB(90),
+        scale: "separate",
         comparison: friendEntry(70),
       });
 
@@ -640,7 +654,6 @@ describe("getAxisLayout()", () => {
       expect(layout.comparison?.band).toEqual({ from: 50, to: 70 });
       expect(layout.start?.valuePlacement).toBe("inside");
       expect(layout.end?.valuePlacement).toBe("inside");
-      expect(getPlacements(90, 90, 80)).toEqual(["inside", "hidden"]);
     });
   });
 
@@ -701,13 +714,14 @@ describe("getAxisLayout()", () => {
       expect(layout.end?.valuePlacement).toBe("hidden");
     });
 
-    it("lays the other side out as usual", () => {
-      expect(layout.start).toEqual(
-        getAxisLayout({ start: entryA(69), end: entryB(0) }).start,
-      );
-      expect(layout.start?.hasValue).toBe(true);
-      expect(layout.start?.width).toBe(69);
-      expect(layout.start?.valuePlacement).toBe("inside");
+    it("gives the other side its own percent, as there is nothing to share the bar with", () => {
+      expect(layout.start).toMatchObject({
+        hasValue: true,
+        value: 69,
+        displayValue: 69,
+        width: 69,
+        valuePlacement: "inside",
+      });
     });
   });
 
@@ -850,6 +864,122 @@ describe("getAxisLayout()", () => {
       expect(layout.start?.hasValue).toBe(true);
       expect(layout.start?.width).toBe(0);
       expect(layout.start?.valuePlacement).toBe("outside");
+    });
+  });
+});
+
+describe("getAxisLayout() - scale", () => {
+  const getSides = (layout: ReturnType<typeof getAxisLayout>) =>
+    [layout.start, layout.end].map((side) => [side?.displayValue, side?.width]);
+
+  describe("given a bar with two sides and no scale", () => {
+    it("fills the whole bar in proportion, with numbers that add up to 100", () => {
+      const layout = getAxisLayout({ start: entryA(30), end: entryB(10) });
+
+      expect(getSides(layout)).toEqual([
+        [75, 75],
+        [25, 25],
+      ]);
+      expect(layout.start?.value).toBe(75);
+    });
+
+    it("measures the fit of a number against the drawn part", () => {
+      const layout = getAxisLayout({ start: entryA(10), end: entryB(10) });
+
+      expect(layout.start?.valuePlacement).toBe("inside");
+      expect(layout.end?.valuePlacement).toBe("inside");
+    });
+
+    it("gives the whole bar to the only side with points", () => {
+      const layout = getAxisLayout({ start: entryA(0), end: entryB(40) });
+
+      expect(getSides(layout)).toEqual([
+        [0, 0],
+        [100, 100],
+      ]);
+    });
+
+    it("stays empty with no points on either side, not half and half", () => {
+      const layout = getAxisLayout({ start: entryA(0), end: entryB(0) });
+
+      expect(getSides(layout)).toEqual([
+        [0, 0],
+        [0, 0],
+      ]);
+      expect(layout.start?.valuePlacement).toBe("hidden");
+    });
+
+    it("puts the other party on the same scale", () => {
+      const layout = getAxisLayout({
+        start: entryA(30),
+        end: entryB(10),
+        comparison: friendEntry(20, 60),
+      });
+
+      expect(layout.comparison).toMatchObject({
+        value: 25,
+        displayValue: 25,
+        position: 25,
+        band: { from: 25, to: 75 },
+      });
+    });
+
+    it("draws no other party who has no points on either side", () => {
+      const layout = getAxisLayout({
+        start: entryA(30),
+        end: entryB(10),
+        comparison: friendEntry(0, 0),
+      });
+
+      expect(layout.comparison).toBeNull();
+    });
+
+    it.each([
+      { start: entryA(0), end: entryB(0) },
+      { start: entryA(69), end: { orientation: orientationB } },
+    ])(
+      "hatches the whole bar next to the other party when the taker has no place on it",
+      (sides) => {
+        const layout = getAxisLayout({
+          ...sides,
+          comparison: friendEntry(50),
+        });
+
+        expect(layout.comparison?.band).toEqual({ from: 0, to: 100 });
+        expect(layout.start?.valuePlacement).toBe("hidden");
+      },
+    );
+  });
+
+  describe("given a separate scale", () => {
+    it("shows each side's own percent and the other party's", () => {
+      const layout = getAxisLayout({
+        start: entryA(30),
+        end: entryB(10),
+        scale: "separate",
+        comparison: friendEntry(20, 60),
+      });
+
+      expect(getSides(layout)).toEqual([
+        [30, 30],
+        [10, 10],
+      ]);
+      expect(layout.comparison).toMatchObject({
+        displayValue: 20,
+        position: 20,
+        band: { from: 20, to: 30 },
+      });
+    });
+  });
+
+  describe("given a bar with one side", () => {
+    it("is the same on every scale", () => {
+      const input = { start: entryA(30), comparison: friendEntry(20, 60) };
+      const layout = getAxisLayout(input);
+
+      expect(layout.start?.displayValue).toBe(30);
+      expect(layout.comparison?.position).toBe(20);
+      expect(getAxisLayout({ ...input, scale: "separate" })).toEqual(layout);
     });
   });
 });
