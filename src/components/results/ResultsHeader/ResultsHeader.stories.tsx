@@ -4,6 +4,8 @@ import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import type { Orientation } from "@/types/orientation";
 import { AVATAR_IDENTITIES } from "@/utils/avatar/config/avatarIdentities.fixtures";
+import { ResultSourceContext } from "@/utils/module-scene/resultSourceContext";
+import { OTHER_SOURCE } from "@/utils/module-scene/sceneSource.fixtures";
 
 import { ResultsHeader } from "./ResultsHeader";
 
@@ -48,6 +50,15 @@ type Story = StoryObj<typeof meta>;
 
 export const Standard: Story = {
   globals: narrow,
+};
+
+// The result of somebody else, opened by its address.
+export const OfSomebodyElse: Story = {
+  render: (args) => (
+    <ResultSourceContext value={OTHER_SOURCE}>
+      <ResultsHeader {...args} />
+    </ResultSourceContext>
+  ),
 };
 
 export const WithExtras: Story = {

@@ -10,6 +10,9 @@ msgstr ""
 msgid "{value}% pewności"
 msgstr "{value}% confidence"
 
+msgid "Ten wynik"
+msgstr "This result"
+
 msgid "{label} (otwiera się w nowej karcie)"
 msgstr "{label} (opens in a new tab)"
 

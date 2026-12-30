@@ -1,15 +1,28 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import {
+  type ResultSource,
+  ResultSourceContext,
+} from "@/utils/module-scene/resultSourceContext";
+import {
+  OTHER_SOURCE,
+  SCENE_SOURCE,
+} from "@/utils/module-scene/sceneSource.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import type { ResultsTab } from "../ResultsHeader.types";
 import { ResultsHeaderTabs } from "./ResultsHeaderTabs";
 
-const renderTabs = (activeTab: ResultsTab = "results") => {
+const renderTabs = (
+  activeTab: ResultsTab = "results",
+  source: ResultSource | null = null,
+) => {
   const onTabChange = vi.fn();
   renderWithI18n(
-    <ResultsHeaderTabs activeTab={activeTab} onTabChange={onTabChange} />,
+    <ResultSourceContext value={source}>
+      <ResultsHeaderTabs activeTab={activeTab} onTabChange={onTabChange} />
+    </ResultSourceContext>,
   );
 
   return { onTabChange };
@@ -26,6 +39,23 @@ describe("<ResultsHeaderTabs />", () => {
       expect(tabs).toHaveLength(2);
       expect(tabs[0]).toHaveTextContent("Twoje wyniki");
       expect(tabs[1]).toHaveTextContent("Tryb porównania");
+    });
+  });
+
+  describe("given a result handed in from this browser", () => {
+    it("calls the results the viewer's own", () => {
+      renderTabs("results", SCENE_SOURCE);
+
+      expect(screen.getAllByRole("tab")[0]).toHaveTextContent("Twoje wyniki");
+    });
+  });
+
+  describe("given a result of somebody else", () => {
+    it("names the tab without calling the result the viewer's own", () => {
+      renderTabs("results", OTHER_SOURCE);
+
+      expect(screen.getAllByRole("tab")[0]).toHaveTextContent("Ten wynik");
+      expect(screen.queryByText("Twoje wyniki")).not.toBeInTheDocument();
     });
   });
 
