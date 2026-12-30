@@ -115,7 +115,7 @@ export const EDU_GUIDE_HEAD: PageHead = {
 
 export const EDU_SURVEY_HEAD: PageHead = {
   title: msg`Demokracja Młodych 2027`,
-  description: msg`Badanie postaw obywatelskich osób w wieku 15-29 lat: jak młodzi widzą demokrację i swój udział w niej. Anonimowo, raport w 2027.`,
+  description: msg`Wypełnij quiz i pomóż zbadać, jak osoby w wieku 16-29 lat widzą demokrację w Polsce. Anonimowo, raport w 2027.`,
 };
 
 export const NOT_FOUND_HEAD: PageHead = {

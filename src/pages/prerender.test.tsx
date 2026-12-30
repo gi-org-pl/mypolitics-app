@@ -68,7 +68,10 @@ const renderPage = (
         { path: "gdpr", Component: GdprPage },
         { path: "edu", Component: withQuizzes(EduPage, quizzes) },
         { path: "edu/guide", Component: withQuizzes(EduGuidePage, quizzes) },
-        { path: "edu/youth-democracy-2027", Component: EduSurveyPage },
+        {
+          path: "edu/youth-democracy-2027",
+          Component: withQuizzes(EduSurveyPage, quizzes),
+        },
         { path: "how-it-works", Component: HowItWorksPage },
         { path: "create", Component: EditorLandingGeneralPage },
         {
@@ -120,15 +123,18 @@ describe("prerendered pages", () => {
   });
 
   describe("given an API that did not answer the build", () => {
-    it.each([PATHS.home, PATHS.quizzes, PATHS.edu, PATHS.eduGuide])(
-      "renders %s without its quizzes",
-      (path) => {
-        const html = renderPage(path, { quizzes: null });
+    it.each([
+      PATHS.home,
+      PATHS.quizzes,
+      PATHS.edu,
+      PATHS.eduGuide,
+      PATHS.eduSurvey,
+    ])("renders %s without its quizzes", (path) => {
+      const html = renderPage(path, { quizzes: null });
 
-        expect(html).toContain("<h1");
-        expect(html).not.toContain('href="/quizzes/test-filozoficzny"');
-      },
-    );
+      expect(html).toContain("<h1");
+      expect(html).not.toContain('href="/quizzes/test-filozoficzny"');
+    });
   });
 
   describe("given an API with no tagged quiz", () => {

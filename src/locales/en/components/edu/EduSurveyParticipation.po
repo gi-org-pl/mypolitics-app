@@ -7,38 +7,47 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Jak wziąć udział"
-msgstr "How to take part"
+#~ msgid "Jak wziąć udział"
+#~ msgstr "How to take part"
 
-msgid "Robocze pytanie z projektu badania"
-msgstr "A working question from the study's draft"
+#~ msgid "Robocze pytanie z projektu badania"
+#~ msgstr "A working question from the study's draft"
 
-msgid "Gdy Twoja gmina planuje zmianę rozkładu autobusów, jak prawdopodobne jest, że mieszkańcy mogą zgłosić swoje uwagi?"
-msgstr "When your municipality plans to change the bus timetable, how likely is it that residents can submit their comments?"
+#~ msgid "Gdy Twoja gmina planuje zmianę rozkładu autobusów, jak prawdopodobne jest, że mieszkańcy mogą zgłosić swoje uwagi?"
+#~ msgstr "When your municipality plans to change the bus timetable, how likely is it that residents can submit their comments?"
 
-msgid "Bardzo mało prawdopodobne"
-msgstr "Very unlikely"
+msgid "Nie pytamy o sympatie partyjne ani o to, na kogo głosujesz. Każde pytanie możesz pominąć."
+msgstr "We do not ask which party you like or who you vote for. You can skip any question."
 
-msgid "Ok. 30 pytań i wynik, który pokazuje Twoje postawy obywatelskie."
-msgstr "About 30 questions and a result that shows your civic attitudes."
+#~ msgid "Bardzo mało prawdopodobne"
+#~ msgstr "Very unlikely"
 
-msgid "Bardzo prawdopodobne"
-msgstr "Very likely"
+#~ msgid "Ok. 30 pytań i wynik, który pokazuje Twoje postawy obywatelskie."
+#~ msgstr "About 30 questions and a result that shows your civic attitudes."
 
-msgid "Pełny quiz o demokracji"
-msgstr "The full quiz about democracy"
+#~ msgid "Bardzo prawdopodobne"
+#~ msgstr "Very likely"
 
-msgid "Krótki dodatek po innym quizie"
-msgstr "A short add-on after another quiz"
+#~ msgid "Pełny quiz o demokracji"
+#~ msgstr "The full quiz about democracy"
 
-msgid "Odpowiedzi są anonimowe. Do raportu liczą się tylko kompletne kwestionariusze."
-msgstr "The answers are anonymous. Only complete questionnaires count towards the report."
+#~ msgid "Krótki dodatek po innym quizie"
+#~ msgstr "A short add-on after another quiz"
 
-msgid "Raczej prawdopodobne"
-msgstr "Fairly likely"
+msgid "Weź udział"
+msgstr "Take part"
 
-msgid "Raczej mało prawdopodobne"
-msgstr "Fairly unlikely"
+#~ msgid "Odpowiedzi są anonimowe. Do raportu liczą się tylko kompletne kwestionariusze."
+#~ msgstr "The answers are anonymous. Only complete questionnaires count towards the report."
 
-msgid "Ok. 10 pytań na końcu dowolnego quizu myPolitics - kilka minut więcej."
-msgstr "About 10 questions at the end of any myPolitics quiz - a few minutes more."
+#~ msgid "Raczej prawdopodobne"
+#~ msgstr "Fairly likely"
+
+#~ msgid "Raczej mało prawdopodobne"
+#~ msgstr "Fairly unlikely"
+
+msgid "Krótszą wersję badania zobaczysz też po innych quizach myPolitics."
+msgstr "A shorter version of the study also appears after other myPolitics quizzes."
+
+#~ msgid "Ok. 10 pytań na końcu dowolnego quizu myPolitics - kilka minut więcej."
+#~ msgstr "About 10 questions at the end of any myPolitics quiz - a few minutes more."

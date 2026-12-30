@@ -3,6 +3,7 @@ import type { Page } from "@playwright/test";
 import { CONSENT_STORAGE_KEY } from "../../src/constants/consent";
 import { mockAuthApi } from "../account/mockAuthApi";
 import { createDecidedConsent } from "../consent/createDecidedConsent";
+import { mockStudyQuiz } from "../edu/mockStudyQuiz";
 import { mockEmptyQuizList } from "../quiz/mockEmptyQuizList";
 import { aboutQuizFixture } from "../quiz/quiz-about.fixture";
 import { mockResultsApi } from "../results/mockResultsApi";
@@ -25,7 +26,8 @@ const shortResultSections = resultSectionsFixture
 // show, the quiz of e2e/survey/survey-checkpoint.fixture.ts, long enough for a
 // checkpoint, with `?checkpoints`, the quiz of e2e/quiz/quiz-about.fixture.ts,
 // with a description, authors and a funder, on a quiz or result address with
-// `?funding`, no listed quiz with `?empty`, and the quiz of
+// `?funding`, the listed quiz of the youth democracy survey on its page
+// (/edu/youth-democracy-2027), no listed quiz with `?empty`, and the quiz of
 // e2e/survey/survey.fixture.ts everywhere else, signed out. The cookie question is answered, so its dialog covers no page.
 // A story needs no API.
 const mockScreenshotApi = async (
@@ -53,6 +55,10 @@ const mockScreenshotApi = async (
     await mockSurveyApi(page, checkpointSurveyFixture);
   } else {
     await mockSurveyApi(page);
+  }
+
+  if (shot.target.startsWith("/edu/youth-democracy-2027")) {
+    await mockStudyQuiz(page);
   }
 
   if (/[?&]empty\b/.test(shot.target)) await mockEmptyQuizList(page);
