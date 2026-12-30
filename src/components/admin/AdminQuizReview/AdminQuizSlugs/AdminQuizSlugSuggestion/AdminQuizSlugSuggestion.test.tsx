@@ -19,6 +19,7 @@ describe("<AdminQuizSlugSuggestion />", () => {
       expect(
         screen.getByRole("button", { name: "Dodaj adres: /quizzes/woda" }),
       ).toHaveTextContent("/quizzes/woda");
+      expect(screen.getByText("/quizzes/")).toHaveClass("max-sm:sr-only");
     });
   });
 
