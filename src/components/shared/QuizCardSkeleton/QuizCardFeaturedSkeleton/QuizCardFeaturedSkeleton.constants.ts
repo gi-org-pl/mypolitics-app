@@ -1,6 +1,15 @@
-// The lines of a description: two in the column beside the picture, three
-// across a phone.
-export const DESCRIPTION_LINES = ["w-full", "w-11/12", "w-1/2 md:hidden"];
+// The lines of a description: two on a phone and beside the picture, three
+// where the column is at its narrowest - a small phone and two cards side by
+// side on a laptop - and one on the widest phones.
+export const DESCRIPTION_LINES = [
+  "w-full",
+  "w-11/12 sm:max-md:hidden",
+  "w-1/2 min-[360px]:hidden lg:max-[1165px]:flex",
+];
+
+// The questions, the times it was solved and the minutes: a featured quiz is
+// solved often, so its number is a long one.
+export const FACT_WIDTHS = ["w-17", "w-26.5", "w-24"];
 
 // Circles in the places of the picture's orientations, the outer ones cut in
 // half by its edges: one circle a pitch, the first centred on the left edge.

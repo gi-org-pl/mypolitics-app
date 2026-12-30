@@ -7,6 +7,7 @@ import { PATHS } from "@/constants/paths";
 import { useIsPageTransitionAllowed } from "@/utils/page-transition/useIsPageTransitionAllowed";
 import { useHasStartedSurvey } from "@/utils/survey/session/useHasStartedSurvey";
 
+import { HERO_NAME_CLASS_NAME } from "../HomeHero.constants";
 import type { HomeHeroIntroProps } from "./HomeHeroIntro.types";
 
 // The text of the hero: the quiz's logo as the page's heading, one paragraph,
@@ -43,9 +44,7 @@ export const HomeHeroIntro = ({
           />
         </h1>
       ) : (
-        <h1 className="font-(family-name:--font-family-poppins) text-[clamp(1.5rem,8vw,2.25rem)] leading-tight font-bold wrap-break-word md:text-[56px] md:leading-16">
-          {name}
-        </h1>
+        <h1 className={HERO_NAME_CLASS_NAME}>{name}</h1>
       )}
       {description && (
         <p className="text-base leading-5.5 md:text-lg md:leading-6.5">

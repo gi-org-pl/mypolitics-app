@@ -4,11 +4,11 @@
 // the home page is always full (`HOME_GRID_LENGTH`).
 // The sections above that grid move it when they turn out shorter or taller
 // than their skeletons, so `hero` and `featured` are what the home page has:
-// no quiz tagged for the hero and one featured. They change together with the
+// one quiz tagged for the hero and two featured. They change together with the
 // tags.
 export const QUIZ_PLACEHOLDER_COUNTS = {
-  hero: 0,
-  featured: 1,
+  hero: 1,
+  featured: 2,
   list: 6,
   eduProgramme: 3,
   eduPartners: 3,
