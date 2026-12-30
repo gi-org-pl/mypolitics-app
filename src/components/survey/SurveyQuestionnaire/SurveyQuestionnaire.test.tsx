@@ -404,7 +404,7 @@ describe("<SurveyQuestionnaire />", () => {
       ]);
 
       await swipeRight(card);
-      await press("Biorę udział");
+      await press("Mam 1 min, wypełniam");
       await swipeRight(card);
 
       expect(getProbeSession().entries).toMatchObject([

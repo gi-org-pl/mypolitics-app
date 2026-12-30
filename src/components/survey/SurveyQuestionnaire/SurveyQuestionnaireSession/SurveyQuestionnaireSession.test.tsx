@@ -291,7 +291,9 @@ describe("<SurveyQuestionnaireSession />", () => {
     it("passes an empty quiz name for a quiz without one", () => {
       renderScreen(createSession, createQuiz({ name: undefined }));
 
-      expect(getBackButton().nextElementSibling).toBe(getResetButton().parentElement);
+      expect(getBackButton().nextElementSibling).toBe(
+        getResetButton().parentElement,
+      );
     });
   });
 
@@ -1130,7 +1132,9 @@ describe("<SurveyQuestionnaireSession />", () => {
 
       expect(onFundingChange).toHaveBeenLastCalledWith(undefined);
 
-      fireEvent.click(screen.getByRole("button", { name: "Biorę udział" }));
+      fireEvent.click(
+        screen.getByRole("button", { name: "Mam 1 min, wypełniam" }),
+      );
       finishChange();
 
       expect(onFundingChange).toHaveBeenLastCalledWith(["funding-proo"]);
