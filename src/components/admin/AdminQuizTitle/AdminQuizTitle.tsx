@@ -17,14 +17,17 @@ import type { AdminQuizTitleProps } from "./AdminQuizTitle.types";
 // one and its address. A quiz that is closed needs none, so the lack of one
 // is not marked there. The mark shares a box with the last word of the title,
 // so it never stands on a line of its own.
-export const AdminQuizTitle = ({ quiz }: AdminQuizTitleProps) => {
+export const AdminQuizTitle = ({
+  quiz,
+  className = "",
+}: AdminQuizTitleProps) => {
   const { id, title, type, slugs, card } = quiz;
   const [start, lastWord] = splitLastWord(title);
   const hasAddress =
     slugs.length > 0 || getAdminQuizGaps(quiz).includes("address");
 
   return (
-    <div className="flex min-w-0 flex-1 items-center gap-3 xl:col-start-[quiz] xl:row-start-1">
+    <div className={`flex min-w-0 flex-1 items-center gap-3 ${className}`}>
       <QuizThumbnail
         slug={card?.slug ?? slugs[0] ?? id}
         name={title}

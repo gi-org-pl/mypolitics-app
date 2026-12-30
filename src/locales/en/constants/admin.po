@@ -37,6 +37,9 @@ msgstr "Published"
 msgid "Konta"
 msgstr "Accounts"
 
+msgid "Statystyki"
+msgstr "Statistics"
+
 msgid "Aktywne"
 msgstr "Active"
 

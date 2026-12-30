@@ -17,7 +17,7 @@ export type AdminAccess =
   | { status: "granted"; account: Account };
 
 // The parts of the panel, one tab each.
-export type AdminTab = "quizzes" | "accounts";
+export type AdminTab = "quizzes" | "statistics" | "accounts";
 
 // The review status of a quiz in the API (mypolitics-survey-producer-api
 // #523): the author moves it between DRAFT and READY_FOR_REVIEW; a reviewer
