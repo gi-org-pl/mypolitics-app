@@ -9,6 +9,7 @@ import { mockResultsApi } from "../results/mockResultsApi";
 import { resultSectionsFixture } from "../results/result.fixture";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
 import { axisSurveyFixture } from "../survey/survey-axis.fixture";
+import { checkpointSurveyFixture } from "../survey/survey-checkpoint.fixture";
 
 // One module with one axis and no header: the least a result may show.
 const shortResultSections = resultSectionsFixture
@@ -21,10 +22,11 @@ const shortResultSections = resultSectionsFixture
 // e2e/results/result.fixture.ts, or a result shorter than a desktop screen
 // with `?short`, the quiz of e2e/survey/survey-axis.fixture.ts on a quiz address
 // in the debug mode (`?debug`), whose panel then has orientations and an axis to
-// show, the quiz of e2e/quiz/quiz-about.fixture.ts, with a description, authors
-// and a funder, on a quiz or result address with `?funding`, no listed quiz with
-// `?empty`, and the quiz of e2e/survey/survey.fixture.ts everywhere else,
-// signed out. The cookie question is answered, so its dialog covers no page.
+// show, the quiz of e2e/survey/survey-checkpoint.fixture.ts, long enough for a
+// checkpoint, with `?checkpoints`, the quiz of e2e/quiz/quiz-about.fixture.ts,
+// with a description, authors and a funder, on a quiz or result address with
+// `?funding`, no listed quiz with `?empty`, and the quiz of
+// e2e/survey/survey.fixture.ts everywhere else, signed out. The cookie question is answered, so its dialog covers no page.
 // A story needs no API.
 const mockScreenshotApi = async (
   page: Page,
@@ -47,6 +49,8 @@ const mockScreenshotApi = async (
     await mockSurveyApi(page, aboutQuizFixture, resultSectionsFixture);
   } else if (/[?&]debug\b/.test(shot.target)) {
     await mockSurveyApi(page, axisSurveyFixture);
+  } else if (/[?&]checkpoints\b/.test(shot.target)) {
+    await mockSurveyApi(page, checkpointSurveyFixture);
   } else {
     await mockSurveyApi(page);
   }

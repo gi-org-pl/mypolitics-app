@@ -20,13 +20,16 @@ import {
   type SurveyLoadResult,
   SurveyLoadStatus,
 } from "@/types/survey";
+import { halfwayCard } from "@/utils/checkpoint/engine/getNextCheckpoint.fixtures";
 import { FRIEND_IDS } from "@/utils/comparison/people/people.fixtures";
+import { showSessionCheckpoint } from "@/utils/survey/checkpoints/showSessionCheckpoint";
 import { getSurveyRecordKey } from "@/utils/survey/session/getSurveyRecordKey";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createResultModule } from "@/utils/vitest/results/createResultModule";
 import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 import { stubViewTransitions } from "@/utils/vitest/stubViewTransitions";
+import { createNineQuestionSurvey } from "@/utils/vitest/survey/createNineQuestionSurvey";
 import { createResultLoad } from "@/utils/vitest/survey/createResultLoad";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
@@ -310,6 +313,76 @@ describe("<SurveyPage />", () => {
         ),
       ).toBeInTheDocument();
       expect(screen.getByRole("group", { name: PROMPT })).toBeInTheDocument();
+    });
+
+    describe("with a checkpoint card up", () => {
+      const SWITCH = "Checkpointy między pytaniami";
+      const OPT_OUT = "Wyłącz checkpointy";
+
+      // A quiz of nine questions, stopped at the card after the fifth.
+      const renderCard = async () => {
+        const survey = createNineQuestionSurvey({
+          id: crypto.randomUUID(),
+          slugs: ["qt-2025"],
+          resultModules: [createResultModule("header", "header")],
+        });
+
+        getSurveySessionStore(survey).setState(
+          showSessionCheckpoint(survey, createStartedSession(survey, 5), {
+            card: halfwayCard,
+          }),
+          true,
+        );
+        getSurveyMock.mockResolvedValue({
+          status: SurveyLoadStatus.Ready,
+          survey,
+        });
+        renderPage("/surveys/qt-2025");
+
+        return screen.findByRole("button", { name: OPT_OUT });
+      };
+
+      const openOptions = async () => {
+        fireEvent.click(screen.getByRole("button", { name: "Opcje" }));
+
+        return screen.findByRole(
+          "switch",
+          { name: SWITCH },
+          { timeout: LAZY_LOAD_MS },
+        );
+      };
+
+      it("takes the card away with the switch of the options, keeps the focus in the dialog, and does not bring the card back", async () => {
+        await renderCard();
+        const option = await openOptions();
+
+        expect(option).toBeChecked();
+        option.focus();
+        fireEvent.click(option);
+
+        await waitFor(() =>
+          expect(
+            screen.queryByRole("button", { name: OPT_OUT }),
+          ).not.toBeInTheDocument(),
+        );
+        expect(option).toHaveFocus();
+
+        fireEvent.click(option);
+
+        expect(option).toBeChecked();
+        expect(screen.getByText("Stwierdzenie q6.")).toBeInTheDocument();
+        expect(
+          screen.queryByRole("button", { name: OPT_OUT }),
+        ).not.toBeInTheDocument();
+      });
+
+      it("shows them off in the options after the opt-out of the card", async () => {
+        const optOut = await renderCard();
+
+        fireEvent.click(optOut);
+
+        expect(await openOptions()).not.toBeChecked();
+      });
     });
 
     it("shows the not-found page when the quiz has no result modules", async () => {
