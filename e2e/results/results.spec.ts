@@ -1495,6 +1495,29 @@ test.describe("Feature: Results", () => {
     });
   });
 
+  test("Scenario: A user opens a result of a quiz a programme paid for", async ({
+    page,
+  }) => {
+    await test.step("Given a calculated result of a quiz with a funding tag", async () => {
+      await mockResultsApi(page, {
+        survey: { ...resultSurveyFixture, tags: ["world", "funding-fm"] },
+      });
+    });
+
+    await test.step("When the user opens its address", async () => {
+      await openPage(page, RESULT_PATH);
+    });
+
+    await test.step("Then the page ends with the marking of the programme", async () => {
+      await expectResult(page);
+      await expect(
+        page
+          .getByRole("main")
+          .getByText(/w ramach Rządowego Programu Fundusz Młodzieżowy/),
+      ).toBeVisible();
+    });
+  });
+
   test("Scenario: A user opens a result while the result sections of its quiz cannot be read", async ({
     page,
   }) => {

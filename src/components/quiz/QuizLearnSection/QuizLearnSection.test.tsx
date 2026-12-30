@@ -81,7 +81,7 @@ describe("<QuizLearnSection />", () => {
         ...moduleQuiz,
         resultModules: [createResultModule("bar", "double_axis")],
       };
-      const [example] = getQuizExamples(survey, "witkacy-uncovered");
+      const [example] = getQuizExamples(survey, "witkacy-bez-tajemnic");
       const { container } = renderWithI18n(
         <QuizLearnSection survey={survey} example={example} />,
       );

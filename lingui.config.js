@@ -27,6 +27,6 @@ export default defineConfig({
   // (src/utils/i18n/getCatalogueUnits.ts).
   catalogs: getLinguiCatalogs(rootDir),
   // `lingui compile` merges the catalogues of a language into one
-  // src/locales/{locale}/messages.ts, the module the app imports.
+  // src/locales/{locale}/messages.ts, which Storybook and the translation tests load.
   catalogsMergePath: "<rootDir>/src/locales/{locale}/messages",
 });

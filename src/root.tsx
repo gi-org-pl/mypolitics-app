@@ -26,7 +26,6 @@ import { SITE_NAME } from "./constants/document";
 import { FONT_PRELOAD_LINKS } from "./constants/fonts";
 import { PAGE_FRAME_CLASS_NAME } from "./constants/layout";
 import { MOTION_SCRIPT } from "./constants/motion";
-import { messages as plMessages } from "./locales/pl/messages";
 import { getSiteMeta } from "./utils/document/getSiteMeta";
 import { useMotionAttribute } from "./utils/motion/useMotionAttribute";
 import { usePageTransitionMark } from "./utils/page-transition/usePageTransitionMark";
@@ -37,15 +36,13 @@ import { releaseScrollRoom } from "./utils/scroll/reserveScrollRoom";
 
 import "./index.css";
 
-// Only the catalogue of the language the app is in goes into the shell: it is
-// imported here, so the prerendered pages and the first paint have their text
-// with no wait and nothing changes on hydration. The app is in Polish only
-// for now. The compiled catalogue of a language holds the messages of the
-// whole app - the `.po` files of all units merged (lingui.config.js), the
-// English one about 14 KB gzip - so a language added to the app is
-// loaded when it is chosen - `await import(`./locales/${locale}/messages`)`,
-// then `i18n.loadAndActivate` - and never put into the shell next to this.
-i18n.load(DEFAULT_LANGUAGE, plMessages);
+// Polish, the language of the source, needs no catalogue: each message has its
+// text where it is used (`compileMessagesPlugin`), so a chunk brings the texts
+// it shows and none of the others. A catalogue holds the messages of the
+// whole app and is never imported here; a language added to the app is loaded
+// when it is chosen - `await import(`./locales/${locale}/messages`)`, then
+// `i18n.loadAndActivate` - and wins over the Polish text.
+i18n.load(DEFAULT_LANGUAGE, {});
 i18n.activate(DEFAULT_LANGUAGE);
 
 // A page opened before a deployment of the site asks for chunks of the build
