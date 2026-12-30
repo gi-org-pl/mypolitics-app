@@ -91,6 +91,10 @@ describe("claimSenderDraft()", () => {
       ["cannot be reached", createApiError("ERR_NETWORK")],
       ["breaks", createApiReply(500)],
       ["met another change of the owner", createApiReply(409)],
+      [
+        "refuses the request itself",
+        createApiReply(400, { violations: { reason: ["too long"] } }),
+      ],
     ])("rejects when the owner's API %s", async (_, owner) => {
       const { claim } = setupAdmin(review("DRAFT"), owner);
 
