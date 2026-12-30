@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 import { QuizLearnComparison } from "./QuizLearnComparison";
 import { COMPARISON_TRACKS } from "./QuizLearnComparison.constants";
 
@@ -35,10 +36,7 @@ describe("<QuizLearnComparison />", () => {
         "performance",
       ],
     });
-    vi.stubGlobal(
-      "matchMedia",
-      vi.fn(() => ({ matches: false })),
-    );
+    stubReducedMotion(false);
   });
 
   afterEach(() => {
@@ -101,10 +99,7 @@ describe("<QuizLearnComparison />", () => {
 
   describe("under reduced motion", () => {
     it("shows the last frame and the whole agreement at once", () => {
-      vi.stubGlobal(
-        "matchMedia",
-        vi.fn(() => ({ matches: true })),
-      );
+      stubReducedMotion(true);
       const { container } = renderComparison(false);
 
       expect(getPositions(container)).toEqual([32, 68, 50, 68, 32, 50]);

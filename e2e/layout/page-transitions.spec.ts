@@ -218,7 +218,7 @@ test.describe("Feature: Moving between the views of the path of a taker", () => 
       await page.setViewportSize(WINDOWS[0].size);
       await openPage(page, "/");
       await page
-        .getByRole("region", { name: FEATURED_SECTION })
+        .getByRole("contentinfo")
         .getByRole("button", { name: STOP })
         .click();
     });

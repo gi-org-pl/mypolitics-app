@@ -47,6 +47,25 @@ const openWithClock = async (page: Page, path: string) => {
   await expect(page.locator("[data-prehydration]")).toHaveCount(0);
 };
 
+// The one button that stops and resumes the movement, in the footer.
+const getMotionButton = (page: Page, name: string) =>
+  page.getByRole("contentinfo").getByRole("button", { name });
+
+const expectNothingMoves = async (page: Page) => {
+  const before = await snapshotRows(page);
+
+  expect(before.length).toBeGreaterThan(0);
+  await page.clock.runFor(WATCH_MS);
+  expect(await snapshotRows(page)).toEqual(before);
+};
+
+const expectMovement = async (page: Page) => {
+  const before = await snapshotRows(page);
+
+  await page.clock.runFor(WATCH_MS);
+  expect(await snapshotRows(page)).not.toEqual(before);
+};
+
 test.describe("Feature: Movement on the home page and the list of quizzes", () => {
   for (const window of [NARROW_WINDOW, WIDE_WINDOW]) {
     for (const path of PAGES) {
@@ -59,16 +78,10 @@ test.describe("Feature: Movement on the home page and the list of quizzes", () =
           await openWithClock(page, path);
         });
 
-        const before = await snapshotRows(page);
-
-        await test.step("When time passes", async () => {
-          await page.clock.runFor(WATCH_MS);
-        });
-
-        await test.step("Then no row has moved and there is no button to stop the movement", async () => {
-          expect(before.length).toBeGreaterThan(0);
-          expect(await snapshotRows(page)).toEqual(before);
+        await test.step("Then no row moves as time passes, and the footer offers to start the movement", async () => {
+          await expectNothingMoves(page);
           await expect(page.getByRole("button", { name: STOP })).toHaveCount(0);
+          await expect(getMotionButton(page, RESUME)).toBeVisible();
         });
       });
     }
@@ -83,27 +96,19 @@ test.describe("Feature: Movement on the home page and the list of quizzes", () =
     });
 
     await test.step("Then the rows move by themselves", async () => {
-      const before = await snapshotRows(page);
-
-      await page.clock.runFor(WATCH_MS);
-      expect(await snapshotRows(page)).not.toEqual(before);
+      await expectMovement(page);
     });
 
-    await test.step(`When they press "${STOP}" by the featured quizzes`, async () => {
-      await page
-        .getByRole("region", { name: "Wyróżnione" })
-        .getByRole("button", { name: STOP })
-        .click();
+    await test.step(`When they press "${STOP}" in the footer`, async () => {
+      await getMotionButton(page, STOP).click();
       // A movement that had started ends where it was going.
       await page.clock.runFor(1000);
     });
 
-    await test.step("Then nothing moves any more, and both buttons offer to start it again", async () => {
-      const before = await snapshotRows(page);
-
-      await page.clock.runFor(WATCH_MS);
-      expect(await snapshotRows(page)).toEqual(before);
-      await expect(page.getByRole("button", { name: RESUME })).toHaveCount(2);
+    await test.step("Then nothing moves any more, and the one button offers to start it again", async () => {
+      await expectNothingMoves(page);
+      await expect(page.getByRole("button", { name: STOP })).toHaveCount(0);
+      await expect(page.getByRole("button", { name: RESUME })).toHaveCount(1);
     });
 
     await test.step("And the editor's drag and drop stands still too", async () => {
@@ -130,11 +135,106 @@ test.describe("Feature: Movement on the home page and the list of quizzes", () =
     });
 
     await test.step("Then the movement is still stopped there", async () => {
-      const before = await snapshotRows(page);
+      await expectNothingMoves(page);
+      await expect(getMotionButton(page, RESUME)).toBeVisible();
+    });
+  });
 
-      await page.clock.runFor(WATCH_MS);
-      expect(await snapshotRows(page)).toEqual(before);
-      await expect(page.getByRole("button", { name: RESUME })).toBeVisible();
+  test("Scenario: A visitor who prefers reduced motion turns the movement on for this site", async ({
+    page,
+  }) => {
+    await test.step("Given a user who asked for less movement opens the home page", async () => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.setViewportSize(WIDE_WINDOW);
+      await openWithClock(page, "/");
+    });
+
+    await test.step(`When they press "${RESUME}" in the footer`, async () => {
+      await getMotionButton(page, RESUME).click();
+    });
+
+    await test.step("Then the rows move, for the scripts and for the stylesheet", async () => {
+      await expect(page.locator("html")).toHaveAttribute("data-motion", "on");
+      await expectMovement(page);
+    });
+
+    await test.step("And they move on the next page too", async () => {
+      await openPage(page, "/quizzes");
+      await expect(page.locator("[data-prehydration]")).toHaveCount(0);
+      await expect(getMotionButton(page, STOP)).toBeVisible();
+      await expectMovement(page);
+    });
+  });
+
+  test("Scenario: The setting of the browser changes while the page is open", async ({
+    page,
+  }) => {
+    await test.step("Given a user opens the home page and sees it move", async () => {
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.setViewportSize(WIDE_WINDOW);
+      await openWithClock(page, "/");
+      await expectMovement(page);
+    });
+
+    await test.step("When they ask their system for less movement", async () => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await expect(getMotionButton(page, RESUME)).toBeVisible();
+      // A movement that had started ends where it was going.
+      await page.clock.runFor(1000);
+    });
+
+    await test.step("Then nothing moves any more", async () => {
+      await expectNothingMoves(page);
+    });
+
+    await test.step(`When they press "${RESUME}" and the setting changes there and back`, async () => {
+      await getMotionButton(page, RESUME).click();
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+    });
+
+    await test.step("Then their own choice counts, and the rows move", async () => {
+      await expect(getMotionButton(page, STOP)).toBeVisible();
+      await expectMovement(page);
+    });
+  });
+
+  test("Scenario: The choice made in one tab reaches the other", async ({
+    context,
+    page,
+  }) => {
+    const other = await context.newPage();
+
+    await test.step("Given a user has the site open in two tabs", async () => {
+      await openPage(page, "/");
+      await openPage(other, "/quizzes");
+      await expect(getMotionButton(other, STOP)).toBeVisible();
+    });
+
+    await test.step(`When they press "${STOP}" in one`, async () => {
+      await getMotionButton(page, STOP).click();
+    });
+
+    await test.step("Then the movement is stopped in the other", async () => {
+      await expect(getMotionButton(other, RESUME)).toBeVisible();
+      await expect(other.locator("html")).toHaveAttribute("data-motion", "off");
+    });
+  });
+
+  test("Scenario: The page knows before its app loads that nothing may move", async ({
+    page,
+  }) => {
+    await test.step("Given a user who asked for less movement, and an app that never arrives", async () => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.route("**/*.js", (route) => route.abort());
+    });
+
+    await test.step("When they open the home page", async () => {
+      await page.goto("/");
+    });
+
+    await test.step("Then the prerendered page is marked as still", async () => {
+      await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
     });
   });
 });

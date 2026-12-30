@@ -8,6 +8,7 @@ import type { DrawnModuleType, ResolvedModule } from "@/types/results";
 import { findGlossaryEntry } from "@/utils/glossary/findGlossaryEntry";
 import { findModule } from "@/utils/result-modules/resolvedModules.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import { ModuleInfoDialog } from "./ModuleInfoDialog";
 
@@ -171,10 +172,7 @@ describe("<ModuleInfoDialog />", () => {
 
     it("plays the illustration once when it opens, and again when it opens again", () => {
       vi.useFakeTimers();
-      vi.stubGlobal(
-        "matchMedia",
-        vi.fn(() => ({ matches: false })),
-      );
+      stubReducedMotion(false);
       const fills = () =>
         screen
           .getAllByTestId("universal-axis-fill-start")
