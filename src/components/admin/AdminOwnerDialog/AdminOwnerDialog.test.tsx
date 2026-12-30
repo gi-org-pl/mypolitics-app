@@ -90,14 +90,14 @@ describe("<AdminOwnerDialog />", () => {
     it("offers no choice of no author", () => {
       setup();
 
-      expect(screen.queryByRole("button", { name: "Bez autora" })).toBeNull();
+      expect(screen.queryByRole("button", { name: "Bez konta" })).toBeNull();
     });
   });
 
   describe("given a quiz with an author", () => {
     it("can leave it without one, with the reason", () => {
       const { onConfirm } = setup({ hasOwner: true });
-      const none = screen.getByRole("button", { name: "Bez autora" });
+      const none = screen.getByRole("button", { name: "Bez konta" });
 
       fireEvent.click(none);
       expect(none).toHaveAttribute("aria-pressed", "true");
@@ -114,7 +114,7 @@ describe("<AdminOwnerDialog />", () => {
     it("drops no author when an account is chosen", async () => {
       const { onConfirm } = setup({ hasOwner: true });
 
-      fireEvent.click(screen.getByRole("button", { name: "Bez autora" }));
+      fireEvent.click(screen.getByRole("button", { name: "Bez konta" }));
       fireEvent.change(
         screen.getByRole("searchbox", {
           name: "Szukaj po e-mailu lub imieniu",
@@ -133,9 +133,10 @@ describe("<AdminOwnerDialog />", () => {
       });
       fireEvent.click(assign());
 
-      expect(
-        screen.getByRole("button", { name: "Bez autora" }),
-      ).toHaveAttribute("aria-pressed", "false");
+      expect(screen.getByRole("button", { name: "Bez konta" })).toHaveAttribute(
+        "aria-pressed",
+        "false",
+      );
       expect(onConfirm).toHaveBeenCalledWith("acc-1", "Zwrot autorowi.");
     });
   });

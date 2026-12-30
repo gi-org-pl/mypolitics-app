@@ -9,7 +9,7 @@ describe("toQuizStatusLabel()", () => {
     ["READY_FOR_REVIEW", undefined, "in-review"],
     ["PUBLISHED", undefined, "published"],
     ["PUBLISHED", true, "published"],
-    ["PUBLISHED", false, "link-only"],
+    ["PUBLISHED", false, "unlisted"],
     ["NEWER_VERSION_PUBLISHED", false, "replaced"],
     ["REJECTED", undefined, "rejected"],
     ["REMOVED", undefined, "removed"],

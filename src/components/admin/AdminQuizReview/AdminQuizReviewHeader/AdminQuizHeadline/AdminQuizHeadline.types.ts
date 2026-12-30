@@ -1,6 +1,6 @@
 import type { AdminQuizReviewHeaderProps } from "../AdminQuizReviewHeader.types";
 
-export type AdminQuizReviewToolsProps = Pick<
+export type AdminQuizHeadlineProps = Pick<
   AdminQuizReviewHeaderProps,
-  "surveyId" | "canAssignOwner" | "onOpen"
+  "survey" | "slugs" | "status" | "isPublic" | "type"
 >;

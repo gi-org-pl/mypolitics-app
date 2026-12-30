@@ -1,8 +1,11 @@
 import { Button, Input } from "@gi-org-pl/athena";
-import { Trans, useLingui } from "@lingui/react/macro";
+import { useLingui } from "@lingui/react/macro";
 
+import plusIcon from "@/assets/icons/plus.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
+import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { QUIZ_SLUG_MAX_LENGTH } from "@/constants/quiz-slugs";
+import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { AdminQuizSlugAddProps } from "./AdminQuizSlugAdd.types";
 import { useSlugAddField } from "./utils/useSlugAddField";
@@ -11,7 +14,7 @@ import { useSlugAddField } from "./utils/useSlugAddField";
 // before it, the text in lower case as it is typed, and what keeps the
 // slug from being added (the API's rules, a quiz of the app, a slug the quiz
 // has, the limit) under it while there is text. The button, as tall as the
-// field and level with it beside it, adds it; once the API keeps it the
+// field and level with it beside it, a plus alone on a phone, adds it; once the API keeps it the
 // field is emptied, and when the API refuses it the text stays to be
 // corrected. It starts empty: text that looks entered is not saved yet.
 export const AdminQuizSlugAdd = (props: AdminQuizSlugAddProps) => {
@@ -19,11 +22,7 @@ export const AdminQuizSlugAdd = (props: AdminQuizSlugAddProps) => {
   const field = useSlugAddField(props);
 
   return (
-    <form
-      noValidate
-      className="flex flex-col gap-2 sm:flex-row sm:items-start"
-      onSubmit={field.submit}
-    >
+    <form noValidate className="flex items-start gap-2" onSubmit={field.submit}>
       <div className="min-w-0 flex-1">
         <Input
           label={t`Nowy adres`}
@@ -43,9 +42,15 @@ export const AdminQuizSlugAdd = (props: AdminQuizSlugAddProps) => {
         htmlType="submit"
         disabled={field.problem !== undefined || props.isSaving}
         isLoading={props.isSaving}
-        className={`h-11 shrink-0 font-bold sm:mt-6.5 ${FOCUS_CLASS_NAME}`}
+        title={t`Dodaj adres`}
+        className={`mt-6.5 h-11 shrink-0 font-bold max-sm:w-11 max-sm:px-0 ${FOCUS_CLASS_NAME}`}
       >
-        <Trans>Dodaj adres</Trans>
+        <span
+          aria-hidden="true"
+          className={`${BUTTON_ICON_MASK_CLASS_NAME} size-4 mask-contain sm:hidden`}
+          style={getIconMaskStyle(plusIcon)}
+        />
+        <span className="max-sm:sr-only">{t`Dodaj adres`}</span>
       </Button>
     </form>
   );

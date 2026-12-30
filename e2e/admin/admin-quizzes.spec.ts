@@ -221,7 +221,7 @@ test.describe("Feature: The quizzes of the moderation panel", () => {
       await page.getByRole("link", { name: new RegExp(waiting.title) }).click();
     });
 
-    await test.step("Then they get its moves, without assigning an author", async () => {
+    await test.step("Then they get its moves, without changing the account", async () => {
       await expect(page).toHaveURL(new RegExp(`/admin/quizzes/${waiting.id}$`));
       await expect(
         page.getByRole("heading", { level: 2, name: waiting.title }),
@@ -233,7 +233,7 @@ test.describe("Feature: The quizzes of the moderation panel", () => {
         page.getByRole("button", { name: "Opublikuj" }),
       ).toBeVisible();
       await expect(
-        page.getByRole("button", { name: "Ustaw autora" }),
+        page.getByRole("button", { name: /Zmień konto|Przypisz konto/ }),
       ).toHaveCount(0);
     });
   });

@@ -49,7 +49,7 @@ export const AdminOwnerDialog = ({
         className={INFO_DIALOG_CLASS_NAME}
         title={
           <span className={INFO_DIALOG_TITLE_CLASS_NAME}>
-            {t`Ustaw autora`}
+            {t`Przypisz konto`}
           </span>
         }
         actions={

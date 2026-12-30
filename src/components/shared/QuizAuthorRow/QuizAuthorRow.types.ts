@@ -1,5 +1,5 @@
 import type { QuizAuthor } from "@/types/survey";
 
-export interface QuizAboutAuthorProps {
+export interface QuizAuthorRowProps {
   author: QuizAuthor;
 }

@@ -78,7 +78,7 @@ export const NoAuthorChosen: Story = {
   play: async ({ canvasElement }) => {
     fireEvent.click(
       await within(canvasElement.ownerDocument.body).findByRole("button", {
-        name: "Bez autora",
+        name: "Bez konta",
       }),
     );
   },

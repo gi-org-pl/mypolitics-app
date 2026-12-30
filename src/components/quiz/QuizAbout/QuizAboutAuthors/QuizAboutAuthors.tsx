@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 
-import { QuizAboutAuthor } from "./QuizAboutAuthor/QuizAboutAuthor";
+import { QuizAuthorRow } from "@/components/shared/QuizAuthorRow/QuizAuthorRow";
+
 import type { QuizAboutAuthorsProps } from "./QuizAboutAuthors.types";
 
 // Who made the quiz: small rows, one under another on a phone, side by side
@@ -18,7 +19,7 @@ export const QuizAboutAuthors = ({
       className={`flex min-w-0 flex-col gap-x-10 gap-y-4 md:flex-row md:flex-wrap ${isBesideText ? "lg:w-90 lg:shrink-0 lg:flex-col lg:flex-nowrap" : ""}`}
     >
       {authors.map((author) => (
-        <QuizAboutAuthor key={author.id} author={author} />
+        <QuizAuthorRow key={author.id} author={author} />
       ))}
     </ul>
   );

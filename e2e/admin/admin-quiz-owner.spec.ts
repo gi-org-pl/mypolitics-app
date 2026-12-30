@@ -2,7 +2,12 @@ import { expect, type Page, type Route, test } from "@playwright/test";
 
 import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { ADMIN_ACCOUNTS, mockAdminAccountsApi } from "./mockAdminAccountsApi";
-import { ADMIN_ACCOUNT, ADMIN_SURVEYS, mockAdminApi } from "./mockAdminApi";
+import {
+  ADMIN_ACCOUNT,
+  ADMIN_SURVEYS,
+  mockAdminApi,
+  REVIEWER_ACCOUNT,
+} from "./mockAdminApi";
 import { mockAdminQuizApi } from "./mockAdminQuizApi";
 
 startWithDecidedConsent();
@@ -78,13 +83,13 @@ const mockQuizOwner = async (page: Page) => {
   return changes;
 };
 
-test.describe("Feature: The author of a quiz", () => {
-  test("Scenario: An admin hands a quiz back to its creator, then leaves it without an author", async ({
+test.describe("Feature: The account of a quiz", () => {
+  test("Scenario: An admin hands a quiz back to its creator, then leaves it without an account", async ({
     page,
   }) => {
     let changes: unknown[] = [];
 
-    await test.step("Given an admin on a published quiz they became the author of", async () => {
+    await test.step("Given an admin on a published quiz that is on their account", async () => {
       await mockAdminApi(page);
       await mockAdminQuizApi(page, PUBLISHED.id);
       await mockAdminAccountsApi(page);
@@ -92,16 +97,16 @@ test.describe("Feature: The author of a quiz", () => {
       await page.goto(`/admin/quizzes/${PUBLISHED.id}`);
     });
 
-    await test.step("Then the quiz page shows who the author is", async () => {
+    await test.step("Then the quiz page shows the account", async () => {
       await expect(
-        page.getByRole("link", { name: ADMIN_ACCOUNT.name, exact: true }),
+        page.getByRole("link", { name: new RegExp(ADMIN_ACCOUNT.email) }),
       ).toHaveAttribute("href", `/admin/accounts/${ADMIN_ACCOUNT.id}`);
     });
 
-    await test.step("When they set its creator as the author, with a reason", async () => {
-      await page.getByRole("button", { name: "Ustaw autora" }).click();
+    await test.step("When they assign it to its creator, with a reason", async () => {
+      await page.getByRole("button", { name: "Zmień konto" }).click();
 
-      const dialog = page.getByRole("dialog", { name: "Ustaw autora" });
+      const dialog = page.getByRole("dialog", { name: "Przypisz konto" });
 
       await dialog
         .getByRole("searchbox", { name: "Szukaj po e-mailu lub imieniu" })
@@ -115,32 +120,82 @@ test.describe("Feature: The author of a quiz", () => {
       await dialog.getByRole("button", { name: "Ustaw", exact: true }).click();
     });
 
-    await test.step("Then the creator is the author", async () => {
-      await expect(page.getByText("Autor ustawiony.")).toBeVisible();
+    await test.step("Then the quiz is on the creator's account", async () => {
+      await expect(page.getByText("Konto przypisane.")).toBeVisible();
       await expect(
-        page.getByRole("link", { name: CREATOR.name }),
+        page.getByRole("link", { name: new RegExp(CREATOR.name) }),
       ).toHaveAttribute("href", `/admin/accounts/${CREATOR.id}`);
     });
 
-    await test.step("When they leave the quiz without an author", async () => {
-      await page.getByRole("button", { name: "Ustaw autora" }).click();
+    await test.step("When they leave the quiz without an account", async () => {
+      await page.getByRole("button", { name: "Zmień konto" }).click();
 
-      const dialog = page.getByRole("dialog", { name: "Ustaw autora" });
+      const dialog = page.getByRole("dialog", { name: "Przypisz konto" });
 
-      await dialog.getByRole("button", { name: "Bez autora" }).click();
+      await dialog.getByRole("button", { name: "Bez konta" }).click();
       await dialog
         .getByRole("textbox", { name: "Powód" })
         .fill("Quiz redakcji.");
       await dialog.getByRole("button", { name: "Ustaw", exact: true }).click();
     });
 
-    await test.step("Then the quiz has no author, and the API got both changes", async () => {
-      await expect(page.getByText("Quiz jest teraz bez autora.")).toBeVisible();
-      await expect(page.getByText("Bez autora", { exact: true })).toBeVisible();
+    await test.step("Then the quiz has no account, and the API got both changes", async () => {
+      await expect(page.getByText("Quiz jest teraz bez konta.")).toBeVisible();
+      await expect(page.getByText("Bez konta", { exact: true })).toBeVisible();
       expect(changes).toEqual([
         { accountId: CREATOR.id, reason: "Zwrot autorce po nowej wersji." },
         { accountId: null, reason: "Quiz redakcji." },
       ]);
+    });
+  });
+
+  test("Scenario: A reviewer who is not an admin sees the account the API gives them", async ({
+    page,
+  }) => {
+    await test.step("Given a reviewer on a published quiz, whose account the API lets them read", async () => {
+      await mockAdminApi(page, REVIEWER_ACCOUNT);
+      await mockAdminQuizApi(page, PUBLISHED.id);
+      await mockQuizOwner(page);
+      await page.goto(`/admin/quizzes/${PUBLISHED.id}`);
+    });
+
+    await test.step("Then the account is there to see, not to open or change", async () => {
+      const account = page.getByRole("region", { name: "Konto" });
+
+      await expect(account.getByText(ADMIN_ACCOUNT.email)).toBeVisible();
+      await expect(account.getByRole("link")).toHaveCount(0);
+      await expect(account.getByRole("button")).toHaveCount(0);
+    });
+  });
+
+  test("Scenario: A reviewer whom the API refuses the account reviews the quiz without it", async ({
+    page,
+  }) => {
+    await test.step("Given a reviewer on a published quiz, whose account the API refuses", async () => {
+      await mockAdminApi(page, REVIEWER_ACCOUNT);
+      await mockAdminQuizApi(page, PUBLISHED.id);
+      await mockQuizOwner(page);
+      await page.route(
+        (url) => url.pathname.endsWith(`/v1/account/${ADMIN_ACCOUNT.id}`),
+        (route) => answer(route, 403, {}),
+      );
+
+      const refused = page.waitForResponse(
+        (response) =>
+          response.url().endsWith(`/v1/account/${ADMIN_ACCOUNT.id}`) &&
+          response.status() === 403,
+      );
+
+      await page.goto(`/admin/quizzes/${PUBLISHED.id}`);
+      await refused;
+    });
+
+    await test.step("Then the quiz is there, with no trace of the account", async () => {
+      await expect(
+        page.getByRole("heading", { level: 2, name: PUBLISHED.title }),
+      ).toBeVisible();
+      await expect(page.getByRole("region", { name: "Konto" })).toHaveCount(0);
+      await expect(page.getByRole("alert")).toHaveCount(0);
     });
   });
 });

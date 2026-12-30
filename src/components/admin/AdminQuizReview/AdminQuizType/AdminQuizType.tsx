@@ -31,7 +31,7 @@ export const AdminQuizType = ({
       <h3 id={headingId} className="text-lg leading-6 font-bold">
         {t`Rodzaj quizu`}
       </h3>
-      <div className="max-w-80">
+      <div className="max-w-90">
         <SegmentedChoice
           labelledBy={headingId}
           options={QUIZ_TYPE_OPTIONS.map(({ id, label }) => ({

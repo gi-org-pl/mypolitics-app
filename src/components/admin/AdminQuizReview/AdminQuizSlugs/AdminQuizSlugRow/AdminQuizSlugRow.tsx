@@ -8,7 +8,8 @@ import { PATHS } from "@/constants/paths";
 import type { AdminQuizSlugRowProps } from "./AdminQuizSlugRow.types";
 
 // One address of the quiz, in the row of the editor's language list: the
-// path, then the main-address mark of the first slug or, for every other,
+// path - on a phone the slug alone, so the row stays one line - then the
+// main-address mark of the first slug or, for every other,
 // the quiet action that makes it the main one. Each can be removed. While a
 // save runs the actions are faded and do not react.
 export const AdminQuizSlugRow = ({
@@ -24,7 +25,8 @@ export const AdminQuizSlugRow = ({
   return (
     <li className="flex min-h-12 flex-wrap items-center gap-x-2.5 gap-y-1 rounded-2xl border border-gi-light-gray-dark py-1.5 ps-4 pe-2">
       <span className="min-w-0 text-base leading-5 font-bold break-all text-gi-primary">
-        {path}
+        <span className="max-sm:sr-only">{PATHS.quiz("")}</span>
+        {slug}
       </span>
       <span
         className={`ms-auto flex items-center gap-1 ${isDisabled ? "pointer-events-none opacity-40" : ""}`}
