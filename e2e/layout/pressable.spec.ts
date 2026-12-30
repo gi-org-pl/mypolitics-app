@@ -19,6 +19,8 @@ const PRESSABLE = [
 ].join(", ");
 // A handle that is dragged and not pressed shows a hand of its own.
 const PRESSABLE_CURSORS = ["pointer", "grab"];
+// WebKit computes `auto` for a link and draws the hand over it by itself.
+const LINK_CURSORS = [...PRESSABLE_CURSORS, "auto"];
 
 const PAGES = [
   { name: "the home page", path: "/" },
@@ -31,21 +33,26 @@ const PAGES = [
 // Every visible control of the page that can be pressed and does not show
 // it, by its name and the cursor it has.
 const findPlainControls = (page: Page) =>
-  page.locator(PRESSABLE).evaluateAll((elements, cursors) => {
-    const isPressable = (element: Element) =>
-      element.checkVisibility({ visibilityProperty: true }) &&
-      !element.matches(":disabled, [aria-disabled=true]") &&
-      !element.closest("[inert]") &&
-      getComputedStyle(element).pointerEvents !== "none";
+  page.locator(PRESSABLE).evaluateAll(
+    (elements, { cursors, linkCursors }) => {
+      const isPressable = (element: Element) =>
+        element.checkVisibility({ visibilityProperty: true }) &&
+        !element.matches(":disabled, [aria-disabled=true]") &&
+        !element.closest("[inert]") &&
+        getComputedStyle(element).pointerEvents !== "none";
 
-    return elements
-      .filter(isPressable)
-      .map((element) => ({
-        name: element.getAttribute("aria-label") ?? element.textContent,
-        cursor: getComputedStyle(element).cursor,
-      }))
-      .filter(({ cursor }) => !cursors.includes(cursor));
-  }, PRESSABLE_CURSORS);
+      return elements
+        .filter(isPressable)
+        .map((element) => ({
+          name: element.getAttribute("aria-label") ?? element.textContent,
+          cursor: getComputedStyle(element).cursor,
+          accepted: element.matches("a[href]") ? linkCursors : cursors,
+        }))
+        .filter(({ cursor, accepted }) => !accepted.includes(cursor))
+        .map(({ name, cursor }) => ({ name, cursor }));
+    },
+    { cursors: PRESSABLE_CURSORS, linkCursors: LINK_CURSORS },
+  );
 
 const expectPressableControls = async (page: Page) => {
   await expect(page.locator(PRESSABLE).first()).toBeVisible();
