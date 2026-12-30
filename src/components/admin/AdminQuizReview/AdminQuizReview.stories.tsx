@@ -39,8 +39,8 @@ const meta: Meta<typeof AdminQuizReview> = {
   title: "Admin/AdminQuizReview",
   component: AdminQuizReview,
   decorators: [
-    (Story) => (
-      <MemoryRouter>
+    (Story, { parameters }) => (
+      <MemoryRouter initialEntries={[parameters.address ?? "/"]}>
         <Story />
       </MemoryRouter>
     ),
@@ -182,6 +182,38 @@ export const SlugTaken: Story = {
       isSaving: false,
       failure: { kind: "taken", slugs: ["budzet"] },
       onChange: fn(async () => false),
+    },
+  },
+};
+
+// An example of the results, counted in the browser.
+export const Results: Story = {
+  args: toArgs("published-1"),
+  parameters: { address: "/?view=results" },
+};
+
+// The same after another draw.
+export const AnotherResult: Story = {
+  ...Results,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole("button", { name: "Losuj wynik" }),
+    );
+  },
+};
+
+const withoutResults = toReviewedQuiz("waiting-1");
+
+export const WithoutResults: Story = {
+  ...Results,
+  args: {
+    ...toArgs("waiting-1"),
+    state: {
+      ...withoutResults,
+      details: {
+        ...withoutResults.details,
+        survey: { ...withoutResults.details.survey, resultModules: [] },
+      },
     },
   },
 };

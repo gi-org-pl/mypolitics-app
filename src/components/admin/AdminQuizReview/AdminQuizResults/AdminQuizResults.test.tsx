@@ -12,11 +12,12 @@ describe("<AdminQuizResults />", () => {
     it("shows the result a taker would see, without the tabs of a result", () => {
       renderWithI18n(<AdminQuizResults survey={identityResultQuiz} />);
 
-      const names = identityResultQuiz.orientations.map(({ name }) => name);
-
-      expect(names).toContain(
-        screen.getAllByRole("heading", { level: 3 })[0].textContent,
-      );
+      expect(
+        screen.getAllByRole("heading", { level: 3 })[0],
+      ).not.toBeEmptyDOMElement();
+      expect(screen.getByText(/^\d+% pewności$/)).toBeInTheDocument();
+      expect(screen.getByText("Ideologie")).toBeInTheDocument();
+      expect(screen.getByText("Partie")).toBeInTheDocument();
       expect(screen.queryByRole("tab")).toBeNull();
     });
 
