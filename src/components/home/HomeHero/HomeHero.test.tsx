@@ -84,7 +84,6 @@ describe("<HomeHero />", () => {
   });
 
   afterEach(() => {
-    act(() => setMotionPaused(false));
     vi.useRealTimers();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();

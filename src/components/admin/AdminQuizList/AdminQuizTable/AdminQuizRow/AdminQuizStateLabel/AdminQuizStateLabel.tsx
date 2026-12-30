@@ -21,7 +21,7 @@ export const AdminQuizStateLabel = ({
   return (
     <span
       title={i18n._(label)}
-      className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap ${status === "PUBLISHED" ? "" : "font-bold text-gi-primary"}`}
+      className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap ${phoneLabel === undefined ? "" : "max-md:pointer-fine:relative max-md:pointer-fine:z-10"} ${status === "PUBLISHED" ? "" : "font-bold text-gi-primary"}`}
     >
       <span
         aria-hidden="true"

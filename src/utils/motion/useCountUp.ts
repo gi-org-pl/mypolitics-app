@@ -1,20 +1,19 @@
 import { useEffect, useState } from "react";
 
 import { easeInOutCubic } from "./easeInOutCubic";
-import { prefersReducedMotion } from "./prefersReducedMotion";
+import { useIsMotionReduced } from "./useIsMotionReduced";
 
 // A number that counts up from 0 to the target, eased in and out over the
-// duration, once it is told to run. Under reduced motion, and where nothing
-// can play the count (no window, so no frames), it is the target from the
-// first render on, never 0 for a frame. Before it runs it is 0.
+// duration, once it is told to run. Under reduced motion it is the target from
+// the first render on, never 0 for a frame, and motion stopped halfway takes
+// it to the target. Before it runs it is 0.
 export const useCountUp = (
   target: number,
   isRunning: boolean,
   durationMs: number,
 ): number => {
   const [value, setValue] = useState(0);
-  const isInstant =
-    isRunning && (typeof window === "undefined" || prefersReducedMotion());
+  const isInstant = useIsMotionReduced() && isRunning;
 
   useEffect(() => {
     if (!isRunning || isInstant) return;

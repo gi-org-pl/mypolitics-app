@@ -51,7 +51,7 @@ export const Popover: Story = {};
 export const Sheet: Story = { args: { layout: "sheet" } };
 
 // A button with its own words, over links with a second line, the current
-// one ticked.
+// one filled.
 export const Labelled: Story = {
   decorators: [
     (Story) => (

@@ -40,6 +40,18 @@ describe("AdminQuizTitle", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("keeps the official mark beside the last word of the title", () => {
+    renderTitle({ title: "Kompas wartości 2026", type: "OFFICIAL" });
+
+    expect(
+      screen
+        .getByText("2026")
+        .parentElement?.contains(
+          screen.getByRole("img", { name: "Oficjalny quiz" }),
+        ),
+    ).toBe(true);
+  });
+
   describe("given no address", () => {
     it("says so while the quiz can still be published", () => {
       renderTitle({ slugs: [], status: "READY_FOR_REVIEW" });

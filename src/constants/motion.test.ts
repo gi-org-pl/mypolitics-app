@@ -1,6 +1,9 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { isMotionReduced } from "@/utils/motion/isMotionReduced";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import {
   AMBIENT_PACE_CLASS_NAME,
@@ -8,6 +11,7 @@ import {
   FILL_CLASS_NAME,
   FILL_UNCOVER,
   MOTION_AMBIENT_DURATION_MS,
+  MOTION_ATTRIBUTE,
   MOTION_DURATION_MS,
   MOTION_EASING,
   MOTION_ENTER_EASING,
@@ -15,6 +19,8 @@ import {
   MOTION_EXIT_EASING,
   MOTION_LONG_DURATION_MS,
   MOTION_MS_PER_PX,
+  MOTION_PAUSE_STORAGE_KEY,
+  MOTION_SCRIPT,
   MOVE_CLASS_NAME,
   POP_IN_CLASS_NAME,
   SLIDE_UP_CLASS_NAME,
@@ -193,6 +199,57 @@ describe("the stylesheet's view transitions", () => {
 
     it("ease both with MOTION_EASING", () => {
       expect(readProperty("--page-transition-easing")).toBe(MOTION_EASING);
+    });
+  });
+});
+
+const runScript = () => {
+  new Function(MOTION_SCRIPT)();
+
+  return document.documentElement.getAttribute(MOTION_ATTRIBUTE);
+};
+
+describe("MOTION_SCRIPT", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    document.documentElement.removeAttribute(MOTION_ATTRIBUTE);
+  });
+
+  describe.each([true, false])(
+    "given a browser that answers %s to reduced motion",
+    (matches) => {
+      it.each([undefined, "true", "false"])(
+        "marks the document as the app will, with %s stored",
+        (stored) => {
+          stubReducedMotion(matches);
+          if (stored) {
+            window.localStorage.setItem(MOTION_PAUSE_STORAGE_KEY, stored);
+          }
+
+          expect(runScript()).toBe(isMotionReduced() ? "off" : "on");
+        },
+      );
+    },
+  );
+
+  describe("given a browser that refuses the storage", () => {
+    it("goes by the setting of the browser", () => {
+      stubReducedMotion(false);
+      vi.stubGlobal("localStorage", {
+        getItem: () => {
+          throw new Error("SecurityError");
+        },
+      });
+
+      expect(runScript()).toBe("on");
+    });
+  });
+
+  describe("given a browser that cannot be asked", () => {
+    it("lets nothing move", () => {
+      vi.stubGlobal("matchMedia", undefined);
+
+      expect(runScript()).toBe("off");
     });
   });
 });

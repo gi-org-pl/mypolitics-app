@@ -17,34 +17,34 @@ msgstr "Questions"
 #~ msgstr "Search"
 
 msgid "Aktualna"
-msgstr ""
+msgstr "Live"
 
 msgid "Oznaczenie"
-msgstr ""
+msgstr "Mark"
 
 msgid "Nic nie czeka na sprawdzenie"
 msgstr "Nothing is waiting for review"
 
 msgid "Oznaczenia: {names}"
-msgstr ""
+msgstr "Marks: {names}"
 
 msgid "Wczytujemy quizy"
 msgstr "Loading quizzes"
 
 msgid "Wersje: {count}"
-msgstr ""
+msgstr "Versions: {count}"
 
 msgid "Tagi"
-msgstr ""
+msgstr "Tags"
 
 msgid "Rodzaj"
-msgstr ""
+msgstr "Type"
 
 msgid "Dodano"
-msgstr ""
+msgstr "Added"
 
 msgid "Wersje"
-msgstr ""
+msgstr "Versions"
 
 msgid "Strony listy quizów"
 msgstr "Pages of the quiz list"
@@ -56,16 +56,16 @@ msgstr "No quizzes"
 #~ msgstr "Nothing matches the search"
 
 msgid "Nowa wersja"
-msgstr ""
+msgstr "New version"
 
 msgid "Wersja {number}"
-msgstr ""
+msgstr "Version {number}"
 
 msgid "Czeka"
-msgstr ""
+msgstr "Waiting"
 
 msgid "Rozwiązania"
-msgstr ""
+msgstr "Solves"
 
 msgid "Szukaj quizów"
 msgstr "Search the quizzes"
@@ -80,10 +80,10 @@ msgid "Status"
 msgstr "Status"
 
 msgid "Tytuł lub adres"
-msgstr ""
+msgstr "Title or address"
 
 msgid "Wysłane przez"
-msgstr ""
+msgstr "Sent by"
 
 msgid "Sortuj"
 msgstr "Sort"

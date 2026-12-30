@@ -3,25 +3,16 @@ import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
+
 import { setMotionPaused } from "./setMotionPaused";
 import { useIsMotionReduced } from "./useIsMotionReduced";
-
-const stubReducedMotion = (matches: boolean) =>
-  vi.stubGlobal(
-    "matchMedia",
-    vi.fn(() => ({
-      matches,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-    })),
-  );
 
 const Probe = () => String(useIsMotionReduced());
 
 describe("useIsMotionReduced()", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
-    window.localStorage.clear();
   });
 
   describe("given motion allowed and nothing stopped", () => {
@@ -54,6 +45,31 @@ describe("useIsMotionReduced()", () => {
       expect(result.current).toBe(true);
 
       act(() => setMotionPaused(false));
+      expect(result.current).toBe(false);
+    });
+  });
+
+  describe("when the setting of the browser changes", () => {
+    it("follows it while the person has not chosen", () => {
+      const change = stubReducedMotion(false);
+      const { result } = renderHook(() => useIsMotionReduced());
+
+      act(() => change(true));
+      expect(result.current).toBe(true);
+
+      act(() => change(false));
+      expect(result.current).toBe(false);
+    });
+
+    it("stays with what the person chose", () => {
+      const change = stubReducedMotion(true);
+      const { result } = renderHook(() => useIsMotionReduced());
+
+      act(() => setMotionPaused(false));
+      expect(result.current).toBe(false);
+
+      act(() => change(false));
+      act(() => change(true));
       expect(result.current).toBe(false);
     });
   });

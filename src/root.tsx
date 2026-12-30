@@ -25,8 +25,10 @@ import { DEFAULT_LANGUAGE } from "./constants/common";
 import { SITE_NAME } from "./constants/document";
 import { FONT_PRELOAD_LINKS } from "./constants/fonts";
 import { PAGE_FRAME_CLASS_NAME } from "./constants/layout";
+import { MOTION_SCRIPT } from "./constants/motion";
 import { messages as plMessages } from "./locales/pl/messages";
 import { getSiteMeta } from "./utils/document/getSiteMeta";
+import { useMotionAttribute } from "./utils/motion/useMotionAttribute";
 import { usePageTransitionMark } from "./utils/page-transition/usePageTransitionMark";
 import { listenForStaleChunks } from "./utils/router/listenForStaleChunks";
 import { useOnNavigation } from "./utils/router/useOnNavigation";
@@ -69,10 +71,14 @@ export const meta = getSiteMeta;
  * description, the canonical address, the preview's texts and image, the
  * robots tag - comes from the `meta` of the routes (`getSiteMeta` for the
  * root) and is put into the head here.
+ *
+ * The inline script marks the root element with the state of movement before
+ * the first paint (`MOTION_SCRIPT`). The prerender cannot know that state, so
+ * React is told not to compare the attributes of that element.
  */
 export function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang={DEFAULT_LANGUAGE}>
+    <html lang={DEFAULT_LANGUAGE} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -87,6 +93,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta property="og:site_name" content={SITE_NAME} />
+        <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
         <Links />
       </head>
       <body>
@@ -129,6 +136,9 @@ export function ErrorBoundary() {
 export default function App() {
   // The deepest route that matches is the view on screen.
   const routeId = useMatches().at(-1)?.id;
+
+  // Whether anything may move, for the stylesheet.
+  useMotionAttribute();
 
   // How the view came, for the stylesheet's view transitions.
   usePageTransitionMark();

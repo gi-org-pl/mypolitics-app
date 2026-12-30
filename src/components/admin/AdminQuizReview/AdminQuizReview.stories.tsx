@@ -1,8 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
-import { fn } from "storybook/test";
+import { fn, userEvent, within } from "storybook/test";
 
-import { toReviewedQuiz } from "@/utils/admin/quizzes/reviewedQuizzes.fixtures";
+import {
+  toReviewedQuiz,
+  toReviewedVersions,
+} from "@/utils/admin/quizzes/reviewedQuizzes.fixtures";
 
 import { AdminQuizReview } from "./AdminQuizReview";
 import type { AdminQuizReviewProps } from "./AdminQuizReview.types";
@@ -44,6 +47,7 @@ const meta: Meta<typeof AdminQuizReview> = {
   ],
   args: {
     ...toArgs("waiting-3"),
+    versions: [],
     owner: {
       kind: "account",
       account: {
@@ -66,11 +70,12 @@ type Story = StoryObj<typeof AdminQuizReview>;
 // A quiz without a picture, sent by a person who is also its author.
 export const InReview: Story = {};
 
-// Everything at its longest: a title of three lines, several authors and
-// a long account.
-export const LongTitleManyAuthors: Story = {
+// Everything at its longest: a title of three lines, several authors, a long
+// account and many versions.
+export const LongTitleManyAuthorsManyVersions: Story = {
   args: {
     ...toArgs("waiting-2", 5),
+    versions: toReviewedVersions(12),
     owner: {
       kind: "account",
       account: {
@@ -79,6 +84,16 @@ export const LongTitleManyAuthors: Story = {
         name: "Aleksander Brzęczyszczykiewicz",
       },
     },
+  },
+};
+
+// The list of the versions, the live one named; on a phone it is a sheet.
+export const VersionsOpen: Story = {
+  args: LongTitleManyAuthorsManyVersions.args,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole("button", { name: /^Wersja 12/ }),
+    );
   },
 };
 
@@ -91,6 +106,9 @@ export const NewVersion: Story = {
   args: {
     ...toArgs("waiting-1"),
     state: { ...toReviewedQuiz("waiting-1"), takesOverAddress: true },
+    versions: toReviewedVersions(2).map((version, index) =>
+      index === 0 ? { ...version, id: "waiting-1" } : version,
+    ),
   },
 };
 

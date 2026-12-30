@@ -13,7 +13,7 @@ export interface QuizToolbarProps {
   filters: QuizFilters;
   counts?: QuizFilterCounts; // how many quizzes each option would list; absent until the quizzes are read
   resultCount: number; // how many quizzes the list shows with these filters
-  children: ReactNode; // what stands at the start of the first row: the heading of the list and what goes with it
+  children: ReactNode; // what stands at the start of the first row: the heading of the list
   onChange: (change: Partial<QuizFilters>) => void;
 }
 

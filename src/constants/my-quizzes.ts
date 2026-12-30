@@ -172,6 +172,12 @@ export const MY_QUIZZES_SORT_LABELS: Record<MyQuizzesSort, MessageDescriptor> =
 export const MY_QUIZ_ACTION_CLASS_NAME =
   "text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none";
 
+// A part of such a row whose tooltip says more than the part shows. A mouse
+// reaches it above the link; a finger, which gets no tooltip, still opens
+// the row.
+export const MY_QUIZ_TOOLTIP_CLASS_NAME =
+  "pointer-fine:relative pointer-fine:z-10";
+
 export const MY_QUIZ_ACTION_FOCUS_CLASS_NAME =
   "has-[[data-my-quiz-action]:focus-visible]:outline-2 has-[[data-my-quiz-action]:focus-visible]:outline-offset-2 has-[[data-my-quiz-action]:focus-visible]:outline-solid has-[[data-my-quiz-action]:focus-visible]:outline-gi-primary";
 

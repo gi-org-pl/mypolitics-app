@@ -27,6 +27,7 @@ describe("toAdminQuizPeople", () => {
     it("names myPolitics for an official one", () => {
       expect(toAdminQuizPeople({ type: "OFFICIAL" }, SENDERS)).toEqual({
         names: ["myPolitics"],
+        isSender: true,
       });
     });
 

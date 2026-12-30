@@ -20,7 +20,7 @@ export const AdminQuizNumbers = ({
         <span
           key={key}
           title={accessibleLabel}
-          className={`flex items-center gap-1 tabular-nums xl:row-start-1 xl:justify-self-end ${NUMBER_COLUMN_CLASS_NAMES[key]}`}
+          className={`flex items-center gap-1 tabular-nums max-xl:pointer-fine:relative max-xl:pointer-fine:z-10 xl:row-start-1 xl:justify-self-end ${NUMBER_COLUMN_CLASS_NAMES[key]}`}
         >
           <span
             aria-hidden="true"

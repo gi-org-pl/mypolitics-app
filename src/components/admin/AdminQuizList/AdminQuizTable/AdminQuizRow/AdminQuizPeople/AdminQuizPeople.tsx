@@ -1,23 +1,23 @@
-import { Trans } from "@lingui/react/macro";
+import { useLingui } from "@lingui/react/macro";
 
-import sendIcon from "@/assets/icons/send.svg";
 import { AccountAvatar } from "@/components/account/AccountAvatar/AccountAvatar";
-import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
-import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
+import { MY_QUIZ_TOOLTIP_CLASS_NAME } from "@/constants/my-quizzes";
 
 import { MAX_FACE_COUNT } from "./AdminQuizPeople.constants";
 import type { AdminQuizPeopleProps } from "./AdminQuizPeople.types";
 
 // Whose the quiz is: the first name, and how many more there are, with the
 // faces of all of them on a wide screen. The account that sent the quiz is
-// marked as the sender where no head of a column says so.
+// named as the sender, not as the author.
 export const AdminQuizPeople = ({ names, isSender }: AdminQuizPeopleProps) => {
+  const { t } = useLingui();
   const [first, ...others] = names;
+  const role = isSender ? `${t`Wysłane przez`}: ` : "";
 
   return (
     <span
-      title={names.join(", ")}
-      className="flex min-w-0 items-center gap-1.5 xl:col-start-[sender] xl:row-start-1"
+      title={`${role}${names.join(", ")}`}
+      className={`flex min-w-0 items-center gap-1.5 xl:col-start-[sender] xl:row-start-1 ${MY_QUIZ_TOOLTIP_CLASS_NAME}`}
     >
       {others.length > 0 && (
         <span aria-hidden="true" className="hidden shrink-0 -space-x-1 xl:flex">
@@ -31,18 +31,7 @@ export const AdminQuizPeople = ({ names, isSender }: AdminQuizPeopleProps) => {
           ))}
         </span>
       )}
-      {isSender && (
-        <>
-          <span
-            aria-hidden="true"
-            className={`${ICON_MASK_CLASS_NAME} size-3 mask-contain xl:hidden forced-colors:bg-[color:CanvasText]`}
-            style={getIconMaskStyle(sendIcon)}
-          />
-          <span className="sr-only">
-            <Trans>Wysłane przez</Trans>
-          </span>
-        </>
-      )}
+      {role && <span className="sr-only">{role}</span>}
       <span className="truncate">{first}</span>
       {others.length > 0 && (
         <>

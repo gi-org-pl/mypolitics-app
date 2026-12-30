@@ -21,6 +21,7 @@ describe("<AdminQuizHeadline />", () => {
             slugs={[]}
             status="READY_FOR_REVIEW"
             isPublic
+            versions={[]}
           />
         </MemoryRouter>,
       );
@@ -32,7 +33,7 @@ describe("<AdminQuizHeadline />", () => {
   });
 
   describe("given a quiz with a long title", () => {
-    it("clamps the title and keeps the whole of it in the tooltip", () => {
+    it("shows the whole of it at every width", () => {
       renderWithI18n(
         <MemoryRouter>
           <AdminQuizHeadline
@@ -40,13 +41,13 @@ describe("<AdminQuizHeadline />", () => {
             slugs={[]}
             status="READY_FOR_REVIEW"
             isPublic
+            versions={[]}
           />
         </MemoryRouter>,
       );
       const heading = screen.getByRole("heading", { name: survey.name });
 
-      expect(heading).toHaveClass("line-clamp-3");
-      expect(heading).toHaveAttribute("title", survey.name);
+      expect(heading.className).not.toMatch(/line-clamp|truncate/);
       expect(screen.getByText("Czeka na sprawdzenie")).toBeVisible();
     });
   });

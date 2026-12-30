@@ -11,7 +11,9 @@ describe("<AdminQuizPeople />", () => {
       renderWithI18n(<AdminQuizPeople names={["Alicja Nowak"]} isSender />);
 
       expect(screen.getByText("Alicja Nowak")).toBeInTheDocument();
-      expect(screen.getByText("Wysłane przez")).toBeInTheDocument();
+      expect(
+        screen.getByTitle("Wysłane przez: Alicja Nowak"),
+      ).toBeInTheDocument();
     });
   });
 
@@ -20,7 +22,7 @@ describe("<AdminQuizPeople />", () => {
       renderWithI18n(<AdminQuizPeople names={["myPolitics"]} />);
 
       expect(screen.getByText("myPolitics")).toBeInTheDocument();
-      expect(screen.queryByText("Wysłane przez")).not.toBeInTheDocument();
+      expect(screen.queryByText("Wysłane przez:")).not.toBeInTheDocument();
     });
   });
 

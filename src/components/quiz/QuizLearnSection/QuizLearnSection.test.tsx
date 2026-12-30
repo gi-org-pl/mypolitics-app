@@ -6,6 +6,7 @@ import { identityResultQuiz } from "@/utils/result-modules/identityQuizResult.fi
 import { moduleQuiz } from "@/utils/result-modules/resolveResult.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createResultModule } from "@/utils/vitest/results/createResultModule";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import { QuizLearnSection } from "./QuizLearnSection";
 
@@ -21,10 +22,7 @@ const getRowTitles = () =>
 
 describe("<QuizLearnSection />", () => {
   beforeEach(() => {
-    vi.stubGlobal(
-      "matchMedia",
-      vi.fn(() => ({ matches: true })),
-    );
+    stubReducedMotion(true);
   });
 
   afterEach(() => {

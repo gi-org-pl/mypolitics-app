@@ -9,11 +9,7 @@ describe("<AdminQuizTags />", () => {
   describe("given up to two topics", () => {
     it("names them", () => {
       renderWithI18n(
-        <AdminQuizTags
-          topics={["history", "world"]}
-          specialTags={[]}
-          isAfterState={false}
-        />,
+        <AdminQuizTags topics={["history", "world"]} specialTags={[]} />,
       );
 
       expect(screen.getByText("Historia, Świat")).toBeInTheDocument();
@@ -27,7 +23,6 @@ describe("<AdminQuizTags />", () => {
         <AdminQuizTags
           topics={["history", "world", "politics", "elections"]}
           specialTags={[]}
-          isAfterState={false}
         />,
       );
 
@@ -41,13 +36,7 @@ describe("<AdminQuizTags />", () => {
 
   describe("given special tags", () => {
     it("shows them as marks", () => {
-      renderWithI18n(
-        <AdminQuizTags
-          topics={[]}
-          specialTags={["featured"]}
-          isAfterState={false}
-        />,
-      );
+      renderWithI18n(<AdminQuizTags topics={[]} specialTags={["featured"]} />);
 
       expect(
         screen.getByRole("button", { name: "Oznaczenia: Wyróżnione" }),
@@ -58,7 +47,7 @@ describe("<AdminQuizTags />", () => {
   describe("given no tags", () => {
     it("is not there", () => {
       const { container } = renderWithI18n(
-        <AdminQuizTags topics={[]} specialTags={[]} isAfterState={false} />,
+        <AdminQuizTags topics={[]} specialTags={[]} />,
       );
 
       expect(container).toBeEmptyDOMElement();

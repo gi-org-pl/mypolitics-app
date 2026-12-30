@@ -2,6 +2,7 @@ import { act, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
+import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import { QuizLearnMap } from "./QuizLearnMap";
 
@@ -27,10 +28,7 @@ const getCentreLabel = () => screen.getByText("Centrowy");
 describe("<QuizLearnMap />", () => {
   beforeEach(() => {
     vi.useFakeTimers();
-    vi.stubGlobal(
-      "matchMedia",
-      vi.fn(() => ({ matches: false })),
-    );
+    stubReducedMotion(false);
   });
 
   afterEach(() => {
@@ -74,10 +72,7 @@ describe("<QuizLearnMap />", () => {
 
   describe("under reduced motion", () => {
     it("shows the last frame at once", () => {
-      vi.stubGlobal(
-        "matchMedia",
-        vi.fn(() => ({ matches: true })),
-      );
+      stubReducedMotion(true);
       renderMap(false);
 
       expect(getShownAnswers()).toBe(4);
@@ -87,10 +82,7 @@ describe("<QuizLearnMap />", () => {
 
   describe("given a centrist result", () => {
     it("fills no quadrant of the map", () => {
-      vi.stubGlobal(
-        "matchMedia",
-        vi.fn(() => ({ matches: true })),
-      );
+      stubReducedMotion(true);
       const { container } = renderMap();
 
       expect(container.querySelector("[data-filled=true]")).toBeNull();

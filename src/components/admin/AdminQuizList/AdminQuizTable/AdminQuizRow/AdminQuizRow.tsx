@@ -15,7 +15,7 @@ import { AdminQuizVersionsButton } from "./AdminQuizVersionsButton/AdminQuizVers
 import { toAdminQuizPeople } from "./utils/toAdminQuizPeople";
 
 // A project of the list. Up to three lines - what it is, where it stands,
-// who sent it and its numbers - whose cells take their columns on a wide
+// when it came, who sent it and its numbers - whose cells take their columns on a wide
 // screen. The title opens the quiz and covers the row; a project with more
 // versions opens them under it.
 export const AdminQuizRow = ({
@@ -54,16 +54,15 @@ export const AdminQuizRow = ({
             <AdminQuizTags
               topics={front.topics}
               specialTags={front.specialTags}
-              isAfterState={isStatusShown || hasNewVersion}
             />
           </div>
         )}
         <div className="flex min-w-0 items-center justify-between gap-3 xl:contents">
           <div className="flex min-w-0 items-center gap-2.5 xl:contents">
-            {people && <AdminQuizPeople {...people} />}
             <span className="shrink-0 tabular-nums xl:col-start-[date] xl:row-start-1 xl:text-right">
               {toNumericDate(front.createdAt.slice(0, 10), i18n.locale)}
             </span>
+            {people && <AdminQuizPeople {...people} />}
           </div>
           <AdminQuizNumbers
             questionCount={front.card?.questionCount}

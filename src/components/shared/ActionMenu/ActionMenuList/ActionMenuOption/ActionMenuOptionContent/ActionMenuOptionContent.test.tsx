@@ -15,16 +15,13 @@ describe("<ActionMenuOptionContent />", () => {
     });
   });
 
-  describe("given the current item with a second line", () => {
-    it("shows the line and a tick", () => {
-      const { container } = render(
-        <ActionMenuOptionContent
-          item={{ ...ITEM, detail: "27.12.2026", isCurrent: true }}
-        />,
+  describe("given an item with a second line", () => {
+    it("shows the line", () => {
+      render(
+        <ActionMenuOptionContent item={{ ...ITEM, detail: "27.12.2026" }} />,
       );
 
       expect(screen.getByText("27.12.2026")).toBeInTheDocument();
-      expect(container.querySelectorAll("[aria-hidden=true]")).toHaveLength(2);
     });
   });
 });

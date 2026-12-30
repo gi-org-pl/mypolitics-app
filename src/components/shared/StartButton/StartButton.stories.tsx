@@ -1,9 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
 import { userEvent } from "storybook/test";
-
 import { START_BUTTON_GROUP_CLASS_NAME } from "@/constants/start-button";
-import { setMotionPaused } from "@/utils/motion/setMotionPaused";
+import { chooseMotion } from "@/utils/storybook/chooseMotion";
 
 import { StartButton } from "./StartButton";
 
@@ -41,14 +40,6 @@ type Story = StoryObj<typeof StartButton>;
 
 const tabToButton = async () => {
   await userEvent.tab();
-};
-
-// The motion stops as after the stop-motion button, and starts again when
-// the story is left.
-const stopMotion = () => {
-  setMotionPaused(true);
-
-  return () => setMotionPaused(false);
 };
 
 export const Pill: Story = {};
@@ -135,14 +126,14 @@ export const PillWhiteCreateFocused: Story = {
 
 // Under reduced motion or after the stop-motion button: the plain triangle,
 // only the colour changes.
-export const Still: Story = { beforeEach: stopMotion };
+export const Still: Story = { beforeEach: () => chooseMotion(true) };
 
 export const StillContinue: Story = {
   args: { label: "Kontynuuj quiz", isContinue: true },
-  beforeEach: stopMotion,
+  beforeEach: () => chooseMotion(true),
 };
 
 export const StillCreate: Story = {
   args: { label: "Stwórz quiz", isCreate: true },
-  beforeEach: stopMotion,
+  beforeEach: () => chooseMotion(true),
 };

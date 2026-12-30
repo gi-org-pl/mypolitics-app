@@ -88,13 +88,25 @@ describe("AdminQuizRow", () => {
 
       expect(screen.getByText("Alicja Nowak")).toBeInTheDocument();
     });
+
+    it("keeps the date first, so it has its place without a sender too", () => {
+      renderRow(
+        [createAdminQuiz({ ownerAccountId: "account-1" })],
+        true,
+        new Map([["account-1", "Alicja Nowak"]]),
+      );
+
+      expect(screen.getByText("01.12.2026").nextElementSibling).toBe(
+        screen.getByTitle("Wysłane przez: Alicja Nowak"),
+      );
+    });
   });
 
   describe("given no names of senders", () => {
     it("names nobody", () => {
       renderRow([createAdminQuiz({ ownerAccountId: "account-1" })]);
 
-      expect(screen.queryByText("Wysłane przez")).not.toBeInTheDocument();
+      expect(screen.queryByTitle(/Wysłane przez/)).not.toBeInTheDocument();
     });
   });
 });

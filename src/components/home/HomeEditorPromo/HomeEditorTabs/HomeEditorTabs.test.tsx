@@ -1,8 +1,7 @@
 import { fireEvent, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
-import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import { HomeEditorTabs } from "./HomeEditorTabs";
 
@@ -20,12 +19,6 @@ const renderTabs = () => {
 const getTab = (name: string) => screen.getByRole("tab", { name });
 
 describe("<HomeEditorTabs />", () => {
-  beforeEach(() => stubReducedMotion(false));
-
-  afterEach(() => {
-    vi.unstubAllGlobals();
-  });
-
   it("offers the groups under a visible line which says that they are examples", () => {
     renderTabs();
 
@@ -46,14 +39,6 @@ describe("<HomeEditorTabs />", () => {
 
     expect(getTab("Klasa")).toHaveAttribute("aria-selected", "true");
     expect(getTab("Gmina")).toHaveAttribute("aria-selected", "false");
-  });
-
-  it("has the button that stops the movement", () => {
-    renderTabs();
-
-    expect(
-      screen.getByRole("button", { name: "Zatrzymaj ruch" }),
-    ).toBeInTheDocument();
   });
 
   describe("when a tab is pressed", () => {

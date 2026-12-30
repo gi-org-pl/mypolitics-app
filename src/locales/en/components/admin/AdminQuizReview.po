@@ -16,6 +16,9 @@ msgstr "Assign an account"
 msgid "Opublikuj"
 msgstr "Publish"
 
+msgid "Wersje quizu"
+msgstr "Quiz versions"
+
 msgid "Głównym quizem jest teraz {links}."
 msgstr "The main quiz is now {links}."
 
@@ -36,6 +39,9 @@ msgstr "An address can have at most {QUIZ_SLUG_MAX_LENGTH} characters."
 
 #~ msgid "Oś bez nazwy"
 #~ msgstr "Untitled axis"
+
+msgid "Aktualna"
+msgstr "Live"
 
 msgid "Powód usunięcia"
 msgstr "Reason for removal"
@@ -112,6 +118,10 @@ msgstr "Open in the editor"
 msgid "Użyj małych liter bez polskich znaków, cyfr i pojedynczych myślników między słowami."
 msgstr "Use lower-case letters a-z, digits and single hyphens between words."
 
+#. placeholder {0}: current.number
+msgid "Wersja {0} z {newest}"
+msgstr "Version {0} of {newest}"
+
 #~ msgid "Quizy do sprawdzenia"
 #~ msgstr "Quizzes to review"
 
@@ -141,6 +151,9 @@ msgstr "Another quiz already has this address: {addresses}. Choose another one."
 
 msgid "Quiz może mieć najwyżej {MAX_QUIZ_SLUGS} adresów."
 msgstr "A quiz can have at most {MAX_QUIZ_SLUGS} addresses."
+
+msgid "Wersja {number}"
+msgstr "Version {number}"
 
 msgid "Dodano {day}"
 msgstr "Added {day}"
