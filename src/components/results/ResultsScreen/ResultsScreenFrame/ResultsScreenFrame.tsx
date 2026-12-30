@@ -56,7 +56,7 @@ export const ResultsScreenFrame = ({
   }
 
   const address = getQuizAddress(survey);
-  const logo = survey.isOfficial ? getQuizLogo(address) : undefined;
+  const logo = getQuizLogo(address);
 
   return (
     <>

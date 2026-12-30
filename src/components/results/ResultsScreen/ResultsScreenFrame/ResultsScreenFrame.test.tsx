@@ -110,12 +110,24 @@ describe("<ResultsScreenFrame />", () => {
       expect(getStart()).toHaveAttribute("href", "/surveys/quiz-id");
     });
 
-    it("never shows the logo of a quiz of myPolitics its slug may match", () => {
+    it("shows the logo its address has, whoever the quiz belongs to", () => {
       renderFrame(
         createSurvey({
           isOfficial: false,
           name: "Wyborczy",
           slugs: ["wyborczy-2023"],
+        }),
+      );
+
+      expect(screen.getByRole("img", { name: "Wyborczy" })).toBeInTheDocument();
+    });
+
+    it("shows the name when its address has no logo", () => {
+      renderFrame(
+        createSurvey({
+          isOfficial: false,
+          name: "Wyborczy",
+          slugs: ["moj-quiz"],
         }),
       );
 
