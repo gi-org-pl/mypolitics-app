@@ -72,6 +72,8 @@ const SOCIAL_TITLES = titlesOf(
 );
 
 // The quizzes of a tab's panel, and the tile of all quizzes after them.
+const TAB_LIST_NAME = "Rodzaje quizów";
+
 const expectPanelQuizzes = (tabName: string, titles: string[]) => {
   const panel = within(screen.getByRole("tabpanel", { name: tabName }));
   const quizLinks = panel
@@ -174,8 +176,9 @@ describe("<HomePage />", () => {
           .compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
       expect(
-        section.compareDocumentPosition(screen.getByRole("tablist")) &
-          Node.DOCUMENT_POSITION_FOLLOWING,
+        section.compareDocumentPosition(
+          screen.getByRole("tablist", { name: TAB_LIST_NAME }),
+        ) & Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
     });
 
@@ -385,7 +388,9 @@ describe("<HomePage />", () => {
         PREPARED.map((quiz) => ({
           ...quiz,
           specialTags:
-            quiz.slug === "polityka-usa-2022" ? ["listing", "hero"] : ["listing"],
+            quiz.slug === "polityka-usa-2022"
+              ? ["listing", "hero"]
+              : ["listing"],
         })),
       );
 
@@ -400,9 +405,12 @@ describe("<HomePage />", () => {
         screen.queryByRole("region", { name: "Wyróżnione" }),
       ).not.toBeInTheDocument();
       expect(
-        within(screen.getByRole("tabpanel")).getByRole("link", {
-          name: HERO_TITLE,
-        }),
+        within(screen.getByRole("tabpanel", { name: "Wszystkie" })).getByRole(
+          "link",
+          {
+            name: HERO_TITLE,
+          },
+        ),
       ).toBeInTheDocument();
     });
   });
@@ -478,7 +486,9 @@ describe("<HomePage />", () => {
         "Masz pytanie albo pomysł na współpracę?",
       ]);
       expect(screen.queryByTestId(HERO_SKELETON)).not.toBeInTheDocument();
-      expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole("tablist", { name: TAB_LIST_NAME }),
+      ).not.toBeInTheDocument();
       expect(screen.queryByRole("search")).not.toBeInTheDocument();
       expect(screen.queryByRole("status")).not.toBeInTheDocument();
       expect(
@@ -531,9 +541,12 @@ describe("<HomePage />", () => {
         screen.queryByRole("link", { name: "Rozpocznij quiz" }),
       ).not.toBeInTheDocument();
       expect(
-        within(screen.getByRole("tabpanel")).getByRole("link", {
-          name: HERO_TITLE,
-        }),
+        within(screen.getByRole("tabpanel", { name: "Wszystkie" })).getByRole(
+          "link",
+          {
+            name: HERO_TITLE,
+          },
+        ),
       ).toBeInTheDocument();
     });
   });

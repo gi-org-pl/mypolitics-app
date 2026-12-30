@@ -6,14 +6,14 @@ import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { HomeEditorPromo } from "./HomeEditorPromo";
 
-// The chunk of the illustration cannot be downloaded. A module of its own, as
+// The chunk of the examples cannot be downloaded. A module of its own, as
 // `lazy` keeps what it loaded.
 vi.mock("./HomeEditorPromo.constants", async (importOriginal) => {
   const { lazy } = await import("react");
 
   return {
     ...(await importOriginal<object>()),
-    LazyHomeEditorIllustration: lazy(() =>
+    LazyHomeEditorExamples: lazy(() =>
       Promise.reject(new TypeError("Failed to fetch")),
     ),
   };
@@ -25,8 +25,8 @@ describe("<HomeEditorPromo />", () => {
     vi.restoreAllMocks();
   });
 
-  describe("given the illustration cannot be downloaded", () => {
-    it("keeps the section with its link, and the card empty", async () => {
+  describe("given the examples cannot be downloaded", () => {
+    it("keeps the section with its tabs and its link, and the card empty", async () => {
       const logError = vi
         .spyOn(console, "error")
         .mockImplementation(() => undefined);
@@ -58,7 +58,8 @@ describe("<HomeEditorPromo />", () => {
       expect(
         screen.getByRole("link", { name: "Zobacz, jak to działa" }),
       ).toBeInTheDocument();
-      expect(screen.getByTestId("home-editor-card")).toBeEmptyDOMElement();
+      expect(screen.getAllByRole("tab")).toHaveLength(4);
+      expect(screen.getByRole("tabpanel")).toBeEmptyDOMElement();
     });
   });
 });
