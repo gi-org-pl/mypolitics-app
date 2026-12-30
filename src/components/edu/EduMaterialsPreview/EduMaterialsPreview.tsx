@@ -1,19 +1,20 @@
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 
+import posterPicture from "@/assets/images/edu/poster.webp";
+import scenarioPicture from "@/assets/images/edu/scenario-first-page.webp";
+import worksheetPicture from "@/assets/images/edu/worksheet-first-page.webp";
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
 
-import { EduPlaceholder } from "../EduPlaceholder/EduPlaceholder";
 import { EduMaterialsPreviewItem } from "./EduMaterialsPreviewItem/EduMaterialsPreviewItem";
-import { EduMaterialsPreviewScenario } from "./EduMaterialsPreviewScenario/EduMaterialsPreviewScenario";
-import { EduMaterialsPreviewWorksheet } from "./EduMaterialsPreviewWorksheet/EduMaterialsPreviewWorksheet";
+import { EduMaterialsPreviewPage } from "./EduMaterialsPreviewPage/EduMaterialsPreviewPage";
 
 // What a teacher takes to class, shown as the pages themselves on a light
-// band: the first page of a lesson scenario and of its worksheet, set from
-// the guide's content draft, and the place of the poster the designer has
-// yet to make. One line under each says what it holds. One column on a
-// phone, three from the tablet up.
+// band: the first page of the first lesson scenario and of its worksheet, and
+// the poster, each as in its file. One line under each says what it holds.
+// One column on a phone, three from the tablet up.
 export const EduMaterialsPreview = () => {
+  const { t } = useLingui();
   const headingId = useId();
 
   return (
@@ -34,22 +35,28 @@ export const EduMaterialsPreview = () => {
           <EduMaterialsPreviewItem
             caption={
               <Trans>
-                Scenariusz: cele, przebieg 45 minut, pytania do dyskusji,
-                materiały i bibliografia.
+                Scenariusz: dla kogo, cele lekcji, materiały i przebieg 45
+                minut.
               </Trans>
             }
           >
-            <EduMaterialsPreviewScenario />
+            <EduMaterialsPreviewPage
+              src={scenarioPicture}
+              alt={t`Pierwsza strona scenariusza 1: Polska i jej sąsiedzi`}
+            />
           </EduMaterialsPreviewItem>
           <EduMaterialsPreviewItem
             caption={
               <Trans>
-                Karta pracy do każdego scenariusza: wiedza, zadanie z tabelą i
-                własna opinia ucznia.
+                Karta pracy do każdego scenariusza: zadania sprawdzające wiedzę
+                i własną opinię ucznia.
               </Trans>
             }
           >
-            <EduMaterialsPreviewWorksheet />
+            <EduMaterialsPreviewPage
+              src={worksheetPicture}
+              alt={t`Pierwsza strona karty pracy do scenariusza 1`}
+            />
           </EduMaterialsPreviewItem>
           <EduMaterialsPreviewItem
             caption={
@@ -58,14 +65,9 @@ export const EduMaterialsPreview = () => {
               </Trans>
             }
           >
-            <EduPlaceholder
-              title={<Trans>Plakat edukacyjny</Trans>}
-              note={
-                <Trans>
-                  Do zaprojektowania przez grafika - treść plakatu jest w
-                  przygotowaniu.
-                </Trans>
-              }
+            <EduMaterialsPreviewPage
+              src={posterPicture}
+              alt={t`Plakat „Poznaj siebie i innych”`}
             />
           </EduMaterialsPreviewItem>
         </ul>

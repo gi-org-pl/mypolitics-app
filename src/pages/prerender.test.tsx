@@ -173,7 +173,7 @@ describe("prerendered pages", () => {
     it("renders the heading of each into the HTML", () => {
       expect(renderPage("/edu")).toContain("Quizy edukacyjne");
       expect(renderPage("/edu/guide")).toContain(
-        "Poradnik myPolitics dla nauczyciela WOS i organizacji",
+        "Poradnik myPolitics dla nauczycieli i NGO",
       );
       expect(renderPage("/edu/youth-democracy-2027")).toContain(
         "Demokracja Młodych 2027",

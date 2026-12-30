@@ -109,7 +109,7 @@ export const EDITOR_LANDING_TEACHERS_HEAD: PageHead = {
 };
 
 export const EDU_GUIDE_HEAD: PageHead = {
-  title: msg`Poradnik dla nauczyciela WOS i organizacji`,
+  title: msg`Poradnik myPolitics dla nauczycieli i NGO`,
   description: msg`Jak przeprowadzić quiz myPolitics na lekcji lub w organizacji i jak omówić wyniki. Scenariusze lekcji i karty pracy do pobrania.`,
 };
 

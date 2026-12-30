@@ -64,7 +64,7 @@ export default function EduGuidePage({ loaderData }: QuizListPageProps) {
     <>
       <EduBand
         slug="edu-poradnik"
-        title={t`Poradnik myPolitics dla nauczyciela WOS i organizacji`}
+        title={t`Poradnik myPolitics dla nauczycieli i NGO`}
         lead={
           <Trans>
             Jak przeprowadzić quiz na lekcji lub w organizacji, jak rozmawiać o
@@ -72,7 +72,7 @@ export default function EduGuidePage({ loaderData }: QuizListPageProps) {
           </Trans>
         }
         facts={[
-          { key: "chapters", icon: bookIcon, label: t`6 rozdziałów` },
+          { key: "chapters", icon: bookIcon, label: t`7 rozdziałów` },
           {
             key: "scenarios",
             icon: quizIcon,

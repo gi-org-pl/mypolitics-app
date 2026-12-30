@@ -97,7 +97,7 @@ test.describe("Feature: The educational section", () => {
     await test.step("Then they see the guide with the lesson step by step and the scenarios", async () => {
       await expect(page).toHaveURL(GUIDE_PATH);
       await expect(
-        getTitle(page, "Poradnik myPolitics dla nauczyciela WOS i organizacji"),
+        getTitle(page, "Poradnik myPolitics dla nauczycieli i NGO"),
       ).toBeVisible();
       await expect(
         page.getByRole("region", { name: "Lekcja z quizem krok po kroku" }),

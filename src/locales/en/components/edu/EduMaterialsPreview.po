@@ -7,95 +7,110 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Dla kogo"
-msgstr "Who it is for"
+#~ msgid "Dla kogo"
+#~ msgstr "Who it is for"
 
-msgid "Materiały"
-msgstr "Materials"
+#~ msgid "Materiały"
+#~ msgstr "Materials"
 
-msgid "Do zaprojektowania przez grafika - treść plakatu jest w przygotowaniu."
-msgstr "To be designed by a graphic designer - the poster's content is being prepared."
+msgid "Pierwsza strona scenariusza 1: Polska i jej sąsiedzi"
+msgstr "First page of scenario 1: Poland and its neighbours"
 
-msgid "Quiz na telefonach, zbiorcze wyniki, rozmowa o trudnych pytaniach"
-msgstr "A quiz on phones, the combined results, a talk about the hard questions"
+#~ msgid "Do zaprojektowania przez grafika - treść plakatu jest w przygotowaniu."
+#~ msgstr "To be designed by a graphic designer - the poster's content is being prepared."
 
-msgid "Karta pracy do każdego scenariusza: wiedza, zadanie z tabelą i własna opinia ucznia."
-msgstr "A worksheet for every lesson plan: knowledge, a task with a table and the student's own opinion."
+#~ msgid "Quiz na telefonach, zbiorcze wyniki, rozmowa o trudnych pytaniach"
+#~ msgstr "A quiz on phones, the combined results, a talk about the hard questions"
 
-msgid "Wymień siedem państw, z którymi Polska graniczy lądowo."
-msgstr "Name the seven countries that share a land border with Poland."
+#~ msgid "Karta pracy do każdego scenariusza: wiedza, zadanie z tabelą i własna opinia ucznia."
+#~ msgstr "A worksheet for every lesson plan: knowledge, a task with a table and the student's own opinion."
 
-msgid "Scenariusz: cele, przebieg 45 minut, pytania do dyskusji, materiały i bibliografia."
-msgstr "Lesson plan: aims, the course of 45 minutes, questions for discussion, materials and bibliography."
+#~ msgid "Wymień siedem państw, z którymi Polska graniczy lądowo."
+#~ msgstr "Name the seven countries that share a land border with Poland."
 
-msgid "Przebieg"
-msgstr "Course"
+msgid "Plakat „Poznaj siebie i innych”"
+msgstr "Poster \"Get to know yourself and others\""
 
-msgid "Quiz myPolitics"
-msgstr "myPolitics quiz"
+#~ msgid "Scenariusz: cele, przebieg 45 minut, pytania do dyskusji, materiały i bibliografia."
+#~ msgstr "Lesson plan: aims, the course of 45 minutes, questions for discussion, materials and bibliography."
 
-msgid "Karta pracy"
-msgstr "Worksheet"
+#~ msgid "Przebieg"
+#~ msgstr "Course"
 
-msgid "Czas"
-msgstr "Time"
+#~ msgid "Quiz myPolitics"
+#~ msgstr "myPolitics quiz"
 
-msgid "Zadanie 5. Podsumowanie lekcji"
-msgstr "Task 5. Lesson summary"
+#~ msgid "Karta pracy"
+#~ msgstr "Worksheet"
 
-msgid "Zadanie 3. Prawda czy fałsz?"
-msgstr "Task 3. True or false?"
+#~ msgid "Czas"
+#~ msgstr "Time"
 
-msgid "Cele lekcji"
-msgstr "Lesson aims"
+#~ msgid "Zadanie 5. Podsumowanie lekcji"
+#~ msgstr "Task 5. Lesson summary"
 
-msgid "Szkic treści"
-msgstr "Content draft"
+msgid "Scenariusz: dla kogo, cele lekcji, materiały i przebieg 45 minut."
+msgstr "Scenario: who it is for, the lesson's aims, materials and the 45-minute plan."
 
-msgid "Zadanie 1. Sprawdź swoją wiedzę!"
-msgstr "Task 1. Check your knowledge!"
+#~ msgid "Zadanie 3. Prawda czy fałsz?"
+#~ msgstr "Task 3. True or false?"
 
-msgid "Plakat edukacyjny"
-msgstr "Educational poster"
+msgid "Pierwsza strona karty pracy do scenariusza 1"
+msgstr "First page of the worksheet for scenario 1"
 
-msgid "Klasa VIII szkoły podstawowej"
-msgstr "Primary school, year 8"
+#~ msgid "Cele lekcji"
+#~ msgstr "Lesson aims"
 
-msgid "Sprawy międzynarodowe"
-msgstr "International affairs"
+#~ msgid "Szkic treści"
+#~ msgstr "Content draft"
 
-msgid "Polska i jej sąsiedzi"
-msgstr "Poland and its neighbours"
+#~ msgid "Zadanie 1. Sprawdź swoją wiedzę!"
+#~ msgstr "Task 1. Check your knowledge!"
 
-msgid "Zadanie 4. Wyraź własną opinię"
-msgstr "Task 4. Give your own opinion"
+#~ msgid "Plakat edukacyjny"
+#~ msgstr "Educational poster"
 
-msgid "Scenariusz 1: Polska i jej sąsiedzi"
-msgstr "Lesson plan 1: Poland and its neighbours"
+#~ msgid "Klasa VIII szkoły podstawowej"
+#~ msgstr "Primary school, year 8"
 
-msgid "Zintegrowana Platforma Edukacyjna, podstawa programowa WOS"
-msgstr "Integrated Education Platform, the civics core curriculum"
+#~ msgid "Sprawy międzynarodowe"
+#~ msgstr "International affairs"
+
+#~ msgid "Polska i jej sąsiedzi"
+#~ msgstr "Poland and its neighbours"
+
+#~ msgid "Zadanie 4. Wyraź własną opinię"
+#~ msgstr "Task 4. Give your own opinion"
+
+#~ msgid "Scenariusz 1: Polska i jej sąsiedzi"
+#~ msgstr "Lesson plan 1: Poland and its neighbours"
+
+#~ msgid "Zintegrowana Platforma Edukacyjna, podstawa programowa WOS"
+#~ msgstr "Integrated Education Platform, the civics core curriculum"
 
 msgid "Co dostajesz do lekcji"
 msgstr "What you get for the lesson"
 
-msgid "Temat z podstawy WOS"
-msgstr "Civics curriculum topic"
+#~ msgid "Temat z podstawy WOS"
+#~ msgstr "Civics curriculum topic"
 
-msgid "45 min"
-msgstr "45 min"
+#~ msgid "45 min"
+#~ msgstr "45 min"
 
-msgid "Mapy sąsiadów Polski, członków UE i NATO"
-msgstr "Maps of Poland's neighbours and of the EU and NATO members"
+#~ msgid "Mapy sąsiadów Polski, członków UE i NATO"
+#~ msgstr "Maps of Poland's neighbours and of the EU and NATO members"
 
-msgid "Zadanie 2. Polska i organizacje międzynarodowe"
-msgstr "Task 2. Poland and international organisations"
+#~ msgid "Zadanie 2. Polska i organizacje międzynarodowe"
+#~ msgstr "Task 2. Poland and international organisations"
 
-msgid "Zrozumienie znaczenia relacji Polski z sąsiadami i roli współpracy międzynarodowej"
-msgstr "Understanding Poland's relations with its neighbours and the role of international cooperation"
+#~ msgid "Zrozumienie znaczenia relacji Polski z sąsiadami i roli współpracy międzynarodowej"
+#~ msgstr "Understanding Poland's relations with its neighbours and the role of international cooperation"
 
-msgid "Bibliografia"
-msgstr "Bibliography"
+#~ msgid "Bibliografia"
+#~ msgstr "Bibliography"
+
+msgid "Karta pracy do każdego scenariusza: zadania sprawdzające wiedzę i własną opinię ucznia."
+msgstr "A worksheet for every scenario: tasks that check knowledge and ask for the student's own opinion."
 
 msgid "Plakat do klasy i infografiki do wyświetlenia na lekcji."
 msgstr "A poster for the classroom and infographics to show in class."

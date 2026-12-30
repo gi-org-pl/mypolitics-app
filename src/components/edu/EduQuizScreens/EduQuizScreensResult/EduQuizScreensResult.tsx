@@ -47,8 +47,7 @@ export const EduQuizScreensResult = () => {
       ))}
       <p className="text-sm leading-5 text-gi-dark-gray">
         <Trans>
-          Osie z koncepcji quizu „Historia” - robocze nazwy i przykładowe
-          wartości.
+          Przykładowy wynik: w quizie zobaczysz osie i wartości tego quizu.
         </Trans>
       </p>
     </>
