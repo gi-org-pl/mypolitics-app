@@ -1,13 +1,12 @@
-import checkIcon from "@/assets/icons/check.svg";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
 import type { ActionMenuOptionContentProps } from "./ActionMenuOptionContent.types";
 
-// What an item of a menu shows: its icon, its name with the smaller line
-// under it, and a tick when it is the current one.
+// What an item of a menu shows: its icon, and its name with the smaller
+// line under it.
 export const ActionMenuOptionContent = ({
-  item: { icon, iconClassName = "", label, detail, isCurrent },
+  item: { icon, iconClassName = "", label, detail },
 }: ActionMenuOptionContentProps) => (
   <>
     <span
@@ -18,17 +17,10 @@ export const ActionMenuOptionContent = ({
     <span className="flex min-w-0 flex-1 flex-col">
       {label}
       {detail && (
-        <span className="text-[13px] leading-4.5 text-gi-dark-gray">
+        <span className="text-[13px] leading-4.5 font-medium text-gi-dark-gray">
           {detail}
         </span>
       )}
     </span>
-    {isCurrent && (
-      <span
-        aria-hidden="true"
-        className={`${BUTTON_ICON_MASK_CLASS_NAME} size-3.5 mask-contain`}
-        style={getIconMaskStyle(checkIcon)}
-      />
-    )}
   </>
 );

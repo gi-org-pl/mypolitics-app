@@ -5,10 +5,19 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
-import type { ActionMenuLayout } from "../ActionMenu.types";
+import type { ActionMenuItem, ActionMenuLayout } from "../ActionMenu.types";
 import { ActionMenuList } from "./ActionMenuList";
 
-const render = (layout: ActionMenuLayout, isFromStart?: boolean) => {
+const ITEMS: ActionMenuItem[] = [
+  { key: "try", icon: "play.svg", label: "Wypróbuj", to: "/try" },
+  { key: "copy", icon: "copy.svg", label: "Kopia", onSelect: vi.fn() },
+];
+
+const render = (
+  layout: ActionMenuLayout,
+  isFromStart?: boolean,
+  items = ITEMS,
+) => {
   const onClose = vi.fn();
   const menuRef = createRef<HTMLDivElement>();
 
@@ -18,10 +27,7 @@ const render = (layout: ActionMenuLayout, isFromStart?: boolean) => {
         menuId="menu"
         menuRef={menuRef}
         title="Szkoła marzeń"
-        items={[
-          { key: "try", icon: "play.svg", label: "Wypróbuj", to: "/try" },
-          { key: "copy", icon: "copy.svg", label: "Kopia", onSelect: vi.fn() },
-        ]}
+        items={items}
         layout={layout}
         isFromStart={isFromStart}
         onClose={onClose}
@@ -48,6 +54,23 @@ describe("<ActionMenuList />", () => {
       render("popover", true);
 
       expect(screen.getByRole("menu")).toHaveClass("left-0");
+    });
+  });
+
+  describe("with a current item further down", () => {
+    it("opens with the focus on it", () => {
+      render("popover", true, [
+        ...ITEMS,
+        {
+          key: "now",
+          icon: "clock.svg",
+          label: "Teraz",
+          to: "/now",
+          isCurrent: true,
+        },
+      ]);
+
+      expect(screen.getByRole("menuitem", { name: "Teraz" })).toHaveFocus();
     });
   });
 

@@ -6,6 +6,7 @@ import { ACCOUNT } from "@/services/auth/utils/account/readAccount.fixtures";
 import type { AdminOutletContext } from "@/types/admin";
 import type { Account } from "@/types/auth";
 import { useAdminQuizType } from "@/utils/admin/quizzes/quiz-type/useAdminQuizType";
+import { useQuizVersions } from "@/utils/admin/quizzes/quiz-versions/useQuizVersions";
 import { useAdminQuiz } from "@/utils/admin/quizzes/useAdminQuiz";
 import { useAdminQuizActions } from "@/utils/admin/quizzes/useAdminQuizActions";
 import { useAdminQuizSlugs } from "@/utils/admin/quizzes/useAdminQuizSlugs";
@@ -22,6 +23,7 @@ import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import AdminQuizRoute, { meta } from "./admin.quizzes.$surveyId";
 
 vi.mock("@/utils/admin/quizzes/quiz-type/useAdminQuizType");
+vi.mock("@/utils/admin/quizzes/quiz-versions/useQuizVersions");
 vi.mock("@/utils/admin/quizzes/useAdminQuiz");
 vi.mock("@/utils/admin/quizzes/useAdminQuizActions");
 vi.mock("@/utils/admin/quizzes/useAdminQuizTags");
@@ -108,6 +110,7 @@ describe("the /admin/quizzes/:surveyId page", () => {
 
   beforeEach(() => {
     vi.mocked(useAdminQuizType).mockReturnValue(type);
+    vi.mocked(useQuizVersions).mockReturnValue([]);
     vi.mocked(useAdminQuiz).mockReturnValue(quiz);
     vi.mocked(useAdminQuizTags).mockReturnValue(tags);
     vi.mocked(useSaveQuizTags).mockReturnValue(saveTags);

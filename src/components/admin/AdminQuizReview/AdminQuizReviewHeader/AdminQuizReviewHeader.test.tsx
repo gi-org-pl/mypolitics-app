@@ -20,6 +20,7 @@ const setup = (props: Partial<AdminQuizReviewHeaderProps> = {}) => {
         slugs={["woda"]}
         status="READY_FOR_REVIEW"
         isPublic
+        versions={[]}
         owner={{ kind: "none" }}
         canChangeOwner
         onOpen={onOpen}

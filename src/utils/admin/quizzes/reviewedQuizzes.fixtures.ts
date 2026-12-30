@@ -1,5 +1,6 @@
 import giLogo from "@/assets/icons/gi-short-on-light.svg";
 import type { AdminQuizState, SurveyReviewStatus } from "@/types/admin";
+import type { AdminQuizVersion } from "@/types/admin-versions";
 import type { QuizListEntry } from "@/types/quiz-catalogue";
 import type { QuizAuthor, Survey } from "@/types/survey";
 import { identityResultQuiz } from "@/utils/result-modules/identityQuizResult.fixtures";
@@ -187,3 +188,21 @@ export const toReviewedQuiz = (quizId: string, authorCount = 1): ReadyQuiz => {
     },
   };
 };
+
+// The versions of one project, newest first: the newest waits for its review,
+// the one before it is live and the older ones are replaced.
+export const toReviewedVersions = (count: number): AdminQuizVersion[] =>
+  Array.from({ length: count }, (_, index) => ({
+    id: index === 0 ? "waiting-2" : `version-${count - index}`,
+    number: count - index,
+    status:
+      index === 0
+        ? "READY_FOR_REVIEW"
+        : index === 1
+          ? "PUBLISHED"
+          : "NEWER_VERSION_PUBLISHED",
+    previousVersionId:
+      index === count - 1 ? null : `version-${count - index - 1}`,
+    createdAt: `2026-${String(12 - Math.floor(index / 2)).padStart(2, "0")}-${String(27 - index).padStart(2, "0")}T09:00:00.000Z`,
+    isLive: index === 1,
+  }));
