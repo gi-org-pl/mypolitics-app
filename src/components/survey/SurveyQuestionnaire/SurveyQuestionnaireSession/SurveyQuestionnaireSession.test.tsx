@@ -296,7 +296,7 @@ describe("<SurveyQuestionnaireSession />", () => {
     it("passes an empty quiz name for a quiz without one", () => {
       renderScreen(createSession, createQuiz({ name: undefined }));
 
-      expect(getBackButton().nextElementSibling).toBe(getResetButton());
+      expect(getBackButton().nextElementSibling).toBe(getResetButton().parentElement);
     });
   });
 
@@ -1070,7 +1070,9 @@ describe("<SurveyQuestionnaireSession />", () => {
 
     const takePart = () => {
       reachOffer();
-      fireEvent.click(screen.getByRole("button", { name: "Biorę udział" }));
+      fireEvent.click(
+        screen.getByRole("button", { name: "Mam 1 min, wypełniam" }),
+      );
       finishChange();
     };
 
@@ -1099,7 +1101,7 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(getSession().phase).toBe("probe-offer");
       expect(
         screen.getByRole("heading", {
-          name: /tym badaniu brakuje Twojego głosu/,
+          name: /jak żyje się w\sTwojej okolicy/,
         }),
       ).toBeInTheDocument();
       expect(getBar()).toHaveAttribute("aria-valuenow", "100");
@@ -1109,9 +1111,7 @@ describe("<SurveyQuestionnaireSession />", () => {
       const { getSession } = await renderLastQuestion();
 
       reachOffer();
-      fireEvent.click(
-        screen.getByRole("button", { name: "Przejdź do wyniku" }),
-      );
+      fireEvent.click(screen.getByRole("button", { name: "Pomiń" }));
       finishChange();
       expect(getSession().phase).toBe("demographics");
       expect(getSkipButton()).toBeEnabled();

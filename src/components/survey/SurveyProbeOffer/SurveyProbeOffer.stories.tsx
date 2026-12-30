@@ -4,6 +4,7 @@ import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
 import { RESEARCH_PROBE_TAG } from "@/constants/research-probe";
 import { createProbeSurvey } from "@/utils/vitest/survey/createProbeSurvey";
+import { createSurveyQuestion } from "@/utils/vitest/survey/createSurveyQuestion";
 
 import { SurveyProbeOffer } from "./SurveyProbeOffer";
 
@@ -28,7 +29,15 @@ export const Default: Story = {};
 
 export const Funded: Story = {
   args: {
-    survey: createProbeSurvey({ tags: [RESEARCH_PROBE_TAG, "funding-fm"] }),
+    survey: createProbeSurvey({
+      name: "Wyraź opinię na temat stanu demokracji w Polsce",
+      description: 'Współtwórz z nami badanie "Demokracja Młodych 2027".',
+      averageFinishTime: 2,
+      tags: [RESEARCH_PROBE_TAG, "funding-fm"],
+      questions: Array.from({ length: 10 }, (_, index) =>
+        createSurveyQuestion(`p${index + 1}`, ["Tak", "Nie"]),
+      ),
+    }),
   },
 };
 
@@ -43,7 +52,7 @@ export const LongTexts: Story = {
   },
 };
 
-export const NameAlone: Story = {
+export const NoDescription: Story = {
   args: {
     survey: createProbeSurvey({
       description: undefined,

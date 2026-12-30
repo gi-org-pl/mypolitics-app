@@ -11,7 +11,7 @@ vi.mock("@/utils/dom/isApplePlatform", () => ({
   isApplePlatform: vi.fn(() => false),
 }));
 
-const NOTE = "Skróty";
+const NOTE = "Pokaż skróty";
 
 describe("<SurveyShortcutNote />", () => {
   beforeEach(() => {
@@ -26,7 +26,7 @@ describe("<SurveyShortcutNote />", () => {
   it("names Ctrl", () => {
     renderWithI18n(<SurveyShortcutNote />);
 
-    expect(screen.getByText(NOTE)).toHaveTextContent("SkrótyCtrl");
+    expect(screen.getByText(NOTE)).toHaveTextContent("Pokaż skrótyCtrl");
   });
 
   it("names the Command key on an Apple keyboard", () => {

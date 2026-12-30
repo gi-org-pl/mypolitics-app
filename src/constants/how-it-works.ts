@@ -2,6 +2,7 @@ import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
 import type { HolidayAnswers } from "@/types/how-it-works";
+import type { OrientationType } from "@/types/orientation";
 import type { SurveyAnswerKind } from "@/types/survey";
 
 // The example quiz of the page about the algorithm. It is about holidays, so
@@ -13,11 +14,12 @@ export const HOLIDAY_SIDES: readonly {
   id: string;
   name: MessageDescriptor;
   color: string;
+  type: OrientationType;
 }[] = [
-  { id: "mountains", name: msg`Góry`, color: "#3F7D58" },
-  { id: "sea", name: msg`Morze`, color: "#2F7FB8" },
-  { id: "calm", name: msg`Spokój`, color: "#7A62B3" },
-  { id: "adventure", name: msg`Przygoda`, color: "#C9652B" },
+  { id: "mountains", name: msg`Góry`, color: "#3F7D58", type: "place" },
+  { id: "sea", name: msg`Morze`, color: "#2F7FB8", type: "place" },
+  { id: "calm", name: msg`Spokój`, color: "#7A62B3", type: "value" },
+  { id: "adventure", name: msg`Przygoda`, color: "#C9652B", type: "value" },
 ];
 
 // Two topics, each with an axis between two sides. A topic the taker marks as
@@ -159,6 +161,9 @@ export const EXAMPLE_HOLIDAY_ANSWERS: HolidayAnswers = {
   sleep: "agree",
   summit: "disagree",
 };
+
+// The answer the picture of the weights gives to a question of each topic.
+export const WEIGHT_EXAMPLE_STEP: SurveyAnswerKind = "strongly-agree";
 
 // How long a scene that plays by itself shows its first picture.
 export const FIRST_PICTURE_MS = 1400;

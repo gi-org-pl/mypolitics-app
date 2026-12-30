@@ -37,20 +37,20 @@ describe("<SurveyQuestionnaireProbeOffer />", () => {
       renderOffer(createProbe());
 
       expect(
-        screen.getByRole("heading", { name: /tym badaniu brakuje/ }),
+        screen.getByRole("heading", { name: /jak żyje się w\sTwojej okolicy/ }),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: "Biorę udział" }),
+        screen.getByRole("button", { name: "Mam 1 min, wypełniam" }),
       ).toBeEnabled();
-      expect(
-        screen.getByRole("button", { name: "Przejdź do wyniku" }),
-      ).toBeEnabled();
+      expect(screen.getByRole("button", { name: "Pomiń" })).toBeEnabled();
     });
 
     it("goes to the survey when the taker takes part", () => {
       const { getSession } = renderOffer(createProbe());
 
-      fireEvent.click(screen.getByRole("button", { name: "Biorę udział" }));
+      fireEvent.click(
+        screen.getByRole("button", { name: "Mam 1 min, wypełniam" }),
+      );
 
       expect(getSession().phase).toBe("probe");
       expect(getSession().probe?.isAccepted).toBe(true);
@@ -64,9 +64,7 @@ describe("<SurveyQuestionnaireProbeOffer />", () => {
 
       const { getSession } = renderOffer(probe);
 
-      fireEvent.click(
-        screen.getByRole("button", { name: "Przejdź do wyniku" }),
-      );
+      fireEvent.click(screen.getByRole("button", { name: "Pomiń" }));
 
       expect(getSession().phase).toBe("demographics");
       expect(getSession().probe?.isAccepted).toBe(false);

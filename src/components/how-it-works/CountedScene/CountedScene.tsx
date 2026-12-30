@@ -16,9 +16,9 @@ export const CountedScene = () => {
   return (
     <HowItWorksScene
       headingId={headingId}
-      title={<Trans>Liczy się tylko to, co zaznaczysz</Trans>}
+      title={<Trans>Liczą się tylko Twoje odpowiedzi</Trans>}
       sentence={
-        <Trans>Kto w quizie zaznaczy to samo, dostanie ten sam wynik.</Trans>
+        <Trans>Na wyniki ma wpływ tylko to, co zdecydujesz w pytaniach.</Trans>
       }
     >
       <div className="grid gap-2 md:grid-cols-2 md:gap-4">

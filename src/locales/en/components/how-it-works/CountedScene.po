@@ -10,8 +10,11 @@ msgstr ""
 msgid "Cudze wyniki"
 msgstr "Other people’s results"
 
-msgid "Kto w quizie zaznaczy to samo, dostanie ten sam wynik."
-msgstr "Anyone who picks the same things in a quiz gets the same result."
+msgid "Liczą się tylko Twoje odpowiedzi"
+msgstr "Only your answers count"
+
+#~ msgid "Kto w quizie zaznaczy to samo, dostanie ten sam wynik."
+#~ msgstr "Anyone who picks the same things in a quiz gets the same result."
 
 msgid "Wiek"
 msgstr "Age"
@@ -22,8 +25,8 @@ msgstr "Doesn’t count"
 msgid "Odpowiedzi"
 msgstr "Answers"
 
-msgid "Liczy się tylko to, co zaznaczysz"
-msgstr "Only what you pick counts"
+#~ msgid "Liczy się tylko to, co zaznaczysz"
+#~ msgstr "Only what you pick counts"
 
 msgid "Konto"
 msgstr "Account"
@@ -33,6 +36,9 @@ msgstr "Town"
 
 msgid "Wykształcenie"
 msgstr "Education"
+
+msgid "Na wyniki ma wpływ tylko to, co zdecydujesz w pytaniach."
+msgstr "Only what you decide in the questions affects the results."
 
 msgid "Ważne tematy"
 msgstr "Important topics"

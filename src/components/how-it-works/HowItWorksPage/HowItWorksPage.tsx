@@ -12,12 +12,15 @@ import { HowItWorksClosing } from "../HowItWorksClosing/HowItWorksClosing";
 import { HowItWorksHero } from "../HowItWorksHero/HowItWorksHero";
 import { HowItWorksRules } from "../HowItWorksRules/HowItWorksRules";
 import { MatchScene } from "../MatchScene/MatchScene";
+import { OrientationScene } from "../OrientationScene/OrientationScene";
 import { PercentScene } from "../PercentScene/PercentScene";
 import { TopicScene } from "../TopicScene/TopicScene";
+import { WeightScene } from "../WeightScene/WeightScene";
 
-// How the algorithm works, on one small example quiz: the reader answers it
-// in the first scene, and every scene under it draws the next step of the
-// calculation from the same answers.
+// How the algorithm works, on one small example quiz. After what an
+// orientation and the weight of a topic are, the reader answers the quiz, and
+// every scene under it draws the next step of the calculation from the same
+// answers.
 export const HowItWorksPage = () => {
   const { i18n } = useLingui();
   const { own, shown, isOwn, answer, change, restart } = useHolidayAnswers();
@@ -26,7 +29,9 @@ export const HowItWorksPage = () => {
 
   return (
     <div className="mx-auto box-content flex max-w-300 flex-col gap-16 px-4 pt-4 pb-8 md:gap-28 md:pt-8 md:pb-24">
-      <HowItWorksHero orientations={quiz.orientations} />
+      <HowItWorksHero />
+      <OrientationScene orientations={quiz.orientations} />
+      <WeightScene quiz={quiz} />
       <AnswerScene
         quiz={quiz}
         answers={own}
