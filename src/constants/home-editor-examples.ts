@@ -182,7 +182,7 @@ export const HOME_EDITOR_EXAMPLES: Record<
   team: {
     id: "team",
     slug: "home-wolontariusz",
-    title: msg`Jaki z Ciebie wolontariusz?`,
+    title: msg`Jakim jesteś wolontariuszem?`,
     description: msg`Przykład: sześć osób z zespołu odpowiada na pytania, a ranking pokazuje, w czym każda jest najmocniejsza. Troje to Organizatorzy, a po jednej osobie: Opiekun, Ambasador i Ekspert.`,
     orientations: [
       {
