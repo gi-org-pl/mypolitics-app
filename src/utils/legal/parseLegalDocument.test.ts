@@ -49,8 +49,21 @@ describe("parseLegalDocument()", () => {
     it("renders the body as HTML, tables included", () => {
       expect(document.html).toContain("<p>Wstęp z <em>kursywą</em>.</p>");
       expect(document.html).toContain("<li>pierwszy</li>");
-      expect(document.html).toContain("<th>Cel</th>");
-      expect(document.html).toContain("<td>Logowanie</td>");
+      expect(document.html).toContain('<th role="columnheader">Cel</th>');
+      expect(document.html).toContain(">Logowanie</td>");
+    });
+
+    it("names the column of every value in a table", () => {
+      const { html } = parse(
+        '| Cel | *Dane* "i" czas |',
+        "| --- | --- |",
+        "| Konto | [Google](/privacy) |",
+      );
+
+      expect(html).toContain('<td role="cell" data-label="Cel">Konto</td>');
+      expect(html).toContain(
+        '<td role="cell" data-label="Dane &quot;i&quot; czas"><a href="/privacy">Google</a></td>',
+      );
     });
 
     it("gives every heading the anchor written at its end", () => {

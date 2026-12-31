@@ -4,6 +4,7 @@ import type { LegalDocumentData, LegalHeading } from "../../types/legal";
 import { legalFrontMatterSchema } from "./legalFrontMatterSchema";
 import { readFrontMatter } from "./readFrontMatter";
 import { readHeadingAnchors } from "./readHeadingAnchors";
+import { renderLegalTable } from "./renderLegalTable";
 
 // The title of the page is the document's one first-level heading, so the
 // body starts at the second level.
@@ -44,6 +45,7 @@ export const parseLegalDocument = (source: string): LegalDocumentData => {
 
         return `<h${depth} id="${id}">${html}</h${depth}>\n`;
       },
+      table: renderLegalTable,
     },
   });
 

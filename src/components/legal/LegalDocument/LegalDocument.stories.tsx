@@ -45,3 +45,11 @@ export const TermsMobile: Story = {
     viewport: { value: "mobile1" },
   },
 };
+
+// Its tables are laid out as blocks at this width.
+export const PrivacyMobile: Story = {
+  ...Privacy,
+  globals: {
+    viewport: { value: "mobile1" },
+  },
+};
