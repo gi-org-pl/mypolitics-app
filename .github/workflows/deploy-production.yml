@@ -28,6 +28,7 @@ jobs:
         env:
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
           GTM_ID: ${{ vars.PRODUCTION_GTM_ID }}
+          POSTHOG_KEY: ${{ vars.PRODUCTION_POSTHOG_KEY }}
         run: |
           if [ -z "$VITE_TURNSTILE_SITE_KEY" ]; then
             echo "::error::VITE_TURNSTILE_SITE_KEY is not set"
@@ -35,6 +36,10 @@ jobs:
           fi
           if [ -n "$GTM_ID" ] && ! [[ "$GTM_ID" =~ ^GTM-[A-Z0-9]+$ ]]; then
             echo "::error::PRODUCTION_GTM_ID is not the id of a Google Tag Manager container"
+            exit 1
+          fi
+          if [ -n "$POSTHOG_KEY" ] && ! [[ "$POSTHOG_KEY" =~ ^phc_[A-Za-z0-9]+$ ]]; then
+            echo "::error::PRODUCTION_POSTHOG_KEY is not the public key of a PostHog project"
             exit 1
           fi
 
@@ -86,6 +91,7 @@ jobs:
           VITE_SITE_URL: ${{ env.SITE_URL }}
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
           VITE_GTM_ID: ${{ vars.PRODUCTION_GTM_ID }}
+          VITE_POSTHOG_KEY: ${{ vars.PRODUCTION_POSTHOG_KEY }}
           VITE_QUIZ_LIST_MIN: ${{ vars.QUIZ_LIST_MIN || '20' }}
           VITE_EDITOR: "true"
 

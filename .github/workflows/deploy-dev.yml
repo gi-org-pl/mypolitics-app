@@ -131,6 +131,7 @@ jobs:
           VITE_API_URL: ${{ vars.DEV_API_URL }}
           VITE_RESULTS_EMAIL_URL: ${{ vars.DEV_RESULTS_EMAIL_URL }}
           VITE_ANSWER_COUNTS_URL: ${{ vars.DEV_ANSWER_COUNTS_URL }}
+          VITE_POSTHOG_KEY: ${{ vars.DEV_POSTHOG_KEY }}
           VITE_NOINDEX: "true"
           VITE_SITE_URL: ${{ env.SITE_URL }}
           # The public site key of the registration's captcha (Cloudflare

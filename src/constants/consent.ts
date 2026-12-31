@@ -8,7 +8,7 @@ export const CONSENT_STORAGE_KEY = "mypolitics:consent";
 // The version of the privacy policy a choice is made under. A choice made
 // under another version is asked for again. It follows `version` of the
 // privacy policy (`content/legal/privacy.pl.md`, #299).
-export const CONSENT_POLICY_VERSION = "1.1";
+export const CONSENT_POLICY_VERSION = "1.2";
 
 // How long a choice holds before the banner asks again.
 export const CONSENT_VALIDITY_MONTHS = 12;

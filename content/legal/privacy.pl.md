@@ -6,9 +6,10 @@
 
 title: Polityka prywatności
 description: Polityka prywatności myPolitics: jakie dane zbieramy, w jakim celu, jak je chronimy, jakie masz prawa i jakich plików cookies używamy.
-version: "1.1"
+version: "1.2"
 effectiveFrom: 2026-12-31
 lastUpdated: 2026-12-31
+history: 1.2 | 2026-12-31 | Dodano PostHog do odbiorców danych i do narzędzi uruchamianych po uzyskaniu zgody.
 history: 1.1 | 2026-12-31 | Opisano konta, logowanie przez Google, dane z quizów i badań, odbiorców danych, używane pliki cookies i narzędzia uruchamiane po uzyskaniu zgody; dodano zasady dotyczące reklam, treści partnerów i udostępniania statystyk, także instytucjom publicznym; usunięto zapisy o osobnej zgodzie na dane szczególne; jako kontakt w sprawach danych wskazano zarząd Fundacji; zaktualizowano adres UODO.
 history: 1.0 | 2026-12-05 | Treść przeniesiona z poprzedniej wersji serwisu; zaktualizowano adres Fundacji.
 
