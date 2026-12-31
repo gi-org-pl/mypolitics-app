@@ -171,6 +171,14 @@ export const WithFundingTag: Story = {
   },
 };
 
+// A published quiz the survey of a study is not offered in.
+export const WithoutResearchProbe: Story = {
+  args: {
+    ...toArgs("published-1"),
+    tags: ["history", "listing", "no-research-probe"],
+  },
+};
+
 // This quiz and another one are both tagged hero: the home page shows one.
 export const TwoHeroes: Story = {
   args: {
