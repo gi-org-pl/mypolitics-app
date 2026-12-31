@@ -21,9 +21,13 @@ const meta = {
     },
   },
   args: {
+    survey: quiz,
     quizName: "Quiz Name",
     onPrevious: fn(),
     onReset: fn(),
+  },
+  beforeEach: () => {
+    getSurveySessionStore(quiz).setState(createStartedSession(quiz, 3), true);
   },
 } satisfies Meta<typeof SurveyControls>;
 
@@ -79,14 +83,14 @@ export const NumberChange: Story = {
   },
 };
 
-export const ResetDialogOpen: Story = {
+export const OptionsOpen: Story = {
   args: {
     categoryName: "Światopogląd",
     questionsLeft: 11,
   },
   play: async ({ canvasElement }) => {
     await userEvent.click(
-      within(canvasElement).getByRole("button", { name: "Zacznij od nowa" }),
+      within(canvasElement).getByRole("button", { name: "Opcje" }),
     );
   },
 };
@@ -117,6 +121,7 @@ export const ResetDisabled: Story = {
     questionsLeft: 11,
     isResetDisabled: true,
   },
+  play: OptionsOpen.play,
 };
 
 export const BothDisabled: Story = {
@@ -137,17 +142,5 @@ export const ZeroLeft: Story = {
 export const EmptyQuizName: Story = {
   args: {
     quizName: "",
-  },
-};
-
-export const WithOptions: Story = {
-  args: {
-    survey: quiz,
-    quizName: "Nazwa quizu",
-    categoryName: "Światopogląd",
-    questionsLeft: 11,
-  },
-  beforeEach: () => {
-    getSurveySessionStore(quiz).setState(createStartedSession(quiz, 3), true);
   },
 };

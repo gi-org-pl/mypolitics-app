@@ -14,16 +14,21 @@ import { useIsSwipeOn } from "@/utils/survey/swipe/useIsSwipeOn";
 import { CheckpointsOption } from "./CheckpointsOption/CheckpointsOption";
 import { DemographicsOption } from "./DemographicsOption/DemographicsOption";
 import type { SurveyOptionsDialogProps } from "./SurveyOptionsDialog.types";
+import { ResetOption } from "./ResetOption/ResetOption";
 import { SwipeOption } from "./SwipeOption/SwipeOption";
 
 // The options of the quiz being taken, one block under another: a new option
-// is a new block. A change counts at once, so there is nothing to confirm.
+// is a new block, and starting the quiz over is the last. A change counts at
+// once, so there is nothing to confirm. The dialog closes before the quiz
+// starts over, so the screen can give the focus to its new start.
 export const SurveyOptionsDialog = ({
   hasCheckpoints,
   canSwipe,
   hasDemographics,
   areCheckpointsOn,
   onCheckpointsChange,
+  isResetDisabled,
+  onReset,
   onClose,
 }: SurveyOptionsDialogProps) => {
   const { t } = useLingui();
@@ -56,6 +61,13 @@ export const SurveyOptionsDialog = ({
             />
           )}
           {hasDemographics && <DemographicsOption />}
+          <ResetOption
+            isDisabled={isResetDisabled}
+            onReset={() => {
+              onClose();
+              onReset();
+            }}
+          />
         </div>
       </Modal>
     </DialogPortal>

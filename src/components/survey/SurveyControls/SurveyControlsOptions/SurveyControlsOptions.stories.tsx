@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { fn } from "storybook/test";
 
 import type { Survey, SurveySession } from "@/types/survey";
 import { forgetDemographics } from "@/utils/survey/remembered-demographics/forgetDemographics";
@@ -26,7 +27,7 @@ const shortQuiz = createSurvey({ id: "story-options-short" });
 const meta = {
   title: "Survey/SurveyControls/SurveyControlsOptions",
   component: SurveyControlsOptions,
-  args: { survey: longQuiz },
+  args: { survey: longQuiz, isResetDisabled: false, onReset: fn() },
 } satisfies Meta<typeof SurveyControlsOptions>;
 
 export default meta;
@@ -38,7 +39,7 @@ export const WithCheckpoints: Story = toStory(
   createStartedSession(longQuiz, 3),
 );
 
-export const WithoutOptions: Story = toStory(
+export const ResetOnly: Story = toStory(
   shortQuiz,
   createStartedSession(shortQuiz, 3),
 );

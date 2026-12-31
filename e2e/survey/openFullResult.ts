@@ -1,5 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 
+import { expectResetOff } from "./resetFromOptions";
+
 // Longer than the stay of the loader before the short card, 6 seconds.
 const LOADER_TIMEOUT_MS = 20_000;
 
@@ -16,11 +18,10 @@ export const expectShortResults = async (page: Page) => {
     page.getByRole("progressbar", { name: "Postęp quizu" }),
   ).toHaveCount(0);
 
-  for (const name of ["Poprzednie pytanie", "Zacznij od nowa"]) {
-    await expect(
-      main.getByRole("button", { name, exact: true }),
-    ).toBeDisabled();
-  }
+  await expect(
+    main.getByRole("button", { name: "Poprzednie pytanie", exact: true }),
+  ).toBeDisabled();
+  await expectResetOff(page, true);
 };
 
 // The step from the loader to the full result: the short card comes between.
