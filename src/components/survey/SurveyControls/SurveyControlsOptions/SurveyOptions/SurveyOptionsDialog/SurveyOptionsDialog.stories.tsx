@@ -8,7 +8,7 @@ import { COMPLETE_DEMOGRAPHICS } from "@/utils/vitest/survey/completeDemographic
 import { SurveyOptionsDialog } from "./SurveyOptionsDialog";
 
 const meta = {
-  title: "Survey/SurveyInfo/SurveyOptionsDialog",
+  title: "Survey/SurveyControls/SurveyOptionsDialog",
   component: SurveyOptionsDialog,
   args: {
     hasCheckpoints: true,
@@ -16,6 +16,8 @@ const meta = {
     hasDemographics: false,
     areCheckpointsOn: true,
     onCheckpointsChange: fn(),
+    isResetDisabled: false,
+    onReset: fn(),
     onClose: fn(),
   },
 } satisfies Meta<typeof SurveyOptionsDialog>;
@@ -49,6 +51,14 @@ export const AllOptions: Story = {
 export const DemographicsAlone: Story = {
   args: { hasCheckpoints: false, hasDemographics: true },
   beforeEach: rememberExample,
+};
+
+export const ResetOnly: Story = {
+  args: { hasCheckpoints: false },
+};
+
+export const NothingToReset: Story = {
+  args: { hasCheckpoints: false, isResetDisabled: true },
 };
 
 export const DemographicsRemoved: Story = {

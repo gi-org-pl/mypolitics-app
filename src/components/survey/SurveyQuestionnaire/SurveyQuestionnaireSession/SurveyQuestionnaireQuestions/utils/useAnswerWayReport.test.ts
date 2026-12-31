@@ -13,6 +13,9 @@ import { useAnswerWayReport } from "./useAnswerWayReport";
 vi.mock("@/utils/analytics/sendPosthogEvent", () => ({
   sendPosthogEvent: vi.fn(),
 }));
+vi.mock("@/utils/analytics/hasPosthogConsent", () => ({
+  hasPosthogConsent: () => true,
+}));
 
 describe("useAnswerWayReport()", () => {
   beforeEach(() => vi.mocked(sendPosthogEvent).mockClear());

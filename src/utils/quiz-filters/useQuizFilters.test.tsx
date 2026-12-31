@@ -13,6 +13,9 @@ import { useQuizFilters } from "./useQuizFilters";
 vi.mock("@/utils/analytics/sendPosthogEvent", () => ({
   sendPosthogEvent: vi.fn(),
 }));
+vi.mock("@/utils/analytics/hasPosthogConsent", () => ({
+  hasPosthogConsent: () => true,
+}));
 
 const render = (address: string) =>
   renderHook(() => ({ ...useQuizFilters(), location: useLocation() }), {

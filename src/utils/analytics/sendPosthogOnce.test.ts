@@ -1,9 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { hasPosthogConsent } from "./hasPosthogConsent";
 import { sendPosthogEvent } from "./sendPosthogEvent";
 import { sendPosthogOnce } from "./sendPosthogOnce";
 
 vi.mock("./sendPosthogEvent", () => ({ sendPosthogEvent: vi.fn() }));
+vi.mock("./hasPosthogConsent", () => ({
+  hasPosthogConsent: vi.fn(() => true),
+}));
 
 describe("sendPosthogOnce()", () => {
   beforeEach(() => vi.mocked(sendPosthogEvent).mockClear());
@@ -24,5 +28,14 @@ describe("sendPosthogOnce()", () => {
     sendPosthogOnce("draft-3", "editor_tab_opened", { tab: "basics" });
 
     expect(sendPosthogEvent).toHaveBeenCalledTimes(3);
+  });
+
+  it("does not count an event that happened without the consent", () => {
+    vi.mocked(hasPosthogConsent).mockReturnValueOnce(false);
+    sendPosthogOnce("draft-4", "editor_tab_opened", { tab: "basics" });
+    expect(sendPosthogEvent).not.toHaveBeenCalled();
+
+    sendPosthogOnce("draft-4", "editor_tab_opened", { tab: "basics" });
+    expect(sendPosthogEvent).toHaveBeenCalledOnce();
   });
 });
