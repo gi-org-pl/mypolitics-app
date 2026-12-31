@@ -205,9 +205,10 @@ export const emailCapture = createFixture(
 
 // The questions of a scale that says which step each answer is: on a phone
 // they are answered by swiping as well.
-const createSwipeFixture = (id: string) =>
+const createSwipeFixture = (id: string, done = 1) =>
   createFixture(
     createQuiz(id, {
+      averageFinishTime: 11,
       questions: padWithCopies(
         [
           createSwipeQuestion("swipe", {
@@ -219,10 +220,41 @@ const createSwipeFixture = (id: string) =>
         11,
       ),
     }),
-    (survey) => createStartedSession(survey, 1),
+    (survey) => createStartedSession(survey, done),
   );
 
 export const swipeRight = createSwipeFixture("swipe-right");
 export const swipeLeft = createSwipeFixture("swipe-left");
 export const swipeUp = createSwipeFixture("swipe-up");
+export const swipeDown = createSwipeFixture("swipe-down");
+export const swipeSlanted = createSwipeFixture("swipe-slanted");
+// The halfway card comes after the next of the eleven questions.
+export const swipeOnward = createSwipeFixture("swipe-onward", 5);
 export const swipeStill = createSwipeFixture("swipe-still");
+// The scale by its words alone, with an answer in the middle.
+export const swipeMiddleAnswer = createFixture(
+  createQuiz("swipe-middle-answer", {
+    averageFinishTime: 11,
+    questions: padWithCopies(
+      [
+        createSurveyQuestion(
+          "swipe-middle",
+          [
+            "Zdecydowanie się nie zgadzam",
+            "Raczej się nie zgadzam",
+            "Ani się zgadzam, ani nie zgadzam",
+            "Raczej się zgadzam",
+            "Zdecydowanie się zgadzam",
+          ],
+          {
+            answerType: "one-of-many",
+            categoryId: "foreign",
+            text: scaleQuestion.text,
+          },
+        ),
+      ],
+      11,
+    ),
+  }),
+  (survey) => createStartedSession(survey, 1),
+);

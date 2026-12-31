@@ -22,7 +22,7 @@ import { Footer } from "./components/shared/Footer/Footer";
 import { GlossaryProvider } from "./components/shared/GlossaryProvider/GlossaryProvider";
 import { Header } from "./components/shared/Header/Header";
 import { DEFAULT_LANGUAGE } from "./constants/common";
-import { SITE_NAME } from "./constants/document";
+import { REFERRER_POLICY, SITE_NAME } from "./constants/document";
 import { FONT_PRELOAD_LINKS } from "./constants/fonts";
 import { PAGE_FRAME_CLASS_NAME } from "./constants/layout";
 import { MOTION_SCRIPT } from "./constants/motion";
@@ -79,6 +79,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="referrer" content={REFERRER_POLICY} />
         <Meta />
         <link
           rel="icon"

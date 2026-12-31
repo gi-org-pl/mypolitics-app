@@ -62,6 +62,19 @@ describe("<SurveyPhaseActions />", () => {
     });
   });
 
+  describe("given a label of the quiet button", () => {
+    it("draws it with that label, and it does the same", () => {
+      const { onSkip } = renderActions({ skipLabel: "Nie" });
+
+      fireEvent.click(screen.getByRole("button", { name: "Nie" }));
+
+      expect(onSkip).toHaveBeenCalledOnce();
+      expect(
+        screen.queryByRole("button", { name: "Pomiń" }),
+      ).not.toBeInTheDocument();
+    });
+  });
+
   describe("given a step that cannot be skipped", () => {
     it("draws the main button alone", () => {
       renderActions({ onSkip: undefined });

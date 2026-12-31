@@ -16,9 +16,9 @@ describe("<SurveySwipeSides />", () => {
 
     expect(drawSwipeGlow).toHaveBeenCalledOnce();
 
-    const [[canvases, glows]] = vi.mocked(drawSwipeGlow).mock.calls;
+    const [[canvas, glows]] = vi.mocked(drawSwipeGlow).mock.calls;
 
-    expect([...canvases][0]).toBeInstanceOf(HTMLCanvasElement);
+    expect(canvas).toBeInstanceOf(HTMLCanvasElement);
     expect(glows.map(({ direction }) => direction)).toEqual(SWIPE_DIRECTIONS);
     expect(container).toBeEmptyDOMElement();
   });

@@ -77,7 +77,7 @@ describe("canReset()", () => {
   });
 
   describe("given the survey of a study after the questions", () => {
-    it("can reset on its offer and not in the middle of it", () => {
+    it("can reset on its offer and after it, and not in the middle of it", () => {
       const probe = { surveyId: "probe", isAccepted: true };
 
       expect(canReset({ ...onDemographics, phase: "probe-offer", probe })).toBe(
@@ -86,6 +86,9 @@ describe("canReset()", () => {
       expect(canReset({ ...onDemographics, phase: "probe", probe })).toBe(
         false,
       );
+      expect(
+        canReset({ ...onDemographics, phase: "demographics-check", probe }),
+      ).toBe(true);
     });
   });
 

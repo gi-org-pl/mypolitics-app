@@ -4,6 +4,7 @@ import { startWithDecidedConsent } from "../consent/startWithDecidedConsent";
 import { openPage } from "../layout/openPage";
 import { mockQuizBySlug } from "../survey/mockQuizBySlug";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
+import { mockStudyQuiz } from "./mockStudyQuiz";
 
 startWithDecidedConsent();
 
@@ -20,6 +21,9 @@ const getTitle = (page: Page, name: string) =>
 
 const PROGRAMME_QUIZ = "myPolitics Europa 3.0 – Jakiej Europy chcesz?";
 const PARTNER_QUIZ = "Witkacy bez tajemnic";
+const STUDY_QUIZ = "Moje poglądy obywatelskie";
+const STUDY_SLUG = "moje-poglady-obywatelskie";
+const STUDY_QUIZ_PATH = `/quizzes/${STUDY_SLUG}`;
 
 test.describe("Feature: The educational section", () => {
   test("Scenario: A teacher opens a quiz of the section from its card", async ({
@@ -131,8 +135,16 @@ test.describe("Feature: The educational section", () => {
     });
   });
 
-  test("Scenario: A young person learns about the survey", async ({ page }) => {
+  test("Scenario: A young person learns about the survey and opens its quiz", async ({
+    page,
+  }) => {
+    const participation = page.getByRole("region", { name: "Weź udział" });
+
     await test.step("Given a user is on the section's landing", async () => {
+      await mockSurveyApi(page);
+      await mockStudyQuiz(page);
+      await mockQuizBySlug(page, { slug: STUDY_SLUG, title: STUDY_QUIZ });
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await openPage(page, EDU_PATH);
     });
 
@@ -140,19 +152,34 @@ test.describe("Feature: The educational section", () => {
       await page.getByRole("link", { name: "Dowiedz się więcej" }).click();
     });
 
-    await test.step("Then they see what it studies and that it opens soon, with no way to take part yet", async () => {
+    await test.step("Then they see what it studies and what its report is made of", async () => {
       await expect(page).toHaveURL(SURVEY_PATH);
       await expect(getTitle(page, "Demokracja Młodych 2027")).toBeVisible();
       await expect(
         page.getByRole("region", { name: "Co badamy" }),
       ).toBeVisible();
-      await expect(page.getByText(/Ankieta rusza wkrótce/)).toBeVisible();
       await expect(
-        page.getByRole("region", { name: "Jak wziąć udział" }),
-      ).toHaveCount(0);
-      await expect(page.getByRole("link", { name: /Weź udział/ })).toHaveCount(
-        0,
-      );
+        page
+          .getByRole("region", { name: "Dane i raport" })
+          .getByText(/danych z innych quizów myPolitics/),
+      ).toBeVisible();
+    });
+
+    await test.step("Then the start at the top of the page leads to the survey's quiz", async () => {
+      await expect(
+        page.getByRole("main").getByRole("link", { name: "Weź udział" }),
+      ).toHaveAttribute("href", STUDY_QUIZ_PATH);
+    });
+
+    await test.step("When they open the quiz from its card", async () => {
+      await participation
+        .getByRole("link", { name: STUDY_QUIZ, exact: true })
+        .click();
+    });
+
+    await test.step("Then they are on the page of the survey's quiz", async () => {
+      await expect(page).toHaveURL(STUDY_QUIZ_PATH);
+      await expect(getTitle(page, STUDY_QUIZ)).toBeVisible();
     });
   });
 

@@ -1,8 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { loopingMotionStore } from "@/utils/looping-motion/loopingMotionStore";
-
 import { EXAMPLE_REST_MS } from "../HomeEditorPromo.constants";
 import { useExampleTour } from "./useExampleTour";
 
@@ -56,17 +54,6 @@ describe("useExampleTour()", () => {
       }
 
       expect(seen).toEqual(["commune", "class", "team", "friends", "commune"]);
-    });
-  });
-
-  describe("given a visitor who may want to stop the tour", () => {
-    it("is counted as looping movement, also while it stands still, until they end it", () => {
-      const { result } = renderTour(false);
-
-      expect(loopingMotionStore.count).toBe(1);
-
-      act(() => result.current.stop());
-      expect(loopingMotionStore.count).toBe(0);
     });
   });
 

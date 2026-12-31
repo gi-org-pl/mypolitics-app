@@ -31,6 +31,7 @@ export const getFittingPhase = (
       session.checkpointRecord.cardsShown.length > 0,
     "probe-offer": !isQuestionOpen,
     probe: !isQuestionOpen,
+    "demographics-check": !isQuestionOpen,
     demographics: !isQuestionOpen,
     "email-capture": !isQuestionOpen,
     "results-calculation": !isQuestionOpen,

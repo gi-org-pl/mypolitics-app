@@ -17,7 +17,7 @@ describe("<HolidayMatch />", () => {
       );
 
       expect(screen.getByRole("heading", { level: 3 })).toHaveTextContent(
-        "Taterniczka",
+        "Górołaz",
       );
       for (const percent of ["60%", "50%", "30%", "20%"]) {
         expect(screen.getByText(percent)).toBeInTheDocument();

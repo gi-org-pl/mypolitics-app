@@ -13,14 +13,14 @@ const renderBar = (pickedId?: string) => {
   renderWithI18n(
     <ul>
       <TopicBar
-        orientation={result.climber.orientation}
+        orientation={result.hiker.orientation}
         before={60}
         after={61.54}
         topics={getTopicShares(
           quiz,
           answers,
           pickedId ? [pickedId] : [],
-          "climber",
+          "hiker",
         )}
         pickedId={pickedId}
       />

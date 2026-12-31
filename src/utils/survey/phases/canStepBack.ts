@@ -5,6 +5,7 @@ import type { SurveySession } from "@/types/survey";
 export const canStepBack = (session: SurveySession): boolean =>
   session.phase === "probe-offer" ||
   session.phase === "probe" ||
+  session.phase === "demographics-check" ||
   session.phase === "demographics" ||
   session.phase === "email-capture" ||
   (session.phase === "questions" && session.entries.length > 0);

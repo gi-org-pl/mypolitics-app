@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
 import type { HomeEditorExampleId } from "@/types/home-editor-example";
-import { useLoopingMotion } from "@/utils/looping-motion/useLoopingMotion";
 
 import {
   EXAMPLE_REST_MS,
@@ -18,8 +17,6 @@ export const useExampleTour = (isActive: boolean) => {
   const [endedId, setEndedId] = useState<HomeEditorExampleId | null>(null);
   const [isTouring, setIsTouring] = useState(true);
   const isResting = isTouring && isActive && endedId === id;
-
-  useLoopingMotion(isTouring);
 
   useEffect(() => {
     if (!isResting) return;

@@ -1,5 +1,5 @@
 import type { SurveyAnswerKind } from "@/types/survey";
-import type { Spring, SwipeDirection } from "@/types/survey-swipe";
+import type { Spring, SwipeDirection, SwipeOffer } from "@/types/survey-swipe";
 
 // Answering by swiping: the card of the questionnaire goes to the side of an
 // answer. Agreement is right and up, disagreement left and down, and the
@@ -23,10 +23,21 @@ export const SWIPE_DIRECTIONS: readonly SwipeDirection[] = [
 // width of the screen.
 export const SWIPE_MEDIA_QUERY = "(pointer: coarse)";
 
-// The parts moved without drawing anything again: the card, and the picture of
-// the screen in it.
+// A question goes to every side; a card with nothing to answer only on, and
+// without a colour, for it says nothing.
+export const SWIPE_ANSWER_OFFER: SwipeOffer = {
+  directions: SWIPE_DIRECTIONS,
+  hasColor: true,
+};
+export const SWIPE_ONWARD_OFFER: SwipeOffer = {
+  directions: ["right"],
+  hasColor: false,
+};
+
+// The card, moved without drawing anything again, and the mark of a card that
+// can be swiped as it stands.
 export const SWIPE_CARD_ATTRIBUTE = "data-swipe-card";
-export const SWIPE_SCREEN_ATTRIBUTE = "data-swipe-screen";
+export const SWIPEABLE_ATTRIBUTE = "data-swipeable";
 
 // On the page while the demonstration is a still picture (reduced motion).
 export const SWIPE_STILL_ATTRIBUTE = "data-swipe-still";
@@ -49,25 +60,23 @@ export const SWIPE_SLOP_PX = 8;
 // back gesture of the browser.
 export const SWIPE_BACK_GESTURE_PX = 24;
 
-// How far (px) the edge of the card may be out of sight for a vertical drag to
+// How far (px) the edges of the card may be out of sight for a vertical drag to
 // be a swipe: the padding of the card.
 export const SWIPE_EDGE_TOLERANCE_PX = 24;
 
+// How long (ms) the page stands still before a vertical drag is a swipe again.
+export const SWIPE_SCROLL_REST_MS = 300;
+
 // The way to go for an answer: a share of the width of the card, within
-// limits (px), the same in every direction.
-export const SWIPE_THRESHOLD_SHARE = 0.25;
-export const SWIPE_THRESHOLD_LIMITS_PX = { min: 80, max: 110 } as const;
+// limits (px), the same in every direction. The answer is full there.
+export const SWIPE_THRESHOLD_SHARE = 0.2;
+export const SWIPE_THRESHOLD_LIMITS_PX = { min: 60, max: 88 } as const;
 
-// The share of the answer filled at the threshold. The rest fills when the
-// card leaves, or is dragged further.
-export const SWIPE_THRESHOLD_FILL = 0.7;
-
-// A flick: the speed of the finger counts as this much more way (ms of
-// movement), once the card has gone SWIPE_FLICK_MIN_PX. A finger on its way
-// back counts against it the same way. Vertically a flick counts for less,
-// for that is also how a page is scrolled.
-export const SWIPE_FLICK_MS = { x: 160, y: 80 } as const;
-export const SWIPE_FLICK_MIN_PX = { x: 24, y: 48 } as const;
+// A card is also thrown: by a finger this fast (px/s) towards the side, after
+// this share of the way. Vertically it takes more, for that is also how a page
+// is scrolled.
+export const SWIPE_THROW_SPEED = 500;
+export const SWIPE_THROW_FILL = { x: 0.5, y: 0.75 } as const;
 
 // The speed of the finger is that of its last moments (ms).
 export const SWIPE_VELOCITY_WINDOW_MS = 80;
@@ -76,7 +85,10 @@ export const SWIPE_VELOCITY_WINDOW_MS = 80;
 export const SWIPE_LEAN_DEG = 9;
 
 // How much of the way of the finger the card takes across its axis.
-export const SWIPE_CROSS_SHARE = 0.15;
+export const SWIPE_CROSS_SHARE = 0.3;
+
+// How much of it the card takes towards a side it cannot go to.
+export const SWIPE_CLOSED_SHARE = 0.3;
 
 export const SWIPE_BACK_SPRING: Spring = { stiffness: 380, damping: 23 };
 export const SWIPE_ARRIVAL_SPRING: Spring = { stiffness: 320, damping: 26 };
@@ -98,3 +110,19 @@ export const SWIPE_DEMO_DELAY_MS = 600;
 export const SWIPE_DEMO_REACH = 0.72;
 export const SWIPE_DEMO_OUT_MS = 380;
 export const SWIPE_DEMO_LEAN = 0.6;
+
+// A card that cannot be swiped shakes: when a finger has gone this far (px)
+// sideways, and this many times as far as up or down.
+export const SWIPE_REFUSAL_PX = 40;
+export const SWIPE_REFUSAL_SLANT = 2;
+
+// The places the shaking card goes through (px, first to where the finger
+// goes), and how long it takes. Without motion its outline shows instead.
+export const SWIPE_SHAKE_PX = [0, 8, -6, 4, -2, 0] as const;
+export const SWIPE_SHAKE_MS = 360;
+export const SWIPE_REFUSAL_OUTLINE = "var(--color-gi-dark-gray)";
+export const SWIPE_REFUSAL_OUTLINE_MS = 500;
+
+// Controls that are dragged themselves.
+export const SWIPE_FOREIGN_CONTROLS =
+  'input, select, textarea, [role="slider"], [draggable="true"], [contenteditable="true"]';

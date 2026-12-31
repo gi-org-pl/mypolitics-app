@@ -9,7 +9,7 @@ export const drawSwipeSides = (canvas: HTMLCanvasElement | null) => {
   if (!canvas) return;
 
   drawSwipeGlow(
-    [canvas],
+    canvas,
     SWIPE_DIRECTIONS.map((direction) => getStillSwipeGlow(direction, 1)),
   );
 };

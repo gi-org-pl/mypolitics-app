@@ -208,6 +208,7 @@ export type SurveyPhase =
   | "checkpoints"
   | "probe-offer" // the survey of a study is offered
   | "probe" // and is being taken
+  | "demographics-check" // are the remembered demographics still right
   | "demographics"
   | "email-capture"
   | "results-calculation"
@@ -227,6 +228,7 @@ export interface SurveyAnswerToDraw {
   id: string; // identifier of the possible answer
   label: string;
   kind: SurveyAnswerKind;
+  step?: SurveyAnswerKind; // the step of the scale it is, however it is drawn
 }
 
 export type DemographicsFieldId =
@@ -346,6 +348,7 @@ export interface SurveySessionApi {
   setCheckpointRecord: (record: SurveyCheckpointRecord) => void; // the record with a puzzle's reveal line in it
   setDemographics: (values: DemographicsValues) => void;
   fillDemographics: () => void; // the questions are done and nothing else comes first: go past the demographics when they are remembered
+  answerDemographicsCheck: (isConfirmed: boolean) => void; // true = the remembered demographics are still right, false = new ones are given
   leaveDemographics: (isGiven: boolean) => void; // true = the see-results button, false = the skip button
   setEmail: (email: SurveyEmail | null) => void;
   leaveEmailCapture: (isGiven: boolean) => void; // true = the send button, false = the skip button

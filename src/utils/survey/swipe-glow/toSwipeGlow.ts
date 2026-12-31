@@ -13,7 +13,7 @@ const MAX_SPEED = 8;
 // threshold sends a wave through it.
 export const toSwipeGlow = (
   direction: SwipeDirection,
-  { strength, place, surge, drift }: SwipeGlowState,
+  { strength, place, tilt, surge, drift }: SwipeGlowState,
 ): SwipeGlow => {
   const share = clamp(strength.position, 0, 1);
   const stretch =
@@ -27,6 +27,7 @@ export const toSwipeGlow = (
       (1 + Math.max(stretch, 0) + SWIPE_GLOW_SURGE_REACH * surge.position),
     place: place.position,
     width: 1 - 0.8 * Math.abs(stretch) + 0.2 * surge.position,
+    tilt: tilt.position,
     drift,
   };
 };

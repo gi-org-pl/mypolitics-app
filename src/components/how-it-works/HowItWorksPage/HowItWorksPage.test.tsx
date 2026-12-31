@@ -62,7 +62,7 @@ describe("<HowItWorksPage />", () => {
       renderPage();
 
       expect(screen.getAllByText("Przykładowe odpowiedzi")).toHaveLength(5);
-      expect(getMatch()).toBe("Taterniczka");
+      expect(getMatch()).toBe("Górołaz");
     });
   });
 
@@ -105,7 +105,7 @@ describe("<HowItWorksPage />", () => {
 
       fireEvent.click(screen.getByRole("button", { name: "Od nowa" }));
 
-      expect(getMatch()).toBe("Taterniczka");
+      expect(getMatch()).toBe("Górołaz");
       expect(screen.getAllByText("Przykładowe odpowiedzi")).toHaveLength(5);
     });
   });

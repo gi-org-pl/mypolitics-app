@@ -3,6 +3,8 @@ import { Trans, useLingui } from "@lingui/react/macro";
 
 import { AnimatedHeight } from "@/components/shared/AnimatedHeight/AnimatedHeight";
 import { SurveyShortcutButton } from "@/components/survey/SurveyShortcutButton/SurveyShortcutButton";
+import { SWIPE_ONWARD_OFFER } from "@/constants/survey-swipe";
+import { useCardSwipe } from "@/utils/survey/swipe/useCardSwipe";
 import { toSingleLine } from "@/utils/text/toSingleLine";
 
 import {
@@ -38,6 +40,9 @@ import { useTextFocus } from "./utils/useTextFocus";
 // animates nothing by itself: the card as a whole arrives and leaves with the
 // content of the screen.
 //
+// Where going on is all there is to do, the card is also swiped to the right
+// for it.
+//
 // The dashes of the panel are 8 px long and 8 px apart, which a CSS border
 // cannot be told, so the outline is a rectangle drawn over the panel, and the
 // 1 px it takes is part of the panel's 17 px padding.
@@ -56,12 +61,19 @@ export const SurveyCheckpoint = ({
   const statementText = toSingleLine(statement);
   const canDraw = hasContent(visual) && statementText !== "";
   const hasOptions = hasContent(options);
+  // A card with no options has no other way forward.
+  const canContinue = canDraw && (isContinueAvailable || !hasOptions);
   const { requestContinue, requestOptOut } = useCheckpointActions({
     canDraw,
     onContinue,
     onOptOut,
   });
   const textRef = useTextFocus(`${leadInText}\n${statementText}`);
+
+  useCardSwipe({
+    offer: canContinue ? SWIPE_ONWARD_OFFER : undefined,
+    onGone: requestContinue,
+  });
 
   if (!canDraw) return null;
 
@@ -98,8 +110,7 @@ export const SurveyCheckpoint = ({
           {hasOptions && <div className={OPTIONS_CLASS_NAME}>{options}</div>}
         </AnimatedHeight>
         <AnimatedHeight>
-          {/* A card with no options has no other way forward: the button stays. */}
-          {(isContinueAvailable || !hasOptions) && (
+          {canContinue && (
             <div className={CONTINUE_ROW_CLASS_NAME}>
               <SurveyShortcutButton
                 shortcut="ArrowRight"

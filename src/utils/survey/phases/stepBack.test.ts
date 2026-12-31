@@ -70,6 +70,16 @@ describe("stepBack()", () => {
       });
     });
 
+    it("leads to the survey that was taken from the question after it", () => {
+      const onCheck: SurveySession = {
+        ...onDemographics,
+        phase: "demographics-check",
+        probe: taken,
+      };
+
+      expect(stepBack(survey, onCheck)).toEqual({ ...onCheck, phase: "probe" });
+    });
+
     it("leads from the demographics to the offer that was declined", () => {
       expect(stepBack(survey, { ...onDemographics, probe: passed })).toEqual({
         ...onDemographics,

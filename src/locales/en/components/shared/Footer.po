@@ -7,11 +7,17 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+msgid "Cookies"
+msgstr "Cookies"
+
 msgid "Ustawienia cookies"
 msgstr "Cookie settings"
 
 msgid "Odwiedź nasz profil na LinkedIn"
 msgstr "Visit our LinkedIn profile"
+
+msgid "RODO"
+msgstr "GDPR"
 
 msgid "Edukacja"
 msgstr "Education"
@@ -19,8 +25,14 @@ msgstr "Education"
 msgid "Wznów ruch"
 msgstr "Resume motion"
 
+msgid "Stwórz quiz"
+msgstr "Create a quiz"
+
 msgid "Odwiedź nasz profil na Instagramie"
 msgstr "Visit our Instagram profile"
+
+msgid "Ustawienia"
+msgstr "Settings"
 
 #~ msgid "Odwiedź nasz profil na GitHub"
 #~ msgstr "Visit our GitHub profile"
@@ -34,8 +46,14 @@ msgstr "© {currentYear}"
 msgid "myPolitics"
 msgstr "myPolitics"
 
+msgid "Dokumenty"
+msgstr "Documents"
+
 msgid "Regulamin"
 msgstr "Terms"
+
+msgid "Kontakt"
+msgstr "Contact"
 
 msgid "Zatrzymaj ruch"
 msgstr "Stop motion"
@@ -55,11 +73,20 @@ msgstr "Generacja Innowacja"
 msgid "Odwiedź nasz profil na GitHubie"
 msgstr "Visit our GitHub profile"
 
+msgid "Fundacja"
+msgstr "Foundation"
+
+msgid "Quizy"
+msgstr "Quizzes"
+
 msgid "Odwiedź nasz profil na Telegramie"
 msgstr "Visit our Telegram profile"
 
 msgid "O nas"
 msgstr "About"
+
+msgid "Dane"
+msgstr "Data"
 
 msgid "Odwiedź nasz kanał na YouTube"
 msgstr "Visit our YouTube channel"

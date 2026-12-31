@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   type MetaArgs,
   useNavigate,
@@ -9,6 +10,7 @@ import { HeroAddressRedirect } from "@/components/quiz/HeroAddressRedirect/HeroA
 import { Error404 } from "@/components/shared/Error404/Error404";
 import { SurveyDebug } from "@/components/survey/SurveyDebug/SurveyDebug";
 import { SurveyInfo } from "@/components/survey/SurveyInfo/SurveyInfo";
+import { SurveyPageFrame } from "@/components/survey/SurveyPageFrame/SurveyPageFrame";
 import { SurveyQuestionnaire } from "@/components/survey/SurveyQuestionnaire/SurveyQuestionnaire";
 import { SITE_NAME } from "@/constants/document";
 import { PATHS } from "@/constants/paths";
@@ -64,6 +66,10 @@ export const meta = ({ matches }: MetaArgs) => getSurveyPageMeta(matches);
 // The heading of the page is the name of the quiz, for screen readers alone:
 // the questionnaire shows the name in its controls, and only in some phases.
 //
+// The marking of the programmes that paid for the quiz stands directly above
+// the footer, as on its landing page: that of the quiz answered now, which the
+// questionnaire names for its phase (`onFundingChange`).
+//
 // The spacing around the screen is the page's, and so is its width: one
 // centred column at every width, never wider than a comfortable line of text.
 // The column is `relative`: the debug panel is placed against it.
@@ -83,6 +89,7 @@ export default function SurveyPage() {
       ? getQuizAddress(load.survey)
       : undefined;
   const isTransitionAllowed = useIsPageTransitionAllowed();
+  const [fundingTags, setFundingTags] = useState<string[]>();
 
   useNewAttempt(
     load.status === SurveyLoadStatus.Ready ? load.survey : undefined,
@@ -121,7 +128,12 @@ export default function SurveyPage() {
   }
 
   return (
-    <div className={COLUMN_CLASS}>
+    <SurveyPageFrame
+      columnClassName={COLUMN_CLASS}
+      fundingTags={
+        load.status === SurveyLoadStatus.Ready ? fundingTags : undefined
+      }
+    >
       {load.status === SurveyLoadStatus.Ready && (
         <h1 className="sr-only">{load.survey.name ?? quizSlug}</h1>
       )}
@@ -138,6 +150,7 @@ export default function SurveyPage() {
             { viewTransition: isTransitionAllowed },
           );
         }}
+        onFundingChange={setFundingTags}
         onNewerVersionOpen={(surveyId) =>
           navigate(PATHS.survey(surveyId, searchParams), { replace: true })
         }
@@ -152,6 +165,6 @@ export default function SurveyPage() {
       {load.status === SurveyLoadStatus.Ready && (
         <SurveyDebug survey={load.survey} />
       )}
-    </div>
+    </SurveyPageFrame>
   );
 }

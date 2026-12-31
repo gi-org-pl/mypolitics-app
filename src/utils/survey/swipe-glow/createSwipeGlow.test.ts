@@ -16,7 +16,7 @@ const follow = (
   glow: SwipeGlowControl,
   direction: SwipeDirection = "right",
   point = { x: 0, y: 0 },
-) => glow.follow({ direction, strength: 0.8, point, isArmed: false });
+) => glow.follow({ direction, strength: 0.8, point, tilt: 0, isArmed: false });
 
 const getDrawn = () => vi.mocked(drawSwipeGlow).mock.lastCall?.[1] ?? [];
 
@@ -75,11 +75,33 @@ describe("createSwipeGlow()", () => {
       direction: "right",
       strength: 0.8,
       point: { x: 0, y: 0 },
+      tilt: 0,
       isArmed: true,
     });
     vi.advanceTimersByTime(SETTLED_MS);
 
     expect(getDrawn()[0].reach).toBeGreaterThan(reach);
+  });
+
+  it("leans over to where the finger is heading, without a jump", () => {
+    const glow = createSwipeGlow();
+    const slant = (tilt: number) =>
+      glow.follow({
+        direction: "right",
+        strength: 0.8,
+        point: { x: 0, y: 0 },
+        tilt,
+        isArmed: false,
+      });
+
+    slant(-1);
+    vi.advanceTimersByTime(SETTLED_MS);
+    slant(1);
+    vi.advanceTimersByTime(50);
+    expect(getDrawn()[0].tilt).toBeLessThan(0);
+
+    vi.advanceTimersByTime(SETTLED_MS);
+    expect(getDrawn()[0].tilt).toBeCloseTo(1, 1);
   });
 
   it("ebbs from the side that is left, and then from the page", () => {

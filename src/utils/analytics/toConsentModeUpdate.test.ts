@@ -15,12 +15,12 @@ describe("toConsentModeUpdate()", () => {
   });
 
   describe("given advertising allowed and analytics refused", () => {
-    it("grants the three advertising signals alone", () => {
+    it("grants the advertising signals, never ad personalisation", () => {
       expect(toConsentModeUpdate({ analytics: false, ads: true })).toEqual({
         analytics_storage: "denied",
         ad_storage: "granted",
         ad_user_data: "granted",
-        ad_personalization: "granted",
+        ad_personalization: "denied",
       });
     });
   });
