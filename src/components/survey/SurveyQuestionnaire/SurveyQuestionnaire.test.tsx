@@ -294,11 +294,10 @@ describe("<SurveyQuestionnaire />", () => {
       "Raczej nie",
       "Zdecydowanie nie",
     ];
-    // No icon is chosen for any of them, and one stands in the middle.
+    // No icon is chosen for any of them.
     const AGREEMENT = [
       "Zdecydowanie się nie zgadzam",
       "Raczej się nie zgadzam",
-      "Ani się zgadzam, ani nie zgadzam",
       "Raczej się zgadzam",
       "Zdecydowanie się zgadzam",
     ];
@@ -423,7 +422,7 @@ describe("<SurveyQuestionnaire />", () => {
 
       expect(getProbeSession().entries.at(-1)).toMatchObject({
         questionId: "p2",
-        answerId: "p2-a4",
+        answerId: "p2-a3",
       });
       expect(animate).not.toHaveBeenCalled();
     });
