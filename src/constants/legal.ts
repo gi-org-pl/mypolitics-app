@@ -46,7 +46,7 @@ export const LEGACY_LEGAL_ANCHORS: Record<string, string> = {
   "pelna-tresc": LEGAL_DOCUMENT_TEXT_ID,
   "cele-przetwarzania-danych": "purposes-of-processing",
   "jakie-dane-sa-gromadzone": "what-data-is-collected",
-  "czym-sa-specjalne-kategorie-danych": "special-categories-of-data",
+  "czym-sa-specjalne-kategorie-danych": "quiz-data",
   "jak-dbamy-o-informacje": "how-we-protect-information",
   "prawa-uzytkownika": "user-rights",
   "uzywane-pliki-cookies": "cookies-used",
