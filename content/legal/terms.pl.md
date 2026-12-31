@@ -1,48 +1,52 @@
 ---
 
-# Migrated from the "documents" entry of the legacy CMS
+# Version 1.0 came from the "documents" entry of the legacy CMS. Since 1.1 the text
 
-# (gql.mypolitics.pl, last changed there on 2023-09-17) word for word,
-
-# except the address of the foundation (owner, 2026-12-05).
+# describes this app. State as fact only what the app and its API do.
 
 title: Regulamin serwisu
 description: Regulamin serwisu myPolitics: zasady korzystania z serwisu, prawa i obowiązki użytkowników oraz Fundacji Generacja Innowacja.
-version: "1.0"
-effectiveFrom: 2026-12-05
-lastUpdated: 2026-12-05
+version: "1.1"
+effectiveFrom: 2026-12-31
+lastUpdated: 2026-12-31
+history: 1.1 | 2026-12-31 | Dodano zasady dotyczące kont, quizów tworzonych w edytorze i reklam w serwisie; usunięto opisy funkcji, których serwis nie ma.
 history: 1.0 | 2026-12-05 | Treść przeniesiona z poprzedniej wersji serwisu; zaktualizowano adres Fundacji.
 
-# The summary is a draft awaiting the owner's approval (#300). Not binding.
+# The summary is not binding (#300).
 
-summary: service | Kto prowadzi serwis | myPolitics prowadzi Fundacja Generacja Innowacja z Warszawy. Korzystanie z serwisu jest bezpłatne i dobrowolne. | general-terms
+summary: service | Kto prowadzi serwis | myPolitics prowadzi Fundacja Generacja Innowacja z Warszawy. Korzystanie z serwisu jest bezpłatne i dobrowolne. Mogą się w nim pojawiać oznaczone reklamy i treści partnerów. | general-terms
 summary: rules | Informacje, nie porady | Treści w serwisie to ogólne informacje, a nie porady dla konkretnej osoby. Za to, jak z nich korzystasz, odpowiadasz Ty. | general-provisions
 summary: forbidden | Czego nie wolno | Nie wolno publikować treści obraźliwych, wulgarnych, niezgodnych z prawem ani reklam, a także obciążać serwisu czy łamać jego zabezpieczeń. | communication-and-other-services
-summary: data | Twoje dane | Serwis zbiera niektóre dane o użytkownikach i zapisuje anonimowe informacje w plikach cookies. Szczegóły opisuje polityka prywatności. | data-collection-about-users
-summary: changes | Zmiany regulaminu | Regulamin może się zmienić. Zmiany obowiązują od publikacji, a dalsze korzystanie z serwisu oznacza ich akceptację. | changes-to-the-terms
+summary: data | Twoje dane | Serwis zapisuje informacje w plikach cookies i pamięci Twojej przeglądarki. Szczegóły opisuje polityka prywatności. | data-collection-about-users
+summary: changes | Zmiany regulaminu | Regulamin może się zmienić. Zmiany obowiązują od publikacji. Jeśli masz konto, poprosimy Cię o akceptację nowej wersji. | changes-to-the-terms
 summary: contact | Kontakt | W sprawach serwisu napisz na biuro@mypolitics.pl. | final-provisions
 ---
 
 ## I. Pojęcia ogólne {#general-terms}
 
 - Regulamin – niniejszy regulamin
-- Serwis – serwis internetowy "myPolitics", działających pod adresami https://mypolitics.pl i https://mypolitics.eu
+- Serwis – serwis internetowy "myPolitics", działający pod adresami https://mypolitics.pl i https://mypolitics.eu
 - Usługodawca – Fundacja Generacja Innowacja, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229, NIP 5214023308.
 - Usługobiorca – każda osoba fizyczna, uzyskująca dostęp do Serwisu i korzystająca z usług świadczonych za pośrednictwem Serwisu przez Usługodawcę.
-- Komunikacja Drogą Elektroniczną – Komunikacja pomiędzy stronami za pośrednictwem poczty elektronicznej (e-mail) oraz formularzy kontaktowych dostępnych na stronie www.
+- Komunikacja Drogą Elektroniczną – Komunikacja pomiędzy stronami za pośrednictwem poczty elektronicznej (e-mail).
 
 ## II. Postanowienia ogólne {#general-provisions}
 
 - Regulamin, określa zasady funkcjonowania i użytkowania Serwisu oraz określa zakres praw i obowiązków Usługobiorców i Usługodawcy związanych z użytkowaniem Serwisu.
-- Przedmiotem usług Usługodawcy jest udostępnienie nieodpłatnych narzędzi w postaci Serwisu, umożliwiających Usługobiorcom dostęp do treści w postaci wpisów, artykułów i materiałów audiowizualnych lub aplikacji internetowych i formularzy elektronicznych
-- Wszelkie ewentualne treści, artykuły i informacje zawierające cechy wskazówek lub porad publikowane na łamach Serwisu są jedynie ogólnym zbiorem informacji i nie są kierowane do poszczególnych Usługobiorców. Usługodawca nie ponosi odpowiedzialności za wykorzystanie ich przez Usługobiorców.
-- Usługobiorca bierze na siebie pełną odpowiedzialno za sposób wykorzystania materiałów udostępnianych w ramach Serwisu w tym za wykorzystanie ich zgodnie z obowiązującymi przepisami prawa.
+- Przedmiotem usług Usługodawcy jest udostępnienie nieodpłatnych narzędzi w postaci Serwisu, umożliwiających Usługobiorcom dostęp do quizów i ich wyników, edytora quizów oraz innych treści i aplikacji internetowych
+- Wszelkie ewentualne treści i informacje zawierające cechy wskazówek lub porad publikowane na łamach Serwisu są jedynie ogólnym zbiorem informacji i nie są kierowane do poszczególnych Usługobiorców. Usługodawca nie ponosi odpowiedzialności za wykorzystanie ich przez Usługobiorców.
+- Usługobiorca bierze na siebie pełną odpowiedzialność za sposób wykorzystania materiałów udostępnianych w ramach Serwisu w tym za wykorzystanie ich zgodnie z obowiązującymi przepisami prawa.
 - Usługodawca nie udziela żadnej gwarancji co do przydatności materiałów umieszczonych w Serwisie.
+- Usługodawca może wyświetlać w Serwisie reklamy, treści sponsorowane i treści partnerów, także za pośrednictwem sieci reklamowych. Są one oznaczone. Zasady wykorzystania danych do reklam opisuje [Polityka prywatności](/privacy).
 - Usługodawca nie ponosi odpowiedzialności z tytułu ewentualnych szkód poniesionych przez Usługobiorców Serwisu lub osoby trzecie w związku z korzystaniem z Serwisu. Wszelkie ryzyko związane z korzystaniem z Serwisu, a w szczególności z używaniem i wykorzystywaniem informacji umieszczonych w Serwisie, ponosi Usługobiorca korzystający z usług Serwisu.
 
 ## III. Warunki używania Serwisu {#terms-of-using-the-service}
 
 - Używanie Serwisu przez każdego z Usługobiorców jest nieodpłatne i dobrowolne.
+- Rozwiązywanie quizów i przeglądanie wyników nie wymaga konta. Konto jest potrzebne do zapisywania quizów na koncie i przesyłania ich do publikacji.
+- Konto może założyć osoba, która ukończyła 16 lat i zaakceptowała Regulamin oraz Politykę prywatności, podając adres e-mail i hasło albo logując się przez Google.
+- Usługodawca może zawiesić konto Usługobiorcy, który narusza Regulamin. Informuje o tym w wiadomości e-mail, a Usługobiorca może się z nim skontaktować w sprawie zawieszenia.
+- Usługobiorca może w każdej chwili zrezygnować z konta, pisząc na adres biuro@mypolitics.pl z adresu e-mail przypisanego do konta. Po usunięciu konta utworzone w nim quizy pozostają w Serwisie bez powiązania z kontem.
 - Usługobiorcy mają obowiązek zapoznania się z Regulaminem oraz pozostałymi dokumentami stanowiącymi jego integralną część i muszą zaakceptować w całości jego postanowienia w celu dalszego korzystania z Serwisu.
 - Usługobiorcy nie mogą wykorzystywać żadnych pozyskanych w Serwisie danych osobowych do celów marketingowych.
 - Wymagania techniczne korzystania z Serwisu:
@@ -64,10 +68,9 @@ summary: contact | Kontakt | W sprawach serwisu napisz na biuro@mypolitics.pl. |
 ## IV. Warunki komunikacji i świadczenia pozostałych usług w Serwisie {#communication-and-other-services}
 
 - Serwis udostępnia usługi i narzędzia umożliwiające Usługobiorcom interakcję z Serwisem w postaci:
-  - Formularz kontaktowy
-  - Komentowania wpisów i artykułów
-  - Publikowania własnych treści w postaci wpisów i artykułów
-  - Publikowanie własnych treści w postaci materiałów graficznych i multimedialnych
+  - Rozwiązywania quizów oraz przeglądania i porównywania ich wyników
+  - Tworzenia własnych quizów w edytorze
+  - Publikowania własnych quizów wraz z materiałami graficznymi po ich zaakceptowaniu przez Usługodawcę
 - Serwis udostępnia dane kontaktowe w postaci:
   - Adresu e-mail
 - W przypadku kontaktu Usługobiorcy z Usługodawcą, dane osobowe Usługobiorców będą przetwarzane zgodnie z "[Polityką Prywatności](/privacy)", stanowiącą integralną część Regulaminu.
@@ -81,7 +84,7 @@ summary: contact | Kontakt | W sprawach serwisu napisz na biuro@mypolitics.pl. |
 ## V. Gromadzenie danych o Usługobiorcach {#data-collection-about-users}
 
 - W celu prawidłowego świadczenia usług przez Serwis, zabezpieczenia prawnego interesu Usługodawcy oraz w celu zapewnienia zgodności działania Serwisu z obowiązującym prawem, Usługodawca za pośrednictwem Serwisu gromadzi i przetwarza niektóre dane o Użytkownikach.
-- W celu prawidłowego świadczenia usług, Serwis wykorzystuje i zapisuje niektóre anonimowe informacje o Usługobiorcy w plikach cookies.
+- W celu prawidłowego świadczenia usług, Serwis zapisuje informacje o Usługobiorcy, m.in. o zalogowaniu, postępie w quizie i podanych danych statystycznych, w plikach cookies i pamięci jego przeglądarki.
 - Zakres, cele, sposób oraz zasady przetwarzania danych dostępne są w „[Polityce prywatności](/privacy)„, stanowiącej integralną część Regulaminu.
 
 ## VI. Prawa autorskie {#copyright}
@@ -95,7 +98,7 @@ summary: contact | Kontakt | W sprawach serwisu napisz na biuro@mypolitics.pl. |
 
 - Wszelkie postanowienia Regulaminu mogą być w każdej chwili jednostronnie zmieniane przez Usługodawcę, bez podawania przyczyn.
 - Zmiany Regulaminu wchodzą w życie natychmiast po ich publikacji.
-- Traktuje się iż każdy Usługobiorca, kontynuując korzystanie z Serwisu po zmianie Regulaminu akceptuje go w całości.
+- Usługobiorca, który ma konto, akceptuje zmieniony Regulamin przy wejściu do edytora quizów lub ustawień konta. W pozostałych przypadkach traktuje się, iż Usługobiorca, kontynuując korzystanie z Serwisu po zmianie Regulaminu, akceptuje go w całości.
 
 ## VIII. Postanowienia końcowe {#final-provisions}
 
@@ -105,8 +108,6 @@ summary: contact | Kontakt | W sprawach serwisu napisz na biuro@mypolitics.pl. |
 - Usługodawca zastrzega sobie prawo do czasowego, całkowitego lub częściowego wyłączenia Serwisu w celu jego ulepszenia, dodawania usług lub przeprowadzania konserwacji, bez wcześniejszego uprzedzania o tym Usługobiorców.
 - Usługodawca zastrzega sobie prawo do wyłączenia Serwisu na stałe, bez wcześniejszego uprzedzania o tym Usługobiorców.
 - Usługodawca zastrzega sobie prawo do dokonania cesji w części lub w całości wszelkich swoich praw i obowiązków związanych z Serwisem, bez zgody i możliwości wyrażania jakichkolwiek sprzeciwów przez Usługobiorców.
-- Obowiązujące oraz poprzednie Regulaminy Serwisu znajduję się na tej podstronie pod aktualnym Regulaminem.
-- We wszelkich sprawach związanych z działalnością Serwisu należy skontaktować się z Usługodawcą korzystając z jednej z poniższych form kontaktu:
-  - Używając formularza kontaktowego dostępnego w Serwisie
-  - Wysyłając wiadomość na adres e-mail: biuro@mypolitics.pl
+- Lista wersji Regulaminu znajduje się na tej podstronie pod jego treścią. Poprzednie wersje Usługodawca udostępnia na prośbę.
+- We wszelkich sprawach związanych z działalnością Serwisu należy skontaktować się z Usługodawcą, wysyłając wiadomość na adres e-mail: biuro@mypolitics.pl
 - Kontakt przy użyciu wskazanych środków komunikacji wyłącznie w sprawach związanych z prowadzonym Serwisem.

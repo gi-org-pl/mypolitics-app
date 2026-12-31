@@ -1,30 +1,77 @@
 import { describe, expect, it } from "vitest";
 
+import {
+  CONSENT_POLICY_VERSION,
+  CONSENT_STORAGE_KEY,
+} from "@/constants/consent";
+import { DEBUG_STORAGE_KEY } from "@/constants/debug";
+import {
+  DRAFT_STORE_DB_NAME,
+  PUBLICATION_DB_NAME,
+  UNSAVED_EDIT_STORAGE_KEY_PREFIX,
+} from "@/constants/draft-store";
+import { EDITOR_LOCAL_NOTICE_STORAGE_KEY } from "@/constants/editor";
+import { MOTION_PAUSE_STORAGE_KEY } from "@/constants/motion";
 import { PATHS } from "@/constants/paths";
+import { RESEARCH_PROBE_HANDED_IN_STORAGE_KEY } from "@/constants/research-probe";
+import {
+  COMPARISON_STORAGE_KEY_PREFIX,
+  OWN_RESULTS_STORAGE_KEY,
+  STALE_CHUNK_RELOAD_STORAGE_KEY,
+  STORAGE_PROBE_KEY,
+  SWIPE_DEMO_SEEN_STORAGE_KEY,
+  SWIPE_OFF_STORAGE_KEY,
+  VIEW_VISIT_STORAGE_KEY_PREFIX,
+} from "@/constants/storage";
+import {
+  REMEMBERED_DEMOGRAPHICS_STORAGE_KEY,
+  SURVEY_HANDED_OVER_ANSWER_STORAGE_KEY,
+  SURVEY_SESSION_STORAGE_KEY,
+} from "@/constants/survey";
 import type { LegalDocumentKind } from "@/types/legal";
+import { SIGN_IN_RETURN_KEY } from "@/utils/auth/signInReturn";
 
 import { getLegalDocument } from "./getLegalDocument";
-import {
-  LEGACY_DOCUMENT_HTML,
-  OWNER_TEXT_EDITS,
-} from "./getLegalDocument.fixtures";
 
 const KINDS: LegalDocumentKind[] = ["terms", "privacy", "gdpr"];
 
-// The block elements and line breaks of HTML separate words, but add no text
-// of their own: a space goes in front of each before the text is read.
-const BLOCK_BOUNDARY =
-  /<(br|\/?(p|li|ul|ol|h\d|table|thead|tbody|tr|td|th|figure))\b[^>]*>/g;
+// What the version 1.0 said of the previous service and is not true of this
+// app: its cookies, its trackers, its hash, the old address of the office of
+// data protection, and features this app does not have.
+const UNTRUE_WORDS = [
+  "mypolitics-jwt",
+  "myp-respondent",
+  "Facebook Pixel",
+  "BCrypt",
+  "Stawki",
+  "Usuń konto",
+  "ormularz kontaktow",
+  "Komentowania",
+  "generacjainnowacja.pl",
+];
 
-const toWords = (html: string): string[] => {
-  const text =
-    new DOMParser().parseFromString(
-      html.replace(BLOCK_BOUNDARY, " $&"),
-      "text/html",
-    ).body.textContent ?? "";
-
-  return text.split(/[\s ]+/).filter(Boolean);
-};
+// The privacy policy names each of these; a prefix goes without its colon.
+const BROWSER_STORAGE_NAMES = [
+  CONSENT_STORAGE_KEY,
+  SURVEY_SESSION_STORAGE_KEY,
+  REMEMBERED_DEMOGRAPHICS_STORAGE_KEY,
+  SURVEY_HANDED_OVER_ANSWER_STORAGE_KEY,
+  OWN_RESULTS_STORAGE_KEY,
+  COMPARISON_STORAGE_KEY_PREFIX,
+  RESEARCH_PROBE_HANDED_IN_STORAGE_KEY,
+  SWIPE_OFF_STORAGE_KEY,
+  SWIPE_DEMO_SEEN_STORAGE_KEY,
+  MOTION_PAUSE_STORAGE_KEY,
+  DRAFT_STORE_DB_NAME,
+  PUBLICATION_DB_NAME,
+  UNSAVED_EDIT_STORAGE_KEY_PREFIX,
+  SIGN_IN_RETURN_KEY,
+  VIEW_VISIT_STORAGE_KEY_PREFIX,
+  EDITOR_LOCAL_NOTICE_STORAGE_KEY,
+  STALE_CHUNK_RELOAD_STORAGE_KEY,
+  STORAGE_PROBE_KEY,
+  DEBUG_STORAGE_KEY,
+].map((name) => name.replace(/:$/, ""));
 
 const toHrefs = (html: string): string[] =>
   [...new DOMParser().parseFromString(html, "text/html").links].map(
@@ -44,13 +91,10 @@ describe("getLegalDocument()", () => {
       );
     });
 
-    it("has the same words, in the same order, as the text of the legacy CMS, with the owner's edits", () => {
-      const edited = OWNER_TEXT_EDITS.reduce<string>(
-        (html, [from, to]) => html.replaceAll(from, to),
-        LEGACY_DOCUMENT_HTML[kind],
-      );
-
-      expect(toWords(document.html)).toEqual(toWords(edited));
+    it("says nothing that was true only of the previous service", () => {
+      for (const words of UNTRUE_WORDS) {
+        expect(document.html).not.toContain(words);
+      }
     });
 
     it("has the address of the foundation from gi.org.pl and no stray year", () => {
@@ -119,6 +163,24 @@ describe("getLegalDocument()", () => {
       expect(
         getLegalDocument("privacy").headings.map((heading) => heading.id),
       ).toContain("cookies-used");
+    });
+
+    it("names what the app keeps in the browser", () => {
+      const { html } = getLegalDocument("privacy");
+
+      for (const name of BROWSER_STORAGE_NAMES) expect(html).toContain(name);
+    });
+
+    it("has the version a cookie choice is made under", () => {
+      expect(getLegalDocument("privacy").version).toBe(CONSENT_POLICY_VERSION);
+    });
+  });
+
+  describe("given the page on how data is processed", () => {
+    it("has the text of the privacy policy", () => {
+      expect(getLegalDocument("gdpr").html).toBe(
+        getLegalDocument("privacy").html,
+      );
     });
   });
 
