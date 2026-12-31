@@ -2,7 +2,6 @@ import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { MOTION_PAUSE_STORAGE_KEY } from "@/constants/motion";
-import { loopingMotionStore } from "@/utils/looping-motion/loopingMotionStore";
 import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import { useExampleAdvance } from "./useExampleAdvance";
@@ -51,23 +50,6 @@ describe("useExampleAdvance()", () => {
       rerender({ isHeld: false });
       act(() => vi.advanceTimersByTime(1000));
       expect(result.current.index).toBe(1);
-    });
-  });
-
-  describe("given the way to stop the movement (WCAG 2.2.2)", () => {
-    it("asks for it until the person picks an example", () => {
-      const { result } = renderHook(() => useExampleAdvance(3, 1000, false));
-
-      expect(loopingMotionStore.count).toBe(1);
-
-      act(() => result.current.pick(1));
-      expect(loopingMotionStore.count).toBe(0);
-    });
-
-    it("does not ask for it with one example", () => {
-      renderHook(() => useExampleAdvance(1, 1000, false));
-
-      expect(loopingMotionStore.count).toBe(0);
     });
   });
 

@@ -29,6 +29,15 @@ describe("<FooterConsentButton />", () => {
       );
     });
 
+    it("shows a short label that its accessible name contains", () => {
+      renderWithConsent(<FooterConsentButton />, createConsentValue());
+
+      const button = screen.getByRole("button");
+
+      expect(button).toHaveTextContent("Cookies");
+      expect(button).toHaveAccessibleName(/cookies/i);
+    });
+
     it("is underlined under the pointer, as the links beside it", () => {
       renderWithConsent(<FooterConsentButton />, createConsentValue());
 

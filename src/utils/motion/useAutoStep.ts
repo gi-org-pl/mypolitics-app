@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 
-import { useLoopingMotion } from "@/utils/looping-motion/useLoopingMotion";
-
 import { useIsMotionReduced } from "./useIsMotionReduced";
 
 // A step that moves on by itself: 0, 1, ... up to `count - 1`, one step every
@@ -22,8 +20,6 @@ export const useAutoStep = (
   const [step, setStep] = useState(0);
 
   const isDone = step >= lastStep;
-
-  useLoopingMotion(restMs !== undefined && count > 1);
 
   useEffect(() => {
     if (isStill || isPaused || isDone) return;
