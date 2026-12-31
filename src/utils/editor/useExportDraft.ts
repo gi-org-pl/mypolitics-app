@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 
 import { exportDraft } from "@/services/draft-store/utils/exportDraft";
+import { sendFileDownloaded } from "@/utils/analytics/sendFileDownloaded";
 import { downloadTextFile } from "@/utils/file/downloadTextFile";
 
 import { useEditorDraft } from "./useEditorDraft";
@@ -14,5 +15,6 @@ export const useExportDraft = (): (() => Promise<void>) => {
     const { fileName, content } = await exportDraft(draft, store);
 
     downloadTextFile(fileName, content);
+    sendFileDownloaded("quiz-draft");
   }, [draft, store]);
 };

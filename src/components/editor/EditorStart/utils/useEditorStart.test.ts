@@ -2,10 +2,11 @@ import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { createElement, type ReactNode } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import type { QuizDraftStore } from "@/types/draft-store";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
 import {
   createAiDocument,
   toReplyText,
@@ -14,6 +15,10 @@ import { createReadySampleQuiz } from "@/utils/quiz-draft/sampleQuiz";
 
 import { COPY_PARTS } from "../EditorStart.constants";
 import { useEditorStart } from "./useEditorStart";
+
+vi.mock("@/utils/analytics/sendPosthogEvent", () => ({
+  sendPosthogEvent: vi.fn(),
+}));
 
 const wrapper = ({ children }: { children: ReactNode }) =>
   createElement(I18nProvider, { i18n }, children);
@@ -28,6 +33,8 @@ const renderStart = (store: QuizDraftStore = createMemoryDraftStore()) => {
 };
 
 describe("useEditorStart()", () => {
+  beforeEach(() => vi.mocked(sendPosthogEvent).mockClear());
+
   describe("given no way chosen", () => {
     it("has nothing to show or create, and creating does nothing", async () => {
       const store = createMemoryDraftStore();
@@ -111,6 +118,10 @@ describe("useEditorStart()", () => {
 
       expect(onCreated).toHaveBeenCalledWith(summary.id);
       expect(summary.title).toBe("Jakie miasto chcesz?");
+      expect(vi.mocked(sendPosthogEvent).mock.calls).toEqual([
+        ["editor_way_chosen", { way: "ai" }],
+        ["editor_draft_created", { way: "ai" }],
+      ]);
     });
 
     it("cannot create from a reply with problems", () => {
@@ -158,6 +169,10 @@ describe("useEditorStart()", () => {
       expect(result.current.isCreating).toBe(false);
       expect(result.current.canCreate).toBe(true);
       expect(onCreated).not.toHaveBeenCalled();
+      expect(sendPosthogEvent).toHaveBeenLastCalledWith("editor_failed", {
+        action: "create",
+        reason: "failed",
+      });
 
       act(() => result.current.setQuery("miasto"));
       expect(result.current.isFailed).toBe(true);

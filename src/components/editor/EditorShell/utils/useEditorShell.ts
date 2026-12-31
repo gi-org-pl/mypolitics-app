@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import type { QuizDraft } from "@/types/quiz-draft";
+import { sendPosthogOnce } from "@/utils/analytics/sendPosthogOnce";
 import { useEditorDraft } from "@/utils/editor/useEditorDraft";
 import { useEditorTab } from "@/utils/editor/useEditorTab";
 import { useExportDraft } from "@/utils/editor/useExportDraft";
@@ -37,6 +38,11 @@ export const useEditorShell = () => {
   const exportDraft = useExportDraft();
   const [tab, setTab] = useEditorTab();
   const { jump, pending } = useIssueJump(tab, setTab);
+
+  useEffect(() => {
+    sendPosthogOnce(draft.id, "editor_tab_opened", { tab });
+  }, [draft.id, tab]);
+
   const issues = useMemo(
     () => [...validateQuizDraft(draft), ...toReviewIssues(reviewProblems)],
     [draft, reviewProblems],

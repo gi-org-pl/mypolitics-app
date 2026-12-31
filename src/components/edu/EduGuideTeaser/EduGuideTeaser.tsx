@@ -7,6 +7,7 @@ import downloadIcon from "@/assets/icons/download.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { FORCED_COLORS_BORDER_CLASS_NAME } from "@/constants/forced-colors";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { sendFileDownloaded } from "@/utils/analytics/sendFileDownloaded";
 import { getEduFileLabel } from "@/utils/edu/getEduFileLabel";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
@@ -63,7 +64,11 @@ export const EduGuideTeaser = ({
           variant="primary"
           className={`h-13 w-full gap-3 pr-5.5 pl-6 text-base leading-none font-bold lg:w-auto lg:self-start lg:justify-self-start ${FORCED_COLORS_BORDER_CLASS_NAME} ${FOCUS_CLASS_NAME}`}
         >
-          <a href={guideFile.url} download>
+          <a
+            href={guideFile.url}
+            download
+            onClick={() => sendFileDownloaded(guideFile.id)}
+          >
             <Trans>Pobierz poradnik</Trans>
             <span className="font-normal">
               {getEduFileLabel(guideFile, i18n.locale)}

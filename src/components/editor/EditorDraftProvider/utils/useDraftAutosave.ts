@@ -26,6 +26,8 @@ import type {
   DraftSaveStatus,
 } from "@/types/editor";
 import type { QuizDraft } from "@/types/quiz-draft";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
+import { sendPosthogOnce } from "@/utils/analytics/sendPosthogOnce";
 import { AuthSessionContext } from "@/utils/auth/authSessionContext";
 import { useBeforePageLeave } from "@/utils/dom/useBeforePageLeave";
 
@@ -101,9 +103,15 @@ export const useDraftAutosave = (
           result.error === "conflict" ? "conflict" : "failed",
           result.error,
         );
+        sendPosthogOnce(toSave.id, "editor_failed", {
+          action: "save",
+          reason: result.error,
+        });
 
         return false;
       }
+
+      sendPosthogOnce(toSave.id, "editor_draft_saved", { place: "device" });
 
       // Another tab saved or removed the draft while this save was on its
       // way: the conflict stays until the draft is reloaded.
@@ -282,6 +290,10 @@ export const useDraftAutosave = (
       refreshAccount();
 
       if (!result.ok) {
+        sendPosthogEvent("editor_failed", {
+          action: action === "requestReview" ? "send" : "withdraw",
+          reason: result.error,
+        });
         if (result.problems) setReviewProblems(result.problems);
         if (result.error === "signed-out") void refreshSession?.();
 
@@ -306,6 +318,11 @@ export const useDraftAutosave = (
         revision: result.revision,
         status: action === "requestReview" ? "in_review" : "draft",
       };
+      sendPosthogEvent(
+        action === "requestReview"
+          ? "editor_quiz_sent"
+          : "editor_quiz_withdrawn",
+      );
       changeStatus("saved");
 
       const { review } = draftRef.current;
@@ -368,18 +385,25 @@ export const useDraftAutosave = (
       refreshAccount();
 
       if (!result.ok) {
+        sendPosthogEvent("editor_failed", {
+          action: "publish",
+          reason: result.error,
+        });
         if (result.error === "signed-out") void refreshSession?.();
 
         return result;
       }
 
+      const isPublished = PUBLISHED_PUBLICATION_STATUSES.includes(
+        result.status,
+      );
+
+      sendPosthogEvent(isPublished ? "quiz_published" : "editor_quiz_sent");
       revisionRef.current = result.revision;
       draftRef.current = {
         ...draftRef.current,
         revision: result.revision,
-        status: PUBLISHED_PUBLICATION_STATUSES.includes(result.status)
-          ? "approved"
-          : "in_review",
+        status: isPublished ? "approved" : "in_review",
       };
       setDraft(draftRef.current);
       changeStatus("saved");

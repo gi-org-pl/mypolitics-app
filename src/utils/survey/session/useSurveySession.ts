@@ -7,6 +7,8 @@ import type {
   SurveySessionActions,
   SurveySessionApi,
 } from "@/types/survey";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
+import { getQuizAddress } from "@/utils/quiz-slugs/getQuizAddress";
 import { confirmSessionCategories } from "@/utils/survey/categories/confirmSessionCategories";
 import { setSessionCategories } from "@/utils/survey/categories/setSessionCategories";
 import { skipSessionCategories } from "@/utils/survey/categories/skipSessionCategories";
@@ -74,7 +76,8 @@ import { resetSession } from "./resetSession";
 //
 // In a local run (`LocalSessionContext`) the session is the one of the store
 // the run was given, which is never written to the storage of the tab. It
-// neither uses the remembered demographics nor remembers any.
+// neither uses the remembered demographics nor remembers any, and what is done
+// in it is not told to analytics.
 export const useSurveySession = (survey: Survey): SurveySessionApi => {
   // The Zustand store of this quiz, and a subscription to the whole session.
   const localStore = use(LocalSessionContext);
@@ -84,8 +87,10 @@ export const useSurveySession = (survey: Survey): SurveySessionApi => {
     () => fitSession(survey, storedSession, SURVEY_SESSION_CONFIG),
     [survey, storedSession],
   );
-  const actions = useMemo<SurveySessionActions>(
-    () => ({
+  const actions = useMemo<SurveySessionActions>(() => {
+    const report = localStore ? () => {} : sendPosthogEvent;
+
+    return {
       setCategories: bindSessionAction(store, survey, setSessionCategories),
       confirmCategories: bindSessionAction(
         store,
@@ -98,16 +103,17 @@ export const useSurveySession = (survey: Survey): SurveySessionApi => {
       back: bindSessionAction(store, survey, stepBack),
       showCheckpoint: bindSessionAction(store, survey, showSessionCheckpoint),
       closeCheckpoint: bindSessionAction(store, survey, closeSessionCheckpoint),
-      turnCheckpointsOff: bindSessionAction(
-        store,
-        survey,
-        turnSessionCheckpointsOff,
-      ),
-      turnCheckpointsOn: bindSessionAction(
-        store,
-        survey,
-        turnSessionCheckpointsOn,
-      ),
+      turnCheckpointsOff: () => {
+        bindSessionAction(store, survey, turnSessionCheckpointsOff)();
+        report("quiz_setting_changed", {
+          setting: "checkpoints",
+          value: "off",
+        });
+      },
+      turnCheckpointsOn: () => {
+        bindSessionAction(store, survey, turnSessionCheckpointsOn)();
+        report("quiz_setting_changed", { setting: "checkpoints", value: "on" });
+      },
       setCheckpointRecord: bindSessionAction(
         store,
         survey,
@@ -155,18 +161,26 @@ export const useSurveySession = (survey: Survey): SurveySessionApi => {
         showSessionShortResults,
       ),
       offerProbe: bindSessionAction(store, survey, offerSessionProbe),
-      answerProbeOffer: bindSessionAction(
-        store,
-        survey,
-        withRememberedDemographics(answerSessionProbeOffer),
-      ),
+      answerProbeOffer: (isAccepted) => {
+        bindSessionAction(
+          store,
+          survey,
+          withRememberedDemographics(answerSessionProbeOffer),
+        )(isAccepted);
+        report("study_answered", {
+          choice: isAccepted ? "joined" : "declined",
+        });
+      },
       leaveProbe: bindSessionAction(store, survey, leaveProbeWithDemographics),
       dropProbe: bindSessionAction(
         store,
         survey,
         withRememberedDemographics(dropSessionProbe),
       ),
-      reset: bindSessionAction(store, survey, resetSession),
+      reset: () => {
+        bindSessionAction(store, survey, resetSession)();
+        report("quiz_restarted", { quiz: getQuizAddress(survey) });
+      },
       // Only the record goes. The session in memory stays, so the screen keeps
       // showing what it showed until the result takes its place.
       leave: () => {
@@ -176,9 +190,8 @@ export const useSurveySession = (survey: Survey): SurveySessionApi => {
       },
       // Nothing is carried over, the checkpoint opt-out included.
       startOver: () => store.setState(createSession(survey), true),
-    }),
-    [store, localStore, survey],
-  );
+    };
+  }, [store, localStore, survey]);
 
   return useMemo(() => ({ session, ...actions }), [session, actions]);
 };

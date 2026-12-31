@@ -1,6 +1,7 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { sendFileDownloaded } from "@/utils/analytics/sendFileDownloaded";
 import { downloadTextFile } from "@/utils/file/downloadTextFile";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
@@ -8,6 +9,10 @@ import { StartAiSkillButton } from "./StartAiSkillButton";
 
 vi.mock("@/utils/file/downloadTextFile", () => ({
   downloadTextFile: vi.fn(),
+}));
+
+vi.mock("@/utils/analytics/sendFileDownloaded", () => ({
+  sendFileDownloaded: vi.fn(),
 }));
 
 describe("<StartAiSkillButton />", () => {
@@ -32,6 +37,7 @@ describe("<StartAiSkillButton />", () => {
       expect(content).toMatch(/^---\nname: mypolitics-quiz\n/);
       expect(content.endsWith("---\n\n# Polecenie")).toBe(true);
       expect(type).toBe("text/markdown");
+      expect(sendFileDownloaded).toHaveBeenCalledExactlyOnceWith("ai-skill");
     });
   });
 });

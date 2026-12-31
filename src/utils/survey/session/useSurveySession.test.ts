@@ -8,6 +8,7 @@ import {
   type Survey,
   SurveyResultState,
 } from "@/types/survey";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
 import { readRememberedDemographics } from "@/utils/survey/remembered-demographics/readRememberedDemographics";
 import { rememberDemographics } from "@/utils/survey/remembered-demographics/rememberDemographics";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
@@ -19,6 +20,10 @@ import { getSessionStorageKey } from "./getSessionStorageKey";
 import { getSurveySessionStore } from "./getSurveySessionStore";
 import { LocalSessionContext } from "./localSessionContext";
 import { useSurveySession } from "./useSurveySession";
+
+vi.mock("@/utils/analytics/sendPosthogEvent", () => ({
+  sendPosthogEvent: vi.fn(),
+}));
 
 const COMPLETE: DemographicsValues = {
   age: "105",
@@ -43,6 +48,24 @@ describe("useSurveySession()", () => {
   afterEach(() => {
     vi.restoreAllMocks();
     localStorage.clear();
+    vi.mocked(sendPosthogEvent).mockClear();
+  });
+
+  describe("when an option of the quiz is used", () => {
+    it("tells analytics which and its new value, and of the new start", () => {
+      const survey = createQuiz();
+      const { result } = renderSession(survey);
+
+      act(() => result.current.turnCheckpointsOff());
+      act(() => result.current.turnCheckpointsOn());
+      act(() => result.current.reset());
+
+      expect(vi.mocked(sendPosthogEvent).mock.calls).toEqual([
+        ["quiz_setting_changed", { setting: "checkpoints", value: "off" }],
+        ["quiz_setting_changed", { setting: "checkpoints", value: "on" }],
+        ["quiz_restarted", { quiz: survey.id }],
+      ]);
+    });
   });
 
   describe("when the screen takes a quiz", () => {
@@ -347,6 +370,10 @@ describe("useSurveySession()", () => {
       expect(result.current.session.phase).toBe("probe-offer");
 
       act(() => result.current.answerProbeOffer(true));
+      expect(sendPosthogEvent).toHaveBeenCalledExactlyOnceWith(
+        "study_answered",
+        { choice: "joined" },
+      );
       expect(result.current.session.phase).toBe("probe");
 
       act(() => result.current.leaveProbe());
@@ -917,6 +944,18 @@ describe("useSurveySession()", () => {
         result.current.leaveDemographics(true);
       });
       expect(readRememberedDemographics()).toEqual(COMPLETE);
+    });
+
+    it("tells analytics nothing", () => {
+      const { result } = renderLocal(createQuiz());
+
+      act(() => {
+        result.current.turnCheckpointsOff();
+        result.current.answerProbeOffer(false);
+        result.current.reset();
+      });
+
+      expect(sendPosthogEvent).not.toHaveBeenCalled();
     });
 
     it("starts over in the same store", () => {

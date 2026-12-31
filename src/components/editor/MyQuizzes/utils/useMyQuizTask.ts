@@ -6,6 +6,7 @@ import type {
   MyQuizTaskKind,
   MyQuizTaskOutcome,
 } from "@/types/my-quizzes";
+import { reportMyQuizTask } from "@/utils/my-quizzes/reportMyQuizTask";
 
 // One task at a time on the author's quizzes - a copy, a duplicate, a status
 // change: while it runs its quiz says so and further presses wait; a task
@@ -32,6 +33,7 @@ export const useMyQuizTask = () => {
 
       isRunning.current = false;
       setBusy(undefined);
+      reportMyQuizTask(kind, outcome);
       if (outcome !== true) {
         setFailure({
           quizKey,

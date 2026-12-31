@@ -41,7 +41,12 @@ export const SurveyQuestionnaireAnswers = ({
         ref={listRef}
         role="group"
         aria-label={question.text}
-        onClick={(event) => !isGiven && isButtonPress(event) && onPress()}
+        onClick={(event) =>
+          !isGiven &&
+          isButtonPress(event) &&
+          // A click made by a key has no pointer behind it, so it counts none.
+          onPress(event.detail === 0 ? "keyboard" : "button")
+        }
         className="flex w-full flex-col gap-2"
       >
         {answers.map(({ id, label, kind, step }, index) => (

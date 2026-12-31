@@ -1,4 +1,18 @@
-import type { SignInMethod } from "@/types/auth";
+import type {
+  MfaSignInOutcome,
+  PasswordSignInOutcome,
+  RegisterOutcome,
+  SignInError,
+  SignInMethod,
+} from "@/types/auth";
+import type { AccountSyncState, DraftStoreError } from "@/types/draft-store";
+import type {
+  MyQuizFailureReason,
+  MyQuizTaskKind,
+  MyQuizzesImportProblem,
+} from "@/types/my-quizzes";
+import type { QuizDraftTab } from "@/types/quiz-draft";
+import type { QuizFilters } from "@/types/quiz-filters";
 
 // The events the app sends to analytics (README, "Analytics"). The names
 // follow the legacy app where the meaning is the same, so reports carry on.
@@ -35,7 +49,53 @@ export type PosthogEventName =
   | "quiz_started" // the first question of a quiz is on screen
   | "quiz_progress" // a part of the questions is answered
   | "quiz_abandoned" // a started quiz is left before its result
-  | "result_shared"; // a link that shares a result was copied
+  | "result_shared" // a link that shares a result was copied
+  | "quiz_setting_changed" // an option of the questionnaire was changed
+  | "quiz_restarted" // the answers were cleared to take the quiz from the start
+  | "answer_way_used" // a way of answering was used, once per way in a session
+  | "study_answered" // the offer to take part in the study was answered
+  | "quiz_list_filtered" // a quiz list was searched, narrowed or sorted
+  | "file_downloaded" // a material, the picture of a result or a quiz file was saved
+  | "editor_way_chosen" // a way to start a quiz was picked
+  | "editor_draft_created" // a quiz to edit came to be
+  | "editor_tab_opened" // a tab of the editor was opened, once per tab of a quiz
+  | "editor_draft_saved" // the first save of a quiz since the page was loaded
+  | "editor_quiz_sent" // a quiz went to review
+  | "editor_quiz_withdrawn" // a quiz was taken back from review
+  | "editor_failed" // something in the editor did not work
+  | "quiz_published" // a quiz or its new version is public
+  | "sign_in_failed" // a sign-in ended without an account
+  | "sign_up_failed"; // the API refused a registration form
+
+// The ways to answer a question.
+export type AnswerWay = "button" | "keyboard" | "swipe";
+
+// The ways a quiz to edit comes to be: the four of the start screen, and those
+// of the author's list.
+export type DraftWay =
+  | "blank"
+  | "copy"
+  | "ai"
+  | "file"
+  | "import"
+  | "new-version"
+  | "account-copy"
+  | "duplicate";
+
+// What was tried in the editor when it failed.
+export type EditorAction =
+  MyQuizTaskKind | "create" | "import" | "save" | "account-save" | "publish";
+
+// Why something failed, by the code the app has for it.
+export type FailureReason =
+  | MyQuizFailureReason
+  | DraftStoreError
+  | Extract<AccountSyncState, "offline" | "failed" | "conflict">
+  | MyQuizzesImportProblem
+  | SignInError["kind"]
+  | Exclude<PasswordSignInOutcome["kind"], "signed-in" | "mfa-required">
+  | Exclude<MfaSignInOutcome["kind"], "signed-in">
+  | Exclude<RegisterOutcome["kind"], "accepted">;
 
 // What an event for PostHog may carry; `toAllowedEvent` drops the rest.
 export interface PosthogEventParams extends AnalyticsEventParams {
@@ -45,6 +105,18 @@ export interface PosthogEventParams extends AnalyticsEventParams {
   // The last part answered before the quiz was left.
   last_percent?: QuizLastPercent;
   channel?: "link";
+  setting?: "checkpoints" | "swipe" | "saved-data";
+  value?: "on" | "off";
+  way?: AnswerWay | DraftWay;
+  choice?: "joined" | "declined";
+  // Which control of a quiz list, never what was typed or chosen in it.
+  filter?: keyof QuizFilters;
+  // A file of the app by its identifier, or the kind of one a person made.
+  file?: string;
+  tab?: QuizDraftTab;
+  place?: "device" | "account";
+  action?: EditorAction;
+  reason?: FailureReason;
 }
 
 // What the person allowed, as Google Consent Mode needs it: Google

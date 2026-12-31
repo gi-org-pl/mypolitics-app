@@ -2,6 +2,8 @@ import { useCallback, useState } from "react";
 
 import type { DraftImportResult } from "@/types/draft-file";
 import type { MyQuizzesImportFailure } from "@/types/my-quizzes";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
+import { toImportProblem } from "@/utils/my-quizzes/toImportProblem";
 
 import { groupImportFailures } from "./groupImportFailures";
 
@@ -24,12 +26,18 @@ export const useDraftImport = (
       setIsBatch(files.length > 1);
       setFailures([]);
       for (const file of files) {
-        results.push({
-          fileName: file.name,
-          result: await importFile(file).catch(
-            (): DraftImportResult => ({ ok: false, error: "storage" }),
-          ),
-        });
+        const result = await importFile(file).catch(
+          (): DraftImportResult => ({ ok: false, error: "storage" }),
+        );
+
+        results.push({ fileName: file.name, result });
+        if (result.ok)
+          sendPosthogEvent("editor_draft_created", { way: "import" });
+        else
+          sendPosthogEvent("editor_failed", {
+            action: "import",
+            reason: toImportProblem(result.error),
+          });
       }
 
       setIsImporting(false);

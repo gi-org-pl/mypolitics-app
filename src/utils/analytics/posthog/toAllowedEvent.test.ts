@@ -1,6 +1,9 @@
 import type { CaptureResult } from "posthog-js/dist/module.slim.no-external";
 import { describe, expect, it } from "vitest";
 
+import { EDU_DOWNLOADS } from "@/constants/edu";
+import { POSTHOG_FILES } from "@/constants/posthog";
+
 import { toAllowedEvent } from "./toAllowedEvent";
 
 const ID = "019b7000-1111-7222-8333-444455556666";
@@ -38,9 +41,23 @@ describe("toAllowedEvent()", () => {
         percent: 50,
         last_percent: 0,
         channel: "link",
+        setting: "checkpoints",
+        value: "off",
+        way: "new-version",
+        choice: "declined",
+        filter: "query",
+        file: "worksheet-eu",
+        tab: "results",
+        place: "account",
+        action: "account-save",
+        reason: "not-ready",
       };
 
       expect(read(allowed)).toEqual(allowed);
+    });
+
+    it("knows every material a person can download", () => {
+      for (const { id } of EDU_DOWNLOADS) expect(POSTHOG_FILES).toContain(id);
     });
 
     it("masks the address of a result, and drops its query", () => {
@@ -78,6 +95,10 @@ describe("toAllowedEvent()", () => {
       "axis",
       "gender",
       "question",
+      "query",
+      "fileName",
+      "draftId",
+      "surveyId",
     ])("drops %s", (key) => {
       expect(read({ [key]: "x" })).toEqual({ distinct_id: ID });
     });
@@ -105,6 +126,18 @@ describe("toAllowedEvent()", () => {
       ["method", "a@example.com"],
       ["percent", 42],
       ["channel", "https://mypolitics.pl/results/1"],
+      ["setting", "age"],
+      ["value", "male"],
+      ["way", "a@example.com"],
+      ["choice", "q1"],
+      ["filter", "aborcja"],
+      ["file", "Mój quiz.json"],
+      ["tab", ID],
+      ["place", "Gdańsk"],
+      ["action", "x"],
+      ["reason", "Tytuł jest za długi."],
+      ["reason", "suspended"],
+      ["reason", "mfa-enabled"],
       ["page_location", "a@example.com"],
       ["$session_id", "a@example.com"],
       ["$os", { name: "Windows" }],

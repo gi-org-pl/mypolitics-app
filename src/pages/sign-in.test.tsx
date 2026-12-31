@@ -5,6 +5,7 @@ import { createMemoryRouter, Link, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthSessionProvider } from "@/components/shared/AuthSessionProvider/AuthSessionProvider";
 import type { Account, AccountClient } from "@/types/auth";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
 import {
   peekSignInReturn,
   rememberSignInReturn,
@@ -19,6 +20,10 @@ import { mockResizeObserver } from "@/utils/vitest/mockResizeObserver";
 import SignInPage, { meta } from "./sign-in";
 
 vi.mock("@/utils/url/goToUrl", () => ({ goToUrl: vi.fn() }));
+
+vi.mock("@/utils/analytics/sendPosthogEvent", () => ({
+  sendPosthogEvent: vi.fn(),
+}));
 
 const HEADING = "Zaloguj się";
 
@@ -101,6 +106,10 @@ describe("SignInPage", () => {
 
       expect(await screen.findByRole("alert")).toHaveTextContent(
         "Logowanie przerwane",
+      );
+      expect(sendPosthogEvent).toHaveBeenCalledExactlyOnceWith(
+        "sign_in_failed",
+        { method: "google", reason: "cancelled" },
       );
       await vi.waitFor(() => expect(router.state.location.hash).toBe(""));
     });

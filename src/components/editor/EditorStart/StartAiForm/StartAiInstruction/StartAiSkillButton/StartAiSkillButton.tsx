@@ -5,6 +5,7 @@ import downloadIcon from "@/assets/icons/download.svg";
 import { AI_SKILL_FILE_NAME } from "@/constants/ai-authoring";
 import { QUIET_BUTTON_CLASS_NAME } from "@/constants/button";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { sendFileDownloaded } from "@/utils/analytics/sendFileDownloaded";
 import { downloadTextFile } from "@/utils/file/downloadTextFile";
 import { toAiSkill } from "@/utils/quiz-draft/ai/toAiSkill";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
@@ -20,13 +21,14 @@ export const StartAiSkillButton = ({
   <Button
     type="ghost"
     variant="primary"
-    onClick={() =>
+    onClick={() => {
       downloadTextFile(
         AI_SKILL_FILE_NAME,
         toAiSkill(instruction),
         "text/markdown",
-      )
-    }
+      );
+      sendFileDownloaded("ai-skill");
+    }}
     LeftIcon={
       <span
         aria-hidden="true"

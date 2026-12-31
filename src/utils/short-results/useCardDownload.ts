@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 
+import { sendFileDownloaded } from "@/utils/analytics/sendFileDownloaded";
 import { downloadBlob } from "@/utils/file/downloadBlob";
 
 interface CardDownload {
@@ -24,6 +25,7 @@ export const useCardDownload = (
 
     try {
       downloadBlob(fileName, await drawCard());
+      sendFileDownloaded("result-picture");
     } catch {
       setHasDownloadFailed(true);
     }

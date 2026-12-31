@@ -1,13 +1,18 @@
-import { screen, within } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { EDU_SCENARIOS } from "@/constants/edu";
 import { PATHS } from "@/constants/paths";
 import type { EduDownload } from "@/types/edu";
+import { sendFileDownloaded } from "@/utils/analytics/sendFileDownloaded";
 import { createMessage } from "@/utils/vitest/createMessage";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { EduGuideTeaser } from "./EduGuideTeaser";
+
+vi.mock("@/utils/analytics/sendFileDownloaded", () => ({
+  sendFileDownloaded: vi.fn(),
+}));
 
 const GUIDE_URL = "https://assets.mypolitics.pl/assets/library/edu/guide.pdf";
 
@@ -58,6 +63,10 @@ describe("<EduGuideTeaser />", () => {
       expect(link).toHaveAttribute("href", GUIDE_URL);
       expect(link).toHaveAttribute("download");
       expect(link).toHaveTextContent(/PDF, 21[,.]4 MB/);
+
+      fireEvent.click(link);
+
+      expect(sendFileDownloaded).toHaveBeenCalledExactlyOnceWith("guide");
     });
   });
 

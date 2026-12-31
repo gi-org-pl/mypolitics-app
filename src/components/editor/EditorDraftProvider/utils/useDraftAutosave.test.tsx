@@ -12,6 +12,8 @@ import type {
   QuizDraftStore,
 } from "@/types/draft-store";
 import type { QuizDraft } from "@/types/quiz-draft";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
+import { sendPosthogOnce } from "@/utils/analytics/sendPosthogOnce";
 import { AuthSessionContext } from "@/utils/auth/authSessionContext";
 import {
   createTestDraft,
@@ -23,6 +25,14 @@ import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 import { SessionWrapper } from "@/utils/vitest/auth/SessionWrapper";
 
 import { useDraftAutosave } from "./useDraftAutosave";
+
+vi.mock("@/utils/analytics/sendPosthogEvent", () => ({
+  sendPosthogEvent: vi.fn(),
+}));
+
+vi.mock("@/utils/analytics/sendPosthogOnce", () => ({
+  sendPosthogOnce: vi.fn(),
+}));
 
 const retitle =
   (title: string) =>
@@ -394,6 +404,11 @@ describe("useDraftAutosave()", () => {
         "failed",
         "storage",
       ]);
+      expect(sendPosthogOnce).toHaveBeenLastCalledWith(
+        DRAFT_ID,
+        "editor_failed",
+        { action: "save", reason: "storage" },
+      );
 
       refuse = false;
       await act(async () => {
@@ -496,6 +511,12 @@ describe("useDraftAutosave()", () => {
 
       const stored = await storedDraft(store);
       expect(sent).toBe(true);
+      expect(sendPosthogOnce).toHaveBeenLastCalledWith(
+        DRAFT_ID,
+        "editor_draft_saved",
+        { place: "device" },
+      );
+      expect(sendPosthogEvent).toHaveBeenLastCalledWith("editor_quiz_sent");
       expect(hook.result.current.draft.status).toBe("in_review");
       expect(hook.result.current.status).toBe("saved");
       expect([stored?.status, stored?.copies[0]?.value]).toEqual([
@@ -564,6 +585,9 @@ describe("useDraftAutosave()", () => {
       });
 
       expect(withdrawn).toBe(true);
+      expect(sendPosthogEvent).toHaveBeenLastCalledWith(
+        "editor_quiz_withdrawn",
+      );
       expect(save).not.toHaveBeenCalled();
       expect([
         hook.result.current.draft.status,
@@ -752,11 +776,11 @@ describe("useDraftAutosave()", () => {
     });
 
     it.each([
-      ["approved", "approved"],
-      ["in_review", "in_review"],
+      ["approved", "approved", "quiz_published"],
+      ["in_review", "in_review", "editor_quiz_sent"],
     ] as const)(
       "saves first, then gives a version %s the draft status %s",
-      async (status, expected) => {
+      async (status, expected, event) => {
         const store = createMemoryDraftStore();
 
         await store.create(createTestDraft());
@@ -783,6 +807,7 @@ describe("useDraftAutosave()", () => {
           "Powód",
         );
         expect(await storedTitle(store)).toBe("Nowa wersja");
+        expect(sendPosthogEvent).toHaveBeenLastCalledWith(event);
         expect(hook.result.current.draft.status).toBe(expected);
         expect(hook.result.current.status).toBe("saved");
       },
@@ -809,6 +834,10 @@ describe("useDraftAutosave()", () => {
       });
 
       expect(result).toEqual({ ok: false, error: "source-changed" });
+      expect(sendPosthogEvent).toHaveBeenLastCalledWith("editor_failed", {
+        action: "publish",
+        reason: "source-changed",
+      });
       expect(hook.result.current.draft.status).toBe("draft");
     });
 
@@ -907,6 +936,10 @@ describe("useDraftAutosave()", () => {
         });
 
         expect(sent).toBe(false);
+        expect(sendPosthogEvent).toHaveBeenLastCalledWith("editor_failed", {
+          action: "send",
+          reason: error,
+        });
         expect([
           hook.result.current.status,
           hook.result.current.error,

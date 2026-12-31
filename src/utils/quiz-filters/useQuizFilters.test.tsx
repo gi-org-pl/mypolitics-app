@@ -2,11 +2,17 @@ import { act, renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter, useLocation } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { DEFAULT_QUIZ_FILTERS } from "@/constants/quiz-filters";
 
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
+
 import { useQuizFilters } from "./useQuizFilters";
+
+vi.mock("@/utils/analytics/sendPosthogEvent", () => ({
+  sendPosthogEvent: vi.fn(),
+}));
 
 const render = (address: string) =>
   renderHook(() => ({ ...useQuizFilters(), location: useLocation() }), {
@@ -25,6 +31,20 @@ describe("useQuizFilters()", () => {
         query: "lata",
         resultKinds: ["party"],
       });
+    });
+  });
+
+  describe("when the same filter changes again", () => {
+    it("tells analytics which one it is, once, and never its value", () => {
+      const { result } = render("/");
+
+      act(() => result.current.changeFilters({ query: "abo" }));
+      act(() => result.current.changeFilters({ query: "aborcja" }));
+
+      expect(sendPosthogEvent).toHaveBeenCalledExactlyOnceWith(
+        "quiz_list_filtered",
+        { filter: "query" },
+      );
     });
   });
 

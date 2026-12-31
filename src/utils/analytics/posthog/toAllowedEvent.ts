@@ -1,10 +1,16 @@
 import type { BeforeSendFn } from "posthog-js/dist/module.slim.no-external";
 
 import {
+  POSTHOG_ACTIONS,
   POSTHOG_EVENTS,
+  POSTHOG_FILES,
+  POSTHOG_FILTERS,
   POSTHOG_ID_PATTERN,
   POSTHOG_LIBRARY_PROPERTIES,
   POSTHOG_QUIZ_PATTERN,
+  POSTHOG_REASONS,
+  POSTHOG_TABS,
+  POSTHOG_WAYS,
 } from "@/constants/posthog";
 
 import { toAnalyticsLocation } from "../toAnalyticsLocation";
@@ -15,6 +21,9 @@ const oneOf =
   (...allowed: unknown[]): Read =>
   (value) =>
     allowed.includes(value) ? value : undefined;
+
+const trueIn = (values: Record<string, boolean>): Read =>
+  oneOf(...Object.keys(values).filter((value) => values[value]));
 
 const matching =
   (pattern: RegExp): Read =>
@@ -37,6 +46,16 @@ const PROPERTIES: Record<string, Read> = {
   percent: oneOf(25, 50, 75),
   last_percent: oneOf(0, 25, 50, 75, 100),
   channel: oneOf("link"),
+  setting: oneOf("checkpoints", "swipe", "saved-data"),
+  value: oneOf("on", "off"),
+  way: trueIn(POSTHOG_WAYS),
+  choice: oneOf("joined", "declined"),
+  filter: trueIn(POSTHOG_FILTERS),
+  file: oneOf(...POSTHOG_FILES),
+  tab: trueIn(POSTHOG_TABS),
+  place: oneOf("device", "account"),
+  action: trueIn(POSTHOG_ACTIONS),
+  reason: trueIn(POSTHOG_REASONS),
 };
 
 // An event as it may leave the browser: one of the app's, with the properties

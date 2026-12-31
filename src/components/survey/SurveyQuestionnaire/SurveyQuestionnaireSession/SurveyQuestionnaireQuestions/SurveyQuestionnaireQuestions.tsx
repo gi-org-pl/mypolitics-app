@@ -5,6 +5,7 @@ import { getCurrentQuestion } from "@/utils/survey/questions/getCurrentQuestion"
 import { SurveyQuestionnaireAnswers } from "./SurveyQuestionnaireAnswers/SurveyQuestionnaireAnswers";
 import { SurveyQuestionSlide } from "./SurveyQuestionSlide/SurveyQuestionSlide";
 import { useAnswerSwipe } from "./utils/useAnswerSwipe";
+import { useAnswerWayReport } from "./utils/useAnswerWayReport";
 import { useHeldExplanation } from "./utils/useHeldExplanation";
 import { useQuestionActions } from "./utils/useQuestionActions";
 
@@ -31,9 +32,14 @@ export const SurveyQuestionnaireQuestions = ({
     question,
   );
 
+  const reportWay = useAnswerWayReport(survey, session.session);
+
   useAnswerSwipe({
     question: isHeld ? undefined : question,
-    lock,
+    lock: () => {
+      lock();
+      reportWay("swipe");
+    },
     onAnswer: answer,
   });
 
@@ -64,7 +70,10 @@ export const SurveyQuestionnaireQuestions = ({
       <AnimatedHeight>
         <SurveyQuestionnaireAnswers
           question={question}
-          onPress={lock}
+          onPress={(way) => {
+            lock();
+            reportWay(way);
+          }}
           givenAnswerId={givenAnswerId}
           onAnswer={isHeld ? give : answer}
           onSkip={skip}

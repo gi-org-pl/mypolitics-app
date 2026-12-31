@@ -4,6 +4,7 @@ import type { SignUpValues } from "@/components/account/SignUpForm/SignUpForm.ty
 import { ACCOUNT_TERMS_VERSION } from "@/constants/auth";
 import type { RegisterOutcome, SignUpError } from "@/types/auth";
 import { settleRequest } from "@/utils/account/request/settleRequest";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
 import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { toAccountLanguage } from "@/utils/auth/toAccountLanguage";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
@@ -61,6 +62,9 @@ export const useRegistration = () => {
       setState({ step: "sent", email: values.email, isResending: false });
       return;
     }
+
+    sendPosthogEvent("sign_up_failed", { reason: outcome.kind });
+
     const apiIssues =
       outcome.kind === "invalid"
         ? toApiIssues(outcome.fields, values)

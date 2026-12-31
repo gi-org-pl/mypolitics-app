@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import type { EditorDraftValue } from "@/types/editor";
 import type { QuizDraft } from "@/types/quiz-draft";
+import { sendPosthogOnce } from "@/utils/analytics/sendPosthogOnce";
 import { EditorDraftContext } from "@/utils/editor/editorDraftContext";
 import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
 
@@ -16,6 +17,10 @@ vi.mock("@/utils/editor/useExportDraft", () => {
 
   return { useExportDraft: () => exportDraft };
 });
+
+vi.mock("@/utils/analytics/sendPosthogOnce", () => ({
+  sendPosthogOnce: vi.fn(),
+}));
 
 const { useExportDraft } = await import("@/utils/editor/useExportDraft");
 
@@ -35,6 +40,11 @@ describe("useEditorShell", () => {
 
       expect(result.current.title).toBe("Jakie miasto chcesz?");
       expect(result.current.tab).toBe("questions");
+      expect(sendPosthogOnce).toHaveBeenLastCalledWith(
+        createTestDraft().id,
+        "editor_tab_opened",
+        { tab: "questions" },
+      );
       expect(result.current.isReadOnly).toBe(false);
       expect(result.current.blockingCount).toBe(
         result.current.issues.filter(({ blocking }) => blocking).length,

@@ -1,9 +1,14 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
 import { createTestDraft } from "@/utils/quiz-draft/quizDraft.fixtures";
 
 import { useDraftImport } from "./useDraftImport";
+
+vi.mock("@/utils/analytics/sendPosthogEvent", () => ({
+  sendPosthogEvent: vi.fn(),
+}));
 
 const FILE = new File(["{}"], "quiz.json", { type: "application/json" });
 
@@ -20,6 +25,10 @@ describe("useDraftImport()", () => {
       expect(importFile).toHaveBeenCalledWith(FILE);
       expect(result.current.failures).toEqual([]);
       expect(result.current.isImporting).toBe(false);
+      expect(sendPosthogEvent).toHaveBeenLastCalledWith(
+        "editor_draft_created",
+        { way: "import" },
+      );
     });
   });
 
@@ -106,6 +115,10 @@ describe("useDraftImport()", () => {
         { problem, fileNames: ["quiz.json"] },
       ]);
       expect(result.current.isBatch).toBe(false);
+      expect(sendPosthogEvent).toHaveBeenLastCalledWith("editor_failed", {
+        action: "import",
+        reason: problem,
+      });
     });
   });
 
