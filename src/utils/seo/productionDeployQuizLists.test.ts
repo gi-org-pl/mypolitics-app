@@ -4,10 +4,6 @@ import { describe, expect, it } from "vitest";
 
 import { QUIZ_LIST_TAGS } from "@/constants/quiz-list";
 
-// The deployment of production watches the quiz lists of the app by their
-// tags, which a shell script cannot import. This test reads the script, so
-// that a new tag that is missing there fails here.
-
 const SCRIPT = path.join(
   process.cwd(),
   "scripts/deploy/read-quiz-list-version.sh",

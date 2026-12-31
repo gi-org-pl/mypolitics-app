@@ -1,16 +1,10 @@
 name: deploy-production
 
-# Builds the app for https://mypolitics.pl and publishes it to the S3 bucket
-# that CloudFront serves: by hand from the Actions tab, and started by
-# rebuild-production.yml when the public quiz lists change. Whether
-# mypolitics.pl leads to CloudFront is decided by its DNS records, which this
-# workflow cannot change. What has to be set up outside this file is in the
-# README, under "Production".
 on:
   workflow_dispatch:
     inputs:
       ref:
-        description: "Branch, tag or commit to publish. live = the commit the site has now, built with today's quizzes. Empty: the branch the run is started on"
+        description: "Commit of main to publish. live = the commit the site has now, built with today's quizzes. Empty: the commit the run is started on"
         type: string
         default: ""
 
@@ -30,26 +24,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      # The app reads a missing variable as "off", so a build without the key of
-      # the captcha would only fail for the people who register.
       - name: Check the configuration
         env:
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+          GTM_ID: ${{ vars.PRODUCTION_GTM_ID }}
         run: |
           if [ -z "$VITE_TURNSTILE_SITE_KEY" ]; then
             echo "::error::VITE_TURNSTILE_SITE_KEY is not set"
+            exit 1
+          fi
+          if [ -n "$GTM_ID" ] && ! [[ "$GTM_ID" =~ ^GTM-[A-Z0-9]+$ ]]; then
+            echo "::error::PRODUCTION_GTM_ID is not the id of a Google Tag Manager container"
             exit 1
           fi
 
       - name: Checkout the scripts of the deployment
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
 
-      # The live commit is read here and not by whoever starts the run: a
-      # deployment this run waited for may have changed it. The lists are read
-      # before the build: a quiz published meanwhile is a change to the next
-      # check.
       - name: Find what to publish
         id: source
         env:
@@ -62,46 +56,39 @@ jobs:
               exit 1
             fi
           fi
+          sha="$(bash scripts/deploy/find-main-commit.sh "$REF")"
+          # Read before the build, so that a quiz published meanwhile is a change to the next check.
           version="$(bash scripts/deploy/read-quiz-list-version.sh)"
-          echo "ref=$REF" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Checkout what to publish
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ steps.source.outputs.ref }}
+          ref: ${{ steps.source.outputs.sha }}
           persist-credentials: false
 
       - name: Enable Corepack
         run: corepack enable
 
+      # No cache: every workflow that runs on main could write to it.
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.x
-          cache: yarn
-          cache-dependency-path: yarn.lock
 
       - name: Install dependencies
-        run: yarn install --frozen-lockfile --network-concurrency 1
+        run: yarn install --frozen-lockfile --ignore-scripts --network-concurrency 1
 
-      # The variables that are not here are off in production on purpose; the
-      # README says which and why.
       - name: Build
         run: yarn build
         env:
           VITE_SITE_URL: ${{ env.SITE_URL }}
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
           VITE_GTM_ID: ${{ vars.PRODUCTION_GTM_ID }}
-          # The build stops when the API lists fewer quizzes than this, so
-          # that a failed reading never takes the pages of quizzes off the
-          # site. It is below the number of quizzes, so that a few can be
-          # hidden without stopping the deployments.
           VITE_QUIZ_LIST_MIN: ${{ vars.QUIZ_LIST_MIN || '20' }}
           VITE_EDITOR: "true"
 
-      # Stops before anything is published when the build is not one of
-      # production: kept out of search engines or for another address.
       - name: Check the build
         working-directory: build/client
         run: |
@@ -112,7 +99,6 @@ jobs:
           grep -q '<loc>https://mypolitics.pl/quizzes</loc>' sitemap.xml
           grep -qx 'Sitemap: https://mypolitics.pl/sitemap.xml' robots.txt
 
-      # What rebuild-production.yml compares, and what "live" is read from.
       - name: Add the commit and the version of the quiz lists
         env:
           VERSION: ${{ steps.source.outputs.version }}
@@ -128,24 +114,20 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  # A job of its own, so that the packages the build runs never see the
-  # credentials of AWS.
+  # A job of its own, so that the packages of the build never see the credentials of AWS.
   publish:
     name: Publish to CloudFront
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      id-token: write # to take the role in AWS
+      id-token: write
     environment:
       name: production
       url: https://mypolitics.pl
     env:
       BUCKET: mypolitics-app-production
-      # From the outputs of mypolitics-app-iac.
       DISTRIBUTION_ID: ${{ vars.PRODUCTION_DISTRIBUTION_ID }}
-      # Browsers ask again on every visit; CloudFront keeps the file until the
-      # next deployment, a day at most.
       PAGE_CACHE: public, max-age=0, s-maxage=86400, must-revalidate
     steps:
       - name: Check the configuration
@@ -167,15 +149,12 @@ jobs:
           role-to-assume: arn:aws:iam::905418349549:role/mypolitics-app-github-deploy-production
           aws-region: eu-central-1
 
-      # The files of /assets/ have a hash in their names. They go first, so that
-      # no page ever names a file that is not there yet, and the old ones stay
-      # for the people who have an older page open.
+      # Before the pages, and never deleted: pages that are open still name the old files.
       - name: Upload the hashed files
         run: |
           aws s3 sync site/assets "s3://$BUCKET/assets" --no-progress --size-only \
             --cache-control "public, max-age=31536000, immutable"
 
-      # A text file does not name its encoding, so its header does.
       - name: Upload the pages
         run: |
           aws s3 sync site "s3://$BUCKET" --no-progress --cache-control "$PAGE_CACHE" \
