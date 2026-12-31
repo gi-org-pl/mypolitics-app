@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 
+import { POSTHOG_HOST } from "../../src/constants/posthog";
 import { openPage } from "../layout/openPage";
 import { mockAnalytics } from "./mockAnalytics";
 
@@ -12,8 +13,14 @@ test.describe("Feature: PostHog in a build without its project", () => {
     context,
   }) => {
     const requests: string[] = [];
+    const scripts: Promise<string>[] = [];
 
     page.on("request", (request) => requests.push(request.url()));
+    // The body of a script is gone when the page opened another one meanwhile.
+    page.on("response", (response) => {
+      if (response.request().resourceType() === "script" && response.ok())
+        scripts.push(response.text().catch(() => ""));
+    });
     await mockAnalytics(page);
 
     await test.step("Given a visitor accepts everything and goes on to the quizzes", async () => {
@@ -46,7 +53,14 @@ test.describe("Feature: PostHog in a build without its project", () => {
       ]);
       const cookies = (await context.cookies()).map(({ name }) => name);
 
-      expect(requests.filter((url) => /posthog/i.test(url))).toEqual([]);
+      expect(
+        requests.filter((url) => new URL(url).host.includes("posthog")),
+      ).toEqual([]);
+
+      const code = (await Promise.all(scripts)).filter(Boolean);
+
+      expect(code.length).toBeGreaterThan(0);
+      expect(code.filter((text) => text.includes(POSTHOG_HOST))).toEqual([]);
       expect(
         [...kept, ...cookies].filter((name) => /^(__)?ph_/.test(name)),
       ).toEqual([]);

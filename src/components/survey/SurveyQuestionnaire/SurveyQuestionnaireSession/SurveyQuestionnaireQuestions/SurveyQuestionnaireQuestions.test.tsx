@@ -17,6 +17,9 @@ import { SurveyQuestionnaireQuestions } from "./SurveyQuestionnaireQuestions";
 vi.mock("@/utils/analytics/sendPosthogEvent", () => ({
   sendPosthogEvent: vi.fn(),
 }));
+vi.mock("@/utils/analytics/hasPosthogConsent", () => ({
+  hasPosthogConsent: () => true,
+}));
 
 // The acknowledgement of an answer: it reports the press when it has played.
 const ACKNOWLEDGEMENT_MS = 300;
