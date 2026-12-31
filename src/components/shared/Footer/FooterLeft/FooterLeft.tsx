@@ -10,14 +10,15 @@ import { useIsHydrated } from "@/utils/router/useIsHydrated";
 // allows on screen (below that the logomark is used instead), and the
 // myPolitics logo is matched to it. Their width and height in the markup are
 // that size, in the proportion of each file, so the footer keeps their place
-// before they arrive. The row does not shrink: beside the long row of links
-// on a tablet the logos would give up their width.
+// before they arrive. The row does not shrink: beside the social profiles on
+// a tablet the logos would give up their width. The link of the GI logo
+// reaches 12 px past it on every side, so that a finger hits it.
 export const FooterLeft = () => {
   const isHydrated = useIsHydrated();
   const currentYear = new Date().getFullYear();
 
   return (
-    <div className="flex shrink-0 items-center justify-center gap-2 md:justify-start">
+    <div className="flex shrink-0 items-center gap-2 lg:h-8">
       {/* Prerendered pages carry the year of the build; the browser may be
           in a later one, which is not a hydration error. Hydration leaves
           the text of the page as it is, so the key puts a new element, with
@@ -42,7 +43,7 @@ export const FooterLeft = () => {
         href={PATHS.generacjaInnowacja}
         target="_blank"
         rel="noopener noreferrer"
-        className={`flex h-5 items-center transition-opacity duration-200 hover:opacity-70 motion-reduce:transition-none ${FOCUS_CLASS_NAME}`}
+        className={`relative flex h-5 items-center transition-opacity before:absolute before:-inset-3 duration-200 hover:opacity-70 motion-reduce:transition-none ${FOCUS_CLASS_NAME}`}
       >
         <img
           src={giLogo}

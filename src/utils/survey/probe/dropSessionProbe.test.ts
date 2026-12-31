@@ -15,8 +15,12 @@ const inPhase = (phase: SurveyPhase): SurveySession => ({
 });
 
 describe("dropSessionProbe()", () => {
-  describe("given the offer or the survey on screen", () => {
-    it.each(["probe-offer", "probe"] satisfies SurveyPhase[])(
+  describe("given the offer, the survey or the question after it on screen", () => {
+    it.each([
+      "probe-offer",
+      "probe",
+      "demographics-check",
+    ] satisfies SurveyPhase[])(
       "goes on from %s to the demographics with nothing offered",
       (phase) => {
         const session = dropSessionProbe(survey, inPhase(phase));

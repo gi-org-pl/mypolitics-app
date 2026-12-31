@@ -32,6 +32,7 @@ import {
   questionsLongStatement,
   swipeDown,
   swipeLeft,
+  swipeMiddleAnswer,
   swipeOnward,
   swipeRight,
   swipeSlanted,
@@ -182,6 +183,11 @@ export const SwipeDown: Story = {
 export const SwipeSlanted: Story = {
   ...toSwipeStory(swipeSlanted),
   play: ({ canvasElement }) => holdCard(canvasElement, { x: 90, y: -60 }),
+};
+
+export const SwipeMiddleAnswer: Story = {
+  ...toSwipeStory(swipeMiddleAnswer),
+  play: ({ canvasElement }) => holdCard(canvasElement, { x: 120, y: 12 }),
 };
 
 // There is nothing to answer, so no colour comes with the card.

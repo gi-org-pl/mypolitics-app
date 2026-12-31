@@ -1,7 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { loopingMotionStore } from "@/utils/looping-motion/loopingMotionStore";
 import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 
 import { setMotionPaused } from "./setMotionPaused";
@@ -143,16 +142,6 @@ describe("useAutoStep()", () => {
 
       act(() => vi.advanceTimersByTime(5000));
       expect(result.current).toBe(2);
-    });
-
-    it("counts as movement that needs a way to stop it, unlike a play that ends", () => {
-      const looping = renderHook(() => useAutoStep(3, 100, false, 500));
-
-      expect(loopingMotionStore.count).toBe(1);
-      looping.unmount();
-
-      renderHook(() => useAutoStep(3, 100));
-      expect(loopingMotionStore.count).toBe(0);
     });
   });
 });

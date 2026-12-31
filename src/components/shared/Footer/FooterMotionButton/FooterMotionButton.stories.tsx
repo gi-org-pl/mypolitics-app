@@ -1,0 +1,28 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+
+import { chooseMotion } from "@/utils/storybook/chooseMotion";
+
+import { FooterMotionButton } from "./FooterMotionButton";
+
+const meta = {
+  title: "Shared/Footer/FooterMotionButton",
+  component: FooterMotionButton,
+  decorators: [
+    (Story) => (
+      <div className="text-base leading-5 text-gi-primary">
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof FooterMotionButton>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+// The site moves: the button offers to stop it.
+export const Moving: Story = { beforeEach: () => chooseMotion(false) };
+
+// Nothing moves, because the person stopped it here or because their browser
+// asks for less movement: the button offers to start it.
+export const Stopped: Story = { beforeEach: () => chooseMotion(true) };

@@ -1,12 +1,22 @@
 import type { Page, Request } from "@playwright/test";
 
 // The container the e2e build is made with. Google Tag Manager is never
-// reached: the tests answer its address with an empty script.
+// reached: the tests answer its address with a script of their own.
 export const E2E_GTM_ID = "GTM-E2ETEST";
+
+// The Google Analytics tag the stand-in for the container adds to the page.
+export const E2E_GOOGLE_TAG_ID = "G-E2ETEST";
 
 const GTM_ADDRESS = "https://www.googletagmanager.com/**";
 
-// Stands in for Google Tag Manager and records every request to it.
+const CONTAINER_SCRIPT = `
+  const tag = document.createElement("script");
+  tag.src = "https://www.googletagmanager.com/gtag/js?id=${E2E_GOOGLE_TAG_ID}";
+  document.head.append(tag);
+`;
+
+// Stands in for Google Tag Manager, which only adds an empty Google Analytics
+// tag to the page, and records every request to it.
 export const mockAnalytics = async (page: Page) => {
   const requests: string[] = [];
 
@@ -16,11 +26,21 @@ export const mockAnalytics = async (page: Page) => {
     }
   });
   await page.route(GTM_ADDRESS, (route) =>
-    route.fulfill({ contentType: "text/javascript", body: "" }),
+    route.fulfill({
+      contentType: "text/javascript",
+      body: route.request().url().includes("/gtm.js") ? CONTAINER_SCRIPT : "",
+    }),
   );
 
   return requests;
 };
+
+// Whether the Google Analytics tag of the page is switched off.
+export const readIsTagDisabled = (page: Page) =>
+  page.evaluate(
+    (key) => Reflect.get(window, key) === true,
+    `ga-disable-${E2E_GOOGLE_TAG_ID}`,
+  );
 
 // The events the app put on the queue of Google Tag Manager, by name.
 export const readEvents = (page: Page) =>

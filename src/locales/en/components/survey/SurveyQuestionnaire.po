@@ -10,6 +10,9 @@ msgstr ""
 msgid "Dalej"
 msgstr "Continue"
 
+msgid "Nie, podam nowe"
+msgstr "No, I'll give new ones"
+
 msgid "Wczytywanie quizu"
 msgstr "Loading the quiz"
 
@@ -108,6 +111,9 @@ msgstr "Looking for your quadrant"
 
 #~ msgid "Mężczyzna"
 #~ msgstr "Man"
+
+msgid "Tak, to moje dane"
+msgstr "Yes, these are mine"
 
 #~ msgid "Średnie"
 #~ msgstr "Secondary"
