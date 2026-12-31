@@ -2,7 +2,9 @@
 // app is built, so each element is styled from the container. The text keeps
 // to about 70 characters a line; a long address breaks instead of making the
 // page scroll sideways. A heading leaves a little room above it when its
-// anchor brings it to the top of the window. The links get the keyboard
+// anchor brings it to the top of the window. In a narrow window each row of a
+// table is a block with the names of the columns above the values, because
+// three columns of long words do not fit there. The links get the keyboard
 // outline of the app (`FOCUS_CLASS_NAME`), written out for the links inside,
 // so that Tailwind finds every class.
 export const LEGAL_DOCUMENT_BODY_CLASS_NAME = [
@@ -19,4 +21,8 @@ export const LEGAL_DOCUMENT_BODY_CLASS_NAME = [
   "[&_table]:my-4 [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_table]:leading-normal",
   "[&_th]:border [&_th]:border-[#d4e1e4] [&_th]:bg-gi-light-gray [&_th]:p-2 [&_th]:text-left [&_th]:align-top [&_th]:font-bold",
   "[&_td]:border [&_td]:border-[#d4e1e4] [&_td]:p-2 [&_td]:align-top",
+  "max-md:[&_table]:block max-md:[&_tbody]:block max-md:[&_thead]:sr-only",
+  "max-md:[&_tbody_tr]:mb-3 max-md:[&_tbody_tr]:block max-md:[&_tbody_tr]:border max-md:[&_tbody_tr]:border-[#d4e1e4]",
+  "max-md:[&_td]:block max-md:[&_td]:border-0 max-md:[&_td:first-child]:bg-gi-light-gray max-md:[&_td:first-child]:font-bold",
+  "max-md:[&_td:not(:first-child)]:before:block max-md:[&_td:not(:first-child)]:before:font-bold max-md:[&_td:not(:first-child)]:before:content-[attr(data-label)_/_'']",
 ].join(" ");
