@@ -7,21 +7,24 @@ import type { SurveyControlsOptionsProps } from "../SurveyControls.types";
 import { SurveyOptions } from "./SurveyOptions/SurveyOptions";
 import { useHadRememberedDemographics } from "./utils/useHadRememberedDemographics";
 
-// The button of the quiz options, where the session still has questions to
-// come: the checkpoints, unless the quiz is too short to have one, answering
-// by swiping where the quiz and the device have it, and the demographics once
-// the browser remembers them. A quiz with none of these has no button.
+// The button of the settings of the quiz: always there, since it is the one
+// way to start the quiz over. The options of the quiz are in its dialog while
+// questions are still to come - the checkpoints, unless the quiz is too short
+// to have one, answering by swiping where the quiz and the device have it,
+// and the demographics once the browser remembers them - and starting over is
+// in it at every step, left to the slider to refuse where there is nothing to
+// start over from.
 export const SurveyControlsOptions = ({
   survey,
+  isResetDisabled,
+  onReset,
 }: SurveyControlsOptionsProps) => {
   const { session, turnCheckpointsOn, turnCheckpointsOff } =
     useSurveySession(survey);
-  const hasCheckpoints = canHaveCheckpoints(survey);
-  const canSwipe = useCanSwipe(survey);
-  const hasDemographics = useHadRememberedDemographics();
-
-  if (!INFO_PHASES.includes(session.phase)) return null;
-  if (!hasCheckpoints && !canSwipe && !hasDemographics) return null;
+  const isAsking = INFO_PHASES.includes(session.phase);
+  const hasCheckpoints = isAsking && canHaveCheckpoints(survey);
+  const canSwipe = useCanSwipe(survey) && isAsking;
+  const hasDemographics = useHadRememberedDemographics() && isAsking;
 
   return (
     <SurveyOptions
@@ -32,6 +35,8 @@ export const SurveyControlsOptions = ({
       onCheckpointsChange={(areOn) =>
         areOn ? turnCheckpointsOn() : turnCheckpointsOff()
       }
+      isResetDisabled={isResetDisabled}
+      onReset={onReset}
     />
   );
 };

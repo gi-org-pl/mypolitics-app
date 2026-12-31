@@ -7,6 +7,7 @@ import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionSt
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createNineQuestionSurvey } from "@/utils/vitest/survey/createNineQuestionSurvey";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
+import { startOverFromOptions } from "@/utils/vitest/survey/startOverFromOptions";
 
 import { SurveyQuestionnaireSession } from "./SurveyQuestionnaireSession";
 import { CONTENT_CHANGE_MS } from "./SurveyQuestionnaireSession.constants";
@@ -76,6 +77,9 @@ const expectHalfwayCard = () => {
   );
   expect(screen.queryByText(SIXTH_STATEMENT)).not.toBeInTheDocument();
 };
+
+// The dialog of the options is a chunk of its own; its first load takes a while.
+vi.setConfig({ testTimeout: 20_000 });
 
 describe("<SurveyQuestionnaireSession /> - the halfway card", () => {
   beforeEach(() => {
@@ -177,13 +181,12 @@ describe("<SurveyQuestionnaireSession /> - the halfway card", () => {
   });
 
   describe("when the quiz is reset after the card and five questions are answered again", () => {
-    it("shows the card again", () => {
+    it("shows the card again", async () => {
       const { getSession } = renderScreen();
 
       answerQuestion();
       press(CONTINUE);
-      fireEvent.click(getButton("Zacznij od nowa"));
-      press("Resetuj quiz");
+      await startOverFromOptions();
 
       expect(getSession()).toMatchObject({
         phase: "questions",

@@ -5,4 +5,6 @@ export interface SurveyOptionsProps {
   hasDemographics: boolean;
   areCheckpointsOn: boolean;
   onCheckpointsChange: (areOn: boolean) => void;
+  isResetDisabled: boolean; // nothing to start over from yet, or not on offer
+  onReset: () => void;
 }
