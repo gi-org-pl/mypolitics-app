@@ -1,6 +1,9 @@
 import { test } from "@playwright/test";
 
-import { CONSENT_STORAGE_KEY } from "../../src/constants/consent";
+import {
+  CONSENT_OPTIONAL_CATEGORIES,
+  CONSENT_STORAGE_KEY,
+} from "../../src/constants/consent";
 import { createDecidedConsent } from "./createDecidedConsent";
 
 // Starts every scenario of the calling spec in a browser that has already
@@ -18,7 +21,11 @@ export const startWithDecidedConsent = () => {
             localStorage: [
               {
                 name: CONSENT_STORAGE_KEY,
-                value: createDecidedConsent(),
+                // The e2e build has a PostHog project (playwright.config.ts).
+                value: createDecidedConsent([
+                  ...CONSENT_OPTIONAL_CATEGORIES,
+                  "posthog",
+                ]),
               },
             ],
           },
