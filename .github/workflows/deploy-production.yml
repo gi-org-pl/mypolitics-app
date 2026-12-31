@@ -24,6 +24,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Check who started the run
+        env:
+          ACTOR: ${{ github.triggering_actor }}
+          REF: ${{ inputs.ref }}
+        run: |
+          case "${ACTOR,,}" in
+            adrianorlow | oskarbarcz | gieniek-ai) exit 0 ;;
+            "github-actions[bot]") [ "$REF" = live ] && exit 0 ;;
+          esac
+          echo "::error::$ACTOR may not publish mypolitics.pl. Only AdrianOrlow, oskarbarcz and gieniek-ai may, and the hourly rebuild of the live commit."
+          exit 1
+
       - name: Check the configuration
         env:
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
@@ -130,6 +142,18 @@ jobs:
       DISTRIBUTION_ID: ${{ vars.PRODUCTION_DISTRIBUTION_ID }}
       PAGE_CACHE: public, max-age=0, s-maxage=86400, must-revalidate
     steps:
+      - name: Check who started the run
+        env:
+          ACTOR: ${{ github.triggering_actor }}
+          REF: ${{ inputs.ref }}
+        run: |
+          case "${ACTOR,,}" in
+            adrianorlow | oskarbarcz | gieniek-ai) exit 0 ;;
+            "github-actions[bot]") [ "$REF" = live ] && exit 0 ;;
+          esac
+          echo "::error::$ACTOR may not publish mypolitics.pl. Only AdrianOrlow, oskarbarcz and gieniek-ai may, and the hourly rebuild of the live commit."
+          exit 1
+
       - name: Check the configuration
         run: |
           if [ -z "$DISTRIBUTION_ID" ]; then
