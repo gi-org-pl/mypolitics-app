@@ -70,6 +70,22 @@ describe("isPhaseInSession()", () => {
     });
   });
 
+  describe("given the question whether the remembered demographics are still right", () => {
+    it("is there only for a survey of a study that was taken", () => {
+      const isInSession = (probe: SurveySession["probe"]) =>
+        isPhaseInSession(
+          "demographics-check",
+          survey,
+          { ...session, probe },
+          EMAIL_OFF,
+        );
+
+      expect(isInSession({ surveyId: "probe", isAccepted: true })).toBe(true);
+      expect(isInSession({ surveyId: "probe", isAccepted: false })).toBe(false);
+      expect(isInSession(undefined)).toBe(false);
+    });
+  });
+
   describe("given the checkpoints phase", () => {
     it("has checkpoints until they are turned off", () => {
       expect(isPhaseInSession("checkpoints", survey, session, EMAIL_OFF)).toBe(

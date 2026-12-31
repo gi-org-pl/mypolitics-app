@@ -11,7 +11,9 @@ export const dropSessionProbe: SurveySessionAction = (_survey, session) =>
     : {
         ...session,
         phase:
-          session.phase === "probe-offer" || session.phase === "probe"
+          session.phase === "probe-offer" ||
+          session.phase === "probe" ||
+          session.phase === "demographics-check"
             ? "demographics"
             : session.phase,
         probe: undefined,

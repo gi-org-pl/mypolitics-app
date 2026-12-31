@@ -25,6 +25,7 @@ export const isPhaseInSession = (
     checkpoints: !session.areCheckpointsOff,
     "probe-offer": session.probe !== undefined,
     probe: session.probe?.isAccepted === true,
+    "demographics-check": session.probe?.isAccepted === true,
     demographics: true,
     "email-capture": config.isEmailSendingSetUp && !isMinor,
     "results-calculation": true,

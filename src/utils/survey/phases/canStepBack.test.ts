@@ -43,12 +43,13 @@ describe("canStepBack()", () => {
   });
 
   describe("given the survey of a study after the questions", () => {
-    it.each(["probe-offer", "probe"] satisfies SurveyPhase[])(
-      "can step back on %s",
-      (phase) => {
-        expect(canStepBack({ ...onDemographics, phase })).toBe(true);
-      },
-    );
+    it.each([
+      "probe-offer",
+      "probe",
+      "demographics-check",
+    ] satisfies SurveyPhase[])("can step back on %s", (phase) => {
+      expect(canStepBack({ ...onDemographics, phase })).toBe(true);
+    });
   });
 
   describe("given a phase with nothing to go back to", () => {
