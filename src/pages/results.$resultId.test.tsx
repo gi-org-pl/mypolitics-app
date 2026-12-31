@@ -20,10 +20,10 @@ import ResultsPage, { meta } from "./results.$resultId";
 vi.mock("@/services/api/client/getResult");
 vi.mock("@/services/api/client/getSurvey");
 
-const { track } = vi.hoisted(() => ({ track: vi.fn() }));
+const { trackView } = vi.hoisted(() => ({ trackView: vi.fn() }));
 
-vi.mock("@/utils/analytics/useTrackEvent", () => ({
-  useTrackEvent: () => track,
+vi.mock("@/utils/analytics/useTrackView", () => ({
+  useTrackView: trackView,
 }));
 
 const RESULT_ID = "3f0c2a52-6f7b-4d53-9a55-0d5f1b9f3c11";
@@ -123,7 +123,14 @@ describe("<ResultsPage />", () => {
       getResultMock.mockResolvedValue({ status: ResultLoadStatus.NotFound });
       await act(() => router.navigate(`/results/${OTHER_RESULT_ID}`));
 
-      expect(track.mock.calls).toEqual([["results_view"], ["results_view"]]);
+      const views = trackView.mock.calls.map(([view]) => view);
+
+      expect(new Set(views.map(({ view }) => view))).toEqual(
+        new Set([RESULT_ID, OTHER_RESULT_ID]),
+      );
+      for (const { view, ...sent } of views) {
+        expect(sent).toEqual({ name: "results_view" });
+      }
     });
   });
 

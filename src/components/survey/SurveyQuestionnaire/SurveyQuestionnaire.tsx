@@ -26,6 +26,9 @@ export const SurveyQuestionnaire = ({
   load,
   onRetry,
   onFinish,
+  onStart,
+  onProgress,
+  onAbandon,
   onResultOpen,
   onFundingChange,
   onNewerVersionOpen,
@@ -49,6 +52,9 @@ export const SurveyQuestionnaire = ({
             key={load.survey.id}
             survey={load.survey}
             onFinish={onFinish}
+            onStart={onStart}
+            onProgress={onProgress}
+            onAbandon={onAbandon}
             onResultOpen={onResultOpen}
             onFundingChange={onFundingChange}
             onNewerVersionOpen={onNewerVersionOpen}

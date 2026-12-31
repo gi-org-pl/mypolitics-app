@@ -82,9 +82,9 @@ describe("useAnalyticsLoader()", () => {
     });
   });
 
-  describe("given a script the app does not load allowed alone", () => {
+  describe("given a tool that is not of Google allowed alone", () => {
     it("starts nothing", () => {
-      renderLoader("GTM-TEST1", ["hotjar"]);
+      renderLoader("GTM-TEST1", ["posthog"]);
 
       expect(startAnalytics).not.toHaveBeenCalled();
     });

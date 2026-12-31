@@ -3,6 +3,7 @@ import { useLingui } from "@lingui/react";
 import downloadIcon from "@/assets/icons/download.svg";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { LINK_ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { sendFileDownloaded } from "@/utils/analytics/sendFileDownloaded";
 import { formatFileSize } from "@/utils/number/formatFileSize";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 
@@ -23,6 +24,7 @@ export const DownloadListRow = ({ file }: DownloadListRowProps) => {
       <a
         href={file.url}
         download
+        onClick={() => sendFileDownloaded(file.id)}
         className={`flex items-center justify-between gap-4 py-4 text-gi-primary hover:bg-gi-light-gray/60 md:px-2 ${FOCUS_CLASS_NAME}`}
       >
         <span className="flex min-w-0 flex-col gap-0.5 md:flex-row md:items-baseline md:gap-3">

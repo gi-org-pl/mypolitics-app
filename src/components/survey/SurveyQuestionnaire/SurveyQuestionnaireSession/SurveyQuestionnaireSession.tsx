@@ -20,6 +20,7 @@ import { useFundingReport } from "./utils/useFundingReport";
 import { useLeave } from "./utils/useLeave";
 import { usePhaseFocus } from "./utils/usePhaseFocus";
 import { useProbe } from "./utils/useProbe";
+import { useProgressReport } from "./utils/useProgressReport";
 import { useScreenLock } from "./utils/useScreenLock";
 import { useUndrawnPhase } from "./utils/useUndrawnPhase";
 
@@ -36,6 +37,9 @@ import { useUndrawnPhase } from "./utils/useUndrawnPhase";
 export const SurveyQuestionnaireSession = ({
   survey,
   onFinish,
+  onStart,
+  onProgress,
+  onAbandon,
   onResultOpen,
   onFundingChange,
   onNewerVersionOpen,
@@ -91,6 +95,11 @@ export const SurveyQuestionnaireSession = ({
     fillDemographics();
   }, [offerProbe, probeSurvey, fillDemographics]);
 
+  useProgressReport(survey, session.session, {
+    onStart,
+    onProgress,
+    onAbandon,
+  });
   useUndrawnPhase(session, Content !== undefined);
   useSwipeRefusal();
 

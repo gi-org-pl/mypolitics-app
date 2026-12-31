@@ -75,7 +75,8 @@ export const useConsentState = (
       state,
       hasConsent: (category: ConsentCategory) =>
         category === "necessary" ||
-        (state.status === "decided" && state.choice.categories[category]),
+        (state.status === "decided" &&
+          state.choice.categories[category] === true),
       acceptAll: () => save(toAllCategories(true)),
       rejectOptional: () => save(toAllCategories(false)),
       save,

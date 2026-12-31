@@ -6,6 +6,7 @@ import {
   ACCOUNT_RETRY_DELAYS_MS,
 } from "@/constants/editor";
 import type { AccountSyncState, QuizDraftStore } from "@/types/draft-store";
+import { sendPosthogOnce } from "@/utils/analytics/sendPosthogOnce";
 import { useIsSignedIn } from "@/utils/auth/useIsSignedIn";
 
 interface AccountAutosaveOptions {
@@ -77,6 +78,14 @@ export const useAccountAutosave = (
     const result = await store.syncToAccount(draftId);
 
     isRunningRef.current = false;
+
+    if (result === "saved")
+      sendPosthogOnce(draftId, "editor_draft_saved", { place: "account" });
+    else if (result !== "off" && result !== "pending")
+      sendPosthogOnce(draftId, "editor_failed", {
+        action: "account-save",
+        reason: result,
+      });
 
     if (result === "conflict") {
       isAgainRef.current = false;

@@ -10,6 +10,7 @@ import type {
   MyQuizTaskOutcome,
   OwnerQuizMove,
 } from "@/types/my-quizzes";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
 import { useDeleteConfirmation } from "@/utils/editor/useDeleteConfirmation";
 import { getMyQuizKey } from "@/utils/my-quizzes/getMyQuizKey";
 
@@ -140,11 +141,13 @@ export const useMyQuizHandlers = ({
     return {
       onCopy: (quizId) =>
         runOn({ source: "account", id: quizId }, "copy", async () => {
-          const draftId = isOnDevice(quizId)
-            ? quizId
-            : await copyToDevice(quizId);
+          const isThere = isOnDevice(quizId);
+          const draftId = isThere ? quizId : await copyToDevice(quizId);
 
           if (draftId === undefined) return false;
+
+          if (!isThere)
+            sendPosthogEvent("editor_draft_created", { way: "account-copy" });
 
           if (isOnList.current) navigate(PATHS.editorDraft(draftId));
           return true;

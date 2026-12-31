@@ -14,6 +14,7 @@ import type {
   SurveyStatusChange,
   SurveyStatusChangeOutcome,
 } from "@/types/admin";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
 
 export interface AdminQuizRequests {
   changeStatus: (
@@ -104,6 +105,7 @@ export const useAdminQuizActions = ({
 
     if (outcome.kind !== "changed") return settle(outcome);
 
+    if (chosen === "approve") sendPosthogEvent("quiz_published");
     end();
     close();
     setNotice(chosen);

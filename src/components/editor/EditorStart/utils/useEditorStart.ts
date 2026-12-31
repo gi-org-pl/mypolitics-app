@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import type { QuizDraft } from "@/types/quiz-draft";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
 import { readAiReply } from "@/utils/quiz-draft/ai/readAiReply";
 import { copyDraftParts } from "@/utils/quiz-draft/copyDraftParts";
 import { createBlankDraft } from "@/utils/quiz-draft/createBlankDraft";
@@ -104,6 +105,12 @@ export const useEditorStart = ({
     setState((current) => (current === "failed" ? "idle" : current));
   }, [input]);
 
+  const chooseMode: typeof setMode = (next) => {
+    setMode(next);
+    if (typeof next === "string")
+      sendPosthogEvent("editor_way_chosen", { way: next });
+  };
+
   const create = async () => {
     if (!input || state === "creating") return;
 
@@ -113,15 +120,17 @@ export const useEditorStart = ({
     }));
 
     if (created.ok) {
+      sendPosthogEvent("editor_draft_created", { way: mode });
       onCreated(created.id);
     } else {
       setState("failed");
+      sendPosthogEvent("editor_failed", { action: "create", reason: "failed" });
     }
   };
 
   return {
     mode,
-    setMode,
+    setMode: chooseMode,
     title,
     setTitle,
     query,

@@ -1,13 +1,17 @@
 import type { CONSENT_OPTIONAL_CATEGORIES } from "../constants/consent";
 
-// A script a person can allow or refuse, by its legacy key.
+// A tool a person can allow or refuse, by the key it is stored under.
 export type OptionalConsentCategory =
-  (typeof CONSENT_OPTIONAL_CATEGORIES)[number];
+  (typeof CONSENT_OPTIONAL_CATEGORIES)[number] | "posthog";
 
 // Every kind, the app's own necessary cookies included, always allowed.
 export type ConsentCategory = "necessary" | OptionalConsentCategory;
 
-export type ConsentCategories = Record<OptionalConsentCategory, boolean>;
+// PostHog is there only in a build that asks about it (`getConsentCategories`).
+export type ConsentCategories = Record<
+  Exclude<OptionalConsentCategory, "posthog">,
+  boolean
+> & { posthog?: boolean };
 
 // What a person chose, under which version of the privacy policy and when.
 export interface ConsentChoice {

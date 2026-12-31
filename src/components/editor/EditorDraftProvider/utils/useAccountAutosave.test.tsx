@@ -9,12 +9,17 @@ import {
 } from "@/constants/editor";
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
 import type { AccountSyncState, QuizDraftStore } from "@/types/draft-store";
+import { sendPosthogOnce } from "@/utils/analytics/sendPosthogOnce";
 import { AuthSessionContext } from "@/utils/auth/authSessionContext";
 import { DRAFT_ID } from "@/utils/quiz-draft/quizDraft.fixtures";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 
 import { useAccountAutosave } from "./useAccountAutosave";
+
+vi.mock("@/utils/analytics/sendPosthogOnce", () => ({
+  sendPosthogOnce: vi.fn(),
+}));
 
 const createStore = (initial: AccountSyncState = "saved") => {
   const syncToAccount = vi
@@ -64,6 +69,7 @@ const advance = (ms: number) =>
 describe("useAccountAutosave()", () => {
   beforeEach(() => {
     vi.useFakeTimers();
+    vi.mocked(sendPosthogOnce).mockClear();
   });
 
   afterEach(() => {
@@ -96,6 +102,11 @@ describe("useAccountAutosave()", () => {
 
       expect(syncToAccount).toHaveBeenCalledTimes(1);
       expect(hook.result.current.status).toBe("saved");
+      expect(sendPosthogOnce).toHaveBeenCalledExactlyOnceWith(
+        DRAFT_ID,
+        "editor_draft_saved",
+        { place: "account" },
+      );
     });
   });
 
@@ -106,6 +117,7 @@ describe("useAccountAutosave()", () => {
       const hook = render(store, vi.fn(), asAdmin);
       await advance(0);
       expect(hook.result.current.status).toBe("off");
+      expect(sendPosthogOnce).not.toHaveBeenCalled();
 
       act(() => hook.result.current.saved());
       expect(hook.result.current.status).toBe("off");
@@ -212,6 +224,11 @@ describe("useAccountAutosave()", () => {
       act(() => hook.result.current.saved());
       await advance(ACCOUNT_AUTOSAVE_DELAY_MS);
       expect(hook.result.current.status).toBe("offline");
+      expect(sendPosthogOnce).toHaveBeenCalledExactlyOnceWith(
+        DRAFT_ID,
+        "editor_failed",
+        { action: "account-save", reason: "offline" },
+      );
 
       await advance(ACCOUNT_RETRY_DELAYS_MS[0]);
       expect(syncToAccount).toHaveBeenCalledTimes(2);

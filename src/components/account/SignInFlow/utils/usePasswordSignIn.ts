@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { MFA_CODE_ATTEMPTS } from "@/constants/auth";
+import type { FailureReason } from "@/types/analytics";
 import type {
   Account,
   MfaCode,
@@ -9,6 +10,7 @@ import type {
   SignInError,
 } from "@/types/auth";
 import { settleRequest } from "@/utils/account/request/settleRequest";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
 import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { useAuthSession } from "@/utils/auth/useAuthSession";
 import type { PasswordSignInState } from "../SignInFlow.types";
@@ -70,6 +72,9 @@ export const usePasswordSignIn = () => {
     setSignedIn(account);
   };
 
+  const reportFailure = (reason: FailureReason) =>
+    sendPosthogEvent("sign_in_failed", { method: "password", reason });
+
   const signIn = async (credentials: PasswordCredentials) => {
     if (state.step !== "form" || state.isSubmitting) return;
     setState({ ...FORM, isSubmitting: true, hasTried: true });
@@ -90,8 +95,10 @@ export const usePasswordSignIn = () => {
         wrongCodes: 0,
       });
     } else if (outcome.kind === "invalid-email") {
+      reportFailure(outcome.kind);
       setState({ ...FORM, hasTried: true, emailIssue: "email-malformed" });
     } else {
+      reportFailure(outcome.kind);
       setState({
         ...FORM,
         hasTried: true,
@@ -140,6 +147,9 @@ export const usePasswordSignIn = () => {
       finish(outcome.account);
       return;
     }
+
+    reportFailure(outcome.kind);
+
     if (outcome.kind === "invalid-code") {
       const wrongCodes = state.wrongCodes + 1;
       setState({

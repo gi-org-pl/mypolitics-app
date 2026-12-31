@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { MyQuiz, MyQuizOperations } from "@/types/my-quizzes";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
 import { createMyQuiz } from "@/utils/my-quizzes/myQuizzes.fixtures";
 
 import { useMyQuizHandlers } from "./useMyQuizHandlers";
@@ -13,6 +14,10 @@ const navigate = vi.fn();
 vi.mock("react-router", async (importOriginal) => ({
   ...(await importOriginal<typeof import("react-router")>()),
   useNavigate: () => navigate,
+}));
+
+vi.mock("@/utils/analytics/sendPosthogEvent", () => ({
+  sendPosthogEvent: vi.fn(),
 }));
 
 const wrapper = ({ children }: { children: ReactNode }) => (
@@ -84,7 +89,10 @@ const render = ({
 });
 
 describe("useMyQuizHandlers()", () => {
-  beforeEach(() => navigate.mockClear());
+  beforeEach(() => {
+    navigate.mockClear();
+    vi.mocked(sendPosthogEvent).mockClear();
+  });
 
   describe("when a quiz of the account is copied", () => {
     it("copies it into this browser and opens the copy", async () => {
@@ -94,6 +102,10 @@ describe("useMyQuizHandlers()", () => {
 
       expect(copyToDevice).toHaveBeenCalledWith("a1");
       expect(navigate).toHaveBeenCalledWith("/editor/new-draft");
+      expect(sendPosthogEvent).toHaveBeenCalledExactlyOnceWith(
+        "editor_draft_created",
+        { way: "account-copy" },
+      );
     });
 
     it("opens the copy this browser already has instead", async () => {
@@ -105,6 +117,7 @@ describe("useMyQuizHandlers()", () => {
 
       expect(copyToDevice).not.toHaveBeenCalled();
       expect(navigate).toHaveBeenCalledWith("/editor/a1");
+      expect(sendPosthogEvent).not.toHaveBeenCalled();
     });
 
     it("opens nothing when the author has left the list meanwhile", async () => {

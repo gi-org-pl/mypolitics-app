@@ -1,7 +1,13 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
+
 import { useMyQuizTask } from "./useMyQuizTask";
+
+vi.mock("@/utils/analytics/sendPosthogEvent", () => ({
+  sendPosthogEvent: vi.fn(),
+}));
 
 describe("useMyQuizTask()", () => {
   describe("while a task runs", () => {
@@ -68,6 +74,10 @@ describe("useMyQuizTask()", () => {
         reason: "conflict",
         retry: expect.any(Function),
       });
+      expect(sendPosthogEvent).toHaveBeenLastCalledWith("editor_failed", {
+        action: "delete",
+        reason: "conflict",
+      });
     });
   });
 
@@ -84,6 +94,9 @@ describe("useMyQuizTask()", () => {
         result.current.failure?.retry();
       });
 
+      expect(sendPosthogEvent).toHaveBeenLastCalledWith(
+        "editor_quiz_withdrawn",
+      );
       expect(task).toHaveBeenCalledTimes(2);
       expect(result.current.failure).toBeUndefined();
     });

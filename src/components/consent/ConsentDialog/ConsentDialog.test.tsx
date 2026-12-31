@@ -1,5 +1,5 @@
 import { fireEvent, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
 import { toAllCategories } from "@/utils/consent/toAllCategories";
 import { createConsentValue } from "@/utils/vitest/consent/createConsentValue";
@@ -12,6 +12,13 @@ const CHOICE = {
   decidedAt: "2026-12-05T10:00:00.000Z",
   categories: toAllCategories(false),
 };
+
+// The preferences are downloaded on demand; in a busy test run their first
+// import can take longer than a query waits, so they are imported once up
+// front, as a browser that has them in its cache would.
+beforeAll(async () => {
+  await import("./ConsentPreferences/ConsentPreferences");
+});
 
 describe("<ConsentDialog />", () => {
   describe("given a person who has not chosen", () => {
@@ -26,14 +33,14 @@ describe("<ConsentDialog />", () => {
       ).not.toBeInTheDocument();
     });
 
-    it("shows the preferences instead once they are asked for", () => {
+    it("shows the preferences instead once they are asked for", async () => {
       renderWithConsent(
         <ConsentDialog />,
         createConsentValue({ isSettingsOpen: true }),
       );
 
       expect(
-        screen.getByRole("dialog", {
+        await screen.findByRole("dialog", {
           name: "Cele przetwarzania Twoich danych",
         }),
       ).toBeInTheDocument();
@@ -44,14 +51,14 @@ describe("<ConsentDialog />", () => {
   });
 
   describe("given a person who has chosen and opened the preferences", () => {
-    it("shows them with a way to close without a change", () => {
+    it("shows them with a way to close without a change", async () => {
       const consent = createConsentValue({
         state: { status: "decided", choice: CHOICE },
         isSettingsOpen: true,
       });
 
       renderWithConsent(<ConsentDialog />, consent);
-      fireEvent.click(screen.getByRole("button", { name: "Zamknij" }));
+      fireEvent.click(await screen.findByRole("button", { name: "Zamknij" }));
 
       expect(consent.closeSettings).toHaveBeenCalledOnce();
       expect(consent.save).not.toHaveBeenCalled();
@@ -76,7 +83,7 @@ describe("<ConsentDialog />", () => {
       expect(container).toBeEmptyDOMElement();
     });
 
-    it("still shows the preferences opened from the footer, with a way to close them", () => {
+    it("still shows the preferences opened from the footer, with a way to close them", async () => {
       renderWithConsent(
         <ConsentDialog />,
         createConsentValue({ isSettingsOpen: true }),
@@ -84,7 +91,7 @@ describe("<ConsentDialog />", () => {
       );
 
       expect(
-        screen.getByRole("dialog", {
+        await screen.findByRole("dialog", {
           name: "Cele przetwarzania Twoich danych",
         }),
       ).toBeInTheDocument();

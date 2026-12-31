@@ -2,12 +2,17 @@ import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { AccountClient } from "@/types/auth";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
 import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 import { SessionWrapper } from "@/utils/vitest/auth/SessionWrapper";
 
 import { usePasswordSignIn } from "./usePasswordSignIn";
+
+vi.mock("@/utils/analytics/sendPosthogEvent", () => ({
+  sendPosthogEvent: vi.fn(),
+}));
 
 const { track } = vi.hoisted(() => ({ track: vi.fn() }));
 
@@ -41,6 +46,7 @@ const toMfa = async (overrides: Partial<AccountClient> = {}) => {
 describe("usePasswordSignIn", () => {
   beforeEach(() => {
     track.mockClear();
+    vi.mocked(sendPosthogEvent).mockClear();
   });
 
   describe("given a password that works", () => {
@@ -59,6 +65,7 @@ describe("usePasswordSignIn", () => {
       expect(track).toHaveBeenCalledExactlyOnceWith("sign_in_complete", {
         method: "password",
       });
+      expect(sendPosthogEvent).not.toHaveBeenCalled();
     });
   });
 
@@ -78,6 +85,10 @@ describe("usePasswordSignIn", () => {
         hasTried: true,
         error: { kind: "invalid-credentials" },
       });
+      expect(sendPosthogEvent).toHaveBeenCalledExactlyOnceWith(
+        "sign_in_failed",
+        { method: "password", reason: "invalid-credentials" },
+      );
       expect(track).not.toHaveBeenCalled();
     });
   });
@@ -229,6 +240,10 @@ describe("usePasswordSignIn", () => {
         step: "form",
         error: { kind: "mfa-expired" },
       });
+      expect(sendPosthogEvent).toHaveBeenCalledExactlyOnceWith(
+        "sign_in_failed",
+        { method: "password", reason: "expired" },
+      );
     });
 
     it("keeps a failed request under the field", async () => {

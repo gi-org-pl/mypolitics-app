@@ -11,6 +11,7 @@ import {
 import { SignInFlow } from "@/components/account/SignInFlow/SignInFlow";
 import { LOGIN_HEAD } from "@/constants/page-heads";
 import { PATHS } from "@/constants/paths";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
 import {
   readSignInCode,
   readSignInError,
@@ -62,6 +63,14 @@ export default function SignInPage() {
   useEffect(() => {
     if (error || session.status === "signed-in") forgetSignInReturn();
   }, [error, session.status]);
+
+  useEffect(() => {
+    if (error)
+      sendPosthogEvent("sign_in_failed", {
+        method: "google",
+        reason: error.kind,
+      });
+  }, [error]);
 
   useEffect(() => {
     if (hash) void navigate({ pathname, search }, { replace: true });

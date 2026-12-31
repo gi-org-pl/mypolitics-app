@@ -7,29 +7,20 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+msgid "Prowadzenie i mierzenie kampanii reklamowych w Google, bez dopasowywania reklam do Ciebie"
+msgstr "Running and measuring advertising campaigns on Google, without matching ads to you"
+
 msgid "Odrzucam wszystkie"
 msgstr "Reject all"
-
-msgid "Prowadzenie i mierzenie kampanii reklamowych w Google, bez dopasowywania reklam do Ciebie."
-msgstr "Running and measuring advertising campaigns on Google, without matching ads to you."
 
 msgid "Cele przetwarzania Twoich danych"
 msgstr "Purposes of processing your data"
 
-msgid "Monitorowanie, analizowanie, optymalizacja ruchu, kliknięć na stronie i zachowania użytkownika"
-msgstr "Monitoring, analysing and optimising traffic, clicks on the site and user behaviour"
-
 msgid "Ustawienia preferencji"
 msgstr "Preferences"
 
-msgid "Tworzenie eksperymentów A/B w celu testowania różnych wariantów i poprawy efektywności."
-msgstr "Running A/B experiments to test variants and improve effectiveness."
-
 #~ msgid "Nasza strona internetowa używa plików cookies (tzw. ciasteczka) w celach statystycznych, reklamowych oraz funkcjonalnych. Dzięki nim możemy indywidualnie dostosować stronę do Twoich potrzeb. Podstawą przetwarzania cookies jest Twoja zgoda. W każdej chwili możesz cofnąć zgodę poprzez zmianę ustawień przeglądarki lub w sposób wskazany w naszej <0>polityce prywatności</0>."
 #~ msgstr "Our website uses cookies for statistical, advertising and functional purposes. They let us adapt the site to your needs. Cookies are processed on the basis of your consent. You can withdraw it at any time by changing your browser settings or as described in our <0>privacy policy</0>."
-
-msgid "Monitorowanie i analizowanie kliknięć na stronie i zachowania użytkownika"
-msgstr "Monitoring and analysing clicks on the site and user behaviour"
 
 msgid "Cenimy Twoją prywatność"
 msgstr "We value your privacy"
@@ -39,6 +30,9 @@ msgstr "Accept selected"
 
 msgid "Więcej o plikach cookies w <0>polityce prywatności</0>."
 msgstr "More about cookies in our <0>privacy policy</0>."
+
+msgid "Sprawdzanie, jak używany jest serwis: odwiedzane strony, postęp w quizie i wybrane akcje, bez odpowiedzi i wyników"
+msgstr "Checking how the site is used: pages visited, progress in a quiz and selected actions, without answers or results"
 
 msgid "Administratorem Twoich danych jest <0>Fundacja Generacja Innowacja</0>, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229. Z pełnymi zasadami możesz zapoznać się w naszych dedykowanych klauzulach informacyjnych."
 msgstr "Your data is controlled by <0>Fundacja Generacja Innowacja</0>, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229. The full rules are in our dedicated information clauses."

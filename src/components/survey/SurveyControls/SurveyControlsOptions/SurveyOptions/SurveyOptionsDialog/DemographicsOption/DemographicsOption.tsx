@@ -3,6 +3,7 @@ import { Trans } from "@lingui/react/macro";
 
 import { SurveyDemographicsFields } from "@/components/survey/SurveyDemographicsFields/SurveyDemographicsFields";
 import { TALL_OUTLINED_BUTTON_CLASS_NAME } from "@/constants/button";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
 import { useFocusOnChange } from "@/utils/dom/useFocusOnChange";
 import { useDemographicsOptions } from "@/utils/survey/demographics/useDemographicsOptions";
 import { forgetDemographics } from "@/utils/survey/remembered-demographics/forgetDemographics";
@@ -16,6 +17,14 @@ export const DemographicsOption = () => {
   const options = useDemographicsOptions();
   const remembered = useRememberedDemographics();
   const noteRef = useFocusOnChange<HTMLParagraphElement>(!remembered);
+
+  const removeData = () => {
+    forgetDemographics();
+    sendPosthogEvent("quiz_setting_changed", {
+      setting: "saved-data",
+      value: "off",
+    });
+  };
 
   return (
     <section className="flex w-full flex-col gap-2 rounded-3xl bg-gi-ash p-4 pt-2 text-gi-dark-gray">
@@ -32,7 +41,7 @@ export const DemographicsOption = () => {
           <Button
             type="outlined"
             variant="primary"
-            onClick={forgetDemographics}
+            onClick={removeData}
             className={`${TALL_OUTLINED_BUTTON_CLASS_NAME} w-full`}
           >
             <Trans>Usuń dane</Trans>

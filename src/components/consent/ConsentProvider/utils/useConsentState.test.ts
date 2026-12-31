@@ -59,6 +59,39 @@ describe("useConsentState()", () => {
     });
   });
 
+  describe("given a choice stored under the longer list of the first version", () => {
+    it("allows nothing, asks again, and holds the new answer after a reload", () => {
+      const storage = createMemoryStorage();
+
+      storage.setItem(
+        CONSENT_STORAGE_KEY,
+        JSON.stringify({
+          version: CONSENT_POLICY_VERSION,
+          decidedAt: "2026-11-01T10:00:00.000Z",
+          categories: {
+            adsbygoogle: true,
+            abgoogle: true,
+            ga4: true,
+            metapixel: true,
+            hotjar: true,
+            amplitude: true,
+          },
+        }),
+      );
+
+      const { result } = renderHook(() => useConsentState(storage));
+
+      expect(result.current.state).toEqual({ status: "undecided" });
+      expect(result.current.hasConsent("ga4")).toBe(false);
+
+      act(() => result.current.rejectOptional());
+
+      const { result: reloaded } = renderHook(() => useConsentState(storage));
+
+      expect(reloaded.current.state.status).toBe("decided");
+    });
+  });
+
   describe("given no storage", () => {
     it("is undecided, and a choice still holds for the page", () => {
       const { result } = renderHook(() => useConsentState(undefined));

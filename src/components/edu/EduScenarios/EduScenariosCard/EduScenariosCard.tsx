@@ -30,12 +30,14 @@ export const EduScenariosCard = ({ card }: EduScenariosCardProps) => {
         <div className="flex flex-wrap gap-x-6 gap-y-2">
           {scenarioUrl && (
             <EduScenariosFileLink
+              fileId={scenario.scenarioFileId}
               url={scenarioUrl}
               label={<Trans>Scenariusz</Trans>}
             />
           )}
           {worksheetUrl && (
             <EduScenariosFileLink
+              fileId={scenario.worksheetFileId}
               url={worksheetUrl}
               label={<Trans>Karta pracy</Trans>}
             />

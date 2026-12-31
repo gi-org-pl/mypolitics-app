@@ -1,5 +1,4 @@
 import { useLingui } from "@lingui/react";
-import { useEffect } from "react";
 import {
   type LoaderFunctionArgs,
   type MetaArgs,
@@ -20,7 +19,7 @@ import { PATHS } from "@/constants/paths";
 import { listedQuizPageLoader } from "@/services/api/listedQuizPageLoader";
 import type { QuizPageText } from "@/types/quiz-catalogue";
 import { SurveyLoadStatus } from "@/types/survey";
-import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
+import { useTrackView } from "@/utils/analytics/useTrackView";
 import { getQuizPageMeta } from "@/utils/document/getQuizPageMeta";
 import { getLegacyRedirect } from "@/utils/redirects/getLegacyRedirect";
 import { isHeroAddress } from "@/utils/redirects/isHeroAddress";
@@ -69,15 +68,16 @@ export default function QuizLandingPage({
   const { load, retry, start, address } = useQuizLanding(
     legacyTarget === undefined && !isHero ? quizSlug : "",
   );
-  const track = useTrackEvent();
   const isReady = load.status === SurveyLoadStatus.Ready;
   const isElsewhere = address !== undefined && address !== quizSlug;
   const hasBuiltHead = Boolean(loaderData);
   const name = (isReady ? load.survey.name : undefined) ?? quizSlug;
 
-  useEffect(() => {
-    if (isReady && !isElsewhere) track("quiz_view", { quiz: quizSlug });
-  }, [isReady, isElsewhere, quizSlug, track]);
+  useTrackView({
+    name: "quiz_view",
+    view: isReady && !isElsewhere ? quizSlug : undefined,
+    quiz: quizSlug,
+  });
 
   if (legacyTarget !== undefined) {
     return <Navigate replace to={legacyTarget} />;

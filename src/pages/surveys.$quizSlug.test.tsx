@@ -21,6 +21,7 @@ import {
   type SurveyLoadResult,
   SurveyLoadStatus,
 } from "@/types/survey";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
 import { halfwayCard } from "@/utils/checkpoint/engine/getNextCheckpoint.fixtures";
 import { FRIEND_IDS } from "@/utils/comparison/people/people.fixtures";
 import { showSessionCheckpoint } from "@/utils/survey/checkpoints/showSessionCheckpoint";
@@ -42,6 +43,7 @@ vi.mock("@/services/api/client/findNewerSurveyId");
 vi.mock("@/services/api/client/getHeroQuizSlug");
 vi.mock("@/services/api/client/getResult");
 vi.mock("@/services/api/client/getSurvey");
+vi.mock("@/utils/analytics/sendPosthogEvent");
 
 const { track } = vi.hoisted(() => ({ track: vi.fn() }));
 
@@ -423,6 +425,47 @@ describe("<SurveyPage />", () => {
         }),
       ).toBeInTheDocument();
       expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("when a taker answers a quiz", () => {
+    it("reports the start and how far they got, never what they answered", async () => {
+      const survey = createMigratedSurvey();
+      const store = getSurveySessionStore(survey);
+
+      getSurveyMock.mockResolvedValue({
+        status: SurveyLoadStatus.Ready,
+        survey,
+      });
+      renderPage("/surveys/qt-2025");
+      await act(async () => undefined);
+
+      expect(sendPosthogEvent).not.toHaveBeenCalled();
+
+      for (let done = 0; done <= survey.questions.length; done += 1) {
+        const { id } = store.getState();
+
+        act(() =>
+          store.setState({ ...createStartedSession(survey, done), id }, true),
+        );
+      }
+
+      const reported = vi.mocked(sendPosthogEvent).mock.calls;
+
+      expect(reported[0]).toEqual(["quiz_started", { quiz: "qt-2025" }]);
+      expect(reported.slice(1)).toEqual(
+        [25, 50, 75].map((percent) => [
+          "quiz_progress",
+          { quiz: "qt-2025", percent },
+        ]),
+      );
+
+      window.dispatchEvent(new Event("pagehide"));
+
+      expect(sendPosthogEvent).toHaveBeenLastCalledWith("quiz_abandoned", {
+        quiz: "qt-2025",
+        last_percent: 100,
+      });
     });
   });
 

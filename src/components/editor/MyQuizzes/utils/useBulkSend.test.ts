@@ -2,10 +2,15 @@ import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { MyQuizTaskOutcome } from "@/types/my-quizzes";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
 import { createMyQuiz } from "@/utils/my-quizzes/myQuizzes.fixtures";
 
 import type { SendMyQuizContext } from "./sendMyQuiz";
 import { type BulkSendResult, useBulkSend } from "./useBulkSend";
+
+vi.mock("@/utils/analytics/sendPosthogEvent", () => ({
+  sendPosthogEvent: vi.fn(),
+}));
 
 const QUIZZES = ["d1", "d2", "d3"].map((id) => createMyQuiz({ id }));
 
@@ -96,6 +101,11 @@ describe("useBulkSend()", () => {
       });
 
       expect(sent).toEqual({ sentKeys: ["device-d1", "device-d3"] });
+      expect(vi.mocked(sendPosthogEvent).mock.calls.slice(-3)).toEqual([
+        ["editor_quiz_sent"],
+        ["editor_failed", { action: "send", reason: "not-ready" }],
+        ["editor_quiz_sent"],
+      ]);
       expect(result.current.failures).toEqual([
         expect.objectContaining({
           quizKey: "device-d2",

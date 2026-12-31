@@ -1,9 +1,17 @@
 import { toGtmId } from "@/utils/analytics/toGtmId";
+import { toPosthogKey } from "@/utils/analytics/toPosthogKey";
 
 // The Google Tag Manager container of the build, from `VITE_GTM_ID`. Unset,
 // or not a container identifier, means no analytics at all: nothing is
 // loaded whatever the person chose.
 export const GTM_ID: string | undefined = toGtmId(import.meta.env.VITE_GTM_ID);
+
+// The PostHog project of the build, from `VITE_POSTHOG_KEY`. Unset, or not a
+// project key, means PostHog is never loaded, whatever the person chose. What
+// is needed only while it runs is in `posthog.ts`, out of the first download.
+export const POSTHOG_KEY: string | undefined = toPosthogKey(
+  import.meta.env.VITE_POSTHOG_KEY,
+);
 
 // The element that loads Google Tag Manager, so it is added once.
 export const GTM_SCRIPT_ID = "mypolitics-gtm";

@@ -6,6 +6,7 @@ import {
   QUIZ_FILTER_PARAMS,
 } from "@/constants/quiz-filters";
 import type { QuizFilters } from "@/types/quiz-filters";
+import { sendPosthogOnce } from "@/utils/analytics/sendPosthogOnce";
 import { useIsHydrated } from "@/utils/router/useIsHydrated";
 
 import { readQuizFilters } from "./readQuizFilters";
@@ -75,13 +76,18 @@ export const useQuizFilters = () => {
 
   return {
     filters,
-    // Changes the given filters and keeps the others.
+    // Changes the given filters and keeps the others. Analytics is told which
+    // control was used, once until the page is loaded anew, never its value.
     changeFilters: useCallback(
-      (change: Partial<QuizFilters>) =>
+      (change: Partial<QuizFilters>) => {
         write({
           ...(pending.current.length > 0 ? written.current : filters),
           ...change,
-        }),
+        });
+
+        for (const filter of Object.keys(change) as (keyof QuizFilters)[])
+          sendPosthogOnce("quiz-list", "quiz_list_filtered", { filter });
+      },
       [filters, write],
     ),
     // Every filter back to its default: the search, the options and the

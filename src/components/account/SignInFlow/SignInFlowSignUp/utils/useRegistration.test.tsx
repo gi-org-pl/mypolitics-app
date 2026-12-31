@@ -2,11 +2,16 @@ import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { AccountClient } from "@/types/auth";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
 import { createFakeAuthClient } from "@/utils/vitest/auth/createFakeAuthClient";
 import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
 import { SessionWrapper } from "@/utils/vitest/auth/SessionWrapper";
 
 import { useRegistration } from "./useRegistration";
+
+vi.mock("@/utils/analytics/sendPosthogEvent", () => ({
+  sendPosthogEvent: vi.fn(),
+}));
 
 const { track } = vi.hoisted(() => ({ track: vi.fn() }));
 
@@ -37,6 +42,7 @@ const accepted = {
 describe("useRegistration", () => {
   beforeEach(() => {
     track.mockClear();
+    vi.mocked(sendPosthogEvent).mockClear();
   });
 
   describe("given an accepted registration", () => {
@@ -52,6 +58,7 @@ describe("useRegistration", () => {
         isAtLeast16: true,
       });
       expect(track).toHaveBeenCalledExactlyOnceWith("sign_up_submitted");
+      expect(sendPosthogEvent).not.toHaveBeenCalled();
       expect(result.current.state).toEqual({
         step: "sent",
         email: VALUES.email,
@@ -128,6 +135,10 @@ describe("useRegistration", () => {
         captchaResetKey: 1,
         apiIssues: { email: "email-malformed" },
       });
+      expect(sendPosthogEvent).toHaveBeenCalledExactlyOnceWith(
+        "sign_up_failed",
+        { reason: "invalid" },
+      );
       expect(track).not.toHaveBeenCalled();
     });
   });

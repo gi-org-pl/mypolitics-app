@@ -8,6 +8,7 @@ import type {
   MyQuizzesSendStop,
 } from "@/types/my-quizzes";
 import { getMyQuizKey } from "@/utils/my-quizzes/getMyQuizKey";
+import { reportMyQuizTask } from "@/utils/my-quizzes/reportMyQuizTask";
 
 import { type SendMyQuizContext, sendMyQuiz } from "./sendMyQuiz";
 
@@ -74,6 +75,7 @@ export const useBulkSend = ({
           record,
         });
 
+        reportMyQuizTask("send", outcome);
         isListStale ||= isStale;
         if (isStop(outcome)) stop = outcome;
         if (outcome === true) sentKeys.push(quizKey);

@@ -4,8 +4,8 @@ import { useId } from "react";
 
 import type { ConsentCategoryToggleProps } from "./ConsentCategoryToggle.types";
 
-// One script, as the legacy app showed it: its name in bold with the switch
-// beside it, then what it is used for.
+// One script: its name in bold with the switch at the end of the row, then
+// what it is used for.
 export const ConsentCategoryToggle = ({
   id,
   name,
@@ -19,7 +19,7 @@ export const ConsentCategoryToggle = ({
 
   return (
     <div data-script={id} className="flex flex-col gap-2 leading-[1.3]">
-      <div className="flex w-full max-w-60 items-center justify-between gap-4">
+      <div className="flex items-center justify-between gap-4">
         <label
           htmlFor={switchId}
           className="cursor-pointer text-base leading-[1.3] font-bold"

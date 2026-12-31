@@ -43,6 +43,24 @@ describe("isConsentChoice()", () => {
         { ...CHOICE, categories: { analytics: true } },
       ],
       [
+        "the six scripts of the first list",
+        {
+          ...CHOICE,
+          categories: {
+            adsbygoogle: true,
+            abgoogle: true,
+            ga4: true,
+            metapixel: true,
+            hotjar: true,
+            amplitude: true,
+          },
+        },
+      ],
+      [
+        "PostHog in a build without it",
+        { ...CHOICE, categories: { ...CHOICE.categories, posthog: true } },
+      ],
+      [
         "a script more",
         { ...CHOICE, categories: { ...CHOICE.categories, tiktok: true } },
       ],

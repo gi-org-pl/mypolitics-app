@@ -1,10 +1,16 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
+
 import {
   type AdminQuizRequests,
   useAdminQuizActions,
 } from "./useAdminQuizActions";
+
+vi.mock("@/utils/analytics/sendPosthogEvent", () => ({
+  sendPosthogEvent: vi.fn(),
+}));
 
 const setup = (
   requests: Partial<AdminQuizRequests> = {},
@@ -39,6 +45,7 @@ describe("useAdminQuizActions()", () => {
     ["remove", "REMOVED"],
   ] as const)("when the %s move is confirmed", (move, status) => {
     it("asks for the status with the trimmed reason, closes the dialog and says it is done", async () => {
+      vi.mocked(sendPosthogEvent).mockClear();
       const { result, changeStatus, onChanged } = setup();
 
       act(() => result.current.open(move));
@@ -48,6 +55,9 @@ describe("useAdminQuizActions()", () => {
       expect(onChanged).toHaveBeenCalledWith({ status });
       expect(result.current.dialog).toBeUndefined();
       expect(result.current.notice).toBe(move);
+      expect(vi.mocked(sendPosthogEvent).mock.calls).toEqual(
+        move === "approve" ? [["quiz_published"]] : [],
+      );
       expect(result.current.isSending).toBe(false);
     });
   });

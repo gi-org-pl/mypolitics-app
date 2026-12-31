@@ -1,10 +1,15 @@
-import { screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
+import { sendFileDownloaded } from "@/utils/analytics/sendFileDownloaded";
 import { createMessage } from "@/utils/vitest/createMessage";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import { DownloadListRow } from "./DownloadListRow";
+
+vi.mock("@/utils/analytics/sendFileDownloaded", () => ({
+  sendFileDownloaded: vi.fn(),
+}));
 
 describe("<DownloadListRow />", () => {
   describe("given an uploaded file with its size", () => {
@@ -28,6 +33,10 @@ describe("<DownloadListRow />", () => {
       expect(link).toHaveAttribute("href", "https://x/poradnik.pdf");
       expect(link).toHaveAttribute("download");
       expect(link).toHaveTextContent("PDF, 4,2 MB");
+
+      fireEvent.click(link);
+
+      expect(sendFileDownloaded).toHaveBeenCalledExactlyOnceWith("guide");
     });
   });
 

@@ -2,6 +2,7 @@ import { act, fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { Survey } from "@/types/survey";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
 import { stepBack } from "@/utils/survey/phases/stepBack";
 import { skipQuestion } from "@/utils/survey/questions/skipQuestion";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
@@ -12,6 +13,13 @@ import { createSurveyQuestion } from "@/utils/vitest/survey/createSurveyQuestion
 import { renderPhaseContent } from "@/utils/vitest/survey/renderPhaseContent";
 
 import { SurveyQuestionnaireQuestions } from "./SurveyQuestionnaireQuestions";
+
+vi.mock("@/utils/analytics/sendPosthogEvent", () => ({
+  sendPosthogEvent: vi.fn(),
+}));
+vi.mock("@/utils/analytics/hasPosthogConsent", () => ({
+  hasPosthogConsent: () => true,
+}));
 
 // The acknowledgement of an answer: it reports the press when it has played.
 const ACKNOWLEDGEMENT_MS = 300;
@@ -117,6 +125,25 @@ describe("<SurveyQuestionnaireQuestions />", () => {
           .map((answer) => answer.textContent),
       ).toEqual(["Z węgla", "Z atomu", "Ze źródeł odnawialnych"]);
       expect(screen.getAllByRole("button").at(-1)).toBe(getSkipButton());
+    });
+  });
+
+  describe("when questions are answered in turn", () => {
+    it("tells analytics each way of answering once, and no answer", () => {
+      vi.mocked(sendPosthogEvent).mockClear();
+      const survey = createQuiz();
+
+      renderPhase(0, survey);
+      fireEvent.click(getAnswer("Częściowo za"), { detail: 1 });
+      finishAcknowledgement();
+      fireEvent.click(getAnswer("Z węgla"), { detail: 0 });
+      finishAcknowledgement();
+      fireEvent.click(getAnswer("Zdecydowanie za"), { detail: 1 });
+
+      expect(vi.mocked(sendPosthogEvent).mock.calls).toEqual([
+        ["answer_way_used", { quiz: survey.id, way: "button" }],
+        ["answer_way_used", { quiz: survey.id, way: "keyboard" }],
+      ]);
     });
   });
 
