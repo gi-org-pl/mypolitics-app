@@ -11,7 +11,12 @@ import { RESULT_ID } from "../results/result.fixture";
 import { mockSurveyApi } from "../survey/mockSurveyApi";
 import { expectShortResults } from "../survey/openFullResult";
 import { QUESTIONS } from "../survey/survey.fixture";
-import { mockAnalytics, readEventEntries, readEvents } from "./mockAnalytics";
+import {
+  mockAnalytics,
+  readEventEntries,
+  readEvents,
+  readIsTagDisabled,
+} from "./mockAnalytics";
 
 // A clean browser: no choice stored yet.
 test.use({ storageState: { cookies: [], origins: [] } });
@@ -68,6 +73,54 @@ test.describe("Feature: Analytics behind cookie consent", () => {
     await test.step("Then Google Tag Manager loads and the quiz view is queued", async () => {
       await expect.poll(() => requests.length).toBeGreaterThan(0);
       await expect.poll(() => readEvents(page)).toContain("quiz_view");
+    });
+  });
+
+  test("Scenario: A visitor who takes the consent back is no longer measured", async ({
+    page,
+  }) => {
+    const requests = await mockAnalytics(page);
+
+    await test.step("Given a visitor is measured on a quiz", async () => {
+      await mockSurveyApi(page);
+      await openPage(page, QUIZ_PATH);
+      await page
+        .getByRole("dialog", { name: "Cenimy Twoją prywatność" })
+        .getByRole("button", { name: "Akceptuję wszystkie" })
+        .click();
+      await expect.poll(() => requests.length).toBe(2);
+      expect(await readIsTagDisabled(page)).toBe(false);
+    });
+
+    await test.step("When they switch Google Analytics 4 off in the cookie settings", async () => {
+      const preferences = page.getByRole("dialog", {
+        name: "Cele przetwarzania Twoich danych",
+      });
+
+      await page
+        .getByRole("contentinfo")
+        .getByRole("button", { name: "Ustawienia cookies" })
+        .click();
+      await preferences
+        .getByRole("switch", { name: "Google Analytics 4" })
+        .click();
+      await preferences
+        .getByRole("button", { name: "Akceptuję wybrane" })
+        .click();
+      await expect(preferences).toBeHidden();
+    });
+
+    await test.step("Then the tag on the page is off, and the next page is not reported", async () => {
+      await expect.poll(() => readIsTagDisabled(page)).toBe(true);
+
+      const events = await readEvents(page);
+
+      await page
+        .getByRole("contentinfo")
+        .getByRole("link", { name: "Regulamin" })
+        .click();
+      await expect(page).toHaveURL(/\/terms$/);
+      expect(await readEvents(page)).toEqual(events);
     });
   });
 
