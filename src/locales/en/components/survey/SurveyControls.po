@@ -13,11 +13,11 @@ msgstr "Questions left in the category: {count}"
 msgid "Dane usunięte. Zapytamy o nie na końcu quizu."
 msgstr "Your data is removed. We will ask for it at the end of the quiz."
 
-msgid "Czy na pewno chcesz rozpocząć quiz {quizName} od nowa? Twoje odpowiedzi nie zostaną zapisane."
-msgstr "Are you sure you want to start the quiz {quizName} over? Your answers will not be saved."
+#~ msgid "Czy na pewno chcesz rozpocząć quiz {quizName} od nowa? Twoje odpowiedzi nie zostaną zapisane."
+#~ msgstr "Are you sure you want to start the quiz {quizName} over? Your answers will not be saved."
 
-msgid "Rozpocząć od nowa?"
-msgstr "Start over?"
+#~ msgid "Rozpocząć od nowa?"
+#~ msgstr "Start over?"
 
 msgid "Zamknij okno"
 msgstr "Close dialog"
@@ -34,17 +34,20 @@ msgstr "Quiz options"
 msgid "Opcje"
 msgstr "Options"
 
-msgid "Resetuj quiz"
-msgstr "Reset quiz"
+#~ msgid "Resetuj quiz"
+#~ msgstr "Reset quiz"
 
 msgid "Zacznij od nowa"
 msgstr "Start over"
 
+msgid "Przesuń, aby zacząć od nowa"
+msgstr "Slide to start over"
+
 msgid "Poprzednie pytanie"
 msgstr "Previous question"
 
-msgid "Czy na pewno chcesz rozpocząć quiz od nowa? Twoje odpowiedzi nie zostaną zapisane."
-msgstr "Are you sure you want to start the quiz over? Your answers will not be saved."
+#~ msgid "Czy na pewno chcesz rozpocząć quiz od nowa? Twoje odpowiedzi nie zostaną zapisane."
+#~ msgstr "Are you sure you want to start the quiz over? Your answers will not be saved."
 
 msgid "Usuń dane"
 msgstr "Remove the data"

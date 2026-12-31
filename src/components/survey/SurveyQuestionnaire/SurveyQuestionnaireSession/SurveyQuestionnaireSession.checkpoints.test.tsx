@@ -11,6 +11,9 @@ import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionSt
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createNineQuestionSurvey } from "@/utils/vitest/survey/createNineQuestionSurvey";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
+import { isResetDisabled } from "@/utils/vitest/survey/isResetDisabled";
+import { startOverFromOptions } from "@/utils/vitest/survey/startOverFromOptions";
+import { openResetSlider } from "@/utils/vitest/survey/openResetSlider";
 
 import { CHECKPOINT_CARDS } from "../SurveyQuestionnaire.constants";
 import { SurveyQuestionnaireSession } from "./SurveyQuestionnaireSession";
@@ -74,9 +77,6 @@ const getBar = () => screen.getByRole("progressbar", { name: "Postęp quizu" });
 const getBackButton = () =>
   screen.getByRole("button", { name: "Poprzednie pytanie" });
 
-const getResetButton = () =>
-  screen.getByRole("button", { name: "Zacznij od nowa" });
-
 const getButton = (name: string) => screen.getByRole("button", { name });
 
 const queryCard = () => screen.queryByRole("region", { name: "Checkpoint" });
@@ -104,6 +104,9 @@ const press = (name: string) => {
   fireEvent.click(getButton(name));
   finishChange();
 };
+
+// The dialog of the options is a chunk of its own; its first load takes a while.
+vi.setConfig({ testTimeout: 20_000 });
 
 describe("<SurveyQuestionnaireSession /> - Checkpoints phase", () => {
   beforeEach(() => {
@@ -244,14 +247,14 @@ describe("<SurveyQuestionnaireSession /> - Checkpoints phase", () => {
       ).toBeInTheDocument();
     });
 
-    it("disables back and keeps reset enabled", () => {
+    it("disables back and keeps reset enabled", async () => {
       const { getSession } = renderScreen();
 
       answerQuestion();
       fireEvent.click(getBackButton());
 
       expect(getBackButton()).toBeDisabled();
-      expect(getResetButton()).toBeEnabled();
+      expect(await isResetDisabled()).toBe(false);
       expect(getSession().entries).toHaveLength(5);
       expect(getCard()).toBeVisible();
     });
@@ -372,13 +375,12 @@ describe("<SurveyQuestionnaireSession /> - Checkpoints phase", () => {
       expect(getSession().checkpointRecord.cardsShown).toHaveLength(1);
     });
 
-    it("shows no card after a reset", () => {
+    it("shows no card after a reset", async () => {
       const { getSession } = renderScreen();
 
       answerQuestion();
       press(OPT_OUT);
-      fireEvent.click(getResetButton());
-      press("Resetuj quiz");
+      await startOverFromOptions();
 
       expect(getSession()).toMatchObject({
         phase: "questions",
@@ -401,15 +403,14 @@ describe("<SurveyQuestionnaireSession /> - Checkpoints phase", () => {
   });
 
   describe("when reset is confirmed while the card is up", () => {
-    it("closes the card and starts the session over", () => {
+    it("closes the card and starts the session over", async () => {
       const { getSession } = renderScreen();
 
       answerQuestion();
 
       const { id } = getSession();
 
-      fireEvent.click(getResetButton());
-      press("Resetuj quiz");
+      await startOverFromOptions();
 
       expect(queryCard()).not.toBeInTheDocument();
       expect(getSession().id).not.toBe(id);
@@ -422,8 +423,8 @@ describe("<SurveyQuestionnaireSession /> - Checkpoints phase", () => {
     });
   });
 
-  describe("when reset is cancelled while the card is up", () => {
-    it("keeps the card up, unchanged", () => {
+  describe("when the options are closed without the reset while the card is up", () => {
+    it("keeps the card up, unchanged", async () => {
       const { getSession } = renderScreen();
 
       answerQuestion();
@@ -431,7 +432,7 @@ describe("<SurveyQuestionnaireSession /> - Checkpoints phase", () => {
       const session = getSession();
       const text = getCardText().textContent;
 
-      fireEvent.click(getResetButton());
+      await openResetSlider();
       fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
 
       expect(getSession()).toBe(session);

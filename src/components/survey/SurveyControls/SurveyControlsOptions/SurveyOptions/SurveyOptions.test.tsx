@@ -46,6 +46,8 @@ describe("<SurveyOptions />", () => {
       hasDemographics={false}
       areCheckpointsOn
       onCheckpointsChange={onCheckpointsChange}
+      isResetDisabled={false}
+      onReset={vi.fn()}
     />
   );
 

@@ -28,7 +28,11 @@ const renderOptions = (survey: Survey, session: SurveySession) => {
 
   store.setState(session, true);
   const { container } = renderWithI18n(
-    <SurveyControlsOptions survey={survey} />,
+    <SurveyControlsOptions
+      survey={survey}
+      isResetDisabled={false}
+      onReset={vi.fn()}
+    />,
   );
 
   return {
@@ -72,27 +76,81 @@ describe("<SurveyControlsOptions />", () => {
     expect(getOptionsButton()).toBeVisible();
   });
 
-  it("is gone after the last question", () => {
-    const survey = createLongQuiz();
-    const { container, getSession, skipNext } = renderOptions(
-      survey,
-      createStartedSession(survey, 8),
-    );
-    expect(getOptionsButton()).toBeVisible();
+  it(
+    "stays after the last question, with the reset alone in its dialog",
+    async () => {
+      const survey = createLongQuiz();
+      const { getSession, skipNext } = renderOptions(
+        survey,
+        createStartedSession(survey, 8),
+      );
 
-    skipNext();
+      skipNext();
+      fireEvent.click(getOptionsButton());
 
-    expect(getSession().phase).toBe("demographics");
-    expect(container).toBeEmptyDOMElement();
-  });
+      expect(getSession().phase).toBe("demographics");
+      expect(
+        await screen.findByRole(
+          "slider",
+          { name: "Przesuń, aby zacząć od nowa" },
+          { timeout: LAZY_LOAD_MS },
+        ),
+      ).toBeVisible();
+      expect(screen.queryByRole("switch")).not.toBeInTheDocument();
+    },
+    LAZY_LOAD_MS,
+  );
 
-  it("has no button for a quiz too short for a checkpoint", () => {
-    const survey = createSurvey({ id: crypto.randomUUID() });
+  it(
+    "is there for a quiz too short for a checkpoint, with the reset alone in its dialog",
+    async () => {
+      const survey = createSurvey({ id: crypto.randomUUID() });
 
-    renderOptions(survey, createStartedSession(survey));
+      renderOptions(survey, createStartedSession(survey));
+      fireEvent.click(getOptionsButton());
 
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
-  });
+      expect(
+        await screen.findByRole(
+          "slider",
+          { name: "Przesuń, aby zacząć od nowa" },
+          { timeout: LAZY_LOAD_MS },
+        ),
+      ).toBeVisible();
+      expect(screen.queryByRole("switch")).not.toBeInTheDocument();
+    },
+    LAZY_LOAD_MS,
+  );
+
+  it(
+    "starts the quiz over from the slider, and the dialog is gone",
+    async () => {
+      const survey = createLongQuiz();
+      const onReset = vi.fn();
+      const store = getSurveySessionStore(survey);
+
+      store.setState(createStartedSession(survey, 3), true);
+      renderWithI18n(
+        <SurveyControlsOptions
+          survey={survey}
+          isResetDisabled={false}
+          onReset={onReset}
+        />,
+      );
+      fireEvent.click(getOptionsButton());
+      fireEvent.keyDown(
+        await screen.findByRole(
+          "slider",
+          { name: "Przesuń, aby zacząć od nowa" },
+          { timeout: LAZY_LOAD_MS },
+        ),
+        { key: "End" },
+      );
+
+      expect(onReset).toHaveBeenCalledOnce();
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    },
+    LAZY_LOAD_MS,
+  );
 
   it(
     "opens the switch of swiping of a short quiz on a phone",

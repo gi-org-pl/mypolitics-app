@@ -29,7 +29,10 @@ test.describe("Feature: The educational section", () => {
 
     await test.step("Given a user is on the section's landing", async () => {
       await mockSurveyApi(page);
-      await mockQuizBySlug(page, { slug: "przyszlosc-europy", title: PROGRAMME_QUIZ });
+      await mockQuizBySlug(page, {
+        slug: "przyszlosc-europy",
+        title: PROGRAMME_QUIZ,
+      });
       await page.emulateMedia({ reducedMotion: "reduce" });
       await openPage(page, EDU_PATH);
     });

@@ -6,6 +6,9 @@ import { describe, expect, it, vi } from "vitest";
 
 import { createMessage } from "@/utils/vitest/createMessage";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
+import { isResetDisabled } from "@/utils/vitest/survey/isResetDisabled";
+import { openResetSlider } from "@/utils/vitest/survey/openResetSlider";
+import { startOverFromOptions } from "@/utils/vitest/survey/startOverFromOptions";
 
 import type { SurveyFrame } from "../SurveyQuestionnaireSession.types";
 import { SurveyQuestionnaireFrame } from "./SurveyQuestionnaireFrame";
@@ -58,10 +61,11 @@ const getBar = () => screen.getByRole("progressbar", { name: "Postęp quizu" });
 const getBackButton = (name = "Poprzednie pytanie") =>
   screen.getByRole("button", { name });
 
-const getResetButton = () =>
-  screen.getByRole("button", { name: "Zacznij od nowa" });
+const getOptionsButton = () => screen.getByRole("button", { name: "Opcje" });
 
 const getAnnouncement = () => screen.getByRole("status");
+
+vi.setConfig({ testTimeout: 20_000 });
 
 describe("<SurveyQuestionnaireFrame />", () => {
   describe("given the frame of a question", () => {
@@ -92,7 +96,7 @@ describe("<SurveyQuestionnaireFrame />", () => {
           Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
       expect(
-        getResetButton().compareDocumentPosition(content) &
+        getOptionsButton().compareDocumentPosition(content) &
           Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
     });
@@ -123,9 +127,7 @@ describe("<SurveyQuestionnaireFrame />", () => {
         frame: { canStepBack: false, canReset: false },
       });
 
-      expect(getBackButton().nextElementSibling).toBe(
-        getResetButton().parentElement,
-      );
+      expect(getBackButton().nextElementSibling).toBe(getOptionsButton());
     });
   });
 
@@ -196,20 +198,20 @@ describe("<SurveyQuestionnaireFrame />", () => {
   });
 
   describe("given the controls of the frame", () => {
-    it("turns back and reset on as the frame says", () => {
+    it("turns back and reset on as the frame says", async () => {
       renderFrame();
 
       expect(getBackButton()).toBeEnabled();
-      expect(getResetButton()).toBeEnabled();
+      expect(await isResetDisabled()).toBe(false);
     });
 
-    it("turns back and reset off as the frame says", () => {
+    it("turns back and reset off as the frame says", async () => {
       renderFrame({
         frame: { ...QUESTION_FRAME, canStepBack: false, canReset: false },
       });
 
       expect(getBackButton()).toBeDisabled();
-      expect(getResetButton()).toBeDisabled();
+      expect(await isResetDisabled()).toBe(true);
     });
 
     it("names the back control as the frame says", () => {
@@ -233,15 +235,15 @@ describe("<SurveyQuestionnaireFrame />", () => {
   });
 
   describe("when reset is confirmed", () => {
-    it("calls onReset", () => {
+    it("calls onReset, once the slider of the options is at its end", async () => {
       const onReset = vi.fn();
 
       renderFrame({ onReset });
-      fireEvent.click(getResetButton());
+      await openResetSlider();
 
       expect(onReset).not.toHaveBeenCalled();
 
-      fireEvent.click(screen.getByRole("button", { name: "Resetuj quiz" }));
+      await startOverFromOptions();
 
       expect(onReset).toHaveBeenCalledTimes(1);
     });
@@ -276,7 +278,7 @@ describe("<SurveyQuestionnaireFrame />", () => {
 
       fireEvent.click(getBackButton());
       fireEvent.click(content);
-      fireEvent.click(getResetButton());
+      fireEvent.click(getOptionsButton());
 
       expect(onPrevious).not.toHaveBeenCalled();
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -309,7 +311,7 @@ describe("<SurveyQuestionnaireFrame />", () => {
         "data-[locked=true]:pointer-events-none",
       );
       expect(getBackButton()).toBeEnabled();
-      expect(getResetButton()).toBeEnabled();
+      expect(getOptionsButton()).toBeEnabled();
       expect(screen.getByRole("button", { name: "Treść" })).toBeEnabled();
     });
   });

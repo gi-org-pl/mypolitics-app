@@ -8,9 +8,18 @@ import { SurveyOptionsDialog } from "./SurveyOptionsDialog";
 
 const renderDialog = (
   areCheckpointsOn = true,
-  { hasCheckpoints = true, canSwipe = false, hasDemographics = false } = {},
+  {
+    hasCheckpoints = true,
+    canSwipe = false,
+    hasDemographics = false,
+    isResetDisabled = false,
+  } = {},
 ) => {
-  const props = { onCheckpointsChange: vi.fn(), onClose: vi.fn() };
+  const props = {
+    onCheckpointsChange: vi.fn(),
+    onReset: vi.fn(),
+    onClose: vi.fn(),
+  };
 
   renderWithI18n(
     <SurveyOptionsDialog
@@ -18,6 +27,7 @@ const renderDialog = (
       canSwipe={canSwipe}
       hasDemographics={hasDemographics}
       areCheckpointsOn={areCheckpointsOn}
+      isResetDisabled={isResetDisabled}
       {...props}
     />,
   );
@@ -58,6 +68,56 @@ describe("<SurveyOptionsDialog />", () => {
         name: "Twoje dane w tej przeglądarce",
       }),
     ).toHaveLength(Number(blocks.hasDemographics));
+  });
+
+  it("has the reset section even where the quiz has no option", () => {
+    renderDialog(true, { hasCheckpoints: false });
+
+    expect(screen.queryAllByRole("switch")).toHaveLength(0);
+    expect(
+      screen.getByRole("heading", { name: "Zacznij od nowa" }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("slider", { name: "Przesuń, aby zacząć od nowa" }),
+    ).toBeVisible();
+  });
+
+  it("closes the dialog and then starts the quiz over, when the slider is done", () => {
+    const order: string[] = [];
+    const props = {
+      onCheckpointsChange: vi.fn(),
+      onClose: vi.fn(() => order.push("close")),
+      onReset: vi.fn(() => order.push("reset")),
+    };
+
+    renderWithI18n(
+      <SurveyOptionsDialog
+        hasCheckpoints
+        canSwipe={false}
+        hasDemographics={false}
+        areCheckpointsOn
+        isResetDisabled={false}
+        {...props}
+      />,
+    );
+    fireEvent.keyDown(
+      screen.getByRole("slider", { name: "Przesuń, aby zacząć od nowa" }),
+      { key: "End" },
+    );
+
+    expect(order).toEqual(["close", "reset"]);
+  });
+
+  it("starts nothing over where there is nothing to start over from", () => {
+    const { onReset, onClose } = renderDialog(true, { isResetDisabled: true });
+
+    fireEvent.keyDown(
+      screen.getByRole("slider", { name: "Przesuń, aby zacząć od nowa" }),
+      { key: "End" },
+    );
+
+    expect(onReset).not.toHaveBeenCalled();
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   it("hands a change on and stays open", () => {

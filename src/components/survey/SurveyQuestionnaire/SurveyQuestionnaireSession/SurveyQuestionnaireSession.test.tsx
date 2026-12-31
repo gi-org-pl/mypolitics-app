@@ -25,6 +25,9 @@ import { createProbeSurvey } from "@/utils/vitest/survey/createProbeSurvey";
 import { createResultLoad } from "@/utils/vitest/survey/createResultLoad";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
+import { isResetDisabled } from "@/utils/vitest/survey/isResetDisabled";
+import { startOverFromOptions } from "@/utils/vitest/survey/startOverFromOptions";
+import { openResetSlider } from "@/utils/vitest/survey/openResetSlider";
 import { QUESTION_SLIDE_MS } from "./SurveyQuestionnaireQuestions/SurveyQuestionSlide/SurveyQuestionSlide.constants";
 import { SurveyQuestionnaireSession } from "./SurveyQuestionnaireSession";
 import { CONTENT_CHANGE_MS } from "./SurveyQuestionnaireSession.constants";
@@ -108,9 +111,6 @@ const getBar = () => screen.getByRole("progressbar", { name: "Postęp quizu" });
 const getBackButton = (name = "Poprzednie pytanie") =>
   screen.getByRole("button", { name });
 
-const getResetButton = () =>
-  screen.getByRole("button", { name: "Zacznij od nowa" });
-
 const getSkipButton = () => screen.getByRole("button", { name: "Pomiń" });
 
 const getResultsButton = () =>
@@ -170,6 +170,9 @@ const finishLoader = async () => {
   }
 };
 
+// The dialog of the options is a chunk of its own; its first load takes a while.
+vi.setConfig({ testTimeout: 20_000 });
+
 describe("<SurveyQuestionnaireSession />", () => {
   beforeEach(() => {
     vi.useFakeTimers();
@@ -191,17 +194,17 @@ describe("<SurveyQuestionnaireSession />", () => {
   });
 
   describe("the frame", () => {
-    it("passes the frame of category select to the bar and the controls", () => {
+    it("passes the frame of category select to the bar and the controls", async () => {
       renderScreen();
 
       expect(getBar()).toHaveAttribute("aria-valuenow", "0");
       expect(screen.getByText("Quiz testowy")).toBeVisible();
       expect(getBackButton()).toBeDisabled();
-      expect(getResetButton()).toBeDisabled();
+      expect(await isResetDisabled()).toBe(true);
       expect(screen.getByRole("group", { name: PROMPT })).toBeInTheDocument();
     });
 
-    it("passes the frame of a question to the bar and the controls", () => {
+    it("passes the frame of a question to the bar and the controls", async () => {
       renderScreen(onQuestion(2));
 
       // Two of five are done: 40%, which the bar shows as 47%.
@@ -211,7 +214,7 @@ describe("<SurveyQuestionnaireSession />", () => {
         screen.getByText("Pozostałe pytania w kategorii: 1"),
       ).toBeInTheDocument();
       expect(getBackButton()).toBeEnabled();
-      expect(getResetButton()).toBeEnabled();
+      expect(await isResetDisabled()).toBe(false);
     });
 
     it("draws no bar where the phase has none", () => {
@@ -291,7 +294,9 @@ describe("<SurveyQuestionnaireSession />", () => {
     it("passes an empty quiz name for a quiz without one", () => {
       renderScreen(createSession, createQuiz({ name: undefined }));
 
-      expect(getBackButton().nextElementSibling).toBe(getResetButton().parentElement);
+      expect(getBackButton().nextElementSibling).toBe(
+        screen.getByRole("button", { name: "Opcje" }),
+      );
     });
   });
 
@@ -341,7 +346,7 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(getBar()).toHaveAttribute("aria-valuenow", "0");
     });
 
-    it("has nothing to step back to or to reset on the first question", () => {
+    it("has nothing to step back to or to reset on the first question", async () => {
       const { getSession } = renderScreen(
         createSession,
         createQuiz({ categories }),
@@ -349,13 +354,11 @@ describe("<SurveyQuestionnaireSession />", () => {
       const session = getSession();
 
       expect(getBackButton()).toBeDisabled();
-      expect(getResetButton()).toBeDisabled();
+      expect(await isResetDisabled()).toBe(true);
 
       fireEvent.click(getBackButton());
-      fireEvent.click(getResetButton());
 
       expect(getSession()).toBe(session);
-      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
 
     it("steps back from the second question to the first and no further, never to a select", () => {
@@ -378,14 +381,13 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(getBackButton()).toBeDisabled();
     });
 
-    it("comes back to the first question after a confirmed reset", () => {
+    it("comes back to the first question after a confirmed reset", async () => {
       const { getSession } = renderScreen(
         onQuestion(2),
         createQuiz({ categories }),
       );
 
-      fireEvent.click(getResetButton());
-      fireEvent.click(screen.getByRole("button", { name: "Resetuj quiz" }));
+      await startOverFromOptions();
       finishChange();
 
       expect(getSession()).toMatchObject({ phase: "questions", entries: [] });
@@ -395,14 +397,13 @@ describe("<SurveyQuestionnaireSession />", () => {
   });
 
   describe("when reset is confirmed", () => {
-    it("calls reset of the session and shows the first phase", () => {
+    it("calls reset of the session and shows the first phase", async () => {
       const { getSession } = renderScreen(
         onQuestion(2, { areCheckpointsOff: true }),
       );
       const { id } = getSession();
 
-      fireEvent.click(getResetButton());
-      fireEvent.click(screen.getByRole("button", { name: "Resetuj quiz" }));
+      await startOverFromOptions();
 
       expect(getSession().id).not.toBe(id);
       expect(getSession()).toMatchObject({
@@ -415,15 +416,29 @@ describe("<SurveyQuestionnaireSession />", () => {
     });
   });
 
-  describe("when the reset dialog is dismissed", () => {
-    it("changes nothing", () => {
+  describe("when the quiz is started over from the options", () => {
+    it("closes the options and gives the focus to the new start, not to the button", async () => {
+      renderScreen(onQuestion(2));
+
+      await startOverFromOptions();
+
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Opcje" })).not.toHaveFocus();
+      expect(
+        screen.getByRole("group", { name: PROMPT }).closest("[tabindex='-1']"),
+      ).toHaveFocus();
+    });
+  });
+
+  describe("when the options are closed without the slider of the reset", () => {
+    it("changes nothing", async () => {
       const { getSession } = renderScreen(onQuestion(2));
       const session = getSession();
 
-      fireEvent.click(getResetButton());
+      await openResetSlider();
 
       expect(
-        screen.getByRole("dialog", { name: "Rozpocząć od nowa?" }),
+        screen.getByRole("dialog", { name: "Opcje quizu" }),
       ).toBeInTheDocument();
 
       fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
@@ -501,7 +516,7 @@ describe("<SurveyQuestionnaireSession />", () => {
 
       fireEvent.click(getSkipButton());
       fireEvent.click(getBackButton());
-      fireEvent.click(getResetButton());
+      fireEvent.click(screen.getByRole("button", { name: "Opcje" }));
 
       expect(getSession().entries).toEqual([{ questionId: "q1" }]);
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -724,7 +739,7 @@ describe("<SurveyQuestionnaireSession />", () => {
       fireEvent.click(screen.getByRole("button", { name: "Z węgla" }));
       fireEvent.click(getSkipButton());
       fireEvent.click(getBackButton());
-      fireEvent.click(getResetButton());
+      fireEvent.click(screen.getByRole("button", { name: "Opcje" }));
 
       expect(getSession().entries).toHaveLength(1);
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -878,7 +893,7 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(requestResultLink).not.toHaveBeenCalled();
     });
 
-    it('draws a full bar, "Prawie koniec!" and a back control named "Wróć" on the card', () => {
+    it('draws a full bar, "Prawie koniec!" and a back control named "Wróć" on the card', async () => {
       renderScreen(onQuestion(ALL_DONE, { phase: "email-capture" }));
 
       expect(getBar()).toHaveAttribute("aria-valuenow", "100");
@@ -887,7 +902,7 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(
         screen.queryByRole("button", { name: "Poprzednie pytanie" }),
       ).not.toBeInTheDocument();
-      expect(getResetButton()).toBeEnabled();
+      expect(await isResetDisabled()).toBe(false);
       expect(queryEmailCard()).toBeVisible();
     });
 
@@ -934,7 +949,7 @@ describe("<SurveyQuestionnaireSession />", () => {
       ).toBeEnabled();
     });
 
-    it("starts a new session with nothing typed or ticked when reset is confirmed", () => {
+    it("starts a new session with nothing typed or ticked when reset is confirmed", async () => {
       const { getSession } = renderScreen(
         onQuestion(ALL_DONE, {
           phase: "email-capture",
@@ -945,8 +960,7 @@ describe("<SurveyQuestionnaireSession />", () => {
 
       expect(getEmailField()).toHaveValue("biuro@mypolitics.pl");
 
-      fireEvent.click(getResetButton());
-      fireEvent.click(screen.getByRole("button", { name: "Resetuj quiz" }));
+      await startOverFromOptions();
 
       expect(getSession().id).not.toBe(id);
       expect(getSession()).toMatchObject({
@@ -1120,7 +1134,7 @@ describe("<SurveyQuestionnaireSession />", () => {
 
       takePart();
       expect(getBar()).toHaveAttribute("aria-valuenow", "0");
-      expect(getResetButton()).toBeDisabled();
+      expect(await isResetDisabled()).toBe(true);
 
       fireEvent.click(getSkipButton());
       finishChange();
@@ -1230,8 +1244,7 @@ describe("<SurveyQuestionnaireSession />", () => {
       answerProbe();
       expect(getProbeSession().entries).toHaveLength(3);
 
-      fireEvent.click(getResetButton());
-      fireEvent.click(screen.getByRole("button", { name: "Resetuj quiz" }));
+      await startOverFromOptions();
 
       expect(getSession().entries).toEqual([]);
       expect(getSession().probe).toBeUndefined();
@@ -1330,7 +1343,7 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(getSession().phase).toBe("short-results");
       expect(getSession().resultState).toBe(SurveyResultState.Calculated);
       expect(getBackButton()).toBeDisabled();
-      expect(getResetButton()).toBeDisabled();
+      expect(await isResetDisabled()).toBe(true);
     });
   });
 
@@ -1350,7 +1363,7 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
       expect(screen.getAllByText("Skrócone wyniki")[0]).toBeVisible();
       expect(getBackButton()).toBeDisabled();
-      expect(getResetButton()).toBeDisabled();
+      expect(await isResetDisabled()).toBe(true);
       expect(getFullResultsButton()).toBeEnabled();
       expect(createResult).not.toHaveBeenCalled();
       expect(onResultOpen).not.toHaveBeenCalled();
@@ -1389,7 +1402,7 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
       expect(screen.getAllByText("Prawie gotowe")[0]).toBeVisible();
       expect(getBackButton()).toBeDisabled();
-      expect(getResetButton()).toBeDisabled();
+      expect(await isResetDisabled()).toBe(true);
       expect(screen.getAllByRole("listitem")).toHaveLength(1);
       expect(screen.getByRole("button", { name: "Pobierz" })).toBeDisabled();
       expect(
@@ -1414,10 +1427,9 @@ describe("<SurveyQuestionnaireSession />", () => {
       expect(screen.getByRole("alert")).toBeInTheDocument();
       expect(getSession().resultState).toBe(SurveyResultState.Failed);
       expect(getBackButton()).toBeDisabled();
-      expect(getResetButton()).toBeEnabled();
+      expect(await isResetDisabled()).toBe(false);
 
-      fireEvent.click(getResetButton());
-      fireEvent.click(screen.getByRole("button", { name: "Resetuj quiz" }));
+      await startOverFromOptions();
 
       // Nothing of the phase survives: no hand-in for the new session.
       expect(getSession().id).not.toBe(id);
@@ -1449,7 +1461,7 @@ describe("<SurveyQuestionnaireSession />", () => {
         "Nie udało się wysłać linku na Twój e-mail.",
       );
       expect(getBackButton()).toBeDisabled();
-      expect(getResetButton()).toBeDisabled();
+      expect(await isResetDisabled()).toBe(true);
       expect(onResultOpen).not.toHaveBeenCalled();
       expect(
         localStorage.getItem(getSessionStorageKey(survey.id)),

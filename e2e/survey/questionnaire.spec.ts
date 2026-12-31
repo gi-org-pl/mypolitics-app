@@ -17,6 +17,7 @@ import {
   type SurveyApiMock,
 } from "./mockSurveyApi";
 import { openFullResult } from "./openFullResult";
+import { expectResetOff, startOverFromOptions } from "./resetFromOptions";
 import {
   CATEGORY_IDS,
   QUESTIONS,
@@ -420,7 +421,7 @@ test.describe("Feature: Questionnaire", () => {
 
     await test.step('Then they see the loader under "Prawie gotowe", with no progress bar, a first line, and "Zobacz pełne wyniki" and "Pobierz" off', async () => {
       await expectLoader(page);
-      await expect(getButton(page, "Zacznij od nowa")).toBeDisabled();
+      await expectResetOff(page, true);
     });
 
     await test.step("And one result is created with the picked category, the two answers and no demographics", async () => {
@@ -701,7 +702,7 @@ test.describe("Feature: Questionnaire", () => {
         { timeout: LEAVE_TIMEOUT_MS },
       );
       await expect(getButton(page, "Zobacz wyniki")).toBeFocused();
-      await expect(getButton(page, "Zacznij od nowa")).toBeDisabled();
+      await expectResetOff(page, true);
       await expect(getButton(page, "Pobierz")).toBeDisabled();
       await expect(page).toHaveURL(QUIZ_PATH);
       expect(api.calls).toEqual(["result", "link"]);
@@ -783,7 +784,7 @@ test.describe("Feature: Questionnaire", () => {
         NOT_SAVED,
       );
       await expect(getButton(page, "Spróbuj ponownie")).toBeFocused();
-      await expect(getButton(page, "Zacznij od nowa")).toBeEnabled();
+      await expectResetOff(page, false);
       await expect(getButton(page, "Poprzednie pytanie")).toBeDisabled();
       await expect(getLoaderLines(page)).toHaveCount(0);
       // A refused hand-in is not sent again by itself.
@@ -879,17 +880,13 @@ test.describe("Feature: Questionnaire", () => {
     await test.step("Then they see the first question again and back is off", async () => {
       await expectQuestion(page, FIRST_QUESTION);
       await expect(getButton(page, "Poprzednie pytanie")).toBeDisabled();
-      await expect(getButton(page, "Zacznij od nowa")).toBeDisabled();
+      await expectResetOff(page, true);
     });
 
-    await test.step("When they answer it, press reset and confirm", async () => {
+    await test.step("When they answer it and start over from the options", async () => {
       await answer(page, FIRST_QUESTION, "Zdecydowanie przeciw");
       await expectQuestion(page, SECOND_QUESTION);
-      await getButton(page, "Zacznij od nowa").click();
-      await page
-        .getByRole("dialog", { name: "Rozpocząć od nowa?" })
-        .getByRole("button", { name: "Resetuj quiz" })
-        .click();
+      await startOverFromOptions(page);
     });
 
     await test.step("Then they see the categories to pick again, none picked", async () => {
@@ -966,7 +963,7 @@ test.describe("Feature: Questionnaire", () => {
       await expectPill(page, "Gospodarka", 2);
       await expect(getProgressBar(page)).toHaveAttribute("aria-valuenow", "0");
       await expect(getButton(page, "Poprzednie pytanie")).toBeDisabled();
-      await expect(getButton(page, "Zacznij od nowa")).toBeDisabled();
+      await expectResetOff(page, true);
     });
 
     await test.step("When they answer the first question and press back", async () => {
@@ -1118,14 +1115,14 @@ test.describe("Feature: Questionnaire", () => {
       await expectQuestion(page, SECOND_QUESTION);
     });
 
-    await test.step('When they open "Zacznij od nowa" and press 1 in its dialog', async () => {
+    await test.step("When they open the options and press 1 in their dialog", async () => {
       await expect(page.locator("[data-locked]")).toHaveAttribute(
         "data-locked",
         "false",
       );
-      await getButton(page, "Zacznij od nowa").click();
+      await getButton(page, "Opcje").click();
       await expect(
-        page.getByRole("dialog", { name: "Rozpocząć od nowa?" }),
+        page.getByRole("dialog", { name: "Opcje quizu" }),
       ).toBeVisible();
       await page.keyboard.press("1");
     });
@@ -1137,7 +1134,7 @@ test.describe("Feature: Questionnaire", () => {
     });
   });
 
-  test("Scenario: A taker moves through the quiz with the arrows, Space and Backspace", async ({
+  test("Scenario: A taker moves through the quiz with the arrows, and Space", async ({
     page,
   }) => {
     const explanation = page
@@ -1160,11 +1157,10 @@ test.describe("Feature: Questionnaire", () => {
       await page.keyboard.down("Control");
     });
 
-    await test.step("Then back, skip, the explanation and reset show their keys", async () => {
+    await test.step("Then back, skip and the explanation show their keys", async () => {
       for (const control of [
         getButton(page, "Poprzednie pytanie"),
         getButton(page, "Pomiń"),
-        getButton(page, "Zacznij od nowa"),
       ]) {
         await expect(
           control.getByTestId("survey-answer-shortcut"),
@@ -1211,28 +1207,23 @@ test.describe("Feature: Questionnaire", () => {
       await expectQuestion(page, FIRST_QUESTION);
     });
 
-    await test.step("Then Backspace does nothing while there is nothing to start again", async () => {
+    await test.step("Then Backspace does nothing, as there is no reset button to press", async () => {
       await waitForUnlock();
-      await expect(getButton(page, "Zacznij od nowa")).toBeDisabled();
       await page.keyboard.press("Backspace");
       await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expectQuestion(page, FIRST_QUESTION);
     });
 
-    await test.step("When they skip the question again and press Backspace", async () => {
-      await page.keyboard.press("ArrowRight");
-      await expectQuestion(page, SECOND_QUESTION);
-      await waitForUnlock();
-      await page.keyboard.press("Backspace");
-    });
+    await test.step("When they open the options, the arrows do nothing behind their dialog", async () => {
+      await getButton(page, "Opcje").click();
 
-    await test.step("Then the quiz asks before starting again, and the arrows do nothing behind the dialog", async () => {
-      const dialog = page.getByRole("dialog", { name: "Rozpocząć od nowa?" });
+      const dialog = page.getByRole("dialog", { name: "Opcje quizu" });
 
       await expectFocusInside(dialog);
-      await page.keyboard.press("ArrowLeft");
+      await page.keyboard.press("ArrowRight");
       await page.keyboard.press("Escape");
       await expect(page.getByRole("dialog")).toHaveCount(0);
-      await expectQuestion(page, SECOND_QUESTION);
+      await expectQuestion(page, FIRST_QUESTION);
     });
   });
 
@@ -1343,7 +1334,7 @@ test.describe("Feature: Questionnaire checkpoints - halfway through", () => {
 
     await test.step("And back is off and reset is on", async () => {
       await expect(getButton(page, "Poprzednie pytanie")).toBeDisabled();
-      await expect(getButton(page, "Zacznij od nowa")).toBeEnabled();
+      await expectResetOff(page, false);
     });
 
     await test.step('And the card reads "55%" and says how many minutes the rest will take', async () => {
@@ -1428,20 +1419,6 @@ test.describe("Feature: Questionnaire checkpoints - halfway through", () => {
       ).toBeVisible();
     });
 
-    await test.step("Then the options button stands just left of the reset button, the same size", async () => {
-      const options = await getButton(page, "Opcje").boundingBox();
-      const reset = await getButton(page, "Zacznij od nowa").boundingBox();
-
-      expect(options).not.toBeNull();
-      expect(reset).not.toBeNull();
-      expect(options?.width).toBe(reset?.width);
-      expect(options?.height).toBe(reset?.height);
-      expect(options?.y).toBe(reset?.y);
-      const gap = (reset?.x ?? 0) - ((options?.x ?? 0) + (options?.width ?? 0));
-      expect(gap).toBeGreaterThan(0);
-      expect(gap).toBeLessThan(16);
-    });
-
     await test.step("When they turn checkpoints off in the options and answer the first five questions", async () => {
       await toggleCheckpoints(false);
       await answerQuestions(
@@ -1469,12 +1446,15 @@ test.describe("Feature: Questionnaire checkpoints - halfway through", () => {
       await expect(getCheckpoint(page)).toHaveCount(0);
     });
 
-    await test.step("When they start over and answer the first five questions", async () => {
-      await getButton(page, "Zacznij od nowa").click();
-      await page
-        .getByRole("dialog", { name: "Rozpocząć od nowa?" })
-        .getByRole("button", { name: "Resetuj quiz" })
-        .click();
+    await test.step("When they start over from the options and answer the first five questions", async () => {
+      await getButton(page, "Opcje").click();
+
+      const dialog = page.getByRole("dialog", { name: "Opcje quizu" });
+
+      await dialog
+        .getByRole("slider", { name: "Przesuń, aby zacząć od nowa" })
+        .press("End");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
       await expectQuestion(page, CHECKPOINT_QUESTIONS[0]);
       await answerQuestions(
         page,
@@ -1513,11 +1493,14 @@ test.describe("Feature: Questionnaire checkpoints - halfway through", () => {
     });
 
     await test.step("When they press reset and confirm", async () => {
-      await getButton(page, "Zacznij od nowa").click();
-      await page
-        .getByRole("dialog", { name: "Rozpocząć od nowa?" })
-        .getByRole("button", { name: "Resetuj quiz" })
-        .click();
+      await getButton(page, "Opcje").click();
+
+      const dialog = page.getByRole("dialog", { name: "Opcje quizu" });
+
+      await dialog
+        .getByRole("slider", { name: "Przesuń, aby zacząć od nowa" })
+        .press("End");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
       await expectQuestion(page, CHECKPOINT_QUESTIONS[0]);
       await expect(getButton(page, "Poprzednie pytanie")).toBeDisabled();
     });
