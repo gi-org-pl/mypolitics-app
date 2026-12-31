@@ -15,6 +15,7 @@ import { useClickAnimation } from "./utils/useClickAnimation";
 export function SurveyAnswer({
   title,
   type,
+  step,
   onClick,
   isDisabled = false,
   isSelected = false,
@@ -43,8 +44,8 @@ export function SurveyAnswer({
         : "custom-selectable-unselected"
       : type;
 
-  const { bgClass, textClass, iconName, rippleColor } =
-    ANSWER_TYPE_CONFIG[configKey];
+  const { bgClass, textClass, iconName } = ANSWER_TYPE_CONFIG[configKey];
+  const { rippleColor } = ANSWER_TYPE_CONFIG[step ?? configKey];
 
   const handleClick = () => {
     if (isDisabled || animationPhase || isPassingOnRef.current) return;
@@ -76,7 +77,7 @@ export function SurveyAnswer({
       tabIndex={radio && !radio.isFocusable ? -1 : undefined}
       onClick={handleClick}
       style={style}
-      data-answer-type={type}
+      data-answer-type={step ?? type}
       className={twMerge(
         "relative flex min-h-14 w-full cursor-pointer items-center gap-3 overflow-hidden rounded-3xl border p-[15px] text-left transition-colors select-none enabled:hover:bg-gi-ash disabled:cursor-default",
         "font-roboto text-base font-bold",
