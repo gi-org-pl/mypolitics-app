@@ -8,8 +8,8 @@ const SCALE_TYPES = [
   "STRONGLY_DISAGREE",
 ];
 
-// The quiz of `survey-single-category.fixture.ts` whose scales say which step
-// each answer is, so they can be answered by swiping.
+// The quiz of `survey-single-category.fixture.ts` with the icons of the scale
+// chosen for the answers of its scales, as the API sends them.
 export const swipeSurveyFixture = {
   ...singleCategorySurveyFixture,
   questions: singleCategorySurveyFixture.questions.map((question) => ({

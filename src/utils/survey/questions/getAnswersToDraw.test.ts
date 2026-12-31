@@ -199,7 +199,6 @@ describe("getAnswersToDraw()", () => {
         [
           "Zdecydowanie się nie zgadzam",
           "Raczej się nie zgadzam",
-          "Ani się zgadzam, ani nie zgadzam",
           "Raczej się zgadzam",
           "Zdecydowanie się zgadzam",
         ],
@@ -215,10 +214,39 @@ describe("getAnswersToDraw()", () => {
       ).toEqual([
         ["q1-a1", "custom", "strongly-disagree"],
         ["q1-a2", "custom", "disagree"],
-        ["q1-a3", "custom", undefined],
-        ["q1-a4", "custom", "agree"],
-        ["q1-a5", "custom", "strongly-agree"],
+        ["q1-a3", "custom", "agree"],
+        ["q1-a4", "custom", "strongly-agree"],
       ]);
+    });
+
+    it.each<[string, string[]]>([
+      [
+        "an answer stands in the middle",
+        [
+          "Zdecydowanie się nie zgadzam",
+          "Raczej się nie zgadzam",
+          "Ani się zgadzam, ani nie zgadzam",
+          "Raczej się zgadzam",
+          "Zdecydowanie się zgadzam",
+        ],
+      ],
+      [
+        "the texts are the quiz's own",
+        [
+          "Zygmunt I Stary",
+          "Zygmunt II August",
+          "Zygmunt III Waza",
+          "Władysław IV Waza",
+        ],
+      ],
+    ])("names no step, so gives no colour, when %s", (_, texts) => {
+      const answers = getAnswersToDraw(
+        createSurveyQuestion("q1", texts, { answerType: "one-of-many" }),
+      );
+
+      expect(
+        answers.map(({ label, kind, step }) => [label, kind, step]),
+      ).toEqual(texts.map((text) => [text, "custom", undefined]));
     });
   });
 

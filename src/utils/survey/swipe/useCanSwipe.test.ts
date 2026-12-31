@@ -33,4 +33,24 @@ describe("useCanSwipe()", () => {
 
     expect(renderHook(() => useCanSwipe(survey)).result.current).toBe(false);
   });
+
+  it("is not so where every scale question is held for its explanation", () => {
+    stubPointer("coarse");
+
+    const question = createSwipeQuestion("q", { explanation: "Bo tak." });
+    const survey = createSurvey({
+      questions: [
+        {
+          ...question,
+          possibleAnswers: question.possibleAnswers.map((answer, place) => ({
+            ...answer,
+            weight: place === 0 ? 1 : 0,
+            orientationIds: ["right"],
+          })),
+        },
+      ],
+    });
+
+    expect(renderHook(() => useCanSwipe(survey)).result.current).toBe(false);
+  });
 });
