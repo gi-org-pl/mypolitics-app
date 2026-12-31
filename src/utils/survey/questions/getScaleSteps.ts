@@ -6,28 +6,26 @@ import type { SurveyAnswerKind, SurveyQuestion } from "@/types/survey";
 
 const STEPS = SURVEY_ANSWER_KINDS.filter((kind) => kind !== "custom");
 
-// The answers that are the four steps of the scale from for to against, by
-// their identifiers, or nothing when the question is not certain to have one.
-// The icons chosen for the answers say so; where none is chosen, their texts
-// do, when each is a known wording, whole. Neither the order of the answers nor
-// their weights tell the sides apart. Each step has to be there exactly once;
-// an answer beside them - a middle one - is no step.
+// The four steps of the scale from for to against, by the identifiers of their
+// answers, or nothing when the answers are anything else. Only the texts say
+// so, each a known wording, whole: an author can choose the icon of a step for
+// an answer of any other sense. An answer more, also one in the middle, makes
+// it another set. Neither the order nor the weights tell the sides apart.
 export const getScaleSteps = ({
   possibleAnswers,
 }: Pick<SurveyQuestion, "possibleAnswers">):
   | ReadonlyMap<string, SurveyAnswerKind>
   | undefined => {
-  const hasIcons = possibleAnswers.some(({ step }) => step);
-  const steps = possibleAnswers.flatMap(({ id, step, text }) => {
-    const kind = hasIcons
-      ? step
-      : SURVEY_SCALE_ANSWER_KINDS.get(text.trim().toLowerCase());
+  if (possibleAnswers.length !== STEPS.length) return undefined;
 
-    return kind ? [[id, kind] as const] : [];
-  });
-  const isWhole = STEPS.every(
-    (each) => steps.filter(([, kind]) => kind === each).length === 1,
+  const steps = new Map(
+    possibleAnswers.flatMap(({ id, text }) => {
+      const kind = SURVEY_SCALE_ANSWER_KINDS.get(text.trim().toLowerCase());
+
+      return kind ? [[id, kind] as const] : [];
+    }),
   );
+  const isWhole = new Set(steps.values()).size === STEPS.length;
 
-  return isWhole ? new Map(steps) : undefined;
+  return isWhole ? steps : undefined;
 };
