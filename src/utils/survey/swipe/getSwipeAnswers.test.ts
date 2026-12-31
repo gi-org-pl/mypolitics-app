@@ -49,47 +49,31 @@ describe("getSwipeAnswers()", () => {
     });
   });
 
-  it.each([
-    [
-      "the texts are the scale but no icon is chosen",
-      [["Zdecydowanie za"], ["Za"], ["Przeciw"], ["Zdecydowanie przeciw"]],
-    ],
-    [
-      "one answer has no icon",
-      [
-        ["Zdecydowanie za", "strongly-agree"],
-        ["Za", "agree"],
-        ["Przeciw", "disagree"],
-        ["Zdecydowanie przeciw"],
-      ],
-    ],
-    [
-      "an icon is there twice",
-      [
-        ["Zdecydowanie za", "agree"],
-        ["Za", "agree"],
-        ["Przeciw", "disagree"],
-        ["Zdecydowanie przeciw", "strongly-disagree"],
-      ],
-    ],
-    [
-      "there is one answer more",
-      [
-        ["Zdecydowanie za", "strongly-agree"],
-        ["Za", "agree"],
-        ["Przeciw", "disagree"],
-        ["Zdecydowanie przeciw", "strongly-disagree"],
-        ["Nie mam zdania"],
-      ],
-    ],
-    [
-      "a step is missing",
-      [
-        ["Za", "agree"],
-        ["Przeciw", "disagree"],
-      ],
-    ],
-  ] as const)("is absent when %s", (_, answers) => {
-    expect(getSwipeAnswers(createQuestion(answers))).toBeUndefined();
+  it("gives every side its answer by the words when no icon is chosen, and none to the middle one", () => {
+    const question = createQuestion([
+      ["Zdecydowanie się nie zgadzam"],
+      ["Raczej się nie zgadzam"],
+      ["Ani się zgadzam, ani nie zgadzam"],
+      ["Raczej się zgadzam"],
+      ["Zdecydowanie się zgadzam"],
+    ]);
+
+    expect(getSwipeAnswers(question)).toEqual({
+      right: "a4",
+      left: "a2",
+      up: "a5",
+      down: "a1",
+    });
+  });
+
+  it("is absent when the answers are no scale from for to against", () => {
+    const question = createQuestion([
+      ["Budowa tanich mieszkań"],
+      ["Dopłaty do kredytów"],
+      ["Uproszczenie prawa"],
+      ["Podatek od pustych mieszkań"],
+    ]);
+
+    expect(getSwipeAnswers(question)).toBeUndefined();
   });
 });
