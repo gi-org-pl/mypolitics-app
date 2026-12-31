@@ -1,0 +1,53 @@
+name: rebuild-production
+
+on:
+  schedule:
+    - cron: "53 * * * *"
+
+permissions:
+  contents: read
+  actions: write
+
+env:
+  SITE_URL: https://mypolitics.pl
+
+jobs:
+  check:
+    name: Compare the quiz lists
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Start a deployment if the lists changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          commit="$(bash scripts/deploy/read-site-file.sh "$SITE_URL/commit.txt")"
+          if ! [[ "$commit" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "The site publishes no commit, so there is nothing to rebuild."
+            exit 0
+          fi
+          version="$(bash scripts/deploy/read-quiz-list-version.sh)"
+          published="$(bash scripts/deploy/read-site-file.sh "$SITE_URL/quiz-list-version.txt")"
+          if [ "$published" = "$version" ]; then
+            echo "The quiz lists have not changed."
+            exit 0
+          fi
+          unfinished="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy-production.yml --json status --jq 'map(select(.status != "completed")) | length')"
+          if [ "$unfinished" != 0 ]; then
+            echo "A deployment is running or waiting."
+            exit 0
+          fi
+          last="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy-production.yml --status completed --limit 1 --json conclusion --jq '.[0].conclusion // ""')"
+          gh workflow run deploy-production.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f ref=live
+          case "$last" in
+            failure | timed_out)
+              # Fails on purpose: GitHub reports a failed scheduled run, but no run that a workflow started.
+              echo "::error::The last deploy-production run failed, so the site misses changes of the quiz lists. Started it again."
+              exit 1
+              ;;
+          esac

@@ -36,7 +36,7 @@ describe("QUIZ_SPECIAL_TAGS", () => {
   });
 
   describe("given the dictionary of special tags", () => {
-    it("has the places of the app, the two groups of the educational section and the survey of a study", () => {
+    it("has the places of the app, the two groups of the educational section, the survey of a study and the quizzes without it", () => {
       expect(Object.keys(QUIZ_SPECIAL_TAGS)).toEqual([
         "featured",
         "hero",
@@ -44,6 +44,7 @@ describe("QUIZ_SPECIAL_TAGS", () => {
         "edu-programme",
         "edu-partner",
         "research-probe",
+        "no-research-probe",
       ]);
     });
   });

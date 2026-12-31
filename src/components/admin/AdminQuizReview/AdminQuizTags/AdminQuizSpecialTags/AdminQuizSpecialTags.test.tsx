@@ -38,7 +38,7 @@ describe("<AdminQuizSpecialTags />", () => {
         within(region)
           .getAllByRole("switch")
           .map((toggle) => toggle.getAttribute("aria-checked")),
-      ).toEqual(["false", "false", "true", "false", "false", "false"]);
+      ).toEqual(["false", "false", "true", "false", "false", "false", "false"]);
       expect(
         within(region).getByRole("switch", { name: "Na liście" }),
       ).toBeChecked();
@@ -50,6 +50,9 @@ describe("<AdminQuizSpecialTags />", () => {
       ).not.toBeChecked();
       expect(
         within(region).getByRole("switch", { name: "Sonda badawcza" }),
+      ).not.toBeChecked();
+      expect(
+        within(region).getByRole("switch", { name: "Bez sondy badawczej" }),
       ).not.toBeChecked();
     });
   });

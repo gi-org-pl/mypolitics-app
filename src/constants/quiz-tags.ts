@@ -61,9 +61,10 @@ export const QUIZ_TAGS = {
 // listing: the quizzes the lists of the app show; edu-programme and
 // edu-partner: the two groups of quizzes of the educational section, the
 // programme's own and its partners'; research-probe: the survey of a study
-// offered at the end of every other quiz, which puts a quiz on no list). Each
-// has a name and a picture drawn as a topic's is, which the moderation panel
-// shows it by.
+// offered at the end of every other quiz, which puts a quiz on no list;
+// no-research-probe: a quiz with no such offer at its end, which puts it on no
+// list either). Each has a name and a picture drawn as a topic's is, which the
+// moderation panel shows it by.
 // Adding one is one entry here, its English name, and the place it drives.
 // The ids share the namespace of QUIZ_TAGS, so none repeats there.
 export const QUIZ_SPECIAL_TAGS = {
@@ -102,6 +103,10 @@ export const QUIZ_SPECIAL_TAGS = {
       id: "fa-chart-pie",
       color: QUIZ_OPTION_COLORS.turquoise,
     },
+  },
+  "no-research-probe": {
+    label: msg`Bez sondy badawczej`,
+    icon: { kind: "set", id: "fa-ban", color: QUIZ_OPTION_COLORS.red },
   },
 } satisfies Record<string, { label: MessageDescriptor; icon: QuizOptionIcon }>;
 

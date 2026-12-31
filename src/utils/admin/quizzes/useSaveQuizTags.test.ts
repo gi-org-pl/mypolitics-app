@@ -50,6 +50,15 @@ describe("useSaveQuizTags()", () => {
     });
   });
 
+  describe("given a tag that puts the quiz in no place", () => {
+    it("leaves a quiz open by its link only as it is", async () => {
+      await setup(true)("s1", ["no-research-probe"]);
+
+      expect(makeSurveyPublic).not.toHaveBeenCalled();
+      expect(setSurveyTags).toHaveBeenCalledTimes(1);
+    });
+  });
+
   describe("given the change of visibility refused", () => {
     it("saves no tag and gives the failure", async () => {
       vi.mocked(makeSurveyPublic).mockResolvedValue({ kind: "failed" });

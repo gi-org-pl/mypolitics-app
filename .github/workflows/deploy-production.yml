@@ -1,0 +1,172 @@
+name: deploy-production
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Commit of main to publish. live = the commit the site has now, built with today's quizzes. Empty: the commit the run is started on"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://mypolitics.pl
+
+jobs:
+  build:
+    name: Build production
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check the configuration
+        env:
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+          GTM_ID: ${{ vars.PRODUCTION_GTM_ID }}
+        run: |
+          if [ -z "$VITE_TURNSTILE_SITE_KEY" ]; then
+            echo "::error::VITE_TURNSTILE_SITE_KEY is not set"
+            exit 1
+          fi
+          if [ -n "$GTM_ID" ] && ! [[ "$GTM_ID" =~ ^GTM-[A-Z0-9]+$ ]]; then
+            echo "::error::PRODUCTION_GTM_ID is not the id of a Google Tag Manager container"
+            exit 1
+          fi
+
+      - name: Checkout the scripts of the deployment
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Find what to publish
+        id: source
+        env:
+          REF: ${{ inputs.ref }}
+        run: |
+          if [ "$REF" = live ]; then
+            REF="$(bash scripts/deploy/read-site-file.sh "$SITE_URL/commit.txt")"
+            if ! [[ "$REF" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "::error::$SITE_URL publishes no commit, so there is nothing to rebuild"
+              exit 1
+            fi
+          fi
+          sha="$(bash scripts/deploy/find-main-commit.sh "$REF")"
+          # Read before the build, so that a quiz published meanwhile is a change to the next check.
+          version="$(bash scripts/deploy/read-quiz-list-version.sh)"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout what to publish
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.source.outputs.sha }}
+          persist-credentials: false
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      # No cache: every workflow that runs on main could write to it.
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.x
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile --ignore-scripts --network-concurrency 1
+
+      - name: Build
+        run: yarn build
+        env:
+          VITE_SITE_URL: ${{ env.SITE_URL }}
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+          VITE_GTM_ID: ${{ vars.PRODUCTION_GTM_ID }}
+          VITE_QUIZ_LIST_MIN: ${{ vars.QUIZ_LIST_MIN || '20' }}
+          VITE_EDITOR: "true"
+
+      - name: Check the build
+        working-directory: build/client
+        run: |
+          test -f __spa-fallback.html
+          test -f quizzes/index.html
+          grep -q 'name="robots" content="index, follow"' index.html
+          grep -q 'rel="canonical" href="https://mypolitics.pl/"' index.html
+          grep -q '<loc>https://mypolitics.pl/quizzes</loc>' sitemap.xml
+          grep -qx 'Sitemap: https://mypolitics.pl/sitemap.xml' robots.txt
+
+      - name: Add the commit and the version of the quiz lists
+        env:
+          VERSION: ${{ steps.source.outputs.version }}
+        run: |
+          git rev-parse HEAD > build/client/commit.txt
+          echo "$VERSION" > build/client/quiz-list-version.txt
+
+      - name: Upload the build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: production-site
+          path: build/client
+          if-no-files-found: error
+          retention-days: 7
+
+  # A job of its own, so that the packages of the build never see the credentials of AWS.
+  publish:
+    name: Publish to CloudFront
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      id-token: write
+    environment:
+      name: production
+      url: https://mypolitics.pl
+    env:
+      BUCKET: mypolitics-app-production
+      DISTRIBUTION_ID: ${{ vars.PRODUCTION_DISTRIBUTION_ID }}
+      PAGE_CACHE: public, max-age=0, s-maxage=86400, must-revalidate
+    steps:
+      - name: Check the configuration
+        run: |
+          if [ -z "$DISTRIBUTION_ID" ]; then
+            echo "::error::The repository variable PRODUCTION_DISTRIBUTION_ID is not set"
+            exit 1
+          fi
+
+      - name: Download the build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: production-site
+          path: site
+
+      - name: Sign in to AWS
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: arn:aws:iam::905418349549:role/mypolitics-app-github-deploy-production
+          aws-region: eu-central-1
+
+      # Before the pages, and never deleted: pages that are open still name the old files.
+      - name: Upload the hashed files
+        run: |
+          aws s3 sync site/assets "s3://$BUCKET/assets" --no-progress --size-only \
+            --cache-control "public, max-age=31536000, immutable"
+
+      - name: Upload the pages
+        run: |
+          aws s3 sync site "s3://$BUCKET" --no-progress --cache-control "$PAGE_CACHE" \
+            --exclude "assets/*" --exclude "*.txt" --exclude "*.md"
+          aws s3 sync site "s3://$BUCKET" --no-progress --cache-control "$PAGE_CACHE" \
+            --content-type "text/plain; charset=utf-8" \
+            --exclude "*" --include "*.txt" --include "*.md"
+
+      - name: Delete the pages that are gone
+        run: aws s3 sync site "s3://$BUCKET" --no-progress --size-only --delete --exclude "assets/*"
+
+      - name: Make CloudFront read the new files
+        run: |
+          id="$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths '/*' --query Invalidation.Id --output text)"
+          aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION_ID" --id "$id"
