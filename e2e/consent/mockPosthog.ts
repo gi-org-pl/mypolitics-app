@@ -36,9 +36,12 @@ export const mockPosthog = async (page: Page) => {
   const requests: PosthogRequest[] = [];
 
   await page.addInitScript(() => {
-    Object.defineProperty(Navigator.prototype, "webdriver", {
-      get: () => false,
-    });
+    const userAgent = navigator.userAgent.replace("Headless", "");
+    const shown = { webdriver: false, userAgent, userAgentData: undefined };
+
+    for (const [name, value] of Object.entries(shown)) {
+      Object.defineProperty(Navigator.prototype, name, { get: () => value });
+    }
   });
   await page.route(`${POSTHOG_HOST}/**`, async (route) => {
     requests.push(await readRequest(route.request()));
