@@ -33,37 +33,31 @@ describe("getSwipeAnswers()", () => {
     });
   });
 
-  it("goes by the icons when the texts are the quiz's own or say otherwise", () => {
-    const question = createQuestion([
-      ["Uwielbiam", "strongly-agree"],
-      ["Przeciw", "agree"],
-      ["Za", "disagree"],
-      ["Nie znoszę", "strongly-disagree"],
-    ]);
-
-    expect(getSwipeAnswers(question)).toEqual({
-      right: "a2",
-      left: "a3",
-      up: "a1",
-      down: "a4",
-    });
-  });
-
-  it("gives every side its answer by the words when no icon is chosen, and none to the middle one", () => {
+  it("gives every side its answer by the words when no icon is chosen", () => {
     const question = createQuestion([
       ["Zdecydowanie się nie zgadzam"],
       ["Raczej się nie zgadzam"],
-      ["Ani się zgadzam, ani nie zgadzam"],
       ["Raczej się zgadzam"],
       ["Zdecydowanie się zgadzam"],
     ]);
 
     expect(getSwipeAnswers(question)).toEqual({
-      right: "a4",
+      right: "a3",
       left: "a2",
-      up: "a5",
+      up: "a4",
       down: "a1",
     });
+  });
+
+  it("is absent for names with the icons of the scale: no king is for or against", () => {
+    const question = createQuestion([
+      ["Zygmunt I Stary", "strongly-disagree"],
+      ["Zygmunt II August", "disagree"],
+      ["Zygmunt III Waza", "agree"],
+      ["Władysław IV Waza", "strongly-agree"],
+    ]);
+
+    expect(getSwipeAnswers(question)).toBeUndefined();
   });
 
   it("is absent when the answers are no scale from for to against", () => {

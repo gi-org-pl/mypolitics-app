@@ -54,44 +54,76 @@ describe("getScaleSteps()", () => {
     });
   });
 
-  it("goes by the icons alone when any is chosen", () => {
+  it("reads the same steps with icons chosen, for all or some, and whatever they say", () => {
+    const steps = {
+      "Zdecydowanie za": "strongly-agree",
+      Za: "agree",
+      Przeciw: "disagree",
+      "Zdecydowanie przeciw": "strongly-disagree",
+    };
+
     expect(
       readSteps([
-        ["Uwielbiam", "strongly-agree"],
-        ["Przeciw", "agree"],
-        ["Za", "disagree"],
-        ["Nie znoszę", "strongly-disagree"],
-        ["Zdecydowanie za"],
+        ["Zdecydowanie za", "strongly-agree"],
+        ["Za", "agree"],
+        ["Przeciw", "disagree"],
+        ["Zdecydowanie przeciw", "strongly-disagree"],
       ]),
-    ).toEqual({
-      Uwielbiam: "strongly-agree",
-      Przeciw: "agree",
-      Za: "disagree",
-      "Nie znoszę": "strongly-disagree",
-    });
+    ).toEqual(steps);
+    expect(
+      readSteps([
+        ["Zdecydowanie za", "strongly-agree"],
+        ["Za", "disagree"],
+        ["Przeciw"],
+        ["Zdecydowanie przeciw"],
+      ]),
+    ).toEqual(steps);
   });
 
   it.each<[string, Answer[]]>([
     [
-      "one answer has no icon, though its text is a step",
+      "the texts are the quiz's own, though each has the icon of a step",
+      [
+        ["Zygmunt III Waza", "strongly-agree"],
+        ["Zygmunt II August", "agree"],
+        ["Władysław IV Waza", "disagree"],
+        ["Zygmunt I Stary", "strongly-disagree"],
+      ],
+    ],
+    [
+      "one text of the four is the quiz's own",
       [
         ["Zdecydowanie za", "strongly-agree"],
         ["Za", "agree"],
         ["Przeciw", "disagree"],
-        ["Zdecydowanie przeciw"],
+        ["Nie znoszę", "strongly-disagree"],
+      ],
+    ],
+    [
+      "an answer stands in the middle",
+      [
+        ["Zdecydowanie się nie zgadzam"],
+        ["Raczej się nie zgadzam"],
+        ["Ani się zgadzam, ani nie zgadzam"],
+        ["Raczej się zgadzam"],
+        ["Zdecydowanie się zgadzam"],
+      ],
+    ],
+    [
+      "an answer stands beside the four with their icons",
+      [
+        ["Zdecydowanie za", "strongly-agree"],
+        ["Za", "agree"],
+        ["Przeciw", "disagree"],
+        ["Zdecydowanie przeciw", "strongly-disagree"],
+        ["Nie mam zdania"],
       ],
     ],
     [
       "a step is there twice",
-      [
-        ["Zdecydowanie za"],
-        ["Za"],
-        ["Częściowo za"],
-        ["Przeciw"],
-        ["Zdecydowanie przeciw"],
-      ],
+      [["Zdecydowanie za"], ["Za"], ["Częściowo za"], ["Zdecydowanie przeciw"]],
     ],
-    ["a step is missing", [["Zdecydowanie za"], ["Za"], ["Przeciw"]]],
+    ["the strong steps are missing", [["Za"], ["Przeciw"]]],
     [
       "a text only begins like a step",
       [

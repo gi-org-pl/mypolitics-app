@@ -231,30 +231,3 @@ export const swipeSlanted = createSwipeFixture("swipe-slanted");
 // The halfway card comes after the next of the eleven questions.
 export const swipeOnward = createSwipeFixture("swipe-onward", 5);
 export const swipeStill = createSwipeFixture("swipe-still");
-// The scale by its words alone, with an answer in the middle.
-export const swipeMiddleAnswer = createFixture(
-  createQuiz("swipe-middle-answer", {
-    averageFinishTime: 11,
-    questions: padWithCopies(
-      [
-        createSurveyQuestion(
-          "swipe-middle",
-          [
-            "Zdecydowanie się nie zgadzam",
-            "Raczej się nie zgadzam",
-            "Ani się zgadzam, ani nie zgadzam",
-            "Raczej się zgadzam",
-            "Zdecydowanie się zgadzam",
-          ],
-          {
-            answerType: "one-of-many",
-            categoryId: "foreign",
-            text: scaleQuestion.text,
-          },
-        ),
-      ],
-      11,
-    ),
-  }),
-  (survey) => createStartedSession(survey, 1),
-);
