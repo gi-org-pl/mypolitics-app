@@ -15,7 +15,8 @@ import { useQuestionActions } from "./utils/useQuestionActions";
 // that checks knowledge a question with an explanation stays on screen when it
 // is answered: the explanation unfolds, and the taker goes on
 // (`useHeldExplanation`). A question with the four steps of the scale is also
-// answered by swiping the card (`useAnswerSwipe`).
+// answered by swiping the card (`useAnswerSwipe`), unless it stays: the card
+// flies away with the answer.
 export const SurveyQuestionnaireQuestions = ({
   survey,
   session,
@@ -30,7 +31,11 @@ export const SurveyQuestionnaireQuestions = ({
     question,
   );
 
-  useAnswerSwipe({ survey, question, lock, onAnswer: answer });
+  useAnswerSwipe({
+    question: isHeld ? undefined : question,
+    lock,
+    onAnswer: answer,
+  });
 
   if (!question) return null;
 

@@ -44,11 +44,12 @@ export const SurveyQuestionnaireAnswers = ({
         onClick={(event) => !isGiven && isButtonPress(event) && onPress()}
         className="flex w-full flex-col gap-2"
       >
-        {answers.map(({ id, label, kind }, index) => (
+        {answers.map(({ id, label, kind, step }, index) => (
           <SurveyAnswer
             key={id}
             title={label}
             type={kind}
+            step={step}
             isSelected={id === givenAnswerId}
             isDisabled={isGiven && id !== givenAnswerId}
             shortcut={isGiven ? undefined : getAnswerShortcut(index)}

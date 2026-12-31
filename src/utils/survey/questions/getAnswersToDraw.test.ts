@@ -16,13 +16,19 @@ describe("getAnswersToDraw()", () => {
       ]);
 
       expect(getAnswersToDraw(question)).toEqual([
-        { id: "q1-a4", label: "Zdecydowanie za", kind: "strongly-agree" },
-        { id: "q1-a3", label: "Za", kind: "agree" },
-        { id: "q1-a1", label: "Przeciw", kind: "disagree" },
+        {
+          id: "q1-a4",
+          label: "Zdecydowanie za",
+          kind: "strongly-agree",
+          step: "strongly-agree",
+        },
+        { id: "q1-a3", label: "Za", kind: "agree", step: "agree" },
+        { id: "q1-a1", label: "Przeciw", kind: "disagree", step: "disagree" },
         {
           id: "q1-a2",
           label: "Zdecydowanie przeciw",
           kind: "strongly-disagree",
+          step: "strongly-disagree",
         },
       ]);
     });
@@ -186,6 +192,34 @@ describe("getAnswersToDraw()", () => {
         { id: "q2-a1", label: "Za", kind: "agree" },
       ]);
     });
+
+    it("names the steps of a scale by the words, with every answer custom and in its place", () => {
+      const question = createSurveyQuestion(
+        "q1",
+        [
+          "Zdecydowanie się nie zgadzam",
+          "Raczej się nie zgadzam",
+          "Ani się zgadzam, ani nie zgadzam",
+          "Raczej się zgadzam",
+          "Zdecydowanie się zgadzam",
+        ],
+        { answerType: "one-of-many" },
+      );
+
+      expect(
+        getAnswersToDraw(question).map(({ id, kind, step }) => [
+          id,
+          kind,
+          step,
+        ]),
+      ).toEqual([
+        ["q1-a1", "custom", "strongly-disagree"],
+        ["q1-a2", "custom", "disagree"],
+        ["q1-a3", "custom", undefined],
+        ["q1-a4", "custom", "agree"],
+        ["q1-a5", "custom", "strongly-agree"],
+      ]);
+    });
   });
 
   describe("given any question", () => {
@@ -206,7 +240,7 @@ describe("getAnswersToDraw()", () => {
       expect(answers).toHaveLength(15);
 
       for (const answer of answers) {
-        expect(Object.keys(answer)).toEqual(["id", "label", "kind"]);
+        expect(Object.keys(answer)).toEqual(["id", "label", "kind", "step"]);
         expect(answer.kind).not.toBe("custom-selectable");
       }
     });

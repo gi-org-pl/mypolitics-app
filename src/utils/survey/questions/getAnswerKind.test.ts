@@ -69,7 +69,7 @@ describe("getAnswerKind()", () => {
     });
 
     it("reads any other text as custom", () => {
-      expect(getKind("Raczej za")).toBe("custom");
+      expect(getKind("Raczej nie")).toBe("custom");
       expect(getKind("Somewhat agree")).toBe("custom");
       expect(getKind("I agree")).toBe("custom");
       expect(getKind("Nie mam zdania")).toBe("custom");

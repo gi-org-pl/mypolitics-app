@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import type { SurveyAnswerKind } from "@/types/survey";
+
 export type SurveyAnswerType =
   | "strongly-agree"
   | "agree"
@@ -11,6 +13,7 @@ export type SurveyAnswerType =
 export interface SurveyAnswerProps {
   title: string;
   type: SurveyAnswerType;
+  step?: SurveyAnswerKind; // the step of the scale it is, whatever its type: it is filled in the colour of the step
   onClick?: () => void;
   isDisabled?: boolean;
   isSelected?: boolean;

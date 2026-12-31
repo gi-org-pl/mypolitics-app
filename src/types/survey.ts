@@ -228,6 +228,7 @@ export interface SurveyAnswerToDraw {
   id: string; // identifier of the possible answer
   label: string;
   kind: SurveyAnswerKind;
+  step?: SurveyAnswerKind; // the step of the scale it is, however it is drawn
 }
 
 export type DemographicsFieldId =
