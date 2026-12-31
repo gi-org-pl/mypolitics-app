@@ -12,11 +12,22 @@ import type {
 } from "@/types/survey";
 import { getResultLinkUrl } from "@/utils/survey/email-capture/getResultLinkUrl";
 
-// The seven phases of a session, in their fixed order.
+// The phases with questions to come: there is progress to save, and there are
+// options to choose about.
+export const INFO_PHASES: readonly SurveyPhase[] = [
+  "category-select",
+  "questions",
+  "checkpoints",
+];
+
+// The phases of a session, in their fixed order.
 export const SURVEY_PHASES: readonly SurveyPhase[] = [
   "category-select",
   "questions",
   "checkpoints",
+  "probe-offer",
+  "probe",
+  "demographics-check",
   "demographics",
   "email-capture",
   "results-calculation",
@@ -44,19 +55,33 @@ export const SURVEY_ANSWER_KINDS: readonly SurveyAnswerKind[] = [
 // the answers nor its weight tells the steps apart. So the step is read from
 // the text, trimmed and in lower case: one table of wordings per language the
 // app is in. A new language of the app needs its table here, and a test fails
-// until it has one.
+// until it has one. The first wording of a step is the one it is published
+// with.
 export const SURVEY_SCALE_ANSWER_KINDS_BY_LANGUAGE: Record<
   string,
   ReadonlyMap<string, SurveyAnswerKind>
 > = {
-  // Every wording of a scale question in the quizzes of the API.
+  // Every wording of the scale in the quizzes of the API, and its near
+  // variants.
   pl: new Map([
     ["zdecydowanie za", "strongly-agree"],
     ["częściowo za", "agree"],
     ["za", "agree"],
+    ["raczej za", "agree"],
     ["częściowo przeciw", "disagree"],
     ["przeciw", "disagree"],
+    ["raczej przeciw", "disagree"],
     ["zdecydowanie przeciw", "strongly-disagree"],
+    ["zdecydowanie się zgadzam", "strongly-agree"],
+    ["zdecydowanie zgadzam się", "strongly-agree"],
+    ["raczej się zgadzam", "agree"],
+    ["raczej zgadzam się", "agree"],
+    ["zgadzam się", "agree"],
+    ["nie zgadzam się", "disagree"],
+    ["raczej się nie zgadzam", "disagree"],
+    ["raczej nie zgadzam się", "disagree"],
+    ["zdecydowanie się nie zgadzam", "strongly-disagree"],
+    ["zdecydowanie nie zgadzam się", "strongly-disagree"],
   ]),
   // "Agree" and "Disagree" are in quizzes of the API. No quiz is in English
   // yet, so the strong steps are the names the scale has in English.
@@ -166,6 +191,9 @@ export const SURVEY_SESSION_CONFIG: SurveySessionConfig = {
   isEmailSendingSetUp: RESULT_LINK_URL !== undefined,
 };
 
+// How long the hand-in of a quiz is waited for.
+export const CREATE_RESULT_TIMEOUT_MS = 10_000;
+
 // Reading a result until it is calculated: the pause between the answer to
 // one read and the next read, and how long the reads go on before the wait
 // gives up.
@@ -192,6 +220,10 @@ export const SURVEY_SESSION_VERSION = 1;
 // `${key}:${projectId}` until the quiz's session takes it.
 export const SURVEY_HANDED_OVER_ANSWER_STORAGE_KEY =
   "mypolitics:survey-handed-over-answer";
+
+// The demographics a person gave once, for every later quiz taken in this
+// browser: `DemographicsValues` as JSON, always with all four fields.
+export const REMEMBERED_DEMOGRAPHICS_STORAGE_KEY = "mypolitics:demographics";
 
 // How long the record of a quiz is kept after its last change: a quiz left
 // unfinished for longer starts over. Every answer renews it.

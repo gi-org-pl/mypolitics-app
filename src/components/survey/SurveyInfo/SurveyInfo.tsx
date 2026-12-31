@@ -1,48 +1,29 @@
-import { canHaveCheckpoints } from "@/utils/checkpoint/engine/canHaveCheckpoints";
+import { INFO_PHASES } from "@/constants/survey";
 import { useSurveySession } from "@/utils/survey/session/useSurveySession";
 
-import { INFO_PHASES } from "./SurveyInfo.constants";
 import type { SurveyInfoProps } from "./SurveyInfo.types";
-import { SurveyOptions } from "./SurveyOptions/SurveyOptions";
 import { SurveySavedNote } from "./SurveySavedNote/SurveySavedNote";
 import { SurveyShortcutNote } from "./SurveyShortcutNote/SurveyShortcutNote";
-import { useSavedNotice } from "./utils/useSavedNotice";
-import { useSavedStatus } from "./utils/useSavedStatus";
+import { useIsProgressSaved } from "./utils/useIsProgressSaved";
 
 // The quiet line under the card of the questionnaire, while questions are
-// asked: whether the answers are saved, the key that shows the shortcuts, and
-// the options of the quiz. The checkpoints are the only option, so a quiz too
-// short to have one has no options.
+// asked: that the answers are saved, unless the browser does not keep them,
+// and the key that shows the shortcuts. Two notes stand at its two ends; a
+// single one stands in the middle. The shortcut note is not there without a
+// keyboard, and below the medium breakpoint, which is why a second element
+// in the line decides only from that breakpoint up.
 //
-// The line is as high as two lines of text from the start, so a longer text
-// of the save moves nothing.
+// The line has a height of its own, so a note that goes moves nothing.
 export const SurveyInfo = ({ survey }: SurveyInfoProps) => {
-  const { session, turnCheckpointsOn, turnCheckpointsOff } =
-    useSurveySession(survey);
-  const status = useSavedStatus(survey, session);
-  const notice = useSavedNotice(status, session.entries.length);
-  const hasOptions = canHaveCheckpoints(survey);
+  const { session } = useSurveySession(survey);
+  const isSaved = useIsProgressSaved(survey, session);
 
   if (!INFO_PHASES.includes(session.phase)) return null;
 
   return (
-    <div
-      className={`flex min-h-11 w-full items-center gap-2 pl-4 text-sm leading-5 text-gi-dark-gray md:pl-6 ${
-        hasOptions ? "md:pr-2" : "pr-4 md:pr-6"
-      }`}
-    >
-      <SurveySavedNote status={status} {...notice} />
-      <div className="ml-auto flex shrink-0 items-center gap-2">
-        <SurveyShortcutNote />
-        {hasOptions && (
-          <SurveyOptions
-            areCheckpointsOn={!session.areCheckpointsOff}
-            onCheckpointsChange={(areOn) =>
-              areOn ? turnCheckpointsOn() : turnCheckpointsOff()
-            }
-          />
-        )}
-      </div>
+    <div className="flex min-h-11 w-full items-center justify-center gap-2 px-4 text-sm leading-5 text-gi-dark-gray md:has-[>:nth-child(2)]:justify-between md:px-6">
+      {isSaved && <SurveySavedNote />}
+      <SurveyShortcutNote />
     </div>
   );
 };

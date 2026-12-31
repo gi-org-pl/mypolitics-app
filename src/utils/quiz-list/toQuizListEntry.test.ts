@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { LEGACY_QUIZ_TAKERS } from "@/constants/legacy-quiz-takers";
 import { quizListItemSchema } from "@/services/api/schemas/quizListItem";
 
 import { toQuizListEntry } from "./toQuizListEntry";
@@ -55,6 +56,26 @@ describe("toQuizListEntry()", () => {
           },
         ],
       });
+    });
+  });
+
+  describe("given a completion rate and a rating of its project", () => {
+    it("carries both for the score", () => {
+      expect(
+        read({
+          project: { id: "a", completionRate: 0.7, averageRating: 8.5 },
+        }),
+      ).toMatchObject({ completionRate: 0.7, rating: 8.5 });
+    });
+
+    it("leaves out what is not one", () => {
+      const entry = read({
+        project: { id: "a", completionRate: 70, averageRating: null },
+      });
+
+      expect(entry).toMatchObject({ projectId: "a" });
+      expect(entry).not.toHaveProperty("completionRate");
+      expect(entry).not.toHaveProperty("rating");
     });
   });
 
@@ -120,8 +141,10 @@ describe("toQuizListEntry()", () => {
           slugs: ["test-filozoficzny"],
           project: { id: "project", totalSolvedSurveys: 5 },
         }).takers,
-      ).toBe(30_005);
-      expect(read({ slugs: ["test-filozoficzny"] }).takers).toBe(30_000);
+      ).toBe(LEGACY_QUIZ_TAKERS["test-filozoficzny"] + 5);
+      expect(read({ slugs: ["test-filozoficzny"] }).takers).toBe(
+        LEGACY_QUIZ_TAKERS["test-filozoficzny"],
+      );
     });
   });
 

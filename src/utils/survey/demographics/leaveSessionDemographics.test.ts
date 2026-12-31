@@ -102,6 +102,20 @@ describe("leaveSessionDemographics()", () => {
     });
   });
 
+  describe("when the survey of a study was taken in the quiz", () => {
+    it("cannot be skipped, and is left with all four fields", () => {
+      const taken: SurveySession = {
+        ...withValues(COMPLETE),
+        probe: { surveyId: "probe", isAccepted: true },
+      };
+
+      expect(leaveSessionDemographics(survey, taken, false)).toBe(taken);
+      expect(leaveSessionDemographics(survey, taken, true).phase).toBe(
+        "results-calculation",
+      );
+    });
+  });
+
   describe("when e-mail capture is part of the session", () => {
     it("moves to e-mail capture when it is part of the session", () => {
       const adult = withValues(COMPLETE);

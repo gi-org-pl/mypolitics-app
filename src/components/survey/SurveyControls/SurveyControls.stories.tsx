@@ -4,7 +4,13 @@ import { addons } from "storybook/preview-api";
 import { fn, userEvent, within } from "storybook/test";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 
+import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
+import { createNineQuestionSurvey } from "@/utils/vitest/survey/createNineQuestionSurvey";
+import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
+
 import { SurveyControls } from "./SurveyControls";
+
+const quiz = createNineQuestionSurvey({ id: "story-controls-options" });
 
 const meta = {
   title: "Survey/SurveyControls",
@@ -131,5 +137,17 @@ export const ZeroLeft: Story = {
 export const EmptyQuizName: Story = {
   args: {
     quizName: "",
+  },
+};
+
+export const WithOptions: Story = {
+  args: {
+    survey: quiz,
+    quizName: "Nazwa quizu",
+    categoryName: "Światopogląd",
+    questionsLeft: 11,
+  },
+  beforeEach: () => {
+    getSurveySessionStore(quiz).setState(createStartedSession(quiz, 3), true);
   },
 };

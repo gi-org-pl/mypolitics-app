@@ -4,14 +4,16 @@ import type { AvatarValue } from "@/types/avatar";
 
 import type { QuizCategory } from "@/types/home";
 import type { OrientationType } from "@/types/orientation";
+import type { QuizRanking } from "@/types/quiz-score";
 import type { QuizSpecialTag, QuizTag } from "@/types/quiz-tags";
 
 // What a quiz tells a person about themselves: the filters of the quiz
 // lists offer these.
 export type QuizResultKind = "identity" | "ideology" | "party" | "candidate";
 
-// The orders a quiz list can be sorted in.
-export type QuizSort = "popular" | "newest" | "shortest";
+// The orders a quiz list can be sorted in; `recommended` is that of the quality
+// score (`getQuizScore`).
+export type QuizSort = "recommended" | "popular" | "newest" | "shortest";
 
 // One orientation of a quiz as a card draws it: a disc in its colour with
 // its image, named for the card's accessible description.
@@ -52,6 +54,9 @@ export interface QuizCatalogueEntry extends QuizCardEntry {
   category: QuizCategory;
   tags: QuizTag[]; // its topics, which the filters offer
   specialTags?: QuizSpecialTag[]; // what places of the app pick it by; not topics
+  completionRate?: number; // finished / started, 0 to 1, when the API gives it
+  rating?: number; // the average mark of its takers, 0 to 10, when the API gives it
+  ranking?: QuizRanking; // its place in the recommended order (`withQuizRanking`)
 }
 
 // A quiz as its card draws it: everything of a catalogue entry but the
@@ -100,6 +105,5 @@ export interface QuizListPageProps {
 // What the card of a quiz needs and the API cannot say.
 export interface QuizCardFacts {
   orientationType?: OrientationType; // the type its card draws; identities by default
-  earlierTakers?: number; // how many times it was solved on the old site
   logoUrl?: string;
 }

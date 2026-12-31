@@ -5,7 +5,7 @@ import { SORT_SELECT_CLASS_NAME } from "./QuizToolbarSort.constants";
 import type { QuizToolbarSortProps } from "./QuizToolbarSort.types";
 
 // The order of a quiz list: Athena's select with the orders of the list, the
-// chosen one named on the control ("Sortuj: Najpopularniejsze").
+// chosen one named on the control ("Sortuj: Polecane").
 export const QuizToolbarSort = <Value extends string>({
   value,
   options,

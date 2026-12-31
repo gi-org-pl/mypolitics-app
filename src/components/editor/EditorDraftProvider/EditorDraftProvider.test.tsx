@@ -23,6 +23,36 @@ const Probe = () => {
   );
 };
 
+// The content of a file, and the way back: what the draft's title is and
+// whether there is a content to swap to.
+const ReplacementProbe = () => {
+  const { draft, replacement, replaceContent, swapContent, reload } =
+    useEditorDraft();
+
+  return (
+    <>
+      <p>{`${draft.copies.length} ${replacement ? "replaced" : "own"}`}</p>
+      <button
+        type="button"
+        onClick={() =>
+          replaceContent(
+            { ...createTestDraft(), id: OTHER_DRAFT_ID, copies: [] },
+            "quiz.json",
+          )
+        }
+      >
+        replace
+      </button>
+      <button type="button" onClick={swapContent}>
+        swap
+      </button>
+      <button type="button" onClick={() => void reload()}>
+        reload
+      </button>
+    </>
+  );
+};
+
 const OTHER_DRAFT_ID = "00000000-0000-4000-8000-000000000002";
 
 const storedCopies = async (
@@ -98,6 +128,56 @@ describe("<EditorDraftProvider />", () => {
 
       expect(screen.getByRole("button").textContent).toBe("unsaved 0");
       expect(leave()).toBe(true);
+    });
+  });
+
+  describe("when a file replaces the content", () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    const press = async (name: string) => {
+      act(() => screen.getByRole("button", { name }).click());
+      await act(() => vi.advanceTimersByTimeAsync(1000));
+    };
+
+    const setup = async () => {
+      const store = createMemoryDraftStore();
+
+      await store.create(createTestDraft());
+      render(
+        <EditorDraftProvider store={store} draft={createTestDraft()}>
+          <ReplacementProbe />
+        </EditorDraftProvider>,
+      );
+
+      return store;
+    };
+
+    it("saves it to the same draft, and the content before it once swapped back", async () => {
+      const store = await setup();
+
+      await press("replace");
+
+      expect(screen.getByRole("paragraph").textContent).toBe("0 replaced");
+      expect(await storedCopies(store, DRAFT_ID)).toBe(0);
+      expect((await store.list()).map(({ id }) => id)).toEqual([DRAFT_ID]);
+
+      await press("swap");
+
+      expect(await storedCopies(store, DRAFT_ID)).toBe(1);
+    });
+
+    it("offers no way back once the draft is read again", async () => {
+      await setup();
+      await press("replace");
+      await press("reload");
+
+      expect(screen.getByRole("paragraph").textContent).toBe("0 own");
     });
   });
 

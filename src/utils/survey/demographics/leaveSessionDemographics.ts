@@ -7,18 +7,21 @@ import {
 } from "@/types/survey";
 
 import { isPhaseInSession } from "@/utils/survey/phases/isPhaseInSession";
+import { areDemographicsRequired } from "./areDemographicsRequired";
 import { toResultDemographics } from "./toResultDemographics";
 
 // The see-results button (given) takes all four fields; the skip button
-// always works and keeps the picked values for the screen. When e-mail
-// capture is not part of the session, an address typed before the taker went
-// back is dropped, so it is never used.
+// keeps the picked values for the screen, and does nothing while the
+// demographics are required. When e-mail capture is not part of the session,
+// an address typed before the taker went back is dropped, so it is never used.
 export const leaveSessionDemographics: SurveySessionAction<
   [isGiven: boolean, config?: SurveySessionConfig]
 > = (survey, session, isGiven, config = SURVEY_SESSION_CONFIG) => {
   const isComplete = toResultDemographics(session.demographics) !== undefined;
 
-  if (session.phase !== "demographics" || (isGiven && !isComplete)) {
+  const canLeave = isGiven ? isComplete : !areDemographicsRequired(session);
+
+  if (session.phase !== "demographics" || !canLeave) {
     return session;
   }
 

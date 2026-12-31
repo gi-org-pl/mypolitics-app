@@ -25,9 +25,9 @@ import { EditorLandingReport } from "../EditorLandingReport/EditorLandingReport"
 import { EditorLandingWays } from "../EditorLandingWays/EditorLandingWays";
 import type { EditorLandingPageProps } from "./EditorLandingPage.types";
 
-const GUIDE_URL = getListedDownloads(EDU_DOWNLOADS).find(
+const GUIDE = getListedDownloads(EDU_DOWNLOADS).find(
   (file) => file.id === EDU_GUIDE_FILE_ID,
-)?.url;
+);
 
 // A landing page of the editor in the frame of the home page, one structure
 // for every kind of author: the band with the effect and the start, the
@@ -85,7 +85,7 @@ export const EditorLandingPage = ({ persona }: EditorLandingPageProps) => {
         <EduGuideTeaser
           scenarios={EDU_SCENARIOS.slice(0, 3)}
           guidePath={PATHS.eduGuide}
-          guideUrl={GUIDE_URL}
+          guideFile={GUIDE}
         />
       )}
       <EditorLandingFaq items={persona.faq} />

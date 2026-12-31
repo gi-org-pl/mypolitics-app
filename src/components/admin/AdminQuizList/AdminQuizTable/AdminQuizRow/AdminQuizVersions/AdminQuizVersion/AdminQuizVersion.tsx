@@ -3,6 +3,7 @@ import { Link } from "react-router";
 
 import arrowIcon from "@/assets/icons/arrow-right.svg";
 import { AdminQuizAddress } from "@/components/admin/AdminQuizAddress/AdminQuizAddress";
+import { LiveVersionMark } from "@/components/shared/LiveVersionMark/LiveVersionMark";
 import { LINK_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { MY_QUIZ_ACTION_CLASS_NAME } from "@/constants/my-quizzes";
 import { PATHS } from "@/constants/paths";
@@ -35,11 +36,7 @@ export const AdminQuizVersion = ({
           >
             <Trans>Wersja {number}</Trans>
           </Link>
-          {isLive && (
-            <span className="shrink-0 rounded-full bg-mp-green/20 px-2 text-xs leading-5 font-bold text-gi-primary">
-              <Trans>Aktualna</Trans>
-            </span>
-          )}
+          {isLive && <LiveVersionMark />}
           {otherTitle && (
             <span className="min-w-0 wrap-break-word">{otherTitle}</span>
           )}

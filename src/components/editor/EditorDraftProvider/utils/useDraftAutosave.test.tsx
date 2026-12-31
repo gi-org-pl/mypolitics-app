@@ -4,6 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ACCOUNT_AUTOSAVE_DELAY_MS } from "@/constants/editor";
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
+import { readUnsavedEdit } from "@/services/draft-store/utils/unsaved-edit/readUnsavedEdit";
+import { toDraftFingerprint } from "@/services/draft-store/utils/unsaved-edit/toDraftFingerprint";
 import type {
   AccountSyncState,
   DraftReviewProblem,
@@ -55,6 +57,7 @@ describe("useDraftAutosave()", () => {
   });
 
   afterEach(() => {
+    localStorage.clear();
     vi.useRealTimers();
   });
 
@@ -122,6 +125,112 @@ describe("useDraftAutosave()", () => {
       await act(() => vi.advanceTimersByTimeAsync(0));
 
       expect(await storedTitle(store)).toBe("Miasto dla ludzi");
+    });
+  });
+
+  describe("when the page is reloaded with an edit still waiting", () => {
+    it("saves it at once", async () => {
+      const { store, hook } = await setup();
+
+      act(() => hook.result.current.apply(retitle("Miasto dla ludzi")));
+      await act(async () => {
+        globalThis.dispatchEvent(new Event("beforeunload"));
+        await vi.advanceTimersByTimeAsync(0);
+      });
+
+      expect(await storedTitle(store)).toBe("Miasto dla ludzi");
+    });
+
+    it("saves an edit made while a save is running right after it", async () => {
+      const { store, hook } = await setup();
+
+      act(() => hook.result.current.apply(retitle("A")));
+      await act(async () => {
+        void hook.result.current.saveNow();
+        hook.result.current.apply(retitle("B"));
+        globalThis.dispatchEvent(new Event("beforeunload"));
+        await vi.advanceTimersByTimeAsync(0);
+      });
+
+      expect(await storedTitle(store)).toBe("B");
+    });
+  });
+
+  describe("when the page goes away before the save ends", () => {
+    it("has kept the edit, the revision it was made on and the account", async () => {
+      const store = createMemoryDraftStore();
+      const account = createAuthAccount();
+
+      await store.create(createTestDraft());
+      const hook = renderHook(
+        () =>
+          useDraftAutosave(
+            { ...store, save: () => new Promise(() => undefined) },
+            createTestDraft(),
+          ),
+        {
+          wrapper: SessionWrapper(
+            createSessionValue({ session: { status: "signed-in", account } }),
+          ),
+        },
+      );
+
+      act(() => hook.result.current.apply(retitle("A")));
+      act(() => void globalThis.dispatchEvent(new Event("pagehide")));
+
+      const kept = readUnsavedEdit(DRAFT_ID);
+
+      expect(kept?.draft.copies[0].value).toBe("A");
+      expect(kept).toMatchObject({ revision: 0, accountId: account.id });
+    });
+
+    it("has kept an edit made during a save with the version being saved", async () => {
+      const store = createMemoryDraftStore();
+
+      await store.create(createTestDraft());
+      const hook = renderHook(() =>
+        useDraftAutosave(
+          { ...store, save: () => new Promise(() => undefined) },
+          createTestDraft(),
+        ),
+      );
+
+      act(() => hook.result.current.apply(retitle("A")));
+      act(() => void hook.result.current.saveNow());
+      act(() => hook.result.current.apply(retitle("B")));
+      act(() => void globalThis.dispatchEvent(new Event("pagehide")));
+
+      const kept = readUnsavedEdit(DRAFT_ID);
+
+      expect(kept?.draft.copies[0].value).toBe("B");
+      expect(kept?.savingFingerprint).toBe(
+        toDraftFingerprint(retitle("A")(createTestDraft())),
+      );
+    });
+  });
+
+  describe("when the page stays after all and the edit is saved", () => {
+    it("forgets the edit it kept", async () => {
+      const { store, hook } = await setup();
+
+      act(() => hook.result.current.apply(retitle("A")));
+      act(() => void globalThis.dispatchEvent(new Event("beforeunload")));
+      expect(readUnsavedEdit(DRAFT_ID)).toBeDefined();
+
+      await act(() => vi.advanceTimersByTimeAsync(0));
+
+      expect(await storedTitle(store)).toBe("A");
+      expect(readUnsavedEdit(DRAFT_ID)).toBeUndefined();
+    });
+  });
+
+  describe("when the page is left with everything saved", () => {
+    it("keeps nothing", async () => {
+      await setup();
+
+      act(() => void globalThis.dispatchEvent(new Event("pagehide")));
+
+      expect(localStorage).toHaveLength(0);
     });
   });
 

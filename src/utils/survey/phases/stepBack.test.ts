@@ -57,6 +57,56 @@ describe("stepBack()", () => {
     });
   });
 
+  describe("when the survey of a study was offered", () => {
+    const onDemographics = createStartedSession(survey, 5);
+    const taken = { surveyId: "probe", isAccepted: true };
+    const passed = { surveyId: "probe", isAccepted: false };
+
+    it("leads from the demographics to the survey that was taken", () => {
+      expect(stepBack(survey, { ...onDemographics, probe: taken })).toEqual({
+        ...onDemographics,
+        phase: "probe",
+        probe: taken,
+      });
+    });
+
+    it("leads to the survey that was taken from the question after it", () => {
+      const onCheck: SurveySession = {
+        ...onDemographics,
+        phase: "demographics-check",
+        probe: taken,
+      };
+
+      expect(stepBack(survey, onCheck)).toEqual({ ...onCheck, phase: "probe" });
+    });
+
+    it("leads from the demographics to the offer that was declined", () => {
+      expect(stepBack(survey, { ...onDemographics, probe: passed })).toEqual({
+        ...onDemographics,
+        phase: "probe-offer",
+        probe: passed,
+      });
+    });
+
+    it("leads from the survey to its offer, with every question still done", () => {
+      expect(
+        stepBack(survey, { ...onDemographics, phase: "probe", probe: taken }),
+      ).toEqual({ ...onDemographics, phase: "probe-offer", probe: taken });
+    });
+
+    it("leads from the offer to the last question, and the offer is made anew", () => {
+      const session = stepBack(survey, {
+        ...onDemographics,
+        phase: "probe-offer",
+        probe: passed,
+      });
+
+      expect(session.phase).toBe("questions");
+      expect(session.entries).toHaveLength(4);
+      expect(session.probe).toBeUndefined();
+    });
+  });
+
   describe("when a question is done", () => {
     it("removes the last entry and its time sample", () => {
       const first = answerQuestion(

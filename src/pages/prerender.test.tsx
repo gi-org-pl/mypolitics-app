@@ -2,7 +2,7 @@
 import type { ComponentType } from "react";
 import { renderToString } from "react-dom/server";
 import { createRoutesStub } from "react-router";
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it, vi } from "vitest";
 
 import { PATHS } from "@/constants/paths";
 import { LLMS_PATHS, PRERENDER_PATHS } from "@/constants/seo";
@@ -22,6 +22,7 @@ import EduPage from "./edu._index";
 import EduGuidePage from "./edu.guide";
 import EduSurveyPage from "./edu.youth-democracy-2027";
 import GdprPage from "./gdpr";
+import HowItWorksPage from "./how-it-works";
 import SignInPage from "./login";
 import PrivacyPage from "./privacy";
 import QuizListPage from "./quizzes._index";
@@ -67,7 +68,11 @@ const renderPage = (
         { path: "gdpr", Component: GdprPage },
         { path: "edu", Component: withQuizzes(EduPage, quizzes) },
         { path: "edu/guide", Component: withQuizzes(EduGuidePage, quizzes) },
-        { path: "edu/youth-democracy-2027", Component: EduSurveyPage },
+        {
+          path: "edu/youth-democracy-2027",
+          Component: withQuizzes(EduSurveyPage, quizzes),
+        },
+        { path: "how-it-works", Component: HowItWorksPage },
         { path: "create", Component: EditorLandingGeneralPage },
         {
           path: "create/organisations",
@@ -88,6 +93,9 @@ const renderPage = (
 };
 
 describe("prerendered pages", () => {
+  // A page with avatars starts to load their drawings while it renders.
+  afterAll(() => vi.dynamicImportSettled());
+
   it("run in an environment without a DOM", () => {
     expect(typeof window).toBe("undefined");
   });
@@ -115,15 +123,18 @@ describe("prerendered pages", () => {
   });
 
   describe("given an API that did not answer the build", () => {
-    it.each([PATHS.home, PATHS.quizzes, PATHS.edu, PATHS.eduGuide])(
-      "renders %s without its quizzes",
-      (path) => {
-        const html = renderPage(path, { quizzes: null });
+    it.each([
+      PATHS.home,
+      PATHS.quizzes,
+      PATHS.edu,
+      PATHS.eduGuide,
+      PATHS.eduSurvey,
+    ])("renders %s without its quizzes", (path) => {
+      const html = renderPage(path, { quizzes: null });
 
-        expect(html).toContain("<h1");
-        expect(html).not.toContain('href="/quizzes/test-filozoficzny"');
-      },
-    );
+      expect(html).toContain("<h1");
+      expect(html).not.toContain('href="/quizzes/test-filozoficzny"');
+    });
   });
 
   describe("given an API with no tagged quiz", () => {
@@ -154,11 +165,21 @@ describe("prerendered pages", () => {
     });
   });
 
+  describe("given the page about the algorithm", () => {
+    it("tells the whole of it without a script, from the sample answers", () => {
+      const page = renderPage("/how-it-works");
+
+      expect(page).toContain("Odpowiedź daje punkty");
+      expect(page).toContain("Górołaz");
+      expect(page).toContain("Dla dociekliwych");
+    });
+  });
+
   describe("given the pages of the educational section", () => {
     it("renders the heading of each into the HTML", () => {
       expect(renderPage("/edu")).toContain("Quizy edukacyjne");
       expect(renderPage("/edu/guide")).toContain(
-        "Poradnik myPolitics dla nauczyciela WOS i organizacji",
+        "Poradnik myPolitics dla nauczycieli i NGO",
       );
       expect(renderPage("/edu/youth-democracy-2027")).toContain(
         "Demokracja Młodych 2027",

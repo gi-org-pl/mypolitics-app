@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { SurveyResultState, type SurveySession } from "@/types/survey";
+import {
+  type SurveyPhase,
+  SurveyResultState,
+  type SurveySession,
+} from "@/types/survey";
 import { setSessionCategories } from "@/utils/survey/categories/setSessionCategories";
 import { showSessionCheckpoint } from "@/utils/survey/checkpoints/showSessionCheckpoint";
 import { leaveSessionDemographics } from "@/utils/survey/demographics/leaveSessionDemographics";
@@ -35,6 +39,16 @@ describe("canStepBack()", () => {
       expect(onEmail.phase).toBe("email-capture");
       expect(canStepBack(onDemographics)).toBe(true);
       expect(canStepBack(onEmail)).toBe(true);
+    });
+  });
+
+  describe("given the survey of a study after the questions", () => {
+    it.each([
+      "probe-offer",
+      "probe",
+      "demographics-check",
+    ] satisfies SurveyPhase[])("can step back on %s", (phase) => {
+      expect(canStepBack({ ...onDemographics, phase })).toBe(true);
     });
   });
 

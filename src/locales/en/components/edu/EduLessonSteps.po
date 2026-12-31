@@ -16,8 +16,11 @@ msgstr "A lesson with a quiz, step by step"
 msgid "Przygotowanie"
 msgstr "Preparation"
 
-msgid "Quiz - ok. 10 minut"
-msgstr "The quiz - about 10 minutes"
+msgid "Quiz - 5-10 minut"
+msgstr "Quiz - 5-10 minutes"
+
+#~ msgid "Quiz - ok. 10 minut"
+#~ msgstr "The quiz - about 10 minutes"
 
 msgid "Wprowadzenie"
 msgstr "Introduction"

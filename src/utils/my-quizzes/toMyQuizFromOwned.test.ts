@@ -13,7 +13,14 @@ describe("toMyQuizFromOwned()", () => {
         status: "in-review",
         reviewNote: undefined,
         changedAt: "2026-12-03T09:00:00.000Z",
+        version: { id: "a1", createdAt: "2026-12-03T09:00:00.000Z" },
       });
+    });
+
+    it("names the version it was made from", () => {
+      expect(
+        toMyQuizFromOwned({ ...OWNED_QUIZ, previousVersionId: "a0" }).version,
+      ).toMatchObject({ id: "a1", previousVersionId: "a0" });
     });
   });
 

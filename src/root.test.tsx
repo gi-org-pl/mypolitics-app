@@ -263,6 +263,14 @@ describe("root Layout", () => {
       ).toHaveAttribute("content", SHELL_TITLE);
     });
 
+    it("tells the next page the site the person came from, never the page", () => {
+      renderRoot();
+
+      expect(
+        document.head.querySelector('meta[name="referrer"]'),
+      ).toHaveAttribute("content", "strict-origin");
+    });
+
     it("links the favicon as an SVG and as an icon file with three sizes", () => {
       renderRoot();
 

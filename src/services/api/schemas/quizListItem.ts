@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { QUIZ_SCORE_MAX_RATING } from "@/constants/quiz-score";
 import { trimmedTextSchema } from "@/utils/zod/trimmedTextSchema";
 
 const text = trimmedTextSchema.optional().catch(undefined);
@@ -10,7 +11,9 @@ const list = z.array(z.unknown()).optional().catch(undefined);
 // out the time the quiz takes, the day it was made and the type and the
 // colour of its orientations, which only the quiz itself has
 // (`GET /v1/survey/{id}`, under the same names): `createdAt` tells the two
-// apart, null in the quiz itself when the day is not known.
+// apart, null in the quiz itself when the day is not known. The API does not
+// count the completion rate and the average rating of the project yet; both
+// are read as soon as it does.
 export const quizListItemSchema = z.object({
   id: trimmedTextSchema,
   title: trimmedTextSchema,
@@ -19,7 +22,17 @@ export const quizListItemSchema = z.object({
   tags: list,
   slugs: list,
   project: z
-    .object({ id: trimmedTextSchema, totalSolvedSurveys: count })
+    .object({
+      id: trimmedTextSchema,
+      totalSolvedSurveys: count,
+      completionRate: z.number().min(0).max(1).optional().catch(undefined),
+      averageRating: z
+        .number()
+        .min(0)
+        .max(QUIZ_SCORE_MAX_RATING)
+        .optional()
+        .catch(undefined),
+    })
     .optional()
     .catch(undefined),
   orientations: list,

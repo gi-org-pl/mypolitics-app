@@ -39,6 +39,9 @@ vi.mock("./BasicsImages/BasicsImages", () => ({
 vi.mock("./BasicsLanguages/BasicsLanguages", () => ({
   BasicsLanguages: () => <p>Języki</p>,
 }));
+vi.mock("./BasicsReplace/BasicsReplace", () => ({
+  BasicsReplace: () => <p>Zastąp treść</p>,
+}));
 
 const setup = (draft: QuizDraft) =>
   renderWithI18n(
@@ -49,12 +52,19 @@ const setup = (draft: QuizDraft) =>
 
 describe("<EditorBasicsTab />", () => {
   describe("given a draft", () => {
-    it("matches the Podstawy frames on a computer and a phone: Opis, the orientations, Osie, Obrazy and Języki", () => {
+    it("matches the Podstawy frames on a computer and a phone: Opis, the orientations, Osie, Obrazy, Języki and the replacement", () => {
       setup(createTestDraft());
 
       expect(
         screen.getAllByRole("paragraph").map((each) => each.textContent),
-      ).toEqual(["Opis", "Orientacje: Idee", "Osie", "Obrazy", "Języki"]);
+      ).toEqual([
+        "Opis",
+        "Orientacje: Idee",
+        "Osie",
+        "Obrazy",
+        "Języki",
+        "Zastąp treść",
+      ]);
       expect(
         screen.getByText("Orientacje: Idee").parentElement?.className,
       ).toContain("md:col-start-2");
@@ -103,6 +113,7 @@ describe("<EditorBasicsTab />", () => {
       expect(
         screen.getByText("Orientacje: Idee").closest("[inert]"),
       ).toBeNull();
+      expect(screen.queryByText("Zastąp treść")).toBeNull();
     });
   });
 });

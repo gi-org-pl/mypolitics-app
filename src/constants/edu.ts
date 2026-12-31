@@ -1,80 +1,83 @@
 import { msg } from "@lingui/core/macro";
 
-import type {
-  EduCardItem,
-  EduDownload,
-  EduScenario,
-  EduSurveyState,
-} from "@/types/edu";
+import type { EduCardItem, EduDownload, EduScenario } from "@/types/edu";
 
 // Where the files of the section are kept (the asset bucket's prefix of the
 // section).
-export const EDU_FILES_URL = "https://assets.mypolitics.pl/mypolitics/edu";
+export const EDU_FILES_URL = "https://assets.mypolitics.pl/assets/library/edu";
 
-// The files of the guide page, in its order. A file gets its address and
-// size once it is uploaded.
+// The files of the guide page, in its order, with the sizes of the files as
+// uploaded.
 export const EDU_DOWNLOADS: EduDownload[] = [
   {
     id: "guide",
-    name: msg`Poradnik dla nauczyciela WOS i organizacji`,
+    name: msg`Poradnik myPolitics dla nauczycieli i NGO`,
     format: "PDF",
-  },
-  {
-    id: "short",
-    name: msg`Materiały skrócone dla edukatorów`,
-    format: "PDF",
+    sizeBytes: 22_453_008,
+    url: `${EDU_FILES_URL}/guide.pdf`,
   },
   {
     id: "infographics",
     name: msg`Infografiki do wyświetlenia na lekcji`,
     format: "ZIP",
+    sizeBytes: 1_102_090,
+    url: `${EDU_FILES_URL}/infographics.zip`,
   },
-  { id: "worksheet", name: msg`Karta pracy dla ucznia`, format: "PDF" },
-  { id: "poster", name: msg`Plakat edukacyjny`, format: "PDF" },
   {
-    id: "methodology",
-    name: msg`Dokumentacja metodologiczna`,
+    id: "worksheet",
+    name: msg`Karty pracy do scenariuszy 1-3`,
     format: "PDF",
+    sizeBytes: 1_849_737,
+    url: `${EDU_FILES_URL}/worksheet.pdf`,
+  },
+  {
+    id: "poster",
+    name: msg`Plakat „Poznaj siebie i innych”`,
+    format: "PDF",
+    sizeBytes: 69_799,
+    url: `${EDU_FILES_URL}/poster.pdf`,
   },
   {
     id: "scenario-neighbours",
-    name: msg`Scenariusz: Polska i jej sąsiedzi`,
+    name: msg`Scenariusz 1: Polska i jej sąsiedzi`,
     format: "PDF",
+    sizeBytes: 1_334_914,
+    url: `${EDU_FILES_URL}/scenario-neighbours.pdf`,
   },
   {
     id: "worksheet-neighbours",
-    name: msg`Karta pracy: Polska i jej sąsiedzi`,
+    name: msg`Karta pracy do scenariusza 1`,
     format: "PDF",
+    sizeBytes: 408_407,
+    url: `${EDU_FILES_URL}/worksheet-neighbours.pdf`,
   },
   {
     id: "scenario-eu",
-    name: msg`Scenariusz: Unia Europejska w praktyce`,
+    name: msg`Scenariusz 2: UE w praktyce`,
     format: "PDF",
+    sizeBytes: 1_462_956,
+    url: `${EDU_FILES_URL}/scenario-eu.pdf`,
   },
   {
     id: "worksheet-eu",
-    name: msg`Karta pracy: Unia Europejska w praktyce`,
+    name: msg`Karta pracy do scenariusza 2`,
     format: "PDF",
+    sizeBytes: 1_045_182,
+    url: `${EDU_FILES_URL}/worksheet-eu.pdf`,
   },
   {
     id: "scenario-municipality",
-    name: msg`Scenariusz: Młodzi obywatele w gminie`,
+    name: msg`Scenariusz 3: Młodzi obywatele`,
     format: "PDF",
+    sizeBytes: 911_359,
+    url: `${EDU_FILES_URL}/scenario-municipality.pdf`,
   },
   {
     id: "worksheet-municipality",
-    name: msg`Karta pracy: Młodzi obywatele w gminie`,
+    name: msg`Karta pracy do scenariusza 3`,
     format: "PDF",
-  },
-  {
-    id: "scenario-consultation",
-    name: msg`Scenariusz: Quiz „Samorząd” przed konsultacjami`,
-    format: "PDF",
-  },
-  {
-    id: "worksheet-consultation",
-    name: msg`Karta pracy: Quiz „Samorząd” przed konsultacjami`,
-    format: "PDF",
+    sizeBytes: 398_143,
+    url: `${EDU_FILES_URL}/worksheet-municipality.pdf`,
   },
 ];
 
@@ -94,37 +97,27 @@ export const EDU_SCENARIOS: EduScenario[] = [
   },
   {
     id: "eu",
-    title: msg`Unia Europejska w praktyce`,
+    title: msg`UE w praktyce`,
     topic: msg`Polska w Europie`,
-    audience: msg`Liceum i technikum`,
+    audience: msg`Liceum ogólnokształcące i technikum`,
     minutes: 45,
     scenarioFileId: "scenario-eu",
     worksheetFileId: "worksheet-eu",
   },
   {
     id: "municipality",
-    title: msg`Młodzi obywatele w gminie`,
+    title: msg`Młodzi obywatele`,
     topic: msg`Społeczność lokalna i samorząd terytorialny`,
     audience: msg`Klasa VII szkoły podstawowej`,
     minutes: 45,
     scenarioFileId: "scenario-municipality",
     worksheetFileId: "worksheet-municipality",
   },
-  {
-    id: "consultation",
-    title: msg`Quiz „Samorząd” przed konsultacjami`,
-    topic: msg`Dla liderów młodzieżowych`,
-    audience: msg`Samorząd uczniowski, rada młodzieżowa`,
-    minutes: 45,
-    scenarioFileId: "scenario-consultation",
-    worksheetFileId: "worksheet-consultation",
-  },
 ];
 
-// The survey has no questionnaire yet: its page informs and offers no
-// start. It becomes `{ state: "live", startPath }` once the questionnaire is
-// published.
-export const EDU_SURVEY: EduSurveyState = { state: "info" };
+// The quiz of the survey, by its address: the full questionnaire, not the short
+// one offered after other quizzes (the `research-probe` tag).
+export const EDU_SURVEY_SLUG = "moje-poglady-obywatelskie";
 
 // Who the guide is for, from its introduction.
 export const EDU_GUIDE_AUDIENCES: EduCardItem[] = [
@@ -154,43 +147,44 @@ export const EDU_GUIDE_AUDIENCES: EduCardItem[] = [
   },
 ];
 
-// The chapters of the guide, one sentence each.
+// The chapters of the guide after its introduction (which the audiences above
+// cover), one sentence each.
 export const EDU_GUIDE_CHAPTERS: EduCardItem[] = [
-  {
-    id: "who",
-    icon: "recipients",
-    heading: msg`Dla kogo i po co`,
-    text: msg`Dla nauczycieli WOS, opiekunów samorządów i liderów organizacji młodzieżowych.`,
-  },
   {
     id: "platform",
     icon: "service",
     heading: msg`Jak działa myPolitics`,
-    text: msg`Jak powstają pytania i wyniki, i czego quiz nie mówi o człowieku.`,
+    text: msg`Czym jest platforma i do czego można jej użyć w edukacji obywatelskiej.`,
   },
   {
     id: "educational-quizzes",
     icon: "rules",
     heading: msg`Czym są quizy edukacyjne`,
-    text: msg`Quiz, który uczy: wiele pytań ma wyjaśnienie tematu.`,
+    text: msg`Do czego służą, jakie są ich rodzaje i jak działa informacja zwrotna.`,
   },
   {
     id: "in-class",
     icon: "time",
-    heading: msg`Quiz w klasie krok po kroku`,
-    text: msg`Przygotowanie, wypełnienie i zebranie wyników w 45 minut.`,
+    heading: msg`Jak przeprowadzić quiz w klasie`,
+    text: msg`Przygotowanie, wprowadzenie, przebieg i podsumowanie quizu.`,
   },
   {
     id: "conversation",
     icon: "protection",
-    heading: msg`Rozmowa o poglądach`,
+    heading: msg`Jak rozmawiać o poglądach`,
     text: msg`Jak prowadzić dyskusję bezpiecznie i neutralnie.`,
   },
   {
     id: "results",
     icon: "data",
-    heading: msg`Jak czytać wyniki`,
-    text: msg`Co znaczą osie i dopasowania, i jak omówić je z grupą.`,
+    heading: msg`Jak czytać i omawiać wyniki`,
+    text: msg`Wyniki quizów wiedzy i światopoglądowych, osie, wyniki zbiorcze i pytania do dyskusji.`,
+  },
+  {
+    id: "uses",
+    icon: "purpose",
+    heading: msg`Zastosowanie quizów`,
+    text: msg`W samorządzie uczniowskim, organizacjach pozarządowych i radach młodzieżowych.`,
   },
 ];
 
@@ -216,58 +210,42 @@ export const EDU_GUIDE_OUTCOMES: EduCardItem[] = [
   },
 ];
 
-// What the survey studies, from its outline.
+// What the survey studies: the six categories of its questions.
 export const EDU_SURVEY_AREAS: EduCardItem[] = [
-  {
-    id: "elections",
-    icon: "rights",
-    heading: msg`Udział w wyborach`,
-    text: msg`Czy i dlaczego młodzi głosują, a co ich od tego odciąga.`,
-  },
-  {
-    id: "local",
-    icon: "purpose",
-    heading: msg`Zaangażowanie lokalne`,
-    text: msg`Samorząd, rady młodzieżowe, sprawy najbliższej okolicy.`,
-  },
-  {
-    id: "rights",
-    icon: "rules",
-    heading: msg`Prawa obywatelskie`,
-    text: msg`Co młodzi wiedzą o swoich prawach i jak z nich korzystają.`,
-  },
   {
     id: "trust",
     icon: "protection",
     heading: msg`Zaufanie do instytucji`,
-    text: msg`Komu ufają, a komu nie - od szkoły po państwo.`,
+    text: msg`Czy młodzi wierzą w uczciwość sądów i ufają władzom swojej gminy.`,
   },
   {
-    id: "attitudes",
-    icon: "changes",
-    heading: msg`Postawy zaangażowane i bierne`,
-    text: msg`Co sprawia, że ktoś działa, a ktoś zostaje z boku.`,
+    id: "rights",
+    icon: "rights",
+    heading: msg`Prawa i wolności`,
+    text: msg`Czy w Polsce można swobodnie krytykować władzę, protestować i praktykować swoją religię.`,
   },
-];
-
-// When the survey's work happens.
-export const EDU_SURVEY_TIMELINE: EduCardItem[] = [
   {
-    id: "questionnaire",
+    id: "rules",
     icon: "rules",
-    heading: msg`Grudzień 2026`,
-    text: msg`Metodologia i kwestionariusz, start zbierania odpowiedzi.`,
+    heading: msg`Zasady demokracji`,
+    text: msg`Czy głosy w wyborach są liczone uczciwie i czy wyrok sądu wiąże rząd także w kryzysie.`,
   },
   {
-    id: "collection",
-    icon: "recipients",
-    heading: msg`Do 2027`,
-    text: msg`Zbieramy odpowiedzi - celem jest 20 000+ osób w wieku 15-29 lat.`,
+    id: "voice",
+    icon: "contact",
+    heading: msg`Głos obywateli`,
+    text: msg`Czy władze słuchają mieszkańców i czy wiek albo majątek robią różnicę.`,
   },
   {
-    id: "report",
+    id: "influence",
+    icon: "purpose",
+    heading: msg`Własny wpływ`,
+    text: msg`Czy młodzi wiedzą, do kogo zgłosić sprawę, i co im w tym przeszkadza.`,
+  },
+  {
+    id: "sources",
     icon: "data",
-    heading: msg`2027`,
-    text: msg`Raport i otwarte dane na data.mypolitics.pl - do samodzielnej analizy.`,
+    heading: msg`Źródła informacji`,
+    text: msg`Skąd młodzi biorą wiadomości o sprawach publicznych i czy je sprawdzają.`,
   },
 ];

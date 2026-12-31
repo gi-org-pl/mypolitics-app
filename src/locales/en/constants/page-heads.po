@@ -43,11 +43,14 @@ msgstr "How to run a myPolitics quiz in class or in an organisation and how to d
 msgid "Szkic quizu w edytorze myPolitics: podstawy, wyniki, pytania i wysłanie do sprawdzenia."
 msgstr "A quiz draft in the myPolitics editor: the basics, the results, the questions and sending it for review."
 
-msgid "Badanie postaw obywatelskich osób w wieku 15-29 lat: jak młodzi widzą demokrację i swój udział w niej. Anonimowo, raport w 2027."
-msgstr "A study of the civic attitudes of people aged 15-29: how young people see democracy and their part in it. Anonymous, report in 2027."
+#~ msgid "Badanie postaw obywatelskich osób w wieku 15-29 lat: jak młodzi widzą demokrację i swój udział w niej. Anonimowo, raport w 2027."
+#~ msgstr "A study of the civic attitudes of people aged 15-29: how young people see democracy and their part in it. Anonymous, report in 2027."
 
 msgid "Potwierdź adres e-mail swojego konta w myPolitics i ustaw hasło, którym będziesz się logować."
 msgstr "Confirm the email address of your myPolitics account and set the password you will sign in with."
+
+msgid "Zobacz krok po kroku, jak z odpowiedzi w quizie powstaje wynik: orientacje, wagi tematów, punkty, procenty, osie i kompas. Na przykładzie pięciu pytań o wakacjach."
+msgstr "See step by step how the answers in a quiz become a result: orientations, topic weights, points, percentages, axes and a compass. On an example of five questions about holidays."
 
 msgid "Szkic quizu tak, jak zobaczy go osoba, która go rozwiązuje: pytania i ekran wyniku, bez publikacji."
 msgstr "The quiz draft as a person taking it will see it: the questions and the result screen, with nothing published."
@@ -69,6 +72,12 @@ msgstr "Try the quiz"
 
 #~ msgid "Opisz pomysł, a AI ułoży pytania i wyniki quizu obywatelskiego. Dla nauczycieli, rad młodzieżowych, organizacji i twórców. Bezpłatnie."
 #~ msgstr "Describe your idea, and AI writes the questions and results of a civic quiz. For teachers, youth councils, organisations and creators. Free."
+
+msgid "Poradnik myPolitics dla nauczycieli i NGO"
+msgstr "myPolitics guide for teachers and NGOs"
+
+msgid "Jak działa algorytm myPolitics"
+msgstr "How the myPolitics algorithm works"
 
 msgid "Panel administratorów myPolitics: sprawdzanie quizów przed publikacją i konta osób, które je tworzą."
 msgstr "The myPolitics admin panel: reviewing quizzes before they are published, and the accounts of the people who make them."
@@ -109,6 +118,9 @@ msgstr "Start a new quiz in the myPolitics editor: from an empty draft, with the
 #~ msgid "Najbardziej zaawansowany test poglądów politycznych. Poznaj swoją tożsamość, najbliższą ideologię i partię, a wynik porównaj ze znajomymi."
 #~ msgstr "The most advanced test of political views. Discover your identity, your closest ideology and party, and compare the result with friends."
 
+#~ msgid "Zobacz krok po kroku, jak z odpowiedzi w quizie powstaje wynik: punkty, procenty, osie i kompas. Na przykładzie pięciu pytań o wakacjach."
+#~ msgstr "See step by step how the answers in a quiz become a result: points, percentages, axes and a compass. On an example of five questions about holidays."
+
 msgid "Zobacz mój wynik w quizie myPolitics i sprawdź, jakie poglądy polityczne masz Ty: ideologię, najbliższą partię i porównanie ze znajomymi."
 msgstr "See my result in the myPolitics quiz and find out what political views you hold: your ideology, closest party and a comparison with friends."
 
@@ -118,8 +130,8 @@ msgstr "New password"
 #~ msgid "Quiz Prezydencki 2025"
 #~ msgstr "Presidential Quiz 2025"
 
-msgid "Poradnik dla nauczyciela WOS i organizacji"
-msgstr "Guide for civics teachers and organisations"
+#~ msgid "Poradnik dla nauczyciela WOS i organizacji"
+#~ msgstr "Guide for civics teachers and organisations"
 
 msgid "Załóż konto"
 msgstr "Create an account"
@@ -153,6 +165,9 @@ msgstr "Sign in to myPolitics or create the account you make your own quizzes in
 
 msgid "Quiz przed konsultacjami w gminie, wyborami do rady albo głosowaniem nad budżetem dla młodych. Pierwszą wersję napisze AI. Bezpłatnie."
 msgstr "A quiz before a consultation in the municipality, a council election or a vote on the youth budget. AI writes the first version. Free."
+
+msgid "Wypełnij quiz i pomóż zbadać, jak osoby w wieku 16-29 lat widzą demokrację w Polsce. Anonimowo, raport w 2027."
+msgstr "Take the quiz and help us study how people aged 16-29 see democracy in Poland. Anonymous, report in 2027."
 
 msgid "Zrób quiz dla swoich widzów i czytelników. Edytor, liczenie wyników i strona wyniku są na myPolitics, a pierwszą wersję napisze AI."
 msgstr "Make a quiz for your viewers and readers. The editor, scoring and result page are on myPolitics, and AI writes the first version."

@@ -57,6 +57,8 @@ export const PATHS = {
   edu: "/edu",
   eduGuide: "/edu/guide",
   eduSurvey: "/edu/youth-democracy-2027",
+  // How a result is calculated, on an example quiz.
+  howItWorks: "/how-it-works",
   // The landing pages of the quiz editor: the general one and one for each
   // kind of author.
   editorLanding: "/create",
@@ -103,5 +105,4 @@ export const PATHS = {
   debates: "/debates",
   polls: "https://polls.mypolitics.pl", // external
   data: "https://data.mypolitics.pl", // external
-  whitepaperPDF: "https://mypolitics.pl/static/whitepaper.pdf", // the file is in public/
 } as const;

@@ -280,6 +280,27 @@ describe("fitSession()", () => {
     });
   });
 
+  describe("given a session the survey of a study was offered in", () => {
+    const probe = { surveyId: "probe", isAccepted: true };
+
+    it("keeps the survey while every question is done", () => {
+      const session: SurveySession = { ...done, phase: "probe", probe };
+
+      expect(fitSession(survey, session, EMAIL_OFF)).toEqual(session);
+    });
+
+    it("forgets it in a quiz that has a question open again", () => {
+      const session = fitSession(
+        survey,
+        { ...midway, phase: "probe", probe },
+        EMAIL_OFF,
+      );
+
+      expect(session.phase).toBe("questions");
+      expect(session.probe).toBeUndefined();
+    });
+  });
+
   describe("given a phase that is not part of the session", () => {
     it("moves e-mail capture to demographics while sending is not set up, and keeps the e-mail", () => {
       const session = fitSession(survey, onEmail, EMAIL_OFF);

@@ -8,6 +8,7 @@ import { toSingleLine } from "@/utils/text/toSingleLine";
 import {
   NAME_SIZE_BESIDE_EXTRAS_CLASS_NAME,
   NAME_SIZE_CLASS_NAME,
+  SURFACE_CLASS_NAMES,
 } from "./ResultsHeader.constants";
 import type { ResultsHeaderProps } from "./ResultsHeader.types";
 import { ResultsHeaderConfidence } from "./ResultsHeaderConfidence/ResultsHeaderConfidence";
@@ -24,6 +25,7 @@ export const ResultsHeader = ({
   lowMatch,
   lowMatchLabel,
   headingLevel = 1,
+  surface = "ash",
   activeTab,
   onTabChange,
 }: ResultsHeaderProps) => {
@@ -41,7 +43,10 @@ export const ResultsHeader = ({
 
   return (
     <div className="@container w-full min-w-0">
-      <div className="flex flex-col gap-4 bg-gi-ash p-4 @xl:px-6 @xl:py-4.5">
+      <div
+        data-testid="results-header-surface"
+        className={`flex flex-col gap-4 p-4 @xl:px-6 @xl:py-4.5 ${SURFACE_CLASS_NAMES[surface]}`}
+      >
         <div className="flex flex-col gap-6 @xl:min-h-[79px] @xl:flex-row @xl:items-center @xl:justify-between @xl:gap-2.5">
           <div className="flex min-h-[67px] min-w-0 items-center gap-4">
             {result ? (

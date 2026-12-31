@@ -5,6 +5,7 @@ import {
   ANALYTICS_COOKIE_PATTERN,
 } from "@/constants/analytics";
 import { clearCookies } from "@/utils/analytics/clearCookies";
+import { setAnalyticsDisabled } from "@/utils/analytics/setAnalyticsDisabled";
 import { startAnalytics } from "@/utils/analytics/startAnalytics";
 import { stopAnalytics } from "@/utils/analytics/stopAnalytics";
 import { useConsent } from "@/utils/consent/useConsent";
@@ -14,8 +15,9 @@ import { useConsent } from "@/utils/consent/useConsent";
 // and both refused withdraws it from a page where it had started (on a page
 // where it never started that does nothing). With one of the two allowed,
 // the cookies of the other are removed, so withdrawing either alone leaves
-// none of its cookies behind. Before the stored choice is read nothing is
-// allowed, so nothing loads before it.
+// none of its cookies behind. Google Analytics refused is switched off before
+// anything else, so it sends nothing about the change either. Before the
+// stored choice is read nothing is allowed, so nothing loads before it.
 export const useAnalyticsLoader = (gtmId: string | undefined): void => {
   const { hasConsent } = useConsent();
   const analytics = hasConsent("ga4");
@@ -23,6 +25,8 @@ export const useAnalyticsLoader = (gtmId: string | undefined): void => {
 
   useEffect(() => {
     if (!gtmId) return;
+
+    setAnalyticsDisabled(!analytics);
 
     if (!analytics && !ads) {
       stopAnalytics();

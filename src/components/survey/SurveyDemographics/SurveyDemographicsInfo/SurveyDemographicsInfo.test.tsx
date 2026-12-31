@@ -19,7 +19,7 @@ describe("<SurveyDemographicsInfo />", () => {
 
       expect(
         screen.getByText(
-          /Powyższe dane w przyszłości pozwolą Ci porównać się z innymi!/,
+          /pozwolą Ci porównać się z innymi! Zapamiętamy je w tej przeglądarce na kolejne quizy\./,
         ),
       ).toBeInTheDocument();
     });

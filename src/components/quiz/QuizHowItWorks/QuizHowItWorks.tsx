@@ -1,5 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { Link } from "react-router";
 
+import { FOCUS_CLASS_NAME } from "@/constants/focus";
+import { PATHS } from "@/constants/paths";
 import { QUIZ_LANDING_CONTAINER_CLASS_NAME } from "@/constants/quiz-landing";
 
 import { QuizHowItWorksAnswerIcon } from "./QuizHowItWorksAnswerIcon/QuizHowItWorksAnswerIcon";
@@ -9,7 +12,7 @@ import { QuizHowItWorksStep } from "./QuizHowItWorksStep/QuizHowItWorksStep";
 
 // How a quiz works, kept light near the end of the landing page: three
 // steps, in three columns from the tablet up and as rows on a phone, on
-// white.
+// white, and the way to the page that shows how the result is calculated.
 export const QuizHowItWorks = () => {
   const { t } = useLingui();
 
@@ -38,6 +41,12 @@ export const QuizHowItWorks = () => {
             text={t`Ze znajomymi, kiedy chcesz.`}
           />
         </ol>
+        <Link
+          to={PATHS.howItWorks}
+          className={`inline-flex min-h-6 items-center self-center rounded-sm text-base leading-5.5 font-bold text-gi-primary underline ${FOCUS_CLASS_NAME}`}
+        >
+          <Trans>Zobacz, jak liczymy wynik</Trans>
+        </Link>
       </div>
     </section>
   );

@@ -10,23 +10,26 @@ msgstr ""
 msgid "Dalej"
 msgstr "Continue"
 
+msgid "Nie, podam nowe"
+msgstr "No, I'll give new ones"
+
 msgid "Wczytywanie quizu"
 msgstr "Loading the quiz"
 
 msgid "Liczymy, ale się cieszymy"
 msgstr "Counting, but happy about it"
 
-msgid "Kobieta"
-msgstr "Woman"
+#~ msgid "Kobieta"
+#~ msgstr "Woman"
 
-msgid "Podstawowe"
-msgstr "Primary"
+#~ msgid "Podstawowe"
+#~ msgstr "Primary"
 
-msgid "Inna"
-msgstr "Other"
+#~ msgid "Inna"
+#~ msgstr "Other"
 
-msgid "Miasto od 200 do 500 tys. mieszkańców"
-msgstr "City of 200,000 to 500,000 residents"
+#~ msgid "Miasto od 200 do 500 tys. mieszkańców"
+#~ msgstr "City of 200,000 to 500,000 residents"
 
 msgid "Rozdajemy 100 milionów"
 msgstr "Handing out 100 million"
@@ -34,8 +37,8 @@ msgstr "Handing out 100 million"
 msgid "Zaglądamy do teczek"
 msgstr "Looking into the files"
 
-msgid "Wieś"
-msgstr "Village"
+#~ msgid "Wieś"
+#~ msgstr "Village"
 
 msgid "Sprawdź połączenie z internetem i spróbuj ponownie."
 msgstr "Check your internet connection and try again."
@@ -43,8 +46,8 @@ msgstr "Check your internet connection and try again."
 msgid "Wróć"
 msgstr "Go back"
 
-msgid "Miasto od 50 do 200 tys. mieszkańców"
-msgstr "City of 50,000 to 200,000 residents"
+#~ msgid "Miasto od 50 do 200 tys. mieszkańców"
+#~ msgstr "City of 50,000 to 200,000 residents"
 
 msgid "Spróbuj ponownie"
 msgstr "Try again"
@@ -70,8 +73,11 @@ msgstr "Checking whether you pass the threshold"
 msgid "Idziemy dalej"
 msgstr "Let's go"
 
-msgid "Miasto powyżej 500 tys. mieszkańców"
-msgstr "City of over 500,000 residents"
+#~ msgid "Miasto powyżej 500 tys. mieszkańców"
+#~ msgstr "City of over 500,000 residents"
+
+msgid "Twoich odpowiedzi z badania nie wysłaliśmy i już je usunęliśmy, bo obejmuje ono osoby od 16 lat."
+msgstr "We did not send your answers to the study and have already deleted them, because it covers people aged 16 and over."
 
 msgid "Zobacz wyniki"
 msgstr "See results"
@@ -79,8 +85,8 @@ msgstr "See results"
 msgid "Słuchamy wywiadów w telewizji"
 msgstr "Listening to interviews on TV"
 
-msgid "Wolę nie podawać"
-msgstr "I prefer not to say"
+#~ msgid "Wolę nie podawać"
+#~ msgstr "I prefer not to say"
 
 msgid "Czytamy programy partii"
 msgstr "Reading the party programmes"
@@ -94,26 +100,32 @@ msgstr "Almost done!"
 msgid "Prostujemy osie"
 msgstr "Straightening the axes"
 
+msgid "Wybierz wszystkie cztery pola"
+msgstr "Choose all four fields"
+
 msgid "Przeliczamy jeszcze raz"
 msgstr "Counting once more"
 
 msgid "Szukamy Twojej ćwiartki"
 msgstr "Looking for your quadrant"
 
-msgid "Mężczyzna"
-msgstr "Man"
+#~ msgid "Mężczyzna"
+#~ msgstr "Man"
 
-msgid "Średnie"
-msgstr "Secondary"
+msgid "Tak, to moje dane"
+msgstr "Yes, these are mine"
 
-msgid "Miasto do 50 tys. mieszkańców"
-msgstr "Town of up to 50,000 residents"
+#~ msgid "Średnie"
+#~ msgstr "Secondary"
+
+#~ msgid "Miasto do 50 tys. mieszkańców"
+#~ msgstr "Town of up to 50,000 residents"
 
 msgid "Obradujemy przy okrągłym stole"
 msgstr "Deliberating at the round table"
 
-msgid "Zasadnicze zawodowe"
-msgstr "Basic vocational"
+#~ msgid "Zasadnicze zawodowe"
+#~ msgstr "Basic vocational"
 
 msgid "Skrócone wyniki"
 msgstr "Short results"
@@ -136,5 +148,8 @@ msgstr "Pick all four fields or skip"
 msgid "Rozpoczynamy trzecie czytanie"
 msgstr "Starting the third reading"
 
-msgid "Wyższe"
-msgstr "Higher"
+#~ msgid "Wyższe"
+#~ msgstr "Higher"
+
+msgid "Wczytywanie badania"
+msgstr "Loading the study"

@@ -1,4 +1,4 @@
-import { act, fireEvent, screen } from "@testing-library/react";
+import { act, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { Survey, SurveySession } from "@/types/survey";
@@ -13,10 +13,7 @@ import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 
 import { SurveyInfo } from "./SurveyInfo";
 
-// The dialog is a chunk of its own; its first load in a test takes a while.
-const LAZY_LOAD_MS = 10_000;
-const WAITING = "Zapis w tej przeglądarce";
-const SAVED = "Zapisano w tej przeglądarce";
+const SAVED = "Zapisano lokalnie";
 
 const createLongQuiz = () =>
   createNineQuestionSurvey({ id: crypto.randomUUID() });
@@ -35,41 +32,47 @@ const renderInfo = (survey: Survey, session: SurveySession) => {
   };
 };
 
-const getOptionsButton = () => screen.getByRole("button", { name: "Opcje" });
-
-const openOptions = async () => {
-  getOptionsButton().focus();
-  fireEvent.click(getOptionsButton());
-
-  return screen.findByRole(
-    "switch",
-    { name: "Checkpointy między pytaniami" },
-    { timeout: LAZY_LOAD_MS },
-  );
-};
-
 describe("<SurveyInfo />", () => {
   beforeEach(() => {
     stubPointer("fine");
   });
 
   afterEach(() => {
+    vi.restoreAllMocks();
     vi.unstubAllGlobals();
     localStorage.clear();
   });
 
-  it("says the quiz is saved only once an answer is", () => {
+  it("says the quiz is saved, and does not change after an answer", () => {
+    const survey = createLongQuiz();
+    const { container, skipNext } = renderInfo(
+      survey,
+      createStartedSession(survey),
+    );
+    const before = container.innerHTML;
+
+    expect(screen.getByText(SAVED)).toBeVisible();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+
+    skipNext();
+
+    expect(container.innerHTML).toBe(before);
+  });
+
+  it("says nothing about saving when the browser refuses it, and keeps the rest", () => {
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("Full", "QuotaExceededError");
+    });
+
     const survey = createLongQuiz();
     const { skipNext } = renderInfo(survey, createStartedSession(survey));
 
-    expect(screen.getByText(WAITING)).toBeVisible();
     expect(screen.queryByText(SAVED)).not.toBeInTheDocument();
 
     skipNext();
 
-    expect(screen.getAllByText(SAVED)[0]).toBeVisible();
-    expect(screen.queryByText(WAITING)).not.toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent(SAVED);
+    expect(screen.queryByText(SAVED)).not.toBeInTheDocument();
+    expect(screen.getByText("Pokaż skróty")).toBeVisible();
   });
 
   it("shows the key of the shortcuts", () => {
@@ -77,7 +80,7 @@ describe("<SurveyInfo />", () => {
 
     renderInfo(survey, createStartedSession(survey));
 
-    expect(screen.getByText("Skróty")).toBeVisible();
+    expect(screen.getByText("Pokaż skróty")).toBeVisible();
   });
 
   it("is there while categories are picked", () => {
@@ -85,7 +88,7 @@ describe("<SurveyInfo />", () => {
     const { getSession } = renderInfo(survey, createSession(survey));
 
     expect(getSession().phase).toBe("category-select");
-    expect(screen.getByText(WAITING)).toBeVisible();
+    expect(screen.getByText(SAVED)).toBeVisible();
   });
 
   it("is gone after the last question", () => {
@@ -102,49 +105,23 @@ describe("<SurveyInfo />", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it("has no options for a quiz too short for a checkpoint", () => {
-    const survey = createSurvey({ id: crypto.randomUUID() });
+  it("puts the two notes at the two ends of the line, and a single one in the middle", () => {
+    const survey = createLongQuiz();
+    const { container } = renderInfo(survey, createStartedSession(survey));
+    const line = container.firstElementChild;
 
-    renderInfo(survey, createStartedSession(survey));
-
-    expect(screen.getByText(WAITING)).toBeVisible();
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(line).toHaveClass("justify-center");
+    expect(line).toHaveClass("md:has-[>:nth-child(2)]:justify-between");
+    expect(line?.children).toHaveLength(2);
   });
 
-  it(
-    "turns the checkpoints off and on again, and changes nothing else",
-    async () => {
-      const survey = createLongQuiz();
-      const session = createStartedSession(survey, 6);
-      const { getSession } = renderInfo(survey, session);
-      const option = await openOptions();
+  it("has only the saved note in a browser without a keyboard", () => {
+    stubPointer("coarse");
 
-      expect(option).toBeChecked();
+    const survey = createLongQuiz();
+    const { container } = renderInfo(survey, createStartedSession(survey));
 
-      fireEvent.click(option);
-      expect(option).not.toBeChecked();
-      expect(getSession()).toEqual({ ...session, areCheckpointsOff: true });
-
-      fireEvent.click(option);
-      expect(option).toBeChecked();
-      expect(getSession()).toEqual(session);
-    },
-    LAZY_LOAD_MS,
-  );
-
-  it(
-    "returns the focus to the button when the dialog closes",
-    async () => {
-      const survey = createLongQuiz();
-      renderInfo(survey, createStartedSession(survey));
-      await openOptions();
-      expect(getOptionsButton()).not.toHaveFocus();
-
-      fireEvent.keyDown(document, { key: "Escape" });
-
-      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-      expect(getOptionsButton()).toHaveFocus();
-    },
-    LAZY_LOAD_MS,
-  );
+    expect(container.firstElementChild?.children).toHaveLength(1);
+    expect(screen.queryByText("Pokaż skróty")).not.toBeInTheDocument();
+  });
 });

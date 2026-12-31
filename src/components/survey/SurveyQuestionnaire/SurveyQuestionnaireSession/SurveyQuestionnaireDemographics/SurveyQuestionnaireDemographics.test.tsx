@@ -2,7 +2,11 @@ import { fireEvent, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import type { ResultModule } from "@/types/results";
-import type { DemographicsValues, Survey } from "@/types/survey";
+import type {
+  DemographicsValues,
+  Survey,
+  SurveySessionProbe,
+} from "@/types/survey";
 import { createOrientation } from "@/utils/vitest/createOrientation";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
@@ -27,6 +31,7 @@ const COMPLETE: DemographicsValues = {
 const renderPhase = (
   demographics: DemographicsValues = {},
   overrides: Partial<Survey> = {},
+  probe?: SurveySessionProbe,
 ) => {
   // The stores live as long as the module does: a quiz of its own.
   const survey: Survey = createSurvey({
@@ -37,6 +42,7 @@ const renderPhase = (
   return renderPhaseContent(SurveyQuestionnaireDemographics, survey, {
     ...createStartedSession(survey, survey.questions.length),
     demographics,
+    probe,
   });
 };
 
@@ -69,6 +75,34 @@ const choose = (fieldName: string, optionLabel: string) => {
 describe("<SurveyQuestionnaireDemographics />", () => {
   afterEach(() => {
     sessionStorage.clear();
+  });
+
+  describe("given the survey of a study taken in the quiz", () => {
+    it("asks for all four fields, with no way to skip them", () => {
+      const { getSession } = renderPhase(
+        { ...COMPLETE, age: undefined },
+        {},
+        { surveyId: "probe", isAccepted: true },
+      );
+
+      expect(
+        screen.queryByRole("button", { name: "Pomiń" }),
+      ).not.toBeInTheDocument();
+      expect(getResultsButton()).toHaveAccessibleDescription(
+        "Wybierz wszystkie cztery pola",
+      );
+
+      choose("Wiek", "16-17 lat");
+      fireEvent.click(getResultsButton());
+
+      expect(getSession().phase).toBe("results-calculation");
+    });
+
+    it("keeps the skip button when the survey was declined", () => {
+      renderPhase({}, {}, { surveyId: "probe", isAccepted: false });
+
+      expect(getSkipButton()).toBeEnabled();
+    });
   });
 
   describe("when the phase opens in a new session", () => {

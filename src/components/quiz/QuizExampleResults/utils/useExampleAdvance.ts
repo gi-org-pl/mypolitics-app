@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 
-import { useLoopingMotion } from "@/utils/looping-motion/useLoopingMotion";
 import { useIsMotionReduced } from "@/utils/motion/useIsMotionReduced";
 
 // The example shown, which moves on to the next one by itself every
@@ -16,8 +15,6 @@ export const useExampleAdvance = (
   const [index, setIndex] = useState(0);
   const [isPicked, setIsPicked] = useState(false);
   const isStill = useIsMotionReduced();
-
-  useLoopingMotion(count > 1 && !isPicked);
 
   useEffect(() => {
     if (isPicked || isHeld || isStill || count < 2) return;

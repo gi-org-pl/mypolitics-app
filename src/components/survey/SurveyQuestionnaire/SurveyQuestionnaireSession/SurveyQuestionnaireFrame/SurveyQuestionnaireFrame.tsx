@@ -3,9 +3,8 @@ import { useLingui } from "@lingui/react";
 import { AnimatedHeight } from "@/components/shared/AnimatedHeight/AnimatedHeight";
 import { SurveyControls } from "@/components/survey/SurveyControls/SurveyControls";
 import { SurveySaturatedProgressBar } from "@/components/survey/SurveySaturatedProgressBar/SurveySaturatedProgressBar";
-import { cancelEvent } from "@/utils/event/cancelEvent";
-
 import type { SurveyQuestionnaireFrameProps } from "./SurveyQuestionnaireFrame.types";
+import { cancelEventInFrame } from "./utils/cancelEventInFrame";
 import { useNoSelectionWhileLocked } from "./utils/useNoSelectionWhileLocked";
 
 // The frame of the screen: the bar and the controls bar, which stay mounted
@@ -17,6 +16,7 @@ import { useNoSelectionWhileLocked } from "./utils/useNoSelectionWhileLocked";
 // The place of the bar - the bar and the space under it - closes and opens
 // smoothly where a phase has no bar, so the controls do not jump either.
 export const SurveyQuestionnaireFrame = ({
+  survey,
   quizName,
   frame,
   isLocked,
@@ -33,9 +33,9 @@ export const SurveyQuestionnaireFrame = ({
   return (
     <div
       data-locked={isLocked}
-      onClickCapture={isLocked ? cancelEvent : undefined}
-      onKeyDownCapture={isLocked ? cancelEvent : undefined}
-      className="flex w-full flex-col gap-4 data-[locked=true]:pointer-events-none"
+      onClickCapture={isLocked ? cancelEventInFrame : undefined}
+      onKeyDownCapture={isLocked ? cancelEventInFrame : undefined}
+      className="relative flex w-full flex-col gap-4 data-[locked=true]:pointer-events-none"
     >
       <div ref={topRef} className="flex w-full scroll-mt-10 flex-col">
         <AnimatedHeight>
@@ -49,6 +49,7 @@ export const SurveyQuestionnaireFrame = ({
           )}
         </AnimatedHeight>
         <SurveyControls
+          survey={survey}
           quizName={quizName}
           label={label}
           categoryName={frame.categoryName}

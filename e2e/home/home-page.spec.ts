@@ -45,8 +45,8 @@ const SAMPLE_RESULT = "Przykładowy wynik";
 const FEATURED_SECTION = "Wyróżnione";
 const FEATURED_QUIZZES = ["Quiz Prezydencki 2025", "Polskie Lata 90."];
 const FEATURED_QUIZ_ADDRESS = "/quizzes/prezydencki2025";
-// The grid shows the five most popular of the other quizzes; a topic or a
-// search looks through every quiz.
+// The grid shows the first five of the other quizzes in the recommended order;
+// a topic or a search looks through every quiz.
 const ELECTIONS = "Wybory";
 const HISTORY = "Historia";
 const TOPIC_NAMES = [
@@ -58,17 +58,17 @@ const TOPIC_NAMES = [
   "Rozrywka",
 ];
 const ALL_QUIZZES = [
-  "Eurowyborczy 2024",
-  "Warszawski Radar Wyborczy",
   "Wyborczy 2023",
+  "Orientacja seksualna",
+  "Eurowyborczy 2024",
   "Filozoficzny",
-  "Kraje starożytne",
+  "600+ pytań",
 ];
 const ELECTION_QUIZZES = [
   "Quiz Prezydencki 2025",
+  "Wyborczy 2023",
   "Eurowyborczy 2024",
   "Warszawski Radar Wyborczy",
-  "Wyborczy 2023",
 ];
 const LOGO_QUIZ = "Wyborczy 2023";
 const LOGO_QUIZ_ADDRESS = "/quizzes/wyborczy-2023";
@@ -362,7 +362,7 @@ test.describe("Feature: Home page", () => {
       await openHomePage(page);
     });
 
-    await test.step("Then the five most popular other quizzes are listed, each card a link to its page, then the tile of all quizzes", async () => {
+    await test.step("Then five other quizzes are listed in the recommended order, each card a link to its page, then the tile of all quizzes", async () => {
       await expectChosenTopic(page, ALL_TOPICS);
       await expectQuizzesAndTile(page, ALL_QUIZZES);
       await expect(getQuizCard(page, LOGO_QUIZ)).toHaveAttribute(

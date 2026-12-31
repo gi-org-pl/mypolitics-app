@@ -6,7 +6,8 @@ import type { QuizListEntry } from "@/types/quiz-catalogue";
 import { toQuizListEntry } from "@/utils/quiz-list/toQuizListEntry";
 
 // The card of every quiz by its id (GET /v1/survey/all, ADMIN): its picture,
-// questions, solves and project, which the review queue does not have. Not
+// questions, solves and project, which the review queue does not have. The
+// solves are the ones the API counts, without the fills of the old site. Not
 // everyone who reviews may read it, so a refusal or a failure is no cards.
 export const listAdminQuizCards = async (
   http: AxiosInstance,
@@ -28,9 +29,15 @@ export const listAdminQuizCards = async (
     (Array.isArray(data) ? data : []).flatMap((item) => {
       const parsed = quizListItemSchema.safeParse(item);
 
-      return parsed.success
-        ? [[parsed.data.id, toQuizListEntry(parsed.data)] as const]
-        : [];
+      if (!parsed.success) return [];
+
+      const { id, project } = parsed.data;
+      const card = {
+        ...toQuizListEntry(parsed.data),
+        takers: project?.totalSolvedSurveys,
+      };
+
+      return [[id, card] as const];
     }),
   );
 };

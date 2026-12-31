@@ -37,11 +37,14 @@ describe("the constants of the survey session", () => {
   });
 
   describe("SURVEY_PHASES", () => {
-    it("holds the seven phases in their fixed order", () => {
+    it("holds the phases in their fixed order", () => {
       expect(SURVEY_PHASES).toEqual([
         "category-select",
         "questions",
         "checkpoints",
+        "probe-offer",
+        "probe",
+        "demographics-check",
         "demographics",
         "email-capture",
         "results-calculation",
@@ -145,9 +148,21 @@ describe("the constants of the survey session", () => {
         ["zdecydowanie za", "strongly-agree"],
         ["częściowo za", "agree"],
         ["za", "agree"],
+        ["raczej za", "agree"],
         ["częściowo przeciw", "disagree"],
         ["przeciw", "disagree"],
+        ["raczej przeciw", "disagree"],
         ["zdecydowanie przeciw", "strongly-disagree"],
+        ["zdecydowanie się zgadzam", "strongly-agree"],
+        ["zdecydowanie zgadzam się", "strongly-agree"],
+        ["raczej się zgadzam", "agree"],
+        ["raczej zgadzam się", "agree"],
+        ["zgadzam się", "agree"],
+        ["nie zgadzam się", "disagree"],
+        ["raczej się nie zgadzam", "disagree"],
+        ["raczej nie zgadzam się", "disagree"],
+        ["zdecydowanie się nie zgadzam", "strongly-disagree"],
+        ["zdecydowanie nie zgadzam się", "strongly-disagree"],
         ["strongly agree", "strongly-agree"],
         ["agree", "agree"],
         ["disagree", "disagree"],

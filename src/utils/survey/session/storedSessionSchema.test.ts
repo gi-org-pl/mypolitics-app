@@ -218,6 +218,29 @@ describe("storedSessionSchema", () => {
     });
   });
 
+  describe("given the survey of a study", () => {
+    it("reads which one was offered and whether it was taken", () => {
+      const probe = {
+        surveyId: "probe",
+        projectId: "probe-project",
+        isAccepted: true,
+      };
+
+      expect(parse({ ...STATE, phase: "probe", probe }).data?.state).toEqual({
+        ...STATE,
+        phase: "probe",
+        probe,
+      });
+    });
+
+    it("reads one that cannot be read as none, and keeps the answers", () => {
+      const { data } = parse({ ...STATE, probe: { surveyId: 7 } });
+
+      expect(data?.state.probe).toBeUndefined();
+      expect(data?.state.entries).toEqual(STATE.entries);
+    });
+  });
+
   describe("given picked categories and demographics", () => {
     it("leaves their content to be checked against the quiz and the lists", () => {
       const { data } = parse({

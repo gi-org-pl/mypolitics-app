@@ -10,7 +10,6 @@ import {
   EDU_GUIDE_CHAPTERS,
   EDU_GUIDE_FILE_ID,
   EDU_SCENARIOS,
-  EDU_SURVEY,
 } from "./edu";
 
 const EDU_SLUGS = getPreparedQuizEntries()
@@ -45,6 +44,14 @@ describe("the educational section's content", () => {
       expect(FILE_IDS).toContain(EDU_GUIDE_FILE_ID);
     });
 
+    it("gives every file an address whose extension is its format", () => {
+      expect(
+        EDU_DOWNLOADS.filter(
+          (file) => !file.url?.endsWith(`.${file.format.toLowerCase()}`),
+        ),
+      ).toEqual([]);
+    });
+
     it("keeps every uploaded file in the section's folder, with its size", () => {
       const uploaded = EDU_DOWNLOADS.filter((file) => file.url !== undefined);
 
@@ -74,15 +81,6 @@ describe("the educational section's content", () => {
       );
 
       expect(slugs.filter((slug) => !EDU_SLUGS.includes(slug))).toEqual([]);
-    });
-  });
-
-  describe("given the survey", () => {
-    it("has a start address within the app whenever it is live", () => {
-      const startPath =
-        EDU_SURVEY.state === "live" ? EDU_SURVEY.startPath : "/";
-
-      expect(startPath.startsWith("/")).toBe(true);
     });
   });
 });

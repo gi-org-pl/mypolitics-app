@@ -4,9 +4,7 @@ import type { DeclaredGender, QuizOrientation } from "@/types/orientation";
 import type { QuizResult, ResolvedResult, ResultModule } from "@/types/results";
 
 export type SurveyQuestionAnswerType =
-  | "agree-or-disagree"
-  | "one-of-many"
-  | "other"; // missing or unknown
+  "agree-or-disagree" | "one-of-many" | "other"; // missing or unknown
 
 export interface SurveyPossibleAnswer {
   id: string; // what an answer is recorded and sent as
@@ -101,8 +99,7 @@ export type SurveyLoadResult =
 // What a screen that reads a quiz is told: the result, or that it is on
 // its way.
 export type SurveyLoadState =
-  | { status: typeof SurveyLoadStatus.Loading }
-  | SurveyLoadResult;
+  { status: typeof SurveyLoadStatus.Loading } | SurveyLoadResult;
 
 export type ResidenceAreaSize =
   | "village"
@@ -112,10 +109,7 @@ export type ResidenceAreaSize =
   | "city_over_500k";
 
 export type EducationLevel =
-  | "primary"
-  | "basic_vocational"
-  | "secondary"
-  | "higher";
+  "primary" | "basic_vocational" | "secondary" | "higher";
 
 export interface ResultInputDemographics {
   gender: DeclaredGender;
@@ -212,6 +206,9 @@ export type SurveyPhase =
   | "category-select"
   | "questions"
   | "checkpoints"
+  | "probe-offer" // the survey of a study is offered
+  | "probe" // and is being taken
+  | "demographics-check" // are the remembered demographics still right
   | "demographics"
   | "email-capture"
   | "results-calculation"
@@ -225,25 +222,29 @@ export interface SurveyAnswerEntry {
 // The five kinds a question can produce. Each is also a valid
 // `SurveyAnswerType` of the answer button.
 export type SurveyAnswerKind =
-  | "strongly-agree"
-  | "agree"
-  | "disagree"
-  | "strongly-disagree"
-  | "custom";
+  "strongly-agree" | "agree" | "disagree" | "strongly-disagree" | "custom";
 
 export interface SurveyAnswerToDraw {
   id: string; // identifier of the possible answer
   label: string;
   kind: SurveyAnswerKind;
+  step?: SurveyAnswerKind; // the step of the scale it is, however it is drawn
 }
 
 export type DemographicsFieldId =
-  | "age"
-  | "gender"
-  | "residenceAreaSize"
-  | "education";
+  "age" | "gender" | "residenceAreaSize" | "education";
 
 export type DemographicsValues = Partial<Record<DemographicsFieldId, string>>;
+
+export interface DemographicsOption {
+  value: string;
+  label: string;
+}
+
+export type DemographicsOptions = Record<
+  DemographicsFieldId,
+  DemographicsOption[]
+>;
 
 export interface SurveyEmail {
   address: string;
@@ -285,6 +286,15 @@ export interface SurveySession {
   checkpointRecord: SurveyCheckpointRecord;
   email: SurveyEmail | null; // memory only - never stored
   resultState: SurveyResultState; // memory only - never stored
+  probe?: SurveySessionProbe; // absent: no survey of a study was offered after the questions
+}
+
+// The survey of a study offered at the end of the questions. It has a session
+// and a result of its own: nothing here names either.
+export interface SurveySessionProbe {
+  surveyId: string;
+  projectId?: string; // with the identifier, where its record is kept
+  isAccepted: boolean; // false until the offer is taken, and when it is declined
 }
 
 // What is written to the storage of the tab.
@@ -337,11 +347,17 @@ export interface SurveySessionApi {
   turnCheckpointsOn: () => void; // the switch of the options, back on
   setCheckpointRecord: (record: SurveyCheckpointRecord) => void; // the record with a puzzle's reveal line in it
   setDemographics: (values: DemographicsValues) => void;
+  fillDemographics: () => void; // the questions are done and nothing else comes first: go past the demographics when they are remembered
+  answerDemographicsCheck: (isConfirmed: boolean) => void; // true = the remembered demographics are still right, false = new ones are given
   leaveDemographics: (isGiven: boolean) => void; // true = the see-results button, false = the skip button
   setEmail: (email: SurveyEmail | null) => void;
   leaveEmailCapture: (isGiven: boolean) => void; // true = the send button, false = the skip button
   setResultState: (resultState: SurveyResultState) => void;
   showShortResults: () => void; // the wait is over: the card of the result follows
+  offerProbe: (probe: Pick<Survey, "id" | "projectId">) => void; // the questions are done: offer this survey of a study
+  answerProbeOffer: (isAccepted: boolean) => void; // true = the take-part button, false = the skip button
+  leaveProbe: () => void; // the survey of the study is done
+  dropProbe: () => void; // the survey of the study cannot be had: go on as if it was never offered
   reset: () => void;
   leave: () => void; // the taker is sent to the results: the stored record is removed
   startOver: () => void; // a brand-new session, nothing carried over
@@ -358,6 +374,12 @@ export interface SurveySessionStore extends StoreApi<SurveySession> {
   restoredSession?: SurveySession;
 }
 
+// The survey of a study at the end of a quiz, with the session of its own.
+export interface SurveyProbe {
+  survey: Survey;
+  session: SurveySessionApi;
+}
+
 // What every phase of the questionnaire screen is given. The content of a
 // phase is a component that takes exactly this.
 export interface SurveyPhaseContentProps {
@@ -367,6 +389,8 @@ export interface SurveyPhaseContentProps {
   onFinish: () => void; // the result is calculated: go on to its short card
   onLeave: () => void; // end the session and open its result
   onNewerVersionOpen?: (surveyId: string) => void; // the quiz was replaced while it was taken: open its newer version
+  probe?: SurveyProbe; // the survey of a study, once it is read. Absent: none, or not here yet
+  onQuestionsDone?: () => void; // the last question was made done, in the same event
 }
 
 // What an event makes of a session. It returns the very session it was handed

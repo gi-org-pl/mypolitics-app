@@ -29,6 +29,10 @@ describe("INDEXABLE_PATHS", () => {
     );
   });
 
+  it("lists the page about the algorithm", () => {
+    expect(INDEXABLE_PATHS).toContain("/how-it-works");
+  });
+
   it("lists the landing pages of the editor", () => {
     expect(INDEXABLE_PATHS).toEqual(
       expect.arrayContaining([

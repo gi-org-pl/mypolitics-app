@@ -1,13 +1,18 @@
 import { describe, expect, it } from "vitest";
 
+import { LEGACY_QUIZ_TAKERS } from "@/constants/legacy-quiz-takers";
+
 import { getTotalTakers } from "./getTotalTakers";
 
 describe("getTotalTakers()", () => {
   describe("given a quiz solved on the old site", () => {
-    it("adds those solutions to the ones the API counts", () => {
-      expect(getTotalTakers("test-filozoficzny", 5)).toBe(30_005);
-      expect(getTotalTakers("test-filozoficzny")).toBe(30_000);
-    });
+    it.each(Object.entries(LEGACY_QUIZ_TAKERS))(
+      "adds those solutions to the ones the API counts (%s)",
+      (slug, earlierTakers) => {
+        expect(getTotalTakers(slug, 5)).toBe(earlierTakers + 5);
+        expect(getTotalTakers(slug)).toBe(earlierTakers);
+      },
+    );
   });
 
   describe("given any other quiz", () => {

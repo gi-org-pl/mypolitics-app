@@ -50,7 +50,7 @@ describe("getEduPageMeta", () => {
       expect(trailOf(tags)).toEqual([
         "myPolitics",
         "Quizy edukacyjne",
-        "Poradnik dla nauczyciela WOS i organizacji",
+        "Poradnik myPolitics dla nauczycieli i NGO",
       ]);
     });
   });

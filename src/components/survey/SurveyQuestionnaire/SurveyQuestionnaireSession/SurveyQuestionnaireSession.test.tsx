@@ -1,7 +1,11 @@
 import { act, fireEvent, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { SURVEY_SESSION_CONFIG } from "@/constants/survey";
+import {
+  REMEMBERED_DEMOGRAPHICS_STORAGE_KEY,
+  SURVEY_SESSION_CONFIG,
+} from "@/constants/survey";
 import { createResult } from "@/services/api/client/createResult";
+import { getResearchProbe } from "@/services/api/client/getResearchProbe";
 import { getResult } from "@/services/api/client/getResult";
 import { requestResultLink } from "@/services/api/client/requestResultLink";
 import {
@@ -13,11 +17,15 @@ import {
   SurveyResultState,
   type SurveySession,
 } from "@/types/survey";
+import { forgetDemographics } from "@/utils/survey/remembered-demographics/forgetDemographics";
+import { rememberDemographics } from "@/utils/survey/remembered-demographics/rememberDemographics";
 import { createSession } from "@/utils/survey/session/createSession";
 import { getSessionStorageKey } from "@/utils/survey/session/getSessionStorageKey";
 import { getSurveySessionStore } from "@/utils/survey/session/getSurveySessionStore";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 import { createResultModule } from "@/utils/vitest/results/createResultModule";
+import { stubPointer } from "@/utils/vitest/stubPointer";
+import { createProbeSurvey } from "@/utils/vitest/survey/createProbeSurvey";
 import { createResultLoad } from "@/utils/vitest/survey/createResultLoad";
 import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
@@ -26,6 +34,7 @@ import { SurveyQuestionnaireSession } from "./SurveyQuestionnaireSession";
 import { CONTENT_CHANGE_MS } from "./SurveyQuestionnaireSession.constants";
 
 vi.mock("@/services/api/client/createResult");
+vi.mock("@/services/api/client/getResearchProbe");
 vi.mock("@/services/api/client/getResult");
 vi.mock("@/services/api/client/requestResultLink");
 
@@ -150,11 +159,7 @@ const getBubble = (statement: string) =>
 const queryLeavingBubbles = (container: HTMLElement) =>
   container.querySelectorAll("[data-leaving]");
 
-const allowMotion = () =>
-  vi.stubGlobal(
-    "matchMedia",
-    vi.fn(() => ({ matches: false })),
-  );
+const allowMotion = () => stubPointer("fine");
 
 const finishAcknowledgement = () =>
   act(() => vi.advanceTimersByTime(ACKNOWLEDGEMENT_MS));
@@ -174,6 +179,7 @@ describe("<SurveyQuestionnaireSession />", () => {
     vi.useFakeTimers();
     Element.prototype.scrollIntoView = scrollIntoView;
     vi.mocked(createResult).mockResolvedValue(CreateResultOutcome.Stored);
+    vi.mocked(getResearchProbe).mockResolvedValue(undefined);
     vi.mocked(getResult).mockResolvedValue(
       createResultLoad({ isCalculated: true }),
     );
@@ -185,6 +191,8 @@ describe("<SurveyQuestionnaireSession />", () => {
     vi.resetAllMocks();
     vi.unstubAllGlobals();
     sessionStorage.clear();
+    localStorage.clear();
+    forgetDemographics();
   });
 
   describe("the frame", () => {
@@ -288,7 +296,7 @@ describe("<SurveyQuestionnaireSession />", () => {
     it("passes an empty quiz name for a quiz without one", () => {
       renderScreen(createSession, createQuiz({ name: undefined }));
 
-      expect(getBackButton().nextElementSibling).toBe(getResetButton());
+      expect(getBackButton().nextElementSibling).toBe(getResetButton().parentElement);
     });
   });
 
@@ -1032,6 +1040,384 @@ describe("<SurveyQuestionnaireSession />", () => {
         screen.getByRole("heading", { name: "Twoja tożsamość" }),
       ).toBeVisible();
       expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given the survey of a study to offer", () => {
+    // The last question of a quiz, with the survey read.
+    const renderLastQuestion = async () => {
+      const probe = createProbeSurvey({ id: crypto.randomUUID() });
+
+      vi.mocked(getResearchProbe).mockResolvedValue(probe);
+
+      const quizScreen = renderScreen(onQuestion(ALL_DONE - 1));
+
+      await finishRequests();
+
+      return {
+        ...quizScreen,
+        probe,
+        getProbeSession: getSurveySessionStore(probe).getState,
+      };
+    };
+
+    // Every phase comes in with a change of the content, which has to be over
+    // before the next press counts.
+    const reachOffer = () => {
+      fireEvent.click(getSkipButton());
+      finishChange();
+    };
+
+    const takePart = () => {
+      reachOffer();
+      fireEvent.click(
+        screen.getByRole("button", { name: "Mam 1 min, wypełniam" }),
+      );
+      finishChange();
+    };
+
+    const answerProbe = () => {
+      for (let question = 0; question < 3; question += 1) {
+        fireEvent.click(screen.getByRole("button", { name: "Tak" }));
+        finishAcknowledgement();
+        finishChange();
+      }
+    };
+
+    const giveDemographics = (survey: Survey, age: string) => {
+      act(() =>
+        getSurveySessionStore(survey).setState({
+          demographics: { ...ADULT, age },
+        }),
+      );
+      fireEvent.click(getResultsButton());
+    };
+
+    it("offers it right after the last question, under a full bar", async () => {
+      const { getSession } = await renderLastQuestion();
+
+      reachOffer();
+
+      expect(getSession().phase).toBe("probe-offer");
+      expect(
+        screen.getByRole("heading", {
+          name: /jak żyje się w\sTwojej okolicy/,
+        }),
+      ).toBeInTheDocument();
+      expect(getBar()).toHaveAttribute("aria-valuenow", "100");
+    });
+
+    it("names the funding of the quiz answered now: its own, none at the offer, the study's in the study", async () => {
+      const quiz = createQuiz({ tags: ["funding-fm"] });
+      const probe = createProbeSurvey({
+        id: crypto.randomUUID(),
+        tags: ["funding-proo"],
+      });
+      const onFundingChange = vi.fn();
+
+      vi.mocked(getResearchProbe).mockResolvedValue(probe);
+      getSurveySessionStore(quiz).setState(
+        createStartedSession(quiz, ALL_DONE - 1),
+        true,
+      );
+      renderWithI18n(
+        <SurveyQuestionnaireSession
+          survey={quiz}
+          onResultOpen={onResultOpen}
+          onFundingChange={onFundingChange}
+        />,
+      );
+      await finishRequests();
+
+      expect(onFundingChange).toHaveBeenLastCalledWith(["funding-fm"]);
+
+      reachOffer();
+
+      expect(onFundingChange).toHaveBeenLastCalledWith(undefined);
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Mam 1 min, wypełniam" }),
+      );
+      finishChange();
+
+      expect(onFundingChange).toHaveBeenLastCalledWith(["funding-proo"]);
+    });
+
+    it("goes on to the demographics when it is passed, and back to the offer", async () => {
+      const { getSession } = await renderLastQuestion();
+
+      reachOffer();
+      fireEvent.click(screen.getByRole("button", { name: "Pomiń" }));
+      finishChange();
+      expect(getSession().phase).toBe("demographics");
+      expect(getSkipButton()).toBeEnabled();
+
+      fireEvent.click(getBackButton("Wróć"));
+      expect(getSession().phase).toBe("probe-offer");
+    });
+
+    it("counts the questions of the survey on a bar of its own, and steps back through them to the offer", async () => {
+      const { getSession, getProbeSession } = await renderLastQuestion();
+
+      takePart();
+      expect(getBar()).toHaveAttribute("aria-valuenow", "0");
+      expect(getResetButton()).toBeDisabled();
+
+      fireEvent.click(getSkipButton());
+      finishChange();
+      expect(getBar()).toHaveAttribute("aria-valuenow", "44");
+
+      fireEvent.click(getBackButton());
+      finishChange();
+      expect(getProbeSession().entries).toEqual([]);
+      expect(getSession().phase).toBe("probe");
+
+      fireEvent.click(getBackButton("Wróć"));
+      expect(getSession().phase).toBe("probe-offer");
+      expect(getSession().entries).toHaveLength(ALL_DONE);
+    });
+
+    it("sends the quiz and the survey apart, with nothing that names the other", async () => {
+      const { getSession, getProbeSession, probe, survey } =
+        await renderLastQuestion();
+
+      takePart();
+      answerProbe();
+      expect(getSession().phase).toBe("demographics");
+
+      const probeSessionId = getProbeSession().id;
+
+      giveDemographics(survey, "103");
+      await finishRequests();
+
+      expect(createResult).toHaveBeenCalledTimes(2);
+
+      const [[quizInput], [probeInput]] = vi.mocked(createResult).mock.calls;
+
+      expect(quizInput).toMatchObject({
+        surveyId: survey.id,
+        sessionId: getSession().id,
+      });
+      expect(probeInput).toMatchObject({
+        surveyId: probe.id,
+        sessionId: probeSessionId,
+        demographics: { age: 103 },
+      });
+      expect(probeInput.answers).toHaveLength(3);
+      expect(JSON.stringify(quizInput)).not.toContain(probe.id);
+      expect(JSON.stringify(quizInput)).not.toContain(probeSessionId);
+      expect(JSON.stringify(probeInput)).not.toContain(survey.id);
+      expect(JSON.stringify(probeInput)).not.toContain(getSession().id);
+      expect(getProbeSession().entries).toEqual([]);
+    });
+
+    it("sends a survey with questions skipped one by one, once the demographics are given", async () => {
+      const { getSession, survey } = await renderLastQuestion();
+
+      takePart();
+      fireEvent.click(screen.getByRole("button", { name: "Tak" }));
+      finishAcknowledgement();
+      finishChange();
+      fireEvent.click(getSkipButton());
+      finishChange();
+      fireEvent.click(getSkipButton());
+      finishChange();
+
+      expect(getSession().phase).toBe("demographics");
+      expect(
+        screen.queryByRole("button", { name: "Pomiń" }),
+      ).not.toBeInTheDocument();
+
+      giveDemographics(survey, "103");
+      await finishRequests();
+
+      expect(createResult).toHaveBeenCalledTimes(2);
+      expect(vi.mocked(createResult).mock.calls[1][0].answers).toHaveLength(1);
+    });
+
+    it("uses demographics given on this visit after it, without asking", async () => {
+      rememberDemographics(ADULT);
+      const { getSession } = await renderLastQuestion();
+
+      takePart();
+      expect(getSession().phase).toBe("probe");
+
+      answerProbe();
+      expect(getSession().phase).toBe("results-calculation");
+      await finishRequests();
+
+      expect(createResult).toHaveBeenCalledTimes(2);
+    });
+
+    describe("given demographics remembered from an earlier visit", () => {
+      const reachCheck = async () => {
+        localStorage.setItem(
+          REMEMBERED_DEMOGRAPHICS_STORAGE_KEY,
+          JSON.stringify(ADULT),
+        );
+        const rendered = await renderLastQuestion();
+
+        takePart();
+        answerProbe();
+        finishChange();
+
+        return rendered;
+      };
+
+      const answerCheck = (name: string) => {
+        fireEvent.click(screen.getByRole("button", { name }));
+        finishChange();
+      };
+
+      it("shows them and asks before anything is sent, with the focus on the question", async () => {
+        const { getSession } = await reachCheck();
+
+        const heading = screen.getByRole("heading", {
+          name: "Czy to nadal Twoje dane?",
+        });
+
+        expect(getSession().phase).toBe("demographics-check");
+        expect(getSession().demographics).toEqual({});
+        expect(screen.getAllByRole("definition")).toHaveLength(4);
+        expect(document.activeElement).not.toBe(document.body);
+        expect(document.activeElement).toContainElement(heading);
+
+        await finishRequests();
+        expect(createResult).not.toHaveBeenCalled();
+      });
+
+      it("sends both with them once they are confirmed", async () => {
+        const { getSession } = await reachCheck();
+
+        answerCheck("Tak, to moje dane");
+        expect(getSession().phase).toBe("results-calculation");
+        await finishRequests();
+
+        expect(createResult).toHaveBeenCalledTimes(2);
+
+        for (const [input] of vi.mocked(createResult).mock.calls) {
+          expect(input).toMatchObject({
+            demographics: { age: Number(ADULT.age) },
+          });
+        }
+      });
+
+      it("opens an empty form when they are not right, forgets them, and sends both with the new ones", async () => {
+        const { getSession, survey } = await reachCheck();
+
+        answerCheck("Nie, podam nowe");
+        expect(getSession().phase).toBe("demographics");
+        expect(getSession().demographics).toEqual({});
+        expect(
+          localStorage.getItem(REMEMBERED_DEMOGRAPHICS_STORAGE_KEY),
+        ).toBeNull();
+        expect(
+          screen.queryByRole("button", { name: "Pomiń" }),
+        ).not.toBeInTheDocument();
+
+        giveDemographics(survey, "103");
+        await finishRequests();
+
+        expect(createResult).toHaveBeenCalledTimes(2);
+
+        for (const [input] of vi.mocked(createResult).mock.calls) {
+          expect(input).toMatchObject({ demographics: { age: 103 } });
+        }
+      });
+
+      it("sends the quiz alone when the new age is under 16", async () => {
+        const { getProbeSession, survey } = await reachCheck();
+
+        answerCheck("Nie, podam nowe");
+        giveDemographics(survey, "101");
+        await finishRequests();
+
+        expect(createResult).toHaveBeenCalledTimes(1);
+        expect(getProbeSession().entries).toEqual([]);
+      });
+
+      it("leads back to the survey", async () => {
+        const { getSession } = await reachCheck();
+
+        fireEvent.click(getBackButton());
+
+        expect(getSession().phase).toBe("probe");
+      });
+
+      it("opens the form when they are removed while the question is on screen", async () => {
+        const { getSession } = await reachCheck();
+
+        act(() => forgetDemographics());
+
+        expect(getSession().phase).toBe("demographics");
+      });
+    });
+
+    it("sends the quiz alone and says so when the taker is under 16", async () => {
+      const { getProbeSession, survey } = await renderLastQuestion();
+
+      takePart();
+      answerProbe();
+      giveDemographics(survey, "101");
+      await finishRequests();
+
+      expect(createResult).toHaveBeenCalledTimes(1);
+      expect(getProbeSession().entries).toEqual([]);
+      expect(
+        screen.getByText(/bo obejmuje ono osoby od 16 lat/),
+      ).toBeInTheDocument();
+    });
+
+    it("deletes the answers of the survey with those of the quiz when it is started over", async () => {
+      const { getSession, getProbeSession } = await renderLastQuestion();
+
+      takePart();
+      answerProbe();
+      expect(getProbeSession().entries).toHaveLength(3);
+
+      fireEvent.click(getResetButton());
+      fireEvent.click(screen.getByRole("button", { name: "Resetuj quiz" }));
+
+      expect(getSession().entries).toEqual([]);
+      expect(getSession().probe).toBeUndefined();
+      expect(getProbeSession().entries).toEqual([]);
+    });
+  });
+
+  describe("given no survey of a study", () => {
+    it("goes past the demographics that are remembered, straight to the result", async () => {
+      rememberDemographics(ADULT);
+      const { getSession } = renderScreen(onQuestion(ALL_DONE - 1));
+
+      await finishRequests();
+      fireEvent.click(getSkipButton());
+
+      expect(getSession().phase).toBe("results-calculation");
+      expect(getSession().probe).toBeUndefined();
+    });
+
+    it("goes from the last question straight to the demographics and sends the quiz alone, with no word of a study", async () => {
+      const { getSession, survey } = renderScreen(onQuestion(ALL_DONE - 1));
+
+      await finishRequests();
+      expect(getResearchProbe).toHaveBeenCalledTimes(1);
+
+      fireEvent.click(getSkipButton());
+      finishChange();
+
+      expect(getSession().phase).toBe("demographics");
+      expect(getSession().probe).toBeUndefined();
+      expect(screen.queryByText(/badani/)).not.toBeInTheDocument();
+
+      fireEvent.click(getSkipButton());
+      await finishRequests();
+      finishChange();
+
+      expect(createResult).toHaveBeenCalledTimes(1);
+      expect(vi.mocked(createResult).mock.calls[0][0]).toMatchObject({
+        surveyId: survey.id,
+      });
+      expect(screen.queryByText(/badani/)).not.toBeInTheDocument();
     });
   });
 

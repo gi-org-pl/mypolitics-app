@@ -7,6 +7,7 @@ import {
 } from "@/constants/analytics";
 import type { ConsentCategory } from "@/types/consent";
 import { clearCookies } from "@/utils/analytics/clearCookies";
+import { setAnalyticsDisabled } from "@/utils/analytics/setAnalyticsDisabled";
 import { startAnalytics } from "@/utils/analytics/startAnalytics";
 import { stopAnalytics } from "@/utils/analytics/stopAnalytics";
 import { ConsentContext } from "@/utils/consent/consentContext";
@@ -14,6 +15,9 @@ import { createConsentValue } from "@/utils/vitest/consent/createConsentValue";
 
 import { useAnalyticsLoader } from "./useAnalyticsLoader";
 
+vi.mock("@/utils/analytics/setAnalyticsDisabled", () => ({
+  setAnalyticsDisabled: vi.fn(),
+}));
 vi.mock("@/utils/analytics/startAnalytics", () => ({
   startAnalytics: vi.fn(),
 }));
@@ -48,6 +52,7 @@ const renderLoader = (
 
 describe("useAnalyticsLoader()", () => {
   beforeEach(() => {
+    vi.mocked(setAnalyticsDisabled).mockClear();
     vi.mocked(startAnalytics).mockClear();
     vi.mocked(stopAnalytics).mockClear();
     vi.mocked(clearCookies).mockClear();
@@ -93,6 +98,19 @@ describe("useAnalyticsLoader()", () => {
 
       expect(stopAnalytics).toHaveBeenCalledOnce();
     });
+
+    it("switches Google Analytics off before it tells it about the change", () => {
+      const loader = renderLoader("GTM-TEST1", ["ga4"]);
+
+      expect(setAnalyticsDisabled).toHaveBeenLastCalledWith(false);
+
+      loader.change([]);
+
+      expect(setAnalyticsDisabled).toHaveBeenLastCalledWith(true);
+      expect(
+        vi.mocked(setAnalyticsDisabled).mock.invocationCallOrder.at(-1),
+      ).toBeLessThan(vi.mocked(stopAnalytics).mock.invocationCallOrder[0]);
+    });
   });
 
   describe("when the person takes back Google Analytics 4 and keeps Ads by Google", () => {
@@ -105,6 +123,7 @@ describe("useAnalyticsLoader()", () => {
         analytics: false,
         ads: true,
       });
+      expect(setAnalyticsDisabled).toHaveBeenLastCalledWith(true);
       expect(clearCookies).toHaveBeenCalledWith(ANALYTICS_COOKIE_PATTERN);
       expect(clearCookies).not.toHaveBeenCalledWith(AD_COOKIE_PATTERN);
       expect(stopAnalytics).not.toHaveBeenCalled();

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { DEFAULT_QUIZ_FILTERS } from "@/constants/quiz-filters";
+import type { QuizSort } from "@/types/quiz-catalogue";
 
 import { readQuizFilters } from "./readQuizFilters";
 import { toQuizFilterParams } from "./toQuizFilterParams";
@@ -9,6 +10,16 @@ describe("toQuizFilterParams()", () => {
   describe("given the defaults", () => {
     it("gives no parameter", () => {
       expect(toQuizFilterParams(DEFAULT_QUIZ_FILTERS).toString()).toBe("");
+    });
+  });
+
+  describe("given an order", () => {
+    it("names it, except the recommended one, which the list has anyway", () => {
+      const toAddress = (sort: QuizSort) =>
+        toQuizFilterParams({ ...DEFAULT_QUIZ_FILTERS, sort }).toString();
+
+      expect(toAddress("recommended")).toBe("");
+      expect(toAddress("popular")).toBe("sort=popular");
     });
   });
 

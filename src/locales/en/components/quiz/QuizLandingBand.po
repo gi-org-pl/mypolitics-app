@@ -13,11 +13,11 @@ msgstr "{count}+ completions"
 msgid "Quiz myPolitics"
 msgstr "myPolitics quiz"
 
-msgid "ok. {time} min"
-msgstr "about {time} min"
+#~ msgid "ok. {time} min"
+#~ msgstr "about {time} min"
 
 msgid "Wyborczy 2023"
 msgstr "Elections 2023"
 
-msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}"
-msgstr "{questionCount, plural, one {# question} other {# questions}}"
+#~ msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}"
+#~ msgstr "{questionCount, plural, one {# question} other {# questions}}"

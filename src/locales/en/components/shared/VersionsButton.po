@@ -1,0 +1,11 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.\n"
+"Content-Type: text/plain; charset=utf-\n"
+"Content-Transfer-Encoding: 8bi\n"
+"X-Generator: @lingui/cl\n"
+"Language: e\n"
+
+msgid "Wersje: {count}"
+msgstr "Versions: {count}"

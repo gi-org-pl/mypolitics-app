@@ -15,7 +15,7 @@ const meta = {
   },
   args: {
     slug: "edu-poradnik",
-    title: "Poradnik myPolitics dla nauczyciela WOS i organizacji",
+    title: "Poradnik myPolitics dla nauczycieli i NGO",
     lead: "Jak przeprowadzić quiz na lekcji lub w organizacji, jak rozmawiać o poglądach i jak omawiać wyniki.",
     facts: [
       { key: "chapters", icon: bookIcon, label: "6 rozdziałów" },

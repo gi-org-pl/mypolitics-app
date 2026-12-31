@@ -16,6 +16,7 @@ export const SurveyPhaseActions = ({
   isPrimaryDisabled = false,
   primaryDisabledReason,
   onSkip,
+  skipLabel,
 }: SurveyPhaseActionsProps) => {
   const reasonId = useId();
   const reason = isPrimaryDisabled
@@ -23,7 +24,7 @@ export const SurveyPhaseActions = ({
     : undefined;
 
   return (
-    <div className="flex w-full flex-wrap items-center justify-center">
+    <div className="flex w-full flex-wrap items-center justify-center gap-x-4">
       <Button
         type="primary"
         variant="primary"
@@ -39,14 +40,16 @@ export const SurveyPhaseActions = ({
           {reason}
         </span>
       )}
-      <Button
-        type="ghost"
-        variant="primary"
-        onClick={onSkip}
-        className={SKIP_CLASS_NAME}
-      >
-        <Trans>Pomiń</Trans>
-      </Button>
+      {onSkip && (
+        <Button
+          type="ghost"
+          variant="primary"
+          onClick={onSkip}
+          className={SKIP_CLASS_NAME}
+        >
+          {skipLabel ?? <Trans>Pomiń</Trans>}
+        </Button>
+      )}
     </div>
   );
 };

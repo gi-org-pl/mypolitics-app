@@ -20,13 +20,13 @@ export const QUIZ_FILTER_PARAMS = {
   sort: QUERY_PARAMS.quizSort,
 } as const satisfies Record<keyof QuizFilters, string>;
 
-// A list with nothing narrowed: every quiz, the most popular first.
+// A list with nothing narrowed: every quiz, in the recommended order.
 export const DEFAULT_QUIZ_FILTERS: QuizFilters = {
   query: "",
   resultKinds: [],
   tags: [],
   lengths: [],
-  sort: "popular",
+  sort: "recommended",
 };
 
 // The longest quiz of each length but the last, in minutes.
@@ -117,6 +117,7 @@ export const QUIZ_LENGTH_OPTIONS: QuizIconOption<QuizLength>[] = [
 ];
 
 export const QUIZ_SORT_OPTIONS: QuizFilterOption<QuizSort>[] = [
+  { value: "recommended", label: msg`Polecane` },
   { value: "popular", label: msg`Najpopularniejsze` },
   { value: "newest", label: msg`Najnowsze` },
   { value: "shortest", label: msg`Najkrótsze` },

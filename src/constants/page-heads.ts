@@ -76,6 +76,11 @@ export const EDU_HEAD: PageHead = {
   description: msg`Quizy obywatelskie myPolitics, które uczą przez zabawę - na lekcję WOS, do samorządu uczniowskiego i dla siebie. Z poradnikiem i scenariuszami lekcji.`,
 };
 
+export const HOW_IT_WORKS_HEAD: PageHead = {
+  title: msg`Jak działa algorytm myPolitics`,
+  description: msg`Zobacz krok po kroku, jak z odpowiedzi w quizie powstaje wynik: orientacje, wagi tematów, punkty, procenty, osie i kompas. Na przykładzie pięciu pytań o wakacjach.`,
+};
+
 // The landing pages of the quiz editor: the general one and one for each
 // kind of author.
 export const EDITOR_LANDING_HEAD: PageHead = {
@@ -104,13 +109,13 @@ export const EDITOR_LANDING_TEACHERS_HEAD: PageHead = {
 };
 
 export const EDU_GUIDE_HEAD: PageHead = {
-  title: msg`Poradnik dla nauczyciela WOS i organizacji`,
+  title: msg`Poradnik myPolitics dla nauczycieli i NGO`,
   description: msg`Jak przeprowadzić quiz myPolitics na lekcji lub w organizacji i jak omówić wyniki. Scenariusze lekcji i karty pracy do pobrania.`,
 };
 
 export const EDU_SURVEY_HEAD: PageHead = {
   title: msg`Demokracja Młodych 2027`,
-  description: msg`Badanie postaw obywatelskich osób w wieku 15-29 lat: jak młodzi widzą demokrację i swój udział w niej. Anonimowo, raport w 2027.`,
+  description: msg`Wypełnij quiz i pomóż zbadać, jak osoby w wieku 16-29 lat widzą demokrację w Polsce. Anonimowo, raport w 2027.`,
 };
 
 export const NOT_FOUND_HEAD: PageHead = {

@@ -1,16 +1,96 @@
 import { renderHook, waitFor } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { createMemoryDraftStore } from "@/services/draft-store/client/createMemoryDraftStore";
+import { keepUnsavedEdit } from "@/services/draft-store/utils/unsaved-edit/keepUnsavedEdit";
+import type { AuthSession } from "@/types/auth";
 import type { QuizDraftStore } from "@/types/draft-store";
 import {
   createTestDraft,
   DRAFT_ID,
 } from "@/utils/quiz-draft/quizDraft.fixtures";
+import { createAuthAccount } from "@/utils/vitest/auth/createAuthAccount";
+import { createSessionValue } from "@/utils/vitest/auth/createSessionValue";
+import { SessionWrapper } from "@/utils/vitest/auth/SessionWrapper";
 
 import { useDraftLoad } from "./useDraftLoad";
 
+const editedTitle = "Miasto dla ludzi";
+
+const keepEdit = (accountId?: string) =>
+  keepUnsavedEdit({
+    draft: {
+      ...createTestDraft(),
+      copies: [{ key: "title", lang: "pl", value: editedTitle }],
+    },
+    revision: 0,
+    accountId,
+  });
+
 describe("useDraftLoad", () => {
+  afterEach(() => {
+    localStorage.clear();
+  });
+
+  describe("given an edit not saved when the page was left", () => {
+    it("is ready with the edit, and asks the account only after it is saved", async () => {
+      const store = createMemoryDraftStore();
+      await store.create(createTestDraft());
+      const pullFromAccount = vi.fn(async (id: string) => {
+        const stored = await store.load(id);
+
+        expect(stored.ok && stored.draft.revision).toBe(1);
+
+        return undefined;
+      });
+
+      const synced = { ...store, pullFromAccount };
+
+      keepEdit();
+      const { result } = renderHook(() => useDraftLoad(synced, DRAFT_ID));
+
+      await waitFor(() => expect(result.current.status).toBe("ready"));
+      expect(
+        result.current.status === "ready" &&
+          result.current.draft.copies[0].value,
+      ).toBe(editedTitle);
+      expect(pullFromAccount).toHaveBeenCalledOnce();
+    });
+
+    it("waits until it is known who is signed in", async () => {
+      const store = createMemoryDraftStore();
+      await store.create(createTestDraft());
+      const load = vi.fn(store.load);
+      const waiting = { ...store, load };
+      const signedIn: AuthSession = {
+        status: "signed-in",
+        account: { ...createAuthAccount(), id: "another" },
+      };
+      let session: AuthSession = { status: "unknown" };
+
+      keepEdit("one");
+      const { result, rerender } = renderHook(
+        () => useDraftLoad(waiting, DRAFT_ID),
+        {
+          wrapper: ({ children }) =>
+            SessionWrapper(createSessionValue({ session }))({ children }),
+        },
+      );
+
+      expect(result.current.status).toBe("loading");
+      expect(load).not.toHaveBeenCalled();
+
+      session = signedIn;
+      rerender();
+
+      await waitFor(() => expect(result.current.status).toBe("ready"));
+      expect(
+        result.current.status === "ready" &&
+          result.current.draft.copies[0].value,
+      ).toBe("Jakie miasto chcesz?");
+    });
+  });
+
   describe("given a draft in the store", () => {
     it("is loading, then ready with the draft", async () => {
       const store = createMemoryDraftStore();

@@ -28,5 +28,8 @@ msgstr "You answer"
 msgid "Ze znajomymi, kiedy chcesz."
 msgstr "With friends, whenever you want."
 
+msgid "Zobacz, jak liczymy wynik"
+msgstr "See how the result is calculated"
+
 msgid "Na pytania, w swoim tempie."
 msgstr "To questions, at your own pace."

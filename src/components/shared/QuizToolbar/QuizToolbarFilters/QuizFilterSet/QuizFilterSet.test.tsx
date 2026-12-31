@@ -37,7 +37,7 @@ const renderSet = (filters: Partial<QuizFilters> = {}) => {
           },
         ],
         sorts: [
-          { value: "popular", label: "Najpopularniejsze", isChosen: true },
+          { value: "recommended", label: "Polecane", isChosen: true },
           { value: "shortest", label: "Najkrótsze", isChosen: false },
         ],
       }}
@@ -104,7 +104,7 @@ describe("<QuizFilterSet />", () => {
       expect(onChange).toHaveBeenCalledWith({
         resultKinds: [],
         lengths: [],
-        sort: "popular",
+        sort: "recommended",
       });
     });
   });

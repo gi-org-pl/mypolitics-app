@@ -62,7 +62,7 @@ const PUBLISHED: Record<
     title: FEATURED_QUIZ,
     description:
       "To test polityczny lat 90, z tamtejszymi partiami i problemami.",
-    solved: 25_002,
+    solved: 3,
   },
 };
 const quizzes = readQuizList("https://api.test/v1/survey?tags=listing").map(

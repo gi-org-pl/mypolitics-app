@@ -35,9 +35,9 @@ export const clientLoader = quizCatalogueClientLoader;
 export const shouldRevalidate = () => false;
 
 // The guide's file, read once: it is a constant of the app.
-const GUIDE_URL = getListedDownloads(EDU_DOWNLOADS).find(
+const GUIDE = getListedDownloads(EDU_DOWNLOADS).find(
   (file) => file.id === EDU_GUIDE_FILE_ID,
-)?.url;
+);
 
 // The landing of the educational section (#751) in the frame of the home
 // page: the band, the programme's quizzes and the partners' ones (each group
@@ -73,7 +73,7 @@ export default function EduPage({ loaderData }: QuizListPageProps) {
       <EduGuideTeaser
         scenarios={EDU_SCENARIOS.slice(0, 3)}
         guidePath={PATHS.eduGuide}
-        guideUrl={GUIDE_URL}
+        guideFile={GUIDE}
       />
       <EduSurveyTeaser surveyPath={PATHS.eduSurvey} />
       <HomeContact

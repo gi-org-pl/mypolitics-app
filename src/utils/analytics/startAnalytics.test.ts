@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { GTM_SCRIPT_ID } from "@/constants/analytics";
+import { GTM_BLOCKLIST, GTM_SCRIPT_ID } from "@/constants/analytics";
 
 import { startAnalytics } from "./startAnalytics";
 
@@ -20,7 +20,7 @@ describe("startAnalytics()", () => {
   });
 
   describe("given consent on a page without Google Tag Manager", () => {
-    it("denies everything, then grants analytics storage alone, before GTM starts", () => {
+    it("denies everything, grants analytics storage alone and keeps out other companies' tags, before GTM starts", () => {
       startAnalytics("GTM-TEST1", ANALYTICS_ONLY);
 
       expect(toCommands()).toEqual([
@@ -51,6 +51,7 @@ describe("startAnalytics()", () => {
             page_referrer: "",
           },
         ],
+        { "gtm.blocklist": GTM_BLOCKLIST },
         { "gtm.start": expect.any(Number), event: "gtm.js" },
       ]);
     });

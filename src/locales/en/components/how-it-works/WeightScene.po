@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "Tematy mają swoją wagę"
+msgstr "Topics have a weight"
+
+msgid "W quizie możesz wybrać tematy, które są dla Ciebie ważne. Punkty z nich mnożymy, w tym przykładzie przez {weight}."
+msgstr "In a quiz you can choose the topics that are important to you. We multiply the points from them, in this example by {weight}."
+
+msgid "{points, plural, one {# punkt} few {# punkty} many {# punktów} other {# punktu}}"
+msgstr "{points, plural, one {# point} other {# points}}"
+
+msgid "Które tematy są dla Ciebie ważne?"
+msgstr "Which topics are important to you?"

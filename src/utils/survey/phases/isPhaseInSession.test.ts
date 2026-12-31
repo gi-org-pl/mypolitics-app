@@ -70,6 +70,22 @@ describe("isPhaseInSession()", () => {
     });
   });
 
+  describe("given the question whether the remembered demographics are still right", () => {
+    it("is there only for a survey of a study that was taken", () => {
+      const isInSession = (probe: SurveySession["probe"]) =>
+        isPhaseInSession(
+          "demographics-check",
+          survey,
+          { ...session, probe },
+          EMAIL_OFF,
+        );
+
+      expect(isInSession({ surveyId: "probe", isAccepted: true })).toBe(true);
+      expect(isInSession({ surveyId: "probe", isAccepted: false })).toBe(false);
+      expect(isInSession(undefined)).toBe(false);
+    });
+  });
+
   describe("given the checkpoints phase", () => {
     it("has checkpoints until they are turned off", () => {
       expect(isPhaseInSession("checkpoints", survey, session, EMAIL_OFF)).toBe(
@@ -149,13 +165,44 @@ describe("isPhaseInSession()", () => {
     });
   });
 
-  describe("given each of the seven phases", () => {
-    it("answers for every phase of the list", () => {
+  describe("given the phases of the survey of a study", () => {
+    const withProbe = (isAccepted: boolean): SurveySession => ({
+      ...session,
+      probe: { surveyId: "probe", isAccepted },
+    });
+
+    it("has the offer only when a survey was offered", () => {
+      expect(isPhaseInSession("probe-offer", survey, session, EMAIL_ON)).toBe(
+        false,
+      );
       expect(
-        SURVEY_PHASES.map((phase) =>
-          isPhaseInSession(phase, survey, session, EMAIL_ON),
+        isPhaseInSession("probe-offer", survey, withProbe(false), EMAIL_ON),
+      ).toBe(true);
+    });
+
+    it("has the survey only when the offer was taken", () => {
+      expect(isPhaseInSession("probe", survey, session, EMAIL_ON)).toBe(false);
+      expect(
+        isPhaseInSession("probe", survey, withProbe(false), EMAIL_ON),
+      ).toBe(false);
+      expect(isPhaseInSession("probe", survey, withProbe(true), EMAIL_ON)).toBe(
+        true,
+      );
+    });
+  });
+
+  describe("given each phase of the list", () => {
+    it("has them all in a session that took the survey of a study", () => {
+      const taken = {
+        ...session,
+        probe: { surveyId: "probe", isAccepted: true },
+      };
+
+      expect(
+        SURVEY_PHASES.filter(
+          (phase) => !isPhaseInSession(phase, survey, taken, EMAIL_ON),
         ),
-      ).toEqual([true, true, true, true, true, true, true]);
+      ).toEqual([]);
     });
   });
 });

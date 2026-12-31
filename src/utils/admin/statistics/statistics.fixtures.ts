@@ -3,9 +3,11 @@ import type { AdminQuizProject } from "@/types/admin-quizzes";
 import type {
   DailySolvesReport,
   DailySolvesSeries,
+  ProjectStatistics,
 } from "@/types/admin-statistics";
 
 import { getProjectFront } from "./getProjectFront";
+import { toSolveCounts } from "./toSolveCounts";
 
 // The days of a fictional quiz: slowly more of them, fewer on every seventh
 // day, and a week that stands out.
@@ -40,3 +42,13 @@ export const createDailySolves = (
   to: "2026-12-30T10:00:00.000Z",
   series: projects.flatMap(toSeries),
 });
+
+// The solves of one fictional quiz.
+export const createProjectStatistics = (total?: number): ProjectStatistics => {
+  const counts = toDays(140);
+
+  return {
+    counts: toSolveCounts(counts, total),
+    daily: { to: "2026-12-30T10:00:00.000Z", counts },
+  };
+};

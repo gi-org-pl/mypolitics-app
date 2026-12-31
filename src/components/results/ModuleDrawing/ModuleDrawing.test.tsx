@@ -41,6 +41,29 @@ describe("<ModuleDrawing />", () => {
       ).toBeInTheDocument();
     });
 
+    it.each([
+      ["archetype", "Archetyp"],
+      ["horizontal_bar", "Ranking"],
+      ["multi_axis", "Zestaw osi"],
+      ["traits", "Cechy"],
+    ] as const)(
+      "titles %s with the name of its type when it has no title",
+      (type, name) => {
+        renderModule({ ...findModule(type), title: undefined });
+
+        expect(
+          screen.getByRole("heading", { level: 2, name }),
+        ).toBeInTheDocument();
+        expect(screen.getByRole("region", { name })).toBeInTheDocument();
+      },
+    );
+
+    it("keeps the title of a double axis its axis name, whatever is stored", () => {
+      renderModule({ ...findModule("double_axis"), title: "Stored" });
+
+      expect(screen.queryByText("Stored")).not.toBeInTheDocument();
+    });
+
     it("hands the module what it was resolved to", () => {
       renderModule(findModule("horizontal_bar"));
 
@@ -231,6 +254,18 @@ describe("<ModuleDrawing />", () => {
       await user.keyboard("{Escape}");
 
       expect(action).toHaveFocus();
+    });
+  });
+
+  describe("given a module of a type that takes a title and has none", () => {
+    it("heads the dialog with the name of its type", async () => {
+      renderModule({ ...findModule("archetype"), title: undefined });
+
+      fireEvent.click(screen.getByRole("button", { name: /^Informacje/ }));
+
+      expect(
+        await screen.findByRole("dialog", { name: "Archetyp" }),
+      ).toBeInTheDocument();
     });
   });
 

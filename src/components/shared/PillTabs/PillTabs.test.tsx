@@ -81,6 +81,27 @@ describe("<PillTabs />", () => {
     });
   });
 
+  describe("given three short tabs", () => {
+    it("lets them share one row on a phone, and draws the usual row from 768 px up", () => {
+      renderTabs({ isCompact: true });
+
+      expect(screen.getByRole("tablist")).toHaveClass(
+        "max-md:[&>[role=tab]]:basis-0",
+        "max-md:[&>[role=tab]]:px-2",
+        "[&>[role=tab]]:min-w-fit",
+        "[&>[role=tab]]:basis-34",
+      );
+    });
+
+    it("leaves every other row of tabs as it is", () => {
+      renderTabs();
+
+      expect(screen.getByRole("tablist")).not.toHaveClass(
+        "max-md:[&>[role=tab]]:basis-0",
+      );
+    });
+  });
+
   describe("when another tab is pressed", () => {
     it("says which one was chosen", () => {
       const { onChange } = renderTabs();

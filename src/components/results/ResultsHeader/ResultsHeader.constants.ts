@@ -1,3 +1,10 @@
+import type { ResultsHeaderSurface } from "./ResultsHeader.types";
+
+export const SURFACE_CLASS_NAMES: Record<ResultsHeaderSurface, string> = {
+  ash: "bg-gi-ash",
+  white: "rounded-3xl border border-gi-primary/25 bg-white",
+};
+
 // The name is drawn at 24 px as long as its longest word fits in one line,
 // and smaller - down to 16 px - when it does not, so that a word is not cut
 // in the middle. The room for a line is the header's width less the two

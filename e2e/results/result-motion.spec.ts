@@ -27,7 +27,8 @@ const SIGN_IN_ADDRESS = /\/sign-in\?next=/;
 // room below the ranking to scroll its foot to the top of the window.
 const DESKTOP_VIEWPORT = { width: 1440, height: 900 };
 const SHORT_DESKTOP_VIEWPORT = { width: 1440, height: 700 };
-// Longer than a change of state moves (300 ms), with room for the last frame.
+// Longer than the longest change of state moves (MOTION_LONG_DURATION_MS, 600
+// ms), with room for the last frame.
 const MOTION_MS = 700;
 // How far something may be off where it should be, in pixels.
 const TOLERANCE_PX = 2;
@@ -49,8 +50,10 @@ interface TrackedFrame {
 }
 
 // The tops in the window of the first live element (not in content that is
-// leaving) of each selector, as the frames are painted, for `ms`: one row per
-// frame. The first row is read before `act` runs.
+// leaving) of each selector, as the frames are painted, until `ms` after `act`
+// is over: one row per frame. The first row is read before `act` runs. The
+// time is counted from the end of `act`, because a press alone can take longer
+// than the movement it starts.
 //
 // The browser itself measures the frames: what an IntersectionObserver
 // reports is taken after the page has settled the layout of the frame (a
@@ -64,66 +67,70 @@ const trackFrames = async (
   act: () => Promise<void>,
   ms = MOTION_MS,
 ): Promise<TrackedFrame[]> => {
-  await page.evaluate(
-    ([list, duration]) => {
-      const find = () =>
-        list.map((selector) =>
-          Array.from(document.querySelectorAll(selector)).find(
-            (candidate) => !candidate.closest("[inert]"),
-          ),
-        );
-      const getTops = (elements: (Element | undefined)[]) =>
-        elements.map((element) => element?.getBoundingClientRect().top ?? null);
-      const start = performance.now();
-      const frames = [{ time: start, tops: getTops(find()) }];
+  await page.evaluate((list) => {
+    const find = () =>
+      list.map((selector) =>
+        Array.from(document.querySelectorAll(selector)).find(
+          (candidate) => !candidate.closest("[inert]"),
+        ),
+      );
+    const getTops = (elements: (Element | undefined)[]) =>
+      elements.map((element) => element?.getBoundingClientRect().top ?? null);
+    const tracking = { end: Number.POSITIVE_INFINITY };
+    const frames = [{ time: performance.now(), tops: getTops(find()) }];
 
-      const done = new Promise<TrackedFrame[]>((resolve) => {
-        const tick = (time: number) => {
-          const elements = find();
-          const observer = new IntersectionObserver((entries) => {
-            observer.disconnect();
+    const done = new Promise<TrackedFrame[]>((resolve) => {
+      const tick = (time: number) => {
+        const elements = find();
+        const observer = new IntersectionObserver((entries) => {
+          observer.disconnect();
 
-            // An element that went away before the paint has no place in it.
-            if (elements.every((element) => element?.isConnected ?? true)) {
-              frames.push({
-                time,
-                tops: elements.map(
-                  (element) =>
-                    entries.find(({ target }) => target === element)
-                      ?.boundingClientRect.top ?? null,
-                ),
-              });
-            }
-
-            if (performance.now() - start < duration) {
-              requestAnimationFrame(tick);
-            } else {
-              resolve(frames);
-            }
-          });
-
-          // Firefox brings an animation that runs outside the main thread up
-          // to date only when it is asked for a place.
-          getTops(elements);
-
-          // The root is always there, so every frame is reported.
-          for (const target of [document.documentElement, ...elements]) {
-            if (target) observer.observe(target);
+          // An element that went away before the paint has no place in it.
+          if (elements.every((element) => element?.isConnected ?? true)) {
+            frames.push({
+              time,
+              tops: elements.map(
+                (element) =>
+                  entries.find(({ target }) => target === element)
+                    ?.boundingClientRect.top ?? null,
+              ),
+            });
           }
-        };
 
-        requestAnimationFrame(tick);
-      });
+          if (performance.now() < tracking.end) {
+            requestAnimationFrame(tick);
+          } else {
+            resolve(frames);
+          }
+        });
 
-      Object.assign(window, { trackedFrames: done });
-    },
-    [selectors, ms] as const,
-  );
+        // Firefox brings an animation that runs outside the main thread up
+        // to date only when it is asked for a place.
+        getTops(elements);
+
+        // The root is always there, so every frame is reported.
+        for (const target of [document.documentElement, ...elements]) {
+          if (target) observer.observe(target);
+        }
+      };
+
+      requestAnimationFrame(tick);
+    });
+
+    Object.assign(window, { trackedFrames: done, tracking });
+  }, selectors);
   await act();
 
-  return page.evaluate(
-    () => (window as unknown as { trackedFrames: unknown }).trackedFrames,
-  ) as Promise<TrackedFrame[]>;
+  return page.evaluate((duration) => {
+    const { tracking, trackedFrames } = window as unknown as {
+      tracking: { end: number };
+      trackedFrames: Promise<TrackedFrame[]>;
+    };
+
+    tracking.end = performance.now() + duration;
+
+    return trackedFrames;
+  }, ms);
 };
 
 // The tops of `trackFrames`, one row per painted frame.
@@ -246,6 +253,7 @@ test.describe("Feature: How the result modules move from one state to the next",
     await test.step('When they scroll down to "Pokaż mniej" and press it near the top of the window', async () => {
       const control = ranking.getByRole("button", { name: "Pokaż mniej" });
 
+      await expect.poll(() => countMoving(ranking)).toBe(0);
       await placeInWindow(control, 120);
 
       const scrollY = await getScrollY(page);

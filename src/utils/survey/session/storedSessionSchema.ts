@@ -12,16 +12,23 @@ const storedTimeSampleSchema = z.object({
   seconds: z.number().min(0),
 });
 
+const storedProbeSchema = z.object({
+  surveyId: z.string(),
+  projectId: z.string().optional(),
+  isAccepted: z.boolean(),
+});
+
 const storedCheckpointRecordSchema = z.object({
   cardsShown: z.array(z.unknown()),
   timeSamples: z.array(storedTimeSampleSchema.optional().catch(undefined)),
 });
 
 // The record of a quiz as the store writes it. A record that does not pass is
-// thrown away as a whole. Three parts are read more gently, so that they cost
+// thrown away as a whole. Four parts are read more gently, so that they cost
 // the taker as little as they can: an entry or a time sample that cannot be
-// read is left as nothing in its place, a phase that is not one of the seven
-// is no phase, and a checkpoint record that cannot be read is an empty one.
+// read is left as nothing in its place, a phase that is not one of the known
+// ones is no phase, a checkpoint record that cannot be read is an empty one,
+// and an offered survey that cannot be read was not offered.
 export const storedSessionSchema = z.object({
   version: z.literal(SURVEY_SESSION_VERSION),
   state: z.object({
@@ -38,5 +45,6 @@ export const storedSessionSchema = z.object({
       cardsShown: [],
       timeSamples: [],
     })),
+    probe: storedProbeSchema.optional().catch(undefined),
   }),
 });

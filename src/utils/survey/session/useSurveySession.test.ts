@@ -8,6 +8,9 @@ import {
   type Survey,
   SurveyResultState,
 } from "@/types/survey";
+import { readRememberedDemographics } from "@/utils/survey/remembered-demographics/readRememberedDemographics";
+import { rememberDemographics } from "@/utils/survey/remembered-demographics/rememberDemographics";
+import { createStartedSession } from "@/utils/vitest/survey/createStartedSession";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
 import { createSurveyCategory } from "@/utils/vitest/survey/createSurveyCategory";
 
@@ -39,7 +42,7 @@ const renderSession = (survey: Survey) =>
 describe("useSurveySession()", () => {
   afterEach(() => {
     vi.restoreAllMocks();
-    sessionStorage.clear();
+    localStorage.clear();
   });
 
   describe("when the screen takes a quiz", () => {
@@ -329,6 +332,32 @@ describe("useSurveySession()", () => {
     });
   });
 
+  describe("when the survey of a study is offered after the questions", () => {
+    it("applies each action of it to the session", () => {
+      const survey = createQuiz();
+      const { result } = renderSession(survey);
+
+      act(() => {
+        getSurveySessionStore(survey).setState(
+          createStartedSession(survey, 5),
+          true,
+        );
+      });
+      act(() => result.current.offerProbe({ id: "probe" }));
+      expect(result.current.session.phase).toBe("probe-offer");
+
+      act(() => result.current.answerProbeOffer(true));
+      expect(result.current.session.phase).toBe("probe");
+
+      act(() => result.current.leaveProbe());
+      expect(result.current.session.phase).toBe("demographics");
+      expect(result.current.session.probe?.isAccepted).toBe(true);
+
+      act(() => result.current.dropProbe());
+      expect(result.current.session.probe).toBeUndefined();
+    });
+  });
+
   describe("when the session changes", () => {
     it("keeps the actions the same functions", () => {
       const survey = createQuiz();
@@ -340,7 +369,7 @@ describe("useSurveySession()", () => {
       const { session: nextSession, ...nextActions } = result.current;
 
       expect(nextSession).not.toBe(session);
-      expect(Object.keys(actions)).toHaveLength(20);
+      expect(Object.keys(actions)).toHaveLength(26);
 
       for (const [name, action] of Object.entries(actions)) {
         expect(nextActions[name as keyof typeof actions]).toBe(action);
@@ -731,6 +760,101 @@ describe("useSurveySession()", () => {
     });
   });
 
+  describe("when the demographics are remembered", () => {
+    const skipAll = (survey: Survey) => {
+      const view = renderSession(survey);
+
+      act(() => {
+        view.result.current.skipCategories();
+        for (const _ of survey.questions) view.result.current.skip();
+        view.result.current.fillDemographics();
+      });
+
+      return view;
+    };
+
+    it("asks once, and fills them in at the next quiz", () => {
+      const { result } = skipAll(createQuiz());
+      expect(result.current.session.phase).toBe("demographics");
+
+      act(() => {
+        result.current.setDemographics(COMPLETE);
+        result.current.leaveDemographics(true);
+      });
+
+      const next = skipAll(createQuiz()).result.current.session;
+      expect(next.phase).toBe("results-calculation");
+      expect(next.areDemographicsGiven).toBe(true);
+      expect(next.demographics).toEqual(COMPLETE);
+    });
+
+    it("stops after the last question, for what may stand before them", () => {
+      rememberDemographics(COMPLETE);
+      const survey = createQuiz();
+      const { result } = renderSession(survey);
+
+      act(() => {
+        result.current.skipCategories();
+        for (const _ of survey.questions) result.current.skip();
+      });
+      expect(result.current.session.phase).toBe("demographics");
+
+      act(() => {
+        result.current.offerProbe({ id: "probe" });
+        result.current.fillDemographics();
+      });
+      expect(result.current.session.phase).toBe("probe-offer");
+    });
+
+    it.each([
+      ["passed", false],
+      ["taken to its end", true],
+    ])("fills them in once the survey of a study is %s", (_name, isTaken) => {
+      rememberDemographics(COMPLETE);
+      const survey = createQuiz();
+      const { result } = renderSession(survey);
+
+      act(() => {
+        result.current.skipCategories();
+        for (const _ of survey.questions) result.current.skip();
+        result.current.offerProbe({ id: "probe" });
+        result.current.answerProbeOffer(isTaken);
+        result.current.leaveProbe();
+      });
+
+      expect(result.current.session).toMatchObject({
+        phase: "results-calculation",
+        areDemographicsGiven: true,
+        demographics: COMPLETE,
+      });
+    });
+
+    it("keeps them when they are refused in a phase that did not ask", () => {
+      rememberDemographics(COMPLETE);
+      const { result } = renderSession(createQuiz());
+      const { phase } = result.current.session;
+
+      act(() => result.current.answerDemographicsCheck(false));
+
+      expect(result.current.session.phase).toBe(phase);
+      expect(readRememberedDemographics()).toEqual(COMPLETE);
+    });
+
+    it("asks again at the next quiz after a skip", () => {
+      const { result } = skipAll(createQuiz());
+
+      act(() => {
+        result.current.setDemographics(COMPLETE);
+        result.current.leaveDemographics(false);
+      });
+
+      expect(readRememberedDemographics()).toBeUndefined();
+      expect(skipAll(createQuiz()).result.current.session.phase).toBe(
+        "demographics",
+      );
+    });
+  });
+
   describe("given a local run", () => {
     const renderLocal = (survey: Survey) => {
       const store = createLocalSessionStore(survey);
@@ -773,6 +897,26 @@ describe("useSurveySession()", () => {
       act(() => result.current.leave());
 
       expect(removeItem).not.toHaveBeenCalled();
+    });
+
+    it("neither uses the remembered demographics nor remembers its own", () => {
+      const own: DemographicsValues = { ...COMPLETE, age: "106" };
+      rememberDemographics(COMPLETE);
+      const survey = createQuiz();
+      const { result } = renderLocal(survey);
+
+      act(() => {
+        result.current.skipCategories();
+        for (const _ of survey.questions) result.current.skip();
+        result.current.fillDemographics();
+      });
+      expect(result.current.session.phase).toBe("demographics");
+
+      act(() => {
+        result.current.setDemographics(own);
+        result.current.leaveDemographics(true);
+      });
+      expect(readRememberedDemographics()).toEqual(COMPLETE);
     });
 
     it("starts over in the same store", () => {

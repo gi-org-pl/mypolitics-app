@@ -17,6 +17,7 @@ export const INDEXABLE_PATHS: readonly string[] = [
   PATHS.edu,
   PATHS.eduGuide,
   PATHS.eduSurvey,
+  PATHS.howItWorks,
   PATHS.editorLanding,
   PATHS.editorLandingOrganisations,
   PATHS.editorLandingCreators,

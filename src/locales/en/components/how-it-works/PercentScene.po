@@ -1,0 +1,29 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-04-30 02:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#~ msgid "Z punktów robią się procenty"
+#~ msgstr "Points turn into percentages"
+
+msgid "Z punktów wyliczamy procenty"
+msgstr "We work out percentages from points"
+
+#~ msgid "Procent mówi, ile punktów strona zebrała z tych, które mogła zebrać."
+#~ msgstr "A percentage says how many points a side collected out of those it could have."
+
+msgid "{points} z {maximum}"
+msgstr "{points} of {maximum}"
+
+msgid "Procenty"
+msgstr "Percentages"
+
+msgid "Punkty"
+msgstr "Points"
+
+msgid "Procent mówi, ile punktów orientacja zebrała z tych, które mogła zebrać maksymalnie."
+msgstr "A percentage says how many points an orientation collected out of the most it could have."

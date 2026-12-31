@@ -10,7 +10,7 @@ export interface EduDownload {
   name: MessageDescriptor;
   format: "PDF" | "ZIP";
   sizeBytes?: number;
-  url?: string; // on https://assets.mypolitics.pl/mypolitics/edu/
+  url?: string; // on https://assets.mypolitics.pl/assets/library/edu/
 }
 
 // A lesson scenario of the guide: what it is about, for whom, how long, the
@@ -44,8 +44,3 @@ export interface EduCardItem {
   heading: MessageDescriptor;
   text: MessageDescriptor;
 }
-
-// Whether the survey can be started from its page, and where it starts.
-export type EduSurveyState =
-  | { state: "info" }
-  | { state: "live"; startPath: string };

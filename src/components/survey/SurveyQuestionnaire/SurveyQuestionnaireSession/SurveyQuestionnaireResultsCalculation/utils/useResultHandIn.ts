@@ -1,5 +1,6 @@
 import { use, useEffect, useState } from "react";
 
+import { CREATE_RESULT_TIMEOUT_MS } from "@/constants/survey";
 import { findNewerSurveyId } from "@/services/api/client/findNewerSurveyId";
 import {
   CreateResultOutcome,
@@ -8,17 +9,13 @@ import {
 import { buildResultInput } from "@/utils/survey/result/buildResultInput";
 import { isResultCalculated } from "@/utils/survey/result/isResultCalculated";
 import { loadResult } from "@/utils/survey/result/loadResult";
+import { sendHandIn } from "@/utils/survey/result/sendHandIn";
 import { LocalSessionContext } from "@/utils/survey/session/localSessionContext";
-
-import {
-  CREATE_RESULT_TIMEOUT_MS,
-  RESULT_STATES,
-} from "../SurveyQuestionnaireResultsCalculation.constants";
+import { RESULT_STATES } from "../SurveyQuestionnaireResultsCalculation.constants";
 import {
   HandInState,
   type ResultHandIn,
 } from "../SurveyQuestionnaireResultsCalculation.types";
-import { sendHandIn } from "./sendHandIn";
 
 interface ReachedState extends ResultHandIn {
   run: number; // the run the state belongs to
