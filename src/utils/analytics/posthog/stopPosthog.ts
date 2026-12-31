@@ -1,16 +1,20 @@
 import { POSTHOG_STORAGE_PATTERN } from "@/constants/posthog";
-import { safely } from "@/utils/function/safely";
 
 import { posthogClient } from "./posthogClient";
 
-const clearStorage = (getStorage: () => Storage): void =>
-  safely(() => {
+// Written without `safely`: sharing it with this lazy file would put it, for
+// every visitor, in one more file of the first load.
+const clearStorage = (getStorage: () => Storage): void => {
+  try {
     const storage = getStorage();
 
     for (const key of Object.keys(storage)) {
       if (POSTHOG_STORAGE_PATTERN.test(key)) storage.removeItem(key);
     }
-  }, undefined);
+  } catch {
+    // A browser that blocks its storage has nothing to clear.
+  }
+};
 
 // Stops PostHog when the consent is refused or withdrawn, and removes what it
 // kept in the browser, also from an earlier visit. A client that is not loaded

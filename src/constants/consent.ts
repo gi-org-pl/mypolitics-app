@@ -13,22 +13,13 @@ export const CONSENT_POLICY_VERSION = "1.0";
 // How long a choice holds before the banner asks again.
 export const CONSENT_VALIDITY_MONTHS = 12;
 
-// What a person can allow or refuse: the scripts of the legacy app, under
-// the keys it stored them by - kept as they were, the advertising ones
-// included, by the owner's decision of 2026-12-05 - and PostHog, which only
-// this app has (#1364). Each is stored; only those the app loads change
-// anything - Google Analytics 4, the advertising signals of Consent Mode for
-// Ads by Google (#304), and PostHog. The app's own cookies are always
-// allowed. A choice that does not name exactly these is asked for again.
-export const CONSENT_OPTIONAL_CATEGORIES = [
-  "adsbygoogle",
-  "abgoogle",
-  "ga4",
-  "metapixel",
-  "hotjar",
-  "amplitude",
-  "posthog",
-] as const;
+// What a person can allow or refuse in every build: Google Analytics 4, and
+// the advertising signals of Google's Consent Mode for Ads by Google (#304),
+// under the keys of the legacy app. Only a tool the app uses is here (owner,
+// 2026-12-31). A build may ask about more (`getConsentCategories`). The app's
+// own cookies are always allowed. A choice that does not name exactly the
+// tools of the build is asked for again.
+export const CONSENT_OPTIONAL_CATEGORIES = ["ga4", "adsbygoogle"] as const;
 
 // The cookies section of the privacy policy.
 export const CONSENT_POLICY_PATH = `${PATHS.privacy}#cookies-used`;

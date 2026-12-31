@@ -39,6 +39,7 @@ export const SurveyQuestionnaireSession = ({
   onFinish,
   onStart,
   onProgress,
+  onAbandon,
   onResultOpen,
   onFundingChange,
   onNewerVersionOpen,
@@ -94,7 +95,11 @@ export const SurveyQuestionnaireSession = ({
     fillDemographics();
   }, [offerProbe, probeSurvey, fillDemographics]);
 
-  useProgressReport(survey, session.session, { onStart, onProgress });
+  useProgressReport(survey, session.session, {
+    onStart,
+    onProgress,
+    onAbandon,
+  });
   useUndrawnPhase(session, Content !== undefined);
   useSwipeRefusal();
 

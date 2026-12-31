@@ -13,20 +13,11 @@ msgstr "Reject all"
 msgid "Cele przetwarzania Twoich danych"
 msgstr "Purposes of processing your data"
 
-msgid "Monitorowanie, analizowanie, optymalizacja ruchu, kliknięć na stronie i zachowania użytkownika"
-msgstr "Monitoring, analysing and optimising traffic, clicks on the site and user behaviour"
-
 msgid "Ustawienia preferencji"
 msgstr "Preferences"
 
-msgid "Tworzenie eksperymentów A/B w celu testowania różnych wariantów i poprawy efektywności."
-msgstr "Running A/B experiments to test variants and improve effectiveness."
-
 #~ msgid "Nasza strona internetowa używa plików cookies (tzw. ciasteczka) w celach statystycznych, reklamowych oraz funkcjonalnych. Dzięki nim możemy indywidualnie dostosować stronę do Twoich potrzeb. Podstawą przetwarzania cookies jest Twoja zgoda. W każdej chwili możesz cofnąć zgodę poprzez zmianę ustawień przeglądarki lub w sposób wskazany w naszej <0>polityce prywatności</0>."
 #~ msgstr "Our website uses cookies for statistical, advertising and functional purposes. They let us adapt the site to your needs. Cookies are processed on the basis of your consent. You can withdraw it at any time by changing your browser settings or as described in our <0>privacy policy</0>."
-
-msgid "Monitorowanie i analizowanie kliknięć na stronie i zachowania użytkownika"
-msgstr "Monitoring and analysing clicks on the site and user behaviour"
 
 msgid "Cenimy Twoją prywatność"
 msgstr "We value your privacy"

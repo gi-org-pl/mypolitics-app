@@ -28,6 +28,7 @@ export const SurveyQuestionnaire = ({
   onFinish,
   onStart,
   onProgress,
+  onAbandon,
   onResultOpen,
   onFundingChange,
   onNewerVersionOpen,
@@ -53,6 +54,7 @@ export const SurveyQuestionnaire = ({
             onFinish={onFinish}
             onStart={onStart}
             onProgress={onProgress}
+            onAbandon={onAbandon}
             onResultOpen={onResultOpen}
             onFundingChange={onFundingChange}
             onNewerVersionOpen={onNewerVersionOpen}

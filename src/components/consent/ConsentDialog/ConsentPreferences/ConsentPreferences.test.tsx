@@ -8,16 +8,6 @@ import { renderWithConsent } from "@/utils/vitest/consent/renderWithConsent";
 
 import { ConsentPreferences } from "./ConsentPreferences";
 
-const SCRIPTS = [
-  "Ads by Google",
-  "Google A/B Experiment",
-  "Google Analytics 4",
-  "Meta Pixel",
-  "Hotjar",
-  "Amplitude",
-  "PostHog",
-];
-
 const renderPreferences = () => {
   const consent = createConsentValue();
 
@@ -28,17 +18,16 @@ const renderPreferences = () => {
 
 describe("<ConsentPreferences />", () => {
   describe("given the preferences open", () => {
-    it("lists the scripts of the legacy app, each switched off", () => {
+    it("lists only what the app uses, each switched off", () => {
       renderPreferences();
 
-      const switches = screen.getAllByRole("switch");
+      const [analytics, ads, ...others] = screen.getAllByRole("switch");
 
-      expect(
-        switches.map((control) => control.getAttribute("aria-checked")),
-      ).toEqual(SCRIPTS.map(() => "false"));
-      for (const name of SCRIPTS) {
-        expect(screen.getByRole("switch", { name })).toBeInTheDocument();
-      }
+      expect(analytics).toHaveAccessibleName("Google Analytics 4");
+      expect(ads).toHaveAccessibleName("Ads by Google");
+      expect(others).toEqual([]);
+      expect(analytics).not.toBeChecked();
+      expect(ads).not.toBeChecked();
     });
 
     it("offers accepting the selection, refusing all and accepting all, in the order of the desktop row", () => {

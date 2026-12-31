@@ -4,6 +4,11 @@ import { saveConsent } from "@/utils/vitest/consent/saveConsent";
 
 import { hasPosthogConsent } from "./hasPosthogConsent";
 
+vi.mock("@/constants/analytics", async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  POSTHOG_KEY: "phc_Test1",
+}));
+
 describe("hasPosthogConsent()", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
@@ -13,7 +18,7 @@ describe("hasPosthogConsent()", () => {
   it("is true only when the stored choice allows PostHog", () => {
     expect(hasPosthogConsent()).toBe(false);
 
-    saveConsent("ga4", "amplitude");
+    saveConsent("ga4", "adsbygoogle");
     expect(hasPosthogConsent()).toBe(false);
 
     saveConsent("posthog");

@@ -1,5 +1,6 @@
-import { CONSENT_OPTIONAL_CATEGORIES } from "@/constants/consent";
 import type { ConsentChoice } from "@/types/consent";
+
+import { getConsentCategories } from "./getConsentCategories";
 
 // An ISO date and time in UTC, as `toISOString` writes it (the fraction of a
 // second may be left out).
@@ -19,15 +20,14 @@ export const isConsentChoice = (value: unknown): value is ConsentChoice => {
 
   const { version, decidedAt, categories } = value;
   const keys = Object.keys(categories);
+  const asked = getConsentCategories();
 
   return (
     typeof version === "string" &&
     typeof decidedAt === "string" &&
     ISO_DATE_TIME.test(decidedAt) &&
     !Number.isNaN(Date.parse(decidedAt)) &&
-    keys.length === CONSENT_OPTIONAL_CATEGORIES.length &&
-    CONSENT_OPTIONAL_CATEGORIES.every(
-      (category) => typeof categories[category] === "boolean",
-    )
+    keys.length === asked.length &&
+    asked.every((category) => typeof categories[category] === "boolean")
   );
 };

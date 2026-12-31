@@ -1,81 +1,55 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 import { openPage } from "../layout/openPage";
-import { mockResultsApi } from "../results/mockResultsApi";
-import { RESULT_ID } from "../results/result.fixture";
-import { mockPosthog, readPosthogStorage } from "./mockPosthog";
+import { mockAnalytics } from "./mockAnalytics";
 
 // A clean browser: no choice stored yet.
 test.use({ storageState: { cookies: [], origins: [] } });
 
-const switchPosthog = async (page: Page) => {
-  const preferences = page.getByRole("dialog", {
-    name: "Cele przetwarzania Twoich danych",
-  });
-
-  await preferences.getByRole("switch", { name: "PostHog" }).click();
-  await preferences.getByRole("button", { name: "Akceptuję wybrane" }).click();
-  await expect(preferences).toBeHidden();
-};
-
-const openTerms = async (page: Page) => {
-  await page
-    .getByRole("contentinfo")
-    .getByRole("link", { name: "Regulamin" })
-    .click();
-  await expect(page).toHaveURL(/\/terms$/);
-};
-
-test.describe("Feature: PostHog behind cookie consent", () => {
-  test("Scenario: PostHog is told of a result opened, never which, and only while it is allowed", async ({
+test.describe("Feature: PostHog in a build without its project", () => {
+  test("Scenario: A visitor who accepts everything never meets PostHog", async ({
     page,
+    context,
   }) => {
-    const requests = await mockPosthog(page);
+    const requests: string[] = [];
 
-    await test.step("Given a visitor opens a shared result, and PostHog is told nothing", async () => {
-      await mockResultsApi(page);
-      await openPage(page, `/results/${RESULT_ID}`);
-      expect(requests).toEqual([]);
-      expect(await readPosthogStorage(page)).toEqual([]);
-    });
+    page.on("request", (request) => requests.push(request.url()));
+    await mockAnalytics(page);
 
-    await test.step("When they allow PostHog alone in the preferences", async () => {
+    await test.step("Given a visitor accepts everything and goes on to the quizzes", async () => {
+      await openPage(page, "/");
       await page
         .getByRole("dialog", { name: "Cenimy Twoją prywatność" })
-        .getByRole("button", { name: "Ustawienia preferencji" })
+        .getByRole("button", { name: "Akceptuję wszystkie" })
         .click();
-      await switchPosthog(page);
+      await openPage(page, "/quizzes");
     });
 
-    await test.step("Then the result view is reported, and nothing that leaves the browser names the result", async () => {
-      await expect
-        .poll(() =>
-          requests
-            .flatMap(({ events }) => events)
-            .map(({ event }) => event)
-            .sort(),
-        )
-        .toEqual(["results_view", "virtual_page_view"]);
-      expect(JSON.stringify(requests)).not.toContain(RESULT_ID);
-      expect(await readPosthogStorage(page)).not.toEqual([]);
-    });
-
-    await test.step("When they switch PostHog off in the cookie settings", async () => {
+    await test.step("Then the cookie settings do not name it", async () => {
       await page
         .getByRole("contentinfo")
         .getByRole("button", { name: "Ustawienia cookies" })
         .click();
-      await switchPosthog(page);
+
+      const preferences = page.getByRole("dialog", {
+        name: "Cele przetwarzania Twoich danych",
+      });
+
+      await expect(preferences.getByRole("switch")).toHaveCount(2);
+      await expect(preferences.getByText("PostHog")).toHaveCount(0);
     });
 
-    await test.step("Then the browser keeps nothing of it, and the next page is not reported", async () => {
-      await expect.poll(() => readPosthogStorage(page)).toEqual([]);
+    await test.step("And nothing of it is downloaded, asked or kept", async () => {
+      const kept = await page.evaluate(() => [
+        ...Object.keys(localStorage),
+        ...Object.keys(sessionStorage),
+      ]);
+      const cookies = (await context.cookies()).map(({ name }) => name);
 
-      const told = requests.length;
-
-      await openTerms(page);
-      expect(requests).toHaveLength(told);
-      expect(await readPosthogStorage(page)).toEqual([]);
+      expect(requests.filter((url) => /posthog/i.test(url))).toEqual([]);
+      expect(
+        [...kept, ...cookies].filter((name) => /^(__)?ph_/.test(name)),
+      ).toEqual([]);
     });
   });
 });

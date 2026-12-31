@@ -1,8 +1,6 @@
 import { gunzipSync } from "node:zlib";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { saveConsent } from "@/utils/vitest/consent/saveConsent";
-
 import { capturePosthogEvent } from "./capturePosthogEvent";
 import { stopPosthog } from "./stopPosthog";
 
@@ -40,6 +38,7 @@ const ALLOWED = [
   "$session_id",
   "channel",
   "distinct_id",
+  "last_percent",
   "method",
   "page_location",
   "percent",
@@ -79,9 +78,8 @@ describe("capturePosthogEvent()", () => {
     sessionStorage.clear();
   });
 
-  describe("given the consent", () => {
+  describe("given an event", () => {
     it("sends the event to the European Union with allowed properties only", async () => {
-      saveConsent("posthog");
       capturePosthogEvent(KEY, "results_view", {
         page_location: window.location.href,
         email: "a@example.com",
@@ -121,7 +119,6 @@ describe("capturePosthogEvent()", () => {
     });
 
     it("keeps no cookie", () => {
-      saveConsent("posthog");
       capturePosthogEvent(KEY, "results_view", {});
 
       expect(document.cookie).not.toContain("ph_");
@@ -129,28 +126,13 @@ describe("capturePosthogEvent()", () => {
     });
   });
 
-  describe("given no consent", () => {
-    it("sends and keeps nothing", async () => {
-      saveConsent("ga4");
-      capturePosthogEvent(KEY, "results_view", {});
-
-      await new Promise((resolve) => setTimeout(resolve, 50));
-
-      expect(requests).toEqual([]);
-      expect(getStoredKeys()).toEqual([]);
-    });
-  });
-
   describe("when the consent is withdrawn", () => {
     it("sends nothing more, not even on leaving, and removes what it kept", async () => {
-      saveConsent("posthog");
       capturePosthogEvent(KEY, "results_view", {});
 
-      saveConsent();
       stopPosthog();
       window.dispatchEvent(new Event("pagehide"));
       window.dispatchEvent(new Event("beforeunload"));
-      capturePosthogEvent(KEY, "results_view", {});
 
       await new Promise((resolve) => setTimeout(resolve, 50));
 
@@ -159,11 +141,8 @@ describe("capturePosthogEvent()", () => {
     });
 
     it("knows the browser no more when it is allowed again", async () => {
-      saveConsent("posthog");
       capturePosthogEvent(KEY, "results_view", {});
-      saveConsent();
       stopPosthog();
-      saveConsent("posthog");
       capturePosthogEvent(KEY, "results_view", {});
 
       const [before, after] = (await getSent()).map(

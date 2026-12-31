@@ -30,6 +30,7 @@ export type PosthogEventName =
   | "virtual_page_view" // a page is on screen
   | "quiz_started" // the first question of a quiz is on screen
   | "quiz_progress" // a part of the questions is answered
+  | "quiz_abandoned" // a started quiz is left before its result
   | "result_shared"; // a link that shares a result was copied
 
 // What an event for PostHog may carry; `toAllowedEvent` drops the rest.
@@ -37,6 +38,8 @@ export interface PosthogEventParams extends AnalyticsEventParams {
   // The address of the page, as analytics may see it (`toAnalyticsLocation`).
   page_location?: string;
   percent?: QuizProgressPercent;
+  // The last part answered before the quiz was left, 0 for less than the first.
+  last_percent?: 0 | QuizProgressPercent;
   channel?: "link";
 }
 

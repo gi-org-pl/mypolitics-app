@@ -9,6 +9,7 @@ export const POSTHOG_EVENTS: ReadonlySet<string> = new Set<PosthogEventName>([
   "quiz_view",
   "quiz_started",
   "quiz_progress",
+  "quiz_abandoned",
   "survey_finish",
   "results_view",
   "result_shared",

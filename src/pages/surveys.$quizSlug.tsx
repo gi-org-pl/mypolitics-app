@@ -147,6 +147,12 @@ export default function SurveyPage() {
         onProgress={(percent) =>
           sendPosthogEvent("quiz_progress", { quiz, percent })
         }
+        onAbandon={(lastPercent) =>
+          sendPosthogEvent("quiz_abandoned", {
+            quiz,
+            last_percent: lastPercent,
+          })
+        }
         onFinish={() => track("survey_finish", { quiz })}
         onResultOpen={(resultId) => {
           navigate(

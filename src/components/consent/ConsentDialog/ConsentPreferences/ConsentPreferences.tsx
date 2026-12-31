@@ -7,6 +7,7 @@ import {
   CONSENT_POLICY_PATH,
 } from "@/constants/consent";
 import { TEXT_LINK_CLASS_NAME } from "@/constants/link";
+import { getConsentCategories } from "@/utils/consent/getConsentCategories";
 import { useConsent } from "@/utils/consent/useConsent";
 
 import { ConsentButton } from "../../ConsentButton/ConsentButton";
@@ -23,6 +24,7 @@ import { useConsentPreferences } from "./utils/useConsentPreferences";
 // 2026-12-05).
 export const ConsentPreferences = ({ titleId }: ConsentPreferencesProps) => {
   const { t } = useLingui();
+  const asked = getConsentCategories();
   const { acceptAll, rejectOptional, closeSettings } = useConsent();
   const { draft, hasChanged, switchScript, acceptSelection } =
     useConsentPreferences();
@@ -50,14 +52,16 @@ export const ConsentPreferences = ({ titleId }: ConsentPreferencesProps) => {
           </Trans>
         </p>
         <div className="mt-4 flex flex-col gap-8">
-          {CONSENT_SCRIPTS.map((script) => (
-            <ConsentCategoryToggle
-              key={script.id}
-              {...script}
-              isOn={draft[script.id]}
-              onChange={(isOn) => switchScript(script.id, isOn)}
-            />
-          ))}
+          {CONSENT_SCRIPTS.filter(({ id }) => asked.includes(id)).map(
+            (script) => (
+              <ConsentCategoryToggle
+                key={script.id}
+                {...script}
+                isOn={draft[script.id] === true}
+                onChange={(isOn) => switchScript(script.id, isOn)}
+              />
+            ),
+          )}
         </div>
       </div>
       <div className={CONSENT_DIALOG_BUTTONS_CLASS_NAME}>

@@ -459,6 +459,13 @@ describe("<SurveyPage />", () => {
           { quiz: "qt-2025", percent },
         ]),
       );
+
+      window.dispatchEvent(new Event("pagehide"));
+
+      expect(sendPosthogEvent).toHaveBeenLastCalledWith("quiz_abandoned", {
+        quiz: "qt-2025",
+        last_percent: 75,
+      });
     });
   });
 

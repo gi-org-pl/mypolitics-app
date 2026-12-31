@@ -15,16 +15,23 @@ const survey = createSurvey(); // of five questions
 const renderReport = (session: SurveySession) => {
   const onStart = vi.fn();
   const onProgress = vi.fn();
-  const { rerender } = renderHook(
+  const onAbandon = vi.fn();
+  const { rerender, unmount } = renderHook(
     (props: { session: SurveySession }) =>
-      useProgressReport(survey, props.session, { onStart, onProgress }),
+      useProgressReport(survey, props.session, {
+        onStart,
+        onProgress,
+        onAbandon,
+      }),
     { initialProps: { session } },
   );
 
   return {
     onStart,
     getParts: () => onProgress.mock.calls.map(([part]) => part),
+    getAbandoned: () => onAbandon.mock.calls.map(([part]) => part),
     show: (next: SurveySession) => rerender({ session: next }),
+    leave: unmount,
   };
 };
 
@@ -93,6 +100,53 @@ describe("useProgressReport()", () => {
 
       expect(onStart).toHaveBeenCalledTimes(2);
       expect(getParts()).toEqual([25, 25]);
+    });
+  });
+
+  describe("when a started quiz is left before its result", () => {
+    it.each([
+      [0, 0],
+      [1, 0],
+      [2, 25],
+      [4, 75],
+      [5, 75],
+    ])("tells of it with %i answered as after %i%%", (count, part) => {
+      const { leave, getAbandoned } = renderReport(
+        createStartedSession(survey, count),
+      );
+
+      expect(getAbandoned()).toEqual([]);
+      leave();
+      expect(getAbandoned()).toEqual([part]);
+    });
+
+    it("tells of it once when the page is closed", () => {
+      const { leave, getAbandoned } = renderReport(
+        createStartedSession(survey, 2),
+      );
+
+      window.dispatchEvent(new Event("pagehide"));
+      window.dispatchEvent(new Event("pagehide"));
+      leave();
+
+      expect(getAbandoned()).toEqual([25]);
+    });
+  });
+
+  describe("when a quiz not started, or with its result, is left", () => {
+    it.each([
+      ["not started", createSession(survey)],
+      [
+        "with its result",
+        { ...createStartedSession(survey, 5), phase: "short-results" as const },
+      ],
+    ])("tells nothing for a quiz %s", (_, session) => {
+      const { leave, getAbandoned } = renderReport(session);
+
+      window.dispatchEvent(new Event("pagehide"));
+      leave();
+
+      expect(getAbandoned()).toEqual([]);
     });
   });
 });

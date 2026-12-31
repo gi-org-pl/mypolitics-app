@@ -36,6 +36,7 @@ describe("toAllowedEvent()", () => {
         quiz: "woda",
         method: "google",
         percent: 50,
+        last_percent: 0,
         channel: "link",
       };
 
