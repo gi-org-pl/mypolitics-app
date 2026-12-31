@@ -24,10 +24,10 @@ vi.mock("@/services/api/client/getHeroQuizSlug");
 vi.mock("@/services/api/client/getProject");
 vi.mock("@/services/api/client/getSurvey");
 
-const { track } = vi.hoisted(() => ({ track: vi.fn() }));
+const { trackView } = vi.hoisted(() => ({ trackView: vi.fn() }));
 
-vi.mock("@/utils/analytics/useTrackEvent", () => ({
-  useTrackEvent: () => track,
+vi.mock("@/utils/analytics/useTrackView", () => ({
+  useTrackView: trackView,
 }));
 vi.mock("@/services/api/quizCatalogueStore", async () => {
   const { createSilentQuizCatalogueStore } = await import(
@@ -89,7 +89,9 @@ describe("<QuizLandingPage />", () => {
       const router = renderPage("/quizzes/1MRfrZ26Fl");
 
       await waitFor(() =>
-        expect(router.state.location.pathname).toBe("/quizzes/test-polityczny-lat-90"),
+        expect(router.state.location.pathname).toBe(
+          "/quizzes/test-polityczny-lat-90",
+        ),
       );
       expect(vi.mocked(getSurvey)).not.toHaveBeenCalledWith("1MRfrZ26Fl");
     });
@@ -191,7 +193,11 @@ describe("<QuizLandingPage />", () => {
         expect(
           document.head.querySelector('link[rel="canonical"]'),
         ).toHaveAttribute("href", "https://mypolitics.pl/quizzes/woda");
-        expect(track).toHaveBeenCalledWith("quiz_view", { quiz: "woda" });
+        expect(trackView).toHaveBeenLastCalledWith({
+          name: "quiz_view",
+          view: "woda",
+          quiz: "woda",
+        });
       });
     });
   });
@@ -266,7 +272,9 @@ describe("<QuizLandingPage />", () => {
         signal: expect.any(AbortSignal),
       });
       await vi.waitFor(() =>
-        expect(track).toHaveBeenCalledWith("quiz_view", {
+        expect(trackView).toHaveBeenLastCalledWith({
+          name: "quiz_view",
+          view: "qt-2025",
           quiz: "qt-2025",
         }),
       );

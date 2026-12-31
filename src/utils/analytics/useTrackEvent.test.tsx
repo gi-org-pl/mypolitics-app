@@ -1,12 +1,15 @@
 import { renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ConsentCategory } from "@/types/consent";
 import { ConsentContext } from "@/utils/consent/consentContext";
 import { createConsentValue } from "@/utils/vitest/consent/createConsentValue";
 
+import { sendPosthogEvent } from "./sendPosthogEvent";
 import { useTrackEvent } from "./useTrackEvent";
+
+vi.mock("./sendPosthogEvent");
 
 const withConsent =
   (isAllowed: () => boolean) =>
@@ -24,6 +27,7 @@ const withConsent =
 describe("useTrackEvent()", () => {
   beforeEach(() => {
     window.dataLayer = [];
+    vi.mocked(sendPosthogEvent).mockClear();
   });
 
   afterEach(() => {
@@ -91,7 +95,7 @@ describe("useTrackEvent()", () => {
   });
 
   describe("given no container in the build", () => {
-    it("sends nothing, whatever the consent", () => {
+    it("sends nothing to Google, whatever the consent", () => {
       const { result } = renderHook(() => useTrackEvent(undefined), {
         wrapper: withConsent(() => true),
       });
@@ -99,6 +103,21 @@ describe("useTrackEvent()", () => {
       result.current("quiz_view");
 
       expect(window.dataLayer).toEqual([]);
+    });
+  });
+
+  describe("given only PostHog allowed", () => {
+    it("hands the event to PostHog, which reads its own consent", () => {
+      const { result } = renderHook(() => useTrackEvent("GTM-TEST1"), {
+        wrapper: withConsent(() => false),
+      });
+
+      result.current("quiz_view", { quiz: "mypolitics" });
+
+      expect(window.dataLayer).toEqual([]);
+      expect(vi.mocked(sendPosthogEvent).mock.calls).toEqual([
+        ["quiz_view", { quiz: "mypolitics" }],
+      ]);
     });
   });
 

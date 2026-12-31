@@ -2,8 +2,13 @@ import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { CopyOutcome } from "@/types/common";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
 
 import { useComparisonLink } from "./useComparisonLink";
+
+vi.mock("@/utils/analytics/sendPosthogEvent", () => ({
+  sendPosthogEvent: vi.fn(),
+}));
 
 const LINK = "https://mypolitics.pl/results/a?compare=a.b";
 
@@ -12,6 +17,7 @@ const stubClipboard = (writeText: (text: string) => Promise<void>) =>
 
 describe("useComparisonLink()", () => {
   afterEach(() => {
+    vi.mocked(sendPosthogEvent).mockClear();
     vi.unstubAllGlobals();
     vi.useRealTimers();
   });
@@ -38,6 +44,10 @@ describe("useComparisonLink()", () => {
 
       expect(writeText).toHaveBeenCalledWith(LINK);
       expect(result.current.outcome).toBe(CopyOutcome.Copied);
+      expect(sendPosthogEvent).toHaveBeenCalledExactlyOnceWith(
+        "result_shared",
+        { channel: "link" },
+      );
     });
 
     it("says it failed when the browser refuses", async () => {
@@ -50,6 +60,7 @@ describe("useComparisonLink()", () => {
       await act(async () => result.current.save?.());
 
       expect(result.current.outcome).toBe(CopyOutcome.Failed);
+      expect(sendPosthogEvent).not.toHaveBeenCalled();
     });
   });
 

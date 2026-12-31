@@ -37,6 +37,9 @@ msgstr "Accept selected"
 msgid "Więcej o plikach cookies w <0>polityce prywatności</0>."
 msgstr "More about cookies in our <0>privacy policy</0>."
 
+msgid "Sprawdzanie, jak używany jest serwis: odwiedzane strony, postęp w quizie i wybrane akcje, bez odpowiedzi i wyników"
+msgstr "Checking how the site is used: pages visited, progress in a quiz and selected actions, without answers or results"
+
 msgid "Administratorem Twoich danych jest <0>Fundacja Generacja Innowacja</0>, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229. Z pełnymi zasadami możesz zapoznać się w naszych dedykowanych klauzulach informacyjnych."
 msgstr "Your data is controlled by <0>Fundacja Generacja Innowacja</0>, ul. Twarda 18, 00-105 Warszawa, KRS 0001041229. The full rules are in our dedicated information clauses."
 

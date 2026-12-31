@@ -8,6 +8,8 @@ interface ImportMetaEnv {
   readonly VITE_ANSWER_COUNTS_URL?: string;
   // The Google Tag Manager container, `GTM-...`. Unset = no analytics.
   readonly VITE_GTM_ID?: string;
+  // The key of the PostHog project, `phc_...`. Unset = no PostHog.
+  readonly VITE_POSTHOG_KEY?: string;
   // Keeps the build out of search engines (the dev site): any value but
   // blank, "false" or "0" puts a noindex on every page, and robots.txt
   // disallows everything.

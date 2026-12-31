@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 import { E2E_GTM_ID } from "./e2e/consent/mockAnalytics";
+import { E2E_POSTHOG_KEY } from "./e2e/consent/mockPosthog";
 import {
   ANSWER_COUNTS_ADDRESS,
   RESULT_LINK_ADDRESS,
@@ -105,6 +106,7 @@ export default defineConfig({
         VITE_RESULTS_EMAIL_URL: RESULT_LINK_ADDRESS,
         VITE_ANSWER_COUNTS_URL: ANSWER_COUNTS_ADDRESS,
         VITE_GTM_ID: E2E_GTM_ID,
+        VITE_POSTHOG_KEY: E2E_POSTHOG_KEY,
         // Every quiz of the list has its page, as on the dev site.
         VITE_QUIZ_LIST_MIN: "1",
         // The editor's pages exist only in a build with its flag, as on the

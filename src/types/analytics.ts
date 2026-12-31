@@ -21,6 +21,25 @@ export interface AnalyticsEventParams {
   method?: SignInMethod;
 }
 
+// The part of a quiz that is answered, in percent, when it is reported.
+export type QuizProgressPercent = 25 | 50 | 75;
+
+// The events PostHog gets: those of the app, and its own.
+export type PosthogEventName =
+  | AnalyticsEventName
+  | "virtual_page_view" // a page is on screen
+  | "quiz_started" // the first question of a quiz is on screen
+  | "quiz_progress" // a part of the questions is answered
+  | "result_shared"; // a link that shares a result was copied
+
+// What an event for PostHog may carry; `toAllowedEvent` drops the rest.
+export interface PosthogEventParams extends AnalyticsEventParams {
+  // The address of the page, as analytics may see it (`toAnalyticsLocation`).
+  page_location?: string;
+  percent?: QuizProgressPercent;
+  channel?: "link";
+}
+
 // What the person allowed, as Google Consent Mode needs it: Google
 // Analytics 4 (`ga4`) and the advertising signals (`adsbygoogle`).
 export interface ConsentSignals {

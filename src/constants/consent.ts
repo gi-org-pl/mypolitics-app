@@ -15,9 +15,10 @@ export const CONSENT_VALIDITY_MONTHS = 12;
 
 // What a person can allow or refuse: the scripts of the legacy app, under
 // the keys it stored them by - kept as they were, the advertising ones
-// included, by the owner's decision of 2026-12-05. Each is stored; only those the app loads
-// change anything - Google Analytics 4, and the advertising signals of
-// Consent Mode for Ads by Google (#304). The app's own cookies are always
+// included, by the owner's decision of 2026-12-05 - and PostHog, which only
+// this app has (#1364). Each is stored; only those the app loads change
+// anything - Google Analytics 4, the advertising signals of Consent Mode for
+// Ads by Google (#304), and PostHog. The app's own cookies are always
 // allowed. A choice that does not name exactly these is asked for again.
 export const CONSENT_OPTIONAL_CATEGORIES = [
   "adsbygoogle",
@@ -26,6 +27,7 @@ export const CONSENT_OPTIONAL_CATEGORIES = [
   "metapixel",
   "hotjar",
   "amplitude",
+  "posthog",
 ] as const;
 
 // The cookies section of the privacy policy.

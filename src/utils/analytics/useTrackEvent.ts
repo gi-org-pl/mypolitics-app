@@ -7,15 +7,14 @@ import type {
 } from "@/types/analytics";
 import { ConsentContext } from "@/utils/consent/consentContext";
 
+import { sendPosthogEvent } from "./sendPosthogEvent";
 import { trackEvent } from "./trackEvent";
 
-// A way to send an analytics event that sends it only when the build has a
-// container and the person allows analytics at the moment of sending: a
-// callback kept by a sign-in that is still under way follows the consent
-// given or withdrawn meanwhile. Where there is no consent around the component
-// - a story, a test of one page - it sends nothing. It changes when the
-// consent changes, so an effect that depends on it sends its event once
-// analytics is allowed.
+// A way to send an analytics event to each tool the build has and the person
+// allows at the moment of sending: a callback kept by a sign-in that is still
+// under way follows the consent given or withdrawn meanwhile. Where there is no
+// consent around the component - a story, a test of one page - Google gets
+// nothing. For what is on screen, not done, use `useTrackView`.
 export const useTrackEvent = (
   gtmId: string | undefined = GTM_ID,
 ): ((name: AnalyticsEventName, params?: AnalyticsEventParams) => void) => {
@@ -30,9 +29,8 @@ export const useTrackEvent = (
   return useCallback(
     (name: AnalyticsEventName, params?: AnalyticsEventParams) => {
       if (isAllowedNow.current) trackEvent(name, params);
+      sendPosthogEvent(name, params);
     },
-    // A new callback for every change of the consent, so effects that send
-    // on it run again; what it sends follows the consent of the moment.
-    [isAllowed],
+    [],
   );
 };

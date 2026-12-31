@@ -15,6 +15,7 @@ const SCRIPTS = [
   "Meta Pixel",
   "Hotjar",
   "Amplitude",
+  "PostHog",
 ];
 
 const renderPreferences = () => {

@@ -1,10 +1,13 @@
 import type { MessageDescriptor } from "@lingui/core";
 
+import type { QuizProgressPercent } from "@/types/analytics";
 import type { Survey, SurveyProgress } from "@/types/survey";
 
 export interface SurveyQuestionnaireSessionProps {
   survey: Survey;
   onFinish?: () => void; // the result is calculated: the taker has finished the quiz
+  onStart?: () => void; // the first question is on screen, none answered yet
+  onProgress?: (percent: QuizProgressPercent) => void; // this part of the questions is answered now, told once in a session
   onResultOpen: (resultId: string) => void; // the taker asked for the full result: show it
   onFundingChange?: (tags: string[] | undefined) => void; // the funding tags of the quiz being answered now
   onNewerVersionOpen?: (surveyId: string) => void; // the quiz was replaced while it was taken: open its newer version

@@ -3,7 +3,8 @@ import { msg } from "@lingui/core/macro";
 import type { ConsentScriptDefinition } from "./ConsentPreferences.types";
 
 // The scripts of the preferences, in the order, with the names and the
-// descriptions of the legacy app (`frontend/src/utils/scriptsManager.ts`).
+// descriptions of the legacy app (`frontend/src/utils/scriptsManager.ts`), and
+// PostHog, which it did not have.
 export const CONSENT_SCRIPTS: ConsentScriptDefinition[] = [
   {
     id: "adsbygoogle",
@@ -34,5 +35,10 @@ export const CONSENT_SCRIPTS: ConsentScriptDefinition[] = [
     id: "amplitude",
     name: "Amplitude",
     description: msg`Monitorowanie, analizowanie, optymalizacja ruchu, kliknięć na stronie i zachowania użytkownika`,
+  },
+  {
+    id: "posthog",
+    name: "PostHog",
+    description: msg`Sprawdzanie, jak używany jest serwis: odwiedzane strony, postęp w quizie i wybrane akcje, bez odpowiedzi i wyników`,
   },
 ];

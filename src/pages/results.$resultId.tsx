@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { type MetaArgs, useParams, useSearchParams } from "react-router";
 
 import { ResultsScreen } from "@/components/results/ResultsScreen/ResultsScreen";
@@ -9,7 +9,7 @@ import {
   LEGACY_COMPARISON_LINK_PARAM,
   PATHS,
 } from "@/constants/paths";
-import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
+import { useTrackView } from "@/utils/analytics/useTrackView";
 import { decodeComparisonLink } from "@/utils/comparison/link/decodeComparisonLink";
 import { getPageMeta } from "@/utils/document/getPageMeta";
 import { legacyAddressLoader } from "@/utils/redirects/legacyAddressLoader";
@@ -67,13 +67,10 @@ export default function ResultsPage() {
       ),
     [setSearchParams],
   );
-  const track = useTrackEvent();
 
   // Every result opened counts, also one reached from another result; the
   // identifier itself is never sent.
-  useEffect(() => {
-    if (resultId) track("results_view");
-  }, [resultId, track]);
+  useTrackView({ name: "results_view", view: resultId });
 
   return (
     <ResultsScreen

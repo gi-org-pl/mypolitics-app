@@ -15,6 +15,7 @@ import { SurveyQuestionnaire } from "@/components/survey/SurveyQuestionnaire/Sur
 import { SITE_NAME } from "@/constants/document";
 import { PATHS } from "@/constants/paths";
 import { SurveyLoadStatus } from "@/types/survey";
+import { sendPosthogEvent } from "@/utils/analytics/sendPosthogEvent";
 import { useTrackEvent } from "@/utils/analytics/useTrackEvent";
 import { decodeComparisonLink } from "@/utils/comparison/link/decodeComparisonLink";
 import { toJoinedLink } from "@/utils/comparison/link/toJoinedLink";
@@ -76,7 +77,9 @@ export const meta = ({ matches }: MetaArgs) => getSurveyPageMeta(matches);
 //
 // With analytics allowed, the page reports the quiz finished, by its address
 // alone (`getQuizAddress`), whichever of its slugs or identifiers it was
-// opened at; the landing page reports the quiz seen.
+// opened at; the landing page reports the quiz seen. PostHog is also told that
+// the quiz was started and how far the taker got, never which question or what
+// they answered.
 export default function SurveyPage() {
   const { quizSlug } = useParams();
   const navigate = useNavigate();
@@ -84,10 +87,10 @@ export default function SurveyPage() {
   const joinedPeople = decodeComparisonLink(searchParams);
   const { load, retry } = useQuizSurvey(quizSlug);
   const track = useTrackEvent();
-  const address =
-    load.status === SurveyLoadStatus.Ready
+  const quiz =
+    (load.status === SurveyLoadStatus.Ready
       ? getQuizAddress(load.survey)
-      : undefined;
+      : undefined) ?? quizSlug;
   const isTransitionAllowed = useIsPageTransitionAllowed();
   const [fundingTags, setFundingTags] = useState<string[]>();
 
@@ -140,7 +143,11 @@ export default function SurveyPage() {
       <SurveyQuestionnaire
         load={load}
         onRetry={retry}
-        onFinish={() => track("survey_finish", { quiz: address ?? quizSlug })}
+        onStart={() => sendPosthogEvent("quiz_started", { quiz })}
+        onProgress={(percent) =>
+          sendPosthogEvent("quiz_progress", { quiz, percent })
+        }
+        onFinish={() => track("survey_finish", { quiz })}
         onResultOpen={(resultId) => {
           navigate(
             PATHS.result(
