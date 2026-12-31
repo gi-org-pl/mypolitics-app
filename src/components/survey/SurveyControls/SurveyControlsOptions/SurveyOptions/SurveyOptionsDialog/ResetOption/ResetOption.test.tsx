@@ -19,7 +19,7 @@ beforeEach(() => {
 afterEach(() => measure.mockReset());
 
 const getKnob = () =>
-  screen.getByRole("slider", { name: "Przesuń, aby zacząć od nowa" });
+  screen.getByRole("slider", { name: "Przesuń, aby zresetować" });
 
 describe("<ResetOption />", () => {
   it("is a section named for what it does, with the slider that does it", () => {

@@ -17,7 +17,7 @@ export const ResetOption = ({ isDisabled, onReset }: ResetOptionProps) => {
         <Trans>Zacznij od nowa</Trans>
       </h3>
       <SlideToConfirm
-        label={t`Przesuń, aby zacząć od nowa`}
+        label={t`Przesuń, aby zresetować`}
         icon={resetIcon}
         isDisabled={isDisabled}
         onConfirm={onReset}

@@ -78,7 +78,7 @@ describe("<SurveyOptionsDialog />", () => {
       screen.getByRole("heading", { name: "Zacznij od nowa" }),
     ).toBeVisible();
     expect(
-      screen.getByRole("slider", { name: "Przesuń, aby zacząć od nowa" }),
+      screen.getByRole("slider", { name: "Przesuń, aby zresetować" }),
     ).toBeVisible();
   });
 
@@ -101,7 +101,7 @@ describe("<SurveyOptionsDialog />", () => {
       />,
     );
     fireEvent.keyDown(
-      screen.getByRole("slider", { name: "Przesuń, aby zacząć od nowa" }),
+      screen.getByRole("slider", { name: "Przesuń, aby zresetować" }),
       { key: "End" },
     );
 
@@ -112,7 +112,7 @@ describe("<SurveyOptionsDialog />", () => {
     const { onReset, onClose } = renderDialog(true, { isResetDisabled: true });
 
     fireEvent.keyDown(
-      screen.getByRole("slider", { name: "Przesuń, aby zacząć od nowa" }),
+      screen.getByRole("slider", { name: "Przesuń, aby zresetować" }),
       { key: "End" },
     );
 

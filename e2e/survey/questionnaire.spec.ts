@@ -1452,7 +1452,7 @@ test.describe("Feature: Questionnaire checkpoints - halfway through", () => {
       const dialog = page.getByRole("dialog", { name: "Opcje quizu" });
 
       await dialog
-        .getByRole("slider", { name: "Przesuń, aby zacząć od nowa" })
+        .getByRole("slider", { name: "Przesuń, aby zresetować" })
         .press("End");
       await expect(page.getByRole("dialog")).toHaveCount(0);
       await expectQuestion(page, CHECKPOINT_QUESTIONS[0]);
@@ -1498,7 +1498,7 @@ test.describe("Feature: Questionnaire checkpoints - halfway through", () => {
       const dialog = page.getByRole("dialog", { name: "Opcje quizu" });
 
       await dialog
-        .getByRole("slider", { name: "Przesuń, aby zacząć od nowa" })
+        .getByRole("slider", { name: "Przesuń, aby zresetować" })
         .press("End");
       await expect(page.getByRole("dialog")).toHaveCount(0);
       await expectQuestion(page, CHECKPOINT_QUESTIONS[0]);

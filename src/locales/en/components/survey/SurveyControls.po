@@ -40,9 +40,6 @@ msgstr "Options"
 msgid "Zacznij od nowa"
 msgstr "Start over"
 
-msgid "Przesuń, aby zacząć od nowa"
-msgstr "Slide to start over"
-
 msgid "Poprzednie pytanie"
 msgstr "Previous question"
 
@@ -51,6 +48,9 @@ msgstr "Previous question"
 
 msgid "Usuń dane"
 msgstr "Remove the data"
+
+msgid "Przesuń, aby zresetować"
+msgstr "Slide to reset"
 
 msgid "Twoje dane w tej przeglądarce"
 msgstr "Your data in this browser"

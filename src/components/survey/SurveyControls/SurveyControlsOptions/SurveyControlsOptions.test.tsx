@@ -92,7 +92,7 @@ describe("<SurveyControlsOptions />", () => {
       expect(
         await screen.findByRole(
           "slider",
-          { name: "Przesuń, aby zacząć od nowa" },
+          { name: "Przesuń, aby zresetować" },
           { timeout: LAZY_LOAD_MS },
         ),
       ).toBeVisible();
@@ -112,7 +112,7 @@ describe("<SurveyControlsOptions />", () => {
       expect(
         await screen.findByRole(
           "slider",
-          { name: "Przesuń, aby zacząć od nowa" },
+          { name: "Przesuń, aby zresetować" },
           { timeout: LAZY_LOAD_MS },
         ),
       ).toBeVisible();
@@ -140,7 +140,7 @@ describe("<SurveyControlsOptions />", () => {
       fireEvent.keyDown(
         await screen.findByRole(
           "slider",
-          { name: "Przesuń, aby zacząć od nowa" },
+          { name: "Przesuń, aby zresetować" },
           { timeout: LAZY_LOAD_MS },
         ),
         { key: "End" },

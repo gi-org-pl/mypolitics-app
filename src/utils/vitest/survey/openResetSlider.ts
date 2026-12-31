@@ -18,7 +18,7 @@ export const openResetSlider = async (): Promise<HTMLElement> => {
   fireEvent.click(screen.getByRole("button", { name: "Opcje" }));
 
   return vi.waitFor(
-    () => screen.getByRole("slider", { name: "Przesuń, aby zacząć od nowa" }),
+    () => screen.getByRole("slider", { name: "Przesuń, aby zresetować" }),
     { timeout: LAZY_LOAD_MS },
   );
 };

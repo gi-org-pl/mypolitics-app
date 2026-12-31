@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 
-const RESET_SLIDER = "Przesuń, aby zacząć od nowa";
+const RESET_SLIDER = "Przesuń, aby zresetować";
 
 const openOptions = async (page: Page) => {
   await page
