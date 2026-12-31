@@ -8,6 +8,10 @@ export const GTM_ID: string | undefined = toGtmId(import.meta.env.VITE_GTM_ID);
 // The element that loads Google Tag Manager, so it is added once.
 export const GTM_SCRIPT_ID = "mypolitics-gtm";
 
+// The identifier of a Google Analytics tag in the address of the script Google
+// Tag Manager loads for it.
+export const GOOGLE_TAG_ID_PATTERN = /\/gtag\/js\?(?:.*&)?id=(G-[A-Z0-9]+)/;
+
 // The kinds of tags and variables Google Tag Manager may not run on the site,
 // though its container holds them. Everything that is not Google's own: such a
 // script can read the address of a result as it is, and need not follow Consent
