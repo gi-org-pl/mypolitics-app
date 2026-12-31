@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { stubPointer } from "@/utils/vitest/stubPointer";
 import { createSurvey } from "@/utils/vitest/survey/createSurvey";
+import { createSurveyQuestion } from "@/utils/vitest/survey/createSurveyQuestion";
 import { createSwipeQuestion } from "@/utils/vitest/survey/swipe/createSwipeQuestion";
 
 import { useCanSwipe } from "./useCanSwipe";
@@ -26,24 +27,8 @@ describe("useCanSwipe()", () => {
   it("is not so in a quiz with nothing to swipe", () => {
     stubPointer("coarse");
 
-    expect(renderHook(() => useCanSwipe(createSurvey())).result.current).toBe(
-      false,
-    );
-  });
-
-  it("is not so in a quiz that checks knowledge", () => {
-    stubPointer("coarse");
-
-    const [question] = swipeSurvey.questions;
-    const [right, ...wrong] = question.possibleAnswers;
     const survey = createSurvey({
-      questions: [
-        {
-          ...question,
-          answerType: "one-of-many",
-          possibleAnswers: [{ ...right, orientationIds: ["right"] }, ...wrong],
-        },
-      ],
+      questions: [createSurveyQuestion("q", ["Rzym", "Praga"])],
     });
 
     expect(renderHook(() => useCanSwipe(survey)).result.current).toBe(false);

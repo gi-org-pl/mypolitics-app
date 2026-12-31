@@ -54,19 +54,33 @@ export const SURVEY_ANSWER_KINDS: readonly SurveyAnswerKind[] = [
 // the answers nor its weight tells the steps apart. So the step is read from
 // the text, trimmed and in lower case: one table of wordings per language the
 // app is in. A new language of the app needs its table here, and a test fails
-// until it has one.
+// until it has one. The first wording of a step is the one it is published
+// with.
 export const SURVEY_SCALE_ANSWER_KINDS_BY_LANGUAGE: Record<
   string,
   ReadonlyMap<string, SurveyAnswerKind>
 > = {
-  // Every wording of a scale question in the quizzes of the API.
+  // Every wording of the scale in the quizzes of the API, and its near
+  // variants.
   pl: new Map([
     ["zdecydowanie za", "strongly-agree"],
     ["częściowo za", "agree"],
     ["za", "agree"],
+    ["raczej za", "agree"],
     ["częściowo przeciw", "disagree"],
     ["przeciw", "disagree"],
+    ["raczej przeciw", "disagree"],
     ["zdecydowanie przeciw", "strongly-disagree"],
+    ["zdecydowanie się zgadzam", "strongly-agree"],
+    ["zdecydowanie zgadzam się", "strongly-agree"],
+    ["raczej się zgadzam", "agree"],
+    ["raczej zgadzam się", "agree"],
+    ["zgadzam się", "agree"],
+    ["nie zgadzam się", "disagree"],
+    ["raczej się nie zgadzam", "disagree"],
+    ["raczej nie zgadzam się", "disagree"],
+    ["zdecydowanie się nie zgadzam", "strongly-disagree"],
+    ["zdecydowanie nie zgadzam się", "strongly-disagree"],
   ]),
   // "Agree" and "Disagree" are in quizzes of the API. No quiz is in English
   // yet, so the strong steps are the names the scale has in English.

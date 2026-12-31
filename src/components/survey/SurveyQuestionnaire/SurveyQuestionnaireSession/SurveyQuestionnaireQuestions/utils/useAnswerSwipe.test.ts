@@ -15,7 +15,6 @@ import { useAnswerSwipe } from "./useAnswerSwipe";
 
 const first = createSwipeQuestion("first");
 const second = createSwipeQuestion("second");
-const survey = createSurvey({ questions: [first, second] });
 
 const renderSwipe = (question: SurveyQuestion | undefined = first) => {
   const { card } = createSwipeCard();
@@ -23,7 +22,7 @@ const renderSwipe = (question: SurveyQuestion | undefined = first) => {
   const onAnswer = vi.fn();
   const hook = renderHook(
     (props: { question?: SurveyQuestion }) =>
-      useAnswerSwipe({ survey, lock, onAnswer, ...props }),
+      useAnswerSwipe({ lock, onAnswer, ...props }),
     { initialProps: { question } },
   );
 

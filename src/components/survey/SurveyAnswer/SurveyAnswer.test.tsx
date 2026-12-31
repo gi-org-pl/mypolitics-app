@@ -3,7 +3,10 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { stubReducedMotion } from "@/utils/vitest/stubReducedMotion";
 import { SurveyAnswer } from "./SurveyAnswer";
-import { CLICK_ANIMATION_MS } from "./SurveyAnswer.constants";
+import {
+  ANSWER_TYPE_CONFIG,
+  CLICK_ANIMATION_MS,
+} from "./SurveyAnswer.constants";
 import type { SurveyAnswerType } from "./SurveyAnswer.types";
 
 vi.mock("../../../assets/icons/checkmark.svg", () => ({
@@ -607,6 +610,25 @@ describe("<SurveyAnswer />", () => {
       await user.keyboard("{Enter}");
       await user.keyboard(" ");
       expect(onClick).toHaveBeenCalledTimes(2);
+    });
+  });
+
+  describe("given a step of the scale beside a custom type", () => {
+    it("is found and filled as the step, and keeps the look of its type", () => {
+      render(
+        <SurveyAnswer
+          title="Test"
+          type="custom"
+          step="disagree"
+          onClick={vi.fn()}
+        />,
+      );
+
+      expect(getButton()).toHaveAttribute("data-answer-type", "disagree");
+      expect(getRipple().style.backgroundColor).toBe(
+        ANSWER_TYPE_CONFIG.disagree.rippleColor,
+      );
+      expect(getIcon()).toHaveAttribute("src", "dash.svg");
     });
   });
 
