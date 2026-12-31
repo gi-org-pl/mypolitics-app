@@ -1,15 +1,32 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
+import type { QuizListEntry } from "@/types/quiz-catalogue";
+import { getPreparedQuizEntries } from "@/utils/vitest/getPreparedQuizEntries.fixtures";
+import { getStudyQuizEntry } from "@/utils/vitest/getStudyQuizEntry.fixtures";
 import { renderWithI18n } from "@/utils/vitest/renderWithI18n";
 
 import EduSurveyPage from "./edu.youth-democracy-2027";
 
-const renderPage = () =>
+vi.mock("@/services/api/quizCatalogueStore", async () => {
+  const { createSilentQuizCatalogueStore } = await import(
+    "@/utils/vitest/createSilentQuizCatalogueStore"
+  );
+
+  return { quizCatalogueStore: createSilentQuizCatalogueStore() };
+});
+
+const QUIZ_PATH = "/quizzes/moje-poglady-obywatelskie";
+const OTHER_QUIZZES = getPreparedQuizEntries();
+const START_NAME = "Weź udział";
+
+const renderPage = (
+  loaderData: QuizListEntry[] | null = [...OTHER_QUIZZES, getStudyQuizEntry()],
+) =>
   renderWithI18n(
     <MemoryRouter>
-      <EduSurveyPage />
+      <EduSurveyPage loaderData={loaderData} />
     </MemoryRouter>,
   );
 
@@ -23,12 +40,42 @@ describe("<EduSurveyPage />", () => {
       ).toEqual(["Demokracja Młodych 2027"]);
     });
 
-    it("has what it studies and the results", () => {
+    it("starts the survey's quiz from the band", () => {
       renderPage();
 
-      for (const name of ["Co badamy", "Wyniki"]) {
-        expect(screen.getByRole("region", { name })).toBeInTheDocument();
-      }
+      expect(screen.getByRole("link", { name: START_NAME })).toHaveAttribute(
+        "href",
+        QUIZ_PATH,
+      );
+    });
+
+    it("has what it studies, then the way to take part, then the data and the report", () => {
+      renderPage();
+
+      expect(
+        screen
+          .getAllByRole("heading", { level: 2 })
+          .slice(0, 3)
+          .map((heading) => heading.textContent),
+      ).toEqual(["Co badamy", "Weź udział", "Dane i raport"]);
+    });
+
+    it("shows the card of the survey's quiz and of no other", () => {
+      renderPage();
+
+      expect(
+        within(screen.getByRole("region", { name: "Weź udział" }))
+          .getAllByRole("link")
+          .map((link) => link.getAttribute("href")),
+      ).toEqual([QUIZ_PATH]);
+    });
+
+    it("promises no date but the year of the report", () => {
+      const { container } = renderPage();
+
+      expect(container).not.toHaveTextContent(
+        /harmonogram|kwarta[łl]|grudzień|wkrótce/i,
+      );
     });
 
     it("ends with the funding marks", () => {
@@ -42,59 +89,27 @@ describe("<EduSurveyPage />", () => {
     });
   });
 
-  describe("while the questionnaire is not published", () => {
-    it("announces the survey and claims no collection of answers, no date and no draft", () => {
-      renderPage();
+  describe("while the quizzes are read", () => {
+    it("holds the place of the card and can already start the quiz", () => {
+      renderPage(null);
 
-      expect(screen.getByText(/Ankieta rusza wkrótce/)).toBeInTheDocument();
+      expect(screen.getByTestId("quiz-card-skeleton")).toBeInTheDocument();
       expect(
-        screen.queryByRole("region", { name: "Jak wziąć udział" }),
-      ).not.toBeInTheDocument();
-      expect(
-        screen.queryByRole("region", { name: "Harmonogram" }),
-      ).not.toBeInTheDocument();
-      expect(screen.queryByText(/Zbieramy odpowiedzi/)).not.toBeInTheDocument();
-      expect(screen.queryByText(/Grudzień 2026/)).not.toBeInTheDocument();
-      expect(screen.queryByText(/Robocze/)).not.toBeInTheDocument();
-    });
-
-    it("offers no start", () => {
-      renderPage();
-
-      expect(
-        screen.queryByRole("link", { name: /Weź udział/ }),
-      ).not.toBeInTheDocument();
+        screen.getByRole("link", { name: START_NAME }),
+      ).toBeInTheDocument();
     });
   });
 
-  describe("once the questionnaire is published", () => {
-    it("brings back the way to take part, the timeline and the start", async () => {
-      vi.resetModules();
-      vi.doMock("@/constants/edu", async (importOriginal) => ({
-        ...(await importOriginal<typeof import("@/constants/edu")>()),
-        EDU_SURVEY: { state: "live", startPath: "/quizzes/example" },
-      }));
-
-      const { default: LivePage } = await import("./edu.youth-democracy-2027");
-
-      renderWithI18n(
-        <MemoryRouter>
-          <LivePage />
-        </MemoryRouter>,
-      );
+  describe("given lists without the survey's quiz", () => {
+    it("shows no empty section and still starts the quiz from the band", () => {
+      renderPage(OTHER_QUIZZES);
 
       expect(
-        screen.getByRole("region", { name: "Jak wziąć udział" }),
-      ).toBeInTheDocument();
+        screen.queryByRole("region", { name: "Weź udział" }),
+      ).not.toBeInTheDocument();
       expect(
-        screen.getByRole("region", { name: "Harmonogram" }),
+        screen.getByRole("link", { name: START_NAME }),
       ).toBeInTheDocument();
-      expect(screen.getByRole("link", { name: /Weź udział/ })).toHaveAttribute(
-        "href",
-        "/quizzes/example",
-      );
-
-      vi.doUnmock("@/constants/edu");
     });
   });
 });

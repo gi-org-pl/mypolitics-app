@@ -10,7 +10,6 @@ import {
   EDU_GUIDE_CHAPTERS,
   EDU_GUIDE_FILE_ID,
   EDU_SCENARIOS,
-  EDU_SURVEY,
 } from "./edu";
 
 const EDU_SLUGS = getPreparedQuizEntries()
@@ -82,15 +81,6 @@ describe("the educational section's content", () => {
       );
 
       expect(slugs.filter((slug) => !EDU_SLUGS.includes(slug))).toEqual([]);
-    });
-  });
-
-  describe("given the survey", () => {
-    it("has a start address within the app whenever it is live", () => {
-      const startPath =
-        EDU_SURVEY.state === "live" ? EDU_SURVEY.startPath : "/";
-
-      expect(startPath.startsWith("/")).toBe(true);
     });
   });
 });

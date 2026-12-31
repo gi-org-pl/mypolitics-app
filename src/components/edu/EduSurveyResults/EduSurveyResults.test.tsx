@@ -11,11 +11,19 @@ describe("<EduSurveyResults />", () => {
       renderWithI18n(<EduSurveyResults />);
 
       expect(
-        screen.getByRole("region", { name: "Wyniki" }),
+        screen.getByRole("region", { name: "Dane i raport" }),
       ).toBeInTheDocument();
       expect(
+        screen.getByText(/Ukaże się w 2027 roku na data.mypolitics.pl/),
+      ).toBeInTheDocument();
+    });
+
+    it("says the report also draws on anonymous, aggregate data of the other quizzes", () => {
+      renderWithI18n(<EduSurveyResults />);
+
+      expect(
         screen.getByText(
-          /Raport ukaże się w 2027 roku na data\.mypolitics\.pl/,
+          /anonimowych, zbiorczych danych z innych quizów myPolitics/,
         ),
       ).toBeInTheDocument();
     });

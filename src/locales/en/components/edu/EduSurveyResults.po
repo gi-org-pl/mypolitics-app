@@ -7,11 +7,20 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-msgid "Raport ukaże się w 2027 roku na data.mypolitics.pl - otwarty, z danymi do samodzielnej analizy. Tak jak poprzednie badanie."
-msgstr "The report comes out in 2027 on data.mypolitics.pl - open, with the data for your own analysis. Like the previous study."
+#~ msgid "Raport ukaże się w 2027 roku na data.mypolitics.pl - otwarty, z danymi do samodzielnej analizy. Tak jak poprzednie badanie."
+#~ msgstr "The report comes out in 2027 on data.mypolitics.pl - open, with the data for your own analysis. Like the previous study."
 
 msgid "Młodzi Wyborcy 2025 - poglądy młodych Polek i Polaków na najważniejsze sprawy społeczne"
 msgstr "Młodzi Wyborcy 2025 - the views of young people in Poland on the most important social issues"
 
-msgid "Wyniki"
-msgstr "Results"
+#~ msgid "Wyniki"
+#~ msgstr "Results"
+
+msgid "Raport oprzemy na dwóch źródłach: odpowiedziach z tego badania i anonimowych, zbiorczych danych z innych quizów myPolitics."
+msgstr "The report will draw on two sources: the answers from this study and anonymous, aggregate data from other myPolitics quizzes."
+
+msgid "Dane i raport"
+msgstr "Data and report"
+
+msgid "Ukaże się w 2027 roku na data.mypolitics.pl, razem z danymi do samodzielnej analizy. Tak samo opublikowaliśmy wyniki poprzedniego badania."
+msgstr "It comes out in 2027 on data.mypolitics.pl, together with the data for your own analysis. We published the results of the previous study in the same way."
