@@ -37,7 +37,7 @@ jobs:
     # A full commit SHA: the reusable workflow takes its setup and scripts
     # from the same commit, so this pins all of it. Bump it in a reviewed
     # pull request to adopt a newer version.
-    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-ci.yml@bdc36d2567c5b36ce8a17964f322d44c3e7a1c5a # main after frontend-workflows#27
+    uses: gi-org-pl/frontend-workflows/.github/workflows/frontend-ci.yml@6abea0db86223adfb9a32f9573e6909e8548b9cd # main after frontend-workflows#27
     with:
       install_args: --network-concurrency 1
       unit_affected_script: test:affected
