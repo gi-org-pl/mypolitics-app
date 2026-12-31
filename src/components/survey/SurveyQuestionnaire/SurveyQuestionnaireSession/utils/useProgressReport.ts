@@ -1,13 +1,13 @@
 import { useEffect, useEffectEvent, useRef } from "react";
 
-import type { QuizProgressPercent } from "@/types/analytics";
+import type { QuizLastPercent, QuizProgressPercent } from "@/types/analytics";
 import type { Survey, SurveySession } from "@/types/survey";
 import { getProgress } from "@/utils/survey/questions/getProgress";
 
 interface ProgressListeners {
   onStart?: () => void;
   onProgress?: (percent: QuizProgressPercent) => void;
-  onAbandon?: (lastPercent: 0 | QuizProgressPercent) => void;
+  onAbandon?: (lastPercent: QuizLastPercent) => void;
 }
 
 const PARTS: QuizProgressPercent[] = [25, 50, 75];
@@ -18,7 +18,7 @@ const PARTS: QuizProgressPercent[] = [25, 50, 75];
 // session taken up again goes on from where it was left, and a quiz started
 // over is another session. A started quiz left before its result - for another
 // page of the app, by a reload or by closing the page - is told once too, with
-// the last part that was answered. Never which question, and never an answer.
+// the last part that was answered, or all of it. Never which question, and never an answer.
 export const useProgressReport = (
   survey: Survey,
   session: SurveySession,
@@ -60,7 +60,7 @@ export const useProgressReport = (
     if (!isUnderWay || abandonedId.current === session.id) return;
 
     abandonedId.current = session.id;
-    onAbandon?.(PARTS[passed - 1] ?? 0);
+    onAbandon?.(done === all ? 100 : (PARTS[passed - 1] ?? 0));
   });
 
   useEffect(() => {

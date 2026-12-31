@@ -35,7 +35,7 @@ const PROPERTIES: Record<string, Read> = {
   quiz: matching(POSTHOG_QUIZ_PATTERN),
   method: oneOf("password", "google"),
   percent: oneOf(25, 50, 75),
-  last_percent: oneOf(0, 25, 50, 75),
+  last_percent: oneOf(0, 25, 50, 75, 100),
   channel: oneOf("link"),
 };
 

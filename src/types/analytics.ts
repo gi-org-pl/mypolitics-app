@@ -24,6 +24,10 @@ export interface AnalyticsEventParams {
 // The part of a quiz that is answered, in percent, when it is reported.
 export type QuizProgressPercent = 25 | 50 | 75;
 
+// The last of those parts when the taker left: 0 before the first one, 100 when
+// every question was answered and only the result was not waited for.
+export type QuizLastPercent = 0 | QuizProgressPercent | 100;
+
 // The events PostHog gets: those of the app, and its own.
 export type PosthogEventName =
   | AnalyticsEventName
@@ -38,8 +42,8 @@ export interface PosthogEventParams extends AnalyticsEventParams {
   // The address of the page, as analytics may see it (`toAnalyticsLocation`).
   page_location?: string;
   percent?: QuizProgressPercent;
-  // The last part answered before the quiz was left, 0 for less than the first.
-  last_percent?: 0 | QuizProgressPercent;
+  // The last part answered before the quiz was left.
+  last_percent?: QuizLastPercent;
   channel?: "link";
 }
 

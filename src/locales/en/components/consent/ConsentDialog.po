@@ -7,11 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+msgid "Prowadzenie i mierzenie kampanii reklamowych w Google, bez dopasowywania reklam do Ciebie"
+msgstr "Running and measuring advertising campaigns on Google, without matching ads to you"
+
 msgid "Odrzucam wszystkie"
 msgstr "Reject all"
-
-msgid "Prowadzenie i mierzenie kampanii reklamowych w Google, bez dopasowywania reklam do Ciebie."
-msgstr "Running and measuring advertising campaigns on Google, without matching ads to you."
 
 msgid "Cele przetwarzania Twoich danych"
 msgstr "Purposes of processing your data"

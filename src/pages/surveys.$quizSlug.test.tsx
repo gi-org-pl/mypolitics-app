@@ -464,7 +464,7 @@ describe("<SurveyPage />", () => {
 
       expect(sendPosthogEvent).toHaveBeenLastCalledWith("quiz_abandoned", {
         quiz: "qt-2025",
-        last_percent: 75,
+        last_percent: 100,
       });
     });
   });

@@ -19,6 +19,6 @@ export const CONSENT_SCRIPTS: ConsentScriptDefinition[] = [
   {
     id: "adsbygoogle",
     name: "Ads by Google",
-    description: msg`Prowadzenie i mierzenie kampanii reklamowych w Google, bez dopasowywania reklam do Ciebie.`,
+    description: msg`Prowadzenie i mierzenie kampanii reklamowych w Google, bez dopasowywania reklam do Ciebie`,
   },
 ];

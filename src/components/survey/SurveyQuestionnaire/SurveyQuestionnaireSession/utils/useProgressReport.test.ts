@@ -109,7 +109,7 @@ describe("useProgressReport()", () => {
       [1, 0],
       [2, 25],
       [4, 75],
-      [5, 75],
+      [5, 100],
     ])("tells of it with %i answered as after %i%%", (count, part) => {
       const { leave, getAbandoned } = renderReport(
         createStartedSession(survey, count),

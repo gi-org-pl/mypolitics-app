@@ -32,7 +32,7 @@ export const ConsentDialogFrame = ({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="flex max-h-[80vh] w-full max-w-[90vw] min-w-[80vw] flex-col outline-none md:max-w-200 md:min-w-120"
+        className="flex max-h-[80vh] w-full max-w-[90vw] min-w-[80vw] flex-col outline-none md:max-w-[min(50rem,90vw)] md:min-w-120"
         onKeyDown={onKeyDown}
       >
         <div className="flex items-center justify-between rounded-t-3xl bg-black p-4 sm:p-5 md:p-6">
@@ -63,7 +63,7 @@ export const ConsentDialogFrame = ({
             </button>
           )}
         </div>
-        <div className="grid gap-4 overflow-auto rounded-b-3xl bg-gi-ash p-4 text-left leading-[1.3] text-gi-dark-gray sm:gap-5 sm:p-5 md:gap-6 md:p-6">
+        <div className="flex min-h-0 flex-col gap-4 overflow-auto rounded-b-3xl bg-gi-ash p-4 text-left leading-[1.3] text-gi-dark-gray sm:gap-5 sm:p-5 md:gap-6 md:p-6">
           {children}
         </div>
       </div>
